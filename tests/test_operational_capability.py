@@ -474,3 +474,13 @@ class TestDelayName:
 
     def test_no_reading_yet_keeps_the_old_name(self):
         assert self._key({}) == "delay_start_hours"
+
+
+@pytest.mark.parametrize("key", ["delay_start_hours", "delay_finish_at"])
+def test_laundry_delay_writes_waive_remote_control(key):
+    """A WF50A8600 washer and DVE50A8800 dryer held a delay written with
+    Smart Control off; Start still needs it."""
+    desc = next(e for e in OPERATIONAL_STATE.entities if e.key == key)
+    assert desc.needs_remote_control is False
+    start = next(e for e in OPERATIONAL_STATE.entities if e.key == "start")
+    assert start.needs_remote_control is True
