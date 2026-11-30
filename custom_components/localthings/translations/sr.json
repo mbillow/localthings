@@ -1550,6 +1550,12 @@
           "intensive": "Интензивно",
           "light": "Лагано"
         }
+      },
+      "vertical_angle": {
+        "name": "Вертикални угао ламела"
+      },
+      "horizontal_angle": {
+        "name": "Хоризонтални угао ламела"
       }
     },
     "sensor": {

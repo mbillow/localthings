@@ -1550,6 +1550,12 @@
           "intensive": "Intenzívne",
           "light": "Ľahké"
         }
+      },
+      "vertical_angle": {
+        "name": "Zvislý uhol lamiel"
+      },
+      "horizontal_angle": {
+        "name": "Vodorovný uhol lamiel"
       }
     },
     "sensor": {

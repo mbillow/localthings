@@ -1550,6 +1550,12 @@
           "intensive": "Intensive",
           "light": "Light"
         }
+      },
+      "vertical_angle": {
+        "name": "Vertical vane angle"
+      },
+      "horizontal_angle": {
+        "name": "Horizontal vane angle"
       }
     },
     "sensor": {

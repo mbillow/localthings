@@ -2016,6 +2016,12 @@
           "intensive": "Intensiva",
           "light": "Ligera"
         }
+      },
+      "vertical_angle": {
+        "name": "Ángulo vertical de las lamas"
+      },
+      "horizontal_angle": {
+        "name": "Ángulo horizontal de las lamas"
       }
     },
     "sensor": {

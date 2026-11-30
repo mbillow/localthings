@@ -1550,6 +1550,12 @@
           "intensive": "Intensief",
           "light": "Licht"
         }
+      },
+      "vertical_angle": {
+        "name": "Verticale lamelhoek"
+      },
+      "horizontal_angle": {
+        "name": "Horizontale lamelhoek"
       }
     },
     "sensor": {

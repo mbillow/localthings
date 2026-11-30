@@ -1550,6 +1550,12 @@
           "intensive": "Intensywna",
           "light": "Lekka"
         }
+      },
+      "vertical_angle": {
+        "name": "Pionowy kąt żaluzji"
+      },
+      "horizontal_angle": {
+        "name": "Poziomy kąt żaluzji"
       }
     },
     "sensor": {

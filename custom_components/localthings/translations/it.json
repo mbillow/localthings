@@ -1550,6 +1550,12 @@
           "intensive": "Intensiva",
           "light": "Leggera"
         }
+      },
+      "vertical_angle": {
+        "name": "Angolo verticale delle alette"
+      },
+      "horizontal_angle": {
+        "name": "Angolo orizzontale delle alette"
       }
     },
     "sensor": {

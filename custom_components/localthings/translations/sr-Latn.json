@@ -1550,6 +1550,12 @@
           "intensive": "Intenzivno",
           "light": "Lagano"
         }
+      },
+      "vertical_angle": {
+        "name": "Vertikalni ugao lamela"
+      },
+      "horizontal_angle": {
+        "name": "Horizontalni ugao lamela"
       }
     },
     "sensor": {

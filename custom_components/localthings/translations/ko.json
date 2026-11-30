@@ -1550,6 +1550,12 @@
           "intensive": "강력",
           "light": "가볍게"
         }
+      },
+      "vertical_angle": {
+        "name": "상하 날개 각도"
+      },
+      "horizontal_angle": {
+        "name": "좌우 날개 각도"
       }
     },
     "sensor": {

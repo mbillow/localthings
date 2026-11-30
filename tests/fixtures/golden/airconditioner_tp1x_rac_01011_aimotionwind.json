@@ -24,6 +24,7 @@
     "energy_saved_kwh",
     "fine_dust",
     "firmware_update",
+    "horizontal_angle",
     "humidity",
     "last_air_sensing_level",
     "last_air_sensing_time",
@@ -45,6 +46,7 @@
     "sensing_skip_end",
     "sensing_skip_start",
     "super_fine_dust",
-    "tropical_night_mode"
+    "tropical_night_mode",
+    "vertical_angle"
   ]
 }

@@ -1550,6 +1550,12 @@
           "intensive": "Intensiv",
           "light": "Leicht"
         }
+      },
+      "vertical_angle": {
+        "name": "Vertikaler Lamellenwinkel"
+      },
+      "horizontal_angle": {
+        "name": "Horizontaler Lamellenwinkel"
       }
     },
     "sensor": {

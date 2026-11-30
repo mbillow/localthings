@@ -1550,6 +1550,12 @@
           "intensive": "Intensif",
           "light": "Léger"
         }
+      },
+      "vertical_angle": {
+        "name": "Angle vertical des volets"
+      },
+      "horizontal_angle": {
+        "name": "Angle horizontal des volets"
       }
     },
     "sensor": {
