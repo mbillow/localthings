@@ -678,7 +678,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._held_cooks: dict[Subdevice, cook.HeldCook] = {}
         # Narrowed to this device's own climate hrefs once discovery has
         # run -- see _refresh_learnable_hrefs.
-        self._learnable_hrefs: set[str] = set()
+        self._learnable_hrefs: dict[str, frozenset[str] | None] = {}
         self._observe.set_on_applied(self._on_rep_applied)
         self._push_pending = False
         self._push_pending_lock = threading.Lock()
@@ -1022,10 +1022,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         persist a code for a resource that family will never offer.
         """
         self._learnable_hrefs = {
-            bound.subdevice.to_actual(href)
+            bound.subdevice.to_actual(href): only
             for bound in self.bound
             if isinstance(bound.desc, ClimateDesc)
-            for href in LEARNABLE
+            for href, only in LEARNABLE.items()
         }
 
     def _on_rep_applied(self, href: str, rep: dict, source: str) -> None:
@@ -1056,7 +1056,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return
         if not self.learning_enabled:
             return
-        if new := self._learned.observe(href, rep):
+        if new := self._learned.observe(href, rep, self._learnable_hrefs[href]):
             self._log.info(
                 "%s reported mode(s) it does not advertise as supported; "
                 "remembering %s so they stay selectable (issue #327)",
