@@ -497,10 +497,7 @@ async def test_a_different_mode_is_still_written():
 
 
 async def test_turning_on_into_another_mode_writes_it_without_waiting_for_a_poll():
-    """The board refuses a mode write while off and powers on in its last
-    mode, so off -> fan_only on a unit last in Cool runs Cool until the mode
-    write lands. Waiting for the power write's confirming poll first left it
-    in Cool for 10-20 s, long enough to start the outdoor unit."""
+    """Off -> fan_only must not run the last mode (Cool) until a poll confirms power-on."""
     resources = _load_device(FIXTURE)
     coordinator = _FakeCoordinator(resources)
 
