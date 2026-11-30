@@ -267,7 +267,6 @@ def test_full_capture_reuses_plumbing_without_hiding_unsupported_controls():
     gaps = []
     bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=gaps.append)
     assert sorted(gaps) == [
-        "/capability/weatherContents/main/0",
         "/sec/tv/launchnativeapp",
         "/sec/tv/remotecontrol",
     ]
@@ -377,5 +376,18 @@ def test_the_qn85ds_energy_flags_and_art_switch_are_covered():
     gaps = []
     bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=gaps.append)
     assert not set(added) & set(gaps)
+    before = discover(plain, reg.capabilities, reg.pattern_capabilities)
+    assert set(flatten(bound, resources)) == set(flatten(before, plain))
+
+
+def test_the_qn9ds_empty_weather_card_is_covered():
+    """#945: /capability/weatherContents reports only an empty id."""
+    reg = registry_for("tv")
+    plain = _load_device("tv_ue50tu7172")
+    href = "/capability/weatherContents/main/0"
+    resources = {**plain, href: {"rt": ["x.com.st.contents.weather"], "id": ""}}
+    gaps = []
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=gaps.append)
+    assert href not in gaps
     before = discover(plain, reg.capabilities, reg.pattern_capabilities)
     assert set(flatten(bound, resources)) == set(flatten(before, plain))

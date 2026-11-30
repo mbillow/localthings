@@ -188,6 +188,8 @@ COVERAGE: list[Capability] = [
     Capability(href="/sec/tv/light/control"),
     Capability(href="/sec/tv/iotHub"),
     Capability(href="/childdevices/lifecycle"),
+    # A weather card the SmartThings app pushes; only an empty id seen (QN9D, #945).
+    Capability(href="/capability/weatherContents/main/0"),
     # The current app's thumbnail, a base64 PNG.
     Capability(href="/sec/tv/contentinfo/thumbnail"),
     # Cloud, provider and update plumbing.
