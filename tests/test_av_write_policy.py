@@ -244,8 +244,8 @@ async def test_a_prepared_body_is_what_gets_cached(coordinator):
 
 async def test_send_reports_whether_anything_went_out(coordinator):
     coordinator, session = coordinator
-    assert await coordinator.async_send_command(_bound(), 1) is True
-    assert await coordinator.async_send_command(_bound(), 0, prepare_payload=lambda: None) is False
+    assert await coordinator.async_send_command(_bound(), 1)
+    assert not await coordinator.async_send_command(_bound(), 0, prepare_payload=lambda: None)
     session.write.assert_called_once()
 
 

@@ -122,7 +122,7 @@ async def test_mode_service_uses_board_evidence(hass, mock_entry, board, extra):
             )
             assert written == [{"x.com.samsung.da.autoExeState": "Sensing"}]
         else:
-            assert await coordinator.async_send_command(bound, "Sensing") is False
+            assert not await coordinator.async_send_command(bound, "Sensing")
             assert not written
 
 

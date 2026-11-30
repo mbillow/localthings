@@ -1,3 +1,5 @@
+from enum import IntEnum
+
 DOMAIN = "localthings"
 
 PLATFORMS = [
@@ -268,3 +270,13 @@ SERVICE_FORGET_KNOWN_APPS = "forget_known_apps"
 SERVICE_SEARCH = "search"
 SERVICE_OPEN_SETTINGS = "open_settings"
 SERVICE_SET_SLEEP_TIMER = "set_sleep_timer"
+
+
+class SendResult(IntEnum):
+    """What LocalThingsCoordinator.async_send_command did; false only when
+    nothing was sent."""
+
+    NOT_SENT = 0
+    SENT = 1
+    # Sent beside the reads: its confirming refresh runs in the background.
+    SENT_BESIDE_READS = 2

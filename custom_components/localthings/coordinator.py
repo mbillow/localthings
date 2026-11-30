@@ -13,7 +13,7 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import asdict, replace
 from datetime import datetime, timedelta
 from decimal import Decimal, InvalidOperation
-from typing import Any, cast
+from typing import Any, NamedTuple, cast
 from urllib.parse import unquote, urlsplit
 
 from homeassistant.config_entries import ConfigEntry
@@ -69,6 +69,7 @@ from .const import (
     READ_MODE_PER_HREF,
     SUMMARY_INTERVAL_S,
     TRANSPORT_LEGACY_HTTP,
+    SendResult,
 )
 from .credentials import (
     DeviceBinding,
@@ -282,6 +283,20 @@ class DeviceSilent(RuntimeError):
 
 # How a device that is off, asleep or refusing shows: no traceback for these.
 _ROUTINE_UNREACHABLE = (OSError, DeviceSilent, BoardInStandby)
+
+
+class _FailedPut(NamedTuple):
+    """A PUT that failed beside the reads: the session it went out on."""
+
+    session: Any
+    error: Exception
+
+
+class _Sent(NamedTuple):
+    """A PUT's answer, with the body that went out."""
+
+    answer: tuple[int, Any]
+    body: dict | list
 
 
 class _PrepareFailed(Exception):
@@ -729,6 +744,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             model=entry.data.get(CONF_MODEL) or None,
         )
         self._session_lock = asyncio.Lock()
+        # Writes that skip _session_lock (beside_read_hrefs), in the order asked.
+        self._beside_lock = asyncio.Lock()
         self._subpoll_task: asyncio.Task | None = None
         self._hot_hrefs: list[str] = []
         self._warm_hrefs: list[str] = []
@@ -1917,6 +1934,19 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """The family's advertised hrefs that discovery doesn't read."""
         family = self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)
         return registry_for(family).unread_hrefs
+
+    def _beside_reads(self, write_href: str) -> bool:
+        """Whether a write to write_href skips the session lock (the family's
+        beside_read_hrefs)."""
+        family = self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)
+        return write_href in registry_for(family).beside_read_hrefs
+
+    def confirm_in_background(self) -> None:
+        """The confirming refresh of a write sent beside the reads: it waits for
+        the session lock, so the call returns with the write's answer instead."""
+        self._entry.async_create_background_task(
+            self.hass, self.async_request_refresh(), name="localthings_confirm"
+        )
 
     def _awake_href(self) -> str | None:
         """The family's DeviceRegistry.awake_href, once an entity is bound
@@ -3619,11 +3649,14 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._note_other_hosts()
 
         async with self._session_lock:
-            self._standby_cycle = False
+            # _standby_cycle keeps the last cycle's outcome until this one ends:
+            # a key sent during the poll is judged by it (av._known_off).
             try:
                 resources = await self.hass.async_add_executor_job(self._poll_once)
+                self._standby_cycle = False
                 self._mark_device_answered()
             except AuthRejected as e:
+                self._standby_cycle = False
                 await self.hass.async_add_executor_job(self._close_session)
                 raise ConfigEntryAuthFailed(str(e)) from e
             except BoardInStandby as e:
@@ -3632,6 +3665,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self._standby_cycle = True
                 return self._device_unreachable("device in standby", e)
             except Exception as e:
+                self._standby_cycle = False
                 if self._closed:
                     # async_close closed the session under this read: nothing
                     # to reconnect, and no device failure to report.
@@ -3881,10 +3915,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         optimistic_body: dict | None = None,
         prepare_payload: Callable[[], Any | None] | None = None,
         refresh: bool = True,
-    ) -> bool:
+    ) -> SendResult:
         """Write a value to the device. Retries once on a dead session
         (issue #294); raises HomeAssistantError if that retry fails too.
-        Returns whether a write was sent (or a cook parameter held).
+        Returns whether a write was sent (or a cook parameter held), and
+        whether it went out beside the reads.
 
         refresh=False leaves the confirming refresh to the caller, for one
         that serializes its commands and shouldn't hold its lock for a poll.
@@ -3909,15 +3944,15 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         cook_param = getattr(desc, "cook_param", None)
         if cook_param == cook.PARAM_START:
             await self.async_start_cooking(bound_entity.subdevice)
-            return True
+            return SendResult.SENT
         if cook_param is not None and self._holds_cook(bound_entity.subdevice):
             # Nothing reaches the appliance, so Remote Control is only
             # checked at the start.
             self._hold_cook(bound_entity.subdevice, desc, cook_param, payload)
-            return True
+            return SendResult.SENT
         write_fn = getattr(desc, "write_fn", None)
         if write_fn is None:
-            return False
+            return SendResult.NOT_SENT
         href = bound_entity.href
         # Through entity_rep(), not the bare cache: write_fn must see the
         # same rep exists_fn/rep_fn were handed, including the merged
@@ -3967,7 +4002,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         result = _resolve(payload)
         if result is None:
             self._log.warning("write_fn rejected payload %r for %s", payload, href)
-            return False
+            return SendResult.NOT_SENT
         path_segs, body = result
         canonical_path = list(path_segs)
 
@@ -4022,6 +4057,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         )
         cache_before_send = not write_only and not cache_after_ack
         retry = not (desc.resend_unsafe_fn and desc.resend_unsafe_fn(payload))
+        beside_reads = retry and prepare_payload is None and self._beside_reads(write_href)
         explicit_optimistic = optimistic_body
 
         def _optimistic(body: dict) -> dict:
@@ -4102,11 +4138,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 prepare_body=_prepare_body if prepare_payload is not None else None,
                 confirm_on_refusal=desc.confirm_on_refusal and not write_only,
                 control_response=desc.control_response,
+                beside_reads=beside_reads,
             )
             if not sent:
                 if cache_before_send:
                     self._observe.restore_write_pending(write_href, previous_settle, armed_settle)
-                return False
+                return SendResult.NOT_SENT
             if (
                 remote_control_off
                 and not write_only
@@ -4137,8 +4174,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # A key press changes nothing a poll would read back promptly, and
         # awaiting one per key stalls a send_command burst behind it.
         if refresh and not isinstance(desc, RemoteDesc):
-            await self.async_request_refresh()
-        return True
+            if beside_reads:
+                self.confirm_in_background()
+            else:
+                await self.async_request_refresh()
+        return SendResult.SENT_BESIDE_READS if beside_reads else SendResult.SENT
 
     async def _took_effect(
         self, path_segs: list[str], body: dict | list, *, strict: bool = False
@@ -4161,6 +4201,27 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 return not strict
         return (not strict) if rep is None else _payload_present_in(body, rep)
 
+    async def _send_beside_reads(
+        self, path_segs: list[str], body: dict | list, write_href: str
+    ) -> tuple[tuple[int, Any] | None, _FailedPut | None]:
+        """PUT on the open session without _session_lock, beside a read in
+        flight (the family's beside_read_hrefs). Returns the answer, or the
+        session the PUT failed on with the error."""
+        sess = self._session
+        if sess is None:
+            return None, None
+
+        def _put() -> tuple[int, Any]:
+            code, response = sess.write(path_segs, body, timeout=self._POST_TIMEOUT_S)
+            self._log.info("PUT %s → code %#04x", write_href, code)
+            return code, response
+
+        try:
+            return await self.hass.async_add_executor_job(_put), None
+        except Exception as err:
+            self._log.debug("PUT %s beside the reads failed: %s", write_href, err)
+            return None, _FailedPut(sess, err)
+
     async def _async_put(
         self,
         path_segs: list[str],
@@ -4172,9 +4233,14 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         prepare_body: Callable[[], dict | None] | None = None,
         confirm_on_refusal: bool = False,
         control_response: bool = False,
+        beside_reads: bool = False,
     ) -> bool:
         """PUT `body`, reconnecting and retrying once on a dead session.
         Raises HomeAssistantError if the retry fails too.
+
+        With beside_reads the PUT first goes out on the open session beside a
+        background read in flight; without an answer there it takes the locked
+        path below, before the next beside write.
 
         With retry=False the session is proven live with one GET first, so
         a session the firmware closed between polls is replaced before the
@@ -4184,6 +4250,56 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         prepare_body, when given, replaces `body` once the session is up, and
         again before a retry; None means the command no longer applies, and
         nothing is sent (returns False)."""
+        sent: _Sent | None
+        if beside_reads:
+            async with self._beside_lock:
+                answer, failed = await self._send_beside_reads(path_segs, body, write_href)
+                if answer is not None:
+                    sent = _Sent(answer, body)
+                else:
+                    sent = await self._put_locked(
+                        path_segs,
+                        body,
+                        write_href,
+                        on_retry,
+                        retry=retry,
+                        prepare_body=prepare_body,
+                        failed=failed,
+                    )
+        else:
+            sent = await self._put_locked(
+                path_segs, body, write_href, on_retry, retry=retry, prepare_body=prepare_body
+            )
+        if sent is None:
+            return False
+        # Outside _beside_lock: a refusal's confirming read waits for the
+        # session, not the next write, so a later write to the same field can
+        # land before it.
+        await self._judge_answer(
+            sent.answer,
+            path_segs,
+            sent.body,
+            write_href,
+            confirm_on_refusal=confirm_on_refusal,
+            control_response=control_response,
+        )
+        return True
+
+    async def _put_locked(
+        self,
+        path_segs: list[str],
+        body: dict | list,
+        write_href: str,
+        on_retry: Callable[[], None] | None,
+        *,
+        retry: bool,
+        prepare_body: Callable[[], dict | None] | None,
+        failed: _FailedPut | None = None,
+    ) -> _Sent | None:
+        """The PUT under _session_lock, with _async_put's reconnect and retry.
+        Returns the answer and the body sent, or None when prepare_body found
+        nothing to send. `failed` is a session the PUT just failed on beside
+        the reads, with the error: it takes the dead-session path at once."""
         sent = False
 
         def _do_put():
@@ -4223,64 +4339,87 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 body = prepared
             return await self.hass.async_add_executor_job(_do_put)
 
+        async def _recover(err: Exception) -> tuple[int, Any] | None:
+            """The dead-session path: close, reconnect and resend once."""
+            await self.hass.async_add_executor_job(self._close_session)
+            # The session is dead the moment it's closed, so any OBSERVE
+            # subscriptions on it are too -- downgrade here, before the
+            # retry, so a retry that also fails doesn't leave mode
+            # claiming "Push" on a session that no longer exists
+            # (issue #294; the poll path handles the same fact for its
+            # own reconnect the same way, unconditionally on close).
+            if self._observe.mode == MODE_OBSERVE:
+                self._observe.downgrade_to_poll()
+                self._resubscribe_due = True
+            if isinstance(err, OvenStartUnconfirmed):
+                raise HomeAssistantError(
+                    translation_domain=DOMAIN,
+                    translation_key="cook_start_unconfirmed",
+                    translation_placeholders={"error": str(err)},
+                ) from err
+            # Only a write that went out is ambiguous: one that failed
+            # before it was sent is retried like any other.
+            if not retry and sent:
+                self._log.warning("command failed for %s, not resent: %s", write_href, err)
+                raise HomeAssistantError(
+                    translation_domain=DOMAIN,
+                    translation_key="command_failed",
+                    translation_placeholders={"href": write_href, "error": str(err)},
+                ) from err
+            self._log.warning("command failed for %s, reconnecting: %s", write_href, err)
+            await asyncio.sleep(self._RECONNECT_PAUSE_S)
+            try:
+                result = await _attempt()
+            except _PrepareFailed as e2:
+                raise e2.error from None
+            except Exception as e2:
+                if isinstance(e2, OvenStartUnconfirmed):
+                    raise HomeAssistantError(
+                        translation_domain=DOMAIN,
+                        translation_key="cook_start_unconfirmed",
+                        translation_placeholders={"error": str(e2)},
+                    ) from e2
+                self._log.error("command failed for %s after reconnect: %s", write_href, e2)
+                raise HomeAssistantError(
+                    translation_domain=DOMAIN,
+                    translation_key="command_failed",
+                    translation_placeholders={"href": write_href, "error": str(e2)},
+                ) from e2
+            if on_retry is not None and result is not None:
+                on_retry()
+            return result
+
         # Mirrors the poll path's reconnect-and-retry (issue #294): a PUT
         # landing on a session Samsung's firmware closed between polls used
         # to be silently lost -- no retry, no user-facing error.
         async with self._session_lock:
-            try:
-                result = await _attempt()
-            except _PrepareFailed as e:
-                # A bug in the payload, not a dead session.
-                raise e.error from None
-            except Exception as e:
-                await self.hass.async_add_executor_job(self._close_session)
-                # The session is dead the moment it's closed, so any OBSERVE
-                # subscriptions on it are too -- downgrade here, before the
-                # retry, so a retry that also fails doesn't leave mode
-                # claiming "Push" on a session that no longer exists
-                # (issue #294; the poll path handles the same fact for its
-                # own reconnect the same way, unconditionally on close).
-                if self._observe.mode == MODE_OBSERVE:
-                    self._observe.downgrade_to_poll()
-                    self._resubscribe_due = True
-                if isinstance(e, OvenStartUnconfirmed):
-                    raise HomeAssistantError(
-                        translation_domain=DOMAIN,
-                        translation_key="cook_start_unconfirmed",
-                        translation_placeholders={"error": str(e)},
-                    ) from e
-                # Only a write that went out is ambiguous: one that failed
-                # before it was sent is retried like any other.
-                if not retry and sent:
-                    self._log.warning("command failed for %s, not resent: %s", write_href, e)
-                    raise HomeAssistantError(
-                        translation_domain=DOMAIN,
-                        translation_key="command_failed",
-                        translation_placeholders={"href": write_href, "error": str(e)},
-                    ) from e
-                self._log.warning("command failed for %s, reconnecting: %s", write_href, e)
-                await asyncio.sleep(self._RECONNECT_PAUSE_S)
+            if failed is not None and failed.session is self._session:
+                # The open session just failed this PUT beside the reads.
+                result = await _recover(failed.error)
+            else:
                 try:
                     result = await _attempt()
-                except _PrepareFailed as e2:
-                    raise e2.error from None
-                except Exception as e2:
-                    if isinstance(e2, OvenStartUnconfirmed):
-                        raise HomeAssistantError(
-                            translation_domain=DOMAIN,
-                            translation_key="cook_start_unconfirmed",
-                            translation_placeholders={"error": str(e2)},
-                        ) from e2
-                    self._log.error("command failed for %s after reconnect: %s", write_href, e2)
-                    raise HomeAssistantError(
-                        translation_domain=DOMAIN,
-                        translation_key="command_failed",
-                        translation_placeholders={"href": write_href, "error": str(e2)},
-                    ) from e2
-                if on_retry is not None and result is not None:
-                    on_retry()
+                except _PrepareFailed as e:
+                    # A bug in the payload, not a dead session.
+                    raise e.error from None
+                except Exception as e:
+                    result = await _recover(e)
         if result is None:
-            return False
+            return None
+        return _Sent(result, body)
+
+    async def _judge_answer(
+        self,
+        result: tuple[int, Any],
+        path_segs: list[str],
+        body: dict | list,
+        write_href: str,
+        *,
+        confirm_on_refusal: bool,
+        control_response: bool,
+    ) -> None:
+        """Check a PUT's answer: returns when taken, or refused but confirmed
+        by a live GET; otherwise raises command_refused."""
         code, response = result
         # An opted-in control may apply a write while replying 4.00 (#714).
         # A failed GET cannot overturn an explicit refusal.
@@ -4291,7 +4430,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             and await self._took_effect(path_segs, body, strict=True)
         ):
             self._log.debug("PUT %s refused, but confirmed by live GET", write_href)
-            return True
+            return
 
         if not _coap_accepted(code) or control_refused:
             # A refusal is the appliance's answer, not a dead session, so it
@@ -4301,7 +4440,6 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 translation_key="command_refused",
                 translation_placeholders={"href": write_href, "error": _refusal(code, response)},
             )
-        return True
 
     # ------------------------------------------------------------------
     # Resource availability (av.py's commands check it first).

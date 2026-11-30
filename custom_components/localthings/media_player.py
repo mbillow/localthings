@@ -899,4 +899,4 @@ class LocalThingsMediaPlayer(LocalThingsEntity, MediaPlayerEntity):
             ((now, playing),) = prepared_at
             self._position_updated_at = now
             self._last_position_evidence = (target_ms, playing)
-        return sent
+        return bool(sent)
