@@ -219,6 +219,9 @@
       },
       "station_water_leak": {
         "name": "Curenje vode iz stanice"
+      },
+      "uv_sterilization": {
+        "name": "UV sterilizacija"
       }
     },
     "button": {
@@ -2329,6 +2332,31 @@
       },
       "battery_health": {
         "name": "Stanje baterije"
+      },
+      "deodorization_filter_usage": {
+        "name": "Iskorišćenost filtera za dezodoraciju"
+      },
+      "deodorization_filter_status": {
+        "name": "Stanje filtera za dezodoraciju",
+        "state": {
+          "normal": "Normalno",
+          "wash": "Operite",
+          "replace": "Zamenite"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Iskorišćenost filtera za prašinu"
+      },
+      "dust_collector_filter_status": {
+        "name": "Stanje filtera za prašinu",
+        "state": {
+          "normal": "Normalno",
+          "wash": "Operite",
+          "replace": "Zamenite"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "Tip UV sterilizacije"
       }
     },
     "switch": {

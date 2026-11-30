@@ -219,6 +219,9 @@
       },
       "station_water_leak": {
         "name": "Протечка воды на станции"
+      },
+      "uv_sterilization": {
+        "name": "УФ-стерилизация"
       }
     },
     "button": {
@@ -2329,6 +2332,31 @@
       },
       "battery_health": {
         "name": "Состояние батареи"
+      },
+      "deodorization_filter_usage": {
+        "name": "Использование дезодорирующего фильтра"
+      },
+      "deodorization_filter_status": {
+        "name": "Состояние дезодорирующего фильтра",
+        "state": {
+          "normal": "Норма",
+          "wash": "Промыть",
+          "replace": "Заменить"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Использование пылесборного фильтра"
+      },
+      "dust_collector_filter_status": {
+        "name": "Состояние пылесборного фильтра",
+        "state": {
+          "normal": "Норма",
+          "wash": "Промыть",
+          "replace": "Заменить"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "Тип УФ-стерилизации"
       }
     },
     "switch": {

@@ -219,6 +219,9 @@
       },
       "station_water_leak": {
         "name": "스테이션 누수"
+      },
+      "uv_sterilization": {
+        "name": "UV 살균"
       }
     },
     "button": {
@@ -2329,6 +2332,31 @@
       },
       "battery_health": {
         "name": "배터리 상태"
+      },
+      "deodorization_filter_usage": {
+        "name": "탈취 필터 사용량"
+      },
+      "deodorization_filter_status": {
+        "name": "탈취 필터 상태",
+        "state": {
+          "normal": "정상",
+          "wash": "세척 필요",
+          "replace": "교체 필요"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "집진 필터 사용량"
+      },
+      "dust_collector_filter_status": {
+        "name": "집진 필터 상태",
+        "state": {
+          "normal": "정상",
+          "wash": "세척 필요",
+          "replace": "교체 필요"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "UV 살균 유형"
       }
     },
     "switch": {

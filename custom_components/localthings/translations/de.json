@@ -219,6 +219,9 @@
       },
       "station_water_leak": {
         "name": "Wasserleck an der Station"
+      },
+      "uv_sterilization": {
+        "name": "UV-Sterilisation"
       }
     },
     "button": {
@@ -2329,6 +2332,31 @@
       },
       "battery_health": {
         "name": "Akkuzustand"
+      },
+      "deodorization_filter_usage": {
+        "name": "Geruchsfilternutzung"
+      },
+      "deodorization_filter_status": {
+        "name": "Geruchsfilterstatus",
+        "state": {
+          "normal": "Normal",
+          "wash": "Waschen",
+          "replace": "Ersetzen"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Staubsammelfilternutzung"
+      },
+      "dust_collector_filter_status": {
+        "name": "Staubsammelfilterstatus",
+        "state": {
+          "normal": "Normal",
+          "wash": "Waschen",
+          "replace": "Ersetzen"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "UV-Sterilisationstyp"
       }
     },
     "switch": {

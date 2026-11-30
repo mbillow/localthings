@@ -685,6 +685,9 @@
       },
       "station_water_leak": {
         "name": "Fuga de agua en la base"
+      },
+      "uv_sterilization": {
+        "name": "Esterilización UV"
       }
     },
     "button": {
@@ -2795,6 +2798,31 @@
       },
       "battery_health": {
         "name": "Estado de la batería"
+      },
+      "deodorization_filter_usage": {
+        "name": "Uso del filtro desodorizante"
+      },
+      "deodorization_filter_status": {
+        "name": "Estado del filtro desodorizante",
+        "state": {
+          "normal": "Normal",
+          "wash": "Lavar",
+          "replace": "Reemplazar"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Uso del filtro colector de polvo"
+      },
+      "dust_collector_filter_status": {
+        "name": "Estado del filtro colector de polvo",
+        "state": {
+          "normal": "Normal",
+          "wash": "Lavar",
+          "replace": "Reemplazar"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "Tipo de esterilización UV"
       }
     },
     "switch": {

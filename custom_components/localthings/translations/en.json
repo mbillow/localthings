@@ -219,6 +219,9 @@
       },
       "station_water_leak": {
         "name": "Station water leak"
+      },
+      "uv_sterilization": {
+        "name": "UV sterilization"
       }
     },
     "button": {
@@ -2329,6 +2332,31 @@
       },
       "battery_health": {
         "name": "Battery health"
+      },
+      "deodorization_filter_usage": {
+        "name": "Deodorizing filter usage"
+      },
+      "deodorization_filter_status": {
+        "name": "Deodorizing filter status",
+        "state": {
+          "normal": "Normal",
+          "wash": "Wash",
+          "replace": "Replace"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Dust collector filter usage"
+      },
+      "dust_collector_filter_status": {
+        "name": "Dust collector filter status",
+        "state": {
+          "normal": "Normal",
+          "wash": "Wash",
+          "replace": "Replace"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "UV sterilization type"
       }
     },
     "switch": {

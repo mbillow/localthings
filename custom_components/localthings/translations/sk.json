@@ -219,6 +219,9 @@
       },
       "station_water_leak": {
         "name": "Únik vody zo stanice"
+      },
+      "uv_sterilization": {
+        "name": "UV sterilizácia"
       }
     },
     "button": {
@@ -2329,6 +2332,31 @@
       },
       "battery_health": {
         "name": "Stav batérie"
+      },
+      "deodorization_filter_usage": {
+        "name": "Využitie deodoračného filtra"
+      },
+      "deodorization_filter_status": {
+        "name": "Stav deodoračného filtra",
+        "state": {
+          "normal": "Normálny",
+          "wash": "Umyť",
+          "replace": "Vymeniť"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Využitie filtra na zachytávanie prachu"
+      },
+      "dust_collector_filter_status": {
+        "name": "Stav filtra na zachytávanie prachu",
+        "state": {
+          "normal": "Normálny",
+          "wash": "Umyť",
+          "replace": "Vymeniť"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "Typ UV sterilizácie"
       }
     },
     "switch": {

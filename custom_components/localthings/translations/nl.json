@@ -219,6 +219,9 @@
       },
       "station_water_leak": {
         "name": "Waterlek station"
+      },
+      "uv_sterilization": {
+        "name": "UV-sterilisatie"
       }
     },
     "button": {
@@ -2329,6 +2332,31 @@
       },
       "battery_health": {
         "name": "Batterijconditie"
+      },
+      "deodorization_filter_usage": {
+        "name": "Gebruik geurfilter"
+      },
+      "deodorization_filter_status": {
+        "name": "Status geurfilter",
+        "state": {
+          "normal": "Normaal",
+          "wash": "Reinigen",
+          "replace": "Vervangen"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Gebruik stofopvangfilter"
+      },
+      "dust_collector_filter_status": {
+        "name": "Status stofopvangfilter",
+        "state": {
+          "normal": "Normaal",
+          "wash": "Reinigen",
+          "replace": "Vervangen"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "Type UV-sterilisatie"
       }
     },
     "switch": {

@@ -219,6 +219,9 @@
       },
       "station_water_leak": {
         "name": "Wyciek wody ze stacji"
+      },
+      "uv_sterilization": {
+        "name": "Sterylizacja UV"
       }
     },
     "button": {
@@ -2329,6 +2332,31 @@
       },
       "battery_health": {
         "name": "Kondycja baterii"
+      },
+      "deodorization_filter_usage": {
+        "name": "Zużycie filtra dezodoryzującego"
+      },
+      "deodorization_filter_status": {
+        "name": "Stan filtra dezodoryzującego",
+        "state": {
+          "normal": "Normalny",
+          "wash": "Umyj",
+          "replace": "Wymień"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Zużycie filtra zbierającego kurz"
+      },
+      "dust_collector_filter_status": {
+        "name": "Stan filtra zbierającego kurz",
+        "state": {
+          "normal": "Normalny",
+          "wash": "Umyj",
+          "replace": "Wymień"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "Typ sterylizacji UV"
       }
     },
     "switch": {
