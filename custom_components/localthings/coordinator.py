@@ -6,6 +6,7 @@ import asyncio
 import contextlib
 import functools
 import logging
+import math
 import threading
 import time
 from collections.abc import Callable, Iterable, Mapping, Sequence
@@ -89,6 +90,7 @@ from .registry.capabilities.common import (
     remote_control_required_for_write,
 )
 from .registry.capabilities.laundry import cycle_options
+from .registry.capabilities.washer import ai_energy_renewal_due
 from .registry.discovery import BoundEntity
 from .registry.encode import from_json_safe, json_safe
 from .registry.entities import ClimateDesc, RemoteDesc
@@ -679,6 +681,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # Narrowed to this device's own climate hrefs once discovery has
         # run -- see _refresh_learnable_hrefs.
         self._learnable_hrefs: dict[str, frozenset[str] | None] = {}
+        self._ai_energy_renewed_at = -math.inf
         self._observe.set_on_applied(self._on_rep_applied)
         self._push_pending = False
         self._push_pending_lock = threading.Lock()
@@ -3666,6 +3669,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             await self._recover_dormant()
             await self._regrow()
             self._track_unconfirmed(resources)
+            self._maybe_renew_ai_energy()
         if came_up_on_snapshot:
             # Setup cleaned the registry against the snapshot; entities this
             # discovery added in place need the same pass against live data,
@@ -3699,6 +3703,33 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
 
         return flatten(self.bound, self.entity_resources())
+
+    # A failed renewal is retried on a later poll, but not on every one.
+    _AI_ENERGY_RETRY_S = 600.0
+
+    def _maybe_renew_ai_energy(self) -> None:
+        """Renew a washer's AI Energy Mode event before it lapses (#946).
+
+        Runs after the poll, as a background task, because the write takes the
+        session lock and asks for a refresh of its own."""
+        bound = next((b for b in self.bound if b.desc.key == "ai_energy_mode"), None)
+        if bound is None:
+            return
+        if time.monotonic() - self._ai_energy_renewed_at < self._AI_ENERGY_RETRY_S:
+            return
+        if not ai_energy_renewal_due(self.canonical_resources(bound.subdevice), dt_util.utcnow()):
+            return
+        self._ai_energy_renewed_at = time.monotonic()
+
+        async def _renew() -> None:
+            try:
+                await self.async_send_command(bound, "On")
+            except Exception as err:
+                self._log.warning("renewing AI Energy Mode failed: %s", err)
+
+        self._entry.async_create_background_task(
+            self.hass, _renew(), "localthings AI Energy Mode renewal"
+        )
 
     # ------------------------------------------------------------------
     # Command dispatch (called by entity platforms in Task 5)

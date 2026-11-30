@@ -222,6 +222,9 @@
       },
       "uv_sterilization": {
         "name": "УВ стерилизација"
+      },
+      "energy_saving_active": {
+        "name": "Уштеда енергије активна"
       }
     },
     "button": {
@@ -2674,6 +2677,9 @@
       },
       "robot_lighting": {
         "name": "Осветљење"
+      },
+      "ai_energy_mode": {
+        "name": "AI режим енергије"
       }
     },
     "time": {

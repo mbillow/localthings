@@ -1,5 +1,6 @@
 {
   "state_keys": [
+    "ai_energy_mode",
     "alarm_code",
     "bubble_soak",
     "buzzer_sound",
@@ -15,6 +16,7 @@
     "drum_clean_last_cleaned",
     "energy_kwh",
     "energy_saved_kwh",
+    "energy_saving_active",
     "finish_sound",
     "finish_time",
     "firmware_update",

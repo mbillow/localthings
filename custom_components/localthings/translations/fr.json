@@ -222,6 +222,9 @@
       },
       "uv_sterilization": {
         "name": "Stérilisation UV"
+      },
+      "energy_saving_active": {
+        "name": "Économie d'énergie active"
       }
     },
     "button": {
@@ -2674,6 +2677,9 @@
       },
       "robot_lighting": {
         "name": "Éclairage"
+      },
+      "ai_energy_mode": {
+        "name": "Mode Énergie IA"
       }
     },
     "time": {

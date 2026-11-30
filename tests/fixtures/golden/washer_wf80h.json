@@ -1,6 +1,7 @@
 {
   "state_keys": [
     "ai_energy_level",
+    "ai_energy_mode",
     "alarm_code",
     "auto_detergent",
     "auto_softener",
@@ -20,6 +21,7 @@
     "drum_light",
     "energy_kwh",
     "energy_saved_kwh",
+    "energy_saving_active",
     "finish_sound",
     "finish_time",
     "firmware_update",

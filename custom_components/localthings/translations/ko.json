@@ -222,6 +222,9 @@
       },
       "uv_sterilization": {
         "name": "UV 살균"
+      },
+      "energy_saving_active": {
+        "name": "에너지 절약 작동 중"
       }
     },
     "button": {
@@ -2674,6 +2677,9 @@
       },
       "robot_lighting": {
         "name": "조명"
+      },
+      "ai_energy_mode": {
+        "name": "AI 절약 모드"
       }
     },
     "time": {

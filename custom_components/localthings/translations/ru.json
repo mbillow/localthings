@@ -222,6 +222,9 @@
       },
       "uv_sterilization": {
         "name": "УФ-стерилизация"
+      },
+      "energy_saving_active": {
+        "name": "Энергосбережение активно"
       }
     },
     "button": {
@@ -2674,6 +2677,9 @@
       },
       "robot_lighting": {
         "name": "Подсветка"
+      },
+      "ai_energy_mode": {
+        "name": "Режим AI Energy"
       }
     },
     "time": {

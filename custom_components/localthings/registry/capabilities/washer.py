@@ -17,6 +17,7 @@ array.
 
 import math
 from dataclasses import replace
+from datetime import UTC, datetime, timedelta
 
 from ..capability import Capability
 from ..entities import BinarySensorDesc, SelectDesc, SensorDesc, SwitchDesc
@@ -680,6 +681,91 @@ def _washer_course_label(value, resources):
     return None
 
 
+# AI Energy Mode (#946, WW11BB534DAES3): the app turns it on with a DRLC
+# event on /drlc/vs/0, and the washer reports it back as SavingMode_On on
+# /course/vs/0. Writing SavingMode_On to the course is answered 2.04 and
+# ignored. A start stamped an hour in the past held on every try, the
+# current time not reliably. The event lasts the 1440 minutes written.
+HREF_DRLC = "/drlc/vs/0"
+_DRLC = "x.com.samsung.da."
+_DRLC_MINUTES = 1440
+# Renewed once less than this is left, so an event outlives a long HA outage.
+AI_ENERGY_RENEW_BEFORE = timedelta(hours=12)
+
+
+def _drlc_body(on: bool, now: datetime) -> dict:
+    if not on:
+        return {
+            _DRLC + "drlcLevel": "0",
+            _DRLC + "durationminutes": "0",
+            _DRLC + "start": "0000-00-00T00:00:00Z",
+            _DRLC + "override": "Off",
+        }
+    start = now.astimezone(UTC) - timedelta(hours=1)
+    return {
+        _DRLC + "drlcLevel": "2",
+        _DRLC + "durationminutes": str(_DRLC_MINUTES),
+        _DRLC + "start": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        _DRLC + "override": "Off",
+    }
+
+
+def _ai_energy_write(p, _rep, href=None):
+    if p not in ("On", "Off"):
+        return None
+    return ["drlc", "vs", "0"], _drlc_body(p == "On", datetime.now(UTC))
+
+
+def _ai_energy_exists(rep, resources):
+    return (
+        HREF_DRLC in resources
+        and option_value(rep.get("x.com.samsung.da.options"), "SavingMode") is not None
+    )
+
+
+def ai_energy_renewal_due(resources: dict, now: datetime) -> bool:
+    """Whether AI Energy Mode is on and its DRLC event ends within
+    AI_ENERGY_RENEW_BEFORE. Read from the device, so it holds across restarts;
+    an event with no readable start or duration is left alone."""
+    course = resources.get("/course/vs/0") or {}
+    if option_value(course.get("x.com.samsung.da.options"), "SavingMode") != "On":
+        return False
+    drlc = resources.get(HREF_DRLC) or {}
+    try:
+        start = datetime.strptime(drlc[_DRLC + "start"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+        minutes = int(drlc[_DRLC + "durationminutes"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    if minutes <= 0:
+        return False
+    return start + timedelta(minutes=minutes) - now < AI_ENERGY_RENEW_BEFORE
+
+
+AI_ENERGY_MODE = SwitchDesc(
+    key="ai_energy_mode",
+    icon="mdi:leaf",
+    entity_category="config",
+    exists_fn=_ai_energy_exists,
+    rep_fn=lambda rep: option_value(rep.get("x.com.samsung.da.options"), "SavingMode") == "On",
+    write_fn=_ai_energy_write,
+)
+
+# Whether the washer is saving energy right now: Off idle, On during a cycle
+# with AI Energy Mode applied (#946).
+DRLC = Capability(
+    href=HREF_DRLC,
+    poll_tier="cold",
+    entities=(
+        BinarySensorDesc(
+            key="energy_saving_active",
+            field=_DRLC + "realSaving",
+            icon="mdi:leaf",
+            value_fn=lambda v: str(v).lower() == "on",
+        ),
+    ),
+)
+
+
 WASHER_COURSE = Capability(
     href="/course/vs/0",
     # Warm so course and Extra Rinse changes receive Observe push updates.
@@ -748,6 +834,7 @@ WASHER_COURSE = Capability(
                 option_value(rep.get("x.com.samsung.da.options"), "WrinklePreventRunning") == "On"
             ),
         ),
+        AI_ENERGY_MODE,
         SelectDesc(
             key="detergent_quantity",
             icon="mdi:cup-water",
