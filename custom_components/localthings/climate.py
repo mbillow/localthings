@@ -819,11 +819,8 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
             return
         powered_on = False
         if not self._is_on():
-            # A board refuses a mode write while off (controlResponse
-            # "unavailable"), so power goes first -- and it powers on in its
-            # last mode. The mode write must follow at once, not after the
-            # confirming poll (10-20 s on a multi-split kit): off -> fan_only
-            # from a unit last in cool otherwise starts the outdoor unit.
+            # Power on without a refresh (a mode write is refused while off): the board powers
+            # on in its last mode, and waiting for the poll left an MIM-H04N kit in Cool 10-20 s.
             powered_on = await self.coordinator.async_send_command(
                 self._bound, ("power", True), refresh=False
             )
