@@ -681,7 +681,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # Narrowed to this device's own climate hrefs once discovery has
         # run -- see _refresh_learnable_hrefs.
         self._learnable_hrefs: dict[str, frozenset[str] | None] = {}
-        self._ai_energy_renewed_at = -math.inf
+        # When each subdevice's AI Energy Mode renewal was last tried.
+        self._ai_energy_renewed_at: dict[str, float] = {}
         self._observe.set_on_applied(self._on_rep_applied)
         self._push_pending = False
         self._push_pending_lock = threading.Lock()
@@ -1055,11 +1056,14 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if href == tvapps.CONTENT_HREF and (app := self._apps.observe(rep)):
             self._log.info("remembering app %s (%s) so it can be launched by name", *app)
             self.hass.add_job(self._persist_known_apps)
-        if href not in self._learnable_hrefs:
+        # Read once: _refresh_learnable_hrefs can swap the dict on the event
+        # loop while this runs on the applying thread.
+        learnable = self._learnable_hrefs
+        if href not in learnable:
             return
         if not self.learning_enabled:
             return
-        if new := self._learned.observe(href, rep, self._learnable_hrefs[href]):
+        if new := self._learned.observe(href, rep, learnable[href]):
             self._log.info(
                 "%s reported mode(s) it does not advertise as supported; "
                 "remembering %s so they stay selectable (issue #327)",
@@ -3712,24 +3716,26 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         Runs after the poll, as a background task, because the write takes the
         session lock and asks for a refresh of its own."""
-        bound = next((b for b in self.bound if b.desc.key == "ai_energy_mode"), None)
-        if bound is None:
-            return
-        if time.monotonic() - self._ai_energy_renewed_at < self._AI_ENERGY_RETRY_S:
-            return
-        if not ai_energy_renewal_due(self.canonical_resources(bound.subdevice), dt_util.utcnow()):
-            return
-        self._ai_energy_renewed_at = time.monotonic()
+        for bound in self.bound:
+            if bound.desc.key != "ai_energy_mode":
+                continue
+            key = bound.subdevice.key
+            last = self._ai_energy_renewed_at.get(key, -math.inf)
+            if time.monotonic() - last < self._AI_ENERGY_RETRY_S:
+                continue
+            resources = self.canonical_resources(bound.subdevice)
+            if not ai_energy_renewal_due(resources, dt_util.utcnow()):
+                continue
+            self._ai_energy_renewed_at[key] = time.monotonic()
+            self._entry.async_create_background_task(
+                self.hass, self._renew_ai_energy(bound), "localthings AI Energy Mode renewal"
+            )
 
-        async def _renew() -> None:
-            try:
-                await self.async_send_command(bound, "On")
-            except Exception as err:
-                self._log.warning("renewing AI Energy Mode failed: %s", err)
-
-        self._entry.async_create_background_task(
-            self.hass, _renew(), "localthings AI Energy Mode renewal"
-        )
+    async def _renew_ai_energy(self, bound: BoundEntity) -> None:
+        try:
+            await self.async_send_command(bound, "On")
+        except Exception as err:
+            self._log.warning("renewing AI Energy Mode failed: %s", err)
 
     # ------------------------------------------------------------------
     # Command dispatch (called by entity platforms in Task 5)

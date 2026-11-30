@@ -16,6 +16,8 @@ from tests.test_subdevice_discovery import _coordinator, _discover
 COURSE = "/course/vs/0"
 DRLC = "/drlc/vs/0"
 NOW = datetime(2026, 11, 30, 12, 0, tzinfo=UTC)
+# Reports SavingMode and /drlc/vs/0, and no /energy/ailevel/vs/0.
+FIXTURE = "washer_ww5000c_cloud"
 
 
 def _with(resources, saving: str, drlc: dict | None = None) -> dict:
@@ -36,16 +38,36 @@ def _state(resources):
 
 
 def test_the_switch_reads_the_course_saving_mode_token():
-    resources = _load_device("washer")
+    resources = _load_device(FIXTURE)
     assert _state(resources)["ai_energy_mode"] is False
     assert _state(_with(resources, "On"))["ai_energy_mode"] is True
 
 
 def test_real_saving_is_its_own_sensor():
-    resources = _load_device("washer")
+    resources = _load_device(FIXTURE)
     assert _state(resources)["energy_saving_active"] is False
     on = {**resources, DRLC: {**resources[DRLC], "x.com.samsung.da.realSaving": "On"}}
     assert _state(on)["energy_saving_active"] is True
+
+
+def test_a_board_with_an_ai_level_resource_keeps_only_that_control():
+    """/energy/ailevel/vs/0's switch is confirmed on washers (#40); the DRLC
+    one would be a second, unconfirmed control for the same thing."""
+    resources = _load_device("washer")
+    assert "/energy/ailevel/vs/0" in resources
+    state = _state(_with(resources, "On"))
+    assert "ai_energy_mode" not in state
+    assert "ai_energy_level" in state
+    lapsing = {
+        "x.com.samsung.da.start": "2026-11-29T00:00:00Z",
+        "x.com.samsung.da.durationminutes": "1440",
+    }
+    assert not washer.ai_energy_renewal_due(_with(resources, "On", lapsing), NOW)
+
+
+def test_the_switch_writes_without_smart_control():
+    """#946: the DRLC write held with Smart Control off."""
+    assert washer.AI_ENERGY_MODE.needs_remote_control is False
 
 
 def test_turning_on_writes_a_day_long_event_started_an_hour_ago():
@@ -67,7 +89,7 @@ def test_turning_on_writes_a_day_long_event_started_an_hour_ago():
 
 
 def test_renewal_is_due_only_while_on_and_within_twelve_hours_of_the_end():
-    resources = _load_device("washer")
+    resources = _load_device(FIXTURE)
 
     def event(hours_ago: float) -> dict:
         return {
@@ -86,7 +108,7 @@ def test_renewal_is_due_only_while_on_and_within_twelve_hours_of_the_end():
 
 async def test_the_coordinator_renews_a_lapsing_event_once(hass: HomeAssistant, monkeypatch):
     coordinator = _coordinator(hass)
-    await _discover(coordinator, "washer")
+    await _discover(coordinator, FIXTURE)
     start = (datetime.now(UTC) - timedelta(hours=13)).strftime("%Y-%m-%dT%H:%M:%SZ")
     resources = _with(
         coordinator.canonical_resources(washer_main(coordinator)),

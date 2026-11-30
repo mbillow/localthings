@@ -1,7 +1,6 @@
 {
   "state_keys": [
     "ai_energy_level",
-    "ai_energy_mode",
     "alarm_code",
     "auto_detergent",
     "auto_softener",

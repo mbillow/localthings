@@ -716,9 +716,15 @@ def _ai_energy_write(p, _rep, href=None):
     return ["drlc", "vs", "0"], _drlc_body(p == "On", datetime.now(UTC))
 
 
+def _drlc_controls_ai_energy(resources) -> bool:
+    """A board with /energy/ailevel/vs/0 already has a confirmed AI energy
+    control (#40), so the DRLC one stands down there."""
+    return HREF_DRLC in resources and "/energy/ailevel/vs/0" not in resources
+
+
 def _ai_energy_exists(rep, resources):
     return (
-        HREF_DRLC in resources
+        _drlc_controls_ai_energy(resources)
         and option_value(rep.get("x.com.samsung.da.options"), "SavingMode") is not None
     )
 
@@ -727,6 +733,8 @@ def ai_energy_renewal_due(resources: dict, now: datetime) -> bool:
     """Whether AI Energy Mode is on and its DRLC event ends within
     AI_ENERGY_RENEW_BEFORE. Read from the device, so it holds across restarts;
     an event with no readable start or duration is left alone."""
+    if not _drlc_controls_ai_energy(resources):
+        return False
     course = resources.get("/course/vs/0") or {}
     if option_value(course.get("x.com.samsung.da.options"), "SavingMode") != "On":
         return False
@@ -748,6 +756,8 @@ AI_ENERGY_MODE = SwitchDesc(
     exists_fn=_ai_energy_exists,
     rep_fn=lambda rep: option_value(rep.get("x.com.samsung.da.options"), "SavingMode") == "On",
     write_fn=_ai_energy_write,
+    # Confirmed with Smart Control off and in standby (#946).
+    needs_remote_control=False,
 )
 
 # Whether the washer is saving energy right now: Off idle, On during a cycle
