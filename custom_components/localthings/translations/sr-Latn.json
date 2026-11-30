@@ -2874,6 +2874,14 @@
         "data": {
           "device_token": "Token uređaja (ostavite prazno da biste zatražili novi)"
         }
+      },
+      "non_appliance_stack": {
+        "title": "Na ovoj adresi nije pronađen aparat",
+        "description": "{host} je odgovorio, ali samo pomoćnom OCF uslugom, a ne uslugom samog aparata. Samsung aparati pokreću ovu pomoćnu uslugu uporedo sa sopstvenom, a neki u stanju spavanja ili pripravnosti ostavljaju da odgovara samo ona. LocalThings je tražio sopstvenu uslugu aparata i nije je pronašao. To obično znači jedno od sledećeg:\n\n- **Aparat spava ili je u stanju pripravnosti.** Probudite ga: uključite televizor ili saundbar, ili dodirnite ekran ili kontrolnu tablu aparata. Zatim pokušajte ponovo u roku od minuta.\n- **Home Assistant ne vidi saobraćaj otkrivanja aparata.** Mora biti na istom subnet-u i VLAN-u. Home Assistant kontejner na Docker bridge mreži se ne računa: koristite mrežu hosta ili macvlan mrežu.\n\nUnapred deljeni ključ ovde neće pomoći. Pomoćna usluga odbija sve akreditive, pa podešavanje mora prvo da dođe do sopstvene usluge aparata.",
+        "menu_options": {
+          "retry_probe": "Pokušaj ponovo",
+          "user": "Unesi drugu adresu"
+        }
       }
     },
     "error": {
@@ -2882,7 +2890,7 @@
       "no_dtls_server": "Portovi u lokalnom API opsegu su dostupni na toj adresi, ali ništa tamo nije odgovorilo na DTLS rukovanje (handshake). Proverite da li IP adresa pripada uređaju, a ne nekom drugom uređaju na vašoj mreži.",
       "exec_memory_denied": "Home Assistant nema dozvolu da pravi izvršnu memoriju koja je DTLS biblioteci potrebna za povratne pozive, pa rukovanje nije moglo ni da počne. Ovo je podešavanje na hostu Home Assistant-a, a ne problem sa uređajem. Na instalaciji sa systemd-om postavite MemoryDenyWriteExecute=no (ili uklonite taj red) u servisnoj jedinici Home Assistant-a i ponovo ga pokrenite. Isto može da izazove SELinux podešavanje deny_execmem ili ojačana jezgra. Tačna greška je u Home Assistant logu.",
       "appliance_no_dtls": "Ta adresa jeste Samsung uređaj — identifikovao se kao {model} preko nešifrovanog kanala za otkrivanje i oglasio svoj bezbedni port kao {port} — ali nikada nije završio DTLS rukovanje na njemu. Adresa nije problem. Proverite da li je na panelu uređaja isključeno daljinsko upravljanje (Remote Control) ili slična postavka, i pogledajte dnevnik (log) Home Assistant-a za tačan uzrok neuspeha.",
-      "non_appliance_stack": "Nešto na toj IP adresi je odgovorilo, ali se identifikovalo kao OCF usluga koja nije kućni aparat. Neki Samsung uređaji pokreću takvu uslugu uporedo sa sopstvenom, a LocalThings može pronaći aparat iza nje samo kada je Home Assistant na istom mrežnom segmentu. Stavite Home Assistant i uređaj na isti subnet i VLAN, pa pokušajte ponovo.",
+      "non_appliance_stack": "Nešto na toj IP adresi je odgovorilo, ali samo pomoćna OCF usluga, a ne usluga samog aparata. Ako aparat spava ili je u stanju pripravnosti, probudite ga i pokušajte ponovo. U suprotnom, Home Assistant mora biti na istom subnet-u i VLAN-u kao aparat, a ne na Docker bridge mreži.",
       "multiple_appliances": "Više od jednog Samsung uređaja odgovara na toj IP adresi, a LocalThings još uvek ne može da izabere između njih. Molimo vas da to prijavite na LocalThings sistemu za praćenje grešaka i priložite dnevnik (log) Home Assistant-a.",
       "handshake_timeout": "Uređaj je odgovorio na svom lokalnom API portu, ali nikada nije završio DTLS rukovanje, čak ni nakon ponovnog pokušaja. Pokušajte ponovo. Ako i dalje ne uspeva, ponovno pokretanje (restart) uređaja će očistiti veze koje još uvek drži; dnevnik (log) Home Assistant-a sadrži tačan uzrok neuspeha.",
       "cert_rejected": "Uređaj je odbio sertifikat. CA sertifikat i ključ najverovatnije nisu AC14K_M CA kojem ovaj uređaj veruje, ili nisu upareni. Dnevnik (log) Home Assistant-a beleži tačno upozorenje koje je uređaj poslao.",

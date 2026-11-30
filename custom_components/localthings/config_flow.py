@@ -1237,6 +1237,11 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 # carrier at all and wants a pre-shared key (#435).
                 _LOGGER.debug("%s rejected the automatic certificate", self._host)
                 return await self.async_step_credential()
+            except NonApplianceStack as exc:
+                # Not the credential menu: the typeless stack refuses every
+                # credential, and its doxm describes itself, not the appliance.
+                _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
+                return await self.async_step_non_appliance_stack()
             except HandshakeTimeout as exc:
                 # Not every PSK appliance refuses the leaf the way a Family Hub
                 # does: some DA_WM_TP1_21 units (oxms [65282] only) just stop
@@ -1435,6 +1440,22 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             step_id="credential_timeout",
             menu_options=["retry_probe", "psk_owner", "psk_peer", "fallback_ca"],
             description_placeholders=self._psk_placeholders(),
+        )
+
+    async def async_step_non_appliance_stack(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Only a typeless OCF stack answered, with no appliance found behind it.
+
+        The same helper stack runs beside an AC's, a soundbar's and a Family
+        Hub's own (#520, #902), and is all a sleeping Family Hub leaves
+        answering (#213), so waking the appliance and retrying is the first
+        thing to try (#903).
+        """
+        return self.async_show_menu(
+            step_id="non_appliance_stack",
+            menu_options=["retry_probe", "user"],
+            description_placeholders={"host": self._host},
         )
 
     async def async_step_retry_probe(

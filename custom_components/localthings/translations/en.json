@@ -2874,6 +2874,14 @@
         "data": {
           "device_token": "Device token (leave empty to request one)"
         }
+      },
+      "non_appliance_stack": {
+        "title": "Appliance not found behind this address",
+        "description": "{host} answered, but only with a helper OCF service, not the appliance's own. Samsung appliances run this helper alongside their own service, and some leave only the helper answering while they're asleep or in standby. LocalThings looked for the appliance's own service and didn't find it. That usually means one of these:\n\n- **The appliance is asleep or in standby.** Wake it: turn a TV or soundbar on, or touch the appliance's screen or control panel. Then try again within a minute.\n- **Home Assistant can't see the appliance's discovery traffic.** It has to be on the same subnet and VLAN. A Home Assistant container on a Docker bridge network doesn't count: use host networking or a macvlan network.\n\nA pre-shared key won't help here. The helper refuses every credential, so setup has to reach the appliance's own service first.",
+        "menu_options": {
+          "retry_probe": "Try again",
+          "user": "Enter a different address"
+        }
       }
     },
     "error": {
@@ -2882,7 +2890,7 @@
       "no_dtls_server": "Ports in the local API range are reachable at that address, but nothing there answered a DTLS handshake. Check that the IP address belongs to the appliance and not another device on your network.",
       "exec_memory_denied": "Home Assistant isn't allowed to create executable memory, which the DTLS library needs for its callbacks, so no handshake could even start. This is a setting on the Home Assistant host, not a problem with the appliance. On a systemd install, set MemoryDenyWriteExecute=no (or remove the line) in the Home Assistant service unit and restart it. SELinux's deny_execmem setting and hardened kernels can cause the same. The Home Assistant log has the exact error.",
       "appliance_no_dtls": "That address is a Samsung appliance — it identified itself as {model} over the unencrypted discovery channel and advertised its secure port as {port} — but it never completed a DTLS handshake there. The address is not the problem. Check whether the appliance has Remote Control or a similar setting switched off at its panel, and see the Home Assistant log for the exact failure.",
-      "non_appliance_stack": "Something at that IP address answered, but it identified itself as an OCF service that isn't an appliance. Some Samsung appliances run one alongside their own, and LocalThings can only find the appliance behind it when Home Assistant is on the same network segment. Put Home Assistant and the appliance on the same subnet and VLAN, then try again.",
+      "non_appliance_stack": "Something at that IP address answered, but only with a helper OCF service, not the appliance's own. If the appliance is asleep or in standby, wake it and try again. Otherwise, Home Assistant has to be on the same subnet and VLAN as the appliance, and not on a Docker bridge network.",
       "multiple_appliances": "More than one Samsung appliance answers at that IP address, and LocalThings can't yet choose between them. Please report it on the LocalThings issue tracker and include the Home Assistant log.",
       "handshake_timeout": "The appliance answered on its local API port but never finished the DTLS handshake, even after a retry. Try again. If it keeps failing, restarting the appliance clears the connections it is still holding; the Home Assistant log has the exact failure.",
       "cert_rejected": "The appliance rejected the certificate. The CA certificate and key are most likely not the AC14K_M CA this appliance trusts, or they don't pair. The Home Assistant log records the exact alert the appliance sent.",

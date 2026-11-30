@@ -2874,6 +2874,14 @@
         "data": {
           "device_token": "Apparaattoken (leeg laten om er een aan te vragen)"
         }
+      },
+      "non_appliance_stack": {
+        "title": "Geen apparaat gevonden achter dit adres",
+        "description": "{host} antwoordde, maar alleen met een OCF-hulpdienst, niet met de eigen dienst van het apparaat. Samsung-apparaten draaien deze hulpdienst naast hun eigen dienst, en sommige laten in slaapstand of stand-by alleen de hulpdienst antwoorden. LocalThings heeft naar de eigen dienst van het apparaat gezocht en die niet gevonden. Meestal betekent dat een van deze dingen:\n\n- **Het apparaat staat in slaapstand of stand-by.** Wek het: zet de tv of soundbar aan, of raak het scherm of bedieningspaneel van het apparaat aan. Probeer het daarna binnen een minuut opnieuw.\n- **Home Assistant ziet het detectieverkeer van het apparaat niet.** Het moet in hetzelfde subnet en VLAN zitten. Een Home Assistant-container op een Docker-bridgenetwerk telt niet: gebruik hostnetwerk of een macvlan-netwerk.\n\nEen pre-shared key helpt hier niet. De hulpdienst weigert elke inloggegevens, dus de installatie moet eerst de eigen dienst van het apparaat bereiken.",
+        "menu_options": {
+          "retry_probe": "Opnieuw proberen",
+          "user": "Ander adres invoeren"
+        }
       }
     },
     "error": {
@@ -2882,7 +2890,7 @@
       "no_dtls_server": "De poorten in het bereik van de lokale API zijn bereikbaar op dat adres, maar niets daar beantwoordde een DTLS-handshake. Controleer of het IP-adres bij het apparaat hoort en niet bij een ander apparaat in je netwerk.",
       "exec_memory_denied": "Home Assistant mag geen uitvoerbaar geheugen aanmaken, dat de DTLS-bibliotheek nodig heeft voor haar callbacks, dus er kon zelfs geen handshake beginnen. Dit is een instelling op de Home Assistant-host, geen probleem met het apparaat. Zet bij een systemd-installatie MemoryDenyWriteExecute=no in de service-unit van Home Assistant (of verwijder de regel) en herstart de dienst. De SELinux-instelling deny_execmem en geharde kernels kunnen hetzelfde veroorzaken. Het Home Assistant-logboek bevat de exacte fout.",
       "appliance_no_dtls": "Dat adres is van een Samsung-apparaat — het heeft zich via het onversleutelde ontdekkingskanaal geïdentificeerd als {model} en {port} als zijn beveiligde poort opgegeven — maar daar is nooit een DTLS-handshake voltooid. Het adres is niet het probleem. Controleer of Afstandsbediening of een vergelijkbare instelling op het bedieningspaneel van het apparaat is uitgeschakeld, en bekijk het Home Assistant-logboek voor de exacte fout.",
-      "non_appliance_stack": "Er antwoordde iets op dat IP-adres, maar het meldde zich als een OCF-dienst die geen apparaat is. Sommige Samsung-apparaten draaien er een naast hun eigen dienst, en LocalThings vindt het apparaat daarachter alleen als Home Assistant in hetzelfde netwerksegment zit. Zet Home Assistant en het apparaat in hetzelfde subnet en VLAN en probeer het opnieuw.",
+      "non_appliance_stack": "Er antwoordde iets op dat IP-adres, maar alleen een OCF-hulpdienst, niet de eigen dienst van het apparaat. Staat het apparaat in slaapstand of stand-by, wek het dan en probeer het opnieuw. Anders moet Home Assistant in hetzelfde subnet en VLAN als het apparaat zitten, en niet op een Docker-bridgenetwerk.",
       "multiple_appliances": "Op dat IP-adres antwoordt meer dan één Samsung-apparaat, en LocalThings kan nog niet tussen ze kiezen. Meld het in de issuetracker van LocalThings en voeg het Home Assistant-logboek toe.",
       "handshake_timeout": "Het apparaat antwoordde op zijn lokale API-poort, maar voltooide de DTLS-handshake ook na een nieuwe poging niet. Probeer het opnieuw. Blijft het mislukken, dan maakt een herstart van het apparaat de verbindingen vrij die het nog vasthoudt; de exacte fout staat in het Home Assistant-logboek.",
       "cert_rejected": "Het apparaat heeft het certificaat geweigerd. Het CA-certificaat en de sleutel zijn waarschijnlijk niet van de AC14K_M-CA die dit apparaat vertrouwt, of ze horen niet bij elkaar. Het Home Assistant-logboek bevat de precieze alert die het apparaat stuurde.",
