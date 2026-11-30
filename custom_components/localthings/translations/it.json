@@ -2401,9 +2401,6 @@
       "bubble_soak": {
         "name": "Smacchia tutto+"
       },
-      "quick_drive": {
-        "name": "QuickDrive"
-      },
       "buzz_lock": {
         "name": "Blocco cicalino"
       },
@@ -2499,6 +2496,9 @@
       },
       "pre_wash": {
         "name": "Prelavaggio"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Congelamento rapido"

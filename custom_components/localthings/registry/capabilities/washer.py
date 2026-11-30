@@ -27,6 +27,7 @@ from .laundry import (
     OPTION_KIND_SPIN,
     OPTION_KIND_WATER_TEMPERATURE,
     QUICK_DRIVE,
+    _is_hex,
     bool_option_exists,
     bool_option_light,
     course_narrowed_options,
@@ -450,12 +451,6 @@ def _level_write(prefix):
 def _dosing_low(prefix):
     return lambda rep: (
         option_value(rep.get("x.com.samsung.da.options"), prefix) not in (None, "Off")
-    )
-
-
-def _is_hex(value):
-    return (
-        isinstance(value, str) and bool(value) and all(c in "0123456789abcdefABCDEF" for c in value)
     )
 
 

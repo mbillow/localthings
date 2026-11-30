@@ -2491,6 +2491,9 @@
       "pre_wash": {
         "name": "Vorwäsche"
       },
+      "quick_drive": {
+        "name": "QuickDrive"
+      },
       "rapid_freezing": {
         "name": "Schnellgefrieren"
       },
@@ -2538,9 +2541,6 @@
       },
       "bubble_soak": {
         "name": "Blasen-Einweichen"
-      },
-      "quick_drive": {
-        "name": "QuickDrive"
       },
       "station_light": {
         "name": "Stationslicht"

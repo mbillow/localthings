@@ -2401,9 +2401,6 @@
       "bubble_soak": {
         "name": "Натапање мехурићима (EcoBubble)"
       },
-      "quick_drive": {
-        "name": "QuickDrive"
-      },
       "buzz_lock": {
         "name": "Закључавање зујалице"
       },
@@ -2499,6 +2496,9 @@
       },
       "pre_wash": {
         "name": "Претпрање"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Брзо замрзавање"

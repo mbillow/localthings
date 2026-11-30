@@ -1,19 +1,17 @@
 """QuickDrive contracts shared by washers and dryers."""
 
-import json
-from copy import deepcopy
-from pathlib import Path
-
 import pytest
 
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import resolve
 from custom_components.localthings.registry.capabilities import dryer, washer
 from custom_components.localthings.registry.discovery import discover
+from tests.conftest import _load_device
 
-_CAPTURE = json.loads(
-    (Path(__file__).parent / "fixtures/laundry_quick_drive.json").read_text(encoding="utf-8")
-)
+_DEVICE_FIXTURES = {
+    "washer": "washer_ww11db7b94geu4",
+    "dryer": "dryer_dv90db7845geu4",
+}
 _OPTIONS = "x.com.samsung.da.options"
 _TABLE = "x.com.samsung.da.supportedOptions"
 _HREF = "/course/vs/0"
@@ -24,7 +22,7 @@ def appliance(request):
     family = request.param
     cap = washer.WASHER_COURSE if family == "washer" else dryer.DRYER_COURSE
     desc = next(entity for entity in cap.entities if entity.key == "quick_drive")
-    return family, desc, {_HREF: deepcopy(_CAPTURE[family])}
+    return family, desc, _load_device(_DEVICE_FIXTURES[family])
 
 
 def _on_course(resources, code):
@@ -41,6 +39,7 @@ def test_discovery_exposes_reported_quick_drive_only(appliance):
     assert reg is not None
     bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
     assert flatten(bound, resources)["quick_drive"] is False
+    assert sum(entity.desc.key == "quick_drive" for entity in bound) == 1
 
     resources[_HREF][_OPTIONS] = [
         token for token in resources[_HREF][_OPTIONS] if not token.startswith("QuickDrive_")

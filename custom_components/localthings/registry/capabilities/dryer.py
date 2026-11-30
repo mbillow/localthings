@@ -225,7 +225,6 @@ DRYER_COURSE = Capability(
         # which offer them from the same tokens.
         _enable_option_switch("stay_connect", "mdi:wifi-lock", "SeamlessControl"),
         LAUNDRY_OUT_TIME,
-        QUICK_DRIVE,
         # Reports the active post-cycle tumble, distinct from the
         # wrinkle_prevent switch on /washer/vs/0 that arms it.
         BinarySensorDesc(

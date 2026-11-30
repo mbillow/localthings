@@ -2401,9 +2401,6 @@
       "bubble_soak": {
         "name": "Trempage bulles"
       },
-      "quick_drive": {
-        "name": "QuickDrive"
-      },
       "buzz_lock": {
         "name": "Verrouillage du signal sonore"
       },
@@ -2499,6 +2496,9 @@
       },
       "pre_wash": {
         "name": "Prélavage"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Congélation rapide"

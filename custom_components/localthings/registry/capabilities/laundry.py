@@ -1012,6 +1012,12 @@ def bool_option_switch(
     )
 
 
+def _is_hex(value):
+    return (
+        isinstance(value, str) and bool(value) and all(c in "0123456789abcdefABCDEF" for c in value)
+    )
+
+
 # Availability bytes follow supportedOptions record order, not editCourseList
 # (#511). Extra Rinse and QuickDrive only use a well-formed supportedOptions
 # table; unknown availability leaves the decision to the appliance.
@@ -1025,13 +1031,6 @@ def course_option_switch(
     needs_remote_control=True,
 ):
     """Build a course-dependent toggle from the device's option tokens and bitmap."""
-
-    def _is_hex(value):
-        return (
-            isinstance(value, str)
-            and bool(value)
-            and all(c in "0123456789abcdefABCDEF" for c in value)
-        )
 
     def _supported_options_table(course_rep):
         """The supportedOptions hex table, or None when it is missing or
@@ -1101,8 +1100,8 @@ def course_option_switch(
     )
 
 
-# WW11DB7B94GEU4 and DV90DB7845GEU4 held both QuickDrive writes with Smart
-# Control off; only the changed token was sent, and neither cycle was started.
+# Smart-Control-off QuickDrive On/Off writes are confirmed only on
+# WW11DB7B94GEU4 and DV90DB7845GEU4; other token-reporting boards are unverified.
 QUICK_DRIVE = course_option_switch(
     "quick_drive",
     "mdi:fast-forward",

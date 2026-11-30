@@ -2401,9 +2401,6 @@
       "bubble_soak": {
         "name": "Namaczanie w pianie"
       },
-      "quick_drive": {
-        "name": "QuickDrive"
-      },
       "buzz_lock": {
         "name": "Blokada brzęczyka"
       },
@@ -2499,6 +2496,9 @@
       },
       "pre_wash": {
         "name": "Pranie wstępne"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Szybkie mrożenie"

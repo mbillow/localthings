@@ -2401,9 +2401,6 @@
       "bubble_soak": {
         "name": "Bubble soak"
       },
-      "quick_drive": {
-        "name": "QuickDrive"
-      },
       "buzz_lock": {
         "name": "Buzzer lock"
       },
@@ -2499,6 +2496,9 @@
       },
       "pre_wash": {
         "name": "Pre-wash"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Rapid freezing"
@@ -3033,7 +3033,7 @@
       "message": "Bubble Soak isn't available on the selected cycle."
     },
     "quick_drive_unavailable_for_cycle": {
-      "message": "QuickDrive is not available for the selected cycle."
+      "message": "QuickDrive isn't available on the selected cycle."
     },
     "pre_wash_unavailable_for_cycle": {
       "message": "Pre-wash isn't available on the selected cycle."

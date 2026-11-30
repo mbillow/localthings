@@ -2870,9 +2870,6 @@
       "bubble_soak": {
         "name": "Baño de burbujas"
       },
-      "quick_drive": {
-        "name": "QuickDrive"
-      },
       "buzz_lock": {
         "name": "Bloqueo del zumbador"
       },
@@ -2968,6 +2965,9 @@
       },
       "pre_wash": {
         "name": "Prelavado"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Congelación rápida"
