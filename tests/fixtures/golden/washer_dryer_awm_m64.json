@@ -1,5 +1,6 @@
 {
   "state_keys": [
+    "ai_energy_mode",
     "alarm_code",
     "alarm_in_mute",
     "auto_detergent",
@@ -24,6 +25,7 @@
     "dry_time",
     "energy_kwh",
     "energy_saved_kwh",
+    "energy_saving_active",
     "extra_rinse",
     "finish_time",
     "firmware_update",

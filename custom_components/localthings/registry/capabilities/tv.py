@@ -175,14 +175,21 @@ COVERAGE: list[Capability] = [
     # and the TV reports no power. Bind common.ENERGY_METER if one ever does.
     Capability(href="/sec/tv/qsymphony"),
     Capability(href="/energy/consumption/vs/0"),
-    # Utility demand response, unsupported locally like /drlc/vs/0 (#895).
+    # Utility demand response, unsupported locally like /drlc/vs/0 (#895),
+    # and its static energy-saving flags (QN85D and Q7F, #948).
     Capability(href="/energy/demandResponseLoadControl/vs/0"),
+    Capability(href="/capability/custom.energyType/main/0"),
+    # Art Mode's switch, reported by non-Frame TVs too (QN85D, Q60D, #948).
+    # Shaped like /sec/tv/switch/ambient, but no write is confirmed yet.
+    Capability(href="/sec/tv/switch/art"),
     # Ambient mode, lighting automations and the built-in SmartThings hub.
     Capability(href="/sec/tv/ambient/info"),
     Capability(href="/sec/tv/automation/light/control"),
     Capability(href="/sec/tv/light/control"),
     Capability(href="/sec/tv/iotHub"),
     Capability(href="/childdevices/lifecycle"),
+    # A weather card the SmartThings app pushes; only an empty id seen (QN9D, #945).
+    Capability(href="/capability/weatherContents/main/0"),
     # The current app's thumbnail, a base64 PNG.
     Capability(href="/sec/tv/contentinfo/thumbnail"),
     # Cloud, provider and update plumbing.

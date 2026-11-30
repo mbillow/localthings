@@ -36,7 +36,6 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
-from homeassistant.helpers.typing import UNDEFINED, UndefinedType
 from smartthings_local.errors import PeerInitiatedHandshakeError
 from smartthings_local.protocol.auth import AuthenticationProvider, PskAuth
 
@@ -99,7 +98,7 @@ from .credentials import (
     normalize_psk_key,
     psk_credentials,
 )
-from .devices import find_entry_device
+from .devices import device_info_get, find_entry_device
 from .learned import persist as learned_persist
 from .learned import stored as learned_stored
 from .legacy_http_token import (
@@ -1238,6 +1237,11 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 # carrier at all and wants a pre-shared key (#435).
                 _LOGGER.debug("%s rejected the automatic certificate", self._host)
                 return await self.async_step_credential()
+            except NonApplianceStack as exc:
+                # Not the credential menu: the typeless stack refuses every
+                # credential, and its doxm describes itself, not the appliance.
+                _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
+                return await self.async_step_non_appliance_stack()
             except HandshakeTimeout as exc:
                 # Not every PSK appliance refuses the leaf the way a Family Hub
                 # does: some DA_WM_TP1_21 units (oxms [65282] only) just stop
@@ -1436,6 +1440,22 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             step_id="credential_timeout",
             menu_options=["retry_probe", "psk_owner", "psk_peer", "fallback_ca"],
             description_placeholders=self._psk_placeholders(),
+        )
+
+    async def async_step_non_appliance_stack(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Only a typeless OCF stack answered, with no appliance found behind it.
+
+        The same helper stack runs beside an AC's, a soundbar's and a Family
+        Hub's own (#520, #902), and is all a sleeping Family Hub leaves
+        answering (#213), so waking the appliance and retrying is the first
+        thing to try (#903).
+        """
+        return self.async_show_menu(
+            step_id="non_appliance_stack",
+            menu_options=["retry_probe", "user"],
+            description_placeholders={"host": self._host},
         )
 
     async def async_step_retry_probe(
@@ -1697,16 +1717,17 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         entry: config_entries.ConfigEntry,
         *,
         data_updates: dict[str, Any],
-        title: str | UndefinedType = UNDEFINED,
+        title: str | None = None,
         drop: tuple[str, ...] = (),
     ) -> ConfigFlowResult:
         """async_update_reload_and_abort without its reload, which Core
         2026.12 stops making for an entry with an update listener (issue
         #647); ours refreshes cloud courses on an options change. `drop`
-        names keys to remove from the entry."""
+        names keys to remove from the entry. A `title` of None keeps the
+        entry's own."""
         data = {k: v for k, v in entry.data.items() if k not in drop}
         self.hass.config_entries.async_update_entry(
-            entry, title=title, data={**data, **data_updates}
+            entry, title=entry.title if title is None else title, data={**data, **data_updates}
         )
         self.hass.config_entries.async_schedule_reload(entry.entry_id)
         if self.source == config_entries.SOURCE_RECONFIGURE:
@@ -1961,7 +1982,7 @@ def _identity_matches(entry: config_entries.ConfigEntry, info: dict, host: str) 
     return stored_serial is None or (_host_keyed(entry) and probed_key == host)
 
 
-def _followed_title(entry: config_entries.ConfigEntry, host: str) -> str | UndefinedType:
+def _followed_title(entry: config_entries.ConfigEntry, host: str) -> str:
     """The entry title with the address it names brought up to date.
 
     Titles are minted as "<device> (<host>)" but are also where a rename
@@ -1970,7 +1991,7 @@ def _followed_title(entry: config_entries.ConfigEntry, host: str) -> str | Undef
     """
     suffix = f" ({entry.data.get(CONF_HOST)})"
     if not entry.title.endswith(suffix):
-        return UNDEFINED
+        return entry.title
     return f"{entry.title[: -len(suffix)]} ({host})"
 
 
@@ -2644,7 +2665,9 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
             # coord.last_resources, and MAIN.to_actual is identity, so
             # this preserves the panel's existing behavior byte for byte.
             dev = find_entry_device(
-                self.hass, self.config_entry.entry_id, coord.device_info["identifiers"]
+                self.hass,
+                self.config_entry.entry_id,
+                device_info_get(coord.device_info, "identifiers"),
             )
             if dev is None:
                 return self.async_abort(reason="not_loaded")

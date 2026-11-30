@@ -219,6 +219,12 @@
       },
       "station_water_leak": {
         "name": "Perdita d'acqua della base"
+      },
+      "uv_sterilization": {
+        "name": "Sterilizzazione UV"
+      },
+      "energy_saving_active": {
+        "name": "Risparmio energetico attivo"
       }
     },
     "button": {
@@ -372,6 +378,9 @@
       },
       "oven_setpoint": {
         "name": "Valore impostato"
+      },
+      "food_probe_target": {
+        "name": "Target sonda"
       },
       "paired_hood_shutoff_timer": {
         "name": "Timer di spegnimento cappa abbinata"
@@ -1547,6 +1556,12 @@
           "intensive": "Intensiva",
           "light": "Leggera"
         }
+      },
+      "vertical_angle": {
+        "name": "Angolo verticale delle alette"
+      },
+      "horizontal_angle": {
+        "name": "Angolo orizzontale delle alette"
       }
     },
     "sensor": {
@@ -2329,6 +2344,31 @@
       },
       "battery_health": {
         "name": "Stato della batteria"
+      },
+      "deodorization_filter_usage": {
+        "name": "Utilizzo filtro deodorante"
+      },
+      "deodorization_filter_status": {
+        "name": "Stato filtro deodorante",
+        "state": {
+          "normal": "Normale",
+          "wash": "Lavare",
+          "replace": "Sostituire"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Utilizzo filtro raccoglipolvere"
+      },
+      "dust_collector_filter_status": {
+        "name": "Stato filtro raccoglipolvere",
+        "state": {
+          "normal": "Normale",
+          "wash": "Lavare",
+          "replace": "Sostituire"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "Tipo di sterilizzazione UV"
       }
     },
     "switch": {
@@ -2643,6 +2683,9 @@
       },
       "robot_lighting": {
         "name": "Illuminazione"
+      },
+      "ai_energy_mode": {
+        "name": "Modalità Energia IA"
       }
     },
     "time": {
@@ -2843,6 +2886,14 @@
         "data": {
           "device_token": "Token del dispositivo (lascia vuoto per richiederne uno)"
         }
+      },
+      "non_appliance_stack": {
+        "title": "Nessun elettrodomestico trovato a questo indirizzo",
+        "description": "{host} ha risposto, ma solo con un servizio OCF ausiliario, non con quello dell'elettrodomestico. Gli elettrodomestici Samsung eseguono questo servizio ausiliario accanto al proprio, e alcuni lasciano rispondere solo lui mentre sono in sospensione o in standby. LocalThings ha cercato il servizio dell'elettrodomestico senza trovarlo. Di solito significa una di queste cose:\n\n- **L'elettrodomestico è in sospensione o in standby.** Riattivalo: accendi il televisore o la soundbar, oppure tocca lo schermo o il pannello di controllo. Poi riprova entro un minuto.\n- **Home Assistant non vede il traffico di rilevamento dell'elettrodomestico.** Deve trovarsi nella stessa sottorete e VLAN. Un container di Home Assistant su una rete bridge di Docker non va bene: usa la rete dell'host o una rete macvlan.\n\nUna chiave pre-condivisa qui non serve. Il servizio ausiliario rifiuta qualsiasi credenziale, quindi la configurazione deve prima raggiungere il servizio dell'elettrodomestico.",
+        "menu_options": {
+          "retry_probe": "Riprova",
+          "user": "Inserisci un altro indirizzo"
+        }
       }
     },
     "error": {
@@ -2851,7 +2902,7 @@
       "no_dtls_server": "Le porte dell'intervallo dell'API locale sono raggiungibili a quell'indirizzo, ma nulla ha risposto a un handshake DTLS. Verifica che l'indirizzo IP appartenga all'apparecchio e non a un altro dispositivo della rete.",
       "exec_memory_denied": "Home Assistant non ha il permesso di creare memoria eseguibile, che la libreria DTLS richiede per le sue callback, quindi nessun handshake è potuto nemmeno iniziare. È un'impostazione dell'host di Home Assistant, non un problema dell'elettrodomestico. Su un'installazione con systemd, imposta MemoryDenyWriteExecute=no (o rimuovi la riga) nell'unità di servizio di Home Assistant e riavvialo. L'impostazione deny_execmem di SELinux e i kernel rafforzati possono causare lo stesso effetto. Il log di Home Assistant riporta l'errore esatto.",
       "appliance_no_dtls": "Quell'indirizzo è un apparecchio Samsung: si è identificato come {model} sul canale discovery non cifrato e ha dichiarato {port} come sua porta sicura, ma non ha mai completato un handshake DTLS su di essa. L'indirizzo non è il problema. Verifica che il Controllo remoto o un'impostazione simile non sia disattivata sul pannello dell'apparecchio, e consulta il log di Home Assistant per l'errore esatto.",
-      "non_appliance_stack": "Qualcosa ha risposto a quell'indirizzo IP, ma si è identificato come un servizio OCF che non è un elettrodomestico. Alcuni elettrodomestici Samsung ne eseguono uno accanto al proprio, e LocalThings trova l'elettrodomestico dietro di esso solo quando Home Assistant è nello stesso segmento di rete. Metti Home Assistant e l'elettrodomestico nella stessa sottorete e VLAN, poi riprova.",
+      "non_appliance_stack": "Qualcosa ha risposto a quell'indirizzo IP, ma solo un servizio OCF ausiliario, non quello dell'elettrodomestico. Se è in sospensione o in standby, riattivalo e riprova. Altrimenti, Home Assistant deve trovarsi nella stessa sottorete e VLAN dell'elettrodomestico e non su una rete bridge di Docker.",
       "multiple_appliances": "A quell'indirizzo IP risponde più di un elettrodomestico Samsung e LocalThings non sa ancora scegliere tra loro. Segnalalo nel tracker delle issue di LocalThings e allega il log di Home Assistant.",
       "handshake_timeout": "L'elettrodomestico ha risposto sulla sua porta dell'API locale ma non ha completato l'handshake DTLS, nemmeno dopo un nuovo tentativo. Riprova. Se continua a non riuscire, riavviare l'apparecchio libera le connessioni che sta ancora mantenendo; il log di Home Assistant riporta l'errore esatto.",
       "cert_rejected": "L'apparecchio ha rifiutato il certificato. Con ogni probabilità il certificato e la chiave della CA non sono quelli della CA AC14K_M di cui questo apparecchio si fida, oppure non corrispondono tra loro. Il log di Home Assistant riporta l'alert esatto inviato dall'apparecchio.",
@@ -3175,6 +3226,21 @@
     },
     "notify_message_empty": {
       "message": "Il messaggio della notifica è vuoto."
+    },
+    "audio_notification_unsupported": {
+      "message": "Questo dispositivo non può riprodurre notifiche audio."
+    },
+    "audio_notification_media_type": {
+      "message": "La soundbar riproduce l'audio come notifica (music, url o un tipo audio/*), non {media_type}."
+    },
+    "audio_notification_invalid_url": {
+      "message": "{url} non è un link http(s) a un file audio."
+    },
+    "audio_notification_conversion_failed": {
+      "message": "Impossibile convertire l'audio per la soundbar: {error}"
+    },
+    "audio_notification_no_url": {
+      "message": "Home Assistant non ha un URL locale da cui la soundbar possa scaricare l'audio. Imposta l'URL della rete locale in Impostazioni > Sistema > Rete."
     },
     "settings_unsupported": {
       "message": "Questo dispositivo non ha un menu delle impostazioni TV controllabile."

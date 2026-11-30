@@ -6,6 +6,7 @@ import asyncio
 import contextlib
 import functools
 import logging
+import math
 import threading
 import time
 from collections.abc import Callable, Iterable, Mapping, Sequence
@@ -70,7 +71,7 @@ from .credentials import (
     check_device_binding,
     requires_authenticated_device_id,
 )
-from .devices import set_via_device
+from .devices import device_info_get, device_info_set, device_info_with, set_via_device
 from .learned import LEARNABLE, LearnedModes, persist
 from .observe import GRACE_PERIOD_S, MODE_OBSERVE, MODE_POLL, ObserveManager
 from .playback import PlaybackController
@@ -89,6 +90,7 @@ from .registry.capabilities.common import (
     remote_control_required_for_write,
 )
 from .registry.capabilities.laundry import cycle_options
+from .registry.capabilities.washer import ai_energy_renewal_due
 from .registry.discovery import BoundEntity
 from .registry.encode import from_json_safe, json_safe
 from .registry.entities import ClimateDesc, RemoteDesc
@@ -678,7 +680,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._held_cooks: dict[Subdevice, cook.HeldCook] = {}
         # Narrowed to this device's own climate hrefs once discovery has
         # run -- see _refresh_learnable_hrefs.
-        self._learnable_hrefs: set[str] = set()
+        self._learnable_hrefs: dict[str, frozenset[str] | None] = {}
+        # When each subdevice's AI Energy Mode renewal was last tried.
+        self._ai_energy_renewed_at: dict[str, float] = {}
         self._observe.set_on_applied(self._on_rep_applied)
         self._push_pending = False
         self._push_pending_lock = threading.Lock()
@@ -1022,10 +1026,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         persist a code for a resource that family will never offer.
         """
         self._learnable_hrefs = {
-            bound.subdevice.to_actual(href)
+            bound.subdevice.to_actual(href): only
             for bound in self.bound
             if isinstance(bound.desc, ClimateDesc)
-            for href in LEARNABLE
+            for href, only in LEARNABLE.items()
         }
 
     def _on_rep_applied(self, href: str, rep: dict, source: str) -> None:
@@ -1052,11 +1056,14 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if href == tvapps.CONTENT_HREF and (app := self._apps.observe(rep)):
             self._log.info("remembering app %s (%s) so it can be launched by name", *app)
             self.hass.add_job(self._persist_known_apps)
-        if href not in self._learnable_hrefs:
+        # Read once: _refresh_learnable_hrefs can swap the dict on the event
+        # loop while this runs on the applying thread.
+        learnable = self._learnable_hrefs
+        if href not in learnable:
             return
         if not self.learning_enabled:
             return
-        if new := self._learned.observe(href, rep):
+        if new := self._learned.observe(href, rep, learnable[href]):
             self._log.info(
                 "%s reported mode(s) it does not advertise as supported; "
                 "remembering %s so they stay selectable (issue #327)",
@@ -1281,7 +1288,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 severity=ir.IssueSeverity.WARNING,
                 translation_key="cloud_courses_undiscovered",
                 translation_placeholders={
-                    "device_name": self.device_info.get("name") or "This appliance",
+                    "device_name": device_info_get(self.device_info, "name") or "This appliance",
                     "pending": str(len(pending)),
                     "total": str(len(slots)),
                 },
@@ -1305,13 +1312,13 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         answered yet. `serial_number` is set from it when it is a real one,
         but is informational only, not an identifier.
         """
-        base_name = self.device_info.get("name") or "Samsung Appliance"
+        base_name = device_info_get(self.device_info, "name") or "Samsung Appliance"
         if subdevice.kind == "main":
             if label := _main_cavity_label(
                 self.device_type_name,
                 (self.discovery_canonical(child) for child in self.subdevices),
             ):
-                return {**self.device_info, "name": f"{base_name} {label}"}
+                return device_info_with(self.device_info, name=f"{base_name} {label}")
             return self.device_info
         resources = self.canonical_resources(subdevice)
         info = resources.get("/information/vs/0", {})
@@ -1347,13 +1354,13 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         info = DeviceInfo(
             identifiers={self.subdevice_identifier(subdevice.key)},
             name=f"{base_name} {label}",
-            manufacturer=self.device_info.get("manufacturer") or "Samsung",
+            manufacturer=device_info_get(self.device_info, "manufacturer") or "Samsung",
             model=model or None,
         )
         if serial:
             # As on the main card: a placeholder isn't shown, and a key left
             # out keeps what the registry has.
-            info["serial_number"] = serial
+            device_info_set(info, "serial_number", serial)
         set_via_device(self.hass, self._entry.entry_id, info, (DOMAIN, self.device_key))
         return info
 
@@ -2766,7 +2773,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._update_coverage_gap_issue(
                 self.device_type_name is None,
                 unbound,
-                self.device_info.get("name") or "This appliance",
+                device_info_get(self.device_info, "name") or "This appliance",
             )
         if grown or any(added.values()):
             self._log.info(
@@ -3175,9 +3182,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # registry's value, where None would clear it. The polled serial,
             # not `serial`, which can be the host fallback.
             if serial_number := display_serial(info.get("x.com.samsung.da.serialNum")):
-                self.device_info["serial_number"] = serial_number
+                device_info_set(self.device_info, "serial_number", serial_number)
             if firmware := resolve_firmware(ident, resources):
-                self.device_info["sw_version"] = firmware
+                device_info_set(self.device_info, "sw_version", firmware)
         # A snapshot replay passes None: it never reached the device, so
         # writing a key here would freeze a pre-v4 entry's legacy key in as
         # if a poll had confirmed it, and the real UUID would later look
@@ -3666,6 +3673,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             await self._recover_dormant()
             await self._regrow()
             self._track_unconfirmed(resources)
+            self._maybe_renew_ai_energy()
         if came_up_on_snapshot:
             # Setup cleaned the registry against the snapshot; entities this
             # discovery added in place need the same pass against live data,
@@ -3699,6 +3707,35 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
 
         return flatten(self.bound, self.entity_resources())
+
+    # A failed renewal is retried on a later poll, but not on every one.
+    _AI_ENERGY_RETRY_S = 600.0
+
+    def _maybe_renew_ai_energy(self) -> None:
+        """Renew a washer's AI Energy Mode event before it lapses (#946).
+
+        Runs after the poll, as a background task, because the write takes the
+        session lock and asks for a refresh of its own."""
+        for bound in self.bound:
+            if bound.desc.key != "ai_energy_mode":
+                continue
+            key = bound.subdevice.key
+            last = self._ai_energy_renewed_at.get(key, -math.inf)
+            if time.monotonic() - last < self._AI_ENERGY_RETRY_S:
+                continue
+            resources = self.canonical_resources(bound.subdevice)
+            if not ai_energy_renewal_due(resources, dt_util.utcnow()):
+                continue
+            self._ai_energy_renewed_at[key] = time.monotonic()
+            self._entry.async_create_background_task(
+                self.hass, self._renew_ai_energy(bound), "localthings AI Energy Mode renewal"
+            )
+
+    async def _renew_ai_energy(self, bound: BoundEntity) -> None:
+        try:
+            await self.async_send_command(bound, "On")
+        except Exception as err:
+            self._log.warning("renewing AI Energy Mode failed: %s", err)
 
     # ------------------------------------------------------------------
     # Command dispatch (called by entity platforms in Task 5)
@@ -4145,6 +4182,19 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._rehydrate_resources is not None and href in self._rehydrate_resources:
             return True
         return href in self._advertised_hrefs()
+
+    def has_resource_type(self, href: str, resource_type: str) -> bool:
+        """True when `href` reports `resource_type` in its rt, in its last
+        read or in its /oic/res link."""
+        rt = self.resource(href).get("rt")
+        if isinstance(rt, list) and resource_type in rt:
+            return True
+        return any(
+            link.get("href") == href
+            and isinstance(link.get("rt"), list)
+            and resource_type in link["rt"]
+            for link in _iter_oic_res_hrefs(self._oic_res())
+        )
 
     # ------------------------------------------------------------------
     # Oven and microwave cook start (issue #473). See cook.py.

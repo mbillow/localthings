@@ -11,17 +11,47 @@ PARTICULATE_UNIT and `new_unit_class`.
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Iterable
 from typing import Any, cast
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import typing as ha_typing
 from homeassistant.helpers.device_registry import DeviceInfo
 
 # Set through a plain mapping either way: whichever key this core wants, the
 # other one is absent from its DeviceInfo TypedDict, so a static assignment
 # could only ever type-check against one HA generation.
 _HAS_VIA_DEVICE_ID = "via_device_id" in DeviceInfo.__annotations__
+
+# HA 2026.12 made DeviceInfo a dataclass whose unset fields hold the
+# `Undefined` sentinel, and deprecated its dict-style access, breaking in
+# 2027.12 (#928). Older cores have a TypedDict and no `Undefined`.
+_UNSET = getattr(ha_typing, "Undefined", object())
+
+
+def device_info_get(info: DeviceInfo, key: str, default: Any = None) -> Any:
+    """A DeviceInfo field, or `default` when it is unset."""
+    if not dataclasses.is_dataclass(info):
+        return cast("dict[str, Any]", info).get(key, default)
+    value = getattr(info, key, _UNSET)
+    return default if value is _UNSET else value
+
+
+def device_info_set(info: DeviceInfo, key: str, value: Any) -> None:
+    """Set a DeviceInfo field in place."""
+    if dataclasses.is_dataclass(info):
+        setattr(info, key, value)
+    else:
+        cast("dict[str, Any]", info)[key] = value
+
+
+def device_info_with(info: DeviceInfo, **changes: Any) -> DeviceInfo:
+    """A copy of `info` with `changes` applied."""
+    if dataclasses.is_dataclass(info):
+        return cast("DeviceInfo", dataclasses.replace(cast("Any", info), **changes))
+    return cast("DeviceInfo", {**info, **changes})
 
 
 def find_entry_device(
@@ -58,7 +88,7 @@ def set_via_device(
     entity added under this device picks the link up once the parent exists.
     """
     if not _HAS_VIA_DEVICE_ID:
-        cast("dict[str, Any]", info)["via_device"] = parent
+        device_info_set(info, "via_device", parent)
         return
     if (device := find_entry_device(hass, entry_id, (parent,))) is not None:
-        cast("dict[str, Any]", info)["via_device_id"] = device.id
+        device_info_set(info, "via_device_id", device.id)

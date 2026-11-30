@@ -6,7 +6,7 @@ surface as a standalone oven) and adds the cooktop-specific capabilities
 for the burner half.
 """
 
-from ..capabilities import common, dishwasher, ignored, oven
+from ..capabilities import common, cooktop, dishwasher, ignored, oven
 from ..capabilities import range as range_caps
 from ..capability import Capability
 from ._base import DeviceRegistry, _build
@@ -42,6 +42,8 @@ REGISTRY = DeviceRegistry(
             range_caps.COOKTOP_SPEC,
             range_caps.COOKTOP_SAFETY,
             range_caps.COOKTOP_MONITORING,
+            # A Dacor DOP30T940DS's Bluetooth hood link (#947), as on a cooktop.
+            cooktop.PAIRED_HOOD_STATUS,
             range_caps.DAWIT_OVEN_STATUS,
             range_caps.DAWIT_OVEN_SETTINGS,
         ]

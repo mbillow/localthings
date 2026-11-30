@@ -17,7 +17,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.typing import ConfigType
 
-from . import camera_dash
+from . import audio_notify, camera_dash
 from .cleanup import async_delete_removed_issues, async_notify_removed, async_reconcile_entities
 from .const import CONF_DEVICE_TYPE, CONF_HOST, CONF_PORT, CONF_SERIAL, DOMAIN, PLATFORMS
 from .coordinator import (
@@ -27,6 +27,7 @@ from .coordinator import (
     mode_spec_store,
     snapshot_store,
 )
+from .devices import device_info_get
 from .entity import async_load_instance_names
 from .registry.identity import resolve_serial
 from .rekey import rekey_entry
@@ -412,9 +413,9 @@ async def async_remove_config_entry_device(
     coordinator: LocalThingsCoordinator | None = hass.data.get(DOMAIN, {}).get(entry.entry_id)
     if coordinator is None:
         return True  # entry not loaded -- nothing claims this device
-    live = set(coordinator.device_info.get("identifiers") or set())
+    live = set(device_info_get(coordinator.device_info, "identifiers") or set())
     for subdevice in coordinator.subdevices:
-        live |= set(coordinator.device_info_for(subdevice).get("identifiers") or set())
+        live |= set(device_info_get(coordinator.device_info_for(subdevice), "identifiers") or set())
     return not (device.identifiers & live)
 
 
@@ -437,4 +438,6 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     if unloaded:
         coordinator: LocalThingsCoordinator = hass.data[DOMAIN].pop(entry.entry_id)
         await coordinator.async_close()
+        if not hass.data[DOMAIN]:
+            audio_notify.async_clear(hass)
     return unloaded

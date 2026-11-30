@@ -2095,8 +2095,40 @@ _AC_IGNORED = [
 COVERAGE = [
     Capability(href=h, poll_tier="warm")
     for h in CLIMATE_CONSUMED_HREFS
-    if h not in (HREF_TEMP_CURRENT, HREF_TEMPS_VS)
+    if h not in (HREF_TEMP_CURRENT, HREF_TEMPS_VS, HREF_WIND_OSCILLATION)
 ] + [Capability(href=h) for h in _AC_IGNORED]
+
+
+# A TP1X_DA-AC-RAC-01011's fixed vane positions (#929): each axis reports an
+# angle step and the steps it supports, which the SmartThings app sets while
+# that axis is fixed. The write fixes the axis with the angle, as the app only
+# offers one while fixed; unconfirmed on hardware.
+def _angle_write(axis):
+    def _write(p, rep, href=None):
+        if p not in (rep.get(f"supported{axis.title()}Angle") or ()):
+            return None
+        return ["wind", "oscillation", "vs", "0"], {axis: "Fix", f"{axis}Angle": p}
+
+    return _write
+
+
+WIND_OSCILLATION = Capability(
+    href=HREF_WIND_OSCILLATION,
+    poll_tier="warm",
+    entities=tuple(
+        SelectDesc(
+            key=f"{axis}_angle",
+            field=f"{axis}Angle",
+            icon="mdi:arrow-oscillating-off",
+            options_field=f"supported{axis.title()}Angle",
+            exists_fn=lambda rep, resources, axis=axis: bool(
+                rep.get(f"supported{axis.title()}Angle")
+            ),
+            write_fn=_angle_write(axis),
+        )
+        for axis in ("vertical", "horizontal")
+    ),
+)
 
 
 # A 4-way cassette's per-side vanes (#704, TP1X_DA-AC-SAC-01001): one field
