@@ -550,7 +550,7 @@ async def test_a_write_waits_for_one_sub_polled_href_not_the_whole_pass(
     await asyncio.gather(subpolls, queued)
 
     assert order[:2] == ["/a/vs/0", "write"]
-    assert order.count("/c/vs/0") == 9
+    assert order.count("/c/vs/0") == 9  # a hot href is read in each of the nine slots
 
 
 def test_poll_subdevice_seed_flat_mode_polls_each_href_individually(
