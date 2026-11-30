@@ -15,6 +15,7 @@
     "energy_kwh",
     "energy_saved_kwh",
     "firmware_update",
+    "horizontal_angle",
     "humidity",
     "mute_once",
     "odor_controller_active",
@@ -24,6 +25,7 @@
     "selfcheck_error",
     "selfcheck_result",
     "selfcheck_status",
-    "tropical_night_mode"
+    "tropical_night_mode",
+    "vertical_angle"
   ]
 }

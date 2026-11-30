@@ -37,13 +37,14 @@ REGISTRY = DeviceRegistry(
     name="washer",
     capabilities=_build(
         [
-            *ignored.IGNORED,
+            *ignored.without(washer.HREF_DRLC),
             *common.UNIVERSAL,
             *common.POWER,
             *_SOUND,
             *_IGNORED_HERE,
             washer.WASHER_SETTINGS,
             washer.WASHER_COURSE,
+            washer.DRLC,
             laundry.BUZZER_SOUND,
             laundry.JOB_BEGINNING_STATUS,
             common.WATER_METER,

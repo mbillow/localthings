@@ -219,6 +219,12 @@
       },
       "station_water_leak": {
         "name": "Vazamento de água na base"
+      },
+      "uv_sterilization": {
+        "name": "Esterilização UV"
+      },
+      "energy_saving_active": {
+        "name": "Economia de energia ativa"
       }
     },
     "button": {
@@ -1550,6 +1556,12 @@
           "intensive": "Intensiva",
           "light": "Leve"
         }
+      },
+      "vertical_angle": {
+        "name": "Ângulo vertical das aletas"
+      },
+      "horizontal_angle": {
+        "name": "Ângulo horizontal das aletas"
       }
     },
     "sensor": {
@@ -2332,6 +2344,31 @@
       },
       "battery_health": {
         "name": "Saúde da bateria"
+      },
+      "deodorization_filter_usage": {
+        "name": "Uso do filtro desodorizante"
+      },
+      "deodorization_filter_status": {
+        "name": "Estado do filtro desodorizante",
+        "state": {
+          "normal": "Normal",
+          "wash": "Lavar",
+          "replace": "Substituir"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Uso do filtro coletor de poeira"
+      },
+      "dust_collector_filter_status": {
+        "name": "Estado do filtro coletor de poeira",
+        "state": {
+          "normal": "Normal",
+          "wash": "Lavar",
+          "replace": "Substituir"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "Tipo de esterilização UV"
       }
     },
     "switch": {
@@ -2643,6 +2680,9 @@
       },
       "robot_lighting": {
         "name": "Iluminação"
+      },
+      "ai_energy_mode": {
+        "name": "Modo de Energia IA"
       }
     },
     "time": {
@@ -2843,6 +2883,14 @@
         "data": {
           "device_token": "Token do dispositivo (deixe vazio para solicitar um)"
         }
+      },
+      "non_appliance_stack": {
+        "title": "Nenhum aparelho encontrado neste endereço",
+        "description": "{host} respondeu, mas apenas com um serviço OCF auxiliar, não com o do próprio aparelho. Os aparelhos Samsung executam esse serviço auxiliar junto ao seu, e alguns deixam só ele responder enquanto estão em repouso ou em espera. O LocalThings procurou o serviço do próprio aparelho e não o encontrou. Normalmente isso significa uma destas situações:\n\n- **O aparelho está em repouso ou em espera.** Desperte-o: ligue a TV ou a soundbar, ou toque na tela ou no painel de controle do aparelho. Depois tente novamente em até um minuto.\n- **O Home Assistant não vê o tráfego de descoberta do aparelho.** Ele precisa estar na mesma sub-rede e VLAN. Um contêiner do Home Assistant em uma rede bridge do Docker não serve: use a rede do host ou uma rede macvlan.\n\nUma chave pré-compartilhada não vai ajudar aqui. O serviço auxiliar recusa qualquer credencial, então a configuração precisa alcançar primeiro o serviço do próprio aparelho.",
+        "menu_options": {
+          "retry_probe": "Tentar novamente",
+          "user": "Digitar outro endereço"
+        }
       }
     },
     "error": {
@@ -2851,7 +2899,7 @@
       "no_dtls_server": "Há portas da faixa da API local acessíveis nesse endereço, mas nenhuma respondeu à negociação DTLS. Verifique se o endereço IP pertence ao aparelho e não a outro dispositivo da sua rede.",
       "exec_memory_denied": "O Home Assistant não tem permissão para criar memória executável, que a biblioteca DTLS precisa para seus callbacks, então nenhum handshake pôde sequer começar. É uma configuração do host do Home Assistant, não um problema do aparelho. Em uma instalação com systemd, defina MemoryDenyWriteExecute=no (ou remova a linha) na unidade de serviço do Home Assistant e reinicie-o. A configuração deny_execmem do SELinux e kernels reforçados podem causar o mesmo. O log do Home Assistant tem o erro exato.",
       "appliance_no_dtls": "Esse endereço pertence a um aparelho Samsung — ele se identificou como {model} pelo canal de descoberta não criptografado e anunciou a porta segura {port} — mas nunca concluiu a negociação DTLS nela. O problema não é o endereço. Verifique se o controle remoto ou uma configuração semelhante está desativada no painel do aparelho e consulte o log do Home Assistant para saber a falha exata.",
-      "non_appliance_stack": "Algo nesse endereço IP respondeu, mas se identificou como um serviço OCF que não é um eletrodoméstico. Alguns aparelhos Samsung executam um serviço assim junto ao seu próprio, e o LocalThings só consegue encontrar o aparelho por trás dele quando o Home Assistant está no mesmo segmento de rede. Coloque o Home Assistant e o aparelho na mesma sub-rede e VLAN e tente novamente.",
+      "non_appliance_stack": "Algo nesse endereço IP respondeu, mas apenas um serviço OCF auxiliar, não o do próprio aparelho. Se o aparelho estiver em repouso ou em espera, desperte-o e tente novamente. Caso contrário, o Home Assistant precisa estar na mesma sub-rede e VLAN que o aparelho, e não em uma rede bridge do Docker.",
       "multiple_appliances": "Mais de um aparelho Samsung responde nesse endereço IP, e o LocalThings ainda não consegue escolher entre eles. Relate o problema no rastreador de issues do LocalThings e inclua o log do Home Assistant.",
       "handshake_timeout": "O aparelho respondeu na porta da API local, mas não concluiu a negociação DTLS, mesmo após uma nova tentativa. Tente novamente. Se a falha persistir, reiniciar o aparelho libera as conexões que ele ainda mantém; o log do Home Assistant contém a falha exata.",
       "cert_rejected": "O aparelho rejeitou o certificado. Provavelmente o certificado e a chave da autoridade certificadora não pertencem à AC14K_M na qual este aparelho confia, ou não correspondem entre si. O log do Home Assistant registra o alerta exato enviado pelo aparelho.",

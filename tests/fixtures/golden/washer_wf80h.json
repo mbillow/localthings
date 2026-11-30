@@ -20,6 +20,7 @@
     "drum_light",
     "energy_kwh",
     "energy_saved_kwh",
+    "energy_saving_active",
     "finish_sound",
     "finish_time",
     "firmware_update",

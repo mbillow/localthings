@@ -219,6 +219,12 @@
       },
       "station_water_leak": {
         "name": "Únik vody ze stanice"
+      },
+      "uv_sterilization": {
+        "name": "UV sterilizace"
+      },
+      "energy_saving_active": {
+        "name": "Úspora energie aktivní"
       }
     },
     "button": {
@@ -1550,6 +1556,12 @@
           "intensive": "Intenzivní",
           "light": "Lehký"
         }
+      },
+      "vertical_angle": {
+        "name": "Svislý úhel lamel"
+      },
+      "horizontal_angle": {
+        "name": "Vodorovný úhel lamel"
       }
     },
     "sensor": {
@@ -2332,6 +2344,31 @@
       },
       "battery_health": {
         "name": "Stav baterie"
+      },
+      "deodorization_filter_usage": {
+        "name": "Využití deodoračního filtru"
+      },
+      "deodorization_filter_status": {
+        "name": "Stav deodoračního filtru",
+        "state": {
+          "normal": "Normální",
+          "wash": "Umýt",
+          "replace": "Vyměnit"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Využití filtru na zachytávání prachu"
+      },
+      "dust_collector_filter_status": {
+        "name": "Stav filtru na zachytávání prachu",
+        "state": {
+          "normal": "Normální",
+          "wash": "Umýt",
+          "replace": "Vyměnit"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "Typ UV sterilizace"
       }
     },
     "switch": {
@@ -2643,6 +2680,9 @@
       },
       "robot_lighting": {
         "name": "Osvětlení"
+      },
+      "ai_energy_mode": {
+        "name": "Režim AI Energy"
       }
     },
     "time": {
@@ -2843,6 +2883,14 @@
         "data": {
           "device_token": "Token zařízení (nechte prázdné a vyžádá se nový)"
         }
+      },
+      "non_appliance_stack": {
+        "title": "Na této adrese nebyl nalezen žádný spotřebič",
+        "description": "{host} odpověděl, ale jen pomocnou službou OCF, ne službou samotného spotřebiče. Spotřebiče Samsung provozují tuto pomocnou službu vedle své vlastní a některé ve spánku nebo v pohotovostním režimu nechávají odpovídat jen ji. LocalThings hledal vlastní službu spotřebiče a nenašel ji. Obvykle to znamená jedno z toho:\n\n- **Spotřebič spí nebo je v pohotovostním režimu.** Probuďte ho: zapněte televizor nebo soundbar, nebo se dotkněte displeje či ovládacího panelu spotřebiče. Pak to do minuty zkuste znovu.\n- **Home Assistant nevidí zjišťovací provoz spotřebiče.** Musí být ve stejné podsíti a VLAN. Kontejner Home Assistant v síti Docker bridge se nepočítá: použijte síť hostitele nebo síť macvlan.\n\nPředsdílený klíč tu nepomůže. Pomocná služba odmítá všechny přihlašovací údaje, takže nastavení musí nejdřív zastihnout vlastní službu spotřebiče.",
+        "menu_options": {
+          "retry_probe": "Zkusit znovu",
+          "user": "Zadat jinou adresu"
+        }
       }
     },
     "error": {
@@ -2851,7 +2899,7 @@
       "no_dtls_server": "Porty v rozsahu lokálního API jsou na této adrese dostupné, ale nic na nich neodpovědělo na DTLS handshake. Ověřte, že IP adresa patří spotřebiči, a ne jinému zařízení ve vaší síti.",
       "exec_memory_denied": "Home Assistant nemá povoleno vytvářet spustitelnou paměť, kterou knihovna DTLS potřebuje pro svá zpětná volání, takže handshake nemohl ani začít. Jde o nastavení hostitele Home Assistant, ne o problém spotřebiče. Při instalaci se systemd nastavte v servisní jednotce Home Assistant MemoryDenyWriteExecute=no (nebo řádek odstraňte) a službu restartujte. Totéž může způsobit nastavení deny_execmem v SELinuxu nebo zabezpečená jádra. Přesná chyba je v logu Home Assistant.",
       "appliance_no_dtls": "Na této adrese je spotřebič Samsung — přes nešifrovaný discovery kanál se představil jako {model} a jako svůj zabezpečený port uvedl {port} — ale handshake DTLS na něm nikdy nedokončil. Adresa tedy není problém. Zkontrolujte, zda spotřebič nemá na panelu vypnuté dálkové ovládání nebo podobné nastavení, a přesný důvod selhání najdete v logu Home Assistanta.",
-      "non_appliance_stack": "Na této IP adrese něco odpovědělo, ale ohlásilo se jako služba OCF, která není spotřebičem. Některé spotřebiče Samsung ji provozují vedle své vlastní a LocalThings najde spotřebič za ní jen tehdy, když je Home Assistant ve stejném segmentu sítě. Umístěte Home Assistant a spotřebič do stejné podsítě a VLAN a zkuste to znovu.",
+      "non_appliance_stack": "Na této IP adrese něco odpovědělo, ale jen pomocná služba OCF, ne služba samotného spotřebiče. Pokud spotřebič spí nebo je v pohotovostním režimu, probuďte ho a zkuste to znovu. Jinak musí být Home Assistant ve stejné podsíti a VLAN jako spotřebič, a ne v síti Docker bridge.",
       "multiple_appliances": "Na této IP adrese odpovídá více než jeden spotřebič Samsung a LocalThings mezi nimi zatím neumí vybrat. Nahlaste to prosím v systému hlášení chyb LocalThings a přiložte log Home Assistantu.",
       "handshake_timeout": "Spotřebič odpověděl na portu lokálního API, ale nedokončil DTLS handshake ani po opakovaném pokusu. Zkuste to znovu. Pokud to stále selhává, restart spotřebiče uvolní připojení, která stále drží; přesnou chybu najdete v logu Home Assistantu.",
       "cert_rejected": "Spotřebič odmítl certifikát. Certifikát CA a klíč pravděpodobně nepatří CA AC14K_M, které spotřebič důvěřuje, nebo k sobě nepasují. Přesný alert, který spotřebič odeslal, najdete v logu Home Assistanta.",

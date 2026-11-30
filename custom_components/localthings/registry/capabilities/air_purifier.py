@@ -471,6 +471,72 @@ HEPA_FILTER = Capability(
     ),
 )
 
+
+def _filter_sensors(prefix: str) -> tuple[SensorDesc, SensorDesc]:
+    """HEPA_FILTER's usage and status sensors under their own keys."""
+    return (
+        SensorDesc(
+            key=f"{prefix}_filter_usage",
+            rep_fn=filter_usage_percent,
+            unit="%",
+            state_class="measurement",
+            icon="mdi:air-filter",
+            entity_category="diagnostic",
+        ),
+        SensorDesc(
+            key=f"{prefix}_filter_status",
+            field="x.com.samsung.da.filterStatus",
+            device_class="enum",
+            options=("normal", "wash", "replace"),
+            icon="mdi:air-filter",
+            entity_category="diagnostic",
+            value_fn=lambda v: v.lower() if isinstance(v, str) else v,
+        ),
+    )
+
+
+# A TP1X_DA-AC-AIR-01031's two other filters (#927), in HEPA_FILTER's shape.
+# No reset button: they report filterResetType uvRegeneratable and washable,
+# which the filterReset write confirmed elsewhere may not cover.
+DEODORIZATION_FILTER = Capability(
+    href="/filter/deodorfilter/vs/0",
+    poll_tier="cold",
+    entities=_filter_sensors("deodorization"),
+)
+DUST_COLLECTOR_FILTER = Capability(
+    href="/filter/dustcollectorfilter/vs/0",
+    poll_tier="cold",
+    entities=_filter_sensors("dust_collector"),
+)
+
+# The same unit's UV sterilizer (#927): the configured type (TypeA..C, their
+# meaning unknown) and whether it is running. Read-only, as no write is known.
+UV_SETTING = Capability(
+    href="/uv/setting/vs/0",
+    poll_tier="cold",
+    entities=(
+        SensorDesc(
+            key="uv_sterilization_type",
+            field="mode",
+            icon="mdi:lightbulb-fluorescent-tube-outline",
+            entity_category="diagnostic",
+        ),
+    ),
+)
+UV_STERILIZATION = Capability(
+    href="/uv/sterilization/vs/0",
+    poll_tier="warm",
+    entities=(
+        BinarySensorDesc(
+            key="uv_sterilization",
+            field="operation",
+            device_class="running",
+            icon="mdi:lightbulb-fluorescent-tube-outline",
+            value_fn=lambda v: str(v).lower() == "on",
+        ),
+    ),
+)
+
 # Physical panel/cover status ('Close' seen, plausibly the HEPA-filter
 # cover) -- unconfirmed, and no supportedStatus list to check against, so a
 # plain diagnostic rather than an asserted binary_sensor.

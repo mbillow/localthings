@@ -13,8 +13,9 @@ selectable option is common across this corpus -- an oven idling in
 'WATERFILTER_DISABLE' -- and remembering one of those permanently would
 put an option in the UI that the device can only reject. LEARNABLE names
 the canonical hrefs where a reported mode is known to be genuinely
-selectable, and the coordinator narrows it further to the hrefs this
-device actually binds a climate entity to (see _refresh_learnable_hrefs):
+selectable, with the codes each may learn (None for any), and the
+coordinator narrows it further to the hrefs this device actually binds a
+climate entity to (see _refresh_learnable_hrefs):
 the same href is declared explicitly unmodeled on a dehumidifier and
 empty on an air purifier, and learning for those would persist a code
 nothing ever offers.
@@ -28,15 +29,20 @@ from __future__ import annotations
 import threading
 
 from .const import CONF_LEARNED_MODES
-from .registry.capabilities.airconditioner import HREF_CONVENIENT
+from .registry.capabilities.airconditioner import HREF_CONVENIENT, HREF_MODE
 
 MODES_FIELD = "x.com.samsung.da.modes"
 SUPPORTED_FIELD = "x.com.samsung.da.supportedModes"
 
 # Convenient (preset) mode: firmware omits an active preset (e.g. Quiet)
 # from its own supportedModes -- a reporting gap, not a capability
-# difference (issue #327).
-LEARNABLE: frozenset[str] = frozenset({HREF_CONVENIENT})
+# difference (issue #327). On /mode/vs/0 only Heat: the TP6X_RAC bridge
+# leaves it off a heat pump's list, and a TP6X_RAC_15K rates no capacity
+# to infer it from either (#935).
+LEARNABLE: dict[str, frozenset[str] | None] = {
+    HREF_CONVENIENT: None,
+    HREF_MODE: frozenset({"Heat"}),
+}
 
 
 def _codes(value) -> list[str]:
@@ -89,9 +95,10 @@ class LearnedModes:
         self._lock = threading.Lock()
         self._learned = _coerce(stored)
 
-    def observe(self, actual_href: str, rep: dict) -> list[str]:
+    def observe(self, actual_href: str, rep: dict, only: frozenset[str] | None = None) -> list[str]:
         """Learn from one applied rep; returns the codes newly learned, so
-        an empty list means there is nothing to persist.
+        an empty list means there is nothing to persist. `only`, when given,
+        is the set of codes this href may learn (LEARNABLE).
 
         A rep that carries no supported list teaches nothing: "missing from
         the list" is only meaningful against a list that exists, and
@@ -109,7 +116,10 @@ class LearnedModes:
             new = [
                 code
                 for code in _codes(rep.get(MODES_FIELD))
-                if code and code not in supported and code not in known
+                if code
+                and code not in supported
+                and code not in known
+                and (only is None or code in only)
             ]
             if new:
                 self._learned[actual_href] = [*known, *new]

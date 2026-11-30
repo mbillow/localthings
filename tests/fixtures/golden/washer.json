@@ -16,6 +16,7 @@
     "drum_clean_last_cleaned",
     "energy_kwh",
     "energy_saved_kwh",
+    "energy_saving_active",
     "finish_time",
     "firmware_update",
     "intensive",

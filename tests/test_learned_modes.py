@@ -35,6 +35,7 @@ from tests.test_subdevice_discovery import ENTRY_DATA, _climate_bound, _discover
 
 FIXTURE = "airconditioner_tp1x_fac_time_23k"
 CONVENIENT = "/mode/convenient/vs/0"
+MODE = "/mode/vs/0"
 ADVERTISED = ["Off", "Sleep", "Nano", "NanoSleep"]
 
 # What the reporters' firmware sends while the unit is in Quiet: the mode
@@ -79,12 +80,27 @@ def test_a_rep_with_no_supported_list_teaches_nothing():
     assert learned.codes(CONVENIENT) == []
 
 
-def test_the_allowlist_is_only_the_convenient_href():
+def test_the_allowlist_is_any_preset_and_heat_alone_on_the_mode_href():
     """The guard that keeps this feature off resources whose current value
     isn't a selectable option -- an oven idling in 'NoOperation' on
     /mode/vs/0, whose codes would become permanent junk options in that
-    unit's cook-mode select."""
-    assert set(LEARNABLE) == {CONVENIENT}
+    unit's cook-mode select. /mode/vs/0 learns Heat and nothing else (#935)."""
+    assert {CONVENIENT: None, MODE: frozenset({"Heat"})} == LEARNABLE
+
+
+def test_the_mode_href_learns_heat_and_nothing_else():
+    """#935: a TP6X_RAC_15K heats with Heat missing from its supportedModes."""
+    learned = LearnedModes()
+    only = LEARNABLE[MODE]
+    supported = ["Cool", "Dry", "Wind", "Auto"]
+    assert (
+        learned.observe(MODE, {MODES_FIELD: ["NoOperation"], SUPPORTED_FIELD: supported}, only)
+        == []
+    )
+    assert learned.observe(MODE, {MODES_FIELD: ["Heat"], SUPPORTED_FIELD: supported}, only) == [
+        "Heat"
+    ]
+    assert learned.codes(MODE) == ["Heat"]
 
 
 def test_two_subdevices_learn_separately():
@@ -329,3 +345,36 @@ async def test_diagnostics_report_what_was_learned(
 
     assert diag["learned_modes"] == {"enabled": True, "codes": {CONVENIENT: ["Quiet"]}}
     assert diag["resources"][CONVENIENT][SUPPORTED_FIELD] == ADVERTISED
+
+
+async def test_a_unit_seen_heating_keeps_heat_after_leaving_it(hass: HomeAssistant):
+    """#935: the TP6X_RAC_15K reports Heat while heating but omits it from
+    supportedModes and rates no WarmCapa, so only having seen it says so."""
+    from homeassistant.components.climate import HVACMode
+
+    entry = _entry(hass)
+    coordinator, entity = await _climate(hass, entry)
+    base = coordinator._observe  # the fixture's own /mode/vs/0 has Heat; strip it
+    supported = ["Cool", "Dry", "Wind", "Auto"]
+    options = ["WarmCapa_0", "CoolCapa_0"]
+    base.apply(
+        MODE,
+        {MODES_FIELD: ["Cool"], SUPPORTED_FIELD: supported, "x.com.samsung.da.options": options},
+        source="poll",
+    )
+    assert HVACMode.HEAT not in entity.hvac_modes
+
+    base.apply(
+        MODE,
+        {MODES_FIELD: ["Heat"], SUPPORTED_FIELD: supported, "x.com.samsung.da.options": options},
+        source="poll",
+    )
+    base.apply(
+        MODE,
+        {MODES_FIELD: ["Cool"], SUPPORTED_FIELD: supported, "x.com.samsung.da.options": options},
+        source="poll",
+    )
+    await _flush(hass)
+
+    assert HVACMode.HEAT in entity.hvac_modes
+    assert entry.data[CONF_LEARNED_MODES] == {MODE: ["Heat"]}

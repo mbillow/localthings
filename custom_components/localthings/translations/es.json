@@ -119,6 +119,14 @@
         "data": {
           "device_token": "Token del dispositivo (déjalo vacío para solicitar uno)"
         }
+      },
+      "non_appliance_stack": {
+        "title": "No se encontró ningún electrodoméstico en esta dirección",
+        "description": "{host} respondió, pero solo con un servicio OCF auxiliar, no con el del propio electrodoméstico. Los electrodomésticos Samsung ejecutan este servicio auxiliar junto al suyo, y algunos solo dejan que responda él mientras están en reposo o en espera. LocalThings buscó el servicio del electrodoméstico y no lo encontró. Normalmente se debe a una de estas causas:\n\n- **El electrodoméstico está en reposo o en espera.** Despiértalo: enciende el televisor o la barra de sonido, o toca la pantalla o el panel de control. Luego vuelve a intentarlo en menos de un minuto.\n- **Home Assistant no ve el tráfico de descubrimiento del electrodoméstico.** Tiene que estar en la misma subred y VLAN. Un contenedor de Home Assistant en una red bridge de Docker no sirve: usa la red del host o una red macvlan.\n\nUna clave precompartida no servirá aquí. El servicio auxiliar rechaza cualquier credencial, así que la configuración tiene que llegar primero al servicio del propio electrodoméstico.",
+        "menu_options": {
+          "retry_probe": "Volver a intentarlo",
+          "user": "Introducir otra dirección"
+        }
       }
     },
     "error": {
@@ -127,7 +135,7 @@
       "no_dtls_server": "Los puertos del rango de la API local son accesibles en esa dirección, pero nada respondió a un saludo DTLS. Comprueba que la dirección IP pertenezca al electrodoméstico y no a otro dispositivo de tu red.",
       "exec_memory_denied": "Home Assistant no tiene permitido crear memoria ejecutable, que la biblioteca DTLS necesita para sus callbacks, así que ningún saludo pudo siquiera empezar. Es un ajuste del equipo donde corre Home Assistant, no un problema del electrodoméstico. En una instalación con systemd, pon MemoryDenyWriteExecute=no (o elimina la línea) en la unidad de servicio de Home Assistant y reinícialo. El ajuste deny_execmem de SELinux y los kernels reforzados pueden causar lo mismo. El registro de Home Assistant tiene el error exacto.",
       "appliance_no_dtls": "Esa dirección es un electrodoméstico Samsung: se identificó como {model} por el canal de descubrimiento sin cifrar y anunció {port} como su puerto seguro, pero nunca completó un saludo DTLS en él. La dirección no es el problema. Comprueba si el Control remoto u otro ajuste similar está desactivado en el panel del electrodoméstico, y consulta el registro de Home Assistant para ver el fallo exacto.",
-      "non_appliance_stack": "Algo respondió en esa dirección IP, pero se identificó como un servicio OCF que no es un electrodoméstico. Algunos electrodomésticos Samsung ejecutan uno junto al suyo, y LocalThings solo encuentra el electrodoméstico que hay detrás cuando Home Assistant está en el mismo segmento de red. Pon Home Assistant y el electrodoméstico en la misma subred y VLAN y vuelve a intentarlo.",
+      "non_appliance_stack": "Algo respondió en esa dirección IP, pero solo un servicio OCF auxiliar, no el del propio electrodoméstico. Si está en reposo o en espera, despiértalo y vuelve a intentarlo. Si no, Home Assistant tiene que estar en la misma subred y VLAN que el electrodoméstico, y no en una red bridge de Docker.",
       "multiple_appliances": "Más de un electrodoméstico Samsung responde en esa dirección IP y LocalThings aún no puede elegir entre ellos. Infórmalo en el gestor de incidencias de LocalThings e incluye el registro de Home Assistant.",
       "handshake_timeout": "El electrodoméstico respondió en su puerto de API local, pero no completó el saludo DTLS ni siquiera tras un reintento. Inténtalo de nuevo. Si sigue fallando, reiniciar el electrodoméstico libera las conexiones que aún mantiene; el registro de Home Assistant muestra el fallo exacto.",
       "cert_rejected": "El electrodoméstico rechazó el certificado. Lo más probable es que el certificado y la clave de la CA no sean los de la CA AC14K_M en la que confía este electrodoméstico, o que no se correspondan entre sí. El registro de Home Assistant recoge la alerta exacta que envió el electrodoméstico.",
@@ -700,6 +708,12 @@
       },
       "station_water_leak": {
         "name": "Fuga de agua en la base"
+      },
+      "uv_sterilization": {
+        "name": "Esterilización UV"
+      },
+      "energy_saving_active": {
+        "name": "Ahorro de energía activo"
       }
     },
     "button": {
@@ -2031,6 +2045,12 @@
           "intensive": "Intensiva",
           "light": "Ligera"
         }
+      },
+      "vertical_angle": {
+        "name": "Ángulo vertical de las lamas"
+      },
+      "horizontal_angle": {
+        "name": "Ángulo horizontal de las lamas"
       }
     },
     "sensor": {
@@ -2813,6 +2833,31 @@
       },
       "battery_health": {
         "name": "Estado de la batería"
+      },
+      "deodorization_filter_usage": {
+        "name": "Uso del filtro desodorizante"
+      },
+      "deodorization_filter_status": {
+        "name": "Estado del filtro desodorizante",
+        "state": {
+          "normal": "Normal",
+          "wash": "Lavar",
+          "replace": "Reemplazar"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Uso del filtro colector de polvo"
+      },
+      "dust_collector_filter_status": {
+        "name": "Estado del filtro colector de polvo",
+        "state": {
+          "normal": "Normal",
+          "wash": "Lavar",
+          "replace": "Reemplazar"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "Tipo de esterilización UV"
       }
     },
     "switch": {
@@ -3124,6 +3169,9 @@
       },
       "robot_lighting": {
         "name": "Iluminación"
+      },
+      "ai_energy_mode": {
+        "name": "Modo de energía IA"
       }
     },
     "time": {
