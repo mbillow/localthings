@@ -63,6 +63,8 @@ DISHWASHER_SETTINGS = Capability(
                 {"x.com.samsung.da.speedBooster": "On" if p == "On" else "Off"},
             ),
         ),
+        # highTemperatureDry is the panel's Hi-Temp Wash button, not a dry option. Written both
+        # ways on the DW80R9950 only; the DW5000C reports it too but is untested.
         SwitchDesc(
             key="hi_temp_wash",
             field="x.com.samsung.da.highTemperatureDry",
@@ -74,6 +76,8 @@ DISHWASHER_SETTINGS = Capability(
                 {"x.com.samsung.da.highTemperatureDry": "On" if p == "On" else "Off"},
             ),
         ),
+        # The panel's Zone Booster sets ON_OFF; OFF_ON and ON_ON written locally reverted within
+        # a minute (DW80R9950).
         SwitchDesc(
             key="zone_booster",
             field="x.com.samsung.da.zoneBooster",
@@ -157,6 +161,8 @@ CYCLE_OPTIONS = Capability(
         bool_option_switch(
             "auto_release_dry", "mdi:door-open", "AutoDoorRelease", gate_on_presence=True
         ),
+        # Written both ways on the DW80R9950 only; the DW5000C and DW60BG750 report Sound_ too
+        # but are untested.
         SwitchDesc(
             key="sound",
             icon="mdi:volume-high",
