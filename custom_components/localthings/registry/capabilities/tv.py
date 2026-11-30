@@ -2,8 +2,8 @@
 
 Captured on two M7 Smart Monitors (LS32DM702UKXKR, LS43DM703UKXKR, issue
 #815). Their `/sec/tv/*` reps have the same shape as the QE50QN90A TV's in
-#755. Power, volume, input and sound mode are bound without entities on the
-monitor; the TV's media player owns them (MEDIA_PLAYER below).
+#755. The monitor binds the TV's media player (MEDIA_PLAYER below) for power,
+volume, input and sound mode (#936).
 
 The TV section was captured on a 2020 Tizen 5.5 TV (UE50TU7172). Its write
 contracts follow the SmartThings TV plugin and the device's own reps; mode
@@ -96,7 +96,7 @@ def _mode_select(href: str, key: str, icon: str) -> SelectDesc:
     )
 
 
-# The write was confirmed on the QN90A (#755), not yet on a monitor.
+# The write was confirmed on the QN90A (#755).
 PICTURE_MODE = Capability(
     href=HREF_PICTURE,
     poll_tier="warm",
@@ -784,7 +784,7 @@ MEDIA_PLAYER = Capability(
     ),
 )
 
-# The TV's own capabilities on hrefs the monitor binds for coverage
+# The TV's own capabilities on hrefs TIZEN_BASE binds for coverage
 # (by_type/tv.py swaps them in with _base.replacing).
 TV_REPLACES: list[Capability] = [
     MEDIA_PLAYER,

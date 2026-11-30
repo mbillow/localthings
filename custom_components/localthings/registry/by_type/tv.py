@@ -1,14 +1,23 @@
 """Samsung TV registry (oic.d.tv, #755).
 
-The Smart Monitor's Tizen surface (by_type/monitor.py), with the TV's own
-capabilities in place of the hrefs it binds there for coverage: the media
-player, remote, channel, apps and casting.
+A Tizen board whose /sec/tv/* surface binds the media player, remote, channel,
+apps and casting. by_type/monitor.py derives from it: a Smart Monitor is the
+same board without a tuner.
 """
 
-from ..capabilities import av, tv
+from ..capabilities import av, common, tv
+from ..capability import Capability
 from ._base import DeviceRegistry, _build, replacing, unpolled
-from .monitor import REGISTRY as MONITOR_REGISTRY
-from .monitor import TIZEN_BASE
+
+TIZEN_BASE: list[Capability] = [
+    *unpolled(av.IGNORED, tv.COVERAGE),
+    av.NETWORK,
+    tv.PICTURE_MODE,
+    tv.AMBIENT_LIGHT,
+    # PROBE_HREFS are read on every appliance (issue #301).
+    common.FILE_LIST,
+    common.FILE_TRANSFER,
+]
 
 REGISTRY = DeviceRegistry(
     name="tv",
@@ -19,8 +28,10 @@ REGISTRY = DeviceRegistry(
             *unpolled(tv.TV_COVERAGE, av.MEDIA_RESOURCES),
         ]
     ),
-    pattern_capabilities=MONITOR_REGISTRY.pattern_capabilities,
-    subscribe_tiers=MONITOR_REGISTRY.subscribe_tiers,
+    pattern_capabilities=[tv.APPDATA, *tv.SENSOR_CHILD],
+    # As on the soundbar: OBSERVE has not been shown to leave the
+    # SmartThings app's session alone.
+    subscribe_tiers=(),
     write_settle_s=6.0,
     # In network standby the TV wakes every few minutes and answers most
     # reads, but not its power switch or remote.
