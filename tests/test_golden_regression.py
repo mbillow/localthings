@@ -358,6 +358,36 @@ def test_registry_reproduces_golden_state_keys_for_washer_dryer_awm_m64_25():
     )
 
 
+def test_registry_reproduces_golden_state_keys_for_washer_wf90f53adsa5():
+    """AWM-US-M64-25-WF90 / WF90F53ADSA5 washer, added with an OwnerPSK (issue #435)."""
+    from tests.conftest import _load_device
+
+    name = "washer_wf90f53adsa5"
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    state_keys = _new_state_keys(
+        name, _load_device(name), device_types=("oic.wk.d", "oic.d.washer")
+    )
+    assert set(state_keys) == set(golden["state_keys"]), (
+        f"state_keys mismatch:\n"
+        f"  extra:   {sorted(set(state_keys) - set(golden['state_keys']))}\n"
+        f"  missing: {sorted(set(golden['state_keys']) - set(state_keys))}"
+    )
+
+
+def test_registry_reproduces_golden_state_keys_for_dryer_dv90f53aesac():
+    """AWM-US-M64-25-DV90 / DV90F53AESAC dryer, added with an OwnerPSK (issue #435)."""
+    from tests.conftest import _load_device
+
+    name = "dryer_dv90f53aesac"
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    state_keys = _new_state_keys(name, _load_device(name), device_types=("oic.wk.d", "oic.d.dryer"))
+    assert set(state_keys) == set(golden["state_keys"]), (
+        f"state_keys mismatch:\n"
+        f"  extra:   {sorted(set(state_keys) - set(golden['state_keys']))}\n"
+        f"  missing: {sorted(set(golden['state_keys']) - set(state_keys))}"
+    )
+
+
 def test_registry_reproduces_golden_state_keys_for_airconditioner():
     from tests.conftest import _load_device
 
@@ -2541,3 +2571,17 @@ def test_flexdry_upper_section_binds_its_connection_flag():
 
     assert unbound == []
     assert flatten(bound, resources)["cloud_connected"] is True
+
+
+def test_registry_reproduces_golden_state_keys_for_soundbar_q800a():
+    """Selected Q800A channel resource, routed by its OCF device type."""
+    from tests.conftest import _load_device
+
+    resources = _load_device("soundbar_q800a")
+    golden = json.loads((GOLDEN / "soundbar_q800a.json").read_text())
+    assert (
+        _new_state_keys(
+            "soundbar_q800a", resources, device_types=("oic.wk.d", "oic.d.networkaudio")
+        )
+        == golden["state_keys"]
+    )
