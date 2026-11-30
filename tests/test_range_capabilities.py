@@ -169,3 +169,27 @@ def test_nx58k7850ss_has_no_unbound_hrefs():
     bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=unbound.append)
     assert unbound == []
     assert flatten(bound, resources)["diagnosis_status"] == "ready"
+
+
+def test_a_dacor_ranges_bluetooth_hood_link_binds_the_cooktops_hood_entities():
+    """#947: the DOP30T940DS reports the cooktop's /bluetooth/hood/status/vs/0."""
+    reg, plain = _range()
+    href = "/bluetooth/hood/status/vs/0"
+    resources = {
+        **plain,
+        href: {
+            "connectionState": "disconnected",
+            "micomModelId": "",
+            "firmwareVersion": "",
+            "power": "off",
+            "fanSpeed": 0,
+            "lampState": "off",
+            "timer": {},
+        },
+    }
+    gaps = []
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=gaps.append)
+    assert href not in gaps
+    state = flatten(bound, resources)
+    assert state["paired_hood_connected"] is False
+    assert state["paired_hood_fan_speed"] == 0
