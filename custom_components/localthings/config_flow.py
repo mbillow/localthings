@@ -788,6 +788,29 @@ def _read_mfl_per_href(transport, identity) -> dict[str, dict]:
     )
 
 
+def _answers_links(transport) -> bool:
+    """Whether /device/0 lists its links when asked for them alone.
+
+    The caller's own query makes DtlsTransport.read send one GET under it,
+    with no batch follow-up. A list or a map of links counts; anything else,
+    a 4.04 included, does not.
+    """
+    try:
+        code, body = transport.read(
+            ["device", "0"], timeout=PROBE_GET_TIMEOUT_S, query=("if=oic.if.ll",)
+        )
+    except TimeoutError:
+        return False
+    if code != 0x45:
+        return False
+    links = body.get("links") if isinstance(body, dict) else body
+    return (
+        isinstance(links, list)
+        and bool(links)
+        and all(isinstance(link, dict) and "href" in link and "rep" not in link for link in links)
+    )
+
+
 def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
     """Resolve this device's identity over an already-connected session.
 
@@ -819,6 +842,7 @@ def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
     identity = read_identity(transport, None)
 
     mfl_per_href = False
+    links_without_batch = False
     if mfl:
         # Small blocks first: the library asks for them under a fragment
         # length, and the batch is the only list of every href a board has.
@@ -836,8 +860,20 @@ def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
             # which read_all's single session and AV handling don't suit.
             mfl_per_href = code == 0x84
     else:
-        code, body = transport.read(["device", "0"], timeout=PROBE_GET_TIMEOUT_S)
-    per_href = code == 0x84
+        # The Family Hub (25K_REF_LCD_FHUB10.0) lists its links and then never
+        # answers the batch query, which DtlsTransport.read reports as a timeout.
+        # Only that answer, still silent on one retry, makes the entry per-href:
+        # a timeout from a normal batch board, or any other error, propagates.
+        try:
+            code, body = transport.read(["device", "0"], timeout=PROBE_GET_TIMEOUT_S)
+        except TimeoutError:
+            if not _answers_links(transport):
+                raise
+            try:
+                code, body = transport.read(["device", "0"], timeout=PROBE_GET_TIMEOUT_S)
+            except TimeoutError:
+                code, body, links_without_batch = 0x45, None, True
+    per_href = code == 0x84 or links_without_batch
     if mfl_per_href:
         resources = _read_mfl_per_href(transport, identity)
         usable = bool(resources)
@@ -868,9 +904,12 @@ def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
             raise UnexpectedResponse(
                 f"{host}:{port} answered no resource read one at a time under the fragment length"
             )
-        raise UnexpectedResponse(
-            f"{host}:{port} answered /device/0 with {code >> 5}.{code & 0x1F:02d} ({code:#04x})"
+        answer = (
+            "links but no batch"
+            if links_without_batch
+            else f"{code >> 5}.{code & 0x1F:02d} ({code:#04x})"
         )
+        raise UnexpectedResponse(f"{host}:{port} answered /device/0 with {answer}")
 
     info = resources.get("/information/vs/0", {})
     registry = resolve_registry(resources, device_types=identity.device_types)
