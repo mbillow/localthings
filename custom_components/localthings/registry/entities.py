@@ -222,6 +222,7 @@ class NumberDesc(SamsungEntityDescription):
     # (rep, resources) -> (min, max, step), or None to fall through to the
     # per-rep overrides above -- for bounds that live on a sibling href.
     bounds_fn: Callable[[dict, dict], tuple[float, float, float] | None] | None = None
+    validate_fn: ValidateFn = None
     range_field: str | None = None  # resource field containing [min, max] list
     write_fn: WriteFn = None
 

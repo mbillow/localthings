@@ -85,11 +85,23 @@ def setpoint_bounds(rep):
 
 
 def setpoint_adjustable(rep):
+    # The MIM-H04EN also greys out the setpoint button while locked, same observation.
     if rep.get("x.com.samsung.da.displaycondition.button") == "Disable":
         return False
     lo = _num(rep.get("x.com.samsung.da.minimum"))
     hi = _num(rep.get("x.com.samsung.da.maximum"))
-    return not (lo is not None and hi is not None and lo <= BOUND_SENTINEL and hi <= BOUND_SENTINEL)
+    return not any(v is not None and v <= BOUND_SENTINEL for v in (lo, hi))
+
+
+def zone_setpoint_adjustable(temperature_rep, mode_rep):
+    """setpoint_adjustable, plus Auto on a zone that reports a setpoint button:
+    the MIM-H04EN locks it there but keeps Heat's range for ~20 s after the
+    switch. TP1X boards report no button and keep their setpoint in Auto."""
+    if not setpoint_adjustable(temperature_rep):
+        return False
+    if "x.com.samsung.da.displaycondition.button" not in temperature_rep:
+        return True
+    return str(_first_mode(mode_rep or {})).lower() != "auto"
 
 
 def _bounds(rep, default_min, default_max):
@@ -230,6 +242,11 @@ ZONE_TEMPERATURE = Capability(
             native_min_fn=lambda rep: _bounds(rep, 5.0, 30.0)[0],
             native_max_fn=lambda rep: _bounds(rep, 5.0, 30.0)[1],
             step_fn=lambda rep: _step(rep, 0.5),
+            validate_fn=lambda p, rep, resources: (
+                None
+                if zone_setpoint_adjustable(rep, resources.get(HREF_ZONE_MODE))
+                else "setpoint_not_adjustable"
+            ),
             write_fn=lambda p, rep, href=None: (
                 ["temperatures", "indoor", "vs", "0"],
                 {"x.com.samsung.da.desired": encode_like(p, rep.get("x.com.samsung.da.desired"))},

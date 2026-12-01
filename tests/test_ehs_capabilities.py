@@ -258,3 +258,9 @@ def test_setpoint_adjustable_without_bounds_is_true():
 
 def test_setpoint_not_adjustable_when_button_disabled():
     assert setpoint_adjustable({"x.com.samsung.da.displaycondition.button": "Disable"}) is False
+
+
+def test_setpoint_not_adjustable_with_one_sentinel_end():
+    rep = {"x.com.samsung.da.minimum": -1000.0, "x.com.samsung.da.maximum": 65.0}
+    assert setpoint_bounds(rep) is None
+    assert setpoint_adjustable(rep) is False

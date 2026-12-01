@@ -45,3 +45,10 @@ The unit reports no `offset` field on any resource. The 01001 TP1X board
 reports one on `/temperatures/indoor/vs/0` (`tests/fixtures/ehs_device.json`).
 Places not yet tried: the kit's OCF `/temperature/desired/0` and the
 `/ehsfsv/vs/0` installer settings.
+
+## Mode switch timing
+
+Measured through the climate entity after the fix. A switch to Heat unlocks
+the setpoint at once: the integration's refresh after the mode write already
+reads 25-65. A switch back to Auto locks the unit's rep within about 20 s,
+but the entity only follows on its next poll, about a minute later.

@@ -2,7 +2,7 @@
 
 from typing import ClassVar, cast
 
-from homeassistant.components.climate import HVACMode
+from homeassistant.components.climate import ClimateEntityFeature, HVACMode
 
 from custom_components.localthings.coordinator import LocalThingsCoordinator
 from custom_components.localthings.registry.adapter import flatten
@@ -140,3 +140,11 @@ async def test_tp1x_zone_setpoint_stays_a_string():
     entity, coordinator, bound = _entity(_two_zone_resources(), "zone2_climate")
     await entity.async_set_temperature(temperature=22)
     assert coordinator.commands == [(bound, ("temperature", "22.0"))]
+
+
+def test_tp1x_zone_in_auto_keeps_its_setpoint():
+    # TP1X boards report no setpoint button, so Auto doesn't lock them.
+    resources = _two_zone_resources()
+    resources["/mode/vs/0"] = {**resources["/mode/vs/0"], "x.com.samsung.da.modes": ["Auto"]}
+    entity, _, _ = _entity(resources, "zone_climate")
+    assert entity.supported_features & ClimateEntityFeature.TARGET_TEMPERATURE

@@ -13,13 +13,13 @@ from typing import cast
 
 from homeassistant.components.climate import ClimateEntity, ClimateEntityFeature, HVACMode
 from homeassistant.const import UnitOfTemperature
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import ServiceValidationError
 
 from .const import DOMAIN
 from .coordinator import LocalThingsCoordinator
 from .entity import LocalThingsEntity
 from .registry.capabilities.common import normalize_temp_unit
-from .registry.capabilities.ehs import encode_like, setpoint_adjustable, setpoint_bounds
+from .registry.capabilities.ehs import encode_like, setpoint_bounds, zone_setpoint_adjustable
 from .registry.entities import ZoneClimateDesc
 
 # The same mapping HA core's smartthings integration uses for EHS zones.
@@ -69,7 +69,9 @@ class LocalThingsZoneClimate(LocalThingsEntity, ClimateEntity):
         return str(power).lower() == "on"
 
     def _adjustable(self) -> bool:
-        return setpoint_adjustable(self._rep(self._desc.temperature_href))
+        return zone_setpoint_adjustable(
+            self._rep(self._desc.temperature_href), self._rep(self._desc.mode_href)
+        )
 
     @property
     def supported_features(self) -> ClimateEntityFeature:
@@ -162,7 +164,7 @@ class LocalThingsZoneClimate(LocalThingsEntity, ClimateEntity):
         temp = kwargs.get("temperature")
         if temp is not None:
             if not self._adjustable():
-                raise HomeAssistantError(
+                raise ServiceValidationError(
                     translation_domain=DOMAIN, translation_key="setpoint_not_adjustable"
                 )
             sample = self._rep(self._desc.temperature_href).get("x.com.samsung.da.desired")

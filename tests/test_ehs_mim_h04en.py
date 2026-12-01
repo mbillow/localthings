@@ -9,8 +9,9 @@ from homeassistant.components.climate import (
     DEFAULT_MAX_TEMP,
     DEFAULT_MIN_TEMP,
     ClimateEntityFeature,
+    HVACMode,
 )
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import ServiceValidationError
 
 from custom_components.localthings.coordinator import LocalThingsCoordinator
 from custom_components.localthings.registry.adapter import flatten
@@ -132,9 +133,10 @@ def _bound_entity(resources, key):
     )
 
 
-def _zone_in_heat(resources):
-    """The live unit's zone rep in Heat (docs/investigations/ehs-mim-h04en-setpoints.md)."""
-    return {
+def _set_heat(resources):
+    """The live unit's zone in Heat (docs/investigations/ehs-mim-h04en-setpoints.md)."""
+    resources["/mode/vs/0"] = {**resources["/mode/vs/0"], "x.com.samsung.da.modes": ["Heat"]}
+    resources["/temperatures/indoor/vs/0"] = {
         **resources["/temperatures/indoor/vs/0"],
         "x.com.samsung.da.desired": 45.0,
         "x.com.samsung.da.minimum": 25.0,
@@ -157,7 +159,7 @@ async def test_mim_dhw_setpoint_is_sent_as_a_number():
 
 async def test_mim_zone_setpoint_is_sent_as_a_number():
     resources = _heat_pump()
-    resources["/temperatures/indoor/vs/0"] = _zone_in_heat(resources)
+    _set_heat(resources)
     coordinator = _FakeCoordinator(resources)
     entity = LocalThingsZoneClimate(
         cast(LocalThingsCoordinator, coordinator), _bound_entity(resources, "zone_climate")
@@ -193,7 +195,7 @@ def test_mim_auto_zone_is_not_adjustable():
 
 async def test_set_temperature_when_not_adjustable_raises():
     entity, coordinator = _zone_climate(_heat_pump())
-    with pytest.raises(HomeAssistantError) as err:
+    with pytest.raises(ServiceValidationError) as err:
         await entity.async_set_temperature(temperature=23)
     assert err.value.translation_key == "setpoint_not_adjustable"
     assert coordinator.commands == []
@@ -202,7 +204,7 @@ async def test_set_temperature_when_not_adjustable_raises():
 def test_zone_setpoint_follows_mode_change():
     resources = _heat_pump()
     entity, _ = _zone_climate(resources)
-    resources["/temperatures/indoor/vs/0"] = _zone_in_heat(resources)
+    _set_heat(resources)
     assert entity.supported_features & ClimateEntityFeature.TARGET_TEMPERATURE
     assert (entity.min_temp, entity.max_temp) == (25.0, 65.0)
     assert entity.native_target_temperature == 45.0
@@ -215,3 +217,43 @@ def test_mim_dhw_range_unchanged():
         _bound_entity(resources, "water_heater"),
     )
     assert (entity.min_temp, entity.max_temp) == (36.0, 55.0)
+
+
+def test_mim_zone_locks_as_soon_as_mode_reads_auto():
+    # The unit keeps reporting Heat's range for ~20 s after a switch to Auto,
+    # while the mode write is already in the cache.
+    resources = _heat_pump()
+    _set_heat(resources)
+    resources["/mode/vs/0"] = {**resources["/mode/vs/0"], "x.com.samsung.da.modes": ["Auto"]}
+    entity, _ = _zone_climate(resources)
+    assert not entity.supported_features & ClimateEntityFeature.TARGET_TEMPERATURE
+    assert entity.native_target_temperature is None
+
+
+async def test_switching_to_auto_with_a_temperature_refuses_the_setpoint():
+    resources = _heat_pump()
+    _set_heat(resources)
+    entity, coordinator = _zone_climate(resources)
+
+    async def send(bound, payload):
+        # The coordinator applies a mode write to its cache before the next call.
+        coordinator.commands.append((bound, payload))
+        if payload[0] == "mode":
+            resources["/mode/vs/0"] = {
+                **resources["/mode/vs/0"],
+                "x.com.samsung.da.modes": [payload[1]],
+            }
+
+    coordinator.async_send_command = send
+    with pytest.raises(ServiceValidationError):
+        await entity.async_set_temperature(hvac_mode=HVACMode.AUTO, temperature=40)
+    assert [payload for _, payload in coordinator.commands] == [("mode", "Auto")]
+
+
+def test_legacy_zone_number_refuses_while_locked():
+    resources = _heat_pump()
+    desc = _bound_entity(resources, "zone_target_temperature").desc
+    rep = resources["/temperatures/indoor/vs/0"]
+    assert desc.validate_fn(23, rep, resources) == "setpoint_not_adjustable"
+    _set_heat(resources)
+    assert desc.validate_fn(23, resources["/temperatures/indoor/vs/0"], resources) is None
