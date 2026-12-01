@@ -10,6 +10,7 @@ import logging
 from typing import Any, ClassVar, cast
 from unittest.mock import patch
 
+import cbor2
 import pytest
 from homeassistant.core import HomeAssistant
 
@@ -30,6 +31,7 @@ from custom_components.localthings.registry.flat import (
     reads_off,
 )
 from custom_components.localthings.registry.identity import DeviceIdentity
+from custom_components.localthings.transport import DtlsTransport
 
 from .conftest import FakeObserveSession
 
@@ -95,7 +97,7 @@ class FakeFlatSession:
         self.device0_code = device0_code
         self.reads: list[str] = []
 
-    def read(self, path, timeout=None):
+    def read(self, path, timeout=None, query=()):
         href = "/" + "/".join(path)
         self.reads.append(href)
         if list(path) == ["device", "0"]:
@@ -305,10 +307,10 @@ def test_probe_needs_no_family_flag_to_read_per_href() -> None:
 
 def test_probe_of_a_collection_board_keeps_the_collection() -> None:
     class _Collection(FakeFlatSession):
-        def read(self, path, timeout=None):
+        def read(self, path, timeout=None, query=()):
             if list(path) == ["device", "0"]:
                 return 0x45, []
-            return super().read(path, timeout)
+            return super().read(path, timeout, query=query)
 
     assert _read_device(_Collection(), "10.0.0.99", 49154)["read_mode"] is None
 
@@ -319,13 +321,139 @@ def test_probe_flat_device_answering_nothing_is_unusable() -> None:
         _read_device(sess, "10.0.0.99", 49154)
 
 
+def test_probe_links_only_batch_timeout_retries_once_then_reads_per_href() -> None:
+    """Family Hub answers /device/0 links (oic.if.ll) while batch (oic.if.b)
+    times out: setup verifies links, retries the batch once, then falls back
+    to per-href reads."""
+
+    class _LinksOnlySession(FakeFlatSession):
+        def __init__(self) -> None:
+            super().__init__(resources=_RESOURCES, links=_AV_LINKS)
+            self.device0_calls: list[tuple] = []
+
+        def read(self, path, timeout=None, query=()):
+            if list(path) == ["device", "0"]:
+                self.device0_calls.append(tuple(query))
+                if tuple(query) == ("if=oic.if.ll",):
+                    return 0x45, {"links": [{"href": "/sec/switch/binary"}]}
+                raise TimeoutError("if=oic.if.b timed out")
+            return super().read(path, timeout, query=query)
+
+    sess = _LinksOnlySession()
+    result = _read_device(sess, "10.0.0.99", 49154)
+
+    assert result["read_mode"] == READ_MODE_PER_HREF
+    assert sess.device0_calls == [(), ("if=oic.if.ll",), ()]
+
+
+def test_probe_transient_batch_timeout_succeeding_on_retry_keeps_collection() -> None:
+    """When the links check succeeds and the single batch retry recovers,
+    the device stays in normal Collection mode."""
+
+    class _FlakyBatchSession(FakeFlatSession):
+        def __init__(self) -> None:
+            super().__init__(resources=_RESOURCES, links=_AV_LINKS)
+            self.device0_calls: list[tuple] = []
+            self._batch_attempts = 0
+
+        def read(self, path, timeout=None, query=()):
+            if list(path) == ["device", "0"]:
+                self.device0_calls.append(tuple(query))
+                if tuple(query) == ("if=oic.if.ll",):
+                    return 0x45, {"links": [{"href": "/sec/switch/binary"}]}
+                self._batch_attempts += 1
+                if self._batch_attempts == 1:
+                    raise TimeoutError("transient batch timeout")
+                return 0x45, []
+            return super().read(path, timeout, query=query)
+
+    sess = _FlakyBatchSession()
+    result = _read_device(sess, "10.0.0.99", 49154)
+
+    assert result["read_mode"] is None
+    assert sess.device0_calls == [(), ("if=oic.if.ll",), ()]
+
+
+def test_probe_dead_device0_timeout_propagates_without_per_href() -> None:
+    """A genuine timeout where even oic.if.ll does not answer /device/0 must
+    propagate rather than silently switching to per-href."""
+
+    class _DeadSession(FakeFlatSession):
+        def read(self, path, timeout=None, query=()):
+            if list(path) == ["device", "0"]:
+                raise TimeoutError("device timed out")
+            return super().read(path, timeout, query=query)
+
+    with pytest.raises(TimeoutError):
+        _read_device(_DeadSession(), "10.0.0.99", 49154)
+
+
+def test_probe_links_only_with_real_dtls_transport_retries_and_uses_per_href(
+    monkeypatch,
+) -> None:
+    """End-to-end check with real DtlsTransport: transport.read sends plain GET
+    -> {"links": ...} -> if=oic.if.b (which times out and raises TimeoutError);
+    setup verifies if=oic.if.ll, retries once, and stores READ_MODE_PER_HREF."""
+
+    class _CoapSession:
+        def __init__(self, host, port, **kwargs):
+            self.get_calls: list[tuple[list[str], tuple]] = []
+
+        def connect(self, *, cancel=None):
+            pass
+
+        def start_reader(self):
+            pass
+
+        def pace(self):
+            pass
+
+        def close(self):
+            pass
+
+        def get(self, path_segs, query=(), timeout=None):
+            self.get_calls.append((list(path_segs), tuple(query)))
+            href = "/" + "/".join(path_segs)
+            if path_segs == ["device", "0"]:
+                if tuple(query) == ("if=oic.if.b",):
+                    raise TimeoutError("batch not supported")
+                return 0x45, cbor2.dumps({"links": [{"href": "/sec/switch/binary"}]})
+            if href == "/oic/res":
+                return 0x45, cbor2.dumps(_AV_LINKS)
+            if href == "/oic/p":
+                return 0x45, cbor2.dumps(FakeFlatSession._OIC_P)
+            if href == "/oic/d":
+                return 0x45, cbor2.dumps(FakeFlatSession._OIC_D)
+            rep = _RESOURCES.get(href)
+            return (0x45, cbor2.dumps(rep)) if rep is not None else (0x84, b"")
+
+    monkeypatch.setattr("custom_components.localthings.transport.DtlsCoapSession", _CoapSession)
+    transport = DtlsTransport("10.0.0.99", 49154, cert_pem="CERT", key_pem="KEY")
+    transport.connect()
+    coap = cast(_CoapSession, transport._session)
+    try:
+        result = _read_device(transport, "10.0.0.99", 49154)
+    finally:
+        transport.close()
+
+    assert result["read_mode"] == READ_MODE_PER_HREF
+    device0_queries = [q for p, q in coap.get_calls if p == ["device", "0"]]
+    assert device0_queries == [
+        (),
+        ("if=oic.if.b",),
+        ("if=oic.if.ll",),
+        (),
+        ("if=oic.if.b",),
+    ]
+
+
 def test_flat_liveness_without_an_answer_fails_the_cycle(hass: HomeAssistant, mock_entry) -> None:
     """A soundbar switched off by its own remote: the off-cadence liveness GET gets
     nothing, and the cycle fails at once instead of being taken for a slow
     transfer."""
 
     class _Silent(FakeFlatSession):
-        def read(self, path, timeout=None):
+        def read(self, path, timeout=None, query=()):
             raise TimeoutError("no answer")
 
     coordinator = LocalThingsCoordinator(hass, mock_entry)
@@ -785,7 +913,7 @@ def test_a_collection_poll_on_a_session_gone_quiet_is_silent(
     quiet, logged without a traceback (coordinator._ROUTINE_UNREACHABLE)."""
 
     class _Quiet(FakeFlatSession):
-        def read(self, path, timeout=None):
+        def read(self, path, timeout=None, query=()):
             raise TimeoutError("timed out")
 
     coordinator = LocalThingsCoordinator(hass, mock_entry)
@@ -804,9 +932,9 @@ def test_discovery_paces_after_the_awake_read(hass: HomeAssistant, mock_entry) -
     events: list[str] = []
 
     class _Paced(FakeFlatSession):
-        def read(self, path, timeout=None):
+        def read(self, path, timeout=None, query=()):
             events.append("/" + "/".join(path))
-            return super().read(path, timeout)
+            return super().read(path, timeout, query=query)
 
         def pace(self):
             events.append("pace")
@@ -822,9 +950,9 @@ def test_a_full_sweep_reads_the_awake_href_once_then_paces(hass: HomeAssistant, 
     events: list[str] = []
 
     class _Paced(FakeFlatSession):
-        def read(self, path, timeout=None):
+        def read(self, path, timeout=None, query=()):
             events.append("/" + "/".join(path))
-            return super().read(path, timeout)
+            return super().read(path, timeout, query=query)
 
         def pace(self):
             events.append("pace")
