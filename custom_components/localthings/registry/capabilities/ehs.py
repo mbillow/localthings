@@ -52,6 +52,18 @@ def _first_mode(rep):
     return modes
 
 
+def encode_like(value, sample):
+    """`value` in the JSON type of `sample`, the field's last reported value.
+    The MIM-H04EN answers 2.04 to a string setpoint but applies only a number,
+    while the TP1X boards report strings (docs/investigations/ehs-mim-h04en-setpoints.md)."""
+    if isinstance(sample, float):
+        return float(value)
+    if isinstance(sample, int) and not isinstance(sample, bool):
+        number = float(value)
+        return int(number) if number.is_integer() else number
+    return str(float(value))
+
+
 def _temp_unit(rep):
     return normalize_temp_unit(rep.get("x.com.samsung.da.unit"), "°C")
 
@@ -95,7 +107,8 @@ def _zone_write(power_href, temperature_href):
         if kind == "mode":
             return (_segs(HREF_ZONE_MODE), {"x.com.samsung.da.modes": [value]})
         if kind == "temperature":
-            return (_segs(temperature_href), {"x.com.samsung.da.desired": str(float(value))})
+            # Already encoded by the entity, see encode_like.
+            return (_segs(temperature_href), {"x.com.samsung.da.desired": value})
         return None
 
     return write
@@ -200,7 +213,7 @@ ZONE_TEMPERATURE = Capability(
             step_fn=lambda rep: _step(rep, 0.5),
             write_fn=lambda p, rep, href=None: (
                 ["temperatures", "indoor", "vs", "0"],
-                {"x.com.samsung.da.desired": str(float(p))},
+                {"x.com.samsung.da.desired": encode_like(p, rep.get("x.com.samsung.da.desired"))},
             ),
         ),
     ),
@@ -241,7 +254,8 @@ def _dhw_write(payload, rep, href=None):
     if kind == "mode":
         return (["mode", "dhw", "vs", "0"], {"x.com.samsung.da.modes": [value]})
     if kind == "temperature":
-        return (["temperatures", "dhw", "vs", "0"], {"x.com.samsung.da.desired": str(float(value))})
+        # Already encoded by the entity, see encode_like.
+        return (["temperatures", "dhw", "vs", "0"], {"x.com.samsung.da.desired": value})
     return None
 
 

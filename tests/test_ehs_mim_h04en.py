@@ -2,12 +2,16 @@
 behind it, from the reporter's 0.35.0 diagnostics."""
 
 import json
+from typing import ClassVar, cast
 
+from custom_components.localthings.coordinator import LocalThingsCoordinator
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.batch import parse_device0_batch
 from custom_components.localthings.registry.by_type import resolve
 from custom_components.localthings.registry.discovery import discover
 from custom_components.localthings.registry.entities import SensorDesc
+from custom_components.localthings.water_heater import LocalThingsWaterHeater
+from custom_components.localthings.zone_climate import LocalThingsZoneClimate
 from tests.conftest import FIXTURES, _discover_full, _load_device_full
 
 _NAME = "ehs_mim_h04en"
@@ -90,3 +94,63 @@ def test_one_counter_is_one_energy_sensor():
     state = _heat_pump_state()
     assert state["energy_kwh"] == 16.84
     assert "power_energy_kwh" not in state
+
+
+class _FakeCoordinator:
+    device_key = "TEST-EHS-SERIAL"
+    device_info: ClassVar[dict] = {}
+    data: ClassVar[dict] = {}
+
+    def __init__(self, resources):
+        self.last_resources = resources
+        self.commands = []
+
+    def resource(self, href):
+        return self.last_resources.get(href, {})
+
+    def canonical_resources(self, subdevice):
+        return self.last_resources
+
+    async def async_send_command(self, bound, payload):
+        self.commands.append((bound, payload))
+
+
+def _bound_entity(resources, key):
+    reg = _registry(resources)
+    return next(
+        b
+        for b in discover(resources, reg.capabilities, reg.pattern_capabilities)
+        if b.desc.key == key
+    )
+
+
+async def test_mim_dhw_setpoint_is_sent_as_a_number():
+    resources = _heat_pump()
+    coordinator = _FakeCoordinator(resources)
+    entity = LocalThingsWaterHeater(
+        cast(LocalThingsCoordinator, coordinator), _bound_entity(resources, "water_heater")
+    )
+    await entity.async_set_temperature(temperature=51)
+    _, (kind, value) = coordinator.commands[-1]
+    assert (kind, value) == ("temperature", 51.0)
+    assert isinstance(value, float)
+
+
+async def test_mim_zone_setpoint_is_sent_as_a_number():
+    resources = _heat_pump()
+    coordinator = _FakeCoordinator(resources)
+    entity = LocalThingsZoneClimate(
+        cast(LocalThingsCoordinator, coordinator), _bound_entity(resources, "zone_climate")
+    )
+    await entity.async_set_temperature(temperature=23)
+    _, (kind, value) = coordinator.commands[-1]
+    assert (kind, value) == ("temperature", 23.0)
+    assert isinstance(value, float)
+
+
+def test_mim_zone_number_setpoint_is_sent_as_a_number():
+    resources = _heat_pump()
+    bound = _bound_entity(resources, "zone_target_temperature")
+    _, body = bound.desc.write_fn(23, resources["/temperatures/indoor/vs/0"])
+    assert body == {"x.com.samsung.da.desired": 23.0}
+    assert isinstance(body["x.com.samsung.da.desired"], float)

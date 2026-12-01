@@ -113,7 +113,7 @@ def test_zone2_writes_its_own_power_and_setpoint_but_the_shared_mode():
         ["power", "zone2", "vs", "0"],
         {"x.com.samsung.da.power": "Off"},
     )
-    assert _write(bound, ("temperature", 22)) == (
+    assert _write(bound, ("temperature", "22.0")) == (
         ["temperatures", "zone2", "indoor", "vs", "0"],
         {"x.com.samsung.da.desired": "22.0"},
     )
@@ -134,3 +134,9 @@ def test_zone1_controls_replaced_by_the_climate_entity_are_disabled_by_default()
         assert descs[key].enabled_default is False, key
     for key in ("zone_temperature", "zone_climate"):
         assert descs[key].enabled_default is True, key
+
+
+async def test_tp1x_zone_setpoint_stays_a_string():
+    entity, coordinator, bound = _entity(_two_zone_resources(), "zone2_climate")
+    await entity.async_set_temperature(temperature=22)
+    assert coordinator.commands == [(bound, ("temperature", "22.0"))]

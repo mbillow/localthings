@@ -7,6 +7,7 @@ flatten, and the zone/dhw mode and temperature write contracts.
 
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import for_device_by_model
+from custom_components.localthings.registry.capabilities.ehs import encode_like
 from custom_components.localthings.registry.discovery import discover
 from custom_components.localthings.registry.entities import NumberDesc, SelectDesc, WaterHeaterDesc
 from tests.conftest import _load_device
@@ -115,7 +116,7 @@ def test_zone_power_write_contract():
 def test_zone_target_temperature_write_contract():
     desc = _desc("zone_target_temperature")
     assert isinstance(desc, NumberDesc)
-    path, body = desc.write_fn("21.5", {})
+    path, body = desc.write_fn("21.5", {"x.com.samsung.da.desired": "21.0"})
     assert path == ["temperatures", "indoor", "vs", "0"]
     assert body == {"x.com.samsung.da.desired": "21.5"}
 
@@ -188,7 +189,7 @@ def test_water_heater_write_targets():
     )
     assert write(("temperature", 45.0), {}) == (
         ["temperatures", "dhw", "vs", "0"],
-        {"x.com.samsung.da.desired": "45.0"},
+        {"x.com.samsung.da.desired": 45.0},
     )
     assert write(("bogus", 1), {}) is None
 
@@ -215,3 +216,26 @@ def test_away_mode_write_contract():
     path, body = desc.write_fn("On", {})
     assert path == ["option", "outgoing", "vs", "0"]
     assert body == {"x.com.samsung.da.away": "On"}
+
+
+def test_encode_like_float_sample_sends_float():
+    assert encode_like(51, 50.0) == 51.0
+    assert isinstance(encode_like(51, 50.0), float)
+
+
+def test_encode_like_string_sample_sends_string():
+    assert encode_like(22, "5.0") == "22.0"
+
+
+def test_encode_like_without_sample_keeps_string():
+    assert encode_like(22, None) == "22.0"
+
+
+def test_encode_like_int_sample_keeps_half_degrees():
+    assert encode_like(50, 50) == 50
+    assert isinstance(encode_like(50, 50), int)
+    assert encode_like(50.5, 50) == 50.5
+
+
+def test_encode_like_bool_sample_is_not_numeric():
+    assert encode_like(1, True) == "1.0"

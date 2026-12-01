@@ -17,6 +17,7 @@ from homeassistant.const import UnitOfTemperature
 from .coordinator import LocalThingsCoordinator
 from .entity import LocalThingsEntity
 from .registry.capabilities.common import normalize_temp_unit
+from .registry.capabilities.ehs import encode_like
 from .registry.entities import ZoneClimateDesc
 
 # The same mapping HA core's smartthings integration uses for EHS zones.
@@ -149,7 +150,10 @@ class LocalThingsZoneClimate(LocalThingsEntity, ClimateEntity):
                 return
         temp = kwargs.get("temperature")
         if temp is not None:
-            await self.coordinator.async_send_command(self._bound, ("temperature", temp))
+            sample = self._rep(self._desc.temperature_href).get("x.com.samsung.da.desired")
+            await self.coordinator.async_send_command(
+                self._bound, ("temperature", encode_like(temp, sample))
+            )
 
     async def async_turn_on(self) -> None:
         await self.coordinator.async_send_command(self._bound, ("power", True))

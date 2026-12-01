@@ -57,6 +57,7 @@ from .registry.capabilities.ehs import (
 from .registry.capabilities.ehs import (
     HREF_DHW_TEMPERATURE as TEMPERATURE_HREF,
 )
+from .registry.capabilities.ehs import encode_like
 from .registry.entities import WaterHeaterDesc
 
 _LOGGER = logging.getLogger(__name__)
@@ -249,7 +250,10 @@ class LocalThingsWaterHeater(LocalThingsEntity, WaterHeaterEntity):
         temp = kwargs.get("temperature")
         if temp is None:
             return
-        await self.coordinator.async_send_command(self._bound, ("temperature", temp))
+        sample = self._rep(TEMPERATURE_HREF).get("x.com.samsung.da.desired")
+        await self.coordinator.async_send_command(
+            self._bound, ("temperature", encode_like(temp, sample))
+        )
 
     async def async_set_operation_mode(self, operation_mode: str) -> None:
         if operation_mode == STATE_OFF:
