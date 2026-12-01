@@ -7,7 +7,11 @@ flatten, and the zone/dhw mode and temperature write contracts.
 
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import for_device_by_model
-from custom_components.localthings.registry.capabilities.ehs import encode_like
+from custom_components.localthings.registry.capabilities.ehs import (
+    encode_like,
+    setpoint_adjustable,
+    setpoint_bounds,
+)
 from custom_components.localthings.registry.discovery import discover
 from custom_components.localthings.registry.entities import NumberDesc, SelectDesc, WaterHeaterDesc
 from tests.conftest import _load_device
@@ -239,3 +243,18 @@ def test_encode_like_int_sample_keeps_half_degrees():
 
 def test_encode_like_bool_sample_is_not_numeric():
     assert encode_like(1, True) == "1.0"
+
+
+def test_setpoint_bounds_rejects_sentinel():
+    sentinel = {"x.com.samsung.da.minimum": -1000.0, "x.com.samsung.da.maximum": -1000.0}
+    assert setpoint_bounds(sentinel) is None
+    real = {"x.com.samsung.da.minimum": "5.0", "x.com.samsung.da.maximum": "25.0"}
+    assert setpoint_bounds(real) == (5.0, 25.0)
+
+
+def test_setpoint_adjustable_without_bounds_is_true():
+    assert setpoint_adjustable({}) is True
+
+
+def test_setpoint_not_adjustable_when_button_disabled():
+    assert setpoint_adjustable({"x.com.samsung.da.displaycondition.button": "Disable"}) is False

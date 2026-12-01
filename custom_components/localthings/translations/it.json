@@ -3281,6 +3281,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Impossibile inviare Wake-on-LAN al televisore: nessun percorso di rete verso {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "La pompa di calore non accetta un setpoint di temperatura nella modalità attuale. Passa la zona a Caldo per impostarlo."
     }
   },
   "selector": {

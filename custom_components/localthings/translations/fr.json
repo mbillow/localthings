@@ -3281,6 +3281,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Impossible d'envoyer le Wake-on-LAN au téléviseur : aucune route réseau vers {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "La pompe à chaleur n'accepte pas de consigne de température dans son mode actuel. Passez la zone en mode Chauffage pour en définir une."
     }
   },
   "selector": {

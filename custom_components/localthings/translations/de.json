@@ -3281,6 +3281,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Wake-on-LAN konnte nicht gesendet werden: keine Netzwerkroute zu {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "Die Wärmepumpe nimmt im aktuellen Modus keinen Temperatursollwert an. Schalten Sie die Zone auf Heizen, um einen festzulegen."
     }
   },
   "selector": {

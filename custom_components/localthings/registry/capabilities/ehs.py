@@ -68,13 +68,32 @@ def _temp_unit(rep):
     return normalize_temp_unit(rep.get("x.com.samsung.da.unit"), "°C")
 
 
-def _bounds(rep, default_min, default_max):
-    """The resource's own (minimum, maximum) pair, or the defaults. Both
-    ends together or neither -- a board reporting only one would otherwise
-    pair a real bound with an invented default, silently wrong."""
+# The MIM-H04EN reports -1000/-1000 while the panel locks the zone setpoint
+# (Auto, i.e. water law), #682 fixture and docs/investigations/ehs-mim-h04en-setpoints.md.
+BOUND_SENTINEL = -1000.0
+
+
+def setpoint_bounds(rep):
+    """The resource's own (minimum, maximum) pair, or None. Both ends
+    together or neither -- a board reporting only one would otherwise pair a
+    real bound with an invented default, silently wrong."""
     lo = _num(rep.get("x.com.samsung.da.minimum"))
     hi = _num(rep.get("x.com.samsung.da.maximum"))
-    return (lo, hi) if (lo is not None and hi is not None) else (default_min, default_max)
+    if lo is None or hi is None or lo <= BOUND_SENTINEL or hi <= BOUND_SENTINEL:
+        return None
+    return (lo, hi)
+
+
+def setpoint_adjustable(rep):
+    if rep.get("x.com.samsung.da.displaycondition.button") == "Disable":
+        return False
+    lo = _num(rep.get("x.com.samsung.da.minimum"))
+    hi = _num(rep.get("x.com.samsung.da.maximum"))
+    return not (lo is not None and hi is not None and lo <= BOUND_SENTINEL and hi <= BOUND_SENTINEL)
+
+
+def _bounds(rep, default_min, default_max):
+    return setpoint_bounds(rep) or (default_min, default_max)
 
 
 def _step(rep, default):

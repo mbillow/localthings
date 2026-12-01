@@ -13,11 +13,13 @@ from typing import cast
 
 from homeassistant.components.climate import ClimateEntity, ClimateEntityFeature, HVACMode
 from homeassistant.const import UnitOfTemperature
+from homeassistant.exceptions import HomeAssistantError
 
+from .const import DOMAIN
 from .coordinator import LocalThingsCoordinator
 from .entity import LocalThingsEntity
 from .registry.capabilities.common import normalize_temp_unit
-from .registry.capabilities.ehs import encode_like
+from .registry.capabilities.ehs import encode_like, setpoint_adjustable, setpoint_bounds
 from .registry.entities import ZoneClimateDesc
 
 # The same mapping HA core's smartthings integration uses for EHS zones.
@@ -49,7 +51,7 @@ def _first(value):
 class LocalThingsZoneClimate(LocalThingsEntity, ClimateEntity):
     """One EHS zone: on/off, HVAC mode and the zone's setpoint."""
 
-    _attr_supported_features = (
+    _FEATURES = (
         ClimateEntityFeature.TARGET_TEMPERATURE
         | ClimateEntityFeature.TURN_ON
         | ClimateEntityFeature.TURN_OFF
@@ -65,6 +67,15 @@ class LocalThingsZoneClimate(LocalThingsEntity, ClimateEntity):
     def _is_on(self) -> bool:
         power = self._rep(self._desc.power_href).get("x.com.samsung.da.power", "")
         return str(power).lower() == "on"
+
+    def _adjustable(self) -> bool:
+        return setpoint_adjustable(self._rep(self._desc.temperature_href))
+
+    @property
+    def supported_features(self) -> ClimateEntityFeature:
+        if self._adjustable():
+            return self._FEATURES
+        return self._FEATURES & ~ClimateEntityFeature.TARGET_TEMPERATURE
 
     def _temperature(self, field: str):
         return _num(self._rep(self._desc.temperature_href).get(field))
@@ -86,6 +97,8 @@ class LocalThingsZoneClimate(LocalThingsEntity, ClimateEntity):
 
     @property
     def native_target_temperature(self):
+        if not self._adjustable():
+            return None
         return self._temperature("x.com.samsung.da.desired")
 
     # Older cores need aliases; newer cores must not see deprecated members.
@@ -96,15 +109,13 @@ class LocalThingsZoneClimate(LocalThingsEntity, ClimateEntity):
 
     @property
     def min_temp(self) -> float:
-        lo = self._temperature("x.com.samsung.da.minimum")
-        hi = self._temperature("x.com.samsung.da.maximum")
-        return lo if lo is not None and hi is not None else super().min_temp
+        bounds = setpoint_bounds(self._rep(self._desc.temperature_href))
+        return bounds[0] if bounds else super().min_temp
 
     @property
     def max_temp(self) -> float:
-        lo = self._temperature("x.com.samsung.da.minimum")
-        hi = self._temperature("x.com.samsung.da.maximum")
-        return hi if lo is not None and hi is not None else super().max_temp
+        bounds = setpoint_bounds(self._rep(self._desc.temperature_href))
+        return bounds[1] if bounds else super().max_temp
 
     @property
     def target_temperature_step(self) -> float:
@@ -150,6 +161,10 @@ class LocalThingsZoneClimate(LocalThingsEntity, ClimateEntity):
                 return
         temp = kwargs.get("temperature")
         if temp is not None:
+            if not self._adjustable():
+                raise HomeAssistantError(
+                    translation_domain=DOMAIN, translation_key="setpoint_not_adjustable"
+                )
             sample = self._rep(self._desc.temperature_href).get("x.com.samsung.da.desired")
             await self.coordinator.async_send_command(
                 self._bound, ("temperature", encode_like(temp, sample))

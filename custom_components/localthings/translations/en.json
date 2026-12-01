@@ -3281,6 +3281,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Couldn't send Wake-on-LAN to the TV: no network route to {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "The heat pump doesn't accept a temperature setpoint in its current mode. Switch the zone to Heat to set one."
     }
   },
   "selector": {

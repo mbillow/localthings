@@ -3281,6 +3281,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Slanje Wake-on-LAN televizoru nije uspelo: nema mrežne rute do {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "Toplotna pumpa u trenutnom režimu ne prihvata zadatu temperaturu. Prebacite zonu na Grejanje da biste je podesili."
     }
   },
   "selector": {

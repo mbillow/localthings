@@ -3281,6 +3281,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Wake-on-LAN sa nepodarilo odoslať do televízora: žiadna sieťová cesta k {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "Tepelné čerpadlo v aktuálnom režime neprijíma nastavenú teplotu. Na jej nastavenie prepnite zónu do režimu Kúrenie."
     }
   },
   "selector": {

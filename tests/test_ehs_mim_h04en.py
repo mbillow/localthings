@@ -4,6 +4,14 @@ behind it, from the reporter's 0.35.0 diagnostics."""
 import json
 from typing import ClassVar, cast
 
+import pytest
+from homeassistant.components.climate import (
+    DEFAULT_MAX_TEMP,
+    DEFAULT_MIN_TEMP,
+    ClimateEntityFeature,
+)
+from homeassistant.exceptions import HomeAssistantError
+
 from custom_components.localthings.coordinator import LocalThingsCoordinator
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.batch import parse_device0_batch
@@ -124,6 +132,17 @@ def _bound_entity(resources, key):
     )
 
 
+def _zone_in_heat(resources):
+    """The live unit's zone rep in Heat (docs/investigations/ehs-mim-h04en-setpoints.md)."""
+    return {
+        **resources["/temperatures/indoor/vs/0"],
+        "x.com.samsung.da.desired": 45.0,
+        "x.com.samsung.da.minimum": 25.0,
+        "x.com.samsung.da.maximum": 65.0,
+        "x.com.samsung.da.displaycondition.button": "Enable",
+    }
+
+
 async def test_mim_dhw_setpoint_is_sent_as_a_number():
     resources = _heat_pump()
     coordinator = _FakeCoordinator(resources)
@@ -138,6 +157,7 @@ async def test_mim_dhw_setpoint_is_sent_as_a_number():
 
 async def test_mim_zone_setpoint_is_sent_as_a_number():
     resources = _heat_pump()
+    resources["/temperatures/indoor/vs/0"] = _zone_in_heat(resources)
     coordinator = _FakeCoordinator(resources)
     entity = LocalThingsZoneClimate(
         cast(LocalThingsCoordinator, coordinator), _bound_entity(resources, "zone_climate")
@@ -154,3 +174,44 @@ def test_mim_zone_number_setpoint_is_sent_as_a_number():
     _, body = bound.desc.write_fn(23, resources["/temperatures/indoor/vs/0"])
     assert body == {"x.com.samsung.da.desired": 23.0}
     assert isinstance(body["x.com.samsung.da.desired"], float)
+
+
+def _zone_climate(resources):
+    coordinator = _FakeCoordinator(resources)
+    entity = LocalThingsZoneClimate(
+        cast(LocalThingsCoordinator, coordinator), _bound_entity(resources, "zone_climate")
+    )
+    return entity, coordinator
+
+
+def test_mim_auto_zone_is_not_adjustable():
+    entity, _ = _zone_climate(_heat_pump())
+    assert not entity.supported_features & ClimateEntityFeature.TARGET_TEMPERATURE
+    assert entity.native_target_temperature is None
+    assert (entity.min_temp, entity.max_temp) == (DEFAULT_MIN_TEMP, DEFAULT_MAX_TEMP)
+
+
+async def test_set_temperature_when_not_adjustable_raises():
+    entity, coordinator = _zone_climate(_heat_pump())
+    with pytest.raises(HomeAssistantError) as err:
+        await entity.async_set_temperature(temperature=23)
+    assert err.value.translation_key == "setpoint_not_adjustable"
+    assert coordinator.commands == []
+
+
+def test_zone_setpoint_follows_mode_change():
+    resources = _heat_pump()
+    entity, _ = _zone_climate(resources)
+    resources["/temperatures/indoor/vs/0"] = _zone_in_heat(resources)
+    assert entity.supported_features & ClimateEntityFeature.TARGET_TEMPERATURE
+    assert (entity.min_temp, entity.max_temp) == (25.0, 65.0)
+    assert entity.native_target_temperature == 45.0
+
+
+def test_mim_dhw_range_unchanged():
+    resources = _heat_pump()
+    entity = LocalThingsWaterHeater(
+        cast(LocalThingsCoordinator, _FakeCoordinator(resources)),
+        _bound_entity(resources, "water_heater"),
+    )
+    assert (entity.min_temp, entity.max_temp) == (36.0, 55.0)

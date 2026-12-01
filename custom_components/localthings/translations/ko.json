@@ -3281,6 +3281,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "TV에 Wake-on-LAN을 보낼 수 없습니다: {targets}(으)로 가는 네트워크 경로가 없습니다."
+    },
+    "setpoint_not_adjustable": {
+      "message": "히트펌프가 현재 모드에서는 설정 온도를 받지 않습니다. 설정하려면 구역을 난방으로 전환하세요."
     }
   },
   "selector": {
