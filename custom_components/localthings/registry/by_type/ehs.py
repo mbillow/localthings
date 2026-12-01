@@ -33,6 +33,7 @@ REGISTRY = DeviceRegistry(
             ehs.HEAT_GENERATED,
             ehs.CONTROLLER_STATUS,
             ehs_cycle.EHS_CYCLE,
+            ehs.EHS_OVERVIEW,
             ehs_fsv.EHS_FSV,
             *ehs.COVERAGE,
         ]

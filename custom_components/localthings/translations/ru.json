@@ -1,6 +1,24 @@
 {
   "entity": {
     "binary_sensor": {
+      "overview_compressor": {
+        "name": "Компрессор работает"
+      },
+      "overview_water_pump": {
+        "name": "Водяной насос работает"
+      },
+      "overview_backup_heater": {
+        "name": "Резервный нагреватель работает"
+      },
+      "overview_booster_heater": {
+        "name": "Дополнительный нагреватель работает"
+      },
+      "overview_dhw_flow": {
+        "name": "Поток горячей воды ГВС"
+      },
+      "overview_zone1_flow": {
+        "name": "Поток воды в зоне 1"
+      },
       "auto_clean_running": {
         "name": "Автоочистка выполняется"
       },
@@ -1565,6 +1583,24 @@
       }
     },
     "sensor": {
+      "overview_flow_temperature": {
+        "name": "Температура воды на выходе (локальная)"
+      },
+      "overview_return_temperature": {
+        "name": "Температура воды на входе (локальная)"
+      },
+      "overview_flow_rate": {
+        "name": "Расход воды (локальный)"
+      },
+      "overview_outdoor_temperature": {
+        "name": "Наружная температура (обзор)"
+      },
+      "overview_water_pressure": {
+        "name": "Давление воды (локальное)"
+      },
+      "overview_operating_mode": {
+        "name": "Режим работы наружного блока (локальный)"
+      },
       "welcome_lighting_sense_level": {
         "name": "Чувствительность приветственной подсветки",
         "state": {

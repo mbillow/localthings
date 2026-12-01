@@ -1,6 +1,24 @@
 {
   "entity": {
     "binary_sensor": {
+      "overview_compressor": {
+        "name": "Compresseur en marche"
+      },
+      "overview_water_pump": {
+        "name": "Pompe à eau en marche"
+      },
+      "overview_backup_heater": {
+        "name": "Chauffage d'appoint en marche"
+      },
+      "overview_booster_heater": {
+        "name": "Réchauffeur d'appoint ECS en marche"
+      },
+      "overview_dhw_flow": {
+        "name": "Débit d'eau chaude sanitaire"
+      },
+      "overview_zone1_flow": {
+        "name": "Débit d'eau de la zone 1"
+      },
       "auto_clean_running": {
         "name": "Nettoyage automatique en cours"
       },
@@ -1565,6 +1583,24 @@
       }
     },
     "sensor": {
+      "overview_flow_temperature": {
+        "name": "Température de sortie d'eau (locale)"
+      },
+      "overview_return_temperature": {
+        "name": "Température d'entrée d'eau (locale)"
+      },
+      "overview_flow_rate": {
+        "name": "Débit d'eau (local)"
+      },
+      "overview_outdoor_temperature": {
+        "name": "Température extérieure (aperçu)"
+      },
+      "overview_water_pressure": {
+        "name": "Pression d'eau (locale)"
+      },
+      "overview_operating_mode": {
+        "name": "Mode de fonctionnement de l'unité extérieure (local)"
+      },
       "welcome_lighting_sense_level": {
         "name": "Niveau de détection de l'éclairage d'accueil",
         "state": {

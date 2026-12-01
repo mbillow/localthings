@@ -1,6 +1,24 @@
 {
   "entity": {
     "binary_sensor": {
+      "overview_compressor": {
+        "name": "Verdichter läuft"
+      },
+      "overview_water_pump": {
+        "name": "Wasserpumpe läuft"
+      },
+      "overview_backup_heater": {
+        "name": "Zusatzheizung läuft"
+      },
+      "overview_booster_heater": {
+        "name": "Warmwasser-Zusatzheizung läuft"
+      },
+      "overview_dhw_flow": {
+        "name": "Warmwasser-Durchfluss"
+      },
+      "overview_zone1_flow": {
+        "name": "Durchfluss Zone 1"
+      },
       "auto_clean_running": {
         "name": "Automatische Reinigung läuft"
       },
@@ -1565,6 +1583,24 @@
       }
     },
     "sensor": {
+      "overview_flow_temperature": {
+        "name": "Wasseraustrittstemperatur (lokal)"
+      },
+      "overview_return_temperature": {
+        "name": "Wassereintrittstemperatur (lokal)"
+      },
+      "overview_flow_rate": {
+        "name": "Volumenstrom (lokal)"
+      },
+      "overview_outdoor_temperature": {
+        "name": "Außentemperatur (Übersicht)"
+      },
+      "overview_water_pressure": {
+        "name": "Wasserdruck (lokal)"
+      },
+      "overview_operating_mode": {
+        "name": "Betriebsmodus der Außeneinheit (lokal)"
+      },
       "welcome_lighting_sense_level": {
         "name": "Erfassungsstufe der Begrüßungsbeleuchtung",
         "state": {

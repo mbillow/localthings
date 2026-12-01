@@ -1,6 +1,24 @@
 {
   "entity": {
     "binary_sensor": {
+      "overview_compressor": {
+        "name": "Kompresor beží"
+      },
+      "overview_water_pump": {
+        "name": "Vodné čerpadlo beží"
+      },
+      "overview_backup_heater": {
+        "name": "Záložný ohrievač beží"
+      },
+      "overview_booster_heater": {
+        "name": "Prídavný ohrievač beží"
+      },
+      "overview_dhw_flow": {
+        "name": "Prietok teplej úžitkovej vody"
+      },
+      "overview_zone1_flow": {
+        "name": "Prietok vody v zóne 1"
+      },
       "auto_clean_running": {
         "name": "Prebieha automatické čistenie"
       },
@@ -1565,6 +1583,24 @@
       }
     },
     "sensor": {
+      "overview_flow_temperature": {
+        "name": "Teplota výstupnej vody (lokálna)"
+      },
+      "overview_return_temperature": {
+        "name": "Teplota vstupnej vody (lokálna)"
+      },
+      "overview_flow_rate": {
+        "name": "Prietok vody (lokálny)"
+      },
+      "overview_outdoor_temperature": {
+        "name": "Vonkajšia teplota (prehľad)"
+      },
+      "overview_water_pressure": {
+        "name": "Tlak vody (lokálny)"
+      },
+      "overview_operating_mode": {
+        "name": "Prevádzkový režim vonkajšej jednotky (lokálny)"
+      },
       "welcome_lighting_sense_level": {
         "name": "Citlivosť snímača uvítacieho osvetlenia",
         "state": {

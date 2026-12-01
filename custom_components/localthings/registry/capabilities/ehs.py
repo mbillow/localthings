@@ -21,6 +21,7 @@ Verified against a real TP1X_DA_AC_EHS_01001_0000 diagnostics dump
 """
 
 from dataclasses import replace
+from math import isfinite
 
 from ..capability import Capability
 from ..entities import (
@@ -344,6 +345,67 @@ CONTROLLER_STATUS = Capability(
         ),
     ),
 )
+
+# MIM-E03FN reports live decimal strings (including decimal commas) here,
+# unlike the integer-quantized EHS cycle temperatures.
+def _overview_number(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, str):
+        value = value.strip().replace(",", ".")
+    number = _num(value)
+    return number if number is not None and isfinite(number) else None
+
+
+def _overview_running(value):
+    if isinstance(value, str):
+        return {"on": True, "off": False}.get(value.strip().lower())
+    return value if isinstance(value, bool) else None
+
+
+def _overview_numeric(key, field, device_class, unit):
+    return SensorDesc(
+        key=key,
+        field="x.com.samsung.da." + field,
+        device_class=device_class,
+        unit=unit,
+        state_class="measurement",
+        value_fn=_overview_number,
+    )
+
+
+def _overview_binary(key, field):
+    return BinarySensorDesc(
+        key=key,
+        field="x.com.samsung.da." + field,
+        device_class="running",
+        value_fn=_overview_running,
+    )
+
+
+EHS_OVERVIEW = Capability(
+    href="/overview/vs/0",
+    poll_tier="warm",
+    entities=(
+        _overview_numeric("overview_flow_temperature", "compwaterouttemp", "temperature", "°C"),
+        _overview_numeric("overview_return_temperature", "compwaterintemp", "temperature", "°C"),
+        _overview_numeric("overview_flow_rate", "lpm", "volume_flow_rate", "L/min"),
+        _overview_numeric("overview_outdoor_temperature", "outsidetemp", "temperature", "°C"),
+        _overview_numeric("overview_water_pressure", "waterpressure", "pressure", "bar"),
+        _overview_binary("overview_compressor", "comp"),
+        _overview_binary("overview_water_pump", "waterpump"),
+        _overview_binary("overview_backup_heater", "heater"),
+        _overview_binary("overview_booster_heater", "boosterheater"),
+        _overview_binary("overview_dhw_flow", "waterflowdhw"),
+        _overview_binary("overview_zone1_flow", "waterflowzone1"),
+        SensorDesc(
+            key="overview_operating_mode",
+            field="x.com.samsung.da.outdoormode",
+            icon="mdi:heat-pump",
+        ),
+    ),
+)
+
 
 # EHS-scoped coverage: opaque vendor plumbing or resources with no
 # confirmed write contract on this dump. Not in the global ignored.IGNORED
