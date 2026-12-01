@@ -141,6 +141,34 @@ def test_flow_rate_spans_bytes_6_and_7(monkeypatch, high, low, lpm):
     assert _desc("cycle_flow_rate").rep_fn(rep) == lpm
 
 
+def test_a_stopped_pump_reads_zero_l_min(monkeypatch):
+    # A genuine stop: byte 8 (pump speed) is 0 with sane temperatures, but the
+    # flow field still holds the last running value. The stop wins (#832).
+    record = bytearray.fromhex(_S905D3_REP["indoor"][0]["cycledata"])
+    record[8] = 0
+    record[6:8] = bytes((0x01, 0x04))  # 26.0 L/min, as if stale
+    rep = {**_S905D3_REP, "indoor": [{**_S905D3_REP["indoor"][0], "cycledata": record.hex()}]}
+    _at(monkeypatch, _newest_time(rep))
+    assert _desc("cycle_flow_rate").rep_fn(rep) == 0.0
+
+
+def test_the_all_zero_corrupt_copy_is_not_read_as_a_stop(monkeypatch):
+    when = "2026-08-01T21:28:08"
+    _at(monkeypatch, parse_iso_utc(when))
+
+    # Byte 8 is 0 but the temperatures are _NO_READING, so this is the corrupt
+    # copy rather than a stop; the zero field still reads 0 L/min.
+    zero = {"indoor": [{"cycledata": "00" * 31, "datetime": when}]}
+    assert _desc("cycle_flow_rate").rep_fn(zero) == 0.0
+
+    # The same no-temperature copy with a rescaled field is not a stop either,
+    # so it reads as unknown rather than 0.
+    corrupt = bytearray(31)
+    corrupt[6:8] = b"\x80\x00"
+    rep = {"indoor": [{"cycledata": corrupt.hex(), "datetime": when}]}
+    assert _desc("cycle_flow_rate").rep_fn(rep) is None
+
+
 @pytest.mark.parametrize("sentinel", [0x00, 0xFF])
 @pytest.mark.parametrize(
     ("key", "offset"),
