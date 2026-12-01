@@ -55,6 +55,7 @@ from .const import (
     CONF_DEVICE_TOKEN,
     CONF_DEVICE_TYPE,
     CONF_DISABLED_SUBDEVICES,
+    CONF_EPHEMERAL_SOURCE_PORT,
     CONF_FINISH_TIME_HYSTERESIS_MINUTES,
     CONF_HOST,
     CONF_LEAF_CERT_PEM,
@@ -1099,10 +1100,28 @@ def _probe_psk(host: str, identity: str, key: str, local_port: int | None = None
     (#435).
     """
     scan = probing.look(host)
-    info = _handshake_and_read(host, scan, None, None, local_port, psk=psk_provider(identity, key))
+    auth = psk_provider(identity, key)
+    # None when no fixed port was attempted (same-host reconfigure), False when
+    # the fixed port succeeded, True when it timed out and ephemeral succeeded.
+    ephemeral_source_port: bool | None = None if local_port is None else False
+    try:
+        info = _handshake_and_read(host, scan, None, None, local_port, psk=auth)
+    except HandshakeTimeout:
+        if local_port is None:
+            raise
+        # Some PSK boards (25K_REF_LCD_FHUB10.0) drop handshakes from the
+        # fixed source port; fall back to an ephemeral port only after it
+        # times out and store it on the entry so runtime skips it (#679).
+        _LOGGER.debug(
+            "PSK handshake to %s timed out from fixed port %d; retrying with an ephemeral port",
+            host,
+            local_port,
+        )
+        info = _handshake_and_read(host, scan, None, None, None, psk=auth)
+        ephemeral_source_port = True
     if info["ocf_device_id"] is None:
         raise IdentityUnproven(f"{host} authenticated but reported no usable /oic/d di")
-    return info
+    return {**info, "ephemeral_source_port": ephemeral_source_port}
 
 
 class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -1199,6 +1218,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 CONF_MANUFACTURER: info["manufacturer"],
                 CONF_DEVICE_TYPE: info["device_type_name"],
                 **({CONF_READ_MODE: info["read_mode"]} if info.get("read_mode") else {}),
+                **({CONF_EPHEMERAL_SOURCE_PORT: True} if info.get("ephemeral_source_port") else {}),
                 **(
                     {
                         CONF_TRANSPORT: TRANSPORT_LEGACY_HTTP,
@@ -1956,12 +1976,25 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                             ),
                             **({CONF_MAC: info["mac"]} if info["mac"] is not None else {}),
                             # A new address can be a different board, so
-                            # the probe's read mode replaces the stored one.
+                            # the probe's read mode and source-port mode replace
+                            # the stored ones (preserved if untested).
                             **(
                                 {CONF_READ_MODE: info["read_mode"]} if info.get("read_mode") else {}
                             ),
+                            **(
+                                {CONF_EPHEMERAL_SOURCE_PORT: True}
+                                if info.get("ephemeral_source_port") is True
+                                else {}
+                            ),
                         },
-                        drop=() if info.get("read_mode") else (CONF_READ_MODE,),
+                        drop=(
+                            *(() if info.get("read_mode") else (CONF_READ_MODE,)),
+                            *(
+                                (CONF_EPHEMERAL_SOURCE_PORT,)
+                                if info.get("ephemeral_source_port") is False
+                                else ()
+                            ),
+                        ),
                     )
 
         return self.async_show_form(
