@@ -2,7 +2,15 @@
 
 from ..capabilities import common, dishwasher, ignored, oven
 from ..capabilities import range as range_caps
+from ..capability import Capability
 from ._base import DeviceRegistry, _build, read_only_when
+
+# Bound with no entity.
+_COVERAGE = (
+    # The camera's streaming availability and onboarding state, with no
+    # control to expose (LCD_A311D_OV_QMD_AU_22K, #957).
+    Capability(href="/camera/streaming/vs/0"),
+)
 
 REGISTRY = DeviceRegistry(
     name="oven",
@@ -13,6 +21,7 @@ REGISTRY = DeviceRegistry(
                 *ignored.without("/configuration/vs/0"),
                 *common.UNIVERSAL,
                 *common.POWER,
+                *_COVERAGE,
                 oven.OVEN_CAVITY,
                 oven.OVEN_SETPOINT,
                 oven.OVEN_TEMP_CURRENT_OCF,
