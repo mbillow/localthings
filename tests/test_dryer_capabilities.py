@@ -437,3 +437,19 @@ def test_the_tp6x_dryer_exposes_both_course_controls():
     )
     assert reminder.exists_fn is not None
     assert not reminder.exists_fn({"x.com.samsung.da.options": ["LaundryOutTime_45"]}, {})
+
+
+def test_awm_m64_dryer_binds_its_sound_and_panel_resources():
+    """The AWM-M64 dryers (DV90F53AESAC here; a DV90F09F4SU3 reports the
+    same hrefs) bind the sound settings the washer-dryer binds and leave no
+    href unbound, which clears the coverage-gap repair."""
+    resources = _load_device("dryer_dv90f53aesac")
+    reg = resolve(resources, device_types=("oic.wk.d", "oic.d.dryer"))
+    assert reg is not None and reg.name == "dryer"
+    unbound = []
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=unbound.append)
+    assert unbound == []
+    state = flatten(bound, resources)
+    assert state["sound_tone"] == "1"
+    assert state["sound_volume"] == 7
+    assert state["sound_output"] == "speaker"

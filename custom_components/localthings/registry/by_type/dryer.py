@@ -12,9 +12,41 @@ bespoke variant.
 
 from dataclasses import replace
 
-from ..capabilities import common, cooktop, dryer, ignored, laundry, operational
+from ..capabilities import (
+    air_purifier,
+    common,
+    cooktop,
+    dryer,
+    ignored,
+    laundry,
+    operational,
+    water_purifier,
+)
+from ..capability import Capability
 from ..entities import BinarySensorDesc, ButtonDesc, SelectDesc, SensorDesc, SwitchDesc
 from ._base import DeviceRegistry, _build
+
+# Sound settings on the AWM-M64 dryers (DV90F53AESAC, AWM-US-M64-25-DV90;
+# DV90F09F4SU3, AWM-EU-M64-24-DV94). Same tone/volume/output shapes as the
+# AWM-M64 washer-dryer, so the same capabilities washer.py uses: volume
+# reports min/max/resolution (resolution 1, laundry.SOUND_VOLUME hardcodes
+# the dishwasher's 5) and output reports deviceType+alarmInMute.
+_SOUND = (
+    laundry.SOUND_TONE,
+    air_purifier.SOUND_VOLUME,
+    water_purifier.SOUND_OUTPUT,
+)
+
+# Reported by the same AWM-M64 dryers and ignored for the same reasons as on
+# the washer: opaque voice-pack IDs, panel accessibility with no write
+# contract, and a subdevices list with no fields. /water/consumption/vs/0
+# carries no fields on a dryer.
+_IGNORED_HERE = (
+    Capability(href="/settings/sound/voice/vs/0"),
+    Capability(href="/accessibility/vs/0"),
+    Capability(href="/subdevices/vs/0"),
+    Capability(href="/water/consumption/vs/0"),
+)
 
 REGISTRY = DeviceRegistry(
     name="dryer",
@@ -26,6 +58,8 @@ REGISTRY = DeviceRegistry(
             operational.OPERATIONAL_STATE,
             laundry.DOOR_LED,
             laundry.SOUND_MODE,
+            *_SOUND,
+            *_IGNORED_HERE,
             laundry.BUZZER_SOUND,
             laundry.JOB_BEGINNING_STATUS,
             dryer.DRYER_SETTINGS,
