@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import resolve
+from custom_components.localthings.registry.capabilities.common import epoch_to_utc
 from custom_components.localthings.registry.discovery import discover
 from tests.conftest import _load_device
 
@@ -128,7 +129,42 @@ def test_the_powerbot_9500_last_clean_report_becomes_sensors():
     assert state["robot_last_clean_elapsed"] == 76
     assert state["robot_last_clean_cells"] == 67
     assert state["robot_last_clean_type"] == "area"
-    assert state["robot_last_clean_suction"] == "off"
+    assert state["robot_last_clean_suction"] == "normal"
     assert state["robot_last_clean_error"] == "none"
     assert state["robot_voice_feedback_language"] == "en_US_W"
     assert state["robot_speaker_level"] == "mute"
+
+
+def _clean_report_state(**fields):
+    base = {"rt": ["x.com.samsung.da.cleanreport"], "if": ["oic.if.s"]}
+    resources = {
+        **_load_device("robot_vacuum_jetbot_combo"),
+        "/map/cleanreport/vs/0": {
+            **base,
+            **{f"x.com.samsung.da.{k}": v for k, v in fields.items()},
+        },
+    }
+    reg = resolve(resources, device_types=_DEVICE_TYPES)
+    assert reg is not None
+    return flatten(discover(resources, reg.capabilities, reg.pattern_capabilities), resources)
+
+
+def test_a_clean_report_with_no_run_yet_reads_unknown_not_1970():
+    state = _clean_report_state(startTime="0", suction="Turbo_On", error="NoPrefix", cleanBase="")
+    assert state.get("robot_last_clean_start") is None
+    assert state["robot_last_clean_suction"] == "turbo"
+    assert state["robot_last_clean_error"] == "noprefix"
+    assert state.get("robot_last_clean_type") is None
+
+
+def test_an_out_of_range_epoch_does_not_raise():
+    assert epoch_to_utc("1e20") is None
+    assert epoch_to_utc("inf") is None
+    assert _clean_report_state(startTime="inf").get("robot_last_clean_start") is None
+
+
+def test_the_voice_and_speaker_sensors_are_diagnostic():
+    from custom_components.localthings.registry.capabilities import robot_vacuum as rv
+
+    for cap in (rv.VOICE_FEEDBACK, rv.SPEAKER_LEVEL):
+        assert [d.entity_category for d in cap.entities] == ["diagnostic"]

@@ -2286,7 +2286,7 @@
         "name": "Typ posledního úklidu"
       },
       "robot_last_clean_suction": {
-        "name": "Sání při posledním úklidu"
+        "name": "Sací výkon při posledním úklidu"
       },
       "robot_last_clean_error": {
         "name": "Chyba při posledním úklidu"

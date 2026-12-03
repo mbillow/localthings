@@ -2286,7 +2286,7 @@
         "name": "Vrsta poslednjeg čišćenja"
       },
       "robot_last_clean_suction": {
-        "name": "Usisavanje poslednjeg čišćenja"
+        "name": "Snaga usisavanja poslednjeg čišćenja"
       },
       "robot_last_clean_error": {
         "name": "Greška poslednjeg čišćenja"
@@ -2295,7 +2295,7 @@
         "name": "Jezik glasovnih poruka"
       },
       "robot_speaker_level": {
-        "name": "Nivo zvučnika"
+        "name": "Jačina zvučnika"
       },
       "oven_setpoint": {
         "name": "Zadana vrednost"

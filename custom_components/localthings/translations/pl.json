@@ -2286,7 +2286,7 @@
         "name": "Typ ostatniego sprzątania"
       },
       "robot_last_clean_suction": {
-        "name": "Ssanie w ostatnim sprzątaniu"
+        "name": "Siła ssania w ostatnim sprzątaniu"
       },
       "robot_last_clean_error": {
         "name": "Błąd ostatniego sprzątania"

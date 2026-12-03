@@ -2280,7 +2280,7 @@
         "name": "마지막 청소 소요 시간"
       },
       "robot_last_clean_cells": {
-        "name": "마지막 청소 청소한 셀"
+        "name": "마지막 청소에서 청소한 셀"
       },
       "robot_last_clean_type": {
         "name": "마지막 청소 유형"
@@ -2295,7 +2295,7 @@
         "name": "음성 안내 언어"
       },
       "robot_speaker_level": {
-        "name": "스피커 레벨"
+        "name": "스피커 볼륨"
       },
       "oven_setpoint": {
         "name": "설정 온도"

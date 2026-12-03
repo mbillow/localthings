@@ -2286,7 +2286,7 @@
         "name": "Typ posledného upratovania"
       },
       "robot_last_clean_suction": {
-        "name": "Sanie pri poslednom upratovaní"
+        "name": "Sací výkon pri poslednom upratovaní"
       },
       "robot_last_clean_error": {
         "name": "Chyba pri poslednom upratovaní"

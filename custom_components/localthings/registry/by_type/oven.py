@@ -5,12 +5,12 @@ from ..capabilities import range as range_caps
 from ..capability import Capability
 from ._base import DeviceRegistry, _build, read_only_when
 
-# Bound with no entity.
+# Bound with no entity: no control is confirmed for any of these.
 _COVERAGE = (
     # The camera's streaming availability and onboarding state, with no
     # control to expose (LCD_A311D_OV_QMD_AU_22K, #957).
     Capability(href="/camera/streaming/vs/0"),
-    # STUN server and the supported audio/video directions for that camera
+    # STUN server and the audio direction for that camera
     # (LCD_A311D_OV_PP_US_23K, #959).
     Capability(href="/webrtc/vs/0"),
     # Panel display accessibility, in the nested shape the washer and Family

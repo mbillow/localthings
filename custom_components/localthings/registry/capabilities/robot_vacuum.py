@@ -589,22 +589,31 @@ MOVEMENT = Capability(
 )
 
 
+def _token_part(rep: dict, field: str) -> str | None:
+    """The value of a `<Group>_<Value>` token ('Cleaning_Area' -> 'Area')."""
+    raw = rep.get(field)
+    if not isinstance(raw, str) or not raw:
+        return None
+    return raw.partition("_")[2] or raw
+
+
 def _token_name(field: str):
-    """A `<Group>_<Value>` token ('Cleaning_Area') as its lower-cased value
-    ('area'), the shape the robot's other token states use."""
+    return lambda rep: None if (part := _token_part(rep, field)) is None else part.lower()
 
-    def value(rep):
-        raw = rep.get(field)
-        if not isinstance(raw, str) or not raw:
+
+def _clean_start(value):
+    """The run's start, or None for the 0 a robot that never cleaned would
+    report rather than a 1970 date."""
+    try:
+        if float(value) <= 0:
             return None
-        return raw.partition("_")[2].lower() or raw.lower()
-
-    return value
+    except (TypeError, ValueError):
+        return None
+    return epoch_to_utc(value)
 
 
 # The last cleaning run (POWERBOT_9500_19P, #954). elapsedTime and
-# cleanedCell carry no unit in the rep, so they stay unitless. The newest
-# /history/vs/0 item repeats this run's fields, so history binds no entity.
+# cleanedCell carry no unit in the rep, so they stay unitless.
 CLEAN_REPORT = Capability(
     href="/map/cleanreport/vs/0",
     poll_tier="cold",
@@ -614,7 +623,7 @@ CLEAN_REPORT = Capability(
             field="x.com.samsung.da.startTime",
             device_class="timestamp",
             icon="mdi:clock-start",
-            value_fn=epoch_to_utc,
+            value_fn=_clean_start,
         ),
         SensorDesc(
             key="robot_last_clean_elapsed",
@@ -636,7 +645,8 @@ CLEAN_REPORT = Capability(
         SensorDesc(
             key="robot_last_clean_suction",
             icon="mdi:fan",
-            rep_fn=_token_name("x.com.samsung.da.suction"),
+            # Same names as the vacuum's fan speed: Turbo_Off is normal.
+            rep_fn=lambda rep: fan_speed(_token_part(rep, "x.com.samsung.da.suction")),
         ),
         SensorDesc(
             key="robot_last_clean_error",
@@ -673,8 +683,8 @@ SPEAKER_LEVEL = Capability(
 )
 
 
-# Bound with no entity: nothing here is state worth automating on, or it
-# can't be read without a unit or vocabulary no dump has confirmed yet.
+# Bound with no entity: nothing here is state worth automating on, or no dump
+# has made its meaning clear yet.
 COVERAGE: list[Capability] = [
     Capability(href=href)
     for href in (
@@ -749,12 +759,12 @@ COVERAGE: list[Capability] = [
         "/settings/vs/0",
         "/station/time/vs/0",
         "/wifi/level/vs/0",
-        # The remote-management PIN and its state (POWERBOT_9500_19P, #954):
-        # credential material. micomdata is only a zero length and location
-        # has no fields.
-        "/location/vs/0",
-        # Cleaning history; its newest item repeats /map/cleanreport/vs/0.
+        # The cleaning history's one item matches /map/cleanreport/vs/0
+        # (POWERBOT_9500_19P, #954), which has the sensors.
         "/history/vs/0",
+        # The remote-management PIN and its state: credential material.
+        # micomdata is only a zero length and location has no fields.
+        "/location/vs/0",
         "/rm/micomdata/vs/0",
         "/rm/pincode/vs/0",
         "/rm/state/vs/0",

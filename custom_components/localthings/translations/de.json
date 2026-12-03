@@ -2295,7 +2295,7 @@
         "name": "Sprache der Sprachausgabe"
       },
       "robot_speaker_level": {
-        "name": "Lautsprecherpegel"
+        "name": "Lautsprecherlautstärke"
       },
       "oven_setpoint": {
         "name": "Sollwert"

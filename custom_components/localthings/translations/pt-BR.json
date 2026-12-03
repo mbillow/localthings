@@ -2286,7 +2286,7 @@
         "name": "Tipo da última limpeza"
       },
       "robot_last_clean_suction": {
-        "name": "Sucção da última limpeza"
+        "name": "Potência de sucção da última limpeza"
       },
       "robot_last_clean_error": {
         "name": "Erro da última limpeza"
