@@ -759,6 +759,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._announces = False
         # The last cycle found the board in network standby, session open.
         self._standby_cycle = False
+        # True while the poll holds the session lock (_poll_lock).
+        self.polling = False
         # The last non-empty /oic/res answer: kept across a reconnect whose
         # identity read failed, since write-only hrefs are known only from it.
         self._last_oic_res: list = []
@@ -3630,6 +3632,16 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     # DataUpdateCoordinator hook
     # ------------------------------------------------------------------
 
+    @contextlib.asynccontextmanager
+    async def _poll_lock(self):
+        """The session lock, held by the poll; `polling` is true meanwhile."""
+        async with self._session_lock:
+            self.polling = True
+            try:
+                yield
+            finally:
+                self.polling = False
+
     async def _async_update_data(self) -> dict[str, Any]:
         # Stop any in-flight sub-poll before taking the session lock.
         if self._subpoll_task is not None:
@@ -3637,12 +3649,15 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._subpoll_task = None
         self._note_other_hosts()
 
-        async with self._session_lock:
-            self._standby_cycle = False
+        async with self._poll_lock():
+            # _standby_cycle keeps the last cycle's outcome until this one ends:
+            # a key sent during the poll is judged by it (av._known_off).
             try:
                 resources = await self.hass.async_add_executor_job(self._poll_once)
+                self._standby_cycle = False
                 self._mark_device_answered()
             except AuthRejected as e:
+                self._standby_cycle = False
                 await self.hass.async_add_executor_job(self._close_session)
                 raise ConfigEntryAuthFailed(str(e)) from e
             except BoardInStandby as e:
@@ -3651,6 +3666,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self._standby_cycle = True
                 return self._device_unreachable("device in standby", e)
             except Exception as e:
+                self._standby_cycle = False
                 if self._closed:
                     # async_close closed the session under this read: nothing
                     # to reconnect, and no device failure to report.
