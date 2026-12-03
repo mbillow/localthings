@@ -817,10 +817,17 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         device = self._device_code_for_hvac(hvac_mode)
         if device is None:
             return
+        powered_on = False
         if not self._is_on():
-            await self.coordinator.async_send_command(self._bound, ("power", True))
+            # Power on without a refresh (a mode write is refused while off): the board powers
+            # on in its last mode, and waiting for the poll left an MIM-H04N kit in Cool 10-20 s.
+            powered_on = await self.coordinator.async_send_command(
+                self._bound, ("power", True), refresh=False
+            )
         # The board might answer 4.00 to a write of the mode it is already in
         if device == _first(self._rep(MODE_HREF).get(_MODES_FIELD)):
+            if powered_on:
+                await self.coordinator.async_request_refresh()
             return
         await self.coordinator.async_send_command(self._bound, ("mode", device))
 
