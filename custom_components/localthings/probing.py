@@ -43,6 +43,16 @@ _LOGGER = logging.getLogger(__name__)
 # that address.
 _UNREACHABLE_ERRNOS = frozenset({errno.EHOSTUNREACH, errno.ENETUNREACH, errno.ENETDOWN})
 
+# A device's DTLS socket binds to port 0, so its endpoint lands wherever the
+# kernel puts it -- anywhere in the ephemeral range, not in the historical
+# 49152-49160 window the probe used to trust. When the cheap tiers find
+# nothing but the host is plainly up, one ClientHello per port over the whole
+# range is still a bounded (~10 s) question (issues #900, #903).
+WIDE_PROBE_PORT_RANGE = range(32768, 61000)
+WIDE_PROBE_BATCH = 512
+WIDE_PROBE_BATCH_PAUSE_S = 0.05
+WIDE_PROBE_REPLY_WAIT_S = 0.12
+
 
 @dataclass(frozen=True)
 class SweepResult:
@@ -385,6 +395,28 @@ def look(host: str) -> HostProbe:
         sweep.unreachable,
         candidates,
     )
+    # Tier 3b: the conventional window is a prior, not a protocol rule. A host
+    # that is plainly up -- refused or silent on the swept ports -- can still
+    # be serving DTLS from the rest of the kernel's ephemeral range.
+    if sweep.refused or sweep.live or advertised:
+        try:
+            wide = _wide_clienthello_scan(host)
+        except Exception as exc:  # guarded like every other tier
+            _LOGGER.debug("Wide ClientHello sweep unavailable on %s (%s)", host, exc)
+            wide = []
+        if wide:
+            _LOGGER.debug("Wide sweep confirmed DTLS port(s) on %s: %s", host, wide)
+            return HostProbe(
+                host=host,
+                candidates=wide,
+                confirmed=wide,
+                swept=sweep,
+                advertised=advertised,
+                plaintext=plaintext,
+                plaintext_port=plaintext_port,
+                legacy_http=legacy_http,
+                typeless_stack=typeless_stack,
+            )
     return HostProbe(
         host=host,
         candidates=candidates,
@@ -520,6 +552,60 @@ def _discover_advertised_ports(host: str) -> tuple[tuple[int, ...], int | None]:
     return tuple(ports), answered
 
 
+def _wide_clienthello_scan(host: str) -> list[int]:
+    """Ports on `host` that answered a bare DTLS ClientHello (issues #900, #903).
+
+    Same selection rule as `_clienthello_scan`: the reply's source port is the
+    endpoint, not the port dialled -- an OCF stack binds to port 0 and answers
+    from its ephemeral port. Swept by hand rather than through
+    `probe_dtls_ports`, whose 32-port cap makes a 28k-port range impractical;
+    this stays one datagram per port and is only reached when the conventional
+    tiers came up empty.
+    """
+    import random
+    import struct
+
+    random_bytes = bytes(random.getrandbits(8) for _ in range(32))
+    suites = bytes.fromhex("c02bc02f009c009d002f0035")
+    body = (
+        b"\xfe\xfd" + random_bytes + b"\x00" + b"\x00"
+        + struct.pack("!H", len(suites)) + suites + b"\x01\x00\x00\x00"
+    )
+    handshake = (
+        b"\x01" + len(body).to_bytes(3, "big") + b"\x00\x00"
+        + b"\x00\x00\x00" + len(body).to_bytes(3, "big") + body
+    )
+    record = (
+        b"\x16\xfe\xfd" + b"\x00\x00" + b"\x00" * 6
+        + struct.pack("!H", len(handshake)) + handshake
+    )
+
+    responders: set[int] = set()
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+        sock.setblocking(False)
+        for start in range(
+            WIDE_PROBE_PORT_RANGE.start, WIDE_PROBE_PORT_RANGE.stop, WIDE_PROBE_BATCH
+        ):
+            for port in range(start, min(start + WIDE_PROBE_BATCH, WIDE_PROBE_PORT_RANGE.stop)):
+                with contextlib.suppress(OSError):
+                    sock.sendto(record, (host, port))
+            deadline = time.monotonic() + WIDE_PROBE_REPLY_WAIT_S
+            while True:
+                try:
+                    _data, addr = sock.recvfrom(2048)
+                except BlockingIOError:
+                    if time.monotonic() >= deadline:
+                        break
+                    time.sleep(0.01)
+                    continue
+                except OSError:
+                    break
+                responders.add(addr[1])
+            time.sleep(WIDE_PROBE_BATCH_PAUSE_S)
+    _LOGGER.debug("Wide ClientHello sweep of %s: responders=%s", host, sorted(responders))
+    return order_candidates(sorted(responders))
+
+
 def moved_secure_port(
     host: str,
     current: int,
@@ -534,7 +620,10 @@ def moved_secure_port(
     move across a power cycle (WD86 58227 -> 41820, #435), so the stored
     one can go stale while the device is fine. The plaintext advertisement
     is tried first, then, with `probe_scan`, the slower ClientHello probe
-    (AV boards advertise nothing in plaintext). 5684 is never returned: it
+    (AV boards advertise nothing in plaintext). When that window is empty too
+    -- or `probe_scan` is off -- the sweep falls back to the kernel's whole
+    ephemeral range, since an AV board advertises nothing and binds to port 0
+    (issues #900, #903). 5684 is never returned: it
     answers on any board, and on the S61B it served no PSK session at all
     (#435). With `include_current`, `current` is returned when it is the
     port found: a device that came up during the failed handshake.
@@ -556,18 +645,30 @@ def moved_secure_port(
         return moved
     if include_current and current in advertised:
         return current
-    if not probe_scan:
-        return None
+    if probe_scan:
+        try:
+            live = _clienthello_scan(host, _probe_ports(advertised), _preferred_port(advertised))
+            for port in live:
+                if port not in skip:
+                    _LOGGER.debug("port on %s moved via ClientHello probe: %s", host, port)
+                    return port
+            if include_current and current in live:
+                return current
+        except Exception as exc:
+            _LOGGER.debug("ClientHello probe during port rediscovery on %s failed: %s", host, exc)
+    # Nothing advertised and the conventional window is empty: the endpoint can
+    # still be anywhere in the kernel's ephemeral range (issues #900, #903).
+    # This is the last lookup left, so it runs for flat and non-flat boards
+    # alike; the caller's backoff keeps a genuinely offline device cheap.
     try:
-        live = _clienthello_scan(host, _probe_ports(advertised), _preferred_port(advertised))
-        for port in live:
+        for port in _wide_clienthello_scan(host):
             if port not in skip:
-                _LOGGER.debug("port on %s moved via ClientHello probe: %s", host, port)
+                _LOGGER.debug("port on %s moved via wide ClientHello sweep: %s", host, port)
                 return port
-        if include_current and current in live:
-            return current
+            if include_current and port == current:
+                return current
     except Exception as exc:
-        _LOGGER.debug("ClientHello probe during port rediscovery on %s failed: %s", host, exc)
+        _LOGGER.debug("wide ClientHello sweep during port rediscovery on %s failed: %s", host, exc)
     return None
 
 
