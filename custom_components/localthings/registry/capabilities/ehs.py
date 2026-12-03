@@ -93,13 +93,18 @@ def setpoint_adjustable(rep):
     return not any(v is not None and v <= BOUND_SENTINEL for v in (lo, hi))
 
 
+def locks_in_auto(temperature_rep):
+    """Whether Auto locks this zone's setpoint: the MIM-H04EN does, and it
+    reports a setpoint button; TP1X boards report none and keep theirs."""
+    return "x.com.samsung.da.displaycondition.button" in temperature_rep
+
+
 def zone_setpoint_adjustable(temperature_rep, mode_rep):
-    """setpoint_adjustable, plus Auto on a zone that reports a setpoint button:
-    the MIM-H04EN locks it there but keeps Heat's range for ~20 s after the
-    switch. TP1X boards report no button and keep their setpoint in Auto."""
+    """setpoint_adjustable, plus Auto on a zone that locks there. The
+    MIM-H04EN keeps reporting Heat's range for ~20 s after the switch."""
     if not setpoint_adjustable(temperature_rep):
         return False
-    if "x.com.samsung.da.displaycondition.button" not in temperature_rep:
+    if not locks_in_auto(temperature_rep):
         return True
     return str(_first_mode(mode_rep or {})).lower() != "auto"
 

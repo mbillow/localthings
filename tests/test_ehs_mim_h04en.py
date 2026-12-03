@@ -230,7 +230,7 @@ def test_mim_zone_locks_as_soon_as_mode_reads_auto():
     assert entity.native_target_temperature is None
 
 
-async def test_switching_to_auto_with_a_temperature_refuses_the_setpoint():
+async def test_switching_to_auto_with_a_temperature_writes_nothing():
     resources = _heat_pump()
     _set_heat(resources)
     entity, coordinator = _zone_climate(resources)
@@ -247,7 +247,24 @@ async def test_switching_to_auto_with_a_temperature_refuses_the_setpoint():
     coordinator.async_send_command = send
     with pytest.raises(ServiceValidationError):
         await entity.async_set_temperature(hvac_mode=HVACMode.AUTO, temperature=40)
-    assert [payload for _, payload in coordinator.commands] == [("mode", "Auto")]
+    assert coordinator.commands == []
+
+
+async def test_switching_from_auto_to_heat_with_a_temperature_writes_both():
+    entity, coordinator = _zone_climate(resources := _heat_pump())
+
+    async def send(bound, payload):
+        # The coordinator's refresh after the mode write reads Heat's unlocked rep.
+        coordinator.commands.append((bound, payload))
+        if payload == ("mode", "Heat"):
+            _set_heat(resources)
+
+    coordinator.async_send_command = send
+    await entity.async_set_temperature(hvac_mode=HVACMode.HEAT, temperature=40)
+    assert [payload for _, payload in coordinator.commands] == [
+        ("mode", "Heat"),
+        ("temperature", 40.0),
+    ]
 
 
 def test_legacy_zone_number_refuses_while_locked():

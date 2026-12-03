@@ -9,7 +9,7 @@ device-wide on EHS, so changing one zone's HVAC mode changes every zone's.
 
 from __future__ import annotations
 
-from typing import cast
+from typing import NoReturn, cast
 
 from homeassistant.components.climate import ClimateEntity, ClimateEntityFeature, HVACMode
 from homeassistant.const import UnitOfTemperature
@@ -19,7 +19,12 @@ from .const import DOMAIN
 from .coordinator import LocalThingsCoordinator
 from .entity import LocalThingsEntity
 from .registry.capabilities.common import normalize_temp_unit
-from .registry.capabilities.ehs import encode_like, setpoint_bounds, zone_setpoint_adjustable
+from .registry.capabilities.ehs import (
+    encode_like,
+    locks_in_auto,
+    setpoint_bounds,
+    zone_setpoint_adjustable,
+)
 from .registry.entities import ZoneClimateDesc
 
 # The same mapping HA core's smartthings integration uses for EHS zones.
@@ -157,20 +162,31 @@ class LocalThingsZoneClimate(LocalThingsEntity, ClimateEntity):
 
     async def async_set_temperature(self, **kwargs) -> None:
         hvac_mode = kwargs.get("hvac_mode")
+        temp = kwargs.get("temperature")
+        # Refuse before the mode write, so the call isn't half applied.
+        if (
+            temp is not None
+            and hvac_mode == HVACMode.AUTO
+            and locks_in_auto(self._rep(self._desc.temperature_href))
+        ):
+            self._refuse_setpoint()
         if hvac_mode is not None:
             await self.async_set_hvac_mode(hvac_mode)
             if hvac_mode == HVACMode.OFF:
                 return
-        temp = kwargs.get("temperature")
         if temp is not None:
             if not self._adjustable():
-                raise ServiceValidationError(
-                    translation_domain=DOMAIN, translation_key="setpoint_not_adjustable"
-                )
+                self._refuse_setpoint()
             sample = self._rep(self._desc.temperature_href).get("x.com.samsung.da.desired")
             await self.coordinator.async_send_command(
                 self._bound, ("temperature", encode_like(temp, sample))
             )
+
+    @staticmethod
+    def _refuse_setpoint() -> NoReturn:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN, translation_key="setpoint_not_adjustable"
+        )
 
     async def async_turn_on(self) -> None:
         await self.coordinator.async_send_command(self._bound, ("power", True))
