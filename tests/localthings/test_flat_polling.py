@@ -690,10 +690,13 @@ def test_only_an_explicit_off_is_standby(rep: dict, off: bool) -> None:
     assert reads_off(rep) is off
 
 
-@pytest.mark.parametrize(("family", "skipped"), [("tv", True), ("monitor", False)])
+@pytest.mark.parametrize(
+    ("family", "skipped"), [("tv", True), ("monitor", True), ("soundbar", False)]
+)
 def test_a_tv_does_not_read_its_unanswered_resources(family: str, skipped: bool) -> None:
-    """Each would only wait out a read timeout in every TV discovery; other
-    families read them, and they still count as advertised."""
+    """Each would only wait out a read timeout in every TV discovery, and a
+    monitor inherits that from the TV registry; other families read them, and
+    they still count as advertised."""
     unread = ["/sec/tv/remotecontrol", "/sec/tv/launchnativeapp", "/autoreconnect/ap"]
     hrefs = [*unread, "/sec/tv/showmenu", "/sec/tv/uicontrol"]
     board = FakeFlatSession(
