@@ -2555,6 +2555,9 @@
       "pre_wash": {
         "name": "Vorwäsche"
       },
+      "quick_drive": {
+        "name": "QuickDrive"
+      },
       "rapid_freezing": {
         "name": "Schnellgefrieren"
       },
@@ -3110,6 +3113,9 @@
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Bubble Soak ist bei dem ausgewählten Programm nicht verfügbar."
+    },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive ist für das ausgewählte Programm nicht verfügbar."
     },
     "pre_wash_unavailable_for_cycle": {
       "message": "Vorwäsche ist bei dem ausgewählten Programm nicht verfügbar."

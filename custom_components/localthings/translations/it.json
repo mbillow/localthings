@@ -2561,6 +2561,9 @@
       "pre_wash": {
         "name": "Prelavaggio"
       },
+      "quick_drive": {
+        "name": "QuickDrive"
+      },
       "rapid_freezing": {
         "name": "Congelamento rapido"
       },
@@ -3110,6 +3113,9 @@
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Smacchia tutto+ non è disponibile per il ciclo selezionato."
+    },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive non è disponibile per il ciclo selezionato."
     },
     "pre_wash_unavailable_for_cycle": {
       "message": "Prelavaggio non è disponibile per il ciclo selezionato."

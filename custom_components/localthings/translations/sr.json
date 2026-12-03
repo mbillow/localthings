@@ -2561,6 +2561,9 @@
       "pre_wash": {
         "name": "Претпрање"
       },
+      "quick_drive": {
+        "name": "QuickDrive"
+      },
       "rapid_freezing": {
         "name": "Брзо замрзавање"
       },
@@ -3110,6 +3113,9 @@
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Натапање мехурићима (Bubble Soak) није доступно на изабраном циклусу."
+    },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive није доступан за изабрани циклус."
     },
     "pre_wash_unavailable_for_cycle": {
       "message": "Претпрање није доступно на изабраном циклусу."

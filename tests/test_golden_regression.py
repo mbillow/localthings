@@ -2586,6 +2586,16 @@ def test_flexdry_upper_section_binds_its_connection_flag():
     assert flatten(bound, resources)["cloud_connected"] is True
 
 
+@pytest.mark.parametrize("name", ["washer_ww11db7b94geu4", "dryer_dv90db7845geu4"])
+def test_registry_reproduces_golden_state_keys_for_quick_drive_models(name):
+    """The two hardware-tested QuickDrive models use full diagnostics captures."""
+    from tests.conftest import _load_device
+
+    resources = _load_device(name)
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    assert _new_state_keys(name, resources) == golden["state_keys"]
+
+
 def test_registry_reproduces_golden_state_keys_for_soundbar_q800a():
     """Selected Q800A channel resource, routed by its OCF device type."""
     from tests.conftest import _load_device

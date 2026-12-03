@@ -2561,6 +2561,9 @@
       "pre_wash": {
         "name": "Pranie wstępne"
       },
+      "quick_drive": {
+        "name": "QuickDrive"
+      },
       "rapid_freezing": {
         "name": "Szybkie mrożenie"
       },
@@ -3110,6 +3113,9 @@
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Namaczanie w pianie nie jest dostępne w wybranym cyklu."
+    },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive nie jest dostępne w wybranym cyklu."
     },
     "pre_wash_unavailable_for_cycle": {
       "message": "Pranie wstępne nie jest dostępne w wybranym cyklu."

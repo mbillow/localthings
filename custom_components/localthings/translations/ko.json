@@ -2561,6 +2561,9 @@
       "pre_wash": {
         "name": "예비 세탁"
       },
+      "quick_drive": {
+        "name": "QuickDrive"
+      },
       "rapid_freezing": {
         "name": "급속 냉동"
       },
@@ -3110,6 +3113,9 @@
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "선택한 코스에서는 버블 불림을 사용할 수 없습니다."
+    },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "선택한 코스에서는 QuickDrive를 사용할 수 없습니다."
     },
     "pre_wash_unavailable_for_cycle": {
       "message": "선택한 코스에서는 예비 세탁을 사용할 수 없습니다."

@@ -2561,6 +2561,9 @@
       "pre_wash": {
         "name": "Prélavage"
       },
+      "quick_drive": {
+        "name": "QuickDrive"
+      },
       "rapid_freezing": {
         "name": "Congélation rapide"
       },
@@ -3110,6 +3113,9 @@
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Le trempage bulles n'est pas disponible avec le programme sélectionné."
+    },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive n’est pas disponible pour le cycle sélectionné."
     },
     "pre_wash_unavailable_for_cycle": {
       "message": "Le prélavage n'est pas disponible avec le programme sélectionné."
