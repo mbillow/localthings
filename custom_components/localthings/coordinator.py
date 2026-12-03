@@ -788,6 +788,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._flat = self._entry.data.get(CONF_READ_MODE) == READ_MODE_PER_HREF
         self._read_mode_checked = False
         self._flat_poll = 0
+        # A TV's full-read hrefs, read after the poll's lock hold, per href.
+        self._full_read_hrefs: list[str] = []
         self._subpoll_turn = 0
         # Set per family at discovery (registry/by_type).
         self._subscribe_tiers: tuple[str, ...] = ("hot", "warm")
@@ -1941,9 +1943,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         Before discovery this reads everything /oic/res advertises; after it,
         bound and cold-tier hrefs minus hot/warm ones, which _run_subpolls
-        refreshes. No answer at all is a dead session, and so is none from the
-        family's awake href, which is read first; its answer saying off raises
-        `BoardInStandby`.
+        refreshes. A TV leaves those in `_full_read_hrefs`, read after the poll
+        one href per lock hold. No answer at all is a dead session, and so is
+        none from the family's awake href, which is read first; its answer
+        saying off raises `BoardInStandby`.
         """
         awake = self._awake_href()
         if not self._discovered:
@@ -1988,7 +1991,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 ({bound.href for bound in self.bound} | set(self._cold_hrefs)) - skip,
                 key=lambda href: (href in self._unconfirmed or href in self._pruned, href),
             )
-            if hrefs:
+            if hrefs and results and self.is_tv():
+                # The awake read answered: the rest follows per href.
+                self._full_read_hrefs = hrefs
+            elif hrefs:
                 if results:
                     sess.pace()
                 results.update(
@@ -2133,6 +2139,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 if self._flat
                 else {}
             )
+            if self._flat and self.is_tv():
+                await self._async_read_per_href(hrefs, limits)
+                continue
             if self._flat:
                 await self._async_subpoll_batch(hrefs, limits)
                 continue
@@ -2142,14 +2151,41 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             for href in hrefs:
                 await self._async_subpoll_batch([href], limits)
 
-    async def _async_subpoll_batch(self, hrefs: list[str], limits: dict) -> None:
+    async def _async_read_per_href(
+        self, hrefs: list[str], limits: dict, *, apply: bool = True
+    ) -> dict[str, dict]:
+        """A TV's flat reads, one lock hold per href: a key or write waits for
+        one read (~0.3 s) rather than the pass (up to 2.8 s). The budget counts
+        the reads, not the waits for the lock between them."""
+        results: dict[str, dict] = {}
+        left = limits["budget"]
+        for index, href in enumerate(hrefs):
+            if left <= 0:
+                self._log.debug("flat read budget spent; skipping %d hrefs", len(hrefs) - index)
+                break
+            read, held = await self._async_subpoll_batch(
+                [href], {**limits, "budget": left}, apply=apply
+            )
+            results.update(read)
+            left -= held
+        return results
+
+    async def _async_subpoll_batch(
+        self, hrefs: list[str], limits: dict, *, apply: bool = True
+    ) -> tuple[dict[str, dict], float]:
+        """Read `hrefs` under one hold of the session lock; returns the reps
+        and the time held."""
         async with self._session_lock:
+            started = time.monotonic()
             stop = threading.Event()
             job = self.hass.async_add_executor_job(
-                functools.partial(self._poll_hrefs_blocking, hrefs, stop=stop, **limits)
+                functools.partial(
+                    self._poll_hrefs_blocking, hrefs, stop=stop, apply=apply, **limits
+                )
             )
+            results: dict[str, dict] = {}
             try:
-                await asyncio.shield(job)
+                results = await asyncio.shield(job)
             except asyncio.CancelledError:
                 # Cancelling doesn't stop the thread, and the summary poll
                 # takes the lock straight after cancelling this task: hold
@@ -2158,7 +2194,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 await asyncio.wait({job})
                 raise
             except Exception as e:
-                self._log.debug("sub-poll batch failed: %s", e)
+                self._log.debug("read of %s failed: %s", ", ".join(hrefs), e)
+            return results, time.monotonic() - started
 
     # ------------------------------------------------------------------
     # Discovery (runs once on first successful poll)
@@ -3719,6 +3756,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         if not self._flat:
             await self._async_poll_subdevice_seeds(resources)
+        if self._full_read_hrefs:
+            hrefs, self._full_read_hrefs = self._full_read_hrefs, []
+            limits = {"timeout": self._FLAT_TIMEOUT_S, "budget": self._FLAT_BUDGET_S}
+            resources.update(await self._async_read_per_href(hrefs, limits, apply=False))
 
         if not self._discovered:
             # One-time (issue #177): find sibling subdevices before the

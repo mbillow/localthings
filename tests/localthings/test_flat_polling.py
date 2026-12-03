@@ -637,10 +637,9 @@ def test_a_full_sweep_without_the_switch_fails(hass: HomeAssistant, mock_entry) 
         coordinator._poll_once()
 
     coordinator._session = cast(Any, FakeFlatSession(resources=_TV_ON, links=_TV_LINKS))
-    assert coordinator._poll_once() == {
-        "/sec/tv/audio": {"volume": 9},
-        _TV_SWITCH: {"value": True},
-    }
+    # The rest of a TV's sweep is read after the poll, one href per lock hold.
+    assert coordinator._poll_once() == {_TV_SWITCH: {"value": True}}
+    assert coordinator._full_read_hrefs == ["/sec/tv/audio"]
 
 
 def test_the_switch_is_not_required_once_nothing_is_bound_to_it(
@@ -835,6 +834,14 @@ def test_a_full_sweep_reads_the_awake_href_once_then_paces(hass: HomeAssistant, 
     coordinator._failed_cycles = 1  # back from dark: a full sweep
 
     coordinator._poll_flat_blocking(coordinator._session)
+
+    assert events == [_TV_SWITCH]
+    assert _TV_SWITCH not in coordinator._full_read_hrefs
+
+    # A family read in full under one hold paces after its awake read.
+    events.clear()
+    with patch.object(coordinator, "is_tv", return_value=False):
+        coordinator._poll_flat_blocking(coordinator._session)
 
     assert events[:2] == [_TV_SWITCH, "pace"]
     assert events.count(_TV_SWITCH) == 1
