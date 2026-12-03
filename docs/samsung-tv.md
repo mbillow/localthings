@@ -12,8 +12,12 @@ with Smart Monitors, plus its own entities:
   endpoint is gone in standby, except during the TV's short wakes from network
   standby, when the power switch is written instead (see below). Wi-Fi wake
   needs the TV's "Power On with Mobile" setting.
-- **Remote** (`remote.send_command` with `KEY_*` names or aliases), **notify**
-  (an on-screen pop-up), an **Open app** select and a **screen off** button.
+- **Remote** (`remote.send_command` with `KEY_*` names or aliases; while the TV
+  is off (in standby, unreachable, or two polls failed) a key fails at once with
+  "The TV is off", unless a turn-on is under way, which it waits for, up to 30
+  s. A `KEY_POWER` or `KEY_POWERON` sent first while the TV is off turns it on
+  as `remote.turn_on` does, and the keys after it wait for that), **notify** (an
+  on-screen pop-up), an **Open app** select and a **screen off** button.
 - The `search`, `open_settings`, `set_sleep_timer` and `forget_known_apps`
   actions.
 - A **picture mode** select.
