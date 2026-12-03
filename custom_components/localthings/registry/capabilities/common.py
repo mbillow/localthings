@@ -85,7 +85,7 @@ def epoch_to_utc(value):
     bare epoch rather than the ISO string parse_iso_utc handles."""
     try:
         return datetime.fromtimestamp(float(value), tz=UTC)
-    except (TypeError, ValueError, OSError):
+    except (TypeError, ValueError, OSError, OverflowError):
         return None
 
 

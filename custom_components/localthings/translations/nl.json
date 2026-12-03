@@ -2273,6 +2273,30 @@
       "robot_movement": {
         "name": "Beweging"
       },
+      "robot_last_clean_start": {
+        "name": "Laatste reiniging gestart"
+      },
+      "robot_last_clean_elapsed": {
+        "name": "Duur van laatste reiniging"
+      },
+      "robot_last_clean_cells": {
+        "name": "Gereinigde cellen laatste reiniging"
+      },
+      "robot_last_clean_type": {
+        "name": "Type laatste reiniging"
+      },
+      "robot_last_clean_suction": {
+        "name": "Zuigkracht laatste reiniging"
+      },
+      "robot_last_clean_error": {
+        "name": "Fout laatste reiniging"
+      },
+      "robot_voice_feedback_language": {
+        "name": "Taal van spraakfeedback"
+      },
+      "robot_speaker_level": {
+        "name": "Luidsprekerniveau"
+      },
       "oven_setpoint": {
         "name": "Instelpunt"
       },

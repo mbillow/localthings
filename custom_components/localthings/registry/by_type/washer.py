@@ -31,6 +31,9 @@ _IGNORED_HERE = (
     # font size) in a nested {value, supportedValues} shape with no write
     # contract seen on any board yet.
     Capability(href="/accessibility/vs/0"),
+    # Reports no fields on the AWM-EU-M64-24-WD80 washer (#952), so no
+    # sibling ids to follow; registry/subdevices.py reads it where it lists some.
+    Capability(href="/subdevices/vs/0"),
 )
 
 REGISTRY = DeviceRegistry(

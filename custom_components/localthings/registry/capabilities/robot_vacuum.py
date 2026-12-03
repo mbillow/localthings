@@ -24,7 +24,7 @@ from ..entities import (
     SwitchDesc,
     VacuumDesc,
 )
-from .common import int_or_none
+from .common import epoch_to_utc, int_or_none
 
 HREF_MODE = "/mode/vs/0"
 MODES_FIELD = "x.com.samsung.da.modes"
@@ -589,8 +589,102 @@ MOVEMENT = Capability(
 )
 
 
-# Bound with no entity: nothing here is state worth automating on, or it
-# can't be read without a unit or vocabulary no dump has confirmed yet.
+def _token_part(rep: dict, field: str) -> str | None:
+    """The value of a `<Group>_<Value>` token ('Cleaning_Area' -> 'Area')."""
+    raw = rep.get(field)
+    if not isinstance(raw, str) or not raw:
+        return None
+    return raw.partition("_")[2] or raw
+
+
+def _token_name(field: str):
+    return lambda rep: None if (part := _token_part(rep, field)) is None else part.lower()
+
+
+def _clean_start(value):
+    """The run's start, or None for the 0 a robot that never cleaned would
+    report rather than a 1970 date."""
+    try:
+        if float(value) <= 0:
+            return None
+    except (TypeError, ValueError):
+        return None
+    return epoch_to_utc(value)
+
+
+# The last cleaning run (POWERBOT_9500_19P, #954). elapsedTime and
+# cleanedCell carry no unit in the rep, so they stay unitless.
+CLEAN_REPORT = Capability(
+    href="/map/cleanreport/vs/0",
+    poll_tier="cold",
+    entities=(
+        SensorDesc(
+            key="robot_last_clean_start",
+            field="x.com.samsung.da.startTime",
+            device_class="timestamp",
+            icon="mdi:clock-start",
+            value_fn=_clean_start,
+        ),
+        SensorDesc(
+            key="robot_last_clean_elapsed",
+            field="x.com.samsung.da.elapsedTime",
+            icon="mdi:timer-outline",
+            value_fn=int_or_none,
+        ),
+        SensorDesc(
+            key="robot_last_clean_cells",
+            field="x.com.samsung.da.cleanedCell",
+            icon="mdi:grid",
+            value_fn=int_or_none,
+        ),
+        SensorDesc(
+            key="robot_last_clean_type",
+            icon="mdi:vacuum",
+            rep_fn=_token_name("x.com.samsung.da.cleanBase"),
+        ),
+        SensorDesc(
+            key="robot_last_clean_suction",
+            icon="mdi:fan",
+            # Same names as the vacuum's fan speed: Turbo_Off is normal.
+            rep_fn=lambda rep: fan_speed(_token_part(rep, "x.com.samsung.da.suction")),
+        ),
+        SensorDesc(
+            key="robot_last_clean_error",
+            icon="mdi:alert-circle-outline",
+            rep_fn=_token_name("x.com.samsung.da.error"),
+        ),
+    ),
+)
+
+VOICE_FEEDBACK = Capability(
+    href="/voicefeedback/vs/0",
+    poll_tier="cold",
+    entities=(
+        SensorDesc(
+            key="robot_voice_feedback_language",
+            field="x.com.samsung.da.locale",
+            icon="mdi:account-voice",
+            entity_category="diagnostic",
+        ),
+    ),
+)
+
+SPEAKER_LEVEL = Capability(
+    href="/speaker/level/vs/0",
+    poll_tier="cold",
+    entities=(
+        SensorDesc(
+            key="robot_speaker_level",
+            field="x.com.samsung.da.speakerLevel",
+            icon="mdi:volume-medium",
+            entity_category="diagnostic",
+        ),
+    ),
+)
+
+
+# Bound with no entity: nothing here is state worth automating on, or no dump
+# has made its meaning clear yet.
 COVERAGE: list[Capability] = [
     Capability(href=href)
     for href in (
@@ -599,10 +693,10 @@ COVERAGE: list[Capability] = [
         *(
             f"/map/{name}/vs/0"
             for name in (
-                "areaclean", "areaname", "areaoption", "areaorder", "carpet", "cleaninfo",
-                "climbzone", "divide", "floorpattern", "list", "merge", "objectclean",
+                "areaclean", "areamove", "areaname", "areaoption", "areaorder", "carpet",
+                "cleaninfo", "climbzone", "divide", "floorpattern", "list", "merge", "objectclean",
                 "objectinfo", "obstacle", "obstacleinfo", "padlocation", "recognitioninfo",
-                "restrict", "spotclean", "spotinfo", "stainclean",
+                "restrict", "spotclean", "spotinfo", "stainclean", "update",
             )
         ),
         "/map/vs/0",
@@ -620,6 +714,7 @@ COVERAGE: list[Capability] = [
         "/pet/find/vs/0",
         "/pet/installedappid/vs/0",
         "/pet/monitoring/vs/0",
+        "/pet/report/vs/0",
         "/pet/status/vs/0",
         "/sound/detection/vs/0",
         "/streaming/vs/0",
@@ -664,5 +759,17 @@ COVERAGE: list[Capability] = [
         "/settings/vs/0",
         "/station/time/vs/0",
         "/wifi/level/vs/0",
+        # The cleaning history's one item matches /map/cleanreport/vs/0
+        # (POWERBOT_9500_19P, #954), which has the sensors.
+        "/history/vs/0",
+        # The remote-management PIN and its state: credential material.
+        # micomdata is only a zero length and location has no fields.
+        "/location/vs/0",
+        "/rm/micomdata/vs/0",
+        "/rm/pincode/vs/0",
+        "/rm/state/vs/0",
+        # Holds the SmartThings account token, which the diagnostics redact
+        # whole (JETBOT_COMBOT_9X00_24K, #968); never an entity.
+        "/smartthings/token/vs/0",
     )
 ]  # fmt: skip

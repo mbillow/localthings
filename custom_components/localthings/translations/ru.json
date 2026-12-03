@@ -2273,6 +2273,30 @@
       "robot_movement": {
         "name": "Движение"
       },
+      "robot_last_clean_start": {
+        "name": "Начало последней уборки"
+      },
+      "robot_last_clean_elapsed": {
+        "name": "Длительность последней уборки"
+      },
+      "robot_last_clean_cells": {
+        "name": "Очищенные ячейки последней уборки"
+      },
+      "robot_last_clean_type": {
+        "name": "Тип последней уборки"
+      },
+      "robot_last_clean_suction": {
+        "name": "Мощность всасывания последней уборки"
+      },
+      "robot_last_clean_error": {
+        "name": "Ошибка последней уборки"
+      },
+      "robot_voice_feedback_language": {
+        "name": "Язык голосовых подсказок"
+      },
+      "robot_speaker_level": {
+        "name": "Уровень громкости динамика"
+      },
       "oven_setpoint": {
         "name": "Уставка"
       },

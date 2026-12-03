@@ -36,3 +36,35 @@ def test_family_hub_screen_resources_bind_without_entities():
     bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=unbound.append)
     assert not set(_SCREEN) & set(unbound)
     assert not any(b.href in _SCREEN for b in bound)
+
+
+# From the 26K_REF_LCD_FHUB11.0 diagnostics in #960 and #961.
+_FHUB11 = {
+    "/audio/vs/0": {
+        "rt": ["x.com.samsung.da.audio"],
+        "if": ["oic.if.a"],
+        "x.com.samsung.da.volumeLevel": 7,
+    },
+    "/contents/familypost/vs/0": {
+        "rt": ["x.com.samsung.contents.familypost.memo"],
+        "if": ["oic.if.a"],
+        "x.com.samsung.mimetype": ["application/json"],
+        "x.com.samsung.familypost.supported": "true",
+        "x.com.samsung.transport": ["https"],
+    },
+    "/foodlist/ai/vs/0": {
+        "rt": ["x.com.samsung.da.foodlist.ai"],
+        "if": ["oic.if.a"],
+        "changed": False,
+    },
+}
+
+
+def test_family_hub_11_resources_bind_without_entities():
+    resources = {**_load_device("refrigerator"), **_FHUB11}
+    reg = resolve(resources)
+    assert reg is not None and reg.name == "refrigerator"
+    unbound: list[str] = []
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=unbound.append)
+    assert not set(_FHUB11) & set(unbound)
+    assert not any(b.href in _FHUB11 for b in bound)

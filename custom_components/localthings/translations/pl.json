@@ -2273,6 +2273,30 @@
       "robot_movement": {
         "name": "Ruch"
       },
+      "robot_last_clean_start": {
+        "name": "Początek ostatniego sprzątania"
+      },
+      "robot_last_clean_elapsed": {
+        "name": "Czas ostatniego sprzątania"
+      },
+      "robot_last_clean_cells": {
+        "name": "Wyczyszczone komórki w ostatnim sprzątaniu"
+      },
+      "robot_last_clean_type": {
+        "name": "Typ ostatniego sprzątania"
+      },
+      "robot_last_clean_suction": {
+        "name": "Siła ssania w ostatnim sprzątaniu"
+      },
+      "robot_last_clean_error": {
+        "name": "Błąd ostatniego sprzątania"
+      },
+      "robot_voice_feedback_language": {
+        "name": "Język komunikatów głosowych"
+      },
+      "robot_speaker_level": {
+        "name": "Poziom głośnika"
+      },
       "oven_setpoint": {
         "name": "Temperatura zadana"
       },
