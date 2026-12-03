@@ -1235,7 +1235,7 @@ async def test_cancelled_subpoll_keeps_the_session_lock_until_its_read_returns(
     release = threading.Event()
     stops: list[threading.Event] = []
 
-    def _slow_read(hrefs, *, stop):
+    def _slow_read(hrefs, *, stop, **_options):
         stops.append(stop)
         reading.set()
         release.wait(5)
