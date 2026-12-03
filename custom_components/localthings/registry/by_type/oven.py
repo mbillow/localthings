@@ -10,6 +10,18 @@ _COVERAGE = (
     # The camera's streaming availability and onboarding state, with no
     # control to expose (LCD_A311D_OV_QMD_AU_22K, #957).
     Capability(href="/camera/streaming/vs/0"),
+    # STUN server and the supported audio/video directions for that camera
+    # (LCD_A311D_OV_PP_US_23K, #959).
+    Capability(href="/webrtc/vs/0"),
+    # Panel display accessibility, in the nested shape the washer and Family
+    # Hub report; no write seen.
+    Capability(href="/accessibility/vs/0"),
+    # Sound settings. No write is confirmed on an oven, and OVEN_MODE's Sound
+    # option switch may overlap them, so they bind no entity yet.
+    *(
+        Capability(href=f"/settings/sound/{name}/vs/0")
+        for name in ("mode", "output", "tone", "voice", "volume")
+    ),
 )
 
 REGISTRY = DeviceRegistry(
