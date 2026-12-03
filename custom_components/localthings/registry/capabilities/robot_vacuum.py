@@ -599,10 +599,10 @@ COVERAGE: list[Capability] = [
         *(
             f"/map/{name}/vs/0"
             for name in (
-                "areaclean", "areaname", "areaoption", "areaorder", "carpet", "cleaninfo",
-                "climbzone", "divide", "floorpattern", "list", "merge", "objectclean",
+                "areaclean", "areamove", "areaname", "areaoption", "areaorder", "carpet",
+                "cleaninfo", "climbzone", "divide", "floorpattern", "list", "merge", "objectclean",
                 "objectinfo", "obstacle", "obstacleinfo", "padlocation", "recognitioninfo",
-                "restrict", "spotclean", "spotinfo", "stainclean",
+                "restrict", "spotclean", "spotinfo", "stainclean", "update",
             )
         ),
         "/map/vs/0",
@@ -620,6 +620,7 @@ COVERAGE: list[Capability] = [
         "/pet/find/vs/0",
         "/pet/installedappid/vs/0",
         "/pet/monitoring/vs/0",
+        "/pet/report/vs/0",
         "/pet/status/vs/0",
         "/sound/detection/vs/0",
         "/streaming/vs/0",
@@ -633,6 +634,8 @@ COVERAGE: list[Capability] = [
         "/music/playlist/vs/0",
         "/sec/networkaudio/audio",
         "/settings/sound/language/vs/0",
+        "/speaker/level/vs/0",
+        "/voicefeedback/vs/0",
         "/settings/sound/output/vs/0",
         "/settings/sound/tone/vs/0",
         "/settings/sound/voice/vs/0",
@@ -664,6 +667,13 @@ COVERAGE: list[Capability] = [
         "/settings/vs/0",
         "/station/time/vs/0",
         "/wifi/level/vs/0",
+        # The remote-management PIN and its state (POWERBOT_9500_19P, #954):
+        # credential material. micomdata is only a zero length and location
+        # has no fields.
+        "/location/vs/0",
+        "/rm/micomdata/vs/0",
+        "/rm/pincode/vs/0",
+        "/rm/state/vs/0",
         # Holds the SmartThings account token, which the diagnostics redact
         # whole (JETBOT_COMBOT_9X00_24K, #968); never an entity.
         "/smartthings/token/vs/0",
