@@ -1,6 +1,24 @@
 {
   "entity": {
     "binary_sensor": {
+      "overview_compressor": {
+        "name": "Compressor running"
+      },
+      "overview_water_pump": {
+        "name": "Water pump running"
+      },
+      "overview_backup_heater": {
+        "name": "Backup heater running"
+      },
+      "overview_booster_heater": {
+        "name": "Booster heater running"
+      },
+      "overview_dhw_flow": {
+        "name": "DHW water flow"
+      },
+      "overview_zone1_flow": {
+        "name": "Zone 1 water flow"
+      },
       "auto_clean_running": {
         "name": "Auto clean running"
       },
@@ -1565,6 +1583,24 @@
       }
     },
     "sensor": {
+      "overview_flow_temperature": {
+        "name": "Water outlet temperature (local)"
+      },
+      "overview_return_temperature": {
+        "name": "Water inlet temperature (local)"
+      },
+      "overview_flow_rate": {
+        "name": "Water flow rate (local)"
+      },
+      "overview_outdoor_temperature": {
+        "name": "Outdoor temperature (overview)"
+      },
+      "overview_water_pressure": {
+        "name": "Water pressure (local)"
+      },
+      "overview_operating_mode": {
+        "name": "Outdoor operating mode (local)"
+      },
       "welcome_lighting_sense_level": {
         "name": "Welcome lighting sense level",
         "state": {
