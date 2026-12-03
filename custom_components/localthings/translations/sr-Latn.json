@@ -2627,6 +2627,12 @@
       "speed_booster": {
         "name": "Brzi booster (Speed Booster)"
       },
+      "hi_temp_wash": {
+        "name": "Pranje na visokoj temperaturi"
+      },
+      "zone_booster": {
+        "name": "Zone booster"
+      },
       "damp_alert": {
         "name": "Upozorenje na vlagu"
       },

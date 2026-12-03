@@ -2627,6 +2627,12 @@
       "speed_booster": {
         "name": "Ускоритель Speed Booster"
       },
+      "hi_temp_wash": {
+        "name": "Мойка при высокой температуре"
+      },
+      "zone_booster": {
+        "name": "Zone booster"
+      },
       "damp_alert": {
         "name": "Оповещение о влажности"
       },
