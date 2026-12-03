@@ -664,5 +664,8 @@ COVERAGE: list[Capability] = [
         "/settings/vs/0",
         "/station/time/vs/0",
         "/wifi/level/vs/0",
+        # Holds the SmartThings account token, which the diagnostics redact
+        # whole (JETBOT_COMBOT_9X00_24K, #968); never an entity.
+        "/smartthings/token/vs/0",
     )
 ]  # fmt: skip
