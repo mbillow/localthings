@@ -14,6 +14,13 @@ _FAMILY_HUB_SCREEN = (
     # The photo frame's content list: file ids, MIME types and expiry
     # times of the images the screen shows.
     Capability(href="/udo/contents/provider/vs/0"),
+    # The screen's own speaker volume (26K_REF_LCD_FHUB11.0, #960 and #961),
+    # a bare level with no range.
+    Capability(href="/audio/vs/0"),
+    # Whether the family memo board is supported, and over which transport.
+    Capability(href="/contents/familypost/vs/0"),
+    # A single "changed" flag for the AI food list.
+    Capability(href="/foodlist/ai/vs/0"),
 )
 
 REGISTRY = DeviceRegistry(
