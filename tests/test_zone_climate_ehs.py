@@ -2,7 +2,7 @@
 
 from typing import ClassVar, cast
 
-from homeassistant.components.climate import HVACMode
+from homeassistant.components.climate import ClimateEntityFeature, HVACMode
 
 from custom_components.localthings.coordinator import LocalThingsCoordinator
 from custom_components.localthings.registry.adapter import flatten
@@ -113,7 +113,7 @@ def test_zone2_writes_its_own_power_and_setpoint_but_the_shared_mode():
         ["power", "zone2", "vs", "0"],
         {"x.com.samsung.da.power": "Off"},
     )
-    assert _write(bound, ("temperature", 22)) == (
+    assert _write(bound, ("temperature", "22.0")) == (
         ["temperatures", "zone2", "indoor", "vs", "0"],
         {"x.com.samsung.da.desired": "22.0"},
     )
@@ -134,3 +134,17 @@ def test_zone1_controls_replaced_by_the_climate_entity_are_disabled_by_default()
         assert descs[key].enabled_default is False, key
     for key in ("zone_temperature", "zone_climate"):
         assert descs[key].enabled_default is True, key
+
+
+async def test_tp1x_zone_setpoint_stays_a_string():
+    entity, coordinator, bound = _entity(_two_zone_resources(), "zone2_climate")
+    await entity.async_set_temperature(temperature=22)
+    assert coordinator.commands == [(bound, ("temperature", "22.0"))]
+
+
+def test_tp1x_zone_in_auto_keeps_its_setpoint():
+    # TP1X boards report no setpoint button, so Auto doesn't lock them.
+    resources = _two_zone_resources()
+    resources["/mode/vs/0"] = {**resources["/mode/vs/0"], "x.com.samsung.da.modes": ["Auto"]}
+    entity, _, _ = _entity(resources, "zone_climate")
+    assert entity.supported_features & ClimateEntityFeature.TARGET_TEMPERATURE

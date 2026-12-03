@@ -3281,6 +3281,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Não foi possível enviar o Wake-on-LAN para a TV: nenhuma rota de rede para {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "A bomba de calor não aceita uma temperatura definida no modo atual. Mude a zona para Aquecer para definir uma."
     }
   },
   "selector": {

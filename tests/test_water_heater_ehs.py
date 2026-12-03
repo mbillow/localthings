@@ -142,7 +142,7 @@ async def test_set_temperature_writes_dhw_temperature():
 
     await entity.async_set_temperature(temperature=45.0)
 
-    assert coordinator.commands == [(entity._bound, ("temperature", 45.0))]
+    assert coordinator.commands == [(entity._bound, ("temperature", "45.0"))]
 
 
 async def test_set_temperature_honours_operation_mode():
@@ -159,7 +159,7 @@ async def test_set_temperature_honours_operation_mode():
     assert coordinator.commands == [
         (entity._bound, ("power", True)),
         (entity._bound, ("mode", "Force")),
-        (entity._bound, ("temperature", 55.0)),
+        (entity._bound, ("temperature", "55.0")),
     ]
 
 

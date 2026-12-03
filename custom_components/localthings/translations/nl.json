@@ -3281,6 +3281,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Kan Wake-on-LAN niet naar de tv sturen: geen netwerkroute naar {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "De warmtepomp accepteert in de huidige modus geen ingestelde temperatuur. Zet de zone op Verwarmen om er een in te stellen."
     }
   },
   "selector": {
