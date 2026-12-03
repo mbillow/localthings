@@ -51,6 +51,8 @@ class AVControl:
     _WAKE_REFRESH_S = 2.0
     # The switch write in network standby; the TV answers it in under 0.5 s.
     _STANDBY_WRITE_TIMEOUT_S = 3.0
+    # A failure bound for a key waiting on a turn-on; the TV answered in 4-18 s.
+    _KEY_WAKE_WAIT_S = 30.0
 
     def __init__(self, coordinator: LocalThingsCoordinator) -> None:
         self._coordinator = coordinator
@@ -145,6 +147,38 @@ class AVControl:
         return self._coordinator._failed_cycles > 0 or (
             self._coordinator._session is None and self._coordinator._handshake_failed
         )
+
+    def _known_off(self) -> bool:
+        """The TV's switch read off, no handshake completed, or two cycles
+        failed; one failed cycle of a TV that answers is not enough."""
+        coordinator = self._coordinator
+        return (
+            coordinator._standby_cycle
+            or (coordinator._session is None and coordinator._handshake_failed)
+            or coordinator._failed_cycles >= 2
+        )
+
+    async def async_check_keys(self) -> None:
+        """Raise tv_off for keys to a TV that is off, at once unless a turn-on
+        or an announced look is in flight; the keys then wait for it."""
+        coordinator = self._coordinator
+        if not coordinator.is_tv():
+            return
+        if not self._known_off() and coordinator.polling:
+            # A poll in flight may find the TV off; the key waits for it anyway.
+            async with coordinator._session_lock:
+                pass
+        if not self._known_off():
+            return
+        pending = {
+            task
+            for task in (self._wake_task, self._coordinator._announce_task)
+            if task is not None and not task.done()
+        }
+        if pending:
+            await asyncio.wait(pending, timeout=self._KEY_WAKE_WAIT_S)
+        if self._known_off():
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="tv_off")
 
     async def async_media_command(
         self,
