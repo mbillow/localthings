@@ -2273,6 +2273,30 @@
       "robot_movement": {
         "name": "이동"
       },
+      "robot_last_clean_start": {
+        "name": "마지막 청소 시작"
+      },
+      "robot_last_clean_elapsed": {
+        "name": "마지막 청소 소요 시간"
+      },
+      "robot_last_clean_cells": {
+        "name": "마지막 청소 청소한 셀"
+      },
+      "robot_last_clean_type": {
+        "name": "마지막 청소 유형"
+      },
+      "robot_last_clean_suction": {
+        "name": "마지막 청소 흡입력"
+      },
+      "robot_last_clean_error": {
+        "name": "마지막 청소 오류"
+      },
+      "robot_voice_feedback_language": {
+        "name": "음성 안내 언어"
+      },
+      "robot_speaker_level": {
+        "name": "스피커 레벨"
+      },
       "oven_setpoint": {
         "name": "설정 온도"
       },

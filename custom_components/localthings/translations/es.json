@@ -2762,6 +2762,30 @@
       "robot_movement": {
         "name": "Movimiento"
       },
+      "robot_last_clean_start": {
+        "name": "Inicio de la última limpieza"
+      },
+      "robot_last_clean_elapsed": {
+        "name": "Duración de la última limpieza"
+      },
+      "robot_last_clean_cells": {
+        "name": "Celdas limpiadas en la última limpieza"
+      },
+      "robot_last_clean_type": {
+        "name": "Tipo de la última limpieza"
+      },
+      "robot_last_clean_suction": {
+        "name": "Succión de la última limpieza"
+      },
+      "robot_last_clean_error": {
+        "name": "Error de la última limpieza"
+      },
+      "robot_voice_feedback_language": {
+        "name": "Idioma de la respuesta de voz"
+      },
+      "robot_speaker_level": {
+        "name": "Nivel del altavoz"
+      },
       "oven_setpoint": {
         "name": "Punto de ajuste"
       },

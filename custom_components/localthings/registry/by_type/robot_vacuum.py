@@ -30,6 +30,9 @@ REGISTRY = DeviceRegistry(
             robot_vacuum.STATION,
             # Same /settings/sound/volume/vs/0 shape as the air purifiers.
             air_purifier.SOUND_VOLUME,
+            robot_vacuum.CLEAN_REPORT,
+            robot_vacuum.VOICE_FEEDBACK,
+            robot_vacuum.SPEAKER_LEVEL,
             *robot_vacuum.COVERAGE,
         ]
     ),

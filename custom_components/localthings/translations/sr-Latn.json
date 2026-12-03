@@ -2273,6 +2273,30 @@
       "robot_movement": {
         "name": "Kretanje"
       },
+      "robot_last_clean_start": {
+        "name": "Početak poslednjeg čišćenja"
+      },
+      "robot_last_clean_elapsed": {
+        "name": "Trajanje poslednjeg čišćenja"
+      },
+      "robot_last_clean_cells": {
+        "name": "Očišćene ćelije poslednjeg čišćenja"
+      },
+      "robot_last_clean_type": {
+        "name": "Vrsta poslednjeg čišćenja"
+      },
+      "robot_last_clean_suction": {
+        "name": "Usisavanje poslednjeg čišćenja"
+      },
+      "robot_last_clean_error": {
+        "name": "Greška poslednjeg čišćenja"
+      },
+      "robot_voice_feedback_language": {
+        "name": "Jezik glasovnih poruka"
+      },
+      "robot_speaker_level": {
+        "name": "Nivo zvučnika"
+      },
       "oven_setpoint": {
         "name": "Zadana vrednost"
       },

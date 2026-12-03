@@ -1,5 +1,8 @@
 """Issues #954 and #968: robot vacuum resources that bind no entity."""
 
+from datetime import UTC, datetime
+
+from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import resolve
 from custom_components.localthings.registry.discovery import discover
 from tests.conftest import _load_device
@@ -60,21 +63,72 @@ _POWERBOT_9500 = {
         "x.com.samsung.da.rmPincode": "<REDACTED_KEY>",
         "x.com.samsung.da.rmfileTransResult": 1,
     },
-    "/speaker/level/vs/0": {
-        "rt": ["x.com.samsung.da.speakerLevel"],
-        "if": ["oic.if.a"],
-        "x.com.samsung.da.speakerLevel": "mute",
-    },
-    "/voicefeedback/vs/0": {
-        "rt": ["x.com.samsung.da.voicefeedback"],
-        "if": ["oic.if.a"],
-        "x.com.samsung.da.locale": "en_US_W",
-        "x.com.samsung.da.supportedLocales": ["ko_KR_W", "en_US_W", "de_DE"],
+    "/history/vs/0": {
+        "rt": ["x.com.samsung.da.history"],
+        "if": ["oic.if.s"],
+        "x.com.samsung.da.items": [
+            {
+                "x.com.samsung.da.startTime": "1796015349",
+                "x.com.samsung.da.cleanBase": "Cleaning_Area",
+                "x.com.samsung.da.suction": "Turbo_Off",
+                "x.com.samsung.da.cleanedCell": "67",
+                "x.com.samsung.da.elapsedTime": "76",
+                "x.com.samsung.da.error": "ErrorCode_None",
+            }
+        ],
     },
 }
 
+_CLEAN_REPORT = {
+    "rt": ["x.com.samsung.da.cleanreport"],
+    "if": ["oic.if.s"],
+    "x.com.samsung.da.cleanBase": "Cleaning_Area",
+    "x.com.samsung.da.error": "ErrorCode_None",
+    "x.com.samsung.da.startTime": "1796015349",
+    "x.com.samsung.da.elapsedTime": "76",
+    "x.com.samsung.da.cleanedCell": "67",
+    "x.com.samsung.da.selectedAreaCount": "1/2",
+    "x.com.samsung.da.suction": "Turbo_Off",
+    "x.com.samsung.da.areaCleanStatus": ["1 0 0", "2 4 0"],
+    "x.com.samsung.da.drivingPattern": "Option_Intensive3",
+}
+_VOICE = {
+    "rt": ["x.com.samsung.da.voicefeedback"],
+    "if": ["oic.if.a"],
+    "x.com.samsung.da.locale": "en_US_W",
+    "x.com.samsung.da.supportedLocales": ["ko_KR_W", "en_US_W", "de_DE"],
+}
+_SPEAKER = {
+    "rt": ["x.com.samsung.da.speakerLevel"],
+    "if": ["oic.if.a"],
+    "x.com.samsung.da.speakerLevel": "mute",
+}
 
-def test_the_powerbot_9500_plumbing_and_pin_resources_are_covered():
+
+def test_the_powerbot_9500_plumbing_pin_and_history_resources_are_covered():
     gaps, bound = _gaps_and_bound(_POWERBOT_9500)
     assert not set(_POWERBOT_9500) & set(gaps)
     assert not any(b.href in _POWERBOT_9500 for b in bound)
+
+
+def test_the_powerbot_9500_last_clean_report_becomes_sensors():
+    extra = {
+        "/map/cleanreport/vs/0": _CLEAN_REPORT,
+        "/voicefeedback/vs/0": _VOICE,
+        "/speaker/level/vs/0": _SPEAKER,
+    }
+    resources = {**_load_device("robot_vacuum_jetbot_combo"), **extra}
+    reg = resolve(resources, device_types=_DEVICE_TYPES)
+    assert reg is not None
+    gaps: list[str] = []
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=gaps.append)
+    assert not set(extra) & set(gaps)
+    state = flatten(bound, resources)
+    assert state["robot_last_clean_start"] == datetime.fromtimestamp(1796015349, tz=UTC)
+    assert state["robot_last_clean_elapsed"] == 76
+    assert state["robot_last_clean_cells"] == 67
+    assert state["robot_last_clean_type"] == "area"
+    assert state["robot_last_clean_suction"] == "off"
+    assert state["robot_last_clean_error"] == "none"
+    assert state["robot_voice_feedback_language"] == "en_US_W"
+    assert state["robot_speaker_level"] == "mute"

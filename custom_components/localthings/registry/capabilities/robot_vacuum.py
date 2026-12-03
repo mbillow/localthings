@@ -24,7 +24,7 @@ from ..entities import (
     SwitchDesc,
     VacuumDesc,
 )
-from .common import int_or_none
+from .common import epoch_to_utc, int_or_none
 
 HREF_MODE = "/mode/vs/0"
 MODES_FIELD = "x.com.samsung.da.modes"
@@ -589,6 +589,90 @@ MOVEMENT = Capability(
 )
 
 
+def _token_name(field: str):
+    """A `<Group>_<Value>` token ('Cleaning_Area') as its lower-cased value
+    ('area'), the shape the robot's other token states use."""
+
+    def value(rep):
+        raw = rep.get(field)
+        if not isinstance(raw, str) or not raw:
+            return None
+        return raw.partition("_")[2].lower() or raw.lower()
+
+    return value
+
+
+# The last cleaning run (POWERBOT_9500_19P, #954). elapsedTime and
+# cleanedCell carry no unit in the rep, so they stay unitless. The newest
+# /history/vs/0 item repeats this run's fields, so history binds no entity.
+CLEAN_REPORT = Capability(
+    href="/map/cleanreport/vs/0",
+    poll_tier="cold",
+    entities=(
+        SensorDesc(
+            key="robot_last_clean_start",
+            field="x.com.samsung.da.startTime",
+            device_class="timestamp",
+            icon="mdi:clock-start",
+            value_fn=epoch_to_utc,
+        ),
+        SensorDesc(
+            key="robot_last_clean_elapsed",
+            field="x.com.samsung.da.elapsedTime",
+            icon="mdi:timer-outline",
+            value_fn=int_or_none,
+        ),
+        SensorDesc(
+            key="robot_last_clean_cells",
+            field="x.com.samsung.da.cleanedCell",
+            icon="mdi:grid",
+            value_fn=int_or_none,
+        ),
+        SensorDesc(
+            key="robot_last_clean_type",
+            icon="mdi:vacuum",
+            rep_fn=_token_name("x.com.samsung.da.cleanBase"),
+        ),
+        SensorDesc(
+            key="robot_last_clean_suction",
+            icon="mdi:fan",
+            rep_fn=_token_name("x.com.samsung.da.suction"),
+        ),
+        SensorDesc(
+            key="robot_last_clean_error",
+            icon="mdi:alert-circle-outline",
+            rep_fn=_token_name("x.com.samsung.da.error"),
+        ),
+    ),
+)
+
+VOICE_FEEDBACK = Capability(
+    href="/voicefeedback/vs/0",
+    poll_tier="cold",
+    entities=(
+        SensorDesc(
+            key="robot_voice_feedback_language",
+            field="x.com.samsung.da.locale",
+            icon="mdi:account-voice",
+            entity_category="diagnostic",
+        ),
+    ),
+)
+
+SPEAKER_LEVEL = Capability(
+    href="/speaker/level/vs/0",
+    poll_tier="cold",
+    entities=(
+        SensorDesc(
+            key="robot_speaker_level",
+            field="x.com.samsung.da.speakerLevel",
+            icon="mdi:volume-medium",
+            entity_category="diagnostic",
+        ),
+    ),
+)
+
+
 # Bound with no entity: nothing here is state worth automating on, or it
 # can't be read without a unit or vocabulary no dump has confirmed yet.
 COVERAGE: list[Capability] = [
@@ -634,8 +718,6 @@ COVERAGE: list[Capability] = [
         "/music/playlist/vs/0",
         "/sec/networkaudio/audio",
         "/settings/sound/language/vs/0",
-        "/speaker/level/vs/0",
-        "/voicefeedback/vs/0",
         "/settings/sound/output/vs/0",
         "/settings/sound/tone/vs/0",
         "/settings/sound/voice/vs/0",
@@ -671,6 +753,8 @@ COVERAGE: list[Capability] = [
         # credential material. micomdata is only a zero length and location
         # has no fields.
         "/location/vs/0",
+        # Cleaning history; its newest item repeats /map/cleanreport/vs/0.
+        "/history/vs/0",
         "/rm/micomdata/vs/0",
         "/rm/pincode/vs/0",
         "/rm/state/vs/0",

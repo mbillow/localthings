@@ -2273,6 +2273,30 @@
       "robot_movement": {
         "name": "Pohyb"
       },
+      "robot_last_clean_start": {
+        "name": "Začiatok posledného upratovania"
+      },
+      "robot_last_clean_elapsed": {
+        "name": "Trvanie posledného upratovania"
+      },
+      "robot_last_clean_cells": {
+        "name": "Vyčistené bunky pri poslednom upratovaní"
+      },
+      "robot_last_clean_type": {
+        "name": "Typ posledného upratovania"
+      },
+      "robot_last_clean_suction": {
+        "name": "Sanie pri poslednom upratovaní"
+      },
+      "robot_last_clean_error": {
+        "name": "Chyba pri poslednom upratovaní"
+      },
+      "robot_voice_feedback_language": {
+        "name": "Jazyk hlasovej odozvy"
+      },
+      "robot_speaker_level": {
+        "name": "Úroveň reproduktora"
+      },
       "oven_setpoint": {
         "name": "Požadovaná teplota"
       },
