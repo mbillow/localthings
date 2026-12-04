@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lampe"
       },
+      "ambient_light": {
+        "name": "Éclairage d'ambiance"
+      },
       "paired_hood_light": {
         "name": "Éclairage de la hotte associée"
       },
@@ -1445,6 +1448,14 @@
           "high": "Élevé"
         }
       },
+      "ambient_light_color": {
+        "name": "Couleur de l'éclairage d'ambiance",
+        "state": {
+          "natural": "Naturel",
+          "cool": "Froid",
+          "warm": "Chaud"
+        }
+      },
       "audio_prompt_language": {
         "name": "Langue des annonces vocales",
         "state": {
@@ -2515,6 +2526,9 @@
       },
       "lamp": {
         "name": "Lampe"
+      },
+      "ambient_light_follows_power": {
+        "name": "Éclairage d'ambiance lié à l'alimentation"
       },
       "led_night_light": {
         "name": "Veilleuse LED de la porte"

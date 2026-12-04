@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lampa"
       },
+      "ambient_light": {
+        "name": "Ambientní osvětlení"
+      },
       "paired_hood_light": {
         "name": "Světlo spárovaného odsavače"
       },
@@ -1445,6 +1448,14 @@
           "high": "Vysoká"
         }
       },
+      "ambient_light_color": {
+        "name": "Barva ambientního osvětlení",
+        "state": {
+          "natural": "Přirozená",
+          "cool": "Studená",
+          "warm": "Teplá"
+        }
+      },
       "audio_prompt_language": {
         "name": "Jazyk zvukové zpětné vazby",
         "state": {
@@ -2515,6 +2526,9 @@
       },
       "lamp": {
         "name": "Lampa"
+      },
+      "ambient_light_follows_power": {
+        "name": "Ambientní osvětlení podle napájení"
       },
       "led_night_light": {
         "name": "Noční LED osvětlení dvířek"

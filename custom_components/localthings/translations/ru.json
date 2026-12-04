@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Лампа"
       },
+      "ambient_light": {
+        "name": "Фоновая подсветка"
+      },
       "paired_hood_light": {
         "name": "Подсветка связанной вытяжки"
       },
@@ -1456,6 +1459,14 @@
           "high": "Высокий"
         }
       },
+      "ambient_light_color": {
+        "name": "Цвет фоновой подсветки",
+        "state": {
+          "natural": "Натуральный",
+          "cool": "Холодный",
+          "warm": "Тёплый"
+        }
+      },
       "audio_prompt_language": {
         "name": "Язык голосовых подсказок",
         "state": {
@@ -2515,6 +2526,9 @@
       },
       "lamp": {
         "name": "Лампа"
+      },
+      "ambient_light_follows_power": {
+        "name": "Фоновая подсветка по питанию"
       },
       "led_night_light": {
         "name": "Ночная подсветка светодиодом на дверце"

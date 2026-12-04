@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lampada"
       },
+      "ambient_light": {
+        "name": "Luce ambientale"
+      },
       "paired_hood_light": {
         "name": "Luce cappa abbinata"
       },
@@ -1445,6 +1448,14 @@
           "high": "Alta"
         }
       },
+      "ambient_light_color": {
+        "name": "Colore della luce ambientale",
+        "state": {
+          "natural": "Naturale",
+          "cool": "Freddo",
+          "warm": "Caldo"
+        }
+      },
       "audio_prompt_language": {
         "name": "Lingua dei messaggi vocali",
         "state": {
@@ -2515,6 +2526,9 @@
       },
       "lamp": {
         "name": "Lampada"
+      },
+      "ambient_light_follows_power": {
+        "name": "Luce ambientale legata all'alimentazione"
       },
       "led_night_light": {
         "name": "Luce notturna LED sportello"

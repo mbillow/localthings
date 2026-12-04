@@ -347,6 +347,9 @@
       "lamp": {
         "name": "램프"
       },
+      "ambient_light": {
+        "name": "무드 조명"
+      },
       "paired_hood_light": {
         "name": "연동 후드 조명"
       },
@@ -1445,6 +1448,14 @@
           "high": "강"
         }
       },
+      "ambient_light_color": {
+        "name": "무드 조명 색상",
+        "state": {
+          "natural": "주백색",
+          "cool": "주광색",
+          "warm": "전구색"
+        }
+      },
       "audio_prompt_language": {
         "name": "음성 안내 언어",
         "state": {
@@ -2515,6 +2526,9 @@
       },
       "lamp": {
         "name": "램프"
+      },
+      "ambient_light_follows_power": {
+        "name": "전원 연동 무드 조명"
       },
       "led_night_light": {
         "name": "도어 LED 야간 조명"

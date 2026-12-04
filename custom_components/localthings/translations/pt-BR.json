@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lâmpada"
       },
+      "ambient_light": {
+        "name": "Luz ambiente"
+      },
       "paired_hood_light": {
         "name": "Luz da coifa pareada"
       },
@@ -1445,6 +1448,14 @@
           "high": "Alto"
         }
       },
+      "ambient_light_color": {
+        "name": "Cor da luz ambiente",
+        "state": {
+          "natural": "Natural",
+          "cool": "Fria",
+          "warm": "Quente"
+        }
+      },
       "audio_prompt_language": {
         "name": "Idioma dos avisos de áudio",
         "state": {
@@ -2515,6 +2526,9 @@
       },
       "lamp": {
         "name": "Lâmpada"
+      },
+      "ambient_light_follows_power": {
+        "name": "Luz ambiente acompanha a alimentação"
       },
       "led_night_light": {
         "name": "Luz noturna do LED da porta"

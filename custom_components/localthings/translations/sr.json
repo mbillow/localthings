@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Лампа"
       },
+      "ambient_light": {
+        "name": "Амбијентално светло"
+      },
       "paired_hood_light": {
         "name": "Светло упареног аспиратора"
       },
@@ -1456,6 +1459,14 @@
           "high": "Јако"
         }
       },
+      "ambient_light_color": {
+        "name": "Боја амбијенталног светла",
+        "state": {
+          "natural": "Природна",
+          "cool": "Хладна",
+          "warm": "Топла"
+        }
+      },
       "audio_prompt_language": {
         "name": "Језик гласовних обавештења",
         "state": {
@@ -2515,6 +2526,9 @@
       },
       "lamp": {
         "name": "Лампа"
+      },
+      "ambient_light_follows_power": {
+        "name": "Амбијентално светло прати напајање"
       },
       "led_night_light": {
         "name": "Ноћно LED светло на вратима"

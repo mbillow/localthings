@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Oświetlenie"
       },
+      "ambient_light": {
+        "name": "Oświetlenie nastrojowe"
+      },
       "paired_hood_light": {
         "name": "Oświetlenie sparowanego okapu"
       },
@@ -1445,6 +1448,14 @@
           "high": "Wysoka"
         }
       },
+      "ambient_light_color": {
+        "name": "Kolor oświetlenia nastrojowego",
+        "state": {
+          "natural": "Naturalny",
+          "cool": "Chłodny",
+          "warm": "Ciepły"
+        }
+      },
       "audio_prompt_language": {
         "name": "Język komunikatów głosowych",
         "state": {
@@ -2515,6 +2526,9 @@
       },
       "lamp": {
         "name": "Oświetlenie"
+      },
+      "ambient_light_follows_power": {
+        "name": "Oświetlenie nastrojowe zgodne z zasilaniem"
       },
       "led_night_light": {
         "name": "Nocne podświetlenie LED drzwi"
