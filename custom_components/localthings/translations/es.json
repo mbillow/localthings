@@ -837,6 +837,9 @@
       "lamp": {
         "name": "Lámpara"
       },
+      "ambient_light": {
+        "name": "Luz ambiental"
+      },
       "paired_hood_light": {
         "name": "Luz de la campana emparejada"
       },
@@ -1935,6 +1938,14 @@
           "high": "Alta"
         }
       },
+      "ambient_light_color": {
+        "name": "Color de la luz ambiental",
+        "state": {
+          "natural": "Natural",
+          "cool": "Frío",
+          "warm": "Cálido"
+        }
+      },
       "audio_prompt_language": {
         "name": "Idioma de los avisos de voz",
         "state": {
@@ -3029,6 +3040,9 @@
       },
       "lamp": {
         "name": "Lámpara"
+      },
+      "ambient_light_follows_power": {
+        "name": "Luz ambiental según el encendido"
       },
       "led_night_light": {
         "name": "Luz nocturna del LED de la puerta"

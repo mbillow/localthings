@@ -23,6 +23,7 @@ from ..capability import Capability
 from ..entities import (
     BinarySensorDesc,
     ButtonDesc,
+    LightDesc,
     NumberDesc,
     SelectDesc,
     SensorDesc,
@@ -364,6 +365,28 @@ def _option_switch_write(prefix):
         }
 
     return write
+
+
+# The NI9100DW range reports one AmbientLightingColor_ token and no list of
+# supported colors; these three are the ones its SmartThings app offers, each
+# written and seen to change the light on that range.
+_AMBIENT_LIGHT_COLORS = ("Natural", "Cool", "Warm")
+
+
+def _ambient_light_write(p, rep, href=None):
+    if not isinstance(p, bool) or not rep.get("x.com.samsung.da.options"):
+        return None
+    return ["mode", "vs", "0"], {
+        "x.com.samsung.da.options": _option_write("AmbientLighting", "On" if p else "Off"),
+    }
+
+
+def _ambient_light_color_write(p, rep, href=None):
+    if p not in _AMBIENT_LIGHT_COLORS or not rep.get("x.com.samsung.da.options"):
+        return None
+    return ["mode", "vs", "0"], {
+        "x.com.samsung.da.options": _option_write("AmbientLightingColor", p),
+    }
 
 
 def _mode_setpoint_bounds(rep, resources):
@@ -880,6 +903,39 @@ OVEN_MODE = Capability(
             value_fn=lambda opts: _option_value(opts, "UpperLamp") == "On",
             write_fn=_option_switch_write("UpperLamp"),
             needs_remote_control=False,
+        ),
+        # The NI9100DW range's ambient lighting and its two settings. Every
+        # value of all three was written with Remote Control on and changed
+        # the range (the link switch shown toggling in the SmartThings app).
+        # Untried with Remote Control off, so these stay gated for now.
+        LightDesc(
+            key="ambient_light",
+            field="x.com.samsung.da.options",
+            icon="mdi:led-strip-variant",
+            exists_fn=_has_option("AmbientLighting"),
+            value_fn=lambda opts: _option_value(opts, "AmbientLighting") == "On",
+            write_fn=_ambient_light_write,
+        ),
+        SelectDesc(
+            key="ambient_light_color",
+            field="x.com.samsung.da.options",
+            icon="mdi:palette",
+            entity_category="config",
+            options=_AMBIENT_LIGHT_COLORS,
+            exists_fn=_has_option("AmbientLightingColor"),
+            value_fn=lambda opts: _option_value(opts, "AmbientLightingColor"),
+            write_fn=_ambient_light_color_write,
+        ),
+        # The app's "Link to On/Off State": on, the ambient light follows the
+        # range's power; off, it stays lit with the range off.
+        SwitchDesc(
+            key="ambient_light_follows_power",
+            field="x.com.samsung.da.options",
+            icon="mdi:link-variant",
+            entity_category="config",
+            exists_fn=_has_option("LinkToPowerAndAmbientLighting"),
+            value_fn=lambda opts: _option_value(opts, "LinkToPowerAndAmbientLighting") == "On",
+            write_fn=_option_switch_write("LinkToPowerAndAmbientLighting"),
         ),
         SwitchDesc(
             key="sound",

@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lamp"
       },
+      "ambient_light": {
+        "name": "Ambient light"
+      },
       "paired_hood_light": {
         "name": "Paired hood light"
       },
@@ -1456,6 +1459,14 @@
           "high": "High"
         }
       },
+      "ambient_light_color": {
+        "name": "Ambient light color",
+        "state": {
+          "natural": "Natural",
+          "cool": "Cool",
+          "warm": "Warm"
+        }
+      },
       "audio_prompt_language": {
         "name": "Audio prompt language",
         "state": {
@@ -2539,6 +2550,9 @@
       },
       "lamp": {
         "name": "Lamp"
+      },
+      "ambient_light_follows_power": {
+        "name": "Ambient light follows power"
       },
       "led_night_light": {
         "name": "Door LED night light"
