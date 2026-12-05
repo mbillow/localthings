@@ -1,6 +1,24 @@
 {
   "entity": {
     "binary_sensor": {
+      "overview_compressor": {
+        "name": "Компресор ради"
+      },
+      "overview_water_pump": {
+        "name": "Пумпа за воду ради"
+      },
+      "overview_backup_heater": {
+        "name": "Резервни грејач ради"
+      },
+      "overview_booster_heater": {
+        "name": "Додатни грејач ради"
+      },
+      "overview_dhw_flow": {
+        "name": "Проток санитарне топле воде"
+      },
+      "overview_zone1_flow": {
+        "name": "Проток воде у зони 1"
+      },
       "auto_clean_running": {
         "name": "Аутоматско чишћење у току"
       },
@@ -1576,6 +1594,24 @@
       }
     },
     "sensor": {
+      "overview_flow_temperature": {
+        "name": "Температура излазне воде (локално)"
+      },
+      "overview_return_temperature": {
+        "name": "Температура улазне воде (локално)"
+      },
+      "overview_flow_rate": {
+        "name": "Проток воде (локално)"
+      },
+      "overview_outdoor_temperature": {
+        "name": "Спољна температура (преглед)"
+      },
+      "overview_water_pressure": {
+        "name": "Притисак воде (локално)"
+      },
+      "overview_operating_mode": {
+        "name": "Режим рада спољне јединице (локално)"
+      },
       "welcome_lighting_sense_level": {
         "name": "Ниво осетљивости светла добродошлице",
         "state": {

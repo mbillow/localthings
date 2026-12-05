@@ -1,6 +1,24 @@
 {
   "entity": {
     "binary_sensor": {
+      "overview_compressor": {
+        "name": "Compressor em funcionamento"
+      },
+      "overview_water_pump": {
+        "name": "Bomba de água em funcionamento"
+      },
+      "overview_backup_heater": {
+        "name": "Aquecedor auxiliar em funcionamento"
+      },
+      "overview_booster_heater": {
+        "name": "Aquecedor de reforço em funcionamento"
+      },
+      "overview_dhw_flow": {
+        "name": "Fluxo de água quente sanitária"
+      },
+      "overview_zone1_flow": {
+        "name": "Fluxo de água da zona 1"
+      },
       "auto_clean_running": {
         "name": "Autolimpeza em andamento"
       },
@@ -1576,6 +1594,24 @@
       }
     },
     "sensor": {
+      "overview_flow_temperature": {
+        "name": "Temperatura de saída da água (local)"
+      },
+      "overview_return_temperature": {
+        "name": "Temperatura de entrada da água (local)"
+      },
+      "overview_flow_rate": {
+        "name": "Vazão de água (local)"
+      },
+      "overview_outdoor_temperature": {
+        "name": "Temperatura externa (visão geral)"
+      },
+      "overview_water_pressure": {
+        "name": "Pressão da água (local)"
+      },
+      "overview_operating_mode": {
+        "name": "Modo de operação da unidade externa (local)"
+      },
       "welcome_lighting_sense_level": {
         "name": "Sensibilidade da iluminação de boas-vindas",
         "state": {

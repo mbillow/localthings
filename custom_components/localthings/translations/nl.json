@@ -1,6 +1,24 @@
 {
   "entity": {
     "binary_sensor": {
+      "overview_compressor": {
+        "name": "Compressor actief"
+      },
+      "overview_water_pump": {
+        "name": "Waterpomp actief"
+      },
+      "overview_backup_heater": {
+        "name": "Bijverwarming actief"
+      },
+      "overview_booster_heater": {
+        "name": "Boosterverwarming actief"
+      },
+      "overview_dhw_flow": {
+        "name": "Tapwaterdoorstroming"
+      },
+      "overview_zone1_flow": {
+        "name": "Waterdoorstroming zone 1"
+      },
       "auto_clean_running": {
         "name": "Auto clean actief"
       },
@@ -1576,6 +1594,24 @@
       }
     },
     "sensor": {
+      "overview_flow_temperature": {
+        "name": "Wateruitlaattemperatuur (lokaal)"
+      },
+      "overview_return_temperature": {
+        "name": "Waterinlaattemperatuur (lokaal)"
+      },
+      "overview_flow_rate": {
+        "name": "Waterdebiet (lokaal)"
+      },
+      "overview_outdoor_temperature": {
+        "name": "Buitentemperatuur (overzicht)"
+      },
+      "overview_water_pressure": {
+        "name": "Waterdruk (lokaal)"
+      },
+      "overview_operating_mode": {
+        "name": "Bedrijfsmodus buitenunit (lokaal)"
+      },
       "welcome_lighting_sense_level": {
         "name": "Detectieniveau welkomstverlichting",
         "state": {
