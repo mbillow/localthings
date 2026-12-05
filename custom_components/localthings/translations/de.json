@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lampe"
       },
+      "ambient_light": {
+        "name": "Ambientebeleuchtung"
+      },
       "paired_hood_light": {
         "name": "Licht der gekoppelten Dunstabzugshaube"
       },
@@ -1445,6 +1448,14 @@
           "high": "Hoch"
         }
       },
+      "ambient_light_color": {
+        "name": "Ambientelichtfarbe",
+        "state": {
+          "natural": "Neutral",
+          "cool": "Kalt",
+          "warm": "Warm"
+        }
+      },
       "audio_prompt_language": {
         "name": "Sprache der Sprachansagen",
         "state": {
@@ -2533,6 +2544,9 @@
       },
       "lamp": {
         "name": "Lampe"
+      },
+      "ambient_light_follows_power": {
+        "name": "Ambientebeleuchtung folgt Betrieb"
       },
       "led_night_light": {
         "name": "Tür-LED-Nachtlicht"

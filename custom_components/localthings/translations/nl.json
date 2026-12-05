@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lamp"
       },
+      "ambient_light": {
+        "name": "Sfeerverlichting"
+      },
       "paired_hood_light": {
         "name": "Verlichting gekoppelde afzuigkap"
       },
@@ -1445,6 +1448,14 @@
           "high": "Hoog"
         }
       },
+      "ambient_light_color": {
+        "name": "Kleur van de sfeerverlichting",
+        "state": {
+          "natural": "Natuurlijk",
+          "cool": "Koel",
+          "warm": "Warm"
+        }
+      },
       "audio_prompt_language": {
         "name": "Taal van spraakmeldingen",
         "state": {
@@ -2539,6 +2550,9 @@
       },
       "lamp": {
         "name": "Lamp"
+      },
+      "ambient_light_follows_power": {
+        "name": "Sfeerverlichting volgt voeding"
       },
       "led_night_light": {
         "name": "Nachtverlichting deur-LED"

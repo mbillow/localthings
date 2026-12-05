@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Svetlo"
       },
+      "ambient_light": {
+        "name": "Ambientné osvetlenie"
+      },
       "paired_hood_light": {
         "name": "Svetlo spárovaného digestora"
       },
@@ -1445,6 +1448,14 @@
           "high": "Vysoká"
         }
       },
+      "ambient_light_color": {
+        "name": "Farba ambientného osvetlenia",
+        "state": {
+          "natural": "Prirodzená",
+          "cool": "Studená",
+          "warm": "Teplá"
+        }
+      },
       "audio_prompt_language": {
         "name": "Jazyk hlasových výziev",
         "state": {
@@ -2539,6 +2550,9 @@
       },
       "lamp": {
         "name": "Svetlo"
+      },
+      "ambient_light_follows_power": {
+        "name": "Ambientné osvetlenie podľa napájania"
       },
       "led_night_light": {
         "name": "Nočné LED osvetlenie dvierok"
