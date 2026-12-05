@@ -33,6 +33,7 @@ from homeassistant.components.climate import (
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import DOMAIN
@@ -826,10 +827,31 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         if self._ocf_temp_authoritative():
             kind = "temperature_ocf"
         elif self._uses_indoor_vendor():
+            await self._write_ocf_setpoint_first(temp)
             kind = "temperature_indoor"
         else:
             kind = "temperature"
         await self.coordinator.async_send_command(self._bound, (kind, temp))
+
+    async def _write_ocf_setpoint_first(self, temp) -> None:
+        """Also write the setpoint to an indoor unit's OCF
+        /temperature/desired/0 when the kit advertises it.
+
+        Kits on firmware 20260320.1 acknowledge the vendor
+        /temperatures/indoor/vs/0 write and drop it, while the OCF write
+        holds (#923, #992). Another kit on the same firmware applied the
+        vendor write (#809), so both go out with the vendor write last, and a
+        kit that honors it ends where it did before.
+        """
+        href = self._bound.subdevice.to_actual(TEMP_DESIRED_HREF)
+        if not self.coordinator.has_href(href):
+            return
+        try:
+            await self.coordinator.async_send_command(
+                self._bound, ("temperature_ocf", temp), refresh=False
+            )
+        except HomeAssistantError as err:
+            _LOGGER.debug("OCF setpoint write to %s failed: %s", href, err)
 
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
         if hvac_mode == HVACMode.OFF:
