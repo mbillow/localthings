@@ -15,6 +15,17 @@ from dataclasses import replace
 from ..capabilities import common, cooktop, dryer, ignored, laundry, operational
 from ..entities import BinarySensorDesc, ButtonDesc, SelectDesc, SensorDesc, SwitchDesc
 from ._base import DeviceRegistry, _build
+from .washer import IGNORED_HERE, SOUND
+
+# The DV90F53AESAC (#972) reports /water/consumption/vs/0 with no fields; a
+# steam dryer that fills it in still gets the meter.
+_WATER_METER = replace(
+    common.WATER_METER,
+    entities=tuple(
+        replace(desc, exists_fn=lambda rep, _resources, field=desc.field: field in rep)
+        for desc in common.WATER_METER.entities
+    ),
+)
 
 REGISTRY = DeviceRegistry(
     name="dryer",
@@ -25,7 +36,9 @@ REGISTRY = DeviceRegistry(
             *common.POWER,
             operational.OPERATIONAL_STATE,
             laundry.DOOR_LED,
-            laundry.SOUND_MODE,
+            *SOUND,
+            *IGNORED_HERE,
+            _WATER_METER,
             laundry.BUZZER_SOUND,
             laundry.JOB_BEGINNING_STATUS,
             dryer.DRYER_SETTINGS,

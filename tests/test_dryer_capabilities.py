@@ -437,3 +437,21 @@ def test_the_tp6x_dryer_exposes_both_course_controls():
     )
     assert reminder.exists_fn is not None
     assert not reminder.exists_fn({"x.com.samsung.da.options": ["LaundryOutTime_45"]}, {})
+
+
+def test_awm_m64_dryer_binds_every_resource_and_skips_its_empty_water_meter():
+    """The DV90F53AESAC (#972) shares the washer's sound and panel resources
+    and reports /water/consumption/vs/0 with no fields."""
+    from custom_components.localthings.registry.adapter import flatten
+    from custom_components.localthings.registry.by_type import resolve
+    from custom_components.localthings.registry.discovery import discover
+
+    resources = _load_device("dryer_dv90f53aesac")
+    reg = resolve(resources, device_types=("oic.wk.d", "oic.d.dryer"))
+    assert reg is not None and reg.name == "dryer"
+    unbound: list[str] = []
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=unbound.append)
+    assert unbound == []
+    state = flatten(bound, resources)
+    assert {"sound_output", "sound_tone", "sound_volume"} <= set(state)
+    assert "water_liters" not in state
