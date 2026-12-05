@@ -287,7 +287,6 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         self._attr_supported_features = (
             ClimateEntityFeature.TARGET_TEMPERATURE
             | ClimateEntityFeature.FAN_MODE
-            | ClimateEntityFeature.PRESET_MODE
             | ClimateEntityFeature.TURN_ON
             | ClimateEntityFeature.TURN_OFF
         )
@@ -298,10 +297,13 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
 
     @property
     def supported_features(self) -> ClimateEntityFeature:
-        # HA renders an empty swing menu if this flag has no matching options.
+        # HA renders an empty menu if a flag has no matching options; a
+        # MIM-H04EN's indoor units report no presets at all (#983).
         features = self._attr_supported_features
         if self.swing_modes:
             features |= ClimateEntityFeature.SWING_MODE
+        if self.preset_modes:
+            features |= ClimateEntityFeature.PRESET_MODE
         return features
 
     # -- resource helpers ---------------------------------------------------
