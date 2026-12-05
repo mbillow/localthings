@@ -157,9 +157,11 @@ def test_the_all_zero_corrupt_copy_is_not_read_as_a_stop(monkeypatch):
     _at(monkeypatch, parse_iso_utc(when))
 
     # Byte 8 is 0 but the temperatures are _NO_READING, so this is the corrupt
-    # copy rather than a stop; the zero field still reads 0 L/min.
-    zero = {"indoor": [{"cycledata": "00" * 31, "datetime": when}]}
-    assert _desc("cycle_flow_rate").rep_fn(zero) == 0.0
+    # copy rather than a stop: the flow field is read, not replaced by 0.
+    no_temperatures = bytearray(31)
+    no_temperatures[6:8] = bytes((0x01, 0x04))  # 26.0 L/min
+    rep = {"indoor": [{"cycledata": no_temperatures.hex(), "datetime": when}]}
+    assert _desc("cycle_flow_rate").rep_fn(rep) == 26.0
 
     # The same no-temperature copy with a rescaled field is not a stop either,
     # so it reads as unknown rather than 0.
