@@ -317,6 +317,9 @@
     "bubble_soak_unavailable_for_cycle": {
       "message": "El remojo con burbujas no está disponible en el ciclo seleccionado."
     },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive no está disponible para el ciclo seleccionado."
+    },
     "pre_wash_unavailable_for_cycle": {
       "message": "El prelavado no está disponible en el ciclo seleccionado."
     },
@@ -3067,6 +3070,9 @@
       },
       "pre_wash": {
         "name": "Prelavado"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Congelación rápida"

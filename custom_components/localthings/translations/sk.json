@@ -2575,6 +2575,9 @@
       "pre_wash": {
         "name": "Predpierka"
       },
+      "quick_drive": {
+        "name": "QuickDrive"
+      },
       "rapid_freezing": {
         "name": "Rýchle zmrazovanie"
       },
@@ -3124,6 +3127,9 @@
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Bublinkové namáčanie nie je pri vybranom cykle dostupné."
+    },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive nie je k dispozícii pre zvolený cyklus."
     },
     "pre_wash_unavailable_for_cycle": {
       "message": "Predpierka nie je pri vybranom cykle dostupná."
