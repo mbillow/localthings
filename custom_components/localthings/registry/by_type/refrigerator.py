@@ -23,12 +23,32 @@ _FAMILY_HUB_SCREEN = (
     Capability(href="/foodlist/ai/vs/0"),
 )
 
+# An air conditioner's resources that an RB38C674CSA's TP1X_REF_21K firmware
+# also serves (issue #975), every one at its idle default: humidity 0, wind,
+# air purification, auto clean and dust/odor sensors reading 0.
+_AC_TEMPLATE = tuple(
+    Capability(href=href)
+    for href in (
+        "/humidity/0",
+        "/humidity/vs/0",
+        "/mode/convenient/vs/0",
+        "/option/airpurify/vs/0",
+        "/option/autoclean/vs/0",
+        "/personality/presence/vs/0",
+        "/sensors/vs/0",
+        "/temperature/control/vs/0",
+        "/wind/direction/vs/0",
+        "/wind/strength/vs/0",
+    )
+)
+
 REGISTRY = DeviceRegistry(
     name="refrigerator",
     capabilities=_build(
         [
             *ignored.IGNORED,
             *_FAMILY_HUB_SCREEN,
+            *_AC_TEMPLATE,
             *common.UNIVERSAL,
             *common.POWER,
             fridge.STATUS_LOCK,
