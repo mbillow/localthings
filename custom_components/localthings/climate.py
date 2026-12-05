@@ -721,13 +721,30 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
     @property
     def fan_modes(self) -> list[str]:
         if self._legacy_airflow_board():
-            # This resource carries no supportedModes, so the full scale is offered.
-            return list(_DEVICE_TO_FAN.values())
+            return self._legacy_airflow_options(
+                "x.com.samsung.da.supportedSpeedLevels", _DEVICE_TO_FAN
+            )
         rep = self._rep(WIND_STRENGTH_HREF)
         modes = []
         for code in self._supported(WIND_STRENGTH_HREF):
             mode = _DEVICE_TO_FAN.get(code) or _wind_strength_label(code, rep)
             if mode not in modes:
+                modes.append(mode)
+        return modes
+
+    def _legacy_airflow_options(self, field: str, mapping: dict[str, str]) -> list[str]:
+        """HA values for the codes /airflow/vs/0 lists in `field`, or the
+        whole scale when it lists none. A MIM-H04EN's console lists four
+        speeds and two directions (#984); older boards list nothing."""
+        codes = self._rep(AIRFLOW_HREF).get(field) or self._capability_rep(AIRFLOW_HREF).get(field)
+        if not codes:
+            return list(mapping.values())
+        modes = []
+        for code in codes:
+            mode = mapping.get(str(code))
+            if mode is None:
+                self._warn_unmapped(AIRFLOW_HREF, str(code))
+            elif mode not in modes:
                 modes.append(mode)
         return modes
 
@@ -749,7 +766,9 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
     @property
     def swing_modes(self) -> list[str]:
         if self._legacy_airflow_board():
-            return list(_SWING_TO_DEVICE.keys())
+            return self._legacy_airflow_options(
+                "x.com.samsung.da.supportedDirections", _DEVICE_TO_SWING
+            )
         if self._swing_via_direction():
             return self._read_modes(WIND_DIRECTION_HREF, _DEVICE_TO_SWING)
         if self._capability_rep(WIND_OSCILLATION_HREF):
