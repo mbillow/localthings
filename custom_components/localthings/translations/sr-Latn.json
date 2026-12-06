@@ -2974,6 +2974,7 @@
       "already_in_progress": "Proces konfiguracije je već u toku",
       "reconfigure_successful": "Adresa je ažurirana",
       "no_entry_for_mac": "Nijedan konfigurisani uređaj ne čuva tu MAC adresu",
+      "second_interface": "Drugi mrežni interfejs konfigurisanog uređaja, koji i dalje odgovara na trenutnoj adresi",
       "reauth_successful": "Novi token uređaja radi; uređaj se ponovo povezuje.",
       "reauth_unsupported": "Ovaj uređaj nema kredencijal koji se ovde može obnoviti. Ako je prestao da odgovara, uklonite ga i ponovo ga dodajte."
     },

@@ -163,6 +163,7 @@
       "already_in_progress": "La configuración ya está en curso",
       "reconfigure_successful": "Dirección actualizada",
       "no_entry_for_mac": "Ningún electrodoméstico configurado guarda esa dirección MAC",
+      "second_interface": "Otra interfaz de red de un electrodoméstico configurado, que sigue respondiendo en su dirección actual",
       "reauth_successful": "El nuevo token funciona; el electrodoméstico se está reconectando.",
       "reauth_unsupported": "Este electrodoméstico no tiene aquí ninguna credencial que renovar. Si dejó de responder, elimínalo y vuelve a añadirlo."
     },

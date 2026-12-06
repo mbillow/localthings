@@ -126,6 +126,30 @@ def test_every_dump_in_the_corpus_resolves_to_a_connection_or_to_nothing(
 # --------------------------------------------------------------------------
 
 
+_REAL_ANSWERS = cf.probing.answers
+
+
+class _Network:
+    """Which addresses answer a probe (any not listed does), and which were
+    probed. A move only probes when the address changes; this keeps the
+    tests off the network (issue #994)."""
+
+    def __init__(self) -> None:
+        self.silent: set[str] = set()
+        self.probed: list[str] = []
+
+    def answers(self, host: str) -> bool:
+        self.probed.append(host)
+        return host not in self.silent
+
+
+@pytest.fixture(autouse=True)
+def network(monkeypatch: pytest.MonkeyPatch) -> _Network:
+    net = _Network()
+    monkeypatch.setattr(cf.probing, "answers", net.answers)
+    return net
+
+
 async def _dhcp(hass: HomeAssistant, info: DhcpServiceInfo):
     return await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": SOURCE_DHCP}, data=info
@@ -306,6 +330,72 @@ async def test_one_appliance_moving_leaves_its_siblings_alone(
 
     assert moved.data[CONF_HOST] == "10.0.0.77"
     assert sibling.data[CONF_HOST] == "10.0.0.6"
+
+
+async def test_a_silent_second_interface_leaves_a_reachable_entry_alone(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+    network: _Network,
+):
+    """#994: a dual-radio TV reports the MAC of a Wi-Fi interface its OCF
+    stack doesn't listen on. Following that lease stranded the entry on an
+    address nothing answers at, while the old one still worked."""
+    entry = _entry(hass, **{CONF_MAC: MAC})
+    entry.mock_state(hass, ConfigEntryState.LOADED)
+    network.silent.add("10.0.0.77")
+
+    with patch.object(hass.config_entries, "async_schedule_reload") as reload:
+        result = await _dhcp(hass, _sighting("10.0.0.77"))
+
+    assert result["reason"] == "second_interface"
+    assert entry.data[CONF_HOST] == "10.0.0.5"
+    assert entry.title == "Air conditioner (10.0.0.5)"
+    reload.assert_not_called()
+
+
+async def test_a_lease_that_moved_is_followed_before_the_new_address_answers(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+    network: _Network,
+):
+    """An appliance that rebooted onto a new lease may not answer yet when
+    the sighting arrives, but its old address is silent too: that is #469's
+    move, and it still goes through."""
+    entry = _entry(hass, **{CONF_MAC: MAC})
+    network.silent.add("10.0.0.5")
+    network.silent.add("10.0.0.77")
+
+    await _dhcp(hass, _sighting("10.0.0.77"))
+
+    assert entry.data[CONF_HOST] == "10.0.0.77"
+
+
+async def test_a_sighting_at_the_same_address_probes_nothing(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+    network: _Network,
+):
+    _entry(hass, **{CONF_MAC: MAC})
+
+    await _dhcp(hass, _sighting("10.0.0.5"))
+
+    assert network.probed == []
+
+
+@pytest.mark.parametrize(
+    ("scan", "expected"),
+    [
+        (cf.probing.HostProbe(host="h", candidates=[49154], confirmed=[49154]), True),
+        (cf.probing.HostProbe(host="h", candidates=[], confirmed=[], plaintext_port=5683), True),
+        (cf.probing.HostProbe(host="h", candidates=[], confirmed=[], legacy_http=True), True),
+        # The sweep's rescue always leaves candidates to dial, so they are no
+        # evidence that anything is there.
+        (cf.probing.HostProbe(host="h", candidates=[49154, 49155], confirmed=[]), False),
+    ],
+)
+def test_only_proof_of_a_server_counts_as_an_answer(scan, expected):
+    with patch.object(cf.probing, "look", return_value=scan):
+        assert _REAL_ANSWERS("h") is expected
 
 
 # --------------------------------------------------------------------------

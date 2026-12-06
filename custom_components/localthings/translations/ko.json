@@ -2974,6 +2974,7 @@
       "already_in_progress": "구성이 이미 진행 중입니다",
       "reconfigure_successful": "주소가 업데이트되었습니다",
       "no_entry_for_mac": "해당 MAC 주소를 저장한 가전제품이 없습니다",
+      "second_interface": "구성된 가전제품의 다른 네트워크 인터페이스이며, 해당 가전제품은 현재 주소에서 계속 응답합니다",
       "reauth_successful": "새 기기 토큰이 작동합니다. 가전제품이 다시 연결 중입니다.",
       "reauth_unsupported": "이 가전제품에는 여기서 갱신할 자격 증명이 없습니다. 응답하지 않으면 제거한 뒤 다시 추가하세요."
     },

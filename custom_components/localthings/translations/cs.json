@@ -2974,6 +2974,7 @@
       "already_in_progress": "Konfigurace již probíhá",
       "reconfigure_successful": "Adresa byla aktualizována",
       "no_entry_for_mac": "Žádný nakonfigurovaný spotřebič neuchovává tuto MAC adresu",
+      "second_interface": "Jiné síťové rozhraní nakonfigurovaného spotřebiče, který stále odpovídá na své současné adrese",
       "reauth_successful": "Nový token zařízení funguje; spotřebič se znovu připojuje.",
       "reauth_unsupported": "Tento spotřebič tu nemá žádné přihlašovací údaje k obnovení. Pokud přestal odpovídat, odeberte ho a přidejte znovu."
     },

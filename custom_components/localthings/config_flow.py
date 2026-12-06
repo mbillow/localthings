@@ -1796,6 +1796,10 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             return self.async_abort(reason="no_entry_for_mac")
 
         await self.async_set_unique_id(entry.unique_id)
+        if discovery_info.ip != entry.data.get(CONF_HOST) and await self._second_interface(
+            entry.data[CONF_HOST], discovery_info.ip
+        ):
+            return self.async_abort(reason="second_interface")
         # The address the title names moves with the entry; one the user has
         # made their own stays as it is (see _followed_title).
         moved = self.hass.config_entries.async_update_entry(
@@ -1814,6 +1818,28 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         ):
             self.hass.config_entries.async_schedule_reload(entry.entry_id)
         return self.async_abort(reason="already_configured")
+
+    async def _second_interface(self, current: str, sighted: str) -> bool:
+        """Whether a sighting is another interface of an appliance still at `current`.
+
+        A dual-radio TV reports the MAC of a Wi-Fi interface its OCF stack
+        doesn't listen on (issue #994), so following that lease strands the
+        entry. A lease that really moved leaves the old address silent, so
+        this only holds while it answers and the sighted one doesn't.
+        """
+        sighted_answers, current_answers = await asyncio.gather(
+            self.hass.async_add_executor_job(probing.answers, sighted),
+            self.hass.async_add_executor_job(probing.answers, current),
+        )
+        if sighted_answers or not current_answers:
+            return False
+        _LOGGER.debug(
+            "DHCP sighting at %s answers nothing while %s still does; keeping %s",
+            sighted,
+            current,
+            current,
+        )
+        return True
 
     async def async_step_reconfigure(
         self, user_input: dict[str, Any] | None = None
