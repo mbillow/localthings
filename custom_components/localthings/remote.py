@@ -2,7 +2,8 @@
 
 One remote entity per TV, sending keys to /sec/tv/remotecontrol. Commands are
 firmware key names ('KEY_CHUP') or the aliases in _ALIASES; any other
-KEY_* passes through. Turning it on or off uses the media player's power write.
+KEY_* passes through. Turning it on or off uses the media player's power write,
+and so does a power key sent while the TV is off.
 """
 
 from __future__ import annotations
@@ -26,6 +27,8 @@ from .registry.capabilities.tv import HREF_SWITCH, KEY_PRESS, KEY_RELEASE
 from .registry.entities import MediaPlayerDesc, RemoteDesc
 
 _COMMAND_RE = re.compile(r"^KEY_[A-Z0-9_]+$")
+# Keys that turn a TV on: sent to a TV that is off, they run remote.turn_on.
+_POWER_ON_KEYS = frozenset({"KEY_POWER", "KEY_POWERON"})
 _CONTENT_KEYS = frozenset(
     {
         "KEY_POWER",
@@ -150,6 +153,15 @@ class LocalThingsRemote(LocalThingsEntity, RemoteEntity):
         # VAL_PRESSED/VAL_RELEASED); otherwise a single tap.
         hold_secs = float(kwargs.get("hold_secs", 0.0) or 0.0)
         keys = [self._resolve_key(c) for c in command]
+        if keys[0] in _POWER_ON_KEYS and await self.coordinator.av.async_known_off():
+            # A power key to a TV that is off turns it on, as remote.turn_on
+            # does; KEY_POWER would only toggle it, and the TV takes no keys
+            # while off. The keys after it wait for the turn-on.
+            await self.async_turn_on()
+            keys = keys[1:]
+            if not keys:
+                return
+        await self.coordinator.av.async_check_keys()
         first = True
         for _ in range(num_repeats):
             for key in keys:
