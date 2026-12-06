@@ -606,7 +606,8 @@ class LocalThingsMediaPlayer(LocalThingsEntity, MediaPlayerEntity):
         await self.coordinator.av.async_turn_off(self._bound)
 
     async def async_set_volume_level(self, volume: float) -> None:
-        await self._send("volume", round(volume * 100))
+        level = round(volume * 100)
+        await self._send("volume", level, optimistic=lambda: {"volume": level})
 
     async def async_mute_volume(self, mute: bool) -> None:
         await self._send("mute", mute)

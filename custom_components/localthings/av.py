@@ -20,6 +20,7 @@ from homeassistant.helpers.device_registry import (
 from . import wol
 from .const import CONF_DEVICE_TYPE, CONF_HOST, CONF_MAC, DOMAIN
 from .devices import find_entry_device
+from .registration import EntityId, bound_id
 from .registry.capabilities import tv as tv_caps
 from .registry.capabilities.av import (
     AUDIO_NOTIFICATION_FIELD,
@@ -35,6 +36,9 @@ if TYPE_CHECKING:
 # What in a cast URL lets the TV in without logging in: Home Assistant's
 # signature, or a camera_dash session token (only its start is kept).
 _URL_CREDENTIALS = re.compile(r"(authSig=)[^&#]+|(/camera_dash/[A-Za-z0-9_-]{6})[A-Za-z0-9_-]+")
+# Latest-value-wins media commands whose queued writes coalesce behind
+# command_lock so bursts only send the final value (#931).
+_COALESCED_KINDS = frozenset({"volume", "sound_mode"})
 
 
 def _without_credentials(url: str) -> str:
@@ -66,6 +70,7 @@ class AVControl:
         # remote alike, so a skip can't land mid-seek and each optimistic
         # body is worked out against the state the previous command left.
         self.command_lock = asyncio.Lock()
+        self._latest_command: dict[tuple[EntityId, str], object] = {}
         self._wake_task: asyncio.Task | None = None
         self._closed = False
         # The device registry's MAC, looked up once per registry change:
@@ -184,18 +189,28 @@ class AVControl:
         """One media player (kind, value) command. What replaces the picture
         on a TV releases a camera it was casting (playback.py). The confirming
         refresh runs after the lock, so the next command needn't wait for it."""
+        coalesce_key = (bound_id(bound_entity), kind) if kind in _COALESCED_KINDS else None
+        token = object()
+        if coalesce_key is not None:
+            self._latest_command[coalesce_key] = token
         replaces = kind == "source" or (kind, value) in (("power", False), ("playback", "stop"))
         coordinator = self._coordinator
-        async with (
-            coordinator.playback.async_change() if replaces else nullcontext(),
-            self.command_lock,
-        ):
-            sent = await coordinator.async_send_command(
-                bound_entity,
-                (kind, value),
-                optimistic_body=optimistic() if optimistic is not None else None,
-                refresh=False,
-            )
+        try:
+            async with (
+                coordinator.playback.async_change() if replaces else nullcontext(),
+                self.command_lock,
+            ):
+                if coalesce_key is not None and self._latest_command.get(coalesce_key) is not token:
+                    return
+                sent = await coordinator.async_send_command(
+                    bound_entity,
+                    (kind, value),
+                    optimistic_body=optimistic() if optimistic is not None else None,
+                    refresh=False,
+                )
+        finally:
+            if coalesce_key is not None and self._latest_command.get(coalesce_key) is token:
+                del self._latest_command[coalesce_key]
         if sent:
             await coordinator.async_request_refresh()
 
