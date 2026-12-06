@@ -62,6 +62,7 @@ async def _discover_with(
     resources: dict,
     oic_res,
     seeds: dict,
+    device_types: tuple[str, ...] = (),
 ) -> None:
     """Run the same two-step sequence _async_update_data's first cycle does
     (enumerate, then discover) against arbitrary resources/oic_res/seeds,
@@ -78,7 +79,7 @@ async def _discover_with(
         model="",
         name="",
         serial=None,
-        device_types=(),
+        device_types=device_types,
         raw={"/oic/p": {}, "/oic/d": {}, "/oic/res": oic_res},
     )
     merged = await coordinator.hass.async_add_executor_job(
@@ -98,10 +99,12 @@ async def _discover_with(
         coordinator._observe.apply(href, rep, source="poll")
 
 
-async def _discover(coordinator: LocalThingsCoordinator, name: str) -> None:
+async def _discover(
+    coordinator: LocalThingsCoordinator, name: str, device_types: tuple[str, ...] = ()
+) -> None:
     """Fixture-file-backed convenience wrapper around _discover_with."""
     resources, oic_res, seeds = _load_device_full(name)
-    await _discover_with(coordinator, resources, oic_res, seeds)
+    await _discover_with(coordinator, resources, oic_res, seeds, device_types)
 
 
 def _climate_bound(coordinator, subdevice_key: str | None):

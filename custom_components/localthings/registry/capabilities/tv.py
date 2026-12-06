@@ -224,8 +224,10 @@ APPDATA = Capability(href_prefix=APPDATA_PREFIX, poll_tier="never")
 # The light sensor's own SmartThings device, nested under a per-unit UUID
 # (ViewFinity S9, #891): a second copy of /light/sensor/brightness/vs/0 and
 # its parent category. Matched by rt, since the prefix differs on every unit.
+# An S95H TV (#987) nests a copy of /sound/detection/vs/0 the same way.
 SENSOR_CHILD = [
     Capability(rt_filter="x.com.samsung.vd.ligntsensor.brightness", poll_tier="never"),
+    Capability(rt_filter="x.com.samsung.vd.soundDetection", poll_tier="never"),
     Capability(rt_filter="x.com.samsung.vd.sensor.parent.category", poll_tier="never"),
 ]
 

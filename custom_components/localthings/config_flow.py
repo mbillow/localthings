@@ -2149,9 +2149,8 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
                     self.hass, self.config_entry.entry_id, {coord.subdevice_identifier(key)}
                 )
                 if device is not None:
-                    dr.async_get(self.hass).async_update_device(
-                        device.id, remove_config_entry_id=self.config_entry.entry_id
-                    )
+                    # Home Assistant plans to drop remove_config_entry_id (#989).
+                    dr.async_get(self.hass).async_remove_device(device.id)
             return self.async_create_entry(
                 data={**self.config_entry.options, CONF_DISABLED_SUBDEVICES: disabled}
             )

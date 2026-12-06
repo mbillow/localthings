@@ -33,6 +33,7 @@ from homeassistant.components.climate import (
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import DOMAIN
@@ -287,7 +288,6 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         self._attr_supported_features = (
             ClimateEntityFeature.TARGET_TEMPERATURE
             | ClimateEntityFeature.FAN_MODE
-            | ClimateEntityFeature.PRESET_MODE
             | ClimateEntityFeature.TURN_ON
             | ClimateEntityFeature.TURN_OFF
         )
@@ -298,10 +298,13 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
 
     @property
     def supported_features(self) -> ClimateEntityFeature:
-        # HA renders an empty swing menu if this flag has no matching options.
+        # HA renders an empty menu if a flag has no matching options; a
+        # MIM-H04EN's indoor units report no presets at all (#983).
         features = self._attr_supported_features
         if self.swing_modes:
             features |= ClimateEntityFeature.SWING_MODE
+        if self.preset_modes:
+            features |= ClimateEntityFeature.PRESET_MODE
         return features
 
     # -- resource helpers ---------------------------------------------------
@@ -719,14 +722,41 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
     @property
     def fan_modes(self) -> list[str]:
         if self._legacy_airflow_board():
-            # This resource carries no supportedModes, so the full scale is offered.
-            return list(_DEVICE_TO_FAN.values())
+            return self._legacy_airflow_options(
+                "x.com.samsung.da.supportedSpeedLevels",
+                "x.com.samsung.da.speedLevel",
+                _DEVICE_TO_FAN,
+            )
         rep = self._rep(WIND_STRENGTH_HREF)
         modes = []
         for code in self._supported(WIND_STRENGTH_HREF):
             mode = _DEVICE_TO_FAN.get(code) or _wind_strength_label(code, rep)
             if mode not in modes:
                 modes.append(mode)
+        return modes
+
+    def _legacy_airflow_options(
+        self, field: str, current: str, mapping: dict[str, str]
+    ) -> list[str]:
+        """HA values for the codes /airflow/vs/0 lists in `field`, or the
+        whole scale when it lists none it can map. A MIM-H04EN's console
+        lists four speeds and two directions (#984); older boards list
+        nothing. The unit's `current` code is offered too: a state outside
+        the options list is not one HA can show as selected."""
+        rep = self._rep(AIRFLOW_HREF)
+        codes = rep.get(field) or self._capability_rep(AIRFLOW_HREF).get(field) or ()
+        modes = []
+        for code in codes:
+            mode = mapping.get(str(code))
+            if mode is None:
+                self._warn_unmapped(AIRFLOW_HREF, str(code))
+            elif mode not in modes:
+                modes.append(mode)
+        if not modes:
+            return list(mapping.values())
+        active = mapping.get(str(rep.get(current)))
+        if active is not None and active not in modes:
+            modes.append(active)
         return modes
 
     def _swing_via_direction(self) -> bool:
@@ -747,7 +777,11 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
     @property
     def swing_modes(self) -> list[str]:
         if self._legacy_airflow_board():
-            return list(_SWING_TO_DEVICE.keys())
+            return self._legacy_airflow_options(
+                "x.com.samsung.da.supportedDirections",
+                "x.com.samsung.da.direction",
+                _DEVICE_TO_SWING,
+            )
         if self._swing_via_direction():
             return self._read_modes(WIND_DIRECTION_HREF, _DEVICE_TO_SWING)
         if self._capability_rep(WIND_OSCILLATION_HREF):
@@ -805,10 +839,32 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         if self._ocf_temp_authoritative():
             kind = "temperature_ocf"
         elif self._uses_indoor_vendor():
+            await self._write_ocf_setpoint_first(temp)
             kind = "temperature_indoor"
         else:
             kind = "temperature"
         await self.coordinator.async_send_command(self._bound, (kind, temp))
+
+    async def _write_ocf_setpoint_first(self, temp) -> None:
+        """Also write the setpoint to an indoor unit's OCF
+        /temperature/desired/0 when the kit advertises it.
+
+        Kits on firmware 20260320.1 acknowledge the vendor
+        /temperatures/indoor/vs/0 write and drop it, while the OCF write
+        holds (#923, #992). Another kit on the same firmware applied the
+        vendor write (#809), so both go out with the vendor write last, and a
+        kit that honors it ends where it did before.
+        """
+        href = self._bound.subdevice.to_actual(TEMP_DESIRED_HREF)
+        if not self.coordinator.has_href(href):
+            return
+        try:
+            await self.coordinator.async_send_command(
+                self._bound, ("temperature_ocf", temp), refresh=False
+            )
+        except HomeAssistantError as err:
+            # On the kits that drop the vendor write this one is the setpoint.
+            _LOGGER.warning("OCF setpoint write to %s failed: %s", href, err)
 
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
         if hvac_mode == HVACMode.OFF:
