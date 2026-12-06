@@ -472,3 +472,61 @@ def test_a_board_proven_to_have_device0_is_not_probe_scanned(hass: HomeAssistant
         coordinator._rediscover_port(40294)
 
     assert calls == [False]
+
+
+def test_ephemeral_source_port_entry_opens_session_with_no_local_port(hass: HomeAssistant) -> None:
+    from custom_components.localthings.const import CONF_EPHEMERAL_SOURCE_PORT
+
+    coordinator = _coordinator(hass, **{CONF_EPHEMERAL_SOURCE_PORT: True})
+    seen_local_ports: list[int | None] = []
+
+    class _Transport:
+        def connect(self):
+            pass
+
+    def _fake_create_transport(*args, **kwargs):
+        seen_local_ports.append(kwargs.get("local_port"))
+        return _Transport()
+
+    with patch(
+        "custom_components.localthings.coordinator.create_transport",
+        side_effect=_fake_create_transport,
+    ):
+        coordinator._open_session(OLD_PORT)
+
+    assert seen_local_ports == [None]
+
+
+def test_normal_entry_opens_fixed_source_port_and_does_not_retry_ephemeral(
+    hass: HomeAssistant,
+) -> None:
+    from custom_components.localthings.const import CONF_EPHEMERAL_SOURCE_PORT
+    from custom_components.localthings.coordinator import _local_source_port
+
+    coordinator = _coordinator(hass)
+    seen_local_ports: list[int | None] = []
+
+    class _TimeoutTransport:
+        closed = False
+
+        def connect(self):
+            raise TimeoutError("appliance is off")
+
+        def close(self):
+            self.closed = True
+
+    def _fake_create_transport(*args, **kwargs):
+        seen_local_ports.append(kwargs.get("local_port"))
+        return _TimeoutTransport()
+
+    with (
+        patch(
+            "custom_components.localthings.coordinator.create_transport",
+            side_effect=_fake_create_transport,
+        ),
+        pytest.raises(TimeoutError),
+    ):
+        coordinator._open_session(OLD_PORT)
+
+    assert seen_local_ports == [_local_source_port(HOST, set())]
+    assert CONF_EPHEMERAL_SOURCE_PORT not in coordinator._entry.data

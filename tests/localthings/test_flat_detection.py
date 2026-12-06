@@ -47,11 +47,11 @@ class _Batch(FakeFlatSession):
 
     collection: ClassVar[list] = _COLLECTION
 
-    def read(self, path, timeout=None):
+    def read(self, path, timeout=None, query=()):
         if list(path) == ["device", "0"]:
             self.reads.append("/device/0")
             return 0x45, self.collection
-        return super().read(path, timeout)
+        return super().read(path, timeout, query=query)
 
 
 class _EmptyCollection(_Batch):
@@ -61,11 +61,11 @@ class _EmptyCollection(_Batch):
 class _Silent(FakeFlatSession):
     """/device/0 gets no answer; everything else does."""
 
-    def read(self, path, timeout=None):
+    def read(self, path, timeout=None, query=()):
         if list(path) == ["device", "0"]:
             self.reads.append("/device/0")
             raise TimeoutError("no answer")
-        return super().read(path, timeout)
+        return super().read(path, timeout, query=query)
 
 
 @pytest.mark.parametrize(("extra", "flat"), [({}, False), (_PER_HREF, True)])

@@ -55,6 +55,7 @@ from .const import (
     CONF_DEVICE_TOKEN,
     CONF_DEVICE_TYPE,
     CONF_DISABLED_SUBDEVICES,
+    CONF_EPHEMERAL_SOURCE_PORT,
     CONF_FINISH_TIME_HYSTERESIS_MINUTES,
     CONF_HOST,
     CONF_LEAF_CERT_PEM,
@@ -739,6 +740,29 @@ def _mint_self_signed_credentials() -> tuple[str, str]:
     return _mint_for_current_uuid(_mint_self_signed)
 
 
+def _answers_links(transport) -> bool:
+    """Whether /device/0 lists its links when asked for them alone.
+
+    The caller's own query makes DtlsTransport.read send one GET under it,
+    with no batch follow-up. A list or a map of links counts; anything else,
+    a 4.04 included, does not.
+    """
+    try:
+        code, body = transport.read(
+            ["device", "0"], timeout=PROBE_GET_TIMEOUT_S, query=("if=oic.if.ll",)
+        )
+    except TimeoutError:
+        return False
+    if code != 0x45:
+        return False
+    links = body.get("links") if isinstance(body, dict) else body
+    return (
+        isinstance(links, list)
+        and bool(links)
+        and all(isinstance(link, dict) and "href" in link and "rep" not in link for link in links)
+    )
+
+
 def _read_device(transport, host: str, port: int) -> dict:
     """Resolve this device's identity over an already-connected session.
 
@@ -769,8 +793,21 @@ def _read_device(transport, host: str, port: int) -> dict:
 
     identity = read_identity(transport, None)
 
-    code, body = transport.read(["device", "0"], timeout=PROBE_GET_TIMEOUT_S)
-    per_href = code == 0x84
+    # The Family Hub (25K_REF_LCD_FHUB10.0) lists its links and then never
+    # answers the batch query, which DtlsTransport.read reports as a timeout.
+    # Only that answer, still silent on one retry, makes the entry per-href:
+    # a timeout from a normal batch board, or any other error, propagates.
+    links_without_batch = False
+    try:
+        code, body = transport.read(["device", "0"], timeout=PROBE_GET_TIMEOUT_S)
+    except TimeoutError:
+        if not _answers_links(transport):
+            raise
+        try:
+            code, body = transport.read(["device", "0"], timeout=PROBE_GET_TIMEOUT_S)
+        except TimeoutError:
+            code, body, links_without_batch = 0x45, None, True
+    per_href = code == 0x84 or links_without_batch
     if per_href:
         # No /device/0 Collection: read /oic/res's hrefs as the coordinator
         # will poll them (registry/flat.py). A batch board stored this way
@@ -794,9 +831,12 @@ def _read_device(transport, host: str, port: int) -> dict:
         # Authenticated fine, so this isn't a connectivity or credentials
         # problem -- whatever is on this port just isn't an appliance whose
         # resources we understand.
-        raise UnexpectedResponse(
-            f"{host}:{port} answered /device/0 with {code >> 5}.{code & 0x1F:02d} ({code:#04x})"
+        answer = (
+            "links but no batch"
+            if links_without_batch
+            else f"{code >> 5}.{code & 0x1F:02d} ({code:#04x})"
         )
+        raise UnexpectedResponse(f"{host}:{port} answered /device/0 with {answer}")
 
     info = resources.get("/information/vs/0", {})
     registry = resolve_registry(resources, device_types=identity.device_types)
@@ -1060,10 +1100,28 @@ def _probe_psk(host: str, identity: str, key: str, local_port: int | None = None
     (#435).
     """
     scan = probing.look(host)
-    info = _handshake_and_read(host, scan, None, None, local_port, psk=psk_provider(identity, key))
+    auth = psk_provider(identity, key)
+    # None when no fixed port was attempted (same-host reconfigure), False when
+    # the fixed port succeeded, True when it timed out and ephemeral succeeded.
+    ephemeral_source_port: bool | None = None if local_port is None else False
+    try:
+        info = _handshake_and_read(host, scan, None, None, local_port, psk=auth)
+    except HandshakeTimeout:
+        if local_port is None:
+            raise
+        # Some PSK boards (25K_REF_LCD_FHUB10.0) drop handshakes from the
+        # fixed source port; fall back to an ephemeral port only after it
+        # times out and store it on the entry so runtime skips it (#679).
+        _LOGGER.debug(
+            "PSK handshake to %s timed out from fixed port %d; retrying with an ephemeral port",
+            host,
+            local_port,
+        )
+        info = _handshake_and_read(host, scan, None, None, None, psk=auth)
+        ephemeral_source_port = True
     if info["ocf_device_id"] is None:
         raise IdentityUnproven(f"{host} authenticated but reported no usable /oic/d di")
-    return info
+    return {**info, "ephemeral_source_port": ephemeral_source_port}
 
 
 class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -1160,6 +1218,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 CONF_MANUFACTURER: info["manufacturer"],
                 CONF_DEVICE_TYPE: info["device_type_name"],
                 **({CONF_READ_MODE: info["read_mode"]} if info.get("read_mode") else {}),
+                **({CONF_EPHEMERAL_SOURCE_PORT: True} if info.get("ephemeral_source_port") else {}),
                 **(
                     {
                         CONF_TRANSPORT: TRANSPORT_LEGACY_HTTP,
@@ -1917,12 +1976,25 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                             ),
                             **({CONF_MAC: info["mac"]} if info["mac"] is not None else {}),
                             # A new address can be a different board, so
-                            # the probe's read mode replaces the stored one.
+                            # the probe's read mode and source-port mode replace
+                            # the stored ones (preserved if untested).
                             **(
                                 {CONF_READ_MODE: info["read_mode"]} if info.get("read_mode") else {}
                             ),
+                            **(
+                                {CONF_EPHEMERAL_SOURCE_PORT: True}
+                                if info.get("ephemeral_source_port") is True
+                                else {}
+                            ),
                         },
-                        drop=() if info.get("read_mode") else (CONF_READ_MODE,),
+                        drop=(
+                            *(() if info.get("read_mode") else (CONF_READ_MODE,)),
+                            *(
+                                (CONF_EPHEMERAL_SOURCE_PORT,)
+                                if info.get("ephemeral_source_port") is False
+                                else ()
+                            ),
+                        ),
                     )
 
         return self.async_show_form(
