@@ -2974,6 +2974,7 @@
       "already_in_progress": "Die Konfiguration läuft bereits",
       "reconfigure_successful": "Adresse aktualisiert",
       "no_entry_for_mac": "Kein konfiguriertes Gerät speichert diese MAC-Adresse",
+      "second_interface": "Eine weitere Netzwerkschnittstelle eines konfigurierten Geräts, das unter seiner aktuellen Adresse weiterhin antwortet",
       "reauth_successful": "Das neue Gerätetoken funktioniert; das Gerät verbindet sich neu.",
       "reauth_unsupported": "Für dieses Gerät gibt es hier keine Zugangsdaten zu erneuern. Wenn es nicht mehr antwortet, entfernen Sie es und fügen Sie es erneut hinzu."
     },

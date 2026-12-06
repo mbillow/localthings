@@ -2974,6 +2974,7 @@
       "already_in_progress": "La configurazione è già in corso",
       "reconfigure_successful": "Indirizzo aggiornato",
       "no_entry_for_mac": "Nessun dispositivo configurato conserva quell'indirizzo MAC",
+      "second_interface": "Un'altra interfaccia di rete di un dispositivo configurato, che risponde ancora al suo indirizzo attuale",
       "reauth_successful": "Il nuovo token funziona; l'apparecchio si sta riconnettendo.",
       "reauth_unsupported": "Questo apparecchio non ha credenziali da rinnovare qui. Se ha smesso di rispondere, rimuovilo e aggiungilo di nuovo."
     },

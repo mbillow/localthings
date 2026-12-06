@@ -2974,6 +2974,7 @@
       "already_in_progress": "Configuration flow is already in progress",
       "reconfigure_successful": "Address updated",
       "no_entry_for_mac": "No configured appliance stores that MAC address",
+      "second_interface": "Another network interface of a configured appliance, which still answers at its current address",
       "reauth_successful": "The new device token works; the appliance is reconnecting.",
       "reauth_unsupported": "This appliance has no credential to renew here. If it stopped answering, remove and re-add it."
     },

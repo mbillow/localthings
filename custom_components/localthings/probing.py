@@ -398,6 +398,12 @@ def look(host: str) -> HostProbe:
     )
 
 
+def answers(host: str) -> bool:
+    """True if anything LocalThings can talk to answered at `host`."""
+    scan = look(host)
+    return bool(scan.confirmed or scan.plaintext_port is not None or scan.legacy_http)
+
+
 @dataclass(frozen=True)
 class PlaintextIdentity:
     """What the device said about itself before we authenticated to it.
