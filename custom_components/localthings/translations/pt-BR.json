@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lâmpada"
       },
+      "ambient_light": {
+        "name": "Luz ambiente"
+      },
       "paired_hood_light": {
         "name": "Luz da coifa pareada"
       },
@@ -1445,6 +1448,14 @@
           "high": "Alto"
         }
       },
+      "ambient_light_color": {
+        "name": "Cor da luz ambiente",
+        "state": {
+          "natural": "Natural",
+          "cool": "Fria",
+          "warm": "Quente"
+        }
+      },
       "audio_prompt_language": {
         "name": "Idioma dos avisos de áudio",
         "state": {
@@ -2540,6 +2551,9 @@
       "lamp": {
         "name": "Lâmpada"
       },
+      "ambient_light_follows_power": {
+        "name": "Luz ambiente acompanha a alimentação"
+      },
       "led_night_light": {
         "name": "Luz noturna do LED da porta"
       },
@@ -2560,6 +2574,9 @@
       },
       "pre_wash": {
         "name": "Pré-lavagem"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Congelamento rápido"
@@ -3111,6 +3128,9 @@
     "bubble_soak_unavailable_for_cycle": {
       "message": "O molho com bolhas não está disponível no ciclo selecionado."
     },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive não está disponível para o ciclo selecionado."
+    },
     "pre_wash_unavailable_for_cycle": {
       "message": "A pré-lavagem não está disponível no ciclo selecionado."
     },
@@ -3281,6 +3301,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Não foi possível enviar o Wake-on-LAN para a TV: nenhuma rota de rede para {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "A bomba de calor não aceita uma temperatura definida no modo atual. Mude a zona para Aquecer para definir uma."
     }
   },
   "selector": {

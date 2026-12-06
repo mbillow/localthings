@@ -105,6 +105,10 @@ def _flow_rate(b: bytes) -> float | None:
     # Some boards also report the value scaled up by further powers of ten
     # (the MIM-H04EN dump in #682 reads 0x6D60) or 0x8000, so anything past
     # 100 L/min reads as unknown.
+    # A stopped pump (byte 8) reads 0 L/min; the all-zero corrupt copy shares
+    # byte 8 == 0 but has _NO_READING temperatures, so require sane ones (#832).
+    if b[8] == 0 and b[2] not in _NO_READING and b[3] not in _NO_READING:
+        return 0.0
     lpm = int.from_bytes(b[6:8], "big") / 10
     return lpm if lpm <= _MAX_FLOW_LPM else None
 

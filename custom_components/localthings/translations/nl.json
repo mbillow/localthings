@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lamp"
       },
+      "ambient_light": {
+        "name": "Sfeerverlichting"
+      },
       "paired_hood_light": {
         "name": "Verlichting gekoppelde afzuigkap"
       },
@@ -1445,6 +1448,14 @@
           "high": "Hoog"
         }
       },
+      "ambient_light_color": {
+        "name": "Kleur van de sfeerverlichting",
+        "state": {
+          "natural": "Natuurlijk",
+          "cool": "Koel",
+          "warm": "Warm"
+        }
+      },
       "audio_prompt_language": {
         "name": "Taal van spraakmeldingen",
         "state": {
@@ -2540,6 +2551,9 @@
       "lamp": {
         "name": "Lamp"
       },
+      "ambient_light_follows_power": {
+        "name": "Sfeerverlichting volgt voeding"
+      },
       "led_night_light": {
         "name": "Nachtverlichting deur-LED"
       },
@@ -2560,6 +2574,9 @@
       },
       "pre_wash": {
         "name": "Voorwas"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Snelvriezen"
@@ -3111,6 +3128,9 @@
     "bubble_soak_unavailable_for_cycle": {
       "message": "Bubble Soak is niet beschikbaar voor het geselecteerde programma."
     },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive is niet beschikbaar voor het geselecteerde programma."
+    },
     "pre_wash_unavailable_for_cycle": {
       "message": "Voorwas is niet beschikbaar voor het geselecteerde programma."
     },
@@ -3281,6 +3301,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Kan Wake-on-LAN niet naar de tv sturen: geen netwerkroute naar {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "De warmtepomp accepteert in de huidige modus geen ingestelde temperatuur. Zet de zone op Verwarmen om er een in te stellen."
     }
   },
   "selector": {

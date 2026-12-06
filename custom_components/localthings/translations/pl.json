@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Oświetlenie"
       },
+      "ambient_light": {
+        "name": "Oświetlenie nastrojowe"
+      },
       "paired_hood_light": {
         "name": "Oświetlenie sparowanego okapu"
       },
@@ -1445,6 +1448,14 @@
           "high": "Wysoka"
         }
       },
+      "ambient_light_color": {
+        "name": "Kolor oświetlenia nastrojowego",
+        "state": {
+          "natural": "Naturalny",
+          "cool": "Chłodny",
+          "warm": "Ciepły"
+        }
+      },
       "audio_prompt_language": {
         "name": "Język komunikatów głosowych",
         "state": {
@@ -2540,6 +2551,9 @@
       "lamp": {
         "name": "Oświetlenie"
       },
+      "ambient_light_follows_power": {
+        "name": "Oświetlenie nastrojowe zgodne z zasilaniem"
+      },
       "led_night_light": {
         "name": "Nocne podświetlenie LED drzwi"
       },
@@ -2560,6 +2574,9 @@
       },
       "pre_wash": {
         "name": "Pranie wstępne"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Szybkie mrożenie"
@@ -3111,6 +3128,9 @@
     "bubble_soak_unavailable_for_cycle": {
       "message": "Namaczanie w pianie nie jest dostępne w wybranym cyklu."
     },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive nie jest dostępne w wybranym cyklu."
+    },
     "pre_wash_unavailable_for_cycle": {
       "message": "Pranie wstępne nie jest dostępne w wybranym cyklu."
     },
@@ -3281,6 +3301,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Nie udało się wysłać Wake-on-LAN do telewizora: brak trasy sieciowej do {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "Pompa ciepła nie przyjmuje zadanej temperatury w bieżącym trybie. Przełącz strefę na Grzanie, aby ją ustawić."
     }
   },
   "selector": {

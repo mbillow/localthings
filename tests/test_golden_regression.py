@@ -1986,6 +1986,20 @@ def test_registry_reproduces_golden_state_keys_for_range_tp1x_da_ks_range_0101x(
     )
 
 
+def test_registry_reproduces_golden_state_keys_for_range_ni9100dw():
+    """NI9100DW/AA induction range (TP1X_DA-KS-RANGE-0102X): the 0102X
+    sibling of the board above, with an induction cooktop, a second cavity
+    at /device/1, and the AmbientLighting_ tokens in /mode/vs/0's options."""
+    name = "range_ni9100dw"
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    state_keys = _new_subdevice_aware_state_keys(name, device_types=("oic.wk.d", "oic.d.range"))
+    assert set(state_keys) == set(golden["state_keys"]), (
+        f"state_keys mismatch:\n"
+        f"  extra:   {sorted(set(state_keys) - set(golden['state_keys']))}\n"
+        f"  missing: {sorted(set(golden['state_keys']) - set(state_keys))}"
+    )
+
+
 def test_registry_reproduces_golden_state_keys_for_vacuum_station_vs9700():
     """VS9700 stick-vacuum clean station (issue #478) -- resolves via
     /oic/d's x.com.st.d.stickcleaner, and now binds the station light and
@@ -2584,6 +2598,16 @@ def test_flexdry_upper_section_binds_its_connection_flag():
 
     assert unbound == []
     assert flatten(bound, resources)["cloud_connected"] is True
+
+
+@pytest.mark.parametrize("name", ["washer_ww11db7b94geu4", "dryer_dv90db7845geu4"])
+def test_registry_reproduces_golden_state_keys_for_quick_drive_models(name):
+    """The two hardware-tested QuickDrive models use full diagnostics captures."""
+    from tests.conftest import _load_device
+
+    resources = _load_device(name)
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    assert _new_state_keys(name, resources) == golden["state_keys"]
 
 
 def test_registry_reproduces_golden_state_keys_for_soundbar_q800a():

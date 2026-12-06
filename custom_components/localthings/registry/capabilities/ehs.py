@@ -52,17 +52,65 @@ def _first_mode(rep):
     return modes
 
 
+def encode_like(value, sample):
+    """`value` in the JSON type of `sample`, the field's last reported value.
+    The MIM-H04EN answers 2.04 to a string setpoint but applies only a number,
+    while the TP1X boards report strings (docs/investigations/ehs-mim-h04en-setpoints.md)."""
+    if isinstance(sample, float):
+        return float(value)
+    if isinstance(sample, int) and not isinstance(sample, bool):
+        number = float(value)
+        return int(number) if number.is_integer() else number
+    return str(float(value))
+
+
 def _temp_unit(rep):
     return normalize_temp_unit(rep.get("x.com.samsung.da.unit"), "°C")
 
 
-def _bounds(rep, default_min, default_max):
-    """The resource's own (minimum, maximum) pair, or the defaults. Both
-    ends together or neither -- a board reporting only one would otherwise
-    pair a real bound with an invented default, silently wrong."""
+# The MIM-H04EN reports -1000/-1000 while the panel locks the zone setpoint
+# (Auto, i.e. water law), #682 fixture and docs/investigations/ehs-mim-h04en-setpoints.md.
+BOUND_SENTINEL = -1000.0
+
+
+def setpoint_bounds(rep):
+    """The resource's own (minimum, maximum) pair, or None. Both ends
+    together or neither -- a board reporting only one would otherwise pair a
+    real bound with an invented default, silently wrong."""
     lo = _num(rep.get("x.com.samsung.da.minimum"))
     hi = _num(rep.get("x.com.samsung.da.maximum"))
-    return (lo, hi) if (lo is not None and hi is not None) else (default_min, default_max)
+    if lo is None or hi is None or lo <= BOUND_SENTINEL or hi <= BOUND_SENTINEL:
+        return None
+    return (lo, hi)
+
+
+def setpoint_adjustable(rep):
+    # The MIM-H04EN also greys out the setpoint button while locked, same observation.
+    if rep.get("x.com.samsung.da.displaycondition.button") == "Disable":
+        return False
+    lo = _num(rep.get("x.com.samsung.da.minimum"))
+    hi = _num(rep.get("x.com.samsung.da.maximum"))
+    return not any(v is not None and v <= BOUND_SENTINEL for v in (lo, hi))
+
+
+def locks_in_auto(temperature_rep):
+    """Whether Auto locks this zone's setpoint: the MIM-H04EN does, and it
+    reports a setpoint button; TP1X boards report none and keep theirs."""
+    return "x.com.samsung.da.displaycondition.button" in temperature_rep
+
+
+def zone_setpoint_adjustable(temperature_rep, mode_rep):
+    """setpoint_adjustable, plus Auto on a zone that locks there. The
+    MIM-H04EN keeps reporting Heat's range for ~20 s after the switch."""
+    if not setpoint_adjustable(temperature_rep):
+        return False
+    if not locks_in_auto(temperature_rep):
+        return True
+    return str(_first_mode(mode_rep or {})).lower() != "auto"
+
+
+def _bounds(rep, default_min, default_max):
+    return setpoint_bounds(rep) or (default_min, default_max)
 
 
 def _step(rep, default):
@@ -95,7 +143,8 @@ def _zone_write(power_href, temperature_href):
         if kind == "mode":
             return (_segs(HREF_ZONE_MODE), {"x.com.samsung.da.modes": [value]})
         if kind == "temperature":
-            return (_segs(temperature_href), {"x.com.samsung.da.desired": str(float(value))})
+            # Already encoded by the entity, see encode_like.
+            return (_segs(temperature_href), {"x.com.samsung.da.desired": value})
         return None
 
     return write
@@ -198,9 +247,14 @@ ZONE_TEMPERATURE = Capability(
             native_min_fn=lambda rep: _bounds(rep, 5.0, 30.0)[0],
             native_max_fn=lambda rep: _bounds(rep, 5.0, 30.0)[1],
             step_fn=lambda rep: _step(rep, 0.5),
+            validate_fn=lambda p, rep, resources: (
+                None
+                if zone_setpoint_adjustable(rep, resources.get(HREF_ZONE_MODE))
+                else "setpoint_not_adjustable"
+            ),
             write_fn=lambda p, rep, href=None: (
                 ["temperatures", "indoor", "vs", "0"],
-                {"x.com.samsung.da.desired": str(float(p))},
+                {"x.com.samsung.da.desired": encode_like(p, rep.get("x.com.samsung.da.desired"))},
             ),
         ),
     ),
@@ -241,7 +295,8 @@ def _dhw_write(payload, rep, href=None):
     if kind == "mode":
         return (["mode", "dhw", "vs", "0"], {"x.com.samsung.da.modes": [value]})
     if kind == "temperature":
-        return (["temperatures", "dhw", "vs", "0"], {"x.com.samsung.da.desired": str(float(value))})
+        # Already encoded by the entity, see encode_like.
+        return (["temperatures", "dhw", "vs", "0"], {"x.com.samsung.da.desired": value})
     return None
 
 

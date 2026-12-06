@@ -347,6 +347,9 @@
       "lamp": {
         "name": "램프"
       },
+      "ambient_light": {
+        "name": "무드 조명"
+      },
       "paired_hood_light": {
         "name": "연동 후드 조명"
       },
@@ -1445,6 +1448,14 @@
           "high": "강"
         }
       },
+      "ambient_light_color": {
+        "name": "무드 조명 색상",
+        "state": {
+          "natural": "주백색",
+          "cool": "주광색",
+          "warm": "전구색"
+        }
+      },
       "audio_prompt_language": {
         "name": "음성 안내 언어",
         "state": {
@@ -2540,6 +2551,9 @@
       "lamp": {
         "name": "램프"
       },
+      "ambient_light_follows_power": {
+        "name": "전원 연동 무드 조명"
+      },
       "led_night_light": {
         "name": "도어 LED 야간 조명"
       },
@@ -2560,6 +2574,9 @@
       },
       "pre_wash": {
         "name": "예비 세탁"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "급속 냉동"
@@ -3111,6 +3128,9 @@
     "bubble_soak_unavailable_for_cycle": {
       "message": "선택한 코스에서는 버블 불림을 사용할 수 없습니다."
     },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "선택한 코스에서는 QuickDrive를 사용할 수 없습니다."
+    },
     "pre_wash_unavailable_for_cycle": {
       "message": "선택한 코스에서는 예비 세탁을 사용할 수 없습니다."
     },
@@ -3281,6 +3301,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "TV에 Wake-on-LAN을 보낼 수 없습니다: {targets}(으)로 가는 네트워크 경로가 없습니다."
+    },
+    "setpoint_not_adjustable": {
+      "message": "히트펌프가 현재 모드에서는 설정 온도를 받지 않습니다. 설정하려면 구역을 난방으로 전환하세요."
     }
   },
   "selector": {

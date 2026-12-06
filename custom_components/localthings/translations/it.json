@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lampada"
       },
+      "ambient_light": {
+        "name": "Luce ambientale"
+      },
       "paired_hood_light": {
         "name": "Luce cappa abbinata"
       },
@@ -1445,6 +1448,14 @@
           "high": "Alta"
         }
       },
+      "ambient_light_color": {
+        "name": "Colore della luce ambientale",
+        "state": {
+          "natural": "Naturale",
+          "cool": "Freddo",
+          "warm": "Caldo"
+        }
+      },
       "audio_prompt_language": {
         "name": "Lingua dei messaggi vocali",
         "state": {
@@ -2540,6 +2551,9 @@
       "lamp": {
         "name": "Lampada"
       },
+      "ambient_light_follows_power": {
+        "name": "Luce ambientale legata all'alimentazione"
+      },
       "led_night_light": {
         "name": "Luce notturna LED sportello"
       },
@@ -2560,6 +2574,9 @@
       },
       "pre_wash": {
         "name": "Prelavaggio"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Congelamento rapido"
@@ -3111,6 +3128,9 @@
     "bubble_soak_unavailable_for_cycle": {
       "message": "Smacchia tutto+ non è disponibile per il ciclo selezionato."
     },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive non è disponibile per il ciclo selezionato."
+    },
     "pre_wash_unavailable_for_cycle": {
       "message": "Prelavaggio non è disponibile per il ciclo selezionato."
     },
@@ -3281,6 +3301,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Impossibile inviare Wake-on-LAN al televisore: nessun percorso di rete verso {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "La pompa di calore non accetta un setpoint di temperatura nella modalità attuale. Passa la zona a Caldo per impostarlo."
     }
   },
   "selector": {

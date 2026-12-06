@@ -57,6 +57,7 @@ from .registry.capabilities.ehs import (
 from .registry.capabilities.ehs import (
     HREF_DHW_TEMPERATURE as TEMPERATURE_HREF,
 )
+from .registry.capabilities.ehs import encode_like, setpoint_bounds
 from .registry.entities import WaterHeaterDesc
 
 _LOGGER = logging.getLogger(__name__)
@@ -183,15 +184,8 @@ class LocalThingsWaterHeater(LocalThingsEntity, WaterHeaterEntity):
         current_temperature = native_current_temperature
         target_temperature = native_target_temperature
 
-    def _range(self) -> list | None:
-        """The device's own (minimum, maximum) pair, or None. Both ends
-        together or neither -- same rule as climate._range(); a board
-        reporting only minimum would otherwise pair it with HA's own
-        default maximum, silently wrong."""
-        rep = self._rep(TEMPERATURE_HREF)
-        lo = _num(rep.get("x.com.samsung.da.minimum"))
-        hi = _num(rep.get("x.com.samsung.da.maximum"))
-        return [lo, hi] if (lo is not None and hi is not None) else None
+    def _range(self) -> tuple[float, float] | None:
+        return setpoint_bounds(self._rep(TEMPERATURE_HREF))
 
     @property
     def min_temp(self) -> float:
@@ -249,7 +243,10 @@ class LocalThingsWaterHeater(LocalThingsEntity, WaterHeaterEntity):
         temp = kwargs.get("temperature")
         if temp is None:
             return
-        await self.coordinator.async_send_command(self._bound, ("temperature", temp))
+        sample = self._rep(TEMPERATURE_HREF).get("x.com.samsung.da.desired")
+        await self.coordinator.async_send_command(
+            self._bound, ("temperature", encode_like(temp, sample))
+        )
 
     async def async_set_operation_mode(self, operation_mode: str) -> None:
         if operation_mode == STATE_OFF:

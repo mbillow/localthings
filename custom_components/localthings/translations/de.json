@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lampe"
       },
+      "ambient_light": {
+        "name": "Ambientebeleuchtung"
+      },
       "paired_hood_light": {
         "name": "Licht der gekoppelten Dunstabzugshaube"
       },
@@ -1445,6 +1448,14 @@
           "high": "Hoch"
         }
       },
+      "ambient_light_color": {
+        "name": "Ambientelichtfarbe",
+        "state": {
+          "natural": "Neutral",
+          "cool": "Kalt",
+          "warm": "Warm"
+        }
+      },
       "audio_prompt_language": {
         "name": "Sprache der Sprachansagen",
         "state": {
@@ -2534,6 +2545,9 @@
       "lamp": {
         "name": "Lampe"
       },
+      "ambient_light_follows_power": {
+        "name": "Ambientebeleuchtung folgt Betrieb"
+      },
       "led_night_light": {
         "name": "Tür-LED-Nachtlicht"
       },
@@ -2554,6 +2568,9 @@
       },
       "pre_wash": {
         "name": "Vorwäsche"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Schnellgefrieren"
@@ -3111,6 +3128,9 @@
     "bubble_soak_unavailable_for_cycle": {
       "message": "Bubble Soak ist bei dem ausgewählten Programm nicht verfügbar."
     },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive ist für das ausgewählte Programm nicht verfügbar."
+    },
     "pre_wash_unavailable_for_cycle": {
       "message": "Vorwäsche ist bei dem ausgewählten Programm nicht verfügbar."
     },
@@ -3281,6 +3301,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Wake-on-LAN konnte nicht gesendet werden: keine Netzwerkroute zu {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "Die Wärmepumpe nimmt im aktuellen Modus keinen Temperatursollwert an. Schalten Sie die Zone auf Heizen, um einen festzulegen."
     }
   },
   "selector": {

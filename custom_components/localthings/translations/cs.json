@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lampa"
       },
+      "ambient_light": {
+        "name": "Ambientní osvětlení"
+      },
       "paired_hood_light": {
         "name": "Světlo spárovaného odsavače"
       },
@@ -1445,6 +1448,14 @@
           "high": "Vysoká"
         }
       },
+      "ambient_light_color": {
+        "name": "Barva ambientního osvětlení",
+        "state": {
+          "natural": "Přirozená",
+          "cool": "Studená",
+          "warm": "Teplá"
+        }
+      },
       "audio_prompt_language": {
         "name": "Jazyk zvukové zpětné vazby",
         "state": {
@@ -2540,6 +2551,9 @@
       "lamp": {
         "name": "Lampa"
       },
+      "ambient_light_follows_power": {
+        "name": "Ambientní osvětlení podle napájení"
+      },
       "led_night_light": {
         "name": "Noční LED osvětlení dvířek"
       },
@@ -2560,6 +2574,9 @@
       },
       "pre_wash": {
         "name": "Předpírka"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Rychlé zmrazování"
@@ -3111,6 +3128,9 @@
     "bubble_soak_unavailable_for_cycle": {
       "message": "Bublinkové namáčení není u vybraného cyklu k dispozici."
     },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive není pro vybraný cyklus k dispozici."
+    },
     "pre_wash_unavailable_for_cycle": {
       "message": "Předpírka není u vybraného cyklu k dispozici."
     },
@@ -3281,6 +3301,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Wake-on-LAN se nepodařilo odeslat: žádná síťová cesta k {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "Tepelné čerpadlo v aktuálním režimu nepřijímá nastavenou teplotu. Pro její nastavení přepněte zónu do režimu Topení."
     }
   },
   "selector": {

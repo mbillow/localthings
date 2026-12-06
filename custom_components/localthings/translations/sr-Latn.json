@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lampa"
       },
+      "ambient_light": {
+        "name": "Ambijentalno svetlo"
+      },
       "paired_hood_light": {
         "name": "Svetlo uparenog aspiratora"
       },
@@ -1456,6 +1459,14 @@
           "high": "Jako"
         }
       },
+      "ambient_light_color": {
+        "name": "Boja ambijentalnog svetla",
+        "state": {
+          "natural": "Prirodna",
+          "cool": "Hladna",
+          "warm": "Topla"
+        }
+      },
       "audio_prompt_language": {
         "name": "Jezik glasovnih obaveštenja",
         "state": {
@@ -2540,6 +2551,9 @@
       "lamp": {
         "name": "Lampa"
       },
+      "ambient_light_follows_power": {
+        "name": "Ambijentalno svetlo prati napajanje"
+      },
       "led_night_light": {
         "name": "Noćno LED svetlo na vratima"
       },
@@ -2560,6 +2574,9 @@
       },
       "pre_wash": {
         "name": "Pretpranje"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Brzo zamrzavanje"
@@ -3111,6 +3128,9 @@
     "bubble_soak_unavailable_for_cycle": {
       "message": "Natapanje mehurićima (Bubble Soak) nije dostupno na izabranom ciklusu."
     },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive nije dostupan za izabrani ciklus."
+    },
     "pre_wash_unavailable_for_cycle": {
       "message": "Pretpranje nije dostupno na izabranom ciklusu."
     },
@@ -3281,6 +3301,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Slanje Wake-on-LAN televizoru nije uspelo: nema mrežne rute do {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "Toplotna pumpa u trenutnom režimu ne prihvata zadatu temperaturu. Prebacite zonu na Grejanje da biste je podesili."
     }
   },
   "selector": {

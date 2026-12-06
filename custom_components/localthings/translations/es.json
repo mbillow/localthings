@@ -317,6 +317,9 @@
     "bubble_soak_unavailable_for_cycle": {
       "message": "El remojo con burbujas no está disponible en el ciclo seleccionado."
     },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive no está disponible para el ciclo seleccionado."
+    },
     "pre_wash_unavailable_for_cycle": {
       "message": "El prelavado no está disponible en el ciclo seleccionado."
     },
@@ -487,6 +490,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "No se pudo enviar Wake-on-LAN al televisor: no hay ruta de red a {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "La bomba de calor no acepta una temperatura objetivo en su modo actual. Cambia la zona a Calor para fijarla."
     }
   },
   "entity": {
@@ -836,6 +842,9 @@
     "light": {
       "lamp": {
         "name": "Lámpara"
+      },
+      "ambient_light": {
+        "name": "Luz ambiental"
       },
       "paired_hood_light": {
         "name": "Luz de la campana emparejada"
@@ -1935,6 +1944,14 @@
           "high": "Alta"
         }
       },
+      "ambient_light_color": {
+        "name": "Color de la luz ambiental",
+        "state": {
+          "natural": "Natural",
+          "cool": "Frío",
+          "warm": "Cálido"
+        }
+      },
       "audio_prompt_language": {
         "name": "Idioma de los avisos de voz",
         "state": {
@@ -3030,6 +3047,9 @@
       "lamp": {
         "name": "Lámpara"
       },
+      "ambient_light_follows_power": {
+        "name": "Luz ambiental según el encendido"
+      },
       "led_night_light": {
         "name": "Luz nocturna del LED de la puerta"
       },
@@ -3050,6 +3070,9 @@
       },
       "pre_wash": {
         "name": "Prelavado"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Congelación rápida"

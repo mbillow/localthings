@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lamp"
       },
+      "ambient_light": {
+        "name": "Ambient light"
+      },
       "paired_hood_light": {
         "name": "Paired hood light"
       },
@@ -1456,6 +1459,14 @@
           "high": "High"
         }
       },
+      "ambient_light_color": {
+        "name": "Ambient light color",
+        "state": {
+          "natural": "Natural",
+          "cool": "Cool",
+          "warm": "Warm"
+        }
+      },
       "audio_prompt_language": {
         "name": "Audio prompt language",
         "state": {
@@ -2540,6 +2551,9 @@
       "lamp": {
         "name": "Lamp"
       },
+      "ambient_light_follows_power": {
+        "name": "Ambient light follows power"
+      },
       "led_night_light": {
         "name": "Door LED night light"
       },
@@ -2560,6 +2574,9 @@
       },
       "pre_wash": {
         "name": "Pre-wash"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Rapid freezing"
@@ -3111,6 +3128,9 @@
     "bubble_soak_unavailable_for_cycle": {
       "message": "Bubble Soak isn't available on the selected cycle."
     },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive isn't available on the selected cycle."
+    },
     "pre_wash_unavailable_for_cycle": {
       "message": "Pre-wash isn't available on the selected cycle."
     },
@@ -3281,6 +3301,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Couldn't send Wake-on-LAN to the TV: no network route to {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "The heat pump doesn't accept a temperature setpoint in its current mode. Switch the zone to Heat to set one."
     }
   },
   "selector": {

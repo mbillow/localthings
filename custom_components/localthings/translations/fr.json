@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Lampe"
       },
+      "ambient_light": {
+        "name": "Éclairage d'ambiance"
+      },
       "paired_hood_light": {
         "name": "Éclairage de la hotte associée"
       },
@@ -1445,6 +1448,14 @@
           "high": "Élevé"
         }
       },
+      "ambient_light_color": {
+        "name": "Couleur de l'éclairage d'ambiance",
+        "state": {
+          "natural": "Naturel",
+          "cool": "Froid",
+          "warm": "Chaud"
+        }
+      },
       "audio_prompt_language": {
         "name": "Langue des annonces vocales",
         "state": {
@@ -2540,6 +2551,9 @@
       "lamp": {
         "name": "Lampe"
       },
+      "ambient_light_follows_power": {
+        "name": "Éclairage d'ambiance lié à l'alimentation"
+      },
       "led_night_light": {
         "name": "Veilleuse LED de la porte"
       },
@@ -2560,6 +2574,9 @@
       },
       "pre_wash": {
         "name": "Prélavage"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Congélation rapide"
@@ -3111,6 +3128,9 @@
     "bubble_soak_unavailable_for_cycle": {
       "message": "Le trempage bulles n'est pas disponible avec le programme sélectionné."
     },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive n’est pas disponible pour le cycle sélectionné."
+    },
     "pre_wash_unavailable_for_cycle": {
       "message": "Le prélavage n'est pas disponible avec le programme sélectionné."
     },
@@ -3281,6 +3301,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Impossible d'envoyer le Wake-on-LAN au téléviseur : aucune route réseau vers {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "La pompe à chaleur n'accepte pas de consigne de température dans son mode actuel. Passez la zone en mode Chauffage pour en définir une."
     }
   },
   "selector": {

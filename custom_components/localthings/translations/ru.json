@@ -347,6 +347,9 @@
       "lamp": {
         "name": "Лампа"
       },
+      "ambient_light": {
+        "name": "Фоновая подсветка"
+      },
       "paired_hood_light": {
         "name": "Подсветка связанной вытяжки"
       },
@@ -1456,6 +1459,14 @@
           "high": "Высокий"
         }
       },
+      "ambient_light_color": {
+        "name": "Цвет фоновой подсветки",
+        "state": {
+          "natural": "Натуральный",
+          "cool": "Холодный",
+          "warm": "Тёплый"
+        }
+      },
       "audio_prompt_language": {
         "name": "Язык голосовых подсказок",
         "state": {
@@ -2540,6 +2551,9 @@
       "lamp": {
         "name": "Лампа"
       },
+      "ambient_light_follows_power": {
+        "name": "Фоновая подсветка по питанию"
+      },
       "led_night_light": {
         "name": "Ночная подсветка светодиодом на дверце"
       },
@@ -2560,6 +2574,9 @@
       },
       "pre_wash": {
         "name": "Предварительная стирка"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
       },
       "rapid_freezing": {
         "name": "Быстрая заморозка"
@@ -3111,6 +3128,9 @@
     "bubble_soak_unavailable_for_cycle": {
       "message": "Пузырьковое замачивание недоступно в выбранной программе."
     },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive недоступен для выбранного цикла."
+    },
     "pre_wash_unavailable_for_cycle": {
       "message": "Предварительная стирка недоступна в выбранной программе."
     },
@@ -3281,6 +3301,9 @@
     },
     "wake_on_lan_no_route": {
       "message": "Не удалось отправить Wake-on-LAN на телевизор: нет сетевого маршрута к {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "Тепловой насос не принимает заданную температуру в текущем режиме. Переключите зону в режим «Обогрев», чтобы задать её."
     }
   },
   "selector": {

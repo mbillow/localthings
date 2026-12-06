@@ -439,33 +439,17 @@ def test_the_tp6x_dryer_exposes_both_course_controls():
     assert not reminder.exists_fn({"x.com.samsung.da.options": ["LaundryOutTime_45"]}, {})
 
 
-def test_awm_m64_dryer_binds_every_resource_and_skips_its_empty_water_meter():
-    """The DV90F53AESAC (#972) shares the washer's sound and panel resources
-    and reports /water/consumption/vs/0 with no fields."""
-    from custom_components.localthings.registry.adapter import flatten
-    from custom_components.localthings.registry.by_type import resolve
-    from custom_components.localthings.registry.discovery import discover
-
+def test_awm_m64_dryer_binds_its_sound_and_panel_resources():
+    """The AWM-M64 dryers (DV90F53AESAC here; a DV90F09F4SU3 reports the
+    same hrefs) bind the sound settings the washer-dryer binds and leave no
+    href unbound, which clears the coverage-gap repair."""
     resources = _load_device("dryer_dv90f53aesac")
     reg = resolve(resources, device_types=("oic.wk.d", "oic.d.dryer"))
     assert reg is not None and reg.name == "dryer"
-    unbound: list[str] = []
+    unbound = []
     bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=unbound.append)
     assert unbound == []
     state = flatten(bound, resources)
-    assert {"sound_output", "sound_tone", "sound_volume"} <= set(state)
-    assert "water_liters" not in state
-
-
-def test_dryer_water_meter_waits_for_a_reading():
-    """A stub or a reading keeps the meter and live data decides later; the
-    DV90F53AESAC's field-less rep (#972) does not."""
-    from custom_components.localthings.registry.by_type.dryer import REGISTRY
-
-    (cap,) = REGISTRY.capabilities["/water/consumption/vs/0"]
-    (desc,) = cap.entities
-    assert desc.late_evidence
-    assert desc.exists_fn is not None
-    assert desc.exists_fn({"href": "/water/consumption/vs/0"}, {})
-    assert desc.exists_fn({"x.com.samsung.da.cumulativeWater": "1200"}, {})
-    assert not desc.exists_fn({"rt": ["x.com.samsung.da.waterconsumption"], "if": ["oic.if.a"]}, {})
+    assert state["sound_tone"] == "1"
+    assert state["sound_volume"] == 7
+    assert state["sound_output"] == "speaker"
