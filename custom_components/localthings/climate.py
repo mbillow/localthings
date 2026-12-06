@@ -723,7 +723,9 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
     def fan_modes(self) -> list[str]:
         if self._legacy_airflow_board():
             return self._legacy_airflow_options(
-                "x.com.samsung.da.supportedSpeedLevels", _DEVICE_TO_FAN
+                "x.com.samsung.da.supportedSpeedLevels",
+                "x.com.samsung.da.speedLevel",
+                _DEVICE_TO_FAN,
             )
         rep = self._rep(WIND_STRENGTH_HREF)
         modes = []
@@ -733,13 +735,16 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
                 modes.append(mode)
         return modes
 
-    def _legacy_airflow_options(self, field: str, mapping: dict[str, str]) -> list[str]:
+    def _legacy_airflow_options(
+        self, field: str, current: str, mapping: dict[str, str]
+    ) -> list[str]:
         """HA values for the codes /airflow/vs/0 lists in `field`, or the
-        whole scale when it lists none. A MIM-H04EN's console lists four
-        speeds and two directions (#984); older boards list nothing."""
-        codes = self._rep(AIRFLOW_HREF).get(field) or self._capability_rep(AIRFLOW_HREF).get(field)
-        if not codes:
-            return list(mapping.values())
+        whole scale when it lists none it can map. A MIM-H04EN's console
+        lists four speeds and two directions (#984); older boards list
+        nothing. The unit's `current` code is offered too: a state outside
+        the options list is not one HA can show as selected."""
+        rep = self._rep(AIRFLOW_HREF)
+        codes = rep.get(field) or self._capability_rep(AIRFLOW_HREF).get(field) or ()
         modes = []
         for code in codes:
             mode = mapping.get(str(code))
@@ -747,6 +752,11 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
                 self._warn_unmapped(AIRFLOW_HREF, str(code))
             elif mode not in modes:
                 modes.append(mode)
+        if not modes:
+            return list(mapping.values())
+        active = mapping.get(str(rep.get(current)))
+        if active is not None and active not in modes:
+            modes.append(active)
         return modes
 
     def _swing_via_direction(self) -> bool:
@@ -768,7 +778,9 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
     def swing_modes(self) -> list[str]:
         if self._legacy_airflow_board():
             return self._legacy_airflow_options(
-                "x.com.samsung.da.supportedDirections", _DEVICE_TO_SWING
+                "x.com.samsung.da.supportedDirections",
+                "x.com.samsung.da.direction",
+                _DEVICE_TO_SWING,
             )
         if self._swing_via_direction():
             return self._read_modes(WIND_DIRECTION_HREF, _DEVICE_TO_SWING)
@@ -851,7 +863,8 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
                 self._bound, ("temperature_ocf", temp), refresh=False
             )
         except HomeAssistantError as err:
-            _LOGGER.debug("OCF setpoint write to %s failed: %s", href, err)
+            # On the kits that drop the vendor write this one is the setpoint.
+            _LOGGER.warning("OCF setpoint write to %s failed: %s", href, err)
 
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
         if hvac_mode == HVACMode.OFF:

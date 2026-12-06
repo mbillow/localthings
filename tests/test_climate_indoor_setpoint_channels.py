@@ -45,11 +45,14 @@ async def test_without_the_ocf_setpoint_only_the_vendor_one_is_written(hass):
     assert send.await_args_list == [call(entity._bound, ("temperature_indoor", 23))]
 
 
-async def test_a_failed_ocf_write_still_sends_the_vendor_one(hass):
+async def test_a_failed_ocf_write_is_logged_and_still_sends_the_vendor_one(hass, caplog):
     entity, send = await _climate(hass, advertised=True)
     send.side_effect = [HomeAssistantError("timed out"), True]
     await entity.async_set_temperature(temperature=23)
     assert send.await_args_list[-1] == call(entity._bound, ("temperature_indoor", 23))
+    assert any(
+        r.levelname == "WARNING" and "OCF setpoint write" in r.getMessage() for r in caplog.records
+    )
 
 
 async def test_a_failed_vendor_write_still_raises(hass):

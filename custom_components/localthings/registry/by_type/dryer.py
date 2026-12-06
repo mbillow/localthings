@@ -12,17 +12,22 @@ bespoke variant.
 
 from dataclasses import replace
 
+from ..batch import is_stub_rep
 from ..capabilities import common, cooktop, dryer, ignored, laundry, operational
 from ..entities import BinarySensorDesc, ButtonDesc, SelectDesc, SensorDesc, SwitchDesc
 from ._base import DeviceRegistry, _build
 from .washer import IGNORED_HERE, SOUND
 
 # The DV90F53AESAC (#972) reports /water/consumption/vs/0 with no fields; a
-# steam dryer that fills it in still gets the meter.
+# steam dryer that fills it in still gets the meter, even if only later.
 _WATER_METER = replace(
     common.WATER_METER,
     entities=tuple(
-        replace(desc, exists_fn=lambda rep, _resources, field=desc.field: field in rep)
+        replace(
+            desc,
+            exists_fn=lambda rep, _resources, field=desc.field: is_stub_rep(rep) or field in rep,
+            late_evidence=True,
+        )
         for desc in common.WATER_METER.entities
     ),
 )

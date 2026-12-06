@@ -455,3 +455,17 @@ def test_awm_m64_dryer_binds_every_resource_and_skips_its_empty_water_meter():
     state = flatten(bound, resources)
     assert {"sound_output", "sound_tone", "sound_volume"} <= set(state)
     assert "water_liters" not in state
+
+
+def test_dryer_water_meter_waits_for_a_reading():
+    """A stub or a reading keeps the meter and live data decides later; the
+    DV90F53AESAC's field-less rep (#972) does not."""
+    from custom_components.localthings.registry.by_type.dryer import REGISTRY
+
+    (cap,) = REGISTRY.capabilities["/water/consumption/vs/0"]
+    (desc,) = cap.entities
+    assert desc.late_evidence
+    assert desc.exists_fn is not None
+    assert desc.exists_fn({"href": "/water/consumption/vs/0"}, {})
+    assert desc.exists_fn({"x.com.samsung.da.cumulativeWater": "1200"}, {})
+    assert not desc.exists_fn({"rt": ["x.com.samsung.da.waterconsumption"], "if": ["oic.if.a"]}, {})

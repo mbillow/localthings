@@ -31,3 +31,18 @@ async def test_a_board_listing_nothing_offers_the_whole_scale(hass):
     _, entity = await _climate(hass, "airconditioner_artik051_dongle_fac_18k")
     assert entity.fan_modes == ["auto", "low", "medium", "high", "turbo"]
     assert entity.swing_modes == ["off", "both", "vertical", "horizontal"]
+
+
+async def test_a_speed_set_from_the_remote_outside_the_list_is_offered(hass):
+    coordinator, entity = await _climate(hass, "airconditioner_aim_h04n_system_ac", _AC)
+    coordinator._observe.apply(AIRFLOW_HREF, {"x.com.samsung.da.speedLevel": "4"}, source="observe")
+    assert entity.fan_mode == "turbo"
+    assert entity.fan_modes == ["auto", "low", "medium", "high", "turbo"]
+
+
+async def test_a_list_of_unknown_codes_falls_back_to_the_whole_scale(hass):
+    coordinator, entity = await _climate(hass, "airconditioner_aim_h04n_system_ac", _AC)
+    coordinator._observe.apply(
+        AIRFLOW_HREF, {"x.com.samsung.da.supportedSpeedLevels": ["11", "12"]}, source="poll"
+    )
+    assert entity.fan_modes == ["auto", "low", "medium", "high", "turbo"]
