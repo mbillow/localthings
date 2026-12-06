@@ -1169,6 +1169,36 @@ async def test_an_unresolved_type_is_a_short_read_not_a_new_appliance(
     assert set(full) <= set(hass_storage[_store_key(mock_entry)]["data"]["resources"])
 
 
+async def test_a_type_resolved_later_takes_its_family_read_lock(
+    hass: HomeAssistant, mock_entry, hass_storage
+) -> None:
+    """`read_per_href_lock` follows the family a later read resolves, as
+    `subscribe_tiers` does."""
+    from custom_components.localthings import coordinator as coordinator_module
+
+    full, materialized, _ = _ehs_snapshot(hass_storage, mock_entry)
+    coordinator = LocalThingsCoordinator(hass, mock_entry)
+    assert await coordinator.async_rehydrate()
+    identity = coordinator._identity
+    assert identity is not None
+    coordinator._identity = replace(identity, device_types=())
+    short = {href: rep for href, rep in full.items() if not href.endswith("/information/vs/0")}
+    await _first_live_cycle(hass, coordinator, short, materialized)
+    assert coordinator.device_type_name is None
+    assert not coordinator._read_per_href_lock
+    coordinator._identity = identity
+    real = coordinator_module.registry_for
+
+    def _opted_in(name):
+        return replace(real(name), read_per_href_lock=True)
+
+    with patch.object(coordinator_module, "registry_for", _opted_in):
+        assert await coordinator._grow(full, list(materialized), bank=full)
+
+    assert coordinator.device_type_name is not None
+    assert coordinator._read_per_href_lock
+
+
 async def test_an_owner_that_lost_most_of_its_resources_still_prunes_them(
     hass: HomeAssistant, mock_entry, hass_storage
 ) -> None:
