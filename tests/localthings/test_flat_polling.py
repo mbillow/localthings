@@ -19,7 +19,7 @@ from custom_components.localthings.config_flow import (
     _read_device,
 )
 from custom_components.localthings.const import CONF_DEVICE_TYPE, READ_MODE_PER_HREF
-from custom_components.localthings.coordinator import DeviceSilent, LocalThingsCoordinator
+from custom_components.localthings.coordinator import DeviceSilent, LocalThingsCoordinator, _Polled
 from custom_components.localthings.observe import MODE_POLL
 from custom_components.localthings.registry.by_type import registry_for
 from custom_components.localthings.registry.flat import (
@@ -591,6 +591,7 @@ def _discovered_tv(hass: HomeAssistant, mock_entry, resources: dict) -> LocalThi
 
     coordinator = _tv(hass, mock_entry, resources)
     coordinator._discovered = True
+    coordinator._read_per_href_lock = True
     coordinator._hot_hrefs = [_TV_SWITCH]
     coordinator.bound = cast(
         Any, [SimpleNamespace(href=_TV_SWITCH), SimpleNamespace(href="/sec/tv/audio")]
@@ -637,10 +638,11 @@ def test_a_full_sweep_without_the_switch_fails(hass: HomeAssistant, mock_entry) 
         coordinator._poll_once()
 
     coordinator._session = cast(Any, FakeFlatSession(resources=_TV_ON, links=_TV_LINKS))
-    assert coordinator._poll_once() == {
-        "/sec/tv/audio": {"volume": 9},
-        _TV_SWITCH: {"value": True},
-    }
+    # The rest of a TV's sweep is read after the poll, one href per lock hold.
+    polled = coordinator._poll_once()
+    assert polled == {_TV_SWITCH: {"value": True}}
+    assert isinstance(polled, _Polled)
+    assert polled.deferred == ["/sec/tv/audio"]
 
 
 def test_the_switch_is_not_required_once_nothing_is_bound_to_it(
@@ -834,6 +836,15 @@ def test_a_full_sweep_reads_the_awake_href_once_then_paces(hass: HomeAssistant, 
     coordinator._session = cast(Any, _Paced(resources=_TV_ON, links=_TV_LINKS))
     coordinator._failed_cycles = 1  # back from dark: a full sweep
 
+    polled = coordinator._poll_flat_blocking(coordinator._session)
+
+    assert events == [_TV_SWITCH]
+    assert isinstance(polled, _Polled)
+    assert _TV_SWITCH not in polled.deferred
+
+    # A family read in full under one hold paces after its awake read.
+    events.clear()
+    coordinator._read_per_href_lock = False
     coordinator._poll_flat_blocking(coordinator._session)
 
     assert events[:2] == [_TV_SWITCH, "pace"]
