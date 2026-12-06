@@ -313,208 +313,13 @@ async def test_the_lock_is_released_before_the_confirming_refresh(playback, monk
         await finish.wait()
 
     monkeypatch.setattr(coordinator, "async_request_refresh", slow_refresh)
-    first = asyncio.create_task(player.async_mute_volume(True))
+    first = asyncio.create_task(player.async_set_volume_level(0.2))
     await asyncio.wait_for(refreshing.wait(), timeout=5)
-    second = asyncio.create_task(player.async_mute_volume(False))
+    second = asyncio.create_task(player.async_set_volume_level(0.3))
     await asyncio.wait_for(second_sent.wait(), timeout=5)
     assert write.call_count == 2
     finish.set()
     await asyncio.gather(first, second)
-
-
-async def test_soundbar_volume_completes_on_ack_without_confirming_refresh(playback, monkeypatch):
-    player, coordinator, _ = playback
-    session = FakeSoundbarSession()
-    write = Mock(return_value=(0x44, None))
-    monkeypatch.setattr(session, "write", write)
-    coordinator._session = session
-
-    await player.async_set_volume_level(0.42)
-
-    assert write.call_args.args[1] == {"volume": 42}
-    assert player.volume_level == 0.42
-    coordinator.async_request_refresh.assert_not_called()
-
-
-async def test_soundbar_volume_coalesces_queued_levels_and_holds_newest_slider_value(
-    playback, monkeypatch
-):
-    player, coordinator, _ = playback
-    coordinator._observe.apply(soundbar.HREF_AUDIO, {"volume": 10}, source="poll")
-    published = []
-    player.hass = coordinator.hass
-    player.entity_id = "media_player.soundbar"
-    monkeypatch.setattr(
-        player, "async_write_ha_state", lambda: published.append(player.volume_level)
-    )
-    session = FakeSoundbarSession()
-    writes = []
-
-    def write(path, body, timeout=None):
-        writes.append(body.copy())
-        return 0x44, None
-
-    monkeypatch.setattr(session, "write", write)
-    coordinator._session = session
-    first_entered, release_first = asyncio.Event(), asyncio.Event()
-    original_put = coordinator._async_put
-
-    async def gated_put(*args, **kwargs):
-        if not first_entered.is_set():
-            first_entered.set()
-            await release_first.wait()
-        return await original_put(*args, **kwargs)
-
-    monkeypatch.setattr(coordinator, "_async_put", gated_put)
-    first = asyncio.create_task(player.async_set_volume_level(0.2))
-    await asyncio.wait_for(first_entered.wait(), timeout=5)
-    second = asyncio.create_task(player.async_set_volume_level(0.4))
-    await asyncio.sleep(0)
-    third = asyncio.create_task(player.async_set_volume_level(0.6))
-    await asyncio.sleep(0)
-
-    assert published == [0.2, 0.4, 0.6]
-    coordinator._observe.apply(soundbar.HREF_AUDIO, {"volume": 10}, source="poll")
-    assert player.volume_level == 0.6
-
-    release_first.set()
-    await asyncio.gather(first, second, third)
-
-    assert writes == [{"volume": 20}, {"volume": 60}]
-    assert player.volume_level == 0.6
-    coordinator.async_request_refresh.assert_not_called()
-
-
-async def test_failed_final_volume_write_clears_pending_state_and_exposes_device_updates(
-    playback, monkeypatch
-):
-    player, coordinator, _ = playback
-    coordinator._observe.apply(soundbar.HREF_AUDIO, {"volume": 15}, source="poll")
-    session = FakeSoundbarSession()
-    writes = []
-
-    def write(path, body, timeout=None):
-        writes.append(body.copy())
-        if body["volume"] == 60:
-            raise TimeoutError("volume write failed")
-        return 0x44, None
-
-    monkeypatch.setattr(session, "write", write)
-    coordinator._session = session
-
-    def reconnect():
-        coordinator._session = session
-
-    monkeypatch.setattr(coordinator, "_connect_session", reconnect)
-    coordinator._RECONNECT_PAUSE_S = 0
-    first_entered, release_first = asyncio.Event(), asyncio.Event()
-    second_entered, release_second = asyncio.Event(), asyncio.Event()
-    original_put = coordinator._async_put
-
-    async def gated_put(*args, **kwargs):
-        if not first_entered.is_set():
-            first_entered.set()
-            await release_first.wait()
-        elif not second_entered.is_set():
-            second_entered.set()
-            await release_second.wait()
-        return await original_put(*args, **kwargs)
-
-    monkeypatch.setattr(coordinator, "_async_put", gated_put)
-    first = asyncio.create_task(player.async_set_volume_level(0.2))
-    await asyncio.wait_for(first_entered.wait(), timeout=5)
-    second = asyncio.create_task(player.async_set_volume_level(0.6))
-    await asyncio.sleep(0)
-    assert player.volume_level == 0.6
-
-    release_first.set()
-    await first
-    await asyncio.wait_for(second_entered.wait(), timeout=5)
-    assert player.volume_level == 0.6
-
-    release_second.set()
-    with pytest.raises(HomeAssistantError):
-        await second
-
-    assert player._pending_volume is None
-    assert player.volume_level == 0.2
-    assert writes == [{"volume": 20}, {"volume": 60}, {"volume": 60}]
-
-    coordinator._observe.apply(soundbar.HREF_AUDIO, {"volume": 33}, source="poll")
-    assert player.volume_level == 0.33
-
-
-async def test_cancelled_queued_volume_call_clears_pending_state_and_exposes_device_updates(
-    playback, monkeypatch
-):
-    player, coordinator, _ = playback
-    coordinator._observe.apply(soundbar.HREF_AUDIO, {"volume": 15}, source="poll")
-    session = FakeSoundbarSession()
-    writes = []
-
-    def write(path, body, timeout=None):
-        writes.append(body.copy())
-        return 0x44, None
-
-    monkeypatch.setattr(session, "write", write)
-    coordinator._session = session
-    first_entered, release_first = asyncio.Event(), asyncio.Event()
-    original_put = coordinator._async_put
-
-    async def gated_put(*args, **kwargs):
-        if not first_entered.is_set():
-            first_entered.set()
-            await release_first.wait()
-        return await original_put(*args, **kwargs)
-
-    monkeypatch.setattr(coordinator, "_async_put", gated_put)
-    first = asyncio.create_task(player.async_set_volume_level(0.2))
-    await asyncio.wait_for(first_entered.wait(), timeout=5)
-    second = asyncio.create_task(player.async_set_volume_level(0.5))
-    await asyncio.sleep(0)
-    assert player.volume_level == 0.5
-
-    second.cancel()
-    with pytest.raises(asyncio.CancelledError):
-        await second
-
-    assert player._pending_volume is None
-    assert player.volume_level == 0.15
-
-    release_first.set()
-    await first
-    assert writes == [{"volume": 20}]
-    assert player.volume_level == 0.2
-
-    coordinator._observe.apply(soundbar.HREF_AUDIO, {"volume": 44}, source="poll")
-    assert player.volume_level == 0.44
-
-
-async def test_mute_sound_mode_and_tv_commands_keep_confirming_refresh(playback, monkeypatch):
-    player, coordinator, _ = playback
-    coordinator._observe.apply(
-        soundbar.HREF_SOUNDMODE,
-        {"x.com.samsung.networkaudio.supportedSoundmode": ["standard", "music"]},
-        source="poll",
-    )
-    tv_bound = BoundEntity(
-        href=tv.HREF_SWITCH, capability=tv.MEDIA_PLAYER, desc=tv.MEDIA_PLAYER.entities[0]
-    )
-    tv_player = LocalThingsMediaPlayer(coordinator, tv_bound)
-    coordinator._observe.apply(
-        tv.HREF_AUDIO, {"if": ["oic.if.a"], "volume": 10, "mute": False}, source="poll"
-    )
-    session = FakeSoundbarSession()
-    monkeypatch.setattr(session, "write", Mock(return_value=(0x44, None)))
-    coordinator._session = session
-
-    await player.async_mute_volume(True)
-    assert coordinator.async_request_refresh.await_count == 1
-    await player.async_select_sound_mode("music")
-    assert coordinator.async_request_refresh.await_count == 2
-    await tv_player.async_set_volume_level(0.35)
-    assert coordinator.async_request_refresh.await_count == 3
-    assert tv_player.volume_level == 0.35
 
 
 async def test_a_seek_that_was_not_sent_leaves_the_position_alone(playback, monkeypatch):
@@ -523,3 +328,153 @@ async def test_a_seek_that_was_not_sent_leaves_the_position_alone(playback, monk
     monkeypatch.setattr(coordinator, "async_send_command", AsyncMock(return_value=False))
     await player.async_media_seek(150)
     assert (player._position_updated_at, player._last_position_evidence) == (stamp, evidence)
+
+
+def _gate_first_write(coordinator, monkeypatch):
+    """Record writes on a fake session and pause the first PUT until released."""
+    session = FakeSoundbarSession()
+    writes = []
+
+    def write(path, body, timeout=None):
+        writes.append(body.copy())
+        return 0x44, None
+
+    monkeypatch.setattr(session, "write", write)
+    coordinator._session = session
+    first_entered, release_first = asyncio.Event(), asyncio.Event()
+    original_put = coordinator._async_put
+
+    async def gated_put(*args, **kwargs):
+        if not first_entered.is_set():
+            first_entered.set()
+            await release_first.wait()
+        return await original_put(*args, **kwargs)
+
+    monkeypatch.setattr(coordinator, "_async_put", gated_put)
+    return writes, first_entered, release_first
+
+
+async def test_queued_volume_writes_coalesce_to_latest_value(playback, monkeypatch):
+    player, coordinator, _ = playback
+    coordinator._observe.apply(soundbar.HREF_AUDIO, {"volume": 10}, source="poll")
+    writes, first_entered, release_first = _gate_first_write(coordinator, monkeypatch)
+
+    first = asyncio.create_task(player.async_set_volume_level(0.2))
+    await asyncio.wait_for(first_entered.wait(), timeout=5)
+    assert player.volume_level == 0.2
+
+    queued = [
+        asyncio.create_task(player.async_set_volume_level(level)) for level in (0.3, 0.4, 0.6)
+    ]
+    await asyncio.sleep(0)
+
+    release_first.set()
+    await asyncio.gather(first, *queued)
+
+    assert writes == [{"volume": 20}, {"volume": 60}]
+    assert player.volume_level == 0.6
+    assert coordinator.async_request_refresh.await_count == 2
+    assert coordinator.av._latest_command == {}
+
+
+async def test_queued_sound_mode_writes_coalesce_to_latest_value(playback, monkeypatch):
+    player, coordinator, _ = playback
+    coordinator._observe.apply(
+        soundbar.HREF_SOUNDMODE,
+        {
+            "x.com.samsung.networkaudio.soundmode": "standard",
+            "x.com.samsung.networkaudio.supportedSoundmode": [
+                "standard",
+                "surround",
+                "game",
+                "adaptive",
+            ],
+        },
+        source="poll",
+    )
+    writes, first_entered, release_first = _gate_first_write(coordinator, monkeypatch)
+
+    first = asyncio.create_task(player.async_select_sound_mode("surround"))
+    await asyncio.wait_for(first_entered.wait(), timeout=5)
+    assert player.sound_mode == "surround"
+
+    queued = [
+        asyncio.create_task(player.async_select_sound_mode(mode))
+        for mode in ("standard", "game", "adaptive")
+    ]
+    await asyncio.sleep(0)
+
+    release_first.set()
+    await asyncio.gather(first, *queued)
+
+    assert writes == [
+        {"x.com.samsung.networkaudio.soundmode": "surround"},
+        {"x.com.samsung.networkaudio.soundmode": "adaptive"},
+    ]
+    assert player.sound_mode == "adaptive"
+    assert coordinator.async_request_refresh.await_count == 2
+    assert coordinator.av._latest_command == {}
+
+
+async def test_tv_queued_volume_writes_coalesce_to_latest_value(playback, monkeypatch):
+    _, coordinator, _ = playback
+    tv_bound = BoundEntity(
+        href=tv.HREF_SWITCH, capability=tv.MEDIA_PLAYER, desc=tv.MEDIA_PLAYER.entities[0]
+    )
+    tv_player = LocalThingsMediaPlayer(coordinator, tv_bound)
+    coordinator._observe.apply(
+        tv.HREF_AUDIO, {"if": ["oic.if.a"], "volume": 10, "mute": False}, source="poll"
+    )
+    writes, first_entered, release_first = _gate_first_write(coordinator, monkeypatch)
+
+    first = asyncio.create_task(tv_player.async_set_volume_level(0.2))
+    await asyncio.wait_for(first_entered.wait(), timeout=5)
+    assert tv_player.volume_level == 0.2
+
+    queued = [
+        asyncio.create_task(tv_player.async_set_volume_level(level)) for level in (0.3, 0.4, 0.55)
+    ]
+    await asyncio.sleep(0)
+
+    release_first.set()
+    await asyncio.gather(first, *queued)
+
+    assert writes == [{"volume": 20}, {"volume": 55}]
+    assert tv_player.volume_level == 0.55
+    assert coordinator.async_request_refresh.await_count == 2
+    assert coordinator.av._latest_command == {}
+
+
+async def test_coalesced_kinds_do_not_supersede_each_other(playback, monkeypatch):
+    player, coordinator, _ = playback
+    coordinator._observe.apply(soundbar.HREF_AUDIO, {"volume": 10}, source="poll")
+    coordinator._observe.apply(
+        soundbar.HREF_SOUNDMODE,
+        {
+            "x.com.samsung.networkaudio.soundmode": "standard",
+            "x.com.samsung.networkaudio.supportedSoundmode": ["standard", "game", "adaptive"],
+        },
+        source="poll",
+    )
+    writes, first_entered, release_first = _gate_first_write(coordinator, monkeypatch)
+
+    first = asyncio.create_task(player.async_set_volume_level(0.2))
+    await asyncio.wait_for(first_entered.wait(), timeout=5)
+    queued = [
+        asyncio.create_task(player.async_set_volume_level(0.3)),
+        asyncio.create_task(player.async_select_sound_mode("game")),
+        asyncio.create_task(player.async_set_volume_level(0.5)),
+        asyncio.create_task(player.async_select_sound_mode("adaptive")),
+    ]
+    await asyncio.sleep(0)
+
+    release_first.set()
+    await asyncio.gather(first, *queued)
+
+    assert writes == [
+        {"volume": 20},
+        {"volume": 50},
+        {"x.com.samsung.networkaudio.soundmode": "adaptive"},
+    ]
+    assert coordinator.async_request_refresh.await_count == 3
+    assert coordinator.av._latest_command == {}

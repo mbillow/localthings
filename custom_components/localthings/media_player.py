@@ -158,9 +158,6 @@ class LocalThingsMediaPlayer(LocalThingsEntity, MediaPlayerEntity):
         # See _handle_coordinator_update.
         self._position_updated_at: datetime | None = None
         self._last_position_evidence: tuple | None = None
-        # Pending absolute volume while a write is in flight (#931).
-        self._pending_volume: float | None = None
-        self._pending_volume_seq = 0
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
@@ -364,8 +361,6 @@ class LocalThingsMediaPlayer(LocalThingsEntity, MediaPlayerEntity):
 
     @property
     def volume_level(self) -> float | None:
-        if self._pending_volume is not None:
-            return self._pending_volume
         volume = self._rep(self._desc.audio_href).get("volume")
         if volume is None:
             return None
@@ -610,22 +605,9 @@ class LocalThingsMediaPlayer(LocalThingsEntity, MediaPlayerEntity):
     async def async_turn_off(self) -> None:
         await self.coordinator.av.async_turn_off(self._bound)
 
-    def _publish_state(self) -> None:
-        if self.hass is not None and self.entity_id is not None:
-            self.async_write_ha_state()
-
     async def async_set_volume_level(self, volume: float) -> None:
         level = round(volume * 100)
-        self._pending_volume_seq += 1
-        seq = self._pending_volume_seq
-        self._pending_volume = max(0.0, min(1.0, level / 100.0))
-        self._publish_state()
-        try:
-            await self._send("volume", level)
-        finally:
-            if self._pending_volume_seq == seq:
-                self._pending_volume = None
-                self._publish_state()
+        await self._send("volume", level, optimistic=lambda: {"volume": level})
 
     async def async_mute_volume(self, mute: bool) -> None:
         await self._send("mute", mute)
