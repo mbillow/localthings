@@ -68,8 +68,7 @@ class AVControl:
         # remote alike, so a skip can't land mid-seek and each optimistic
         # body is worked out against the state the previous command left.
         self.command_lock = asyncio.Lock()
-        self._coalesce_seq = 0
-        self._latest_command: dict[tuple[EntityId, str], int] = {}
+        self._latest_command: dict[tuple[EntityId, str], object] = {}
         self._wake_task: asyncio.Task | None = None
         self._closed = False
         # The device registry's MAC, looked up once per registry change:
@@ -164,20 +163,17 @@ class AVControl:
         on a TV releases a camera it was casting (playback.py). The confirming
         refresh runs after the lock, so the next command needn't wait for it."""
         coalesce_key = (bound_id(bound_entity), kind) if kind in _COALESCED_KINDS else None
-        token = 0
+        token = object()
         if coalesce_key is not None:
-            self._coalesce_seq += 1
-            token = self._coalesce_seq
             self._latest_command[coalesce_key] = token
         replaces = kind == "source" or (kind, value) in (("power", False), ("playback", "stop"))
         coordinator = self._coordinator
-        sent = False
         try:
             async with (
                 coordinator.playback.async_change() if replaces else nullcontext(),
                 self.command_lock,
             ):
-                if coalesce_key is not None and self._latest_command.get(coalesce_key) != token:
+                if coalesce_key is not None and self._latest_command.get(coalesce_key) is not token:
                     return
                 sent = await coordinator.async_send_command(
                     bound_entity,
@@ -186,8 +182,8 @@ class AVControl:
                     refresh=False,
                 )
         finally:
-            if coalesce_key is not None and self._latest_command.get(coalesce_key) == token:
-                self._latest_command.pop(coalesce_key, None)
+            if coalesce_key is not None and self._latest_command.get(coalesce_key) is token:
+                del self._latest_command[coalesce_key]
         if sent:
             await coordinator.async_request_refresh()
 

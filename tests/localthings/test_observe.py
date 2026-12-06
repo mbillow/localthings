@@ -271,24 +271,22 @@ class _FakeSession:
         return b"\x01"
 
 
-def test_try_enter_observe_mode_succeeds_when_all_hrefs_notify():
+def test_try_enter_observe_mode_succeeds_when_all_hrefs_notify(monkeypatch):
     mgr = _manager()
     session = _FakeSession()
     hrefs = ["/oven/vs/0", "/power/vs/0"]
 
-    def _notify_during_grace_period():
-        # Simulate notifications arriving during the grace period
-        time.sleep(0.005)  # Let the sleep start, then notify partway through
-        for href in hrefs:
-            mgr.on_notification(href, cbor2.dumps({"x": 1}))
+    subscribe = session.subscribe
 
-    # Start background thread to deliver notifications during grace period
-    notifier = threading.Thread(target=_notify_during_grace_period, daemon=True)
-    notifier.start()
+    def subscribe_and_notify(path_segs):
+        token = subscribe(path_segs)
+        mgr.on_notification("/" + "/".join(path_segs), cbor2.dumps({"x": 1}))
+        return token
+
+    monkeypatch.setattr(session, "subscribe", subscribe_and_notify)
 
     try:
-        entered = mgr.try_enter_observe_mode(session, hrefs, grace_period_s=0.02)
-        notifier.join()
+        entered = mgr.try_enter_observe_mode(session, hrefs, grace_period_s=0)
 
         assert entered is True
         assert mgr.mode == "observe"

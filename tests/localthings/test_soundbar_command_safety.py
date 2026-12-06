@@ -361,7 +361,7 @@ async def test_queued_volume_writes_coalesce_to_latest_value(playback, monkeypat
 
     first = asyncio.create_task(player.async_set_volume_level(0.2))
     await asyncio.wait_for(first_entered.wait(), timeout=5)
-    assert player.volume_level == 0.2
+    in_flight_volume = player.volume_level
 
     queued = [
         asyncio.create_task(player.async_set_volume_level(level)) for level in (0.3, 0.4, 0.6)
@@ -372,6 +372,7 @@ async def test_queued_volume_writes_coalesce_to_latest_value(playback, monkeypat
     await asyncio.gather(first, *queued)
 
     assert writes == [{"volume": 20}, {"volume": 60}]
+    assert in_flight_volume == 0.2
     assert player.volume_level == 0.6
     assert coordinator.async_request_refresh.await_count == 2
     assert coordinator.av._latest_command == {}
@@ -396,7 +397,7 @@ async def test_queued_sound_mode_writes_coalesce_to_latest_value(playback, monke
 
     first = asyncio.create_task(player.async_select_sound_mode("surround"))
     await asyncio.wait_for(first_entered.wait(), timeout=5)
-    assert player.sound_mode == "surround"
+    in_flight_mode = player.sound_mode
 
     queued = [
         asyncio.create_task(player.async_select_sound_mode(mode))
@@ -411,6 +412,7 @@ async def test_queued_sound_mode_writes_coalesce_to_latest_value(playback, monke
         {"x.com.samsung.networkaudio.soundmode": "surround"},
         {"x.com.samsung.networkaudio.soundmode": "adaptive"},
     ]
+    assert in_flight_mode == "surround"
     assert player.sound_mode == "adaptive"
     assert coordinator.async_request_refresh.await_count == 2
     assert coordinator.av._latest_command == {}
@@ -429,7 +431,7 @@ async def test_tv_queued_volume_writes_coalesce_to_latest_value(playback, monkey
 
     first = asyncio.create_task(tv_player.async_set_volume_level(0.2))
     await asyncio.wait_for(first_entered.wait(), timeout=5)
-    assert tv_player.volume_level == 0.2
+    in_flight_volume = tv_player.volume_level
 
     queued = [
         asyncio.create_task(tv_player.async_set_volume_level(level)) for level in (0.3, 0.4, 0.55)
@@ -440,6 +442,7 @@ async def test_tv_queued_volume_writes_coalesce_to_latest_value(playback, monkey
     await asyncio.gather(first, *queued)
 
     assert writes == [{"volume": 20}, {"volume": 55}]
+    assert in_flight_volume == 0.2
     assert tv_player.volume_level == 0.55
     assert coordinator.async_request_refresh.await_count == 2
     assert coordinator.av._latest_command == {}
