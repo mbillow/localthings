@@ -885,7 +885,15 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
             if powered_on:
                 await self.coordinator.async_request_refresh()
             return
-        await self.coordinator.async_send_command(self._bound, ("mode", device))
+        try:
+            await self.coordinator.async_send_command(self._bound, ("mode", device))
+        except HomeAssistantError:
+            if not powered_on:
+                raise
+            # A board not ready for the mode write right after power-on gets the old poll's
+            # delay; the refresh also stops the entity showing off if the retry fails.
+            await self.coordinator.async_request_refresh()
+            await self.coordinator.async_send_command(self._bound, ("mode", device))
 
     async def async_turn_on(self) -> None:
         await self.coordinator.async_send_command(self._bound, ("power", True))
