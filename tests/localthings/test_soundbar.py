@@ -162,8 +162,12 @@ class FakeSoundbarSession:
         pass
 
 
-async def _setup_soundbar(hass: HomeAssistant, entry: MockConfigEntry) -> FakeSoundbarSession:
+async def _setup_soundbar(
+    hass: HomeAssistant, entry: MockConfigEntry, resources: dict | None = None
+) -> FakeSoundbarSession:
     session = FakeSoundbarSession()
+    if resources is not None:
+        session.resources = resources
     with (
         patch(
             "custom_components.localthings.coordinator.create_transport",
@@ -884,6 +888,59 @@ async def test_state_gated_entities_follow_the_live_state(
     _push(coordinator, href, present)
     await hass.async_block_till_done()
     assert registry.async_get_entity_id(domain, DOMAIN, unique_id) == entity_id
+    assert state(entity_id) != STATE_UNAVAILABLE
+    assert (
+        len(
+            [
+                e
+                for e in er.async_entries_for_config_entry(registry, entry.entry_id)
+                if e.unique_id == unique_id
+            ]
+        )
+        == 1
+    )
+
+
+async def test_channel_levels_survive_a_stub_first_read(hass: HomeAssistant) -> None:
+    """The first read after a restart can land on a stub channelVolume. A
+    static trim judged on that stub is dropped for good — regrow keys off
+    field names, which a stub->full rep never changes — so the trims need
+    dynamic presence like woofer_level (#775)."""
+    stub = _soundbar_resources()
+    cv = stub["/sec/networkaudio/channelVolume"]
+    cv["x.com.samsung.networkaudio.channelVolume"] = []
+    empty = {"x.com.samsung.networkaudio.channelVolume": []}
+    entry = _mock_entry(hass)
+    await _setup_soundbar(hass, entry, resources=stub)
+    coordinator = _coordinator(hass, entry)
+    _freeze_polls(coordinator)
+    await hass.async_block_till_done()
+
+    unique_id = f"{DOMAIN}_{coordinator.device_key}_channel_level_rear"
+    registry = er.async_get(hass)
+    assert registry.async_get_entity_id("number", DOMAIN, unique_id) is None
+
+    def state(entity_id):
+        current = hass.states.get(entity_id)
+        assert current is not None
+        return current.state
+
+    full = _soundbar_resources()["/sec/networkaudio/channelVolume"]
+    _push(coordinator, "/sec/networkaudio/channelVolume", full)
+    await hass.async_block_till_done()
+    entity_id = registry.async_get_entity_id("number", DOMAIN, unique_id)
+    assert entity_id is not None
+    assert state(entity_id) != STATE_UNAVAILABLE
+
+    # A stub read again marks it unavailable rather than dropping it.
+    _push(coordinator, "/sec/networkaudio/channelVolume", empty)
+    await hass.async_block_till_done()
+    assert state(entity_id) == STATE_UNAVAILABLE
+
+    # Coming back reuses the same entity rather than adding a second one.
+    _push(coordinator, "/sec/networkaudio/channelVolume", full)
+    await hass.async_block_till_done()
+    assert registry.async_get_entity_id("number", DOMAIN, unique_id) == entity_id
     assert state(entity_id) != STATE_UNAVAILABLE
     assert (
         len(

@@ -339,6 +339,11 @@ CHANNEL_LEVEL = Capability(
                 step=1,
                 entity_category="config",
                 exists_fn=_ch_present(name),
+                # The plugin posts only the changed channel row, so a read can
+                # land on a stub that drops a static entity for good: the regrow
+                # catch-up keys off field names, which a stub->full rep never
+                # changes. Same reasoning as woofer_level above (#775).
+                dynamic_presence=True,
                 write_fn=_ch_write(name),
             )
             for name, key in _CH_LEVELS
