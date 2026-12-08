@@ -86,7 +86,7 @@ appliance from SmartThings and adding it again.
 | Route | Phone | Root | Re-registration | Reported on | Tooling |
 | --- | --- | --- | --- | --- | --- |
 | [Local iPhone backup](#local-iphone-backup) | iPhone | No | No | `WD11BB944DGBGU` washer, ViewFinity S9 monitor, The Frame 2021 TV | Steps on this page |
-| [Patched Android app (Morphe)](#patched-android-app-morphe) | Android | No | Sometimes | `HW-Q950A`, `HW-Q990C`, `HW-Q850A` soundbars, `S95B` TV, a Family Hub | [smortthings](https://github.com/neoKushan/smortthings), external |
+| [Patched Android app (Morphe)](#patched-android-app-morphe) | Android | No | Sometimes | `HW-Q950A`, `HW-Q990C`, `HW-Q850A` soundbars, `S95B` TV, Family Hubs, an EU LCD oven | [smortthings](https://github.com/neoKushan/smortthings), external |
 | [Rooted Android: native credential list](#rooted-android-native-credential-list) | Android | Yes | Not reported | `AF18DX936WFN` air conditioner | Described in [#435](https://github.com/mbillow/localthings/issues/435#issuecomment-6159673363) |
 | [Rooted Android: oven scripts](#rooted-android-oven-scripts) | Android 17 | Yes | See its procedure | A Samsung LCD oven | [Owner's scripts](https://github.com/KRZ303/locathings-oven-psk-retrieval), external |
 | [Rooted Android with Frida](#rooted-android-with-frida) | Galaxy S10 | Yes | Yes | `AWM-KR-M64-24-WD86` washer/dryer | Private helpers, not published |
@@ -123,6 +123,14 @@ On the washer the key completed a handshake and an authenticated
 local access for one appliance, not that every control works or that every
 SmartThings version stores credentials this way.
 
+It doesn't work on every iPhone. In December 2026 an encrypted Finder backup of
+an iPhone running the App Store version of SmartThings had no
+`AppDomain-com.samsung.oneconnect4ios` domain at all, while about 2,000 other
+apps' domains were present: the app's data was left out of the backup, so there
+was no `oic_svr_db_client.dat` to read. The files the app shares in Finder's
+*Files* tab are encrypted databases, not the credential store. If `Manifest.db`
+has no domain for the app, try another route.
+
 ### Patched Android app (Morphe)
 
 [smortthings](https://github.com/neoKushan/smortthings) is a Morphe patch for
@@ -145,6 +153,15 @@ audited that.
 The author verified it on one `HW-Q950A` soundbar. Reports in #435 add
 `HW-Q990C` and `HW-Q850A` soundbars, an `S95B` TV and a Family Hub. Cloud-only
 devices show no key.
+
+An EU LCD oven (`OV_QMD_EU_22K`, `LCD_A311D` board) and a Family Hub
+(`26K_REF_LCD_FHUB11.0`), both first paired from an iPhone, showed no key until
+each was removed and added again from the patched app. Both keys then worked as
+**Owner** on LocalThings 0.41.0, including the oven's two cavities.
+Re-registration changed the SmartThings devices, so Home Assistant's
+SmartThings integration dropped the old devices, which broke every automation
+using their entities. Expect a new OwnerPSK after any later re-registration,
+and reconfigure the LocalThings entry with it.
 
 ### Rooted Android: native credential list
 
