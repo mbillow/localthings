@@ -418,6 +418,9 @@
       "channel_level_center": {
         "name": "센터 레벨"
       },
+      "channel_level_front": {
+        "name": "프런트 레벨"
+      },
       "channel_level_front_top": {
         "name": "프런트 탑 레벨"
       },
@@ -3125,6 +3128,9 @@
     },
     "resource_href_required": {
       "message": "리소스 href가 필요합니다."
+    },
+    "write_href_query": {
+      "message": "쓰기에는 쿼리를 포함할 수 없습니다: {href}에 쿼리가 있습니다. 쿼리 없이 경로에 쓰세요."
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "선택한 코스에서는 버블 불림을 사용할 수 없습니다."

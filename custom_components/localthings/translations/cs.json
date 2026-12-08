@@ -418,6 +418,9 @@
       "channel_level_center": {
         "name": "Úroveň středu"
       },
+      "channel_level_front": {
+        "name": "Úroveň předních"
+      },
       "channel_level_front_top": {
         "name": "Úroveň předních horních"
       },
@@ -3125,6 +3128,9 @@
     },
     "resource_href_required": {
       "message": "Je vyžadován href prostředku."
+    },
+    "write_href_query": {
+      "message": "Zápis nemůže obsahovat dotaz: {href} jej obsahuje. Zapište na cestu bez něj."
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Bublinkové namáčení není u vybraného cyklu k dispozici."

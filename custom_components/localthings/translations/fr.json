@@ -418,6 +418,9 @@
       "channel_level_center": {
         "name": "Niveau central"
       },
+      "channel_level_front": {
+        "name": "Niveau avant"
+      },
       "channel_level_front_top": {
         "name": "Niveau avant haut"
       },
@@ -3125,6 +3128,9 @@
     },
     "resource_href_required": {
       "message": "Un href de ressource est requis."
+    },
+    "write_href_query": {
+      "message": "Une écriture ne peut pas contenir de requête : {href} en contient une. Écrivez sur le chemin sans elle."
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Le trempage bulles n'est pas disponible avec le programme sélectionné."

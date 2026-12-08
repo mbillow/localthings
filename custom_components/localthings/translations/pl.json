@@ -418,6 +418,9 @@
       "channel_level_center": {
         "name": "Poziom centralnego"
       },
+      "channel_level_front": {
+        "name": "Poziom przednich"
+      },
       "channel_level_front_top": {
         "name": "Poziom przednich górnych"
       },
@@ -3125,6 +3128,9 @@
     },
     "resource_href_required": {
       "message": "Wymagany jest href zasobu."
+    },
+    "write_href_query": {
+      "message": "Zapis nie może zawierać zapytania: {href} je zawiera. Zapisz do ścieżki bez niego."
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Namaczanie w pianie nie jest dostępne w wybranym cyklu."
