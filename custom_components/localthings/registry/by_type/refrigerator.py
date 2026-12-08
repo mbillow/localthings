@@ -58,6 +58,9 @@ REGISTRY = DeviceRegistry(
             *_FAMILY_HUB_SCREEN,
             *_AC_TEMPLATE,
             *_OVEN_TEMPLATE,
+            # A kimchi fridge's list of racks it can scan barcodes into
+            # (issue #1008), static and with no scan state.
+            Capability(href="/barcode/kimchi/vs/0"),
             *common.UNIVERSAL,
             *common.POWER,
             fridge.STATUS_LOCK,
