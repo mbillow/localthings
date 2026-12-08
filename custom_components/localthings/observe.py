@@ -135,6 +135,9 @@ class ObserveManager:
         self._settle_lock = threading.Lock()
         self._cache_lock = threading.Lock()
         self.subscribed_hrefs: set[str] = set()
+        # Relations the coordinator holds outside observe mode, on its live
+        # session (the family's pushed_hrefs); cleared when the session closes.
+        self.pushed_hrefs: frozenset[str] = frozenset()
         self._notified: set[str] = set()
         # Per subscribed href, how many sweeps in a row found it stale; see
         # log_sweep_discrepancies. Guarded by _notify_cond like fallback_hrefs.
@@ -184,7 +187,11 @@ class ObserveManager:
         """Whether this coordinator holds, or is setting up, a relation on
         `href` -- one an unsubscribe of the path would also retire."""
         with self._notify_cond:
-            return href in self.subscribed_hrefs or href in self._attempting
+            return (
+                href in self.subscribed_hrefs
+                or href in self._attempting
+                or href in self.pushed_hrefs
+            )
 
     def set_on_applied(self, callback: Callable[[str, dict, str], None]) -> None:
         """Hook run after every accepted rep, on the applying thread.

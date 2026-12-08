@@ -770,6 +770,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._standby_cycle = False
         # True while the poll holds the session lock (_poll_lock).
         self._polling = False
+        # The session the family's pushed_hrefs are subscribed on.
+        self._pushed_session: Any = None
         # The last non-empty /oic/res answer: kept across a reconnect whose
         # identity read failed, since write-only hrefs are known only from it.
         self._last_oic_res: list = []
@@ -1655,6 +1657,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # an appliance with a dozen relations at the 5 req/s default.
         sess = self._session
         self._session = None
+        self._observe.pushed_hrefs = frozenset()
         if sess is not None:
             with contextlib.suppress(Exception):
                 sess.close()
@@ -1942,6 +1945,31 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """The family's advertised hrefs that discovery doesn't read."""
         family = self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)
         return registry_for(family).unread_hrefs
+
+    def _family_pushed_hrefs(self) -> frozenset[str]:
+        family = self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)
+        return registry_for(family).pushed_hrefs
+
+    def _subscribe_pushed_hrefs(self) -> None:
+        """OBSERVE the family's pushed_hrefs on a session not yet subscribed
+        (blocking). Polling goes on as before; a push only lands sooner."""
+        sess = self._session
+        if sess is None or sess is self._pushed_session:
+            return
+        hrefs = [h for h in sorted(self._family_pushed_hrefs()) if self.has_href(h)]
+        if not hrefs or not getattr(sess, "supports_observe", False):
+            return
+        self._pushed_session = sess
+        held = set()
+        for href in hrefs:
+            try:
+                sess.subscribe([seg for seg in href.split("/") if seg])
+            except Exception as err:
+                self._log.debug("subscribe %s failed: %s", href, err)
+            else:
+                held.add(href)
+        # Read by observe_resource, so its debug relation leaves these alone.
+        self._observe.pushed_hrefs = frozenset(held)
 
     def _awake_href(self) -> str | None:
         """The family's DeviceRegistry.awake_href, once an entity is bound
@@ -3723,6 +3751,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 resources = await self.hass.async_add_executor_job(self._poll_once)
                 self._standby_cycle = False
                 self._mark_device_answered()
+                # Not in a cycle ending a failed update: a push would publish
+                # before it ends, while availability still reads failed.
+                if self.last_update_success and self._family_pushed_hrefs():
+                    await self.hass.async_add_executor_job(self._subscribe_pushed_hrefs)
             except AuthRejected as e:
                 self._standby_cycle = False
                 await self.hass.async_add_executor_job(self._close_session)
@@ -3799,6 +3831,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         )
                         self._observe.downgrade_to_poll()
                         self._resubscribe_due = True
+                    if self.last_update_success and self._family_pushed_hrefs():
+                        await self.hass.async_add_executor_job(self._subscribe_pushed_hrefs)
 
         if not self._flat:
             await self._async_poll_subdevice_seeds(resources)
