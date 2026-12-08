@@ -1729,6 +1729,7 @@
         "name": "연결 모드",
         "state": {
           "observe": "푸시(OBSERVE)",
+          "partial": "부분 푸시",
           "poll": "폴링"
         }
       },
@@ -3102,7 +3103,8 @@
           "cloud_courses": "다운로드 코스",
           "forget_learned_modes": "기억된 모드 지우기",
           "debug_write": "디버그: 리소스에 쓰기",
-          "camera_casting": "카메라 전송"
+          "camera_casting": "카메라 전송",
+          "push_input_changes": "즉시 입력 변경"
         }
       },
       "settings": {
@@ -3187,6 +3189,13 @@
         "description": "이 TV로 카메라를 전송하면 Home Assistant는 보통 자체 스트림으로 제공하며, TV는 약 20초 동안 버퍼링합니다. 이 옵션을 켜면 LocalThings가 ffmpeg를 실행해 카메라를 직접 제공하므로 지연이 몇 초로 줄어듭니다.\n\n이 옵션은 Home Assistant 웹 서버에 엔드포인트 두 개를 추가합니다. TV는 로그인할 수 없으므로 임의의 일회용 링크로 스트림을 엽니다. 카메라를 전송하고 지연이 중요한 경우가 아니라면 꺼 두세요. TV의 다른 기능에는 필요하지 않습니다. ffmpeg와 TV에서 접근할 수 있는 Home Assistant URL이 필요합니다.",
         "data": {
           "camera_casting": "LocalThings로 카메라 전송 (ffmpeg)"
+        }
+      },
+      "push_input_changes": {
+        "title": "즉시 입력 변경",
+        "description": "이 옵션을 켜면 Home Assistant가 이 TV의 입력 변경을 다음 폴링을 기다리지 않고 약 1초 안에 표시합니다.\n\nTV는 이러한 변경을 하나의 수신자에게만 보냅니다. 이 옵션이 켜져 있는 동안에는 그 수신자가 Home Assistant이므로 SmartThings 앱은 이 TV의 입력 및 재생 변경을 받지 못합니다. 옵션을 끈 후 TV를 껐다가 다시 켜면 SmartThings 앱이 다시 변경을 받습니다.",
+        "data": {
+          "push_input_changes": "입력 변경을 Home Assistant로 즉시 전송"
         }
       }
     },

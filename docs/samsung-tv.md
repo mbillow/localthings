@@ -28,6 +28,7 @@ its own entities:
 - A read-only **sound output** sensor (TV speaker, HDMI eARC, optical), with
   the output list as attributes. The TV acknowledges output writes but doesn't
   switch, so it is not a select ([sound output](investigations/tv-sound-output.md)).
+- Optional **instant input changes**, off by default (below).
 - Optional low-latency **camera casting**, off by default (below).
 
 Source and sound-mode names come from the TV; duplicate input names are
@@ -92,6 +93,34 @@ finding concerned sound mode, not picture mode.
   `/autoreconnect/ap`), each of which would cost a read timeout.
 - Adding a TV whose power switch answers off (a standby wake) fails with "The
   TV is in standby"; turn it on and try again.
+
+## Instant input changes
+
+A source switch shows at the next poll by default. With the TV's **Instant input
+changes** option on (**Settings > Devices & services > LocalThings > the TV >
+Configure > Instant input changes**), each connection subscribes to the TV's
+input and content info once it has had a successful poll, and the TV pushes a
+source switch within about a second (measured on a QE85QN95A at 0.4-1.2 s, a
+switch made with the TV's own remote included). Mute and picture mode push
+nothing and show at the next poll; polling goes on unchanged. While the two
+subscriptions are held, the diagnostic Connection mode sensor reads "Partial
+push"; a closed connection deregisters them. Smart Monitors and projectors don't
+offer the option: push is measured on a TV only.
+
+It's off by default because the TV keeps one subscriber per resource, and the
+newest replaces the older. While the option is on, the SmartThings cloud loses
+its own subscription to the two resources, and the SmartThings app stops
+showing input changes on the TV (measured: switches made with the TV's remote
+never reached the cloud while the option's subscriptions were held). Turning
+the option off deregisters them at once, but the cloud subscribes again only
+when the TV reconnects to it: turn the TV off and on again.
+
+The cloud can also subscribe again when the TV reconnects to it (after a TV
+restart it did), which takes the resources back from LocalThings. A read that
+finds the selected input changed without a push makes the next poll subscribe to
+both resources again, at most once every 5 minutes. Other changes the TV makes
+without a push, such as renaming an input when an HDMI device's own name
+appears, don't count.
 
 ## Camera casting
 

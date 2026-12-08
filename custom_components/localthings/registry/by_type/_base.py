@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import dataclasses
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 
 from ..capability import Capability
@@ -32,6 +32,11 @@ class DeviceRegistry:
     # Flat reads take the session lock per href, so a write waits for one read
     # rather than a whole pass (a board whose keys and writes must stay prompt).
     read_per_href_lock: bool = False
+    # Hrefs measured to push their changes while the device is polled, each
+    # with the fields whose changes it pushes: with CONF_PUSH_INPUT_CHANGES on,
+    # each session subscribes to them, and polling goes on as before. A read
+    # that finds one of those fields changed without a push subscribes again.
+    pushed_hrefs: Mapping[str, frozenset[str]] = field(default_factory=dict)
 
 
 def unpolled(*groups: Iterable[Capability]) -> list[Capability]:

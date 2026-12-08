@@ -1729,6 +1729,7 @@
         "name": "Režim pripojenia",
         "state": {
           "observe": "Priebežné aktualizácie (observe)",
+          "partial": "Čiastočné priebežné aktualizácie",
           "poll": "Pravidelné dopytovanie"
         }
       },
@@ -3102,7 +3103,8 @@
           "cloud_courses": "Stiahnuté cykly",
           "forget_learned_modes": "Zabudnúť zapamätané režimy",
           "debug_write": "Ladenie: zápis do prostriedku",
-          "camera_casting": "Prenos kamier"
+          "camera_casting": "Prenos kamier",
+          "push_input_changes": "Okamžité zmeny vstupu"
         }
       },
       "settings": {
@@ -3187,6 +3189,13 @@
         "description": "Keď na tento televízor prenášate kameru, Home Assistant ju bežne poskytuje cez vlastný stream, ktorý si televízor ukladá do vyrovnávacej pamäte asi 20 sekúnd. Po zapnutí spustí LocalThings ffmpeg a kameru poskytne sám, čím sa oneskorenie skráti na niekoľko sekúnd.\n\nTým sa na webový server Home Assistantu pridajú dva koncové body. Televízor otvára stream náhodným jednorazovým odkazom, pretože sa nemôže prihlásiť. Nechajte vypnuté, ak neprenášate kamery a oneskorenie vám neprekáža: nič iné v televízore to nepotrebuje. Vyžaduje ffmpeg a adresu Home Assistantu dostupnú z televízora.",
         "data": {
           "camera_casting": "Prenášať kamery cez LocalThings (ffmpeg)"
+        }
+      },
+      "push_input_changes": {
+        "title": "Okamžité zmeny vstupu",
+        "description": "Keď je táto voľba zapnutá, Home Assistant zobrazí zmenu vstupu na tomto televízore zhruba do sekundy, a nie až pri ďalšom dotaze.\n\nTelevízor tieto zmeny posiela len jednému príjemcovi. Kým je voľba zapnutá, je týmto príjemcom Home Assistant, takže aplikácia SmartThings pri tomto televízore prestane dostávať zmeny vstupu a prehrávaného obsahu. Po vypnutí voľby televízor vypnite a znova zapnite, aby ich aplikácia SmartThings opäť dostávala.",
+        "data": {
+          "push_input_changes": "Posielať zmeny vstupu do Home Assistantu"
         }
       }
     },
