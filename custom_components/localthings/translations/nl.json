@@ -3129,6 +3129,9 @@
     "resource_href_required": {
       "message": "Een resource-href is vereist."
     },
+    "write_href_query": {
+      "message": "Een schrijfactie kan geen query bevatten: {href} heeft er een. Schrijf naar het pad zonder query."
+    },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Bubble Soak is niet beschikbaar voor het geselecteerde programma."
     },

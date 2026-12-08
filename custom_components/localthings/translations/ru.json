@@ -3129,6 +3129,9 @@
     "resource_href_required": {
       "message": "Необходимо указать href ресурса."
     },
+    "write_href_query": {
+      "message": "Запись не может содержать запрос: в {href} он есть. Выполните запись по пути без него."
+    },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Пузырьковое замачивание недоступно в выбранной программе."
     },

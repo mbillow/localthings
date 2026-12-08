@@ -3129,6 +3129,9 @@
     "resource_href_required": {
       "message": "E' richiesta una risorsa href."
     },
+    "write_href_query": {
+      "message": "Una scrittura non può contenere una query: {href} ne ha una. Scrivi sul percorso senza di essa."
+    },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Smacchia tutto+ non è disponibile per il ciclo selezionato."
     },

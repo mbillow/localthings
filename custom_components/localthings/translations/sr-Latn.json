@@ -3129,6 +3129,9 @@
     "resource_href_required": {
       "message": "Href resursa je obavezan."
     },
+    "write_href_query": {
+      "message": "Upis ne može da sadrži upit: {href} ga sadrži. Upišite na putanju bez njega."
+    },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Natapanje mehurićima (Bubble Soak) nije dostupno na izabranom ciklusu."
     },

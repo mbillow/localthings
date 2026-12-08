@@ -3129,6 +3129,9 @@
     "resource_href_required": {
       "message": "É necessário informar o href de um recurso."
     },
+    "write_href_query": {
+      "message": "Uma gravação não pode conter uma consulta: {href} tem uma. Grave no caminho sem ela."
+    },
     "bubble_soak_unavailable_for_cycle": {
       "message": "O molho com bolhas não está disponível no ciclo selecionado."
     },

@@ -3129,6 +3129,9 @@
     "resource_href_required": {
       "message": "Wymagany jest href zasobu."
     },
+    "write_href_query": {
+      "message": "Zapis nie może zawierać zapytania: {href} je zawiera. Zapisz do ścieżki bez niego."
+    },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Namaczanie w pianie nie jest dostępne w wybranym cyklu."
     },

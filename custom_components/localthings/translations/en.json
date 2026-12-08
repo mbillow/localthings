@@ -3129,6 +3129,9 @@
     "resource_href_required": {
       "message": "A resource href is required."
     },
+    "write_href_query": {
+      "message": "A write can't carry a query: {href} has one. Write to the path without it."
+    },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Bubble Soak isn't available on the selected cycle."
     },

@@ -210,6 +210,16 @@ async def _async_write_resource(hass: HomeAssistant, call: ServiceCall) -> Servi
     # (issue #177), whose raw-write primitive has no notion of subdevices --
     # identity transform for MAIN. Normalized first, or a trailing slash
     # slips past to_actual onto the master (see coordinator.normalize_href).
+    # The write primitive takes no query, so a '?if=' would be sent as part
+    # of the last path segment and its readback cached under that string,
+    # a phantom resource (#955).
+    for w in writes_in:
+        if "?" in w[ATTR_HREF]:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="write_href_query",
+                translation_placeholders={"href": w[ATTR_HREF]},
+            )
     canonicals = [normalize_href(w[ATTR_HREF]) for w in writes_in]
     raw_writes = [
         {

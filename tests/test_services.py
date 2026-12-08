@@ -213,6 +213,24 @@ async def test_write_resource_posts_in_order_with_exact_bodies(hass, coordinator
     coordinator.async_request_refresh.assert_awaited_once()
 
 
+async def test_write_resource_refuses_a_query_before_writing(hass, coordinator, device_id):
+    """#955: '?if=' rode along as part of the path and its readback was
+    cached as a resource of its own."""
+    fake = _FakeSession(post_code=0x44)
+    coordinator._session = fake
+
+    writes = [
+        {"href": "/mode/vs/0", "payload": {"a": 1}},
+        {"href": "/file/transfer/vs/0?if=oic.if.a", "payload": {"b": 2}},
+    ]
+    with pytest.raises(ServiceValidationError) as err:
+        await _call_write(hass, device_id, writes=writes)
+
+    assert err.value.translation_key == "write_href_query"
+    assert fake.post_calls == []
+    assert "/file/transfer/vs/0?if=oic.if.a" not in coordinator.last_resources
+
+
 async def test_write_resource_settle_honored_between_writes(hass, coordinator, device_id):
     """settle waits *before the next write*, not after the last one --
     asserted on the recorded durations rather than a real sleep."""

@@ -3129,6 +3129,9 @@
     "resource_href_required": {
       "message": "Ein Ressourcen-href ist erforderlich."
     },
+    "write_href_query": {
+      "message": "Ein Schreibvorgang kann keine Query enthalten: {href} hat eine. Schreibe auf den Pfad ohne sie."
+    },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Bubble Soak ist bei dem ausgewählten Programm nicht verfügbar."
     },

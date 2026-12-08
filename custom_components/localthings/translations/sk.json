@@ -3129,6 +3129,9 @@
     "resource_href_required": {
       "message": "Vyžaduje sa href prostriedku."
     },
+    "write_href_query": {
+      "message": "Zápis nemôže obsahovať dopyt: {href} ho obsahuje. Zapíšte na cestu bez neho."
+    },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Bublinkové namáčanie nie je pri vybranom cykle dostupné."
     },
