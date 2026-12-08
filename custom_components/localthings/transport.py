@@ -224,6 +224,7 @@ class DtlsTransport:
         on_notification: Callable[[str, bytes], None] | None = None,
         local_port: int | None = None,
         href_backoff: HrefBackoff | None = None,
+        handshake_timeout: float | None = None,
     ) -> None:
         """`auth` is what an entry's session uses (session.py picks it);
         `cert_pem`/`key_pem` are the config flow's probe, which has no entry
@@ -238,6 +239,8 @@ class DtlsTransport:
         self._auth = auth
         self._on_notification = on_notification
         self._local_port = local_port
+        # None: the library's own handshake timeout.
+        self._handshake_timeout = handshake_timeout
         self._session: DtlsCoapSession | None = None
         self._connect_cancel = ConnectCancellation()
         # /device/<n> paths that answered links and then a batch: asked for
@@ -269,7 +272,10 @@ class DtlsTransport:
         if self._local_port is not None:
             kwargs["local_port"] = self._local_port
         session = DtlsCoapSession(self._host, self._port, **kwargs)
-        session.connect(cancel=self._connect_cancel)
+        connect_kwargs: dict[str, Any] = {"cancel": self._connect_cancel}
+        if self._handshake_timeout is not None:
+            connect_kwargs["timeout"] = self._handshake_timeout
+        session.connect(**connect_kwargs)
         session.start_reader()
         self._session = session
         self.fragment_limit_hit = False
@@ -412,6 +418,7 @@ def create_transport(
     on_notification: Callable[[str, bytes], None] | None = None,
     local_port: int | None = None,
     href_backoff: HrefBackoff | None = None,
+    handshake_timeout: float | None = None,
 ) -> Transport:
     """The transport an entry's appliance speaks.
 
@@ -439,4 +446,5 @@ def create_transport(
         on_notification=on_notification,
         local_port=local_port,
         href_backoff=href_backoff,
+        handshake_timeout=handshake_timeout,
     )
