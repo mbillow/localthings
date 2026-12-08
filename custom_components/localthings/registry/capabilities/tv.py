@@ -346,6 +346,10 @@ def _screen_off_write(p, rep, href=None):
 # discovery a read timeout; no entity reads them (has_href uses /oic/res).
 UNREAD_HREFS = frozenset({"/sec/tv/remotecontrol", HREF_NATIVE_APP, "/autoreconnect/ap"})
 
+# The only hrefs a QE85QN95A pushed changes of (a source switch, within 0.4-1.2 s);
+# mute, keys and picture mode pushed none.
+PUSHED_HREFS = frozenset({HREF_INPUT, HREF_CONTENTINFO})
+
 # Accepts KEY_* names; remote.py adds friendly aliases. The notify entity and
 # the screen-off button ride the same anchor: their resources
 # (HREF_NATIVE_APP, HREF_SHOW_MENU) never answer a GET.

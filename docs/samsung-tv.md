@@ -23,6 +23,12 @@ with Smart Monitors, plus its own entities:
 - A **picture mode** select.
 - Optional low-latency **camera casting**, off by default (below).
 
+A source switch shows within about a second: once a connection has had a
+successful poll, it subscribes to the TV's input and content info, which the
+TV pushes on a source change (measured on a QE85QN95A at 0.4-1.2 s). Mute and
+picture mode pushed nothing and show at the next poll; polling goes on
+unchanged.
+
 Source and sound-mode names come from the TV; duplicate input names are
 disambiguated by their wire IDs. Options update as the device changes them.
 

@@ -32,6 +32,9 @@ class DeviceRegistry:
     # Flat reads take the session lock per href, so a write waits for one read
     # rather than a whole pass (a board whose keys and writes must stay prompt).
     read_per_href_lock: bool = False
+    # Hrefs measured to push their changes while the device is polled: each
+    # session subscribes to them, and polling goes on as before.
+    pushed_hrefs: frozenset[str] = frozenset()
 
 
 def unpolled(*groups: Iterable[Capability]) -> list[Capability]:
