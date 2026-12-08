@@ -1,6 +1,24 @@
 {
   "entity": {
     "binary_sensor": {
+      "overview_compressor": {
+        "name": "Sprężarka pracuje"
+      },
+      "overview_water_pump": {
+        "name": "Pompa wody pracuje"
+      },
+      "overview_backup_heater": {
+        "name": "Grzałka rezerwowa pracuje"
+      },
+      "overview_booster_heater": {
+        "name": "Grzałka wspomagająca pracuje"
+      },
+      "overview_dhw_flow": {
+        "name": "Przepływ ciepłej wody użytkowej"
+      },
+      "overview_zone1_flow": {
+        "name": "Przepływ wody w strefie 1"
+      },
       "auto_clean_running": {
         "name": "Automatyczne czyszczenie w toku"
       },
@@ -1576,6 +1594,24 @@
       }
     },
     "sensor": {
+      "overview_flow_temperature": {
+        "name": "Temperatura wody na wyjściu (lokalna)"
+      },
+      "overview_return_temperature": {
+        "name": "Temperatura wody na wejściu (lokalna)"
+      },
+      "overview_flow_rate": {
+        "name": "Przepływ wody (lokalny)"
+      },
+      "overview_outdoor_temperature": {
+        "name": "Temperatura zewnętrzna (przegląd)"
+      },
+      "overview_water_pressure": {
+        "name": "Ciśnienie wody (lokalne)"
+      },
+      "overview_operating_mode": {
+        "name": "Tryb pracy jednostki zewnętrznej (lokalny)"
+      },
       "welcome_lighting_sense_level": {
         "name": "Czułość oświetlenia powitalnego",
         "state": {

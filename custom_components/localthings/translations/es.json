@@ -501,6 +501,24 @@
   },
   "entity": {
     "binary_sensor": {
+      "overview_compressor": {
+        "name": "Compresor en marcha"
+      },
+      "overview_water_pump": {
+        "name": "Bomba de agua en marcha"
+      },
+      "overview_backup_heater": {
+        "name": "Calentador auxiliar en marcha"
+      },
+      "overview_booster_heater": {
+        "name": "Calentador de refuerzo en marcha"
+      },
+      "overview_dhw_flow": {
+        "name": "Caudal de agua caliente sanitaria"
+      },
+      "overview_zone1_flow": {
+        "name": "Caudal de agua de la zona 1"
+      },
       "after_run_active": {
         "name": "Activo tras finalizar"
       },
@@ -2076,6 +2094,24 @@
       }
     },
     "sensor": {
+      "overview_flow_temperature": {
+        "name": "Temperatura de salida del agua (local)"
+      },
+      "overview_return_temperature": {
+        "name": "Temperatura de entrada del agua (local)"
+      },
+      "overview_flow_rate": {
+        "name": "Caudal de agua (local)"
+      },
+      "overview_outdoor_temperature": {
+        "name": "Temperatura exterior (resumen)"
+      },
+      "overview_water_pressure": {
+        "name": "Presión del agua (local)"
+      },
+      "overview_operating_mode": {
+        "name": "Modo de funcionamiento de la unidad exterior (local)"
+      },
       "welcome_lighting_sense_level": {
         "name": "Nivel de detección de la iluminación de bienvenida",
         "state": {
