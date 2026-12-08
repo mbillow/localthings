@@ -418,6 +418,9 @@
       "channel_level_center": {
         "name": "Úroveň středu"
       },
+      "channel_level_front": {
+        "name": "Úroveň předních"
+      },
       "channel_level_front_top": {
         "name": "Úroveň předních horních"
       },

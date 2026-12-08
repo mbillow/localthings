@@ -918,6 +918,9 @@
       "channel_level_center": {
         "name": "Nivel central"
       },
+      "channel_level_front": {
+        "name": "Nivel frontal"
+      },
       "channel_level_front_top": {
         "name": "Nivel frontal superior"
       },

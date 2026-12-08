@@ -418,6 +418,9 @@
       "channel_level_center": {
         "name": "Poziom centralnego"
       },
+      "channel_level_front": {
+        "name": "Poziom przednich"
+      },
       "channel_level_front_top": {
         "name": "Poziom przednich górnych"
       },

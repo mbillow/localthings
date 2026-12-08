@@ -418,6 +418,9 @@
       "channel_level_center": {
         "name": "센터 레벨"
       },
+      "channel_level_front": {
+        "name": "프런트 레벨"
+      },
       "channel_level_front_top": {
         "name": "프런트 탑 레벨"
       },

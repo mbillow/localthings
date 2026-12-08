@@ -418,6 +418,9 @@
       "channel_level_center": {
         "name": "Nivo centralnog kanala"
       },
+      "channel_level_front": {
+        "name": "Nivo prednjeg kanala"
+      },
       "channel_level_front_top": {
         "name": "Nivo prednjeg gornjeg kanala"
       },

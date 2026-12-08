@@ -418,6 +418,9 @@
       "channel_level_center": {
         "name": "Centerniveau"
       },
+      "channel_level_front": {
+        "name": "Niveau voor"
+      },
       "channel_level_front_top": {
         "name": "Topniveau voor"
       },
