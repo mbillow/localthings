@@ -42,6 +42,14 @@ _AC_TEMPLATE = tuple(
     )
 )
 
+# The same firmware's oven template (issue #1014): an idle cook state with a
+# zero recipe and zero times, and a "connected" flag, on a fridge with no oven.
+_OVEN_TEMPLATE = (
+    Capability(href="/connected/vs/0"),
+    Capability(href="/operational/state/vs/0"),
+    Capability(href="/oven/vs/0"),
+)
+
 REGISTRY = DeviceRegistry(
     name="refrigerator",
     capabilities=_build(
@@ -49,6 +57,7 @@ REGISTRY = DeviceRegistry(
             *ignored.IGNORED,
             *_FAMILY_HUB_SCREEN,
             *_AC_TEMPLATE,
+            *_OVEN_TEMPLATE,
             *common.UNIVERSAL,
             *common.POWER,
             fridge.STATUS_LOCK,
