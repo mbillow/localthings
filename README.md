@@ -16,6 +16,11 @@
 
 </p>
 
+<p align="center">
+  <img alt="GitHub Downloads (all assets, latest release)" src="https://img.shields.io/github/downloads/mbillow/localthings/latest/total?label=release%20downloads&color=dodgerblue">
+  <img alt="GitHub Downloads (all assets, all releases)" src="https://img.shields.io/github/downloads/mbillow/localthings/total?label=total%20downloads&color=dodgerblue">
+</p>
+
 # LocalThings
 
 **Control your Samsung appliances from Home Assistant over your home network, with no cloud account.**
