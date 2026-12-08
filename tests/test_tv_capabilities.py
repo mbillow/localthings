@@ -391,3 +391,60 @@ def test_the_qn9ds_empty_weather_card_is_covered():
     assert href not in gaps
     before = discover(plain, reg.capabilities, reg.pattern_capabilities)
     assert set(flatten(bound, resources)) == set(flatten(before, plain))
+
+
+HREF_ENERGY_TYPE = "/capability/custom.energyType/main/0"
+
+
+def test_the_kq77sc95a_binds_every_href_and_shows_its_sound_output():
+    """KQ77SC95A: mediaOutput is a read-only sensor (writes answer 2.04 and
+    change nothing); custom.energyType is covered with no entity (#895)."""
+    reg = registry_for("tv")
+    resources = _load_device("tv_kq77sc95a")
+    gaps = []
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=gaps.append)
+    assert gaps == []
+
+    sensor = next(b.desc for b in bound if b.desc.key == "sound_output")
+    assert isinstance(sensor, SensorDesc)
+    assert sensor.rep_fn is not None and sensor.extra_state_attributes_fn is not None
+    output = resources[tv.HREF_MEDIA_OUTPUT]
+    assert sensor.rep_fn(output) == "Arc Ultra(HDMI-eARC)"
+    assert sensor.extra_state_attributes_fn(output, resources) == {
+        "output_id": "RCV-1",
+        "output_type": "HDMI",
+        "outputs": ["TV 스피커", "Arc Ultra(HDMI-eARC)", "리시버 듣기(옵티컬)"],
+    }
+    assert flatten(bound, resources)["sound_output"] == "Arc Ultra(HDMI-eARC)"
+    assert HREF_ENERGY_TYPE in resources
+    assert not [b for b in bound if b.href == HREF_ENERGY_TYPE]
+
+
+def test_sound_output_falls_back_and_survives_malformed_rows():
+    sensor = next(c for c in tv.TV_REPLACES if c.href == tv.HREF_MEDIA_OUTPUT).entities[0]
+    assert isinstance(sensor, SensorDesc)
+    rep_fn, attrs = sensor.rep_fn, sensor.extra_state_attributes_fn
+    assert rep_fn is not None and attrs is not None
+    output = _load_device("tv_kq77sc95a")[tv.HREF_MEDIA_OUTPUT]
+    unlisted = {**output, "curMediaOutput": "RCV-9"}
+    assert rep_fn(unlisted) == "RCV-9"
+    assert attrs(unlisted, {})["output_type"] is None
+    assert rep_fn({"outputList": output["outputList"]}) is None
+    assert attrs({}, {}) == {"output_id": None, "output_type": None, "outputs": []}
+    messy = {
+        "outputList": ["x", {"id": "a"}, {"name": "B"}, {"id": "c", "name": 3}],
+        "curMediaOutput": "a",
+    }
+    assert rep_fn(messy) == "a"
+    assert attrs(messy, {})["outputs"] == ["B"]
+    assert rep_fn({"outputList": "bad", "curMediaOutput": "a"}) == "a"
+
+
+def test_the_monitor_binds_sound_output_like_the_tv():
+    """A Smart Monitor binds the TV's media surface (#936), sound output included."""
+    reg = registry_for("monitor")
+    resources = _load_device("monitor_ls32dm702")
+    gaps = []
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=gaps.append)
+    assert tv.HREF_MEDIA_OUTPUT not in gaps
+    assert flatten(bound, resources)["sound_output"] == "스마트 모니터 스피커"

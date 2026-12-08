@@ -66,6 +66,19 @@ def test_registry_reproduces_golden_state_keys_for_tv_ue50tu7172():
     )
 
 
+def test_registry_reproduces_golden_state_keys_for_tv_kq77sc95a():
+    from tests.conftest import _load_device
+
+    resources = _load_device("tv_kq77sc95a")
+    golden = json.loads((GOLDEN / "tv_kq77sc95a.json").read_text())
+    state_keys = _new_state_keys("tv_kq77sc95a", resources, device_types=("oic.wk.d", "oic.d.tv"))
+    assert set(state_keys) == set(golden["state_keys"]), (
+        f"state_keys mismatch:\n"
+        f"  extra:   {sorted(set(state_keys) - set(golden['state_keys']))}\n"
+        f"  missing: {sorted(set(golden['state_keys']) - set(state_keys))}"
+    )
+
+
 def test_registry_reproduces_golden_state_keys_for_washer():
     from tests.conftest import _load_device
 
