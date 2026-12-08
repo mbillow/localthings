@@ -580,6 +580,13 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     _FLAT_TIMEOUT_S: float = FLAT_TIMEOUT_S
     _FLAT_BUDGET_S: float = 20.0
     _FLAT_FULL_EVERY_N_POLLS: int = 4
+    _FULL_READ_SOON_S: float = 0.5
+    # A TV coming on took a handshake in up to 3.5 s from the look; a first
+    # handshake that missed never completed, and a fresh one took ~1.8 s.
+    _QUICK_HANDSHAKE_S: float = 5.0
+    _QUICK_HANDSHAKE_WINDOW_S: float = 30.0
+    # Least gap between the announce look's repeats (as av._WAKE_REFRESH_S).
+    _LOOK_AGAIN_S: float = 2.0
     # The once-per-start /device/0 GET of a per-href entry (_device0_answers).
     _READ_MODE_CHECK_TIMEOUT_S: float = 10.0
     # One paced read on a live board: the transport's 5 requests/s plus the
@@ -770,6 +777,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._standby_cycle = False
         # True while the poll holds the session lock (_poll_lock).
         self._polling = False
+        # A TV back from off showed on from its awake read; its full read
+        # runs in the next cycle, _FULL_READ_SOON_S later.
+        self._full_read_due = False
+        # Until then (monotonic), handshakes give up after _QUICK_HANDSHAKE_S:
+        # a TV is coming on (a wake sent, or it announced itself).
+        self._quick_handshake_until = 0.0
         # The session the family's pushed_hrefs are subscribed on.
         self._pushed_session: Any = None
         # The last non-empty /oic/res answer: kept across a reconnect whose
@@ -1476,6 +1489,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._log.debug("handshake collided with the appliance's own; retrying: %s", e)
             self._open_session(port)
 
+    def expect_tv_on(self) -> None:
+        """A TV is coming on: short handshakes for a while, so one that
+        missed it is retried instead of waited out."""
+        if self.is_tv():
+            self._quick_handshake_until = time.monotonic() + self._QUICK_HANDSHAKE_WINDOW_S
+
     def cancel_connect(self) -> None:
         """End the handshake in flight: one started before the device came up
         can only time out, holding the session lock until it does."""
@@ -1492,6 +1511,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._announce_task is not None and not self._announce_task.done():
             return
         self._log.debug("device announced itself; looking now")
+        self.expect_tv_on()
         self.cancel_connect()
         self._announce_task = self.hass.async_create_background_task(
             self._async_look_now(), name="localthings_announced"
@@ -1508,7 +1528,34 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._consecutive_poll_timeouts = 0
         self._rediscovery_backoff_s = 0.0
         self._next_rediscovery_ts = 0.0
+        started = time.monotonic()
         await self.async_refresh()
+        # While a TV comes on, a look that got no answer at all is repeated, as
+        # the wake follow-up does: a cut handshake would otherwise wait for the
+        # next poll. Paced start to start, so a slow failed look repeats at once.
+        while self._looking_again():
+            await asyncio.sleep(max(0.0, self._LOOK_AGAIN_S - (time.monotonic() - started)))
+            if not self._looking_again():
+                return
+            self._rediscovery_backoff_s = 0.0
+            self._next_rediscovery_ts = 0.0
+            started = time.monotonic()
+            await self.async_refresh()
+
+    def _looking_again(self) -> bool:
+        """A TV inside the quick-handshake window, silent, with no wake
+        follow-up running (which looks again itself); a refused credential
+        ends it, since a repeat would be refused too."""
+        wake = self.av._wake_task
+        return (
+            not self._closed
+            and bool(self._failed_cycles)
+            and not self._standby_cycle
+            # Only a later failure replaces last_exception; a reauth reloads the entry.
+            and not isinstance(self.last_exception, ConfigEntryAuthFailed)
+            and time.monotonic() < self._quick_handshake_until
+            and (wake is None or wake.done())
+        )
 
     def _rediscover_port(self, current: int) -> int | None:
         """The port the device now answers on, when a lookup is due (see
@@ -1574,10 +1621,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # (transport.create_transport, session.py), not here -- adding a
         # carrier must not mean editing every place that opens a session
         # (issue #435).
+        quick = time.monotonic() < self._quick_handshake_until
         sess = create_transport(
             {**self._entry.data, CONF_PORT: port},
             on_notification=self._observe.on_notification,
             local_port=_local_source_port(host, self._other_hosts),
+            handshake_timeout=self._QUICK_HANDSHAKE_S if quick else None,
         )
         self._connecting = sess
         try:
@@ -2002,9 +2051,14 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
         else:
             # A board back from off (failed cycles) is read in full at once:
-            # its settings may have changed while it was dark.
+            # its settings may have changed while it was dark. A board with an
+            # awake href (the TV) shows on from that read first, and the full
+            # read is the next cycle's.
+            back = bool(self._failed_cycles)
             self._flat_poll = (
-                0 if self._failed_cycles else (self._flat_poll + 1) % self._FLAT_FULL_EVERY_N_POLLS
+                0
+                if back or self._full_read_due
+                else (self._flat_poll + 1) % self._FLAT_FULL_EVERY_N_POLLS
             )
             results = {}
             if awake is not None:
@@ -2019,6 +2073,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     with contextlib.suppress(Exception):
                         self._observe.apply(awake, results[awake], source="poll")
                     raise BoardInStandby(f"{awake} reads off")
+                if back:
+                    self._full_read_due = True
+                    return results
             if self._flat_poll != 0:
                 # One liveness GET. No answer fails the cycle, so a device
                 # switched off by its own remote reads as unreachable on the
@@ -2036,6 +2093,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
             if hrefs and results and self._read_per_href_lock:
                 # The awake read answered: the rest follows per href.
+                self._full_read_due = False
                 return _Polled(results, hrefs)
             if hrefs:
                 if results:
@@ -2053,6 +2111,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 )
             elif not results:
                 return {}
+            self._full_read_due = False
         if not results:
             raise DeviceSilent("flat poll: no resource answered")
         return results
@@ -3652,6 +3711,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._failed_cycles:
             self._log.info("device answered again after %d failed cycles", self._failed_cycles)
             self._failed_cycles = 0
+            self.update_interval = timedelta(seconds=SUMMARY_INTERVAL_S)
+        if self._full_read_due:
+            self.update_interval = timedelta(seconds=self._FULL_READ_SOON_S)
+        elif self.update_interval == timedelta(seconds=self._FULL_READ_SOON_S):
             self.update_interval = timedelta(seconds=SUMMARY_INTERVAL_S)
 
     def _device_unreachable(self, what: str, e: Exception) -> dict[str, Any]:

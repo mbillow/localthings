@@ -106,6 +106,7 @@ async def test_an_announcing_tv_that_reads_dark_is_looked_at_once(
 
     async def _look() -> None:
         await release.wait()
+        coordinator._failed_cycles = 0  # the TV answered
 
     with (
         patch.object(coordinator, "async_refresh", AsyncMock(side_effect=_look)) as look,

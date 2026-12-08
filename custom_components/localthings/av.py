@@ -417,6 +417,7 @@ class AVControl:
         return on a new port (#435). A TV awake in network standby ignores the
         packet but takes a switch write (QE85QN95A)."""
         coordinator = self._coordinator
+        coordinator.expect_tv_on()
         coordinator.cancel_connect()
         async with coordinator._session_lock:
             if coordinator._session is not None and not coordinator._standby_cycle:
