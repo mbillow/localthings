@@ -630,14 +630,17 @@ def test_the_liveness_read_of_a_tv_is_its_switch(hass: HomeAssistant, mock_entry
 
 
 def test_a_full_sweep_without_the_switch_fails(hass: HomeAssistant, mock_entry) -> None:
-    """The sweep after failed cycles reads the (hot) switch as well, and a TV
-    that answers everything else stays off."""
+    """The poll after failed cycles reads the (hot) switch first, and a TV
+    that answers everything else stays off; one that reads on is read in
+    full by the next poll."""
     coordinator = _discovered_tv(hass, mock_entry, _TV_STANDBY)
     coordinator._failed_cycles = 1
     with pytest.raises(RuntimeError, match="network standby"):
         coordinator._poll_once()
 
     coordinator._session = cast(Any, FakeFlatSession(resources=_TV_ON, links=_TV_LINKS))
+    assert coordinator._poll_once() == {_TV_SWITCH: {"value": True}}
+    coordinator._failed_cycles = 0  # as _mark_device_answered leaves it
     # The rest of a TV's sweep is read after the poll, one href per lock hold.
     polled = coordinator._poll_once()
     assert polled == {_TV_SWITCH: {"value": True}}
@@ -834,7 +837,7 @@ def test_a_full_sweep_reads_the_awake_href_once_then_paces(hass: HomeAssistant, 
     coordinator = _discovered_tv(hass, mock_entry, _TV_ON)
     coordinator._hot_hrefs = []
     coordinator._session = cast(Any, _Paced(resources=_TV_ON, links=_TV_LINKS))
-    coordinator._failed_cycles = 1  # back from dark: a full sweep
+    coordinator._full_read_due = True  # the poll after a TV came back: a full sweep
 
     polled = coordinator._poll_flat_blocking(coordinator._session)
 
@@ -845,6 +848,7 @@ def test_a_full_sweep_reads_the_awake_href_once_then_paces(hass: HomeAssistant, 
     # A family read in full under one hold paces after its awake read.
     events.clear()
     coordinator._read_per_href_lock = False
+    coordinator._full_read_due = True
     coordinator._poll_flat_blocking(coordinator._session)
 
     assert events[:2] == [_TV_SWITCH, "pace"]

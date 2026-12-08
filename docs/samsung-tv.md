@@ -23,6 +23,12 @@ with Smart Monitors, plus its own entities:
 - A **picture mode** select.
 - Optional low-latency **camera casting**, off by default (below).
 
+A source switch shows within about a second: once a connection has had a
+successful poll, it subscribes to the TV's input and content info, which the
+TV pushes on a source change (measured on a QE85QN95A at 0.4-1.2 s). Mute and
+picture mode pushed nothing and show at the next poll; polling goes on
+unchanged.
+
 Source and sound-mode names come from the TV; duplicate input names are
 disambiguated by their wire IDs. Options update as the device changes them.
 
@@ -57,6 +63,16 @@ finding concerned sound mode, not picture mode.
 - After a Wake-on-LAN turn-on, LocalThings cancels a connection attempt still
   waiting on the TV that was off and looks for the TV again. The measured TV
   was on the network 1 to 2 s after the packet.
+- For 30 s after a wake or a TV's announcement, a connection attempt gives up
+  after 5 s and is tried again, every 2 s at most, until the TV answers. On a
+  QE85QN95A a first attempt made while the TV was coming up sometimes got no
+  answer until its 12 s timeout (5 of 14 turn-ons), while attempts that worked
+  took up to 3.5 s.
+- A TV that answers again after being off shows on as soon as its power switch
+  reads on; its other settings are read right after, in the next poll. On a
+  QE85QN95A that full read took 2 to 3 s. The exception is the first answer
+  after Home Assistant started with the TV off: that one is read in full
+  first, to confirm the device's identity (about 12 s on the QE85QN95A).
 - A TV awake in network standby ignores the magic packet (measured twice on a
   QE85QN95A) but turns on when its power switch is written. A turn-on that
   finds the TV there writes the switch, once per standby wake; if the TV drops

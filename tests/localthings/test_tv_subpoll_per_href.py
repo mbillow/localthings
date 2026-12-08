@@ -310,3 +310,14 @@ async def test_a_failed_poll_leaves_no_full_read_for_the_next_one(hass: HomeAssi
 
     assert coordinator._flat_poll != 0
     assert session.log == [AWAKE]
+
+
+async def test_the_full_read_after_a_return_is_done_once(hass: HomeAssistant) -> None:
+    coordinator, session = await _setup(hass)
+    coordinator._full_read_due = True
+    await coordinator.async_refresh()
+    session.log.clear()
+
+    await coordinator.async_refresh()
+
+    assert session.log == [AWAKE]
