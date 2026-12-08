@@ -55,3 +55,13 @@ def test_auto_door_kimchi_variant_href_bound_with_no_entities():
     assert fridge.AUTO_DOOR_VARIANT.match_fn is not None
     _reg, resources = _fridge()
     assert fridge.AUTO_DOOR_VARIANT.match_fn(resources["/autodoor/kimchi/vs/0"], resources)
+
+
+def test_barcode_rack_list_bound_with_no_entities():
+    """Issue #1008's RQ42DB94Q2AP reports the racks it can scan barcodes into."""
+    reg, resources = _fridge()
+    resources = {**resources, "/barcode/kimchi/vs/0": {"supported.rack": ["0", "1", "2"]}}
+    unbound: list[str] = []
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=unbound.append)
+    assert "/barcode/kimchi/vs/0" not in unbound
+    assert not any(b.href == "/barcode/kimchi/vs/0" for b in bound)

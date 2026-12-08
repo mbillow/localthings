@@ -1711,6 +1711,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._cache.set_on_change(lambda _changed, _source: None)
         try:
             for href, rep in resources.items():
+                # /oic/* is never in /device/0, so once saved nothing ever
+                # answers it and it was re-saved at every close (issue #1004).
+                if href.startswith("/oic/"):
+                    continue
                 self._cache.apply_rep(href, rep, "restored")
         finally:
             self._cache.set_on_change(self._on_cache_changed)

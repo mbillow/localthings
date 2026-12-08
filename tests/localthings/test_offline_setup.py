@@ -642,6 +642,24 @@ async def test_powered_off_appliance_restarts_as_off(hass: HomeAssistant, mock_e
     assert _power_switch_state(hass, mock_entry) == "on"
 
 
+async def test_restored_off_state_drops_ocf_identity(
+    hass: HomeAssistant, mock_entry, hass_storage
+) -> None:
+    """Issue #1004: a saved /oic/p never answers again from /device/0, so
+    restoring it kept it in the cache and re-saved it at every close."""
+    await _setup_online_then_unload(hass, mock_entry, _washer_powered("Off"))
+    key = f"{DOMAIN}.{mock_entry.entry_id}.last_state"
+    hass_storage[key]["data"]["resources"]["/oic/p"] = {"mnmn": "Samsung Electronics"}
+
+    with _unreachable():
+        await hass.config_entries.async_setup(mock_entry.entry_id)
+        await hass.async_block_till_done(wait_background_tasks=True)
+
+    coordinator: LocalThingsCoordinator = hass.data[DOMAIN][mock_entry.entry_id]
+    assert _power_switch_state(hass, mock_entry) == "off"
+    assert "/oic/p" not in coordinator.last_resources
+
+
 async def test_powered_on_appliance_still_restarts_unavailable(
     hass: HomeAssistant, mock_entry
 ) -> None:

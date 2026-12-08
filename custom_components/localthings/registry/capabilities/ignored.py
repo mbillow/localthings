@@ -30,6 +30,11 @@ IGNORED: list[Capability] = [
     # Device serial/model is read directly by the coordinator for HA device
     # identity, not modeled as an entity capability.
     Capability(href="/information/vs/0"),
+    # OCF identity, read by registry/identity.py. Never in /device/0, but an
+    # older release saved /oic/p into the offline snapshot (#1004).
+    Capability(href="/oic/d"),
+    Capability(href="/oic/p"),
+    Capability(href="/oic/res"),
     # Bixby voice assistant: feature negotiation, account provisioning
     # (Samsung account email, access tokens), terms-of-service state, and
     # enable/disable status.
