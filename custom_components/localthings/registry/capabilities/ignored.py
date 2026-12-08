@@ -30,8 +30,8 @@ IGNORED: list[Capability] = [
     # Device serial/model is read directly by the coordinator for HA device
     # identity, not modeled as an entity capability.
     Capability(href="/information/vs/0"),
-    # OCF identity, read by registry/identity.py. Never in /device/0, but a
-    # state restored from an older release could still carry /oic/p (#1004).
+    # OCF identity, read by registry/identity.py. Never in /device/0, but an
+    # older release saved /oic/p into the offline snapshot (#1004).
     Capability(href="/oic/d"),
     Capability(href="/oic/p"),
     Capability(href="/oic/res"),
