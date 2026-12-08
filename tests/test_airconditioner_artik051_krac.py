@@ -21,7 +21,9 @@ gating handles the same way it handles newer boards.
 
 from typing import ClassVar, cast
 
+import pytest
 from homeassistant.components.climate import HVACMode
+from homeassistant.exceptions import HomeAssistantError
 
 from custom_components.localthings import climate as climate_module
 from custom_components.localthings.climate import LocalThingsClimate
@@ -54,6 +56,10 @@ class _FakeCoordinator:
     def __init__(self, resources):
         self.last_resources = resources
         self.commands = []
+        self.unrefreshed = []
+        self.refreshes = 0
+        self.refresh_before = []
+        self.fail_next = []
 
     def resource(self, href):
         return self.last_resources.get(href, {})
@@ -67,8 +73,18 @@ class _FakeCoordinator:
         # (issue #177 -- see LocalThingsEntity._resources).
         return self.last_resources
 
-    async def async_send_command(self, bound, payload):
+    async def async_send_command(self, bound, payload, *, refresh=True):
         self.commands.append((bound, payload))
+        if self.fail_next and self.fail_next[0] == payload:
+            self.fail_next.pop(0)
+            raise HomeAssistantError("controlResponse unavailable")
+        if not refresh:
+            self.unrefreshed.append(payload)
+        return True
+
+    async def async_request_refresh(self):
+        self.refreshes += 1
+        self.refresh_before.append(len(self.commands))
 
     def learned_modes(self, href):
         return []
@@ -486,6 +502,69 @@ async def test_a_different_mode_is_still_written():
     await _climate(resources, coordinator).async_set_hvac_mode(HVACMode.HEAT)
 
     assert [payload for _, payload in coordinator.commands] == [("mode", "Heat")]
+
+
+async def test_turning_on_into_another_mode_writes_it_without_waiting_for_a_poll():
+    """Off -> fan_only must not run the last mode (Cool) until a poll confirms power-on."""
+    resources = _load_device(FIXTURE)
+    coordinator = _FakeCoordinator(resources)
+
+    await _climate(resources, coordinator).async_set_hvac_mode(HVACMode.FAN_ONLY)
+
+    assert [payload for _, payload in coordinator.commands] == [
+        ("power", True),
+        ("mode", "Wind"),
+    ]
+    assert coordinator.unrefreshed == [("power", True)]
+
+
+async def test_a_mode_write_refused_after_power_on_is_retried_after_a_refresh():
+    resources = _load_device(FIXTURE)
+    coordinator = _FakeCoordinator(resources)
+    coordinator.fail_next = [("mode", "Wind")]
+
+    await _climate(resources, coordinator).async_set_hvac_mode(HVACMode.FAN_ONLY)
+
+    assert [payload for _, payload in coordinator.commands] == [
+        ("power", True),
+        ("mode", "Wind"),
+        ("mode", "Wind"),
+    ]
+    assert coordinator.refreshes == 1
+    assert coordinator.refresh_before == [2]
+
+
+async def test_a_mode_write_refused_twice_after_power_on_raises():
+    resources = _load_device(FIXTURE)
+    coordinator = _FakeCoordinator(resources)
+    coordinator.fail_next = [("mode", "Wind"), ("mode", "Wind")]
+
+    with pytest.raises(HomeAssistantError):
+        await _climate(resources, coordinator).async_set_hvac_mode(HVACMode.FAN_ONLY)
+
+    assert coordinator.refreshes == 1
+
+
+async def test_a_refused_mode_write_on_a_unit_already_on_is_not_retried():
+    resources = _load_device(FIXTURE)
+    coordinator = _FakeCoordinator(resources)
+    resources["/power/vs/0"]["x.com.samsung.da.power"] = "On"
+    coordinator.fail_next = [("mode", "Heat")]
+
+    with pytest.raises(HomeAssistantError):
+        await _climate(resources, coordinator).async_set_hvac_mode(HVACMode.HEAT)
+
+    assert coordinator.refreshes == 0
+
+
+async def test_turning_on_in_the_last_mode_still_refreshes():
+    resources = _load_device(FIXTURE)
+    coordinator = _FakeCoordinator(resources)
+
+    await _climate(resources, coordinator).async_set_hvac_mode(HVACMode.COOL)
+
+    assert [payload for _, payload in coordinator.commands] == [("power", True)]
+    assert coordinator.refreshes == 1
 
 
 async def test_turning_on_in_the_last_mode_still_sets_the_temperature():
