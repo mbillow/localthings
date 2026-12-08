@@ -62,12 +62,14 @@ from .const import (
     CONF_MODEL,
     CONF_OCF_DEVICE_ID,
     CONF_PORT,
+    CONF_PUSH_INPUT_CHANGES,
     CONF_READ_MODE,
     CONF_SERIAL,
     CONF_TRANSPORT,
     DEFAULT_CAMERA_CASTING,
     DEFAULT_CLOUD_COURSES_ENABLED,
     DEFAULT_LEARN_MODES,
+    DEFAULT_PUSH_INPUT_CHANGES,
     DEVICE_SUPPORT_ISSUE_URL,
     DOMAIN,
     READ_MODE_MFL_PER_HREF,
@@ -1742,6 +1744,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # an appliance with a dozen relations at the 5 req/s default.
         sess = self._session
         self._session = None
+        self._observe.drop_partial()
         if sess is not None:
             with contextlib.suppress(Exception):
                 sess.close()
@@ -2055,6 +2058,35 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """The family's advertised hrefs that discovery doesn't read."""
         family = self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)
         return registry_for(family).unread_hrefs
+
+    def _registry_pushed_hrefs(self) -> frozenset[str]:
+        family = self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)
+        return registry_for(family).pushed_hrefs
+
+    def _family_pushed_hrefs(self) -> frozenset[str]:
+        """The family's pushed_hrefs while CONF_PUSH_INPUT_CHANGES is on; read
+        live, so an options save applies from the next poll."""
+        if not self._entry.options.get(CONF_PUSH_INPUT_CHANGES, DEFAULT_PUSH_INPUT_CHANGES):
+            return frozenset()
+        return self._registry_pushed_hrefs()
+
+    def _hold_pushed_hrefs(self) -> None:
+        """Hold the family's pushed_hrefs the device advertises on the live
+        session (ObserveManager partial mode). Blocking."""
+        sess = self._session
+        if sess is None:
+            return
+        hrefs = [h for h in sorted(self._family_pushed_hrefs()) if self.has_href(h)]
+        self._observe.enter_partial_mode(sess, hrefs)
+
+    async def async_release_pushed_hrefs(self) -> None:
+        """Deregister the held pushed_hrefs once CONF_PUSH_INPUT_CHANGES is off.
+        Checked under the session lock: a poll holding it may be subscribing."""
+        if not self._registry_pushed_hrefs():
+            return
+        async with self._session_lock:
+            if self._observe.partial_hrefs and not self._family_pushed_hrefs():
+                await self.hass.async_add_executor_job(self._observe.leave_partial_mode)
 
     def _awake_href(self) -> str | None:
         """The family's DeviceRegistry.awake_href, once an entity is bound
@@ -4003,6 +4035,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 resources = await self.hass.async_add_executor_job(self._poll_once)
                 self._standby_cycle = False
                 self._mark_device_answered()
+                # Not in a cycle ending a failed update: a push would publish
+                # before it ends, while availability still reads failed.
+                if self.last_update_success and self._family_pushed_hrefs():
+                    await self.hass.async_add_executor_job(self._hold_pushed_hrefs)
             except AuthRejected as e:
                 self._standby_cycle = False
                 await self.hass.async_add_executor_job(self._close_session)
@@ -4079,6 +4115,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         )
                         self._observe.downgrade_to_poll()
                         self._resubscribe_due = True
+                    if self.last_update_success and self._family_pushed_hrefs():
+                        await self.hass.async_add_executor_job(self._hold_pushed_hrefs)
 
         if not self._flat:
             await self._async_poll_subdevice_seeds(resources)

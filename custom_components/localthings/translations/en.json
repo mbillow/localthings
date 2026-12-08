@@ -1696,6 +1696,7 @@
         "name": "Connection mode",
         "state": {
           "observe": "Push (observe)",
+          "partial": "Partial push",
           "poll": "Polling"
         }
       },
@@ -3069,7 +3070,8 @@
           "cloud_courses": "Download cycles",
           "forget_learned_modes": "Forget remembered modes",
           "debug_write": "Debug: write to a resource",
-          "camera_casting": "Camera casting"
+          "camera_casting": "Camera casting",
+          "push_input_changes": "Instant input changes"
         }
       },
       "settings": {
@@ -3154,6 +3156,13 @@
         "description": "When you cast a camera to this TV, Home Assistant normally serves it through its own stream, which the TV buffers for about 20 seconds. Turn this on to have LocalThings run ffmpeg and serve the camera itself, which brings the delay down to a few seconds.\n\nThis adds two endpoints to Home Assistant's web server. The TV opens the stream with a random one-time link, because it can't log in. Leave it off unless you cast cameras and the delay matters: nothing else on the TV needs it. Requires ffmpeg and a Home Assistant URL the TV can reach.",
         "data": {
           "camera_casting": "Cast cameras through LocalThings (ffmpeg)"
+        }
+      },
+      "push_input_changes": {
+        "title": "Instant input changes",
+        "description": "When this is on, Home Assistant shows an input change on this TV within about a second, instead of at the next poll.\n\nThe TV sends these changes to only one listener. While this is on, that listener is Home Assistant, so the SmartThings app no longer gets input and now-playing changes for this TV. After turning this off, turn the TV off and on again so the SmartThings app gets them again.",
+        "data": {
+          "push_input_changes": "Push input changes to Home Assistant"
         }
       }
     },

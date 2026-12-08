@@ -16,6 +16,7 @@ import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from typing import Any
 
 import cbor2
 from smartthings_local.ocf.observe_refresh import ObserveRefreshTask
@@ -33,8 +34,14 @@ REFRESH_JOIN_TIMEOUT_S = 5.0
 
 MODE_OBSERVE = "observe"
 MODE_POLL = "poll"
+# The family's pushed_hrefs held on the live session; polling is unchanged.
+MODE_PARTIAL = "partial"
 
 DEFAULT_SETTLE_S = 4.0
+# Partial mode: the shortest gap between two registrations of one href again
+# after a missed push, so a field that changes unpushed cannot register it
+# every poll.
+PARTIAL_REHOLD_S = 300.0
 GRACE_PERIOD_S = 15.0
 
 _OPTIONS_FIELD = "x.com.samsung.da.options"
@@ -99,6 +106,10 @@ def _without_alarm_times(rep: dict) -> dict:
     }
 
 
+def _segments(href: str) -> list[str]:
+    return [seg for seg in href.split("/") if seg]
+
+
 def _is_alarms_href(href: str) -> bool:
     """True for /alarms/vs/<index> in any subdevice-translated shape --
     the canonical MAIN form (/alarms/vs/0), an indexed subdevice's
@@ -135,6 +146,14 @@ class ObserveManager:
         self._settle_lock = threading.Lock()
         self._cache_lock = threading.Lock()
         self.subscribed_hrefs: set[str] = set()
+        # Partial mode: the relations held on _partial_session; see
+        # enter_partial_mode.
+        self.partial_hrefs: frozenset[str] = frozenset()
+        self._partial_session: Any = None
+        # Held hrefs a read found changed without a push (another observer
+        # replaced the relation), and when each was last registered again.
+        self._partial_missed: set[str] = set()
+        self._partial_reheld_at: dict[str, float] = {}
         self._notified: set[str] = set()
         # Per subscribed href, how many sweeps in a row found it stale; see
         # log_sweep_discrepancies. Guarded by _notify_cond like fallback_hrefs.
@@ -184,7 +203,11 @@ class ObserveManager:
         """Whether this coordinator holds, or is setting up, a relation on
         `href` -- one an unsubscribe of the path would also retire."""
         with self._notify_cond:
-            return href in self.subscribed_hrefs or href in self._attempting
+            return (
+                href in self.subscribed_hrefs
+                or href in self._attempting
+                or href in self.partial_hrefs
+            )
 
     def set_on_applied(self, callback: Callable[[str, dict, str], None]) -> None:
         """Hook run after every accepted rep, on the applying thread.
@@ -285,6 +308,12 @@ class ObserveManager:
             return False
         with self._cache_lock:
             prior = self.cache.get(href) or {}
+            # Only held hrefs: every other apply skips the comparison.
+            unpushed = (
+                href in self.partial_hrefs
+                and source not in ("observe", "optimistic")
+                and bool(_rep_diff(prior, rep))
+            )
             # A stub ({"href"} only, as a /device/0 sweep sends on some
             # fridges) carries no alarm state, so it mustn't wipe the items a
             # sub-poll filled in.
@@ -303,6 +332,14 @@ class ObserveManager:
                     prior[_OPTIONS_FIELD], rep[_OPTIONS_FIELD]
                 )
             changed = self.cache.apply_rep(href, merged, source=source)
+        if unpushed:
+            with self._notify_cond:
+                if href in self.partial_hrefs:
+                    self._partial_missed.add(href)
+        elif source == "observe" and href in self.partial_hrefs:
+            # The push came after a read that found the change first.
+            with self._notify_cond:
+                self._partial_missed.discard(href)
         # Outside the cache lock -- the hook takes locks of its own and
         # never reads the cache back. `source` is passed along rather than
         # filtered here: which sources are worth acting on is the hook's
@@ -329,7 +366,9 @@ class ObserveManager:
                 else:
                     tap.dropped += 1
                 isolated = tap.isolate and not (
-                    href in self.subscribed_hrefs or href in self._attempting
+                    href in self.subscribed_hrefs
+                    or href in self._attempting
+                    or href in self.partial_hrefs
                 )
         if isolated or not isinstance(rep, dict):
             return
@@ -480,9 +519,82 @@ class ObserveManager:
         self.abandon_observe_attempt()
         return False
 
+    def enter_partial_mode(self, session, hrefs: list[str]) -> set[str]:
+        """OBSERVE `hrefs` on `session` once, outside observe mode; returns
+        the ones held. Blocking. Polling goes on unchanged; a push only lands
+        sooner. A session already tried is left as it is, refusals included,
+        except that a held href a read found changed unpushed is registered
+        again (see _rehold_missed). The relations last until drop_partial:
+        the session's close sends their deregisters."""
+        if session is self._partial_session:
+            self._rehold_missed(session)
+            return set(self.partial_hrefs)
+        if not hrefs or not getattr(session, "supports_observe", False):
+            return set()
+        self._partial_session = session
+        held: set[str] = set()
+        for href in hrefs:
+            try:
+                session.subscribe(_segments(href))
+            except Exception as e:
+                self.log.debug("subscribe %s failed: %s", href, e)
+            else:
+                held.add(href)
+        with self._notify_cond:
+            self.partial_hrefs = frozenset(held)
+            self._partial_missed.clear()
+            self._partial_reheld_at.clear()
+        if held:
+            self._set_mode(MODE_PARTIAL)
+        return held
+
+    def _rehold_missed(self, session) -> None:
+        """Register again each held href whose change a read found unpushed:
+        another observer of it (the SmartThings cloud reconnecting) replaced
+        ours. At most once per PARTIAL_REHOLD_S per href. Blocking."""
+        now = time.monotonic()
+        with self._notify_cond:
+            due = sorted(
+                href
+                for href in self._partial_missed
+                if href not in self._partial_reheld_at
+                or now - self._partial_reheld_at[href] >= PARTIAL_REHOLD_S
+            )
+            self._partial_missed.difference_update(due)
+            for href in due:
+                self._partial_reheld_at[href] = now
+        if not due:
+            return
+        self.log.debug("no push for a change on %s; observing again", ", ".join(due))
+        try:
+            session.refresh_observes([_segments(href) for href in due])
+        except Exception as e:
+            self.log.debug("observing %s again failed: %s", ", ".join(due), e)
+
+    def leave_partial_mode(self) -> None:
+        """Deregister the partial relations on their still-open session.
+        Blocking."""
+        session = self._partial_session
+        for href in sorted(self.partial_hrefs):
+            try:
+                session.unsubscribe(_segments(href))
+            except Exception as e:
+                self.log.debug("unsubscribe %s failed: %s", href, e)
+        self.drop_partial()
+
+    def drop_partial(self) -> None:
+        """Forget the partial relations; their session has closed."""
+        with self._notify_cond:
+            self.partial_hrefs = frozenset()
+        self._partial_session = None
+        if self.mode == MODE_PARTIAL:
+            self._set_mode(MODE_POLL)
+
     def _set_mode(self, mode: str) -> None:
         if mode != self.mode:
-            self.log.info("observe-mode transition: %s -> %s", self.mode, mode)
+            # Partial mode follows every TV session, so its transitions are routine.
+            level = logging.DEBUG if MODE_PARTIAL in (mode, self.mode) else logging.INFO
+            self.log.log(level, "observe-mode transition: %s -> %s", self.mode, mode)
             self.mode = mode
             self.last_mode_change_ts = time.monotonic()
             self.last_mode_change_wall = time.time()

@@ -1696,6 +1696,7 @@
         "name": "Mode de connexion",
         "state": {
           "observe": "Push (observe)",
+          "partial": "Push partiel",
           "poll": "Interrogation périodique"
         }
       },
@@ -3069,7 +3070,8 @@
           "cloud_courses": "Programmes téléchargés",
           "forget_learned_modes": "Oublier les modes mémorisés",
           "debug_write": "Débogage : écrire dans une ressource",
-          "camera_casting": "Diffusion des caméras"
+          "camera_casting": "Diffusion des caméras",
+          "push_input_changes": "Changements d'entrée instantanés"
         }
       },
       "settings": {
@@ -3154,6 +3156,13 @@
         "description": "Lorsque vous diffusez une caméra sur ce téléviseur, Home Assistant la sert normalement via son propre flux, que le téléviseur met en mémoire tampon pendant environ 20 secondes. Activez cette option pour que LocalThings lance ffmpeg et serve lui-même la caméra, ce qui ramène le délai à quelques secondes.\n\nCela ajoute deux points d'accès au serveur web de Home Assistant. Le téléviseur ouvre le flux avec un lien aléatoire à usage unique, car il ne peut pas se connecter. Laissez-la désactivée sauf si vous diffusez des caméras et que le délai compte : rien d'autre sur le téléviseur n'en a besoin. Nécessite ffmpeg et une URL Home Assistant joignable par le téléviseur.",
         "data": {
           "camera_casting": "Diffuser les caméras via LocalThings (ffmpeg)"
+        }
+      },
+      "push_input_changes": {
+        "title": "Changements d'entrée instantanés",
+        "description": "Lorsque cette option est activée, Home Assistant affiche un changement d'entrée de ce téléviseur en une seconde environ, au lieu d'attendre la prochaine interrogation.\n\nLe téléviseur n'envoie ces changements qu'à un seul destinataire. Tant que cette option est activée, ce destinataire est Home Assistant : l'application SmartThings ne reçoit plus les changements d'entrée et de lecture de ce téléviseur. Après avoir désactivé l'option, éteignez puis rallumez le téléviseur pour que l'application SmartThings les reçoive à nouveau.",
+        "data": {
+          "push_input_changes": "Envoyer les changements d'entrée à Home Assistant"
         }
       }
     },

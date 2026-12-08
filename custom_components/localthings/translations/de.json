@@ -1696,6 +1696,7 @@
         "name": "Verbindungsmodus",
         "state": {
           "observe": "Push (Beobachten)",
+          "partial": "Push (teilweise)",
           "poll": "Abfrage"
         }
       },
@@ -3069,7 +3070,8 @@
           "cloud_courses": "Download-Programme",
           "debug_write": "Debug: In eine Ressource schreiben",
           "forget_learned_modes": "Gemerkte Modi vergessen",
-          "camera_casting": "Kamera-Übertragung"
+          "camera_casting": "Kamera-Übertragung",
+          "push_input_changes": "Sofortige Eingangswechsel"
         }
       },
       "settings": {
@@ -3154,6 +3156,13 @@
         "description": "Wenn Sie eine Kamera auf diesen Fernseher übertragen, liefert Home Assistant sie normalerweise über einen eigenen Stream, den der Fernseher etwa 20 Sekunden puffert. Schalten Sie dies ein, damit LocalThings ffmpeg ausführt und die Kamera selbst liefert; die Verzögerung sinkt dann auf wenige Sekunden.\n\nDadurch erhält der Webserver von Home Assistant zwei zusätzliche Endpunkte. Der Fernseher öffnet den Stream über einen zufälligen Einmal-Link, da er sich nicht anmelden kann. Lassen Sie es aus, außer Sie übertragen Kameras und die Verzögerung stört: Nichts anderes am Fernseher benötigt es. Erfordert ffmpeg und eine Home-Assistant-URL, die der Fernseher erreicht.",
         "data": {
           "camera_casting": "Kameras über LocalThings übertragen (ffmpeg)"
+        }
+      },
+      "push_input_changes": {
+        "title": "Sofortige Eingangswechsel",
+        "description": "Ist diese Option an, zeigt Home Assistant einen Eingangswechsel an diesem Fernseher innerhalb von etwa einer Sekunde an statt erst bei der nächsten Abfrage.\n\nDer Fernseher sendet diese Änderungen nur an einen Empfänger. Solange die Option an ist, ist das Home Assistant, und die SmartThings-App erhält für diesen Fernseher keine Eingangs- und Wiedergabeänderungen mehr. Schalten Sie den Fernseher nach dem Ausschalten der Option einmal aus und wieder ein, damit die SmartThings-App sie wieder erhält.",
+        "data": {
+          "push_input_changes": "Eingangswechsel sofort an Home Assistant senden"
         }
       }
     },

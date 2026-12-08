@@ -72,6 +72,7 @@ from .const import (
     CONF_PSK_IDENTITY,
     CONF_PSK_KEY,
     CONF_PSK_PROFILE,
+    CONF_PUSH_INPUT_CHANGES,
     CONF_READ_MODE,
     CONF_SERIAL,
     CONF_TRANSPORT,
@@ -81,6 +82,7 @@ from .const import (
     DEFAULT_CLOUD_COURSES_ENABLED,
     DEFAULT_FINISH_TIME_HYSTERESIS_MINUTES,
     DEFAULT_LEARN_MODES,
+    DEFAULT_PUSH_INPUT_CHANGES,
     DOMAIN,
     DTLS_ENGINE_MFL,
     ISSUES_URL,
@@ -113,6 +115,7 @@ from .legacy_http_token import (
     CallbackPortUnavailable,
     obtain_device_token,
 )
+from .registry.by_type import registry_for
 from .registry.capabilities.laundry import cycle_options, personal_course_labels
 from .registry.subdevices import MAIN
 from .session import certificate_provider, psk_provider, uses_mfl
@@ -2334,7 +2337,32 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
             self.config_entry.data.get(CONF_DEVICE_TYPE) == "tv"
         ):
             menu.insert(1, "camera_casting")
+        family = (coord.device_type_name if coord is not None else None) or (
+            self.config_entry.data.get(CONF_DEVICE_TYPE)
+        )
+        if registry_for(family).pushed_hrefs:
+            menu.insert(1, "push_input_changes")
         return self.async_show_menu(step_id="init", menu_options=menu)
+
+    async def async_step_push_input_changes(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """CONF_PUSH_INPUT_CHANGES: see its comment, and docs/samsung-tv.md."""
+        if user_input is not None:
+            return self.async_create_entry(data={**self.config_entry.options, **user_input})
+        return self.async_show_form(
+            step_id="push_input_changes",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        CONF_PUSH_INPUT_CHANGES,
+                        default=self.config_entry.options.get(
+                            CONF_PUSH_INPUT_CHANGES, DEFAULT_PUSH_INPUT_CHANGES
+                        ),
+                    ): bool,
+                }
+            ),
+        )
 
     async def async_step_camera_casting(
         self, user_input: dict[str, Any] | None = None
