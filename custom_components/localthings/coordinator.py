@@ -49,6 +49,7 @@ from .const import (
     CONF_DEVICE_KEY,
     CONF_DEVICE_TYPE,
     CONF_DISABLED_SUBDEVICES,
+    CONF_EPHEMERAL_SOURCE_PORT,
     CONF_HOST,
     CONF_KNOWN_APPS,
     CONF_LEARN_MODES,
@@ -1567,6 +1568,13 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     def _open_session(self, port: int) -> None:
         host = self._entry.data[CONF_HOST]
+        # Only an entry setup showed to need it skips the fixed source port
+        # (config_flow._probe_psk); the fixed port stays the default (#504).
+        local_port = (
+            None
+            if self._entry.data.get(CONF_EPHEMERAL_SOURCE_PORT)
+            else _local_source_port(host, self._other_hosts)
+        )
 
         # Which credential this entry uses is decided from the entry
         # (transport.create_transport, session.py), not here -- adding a
@@ -1575,7 +1583,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         sess = create_transport(
             {**self._entry.data, CONF_PORT: port},
             on_notification=self._observe.on_notification,
-            local_port=_local_source_port(host, self._other_hosts),
+            local_port=local_port,
         )
         self._connecting = sess
         try:

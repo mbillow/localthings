@@ -25,6 +25,7 @@ from custom_components.localthings.const import (
     CONF_CA_CERT_PEM,
     CONF_CA_KEY_PEM,
     CONF_DEVICE_KEY,
+    CONF_EPHEMERAL_SOURCE_PORT,
     CONF_HOST,
     CONF_LEAF_CERT_PEM,
     CONF_LEAF_KEY_PEM,
@@ -68,6 +69,7 @@ class PskAppliance:
         self.port = port
         self.cert_pem = cert_pem
         self.auth = auth
+        self.local_port = kwargs.get("local_port")
         PskAppliance.opened.append(self)
 
     def connect(self):
@@ -80,7 +82,10 @@ class PskAppliance:
                 "DTLS handshake error: [('SSL routines', '', 'tlsv1 alert unknown psk identity')]"
             )
 
-    def read(self, path, timeout=15.0):
+    def pace(self):
+        pass
+
+    def read(self, path, timeout=15.0, query=()):
         if list(path) == ["oic", "d"]:
             return 0x45, ({"di": self.device_id} if self.device_id else {})
         if list(path) == ["device", "0"]:
@@ -447,7 +452,7 @@ class FlatPskAppliance(PskAppliance):
         "/sec/networkaudio/switch/binary": {"value": True},
     }
 
-    def read(self, path, timeout=15.0):
+    def read(self, path, timeout=15.0, query=()):
         href = "/" + "/".join(path)
         if href == "/oic/d":
             return 0x45, {"di": self.device_id, "rt": ["oic.wk.d", "oic.d.networkaudio"]}
@@ -457,7 +462,7 @@ class FlatPskAppliance(PskAppliance):
             return 0x45, dict(self._RESOURCES[href])
         if href == "/device/0":
             return 0x84, None
-        return super().read(path, timeout)
+        return super().read(path, timeout, query=query)
 
 
 async def test_a_board_without_device0_is_stored_per_href(
@@ -521,3 +526,113 @@ async def test_every_psk_screen_links_the_tracking_issue(
     assert menu["description_placeholders"]["issue_url"] == PSK_TRACKING_ISSUE_URL
     form = await _choose(hass, menu, "psk_peer")
     assert form["description_placeholders"]["issue_url"] == PSK_TRACKING_ISSUE_URL
+
+
+async def test_links_only_psk_appliance_sets_per_href_without_ephemeral_port(
+    hass: HomeAssistant, monkeypatch, appliance
+) -> None:
+    """A Family Hub that answers /device/0 with oic.if.ll links but times out
+    on batch oic.if.b finishes setup in per-href mode without latching an
+    ephemeral source port."""
+
+    class _LinksOnlyPskAppliance(FlatPskAppliance):
+        def read(self, path, timeout=15.0, query=()):
+            if list(path) == ["device", "0"]:
+                if tuple(query) == ("if=oic.if.ll",):
+                    return 0x45, {"links": [{"href": "/sec/networkaudio/switch/binary"}]}
+                raise TimeoutError("batch /device/0 timed out")
+            return super().read(path, timeout, query=query)
+
+    monkeypatch.setattr(config_flow, "DtlsTransport", _LinksOnlyPskAppliance)
+    _hint(monkeypatch, CredentialHint(sct=1, owner_uuid=OWNER_UUID))
+    result = await _choose(hass, await _refused(hass), "psk_owner")
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_PSK_IDENTITY: OWNER_UUID, CONF_PSK_KEY: KEY}
+    )
+
+    assert result["type"] == FlowResultType.CREATE_ENTRY, result.get("errors")
+    assert result["data"][CONF_READ_MODE] == READ_MODE_PER_HREF
+    assert CONF_EPHEMERAL_SOURCE_PORT not in result["data"]
+
+
+class _FixedTimeoutPskAppliance(PskAppliance):
+    """A PSK board that drops handshakes from the fixed source port."""
+
+    def connect(self):
+        if self.auth is not None and self.local_port is not None:
+            raise TimeoutError("fixed source port handshake timed out")
+        super().connect()
+
+
+async def test_psk_probe_falls_back_to_ephemeral_port_and_persists_flag(
+    hass: HomeAssistant, monkeypatch, appliance
+) -> None:
+    """When fixed source port handshake times out, _probe_psk retries on an
+    ephemeral port and persists CONF_EPHEMERAL_SOURCE_PORT in entry.data."""
+    monkeypatch.setattr(config_flow, "_diagnostic_alert", lambda *a, **k: _SilentDiagnostic())
+    monkeypatch.setattr(config_flow, "DtlsTransport", _FixedTimeoutPskAppliance)
+    _hint(monkeypatch, CredentialHint(sct=1, owner_uuid=OWNER_UUID))
+    result = await _choose(hass, await _refused(hass), "psk_owner")
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_PSK_IDENTITY: OWNER_UUID, CONF_PSK_KEY: KEY}
+    )
+
+    assert result["type"] == FlowResultType.CREATE_ENTRY, result.get("errors")
+    assert result["data"][CONF_EPHEMERAL_SOURCE_PORT] is True
+    psk_ports = [s.local_port for s in PskAppliance.opened if s.auth is not None]
+    assert len(psk_ports) >= 2
+    assert all(isinstance(p, int) for p in psk_ports[:-1])
+    assert psk_ports[-1] is None
+
+
+async def test_psk_wrong_key_does_not_fall_back_to_ephemeral_port(
+    hass: HomeAssistant, monkeypatch, appliance
+) -> None:
+    """A rejected PSK raises InvalidAuth, not HandshakeTimeout, so it must
+    never retry with an ephemeral source port."""
+    _hint(monkeypatch, CredentialHint(sct=1))
+    result = await _choose(hass, await _refused(hass), "psk_owner")
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_PSK_IDENTITY: OWNER_UUID, CONF_PSK_KEY: "ff" * 16}
+    )
+
+    assert result["type"] == FlowResultType.FORM
+    assert result["errors"] == {"base": "psk_rejected"}
+    psk_ports = [s.local_port for s in PskAppliance.opened if s.auth is not None]
+    assert len(psk_ports) == 1
+    assert isinstance(psk_ports[0], int)
+
+
+@pytest.mark.parametrize(
+    ("before", "host", "transport", "expected"),
+    [
+        # Fixed port times out on new host -> flag added.
+        ({}, MOCK_HOST, _FixedTimeoutPskAppliance, True),
+        # Same host skips fixed-port probe (local_port=None) -> existing flag preserved.
+        ({CONF_EPHEMERAL_SOURCE_PORT: True}, "10.0.0.9", PskAppliance, True),
+        # Different host where fixed port succeeds -> flag removed.
+        ({CONF_EPHEMERAL_SOURCE_PORT: True}, MOCK_HOST, PskAppliance, None),
+    ],
+)
+async def test_reconfigure_updates_and_preserves_ephemeral_source_port(
+    hass: HomeAssistant, monkeypatch, appliance, before, host, transport, expected
+) -> None:
+    """Reconfigure on a new host sets CONF_EPHEMERAL_SOURCE_PORT when fixed
+    port times out and drops it when fixed port succeeds; reconfiguring on
+    the same host preserves the existing flag."""
+    scan = HostProbe(host, [PORT], [PORT], advertised=(PORT,))
+    monkeypatch.setattr(config_flow.probing, "look", lambda _h: scan)
+    monkeypatch.setattr(config_flow, "_diagnostic_alert", lambda *a, **k: _SilentDiagnostic())
+    monkeypatch.setattr(config_flow, "DtlsTransport", transport)
+
+    entry = _psk_entry(**before)
+    entry.add_to_hass(hass)
+    with patch.object(hass.config_entries, "async_schedule_reload"):
+        result = await entry.start_reconfigure_flow(hass)
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_HOST: host}
+        )
+
+    assert result["type"] == FlowResultType.ABORT, result.get("errors")
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.data.get(CONF_EPHEMERAL_SOURCE_PORT) is expected
