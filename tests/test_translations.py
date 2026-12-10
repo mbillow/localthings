@@ -333,6 +333,15 @@ def test_confirmed_washer_table_02_wf21t6500kv_course_names():
             assert states[new_code] == states[anchor_code], (language, new_code, anchor_code)
 
 
+def test_confirmed_dryer_table_03_bedding_code():
+    """Issue #587 and a second physical dryer confirm 16 is Bedding."""
+    english = _load("en")["entity"]["select"]["dryer_cycle_table_03"]["state"]
+    assert english["16"] == "Bedding"
+    for language in _languages():
+        states = _load(language)["entity"]["select"]["dryer_cycle_table_03"]["state"]
+        assert states["16"] == states["05"] == states["1b"], language
+
+
 def test_confirmed_dryer_table_03_dv19t8745bv_course_names():
     """Issue #376: DV19T8745BV (DA_WM_TP1_21_COMMON) reported Korean labels
     for 18 previously-untranslated Table_03 codes -- none conflict with an
