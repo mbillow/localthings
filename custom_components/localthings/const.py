@@ -32,6 +32,24 @@ TRANSPORT_LEGACY_HTTP = "legacy_http"
 # each href /oic/res advertises is read on its own (registry/flat.py).
 CONF_READ_MODE = "read_mode"
 READ_MODE_PER_HREF = "per_href"
+# READ_MODE_MFL_PER_HREF: the board's /device/0 can't arrive under a
+# max_fragment_length, so it's read per href like a flat board. Unlike a flat
+# board, /oic/res isn't its complete list, so the hrefs come from several
+# sources (registry/mfl.py).
+READ_MODE_MFL_PER_HREF = "mfl_per_href"
+
+# The DTLS engine a certificate entry's handshake runs on (#504). Absent: the
+# pyOpenSSL `CertificateAuth`. DTLS_ENGINE_MFL: `FragmentingCertificateAuth`
+# offering max_fragment_length, for boards whose own handshake flight won't
+# fit one frame and that leave Wi-Fi when they have to send it.
+CONF_DTLS_ENGINE = "dtls_engine"
+DTLS_ENGINE_MFL = "mfl1024"
+MFL_FRAGMENT_LENGTH = 1024
+# The setup and reconfigure checkbox that forces DTLS_ENGINE_MFL.
+CONF_USE_MFL = "use_max_fragment_length"
+# The hrefs a READ_MODE_MFL_PER_HREF board answered at setup, one source of
+# its href list among several (registry/mfl.py).
+CONF_MFL_HREFS = "mfl_hrefs"
 
 # The legacy 8888 bridge needs one credential the CoAP path does not: a
 # device token, which only the appliance can issue (see

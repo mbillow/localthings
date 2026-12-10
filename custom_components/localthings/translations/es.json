@@ -5,20 +5,24 @@
         "title": "Añadir electrodoméstico Samsung",
         "description": "Introduce la dirección IP de tu electrodoméstico Samsung. LocalThings lo configura automáticamente con un certificado autofirmado; la mayoría de los electrodomésticos no necesitan nada más.",
         "data": {
-          "host": "Dirección IP"
+          "host": "Dirección IP",
+          "use_max_fragment_length": "Usar max_fragment_length"
         },
         "data_description": {
-          "host": "Dirección IP local de tu electrodoméstico Samsung (p. ej. 192.168.1.50)."
+          "host": "Dirección IP local de tu electrodoméstico Samsung (p. ej. 192.168.1.50).",
+          "use_max_fragment_length": "Para electrodomésticos que se desconectan del Wi-Fi durante la configuración. La configuración ya lo intenta sola si el handshake agota el tiempo; márcalo para usarlo desde el principio."
         }
       },
       "user_reuse": {
         "title": "Añadir electrodoméstico Samsung",
         "description": "Introduce la dirección IP de tu electrodoméstico Samsung. Se reutilizarán las credenciales CA de un electrodoméstico LocalThings existente.",
         "data": {
-          "host": "Dirección IP"
+          "host": "Dirección IP",
+          "use_max_fragment_length": "Usar max_fragment_length"
         },
         "data_description": {
-          "host": "Dirección IP local de tu electrodoméstico Samsung (p. ej. 192.168.1.50)."
+          "host": "Dirección IP local de tu electrodoméstico Samsung (p. ej. 192.168.1.50).",
+          "use_max_fragment_length": "Para electrodomésticos que se desconectan del Wi-Fi durante la configuración. La configuración ya lo intenta sola si el handshake agota el tiempo; márcalo para usarlo desde el principio."
         }
       },
       "credential": {
@@ -96,10 +100,12 @@
         "title": "Cambiar la dirección del electrodoméstico",
         "description": "Introduce la dirección IP actual del electrodoméstico. Todo lo demás se mantiene igual: sus entidades, su historial y sus automatizaciones se conservan.",
         "data": {
-          "host": "Dirección IP"
+          "host": "Dirección IP",
+          "use_max_fragment_length": "Usar max_fragment_length"
         },
         "data_description": {
-          "host": "Dirección IP local de tu electrodoméstico Samsung (p. ej. 192.168.1.50)."
+          "host": "Dirección IP local de tu electrodoméstico Samsung (p. ej. 192.168.1.50).",
+          "use_max_fragment_length": "Marcado: usarlo siempre. Sin marcar: primero un handshake normal y max_fragment_length solo si agota el tiempo."
         }
       },
       "confirm_unknown_type": {

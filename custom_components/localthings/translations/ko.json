@@ -2816,20 +2816,24 @@
         "title": "삼성 가전제품 추가",
         "description": "삼성 가전제품의 IP 주소를 입력하세요. LocalThings가 자체 서명 인증서로 자동으로 설정하며, 대부분의 가전제품은 그 외에 아무것도 필요하지 않습니다.",
         "data": {
-          "host": "IP 주소"
+          "host": "IP 주소",
+          "use_max_fragment_length": "max_fragment_length 사용"
         },
         "data_description": {
-          "host": "삼성 가전제품의 로컬 IP 주소입니다(예: 192.168.1.50)."
+          "host": "삼성 가전제품의 로컬 IP 주소입니다(예: 192.168.1.50).",
+          "use_max_fragment_length": "설정 중 Wi-Fi 연결이 끊기는 가전용입니다. 핸드셰이크 시간이 초과되면 설정이 자동으로 시도합니다. 처음부터 사용하려면 선택하세요."
         }
       },
       "user_reuse": {
         "title": "삼성 가전제품 추가",
         "description": "삼성 가전제품의 IP 주소를 입력하세요. 기존 LocalThings 가전제품의 CA 인증 정보를 다시 사용합니다.",
         "data": {
-          "host": "IP 주소"
+          "host": "IP 주소",
+          "use_max_fragment_length": "max_fragment_length 사용"
         },
         "data_description": {
-          "host": "삼성 가전제품의 로컬 IP 주소입니다(예: 192.168.1.50)."
+          "host": "삼성 가전제품의 로컬 IP 주소입니다(예: 192.168.1.50).",
+          "use_max_fragment_length": "설정 중 Wi-Fi 연결이 끊기는 가전용입니다. 핸드셰이크 시간이 초과되면 설정이 자동으로 시도합니다. 처음부터 사용하려면 선택하세요."
         }
       },
       "credential": {
@@ -2907,10 +2911,12 @@
         "title": "가전제품 주소 변경",
         "description": "가전제품의 현재 IP 주소를 입력하세요. 이 기기의 나머지 설정은 그대로 유지되며 엔티티, 기록, 자동화도 보존됩니다.",
         "data": {
-          "host": "IP 주소"
+          "host": "IP 주소",
+          "use_max_fragment_length": "max_fragment_length 사용"
         },
         "data_description": {
-          "host": "삼성 가전제품의 로컬 IP 주소입니다(예: 192.168.1.50)."
+          "host": "삼성 가전제품의 로컬 IP 주소입니다(예: 192.168.1.50).",
+          "use_max_fragment_length": "선택: 항상 사용합니다. 선택 해제: 먼저 일반 핸드셰이크를 시도하고 시간이 초과될 때만 max_fragment_length를 사용합니다."
         }
       },
       "confirm_unknown_type": {

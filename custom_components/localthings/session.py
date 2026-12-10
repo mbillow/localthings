@@ -25,7 +25,14 @@ from uuid import UUID
 
 from smartthings_local.protocol import auth as protocol_auth
 
-from .const import AUTH_CERTIFICATE, CONF_HOST, CONF_PORT
+from .const import (
+    AUTH_CERTIFICATE,
+    CONF_DTLS_ENGINE,
+    CONF_HOST,
+    CONF_PORT,
+    DTLS_ENGINE_MFL,
+    MFL_FRAGMENT_LENGTH,
+)
 from .credentials import (
     InvalidCredentialConfig,
     authentication_carrier,
@@ -35,10 +42,20 @@ from .credentials import (
 
 
 def certificate_provider(
-    certificate_pem: str, private_key_pem: str
+    certificate_pem: str, private_key_pem: str, *, mfl: bool = False
 ) -> protocol_auth.CertificateAuth:
-    """The in-memory certificate provider the existing entries use."""
+    """The in-memory certificate provider: pyOpenSSL's, or with `mfl` the
+    library's own engine offering max_fragment_length (#504)."""
+    if mfl:
+        return protocol_auth.FragmentingCertificateAuth.from_memory(
+            certificate_pem, private_key_pem, max_fragment_length=MFL_FRAGMENT_LENGTH
+        )
     return protocol_auth.CertificateAuth.from_memory(certificate_pem, private_key_pem)
+
+
+def uses_mfl(data: Mapping[str, Any]) -> bool:
+    """Whether this entry's handshake offers max_fragment_length."""
+    return data.get(CONF_DTLS_ENGINE) == DTLS_ENGINE_MFL
 
 
 def psk_provider(identity: str, key: str) -> protocol_auth.PskAuth:
@@ -70,7 +87,7 @@ def authentication_provider_from_entry(
     handshake that looks like a rejected credential.
     """
     if authentication_carrier(data) == AUTH_CERTIFICATE:
-        return certificate_provider(*certificate_credentials(data))
+        return certificate_provider(*certificate_credentials(data), mfl=uses_mfl(data))
     return psk_provider(*psk_credentials(data))
 
 

@@ -2816,20 +2816,24 @@
         "title": "Samsung-Gerät hinzufügen",
         "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. LocalThings richtet es automatisch mit einem selbstsignierten Zertifikat ein – die meisten Geräte benötigen nichts weiter.",
         "data": {
-          "host": "IP-Adresse"
+          "host": "IP-Adresse",
+          "use_max_fragment_length": "max_fragment_length verwenden"
         },
         "data_description": {
-          "host": "Lokale IP-Adresse Ihres Samsung-Geräts (z. B. 192.168.1.50)."
+          "host": "Lokale IP-Adresse Ihres Samsung-Geräts (z. B. 192.168.1.50).",
+          "use_max_fragment_length": "Für Geräte, die sich bei der Einrichtung vom WLAN trennen. Die Einrichtung versucht es nach einem abgelaufenen Handshake ohnehin selbst; anhaken, um es von Anfang an zu verwenden."
         }
       },
       "user_reuse": {
         "title": "Samsung-Gerät hinzufügen",
         "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. Die CA-Zugangsdaten eines bereits vorhandenen LocalThings-Geräts werden wiederverwendet.",
         "data": {
-          "host": "IP-Adresse"
+          "host": "IP-Adresse",
+          "use_max_fragment_length": "max_fragment_length verwenden"
         },
         "data_description": {
-          "host": "Lokale IP-Adresse Ihres Samsung-Geräts (z. B. 192.168.1.50)."
+          "host": "Lokale IP-Adresse Ihres Samsung-Geräts (z. B. 192.168.1.50).",
+          "use_max_fragment_length": "Für Geräte, die sich bei der Einrichtung vom WLAN trennen. Die Einrichtung versucht es nach einem abgelaufenen Handshake ohnehin selbst; anhaken, um es von Anfang an zu verwenden."
         }
       },
       "credential": {
@@ -2907,10 +2911,12 @@
         "title": "Geräteadresse ändern",
         "description": "Geben Sie die aktuelle IP-Adresse des Geräts ein. Alles andere bleibt unverändert — Entitäten, Verlauf und Automationen bleiben erhalten.",
         "data": {
-          "host": "IP-Adresse"
+          "host": "IP-Adresse",
+          "use_max_fragment_length": "max_fragment_length verwenden"
         },
         "data_description": {
-          "host": "Lokale IP-Adresse Ihres Samsung-Geräts (z. B. 192.168.1.50)."
+          "host": "Lokale IP-Adresse Ihres Samsung-Geräts (z. B. 192.168.1.50).",
+          "use_max_fragment_length": "Angehakt: immer verwenden. Nicht angehakt: zuerst ein normaler Handshake, max_fragment_length nur, wenn dieser abläuft."
         }
       },
       "confirm_unknown_type": {

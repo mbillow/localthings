@@ -1,0 +1,522 @@
+"""Certificate entries on max_fragment_length (#504).
+
+Covers choosing the engine, the setup fallback that stores it, reading
+/device/0 first and the per-href fallback when it can't fit, and the
+backoff for hrefs whose reply never arrives.
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import Any, cast
+
+import pytest
+from homeassistant.core import HomeAssistant
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+from smartthings_local.errors import FragmentLimitTimeoutError
+from smartthings_local.protocol.auth import CertificateAuth, FragmentingCertificateAuth
+
+from custom_components.localthings import config_flow
+from custom_components.localthings.const import (
+    CONF_DTLS_ENGINE,
+    CONF_LEAF_CERT_PEM,
+    CONF_LEAF_KEY_PEM,
+    CONF_MFL_HREFS,
+    CONF_READ_MODE,
+    DOMAIN,
+    DTLS_ENGINE_MFL,
+    READ_MODE_MFL_PER_HREF,
+)
+from custom_components.localthings.coordinator import DeviceSilent, LocalThingsCoordinator
+from custom_components.localthings.probing import HostProbe
+from custom_components.localthings.registry.by_type import registry_for
+from custom_components.localthings.registry.mfl import (
+    SOURCE_OIC_RES,
+    SOURCE_REGISTRY,
+    SOURCE_REMEMBERED,
+    SOURCE_RT_QUERY,
+    HrefBackoff,
+    candidate_hrefs,
+    iter_reconnecting,
+    registry_rts,
+)
+from custom_components.localthings.session import authentication_provider_from_entry
+from custom_components.localthings.transport import DtlsTransport
+
+from .conftest import ENTRY_DATA, MOCK_DEVICE_KEY, MOCK_HOST
+
+_LOG = logging.getLogger(__name__)
+_WASHER = registry_for("washer")
+
+
+@pytest.fixture(scope="module")
+def leaf() -> tuple[str, str]:
+    return config_flow._mint_self_signed("ab0b0ac4-aae9-4958-a04d-8ec36fe1b2f9")
+
+
+# -- engine selection ---------------------------------------------------------
+
+
+def test_an_mfl_entry_gets_the_fragmenting_engine(leaf) -> None:
+    data = {**ENTRY_DATA, CONF_LEAF_CERT_PEM: leaf[0], CONF_LEAF_KEY_PEM: leaf[1]}
+
+    assert type(authentication_provider_from_entry(data)) is CertificateAuth
+    provider = authentication_provider_from_entry({**data, CONF_DTLS_ENGINE: DTLS_ENGINE_MFL})
+    assert isinstance(provider, FragmentingCertificateAuth)
+
+
+# -- backoff ------------------------------------------------------------------
+
+
+def test_backoff_doubles_to_an_hour_and_an_answer_clears_it() -> None:
+    now = [0.0]
+    backoff = HrefBackoff(clock=lambda: now[0])
+
+    backoff.failed("/course/vs/0")
+    assert backoff.blocked("/course/vs/0")
+    now[0] = 59.0
+    assert backoff.blocked("/course/vs/0")
+    now[0] = 61.0
+    assert not backoff.blocked("/course/vs/0")
+
+    backoff.failed("/course/vs/0")
+    assert backoff.snapshot() == {"/course/vs/0": 120}
+    for _ in range(10):
+        backoff.failed("/course/vs/0")
+    assert backoff.snapshot() == {"/course/vs/0": 3600}
+
+    backoff.answered("/course/vs/0")
+    assert not backoff.blocked("/course/vs/0")
+    assert backoff.snapshot() == {}
+
+
+# -- where a per-href read's hrefs come from ----------------------------------
+
+
+class _Board:
+    """A transport whose /device/0 never fits, and whose `too_big` hrefs take
+    the session with them, as fredrikbae measured on TP1X boards (#504)."""
+
+    def __init__(self, resources, *, links=None, rt_answers=None, too_big=()):
+        self.resources = resources
+        self.links = links
+        self.rt_answers = rt_answers or {}
+        self.too_big = set(too_big)
+        self.reads: list[str] = []
+        self.connects = 0
+        self.fragment_limit_hit = False
+        self.last_fragment_limit_href: str | None = None
+        self.negotiated_fragment_length = 1024
+
+    def connect(self):
+        self.connects += 1
+        self.fragment_limit_hit = False
+
+    def close(self):
+        pass
+
+    def pace(self):
+        pass
+
+    def read(self, path, timeout=None, query=()):
+        href = "/" + "/".join(path)
+        self.reads.append(href + (f"?{query[0]}" if query else ""))
+        if self.fragment_limit_hit:
+            raise TimeoutError("session lost")
+        if href == "/oic/res":
+            if query:
+                answer = self.rt_answers.get(query[0])
+                return (0x45, answer) if answer else (0x84, None)
+            if self.links is None:
+                self._lose(href)
+            return 0x45, self.links
+        if href == "/device/0" or href in self.too_big:
+            self._lose(href)
+        if href == "/oic/p":
+            return 0x45, {"mnmn": "Samsung Electronics"}
+        if href == "/oic/d":
+            return 0x45, {"rt": ["oic.wk.d", "oic.d.washer"], "di": MOCK_DEVICE_KEY}
+        rep = self.resources.get(href)
+        return (0x45, rep) if rep is not None else (0x84, None)
+
+    def _lose(self, href):
+        self.fragment_limit_hit = True
+        self.last_fragment_limit_href = href
+        raise FragmentLimitTimeoutError(1024)
+
+
+def test_a_full_oic_res_comes_first_and_the_registry_fills_in() -> None:
+    board = _Board({}, links=[{"href": "/unknown/vs/0"}, {"href": "/oic/sec/doxm"}])
+
+    sources = candidate_hrefs(
+        board,
+        links=board.links,
+        registry=_WASHER,
+        remembered=["/remembered/vs/0", "/unknown/vs/0"],
+        logger=_LOG,
+    )
+
+    assert sources["/unknown/vs/0"] == SOURCE_OIC_RES
+    assert sources["/remembered/vs/0"] == SOURCE_REMEMBERED
+    assert "/oic/sec/doxm" not in sources
+    registry_hrefs = {h for h, s in sources.items() if s == SOURCE_REGISTRY}
+    assert registry_hrefs and registry_hrefs <= set(_WASHER.capabilities)
+    # A full /oic/res is the whole list it has; filtered queries add nothing.
+    assert not any("?" in read for read in board.reads)
+
+
+def test_without_oic_res_filtered_queries_still_find_unknown_hrefs() -> None:
+    rts = registry_rts(_WASHER)
+    assert rts
+    board = _Board({}, rt_answers={f"rt={rts[0]}": [{"href": "/not/in/registry/vs/0"}]})
+
+    sources = candidate_hrefs(board, links=[], registry=_WASHER, logger=_LOG)
+
+    assert sources["/not/in/registry/vs/0"] == SOURCE_RT_QUERY
+    assert sum(1 for read in board.reads if "?rt=" in read) == len(rts)
+
+
+def test_a_reply_that_doesnt_fit_costs_a_session_not_the_list() -> None:
+    board = _Board({"/a/vs/0": {"v": 1}, "/c/vs/0": {"v": 3}}, too_big=["/b/vs/0"])
+
+    out = dict(
+        iter_reconnecting(
+            board, ["/a/vs/0", "/b/vs/0", "/c/vs/0"], timeout=1.0, budget=30.0, logger=_LOG
+        )
+    )
+
+    assert out == {"/a/vs/0": {"v": 1}, "/c/vs/0": {"v": 3}}
+    assert board.connects == 1
+    assert board.reads == ["/a/vs/0", "/b/vs/0", "/c/vs/0"]
+
+
+# -- setup --------------------------------------------------------------------
+
+
+def test_setup_reads_device0_first_and_keeps_the_batch_when_it_fits() -> None:
+    batch = [{"href": "/power/vs/0", "rep": {"x.com.samsung.da.power": "On"}}]
+
+    class _Fits(_Board):
+        def read(self, path, timeout=None, query=()):
+            if list(path) == ["device", "0"]:
+                self.reads.append("/device/0")
+                return 0x45, batch
+            return super().read(path, timeout, query)
+
+    board = _Fits({}, links=[])
+    info = config_flow._read_device(board, MOCK_HOST, 49154, mfl=True)
+
+    assert info["read_mode"] is None
+    assert info["dtls_engine"] == DTLS_ENGINE_MFL
+    assert info["mfl_hrefs"] is None
+    assert board.reads.count("/device/0") == 1
+    assert not any("?rt=" in read for read in board.reads)
+
+
+def test_setup_falls_back_to_per_href_when_device0_doesnt_fit() -> None:
+    board = _Board(
+        {
+            "/power/vs/0": {"x.com.samsung.da.power": "On"},
+            "/information/vs/0": {"x.com.samsung.da.modelNum": "DA_WM_TP2_20_COMMON|1|2"},
+        },
+        links=[{"href": "/power/vs/0"}, {"href": "/information/vs/0"}],
+        too_big=["/course/vs/0"],
+    )
+
+    info = config_flow._read_device(board, MOCK_HOST, 49154, mfl=True)
+
+    assert info["read_mode"] == READ_MODE_MFL_PER_HREF
+    assert info["dtls_engine"] == DTLS_ENGINE_MFL
+    assert info["negotiated_fragment_length"] == 1024
+    assert "/power/vs/0" in info["mfl_hrefs"]
+    # One new session after /device/0, one after the oversized course list.
+    assert board.connects == 2
+
+
+def _scan() -> HostProbe:
+    return HostProbe(MOCK_HOST, [49154], [49154], None)
+
+
+@pytest.fixture
+def handshakes(monkeypatch):
+    """`_handshake_and_read` answers per `mfl`: an exception, or info."""
+    calls: list[bool] = []
+    outcomes: dict[bool, Any] = {}
+
+    def fake(host, scan, cert_pem, key_pem, local_port=None, *, psk=None, mfl=False):
+        calls.append(mfl)
+        outcome = outcomes[mfl]
+        if isinstance(outcome, Exception):
+            raise outcome
+        return {"port": 49154, "dtls_engine": DTLS_ENGINE_MFL if mfl else None}
+
+    monkeypatch.setattr(config_flow.probing, "look", lambda host: _scan())
+    monkeypatch.setattr(config_flow, "_handshake_and_read", fake)
+    monkeypatch.setattr(config_flow, "MFL_FALLBACK_SETTLE_S", 0.0)
+    return calls, outcomes
+
+
+def _probe(**kwargs) -> dict:
+    return config_flow._probe_and_validate(MOCK_HOST, existing_leaf=("CERT", "KEY"), **kwargs)
+
+
+def test_a_plain_handshake_that_works_never_tries_mfl(handshakes) -> None:
+    calls, outcomes = handshakes
+    outcomes[False] = None
+
+    assert _probe()["dtls_engine"] is None
+    assert calls == [False]
+
+
+def test_mfl_is_stored_only_when_it_succeeds_after_a_plain_timeout(handshakes) -> None:
+    calls, outcomes = handshakes
+    outcomes[False] = config_flow.HandshakeTimeout("plain timed out")
+    outcomes[True] = None
+
+    assert _probe()["dtls_engine"] == DTLS_ENGINE_MFL
+    assert calls == [False, True]
+
+
+def test_both_timing_out_reports_the_plain_timeout(handshakes) -> None:
+    calls, outcomes = handshakes
+    plain = config_flow.HandshakeTimeout("plain timed out")
+    outcomes[False] = plain
+    outcomes[True] = config_flow.HandshakeTimeout("mfl timed out")
+
+    with pytest.raises(config_flow.HandshakeTimeout) as err:
+        _probe()
+    assert err.value is plain
+    assert calls == [False, True]
+
+
+def test_the_checkbox_goes_straight_to_mfl(handshakes) -> None:
+    calls, outcomes = handshakes
+    outcomes[True] = config_flow.HandshakeTimeout("mfl timed out")
+
+    with pytest.raises(config_flow.HandshakeTimeout):
+        _probe(mfl=True)
+    assert calls == [True]
+
+
+def test_entry_fields_for_an_mfl_probe() -> None:
+    assert config_flow._mfl_fields({"dtls_engine": None, "mfl_hrefs": None}) == {}
+    assert config_flow._mfl_fields({"dtls_engine": DTLS_ENGINE_MFL, "mfl_hrefs": ["/a"]}) == {
+        CONF_DTLS_ENGINE: DTLS_ENGINE_MFL,
+        CONF_MFL_HREFS: ["/a"],
+    }
+
+
+# -- transport ----------------------------------------------------------------
+
+
+class _LibrarySession:
+    negotiated_fragment_length = 1024
+
+    def __init__(self, too_big=("/course/vs/0",)):
+        self.too_big = set(too_big)
+        self.gets: list[str] = []
+
+    def get(self, path, query=(), timeout=10.0, **caps):
+        href = "/" + "/".join(path)
+        self.gets.append(href)
+        if href in self.too_big:
+            raise FragmentLimitTimeoutError(1024)
+        return 0x45, b"\xa0"
+
+
+def test_the_transport_backs_off_an_href_that_didnt_fit() -> None:
+    backoff = HrefBackoff()
+    transport = DtlsTransport(MOCK_HOST, 49154, auth=cast(Any, object()), href_backoff=backoff)
+    session = _LibrarySession()
+    transport._session = cast(Any, session)
+
+    assert transport.read(["power", "vs", "0"], timeout=1.0) == (0x45, {})
+    with pytest.raises(FragmentLimitTimeoutError):
+        transport.read(["course", "vs", "0"], timeout=1.0)
+    assert transport.fragment_limit_hit
+    assert transport.last_fragment_limit_href == "/course/vs/0"
+    assert backoff.blocked("/course/vs/0")
+    # The session is gone: nothing more is asked of it.
+    with pytest.raises(TimeoutError):
+        transport.read(["power", "vs", "0"], timeout=1.0)
+    assert session.gets == ["/power/vs/0", "/course/vs/0"]
+
+    # On the next session the backed-off href answers 4.04 without being asked.
+    transport.fragment_limit_hit = False
+    assert transport.read(["course", "vs", "0"], timeout=1.0) == (0x84, None)
+    assert session.gets == ["/power/vs/0", "/course/vs/0"]
+
+
+def test_a_collection_is_never_backed_off() -> None:
+    backoff = HrefBackoff()
+    transport = DtlsTransport(MOCK_HOST, 49154, auth=cast(Any, object()), href_backoff=backoff)
+    session = _LibrarySession(too_big=["/device/0"])
+    transport._session = cast(Any, session)
+
+    with pytest.raises(FragmentLimitTimeoutError):
+        transport.read(["device", "0"], timeout=1.0)
+    assert not backoff.blocked("/device/0")
+
+
+# -- coordinator --------------------------------------------------------------
+
+
+def _mfl_entry(hass: HomeAssistant, **data) -> MockConfigEntry:
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={**ENTRY_DATA, CONF_DTLS_ENGINE: DTLS_ENGINE_MFL, **data},
+        unique_id=f"localthings_{MOCK_DEVICE_KEY}",
+        version=4,
+    )
+    entry.add_to_hass(hass)
+    return entry
+
+
+def test_an_mfl_per_href_board_reads_like_an_appliance(hass: HomeAssistant) -> None:
+    entry = _mfl_entry(hass, **{CONF_READ_MODE: READ_MODE_MFL_PER_HREF})
+    coordinator = LocalThingsCoordinator(hass, entry)
+
+    assert coordinator._flat and coordinator._mfl_reads
+    assert not coordinator._av_flat
+    assert coordinator._href_backoff is not None
+
+
+def test_discovery_reads_every_source_and_retries_after_one_doesnt_fit(
+    hass: HomeAssistant,
+) -> None:
+    entry = _mfl_entry(
+        hass,
+        **{CONF_READ_MODE: READ_MODE_MFL_PER_HREF, CONF_MFL_HREFS: ["/remembered/vs/0"]},
+    )
+    coordinator = LocalThingsCoordinator(hass, entry)
+    coordinator._read_mode_checked = True
+    board = _Board(
+        {"/remembered/vs/0": {"v": 1}, "/power/vs/0": {"x.com.samsung.da.power": "On"}},
+        links=[{"href": "/power/vs/0"}],
+        too_big=["/course/vs/0"],
+    )
+    coordinator._session = cast(Any, board)
+    coordinator._last_oic_res = [{"href": "/power/vs/0"}]
+    coordinator.device_type_name = "washer"
+
+    # Discovering from part of a list would register part of the appliance.
+    with pytest.raises(DeviceSilent):
+        coordinator._read_mfl_candidates(board)
+    assert coordinator._mfl_sources["/remembered/vs/0"] == SOURCE_REMEMBERED
+
+    board.too_big.clear()
+    board.fragment_limit_hit = False
+    results = coordinator._read_mfl_candidates(board)
+    # Mostly 4.04s from the registry, and no "half of them answered" rule.
+    assert results == {
+        "/remembered/vs/0": {"v": 1},
+        "/power/vs/0": {"x.com.samsung.da.power": "On"},
+    }
+    diag = coordinator.fragment_length_diagnostics()
+    assert diag["engine"] == DTLS_ENGINE_MFL
+    assert diag["href_sources"][SOURCE_OIC_RES] == 1
+
+
+def test_device0_that_keeps_not_fitting_moves_the_entry_per_href(
+    hass: HomeAssistant, monkeypatch
+) -> None:
+    entry = _mfl_entry(hass)
+    coordinator = LocalThingsCoordinator(hass, entry)
+    monkeypatch.setattr(coordinator, "_connect_session", lambda: None)
+
+    for attempt in range(coordinator._MFL_SWITCH_AFTER):
+        coordinator._session = cast(Any, _Board({}, links=[]))
+        with pytest.raises(FragmentLimitTimeoutError):
+            coordinator._poll_once()
+        assert coordinator._session is None
+        assert coordinator._flat is (attempt == coordinator._MFL_SWITCH_AFTER - 1)
+
+    assert coordinator._mfl_reads and coordinator._read_mode_checked
+
+
+async def test_the_switch_is_stored_and_undone_by_a_batch(hass: HomeAssistant) -> None:
+    entry = _mfl_entry(hass, **{CONF_MFL_HREFS: ["/a/vs/0"]})
+    coordinator = LocalThingsCoordinator(hass, entry)
+
+    coordinator._flat = coordinator._mfl_reads = True
+    coordinator._persist_read_mode()
+    assert entry.data[CONF_READ_MODE] == READ_MODE_MFL_PER_HREF
+
+    # _device0_answers proved the Collection fits after all.
+    coordinator._flat = coordinator._mfl_reads = False
+    coordinator._persist_read_mode()
+    assert CONF_READ_MODE not in entry.data
+    assert CONF_MFL_HREFS not in entry.data
+    assert entry.data[CONF_DTLS_ENGINE] == DTLS_ENGINE_MFL
+
+
+# -- the flow -----------------------------------------------------------------
+
+
+async def test_the_setup_checkbox_reaches_the_probe_and_the_entry(hass: HomeAssistant) -> None:
+    from unittest.mock import patch
+
+    from homeassistant.data_entry_flow import FlowResultType
+
+    from custom_components.localthings.const import CONF_HOST, CONF_USE_MFL
+
+    from .conftest import _probe_result
+
+    result = {
+        **_probe_result(recognized=True),
+        "dtls_engine": DTLS_ENGINE_MFL,
+        "read_mode": READ_MODE_MFL_PER_HREF,
+        "mfl_hrefs": ["/power/vs/0"],
+    }
+    with patch.object(config_flow, "_probe_and_validate", return_value=result) as probe:
+        flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+        flow = await hass.config_entries.flow.async_configure(
+            flow["flow_id"], {CONF_HOST: MOCK_HOST, CONF_USE_MFL: True}
+        )
+
+    assert flow["type"] is FlowResultType.CREATE_ENTRY
+    assert probe.call_args.args[-1] is True
+    data = flow["result"].data
+    assert data[CONF_DTLS_ENGINE] == DTLS_ENGINE_MFL
+    assert data[CONF_READ_MODE] == READ_MODE_MFL_PER_HREF
+    assert data[CONF_MFL_HREFS] == ["/power/vs/0"]
+
+
+async def test_unticking_in_reconfigure_goes_back_to_a_plain_handshake(
+    hass: HomeAssistant,
+) -> None:
+    from unittest.mock import patch
+
+    from homeassistant.data_entry_flow import FlowResultType
+
+    from custom_components.localthings.const import CONF_HOST, CONF_USE_MFL
+
+    from .conftest import _probe_result
+
+    entry = _mfl_entry(
+        hass, **{CONF_READ_MODE: READ_MODE_MFL_PER_HREF, CONF_MFL_HREFS: ["/power/vs/0"]}
+    )
+    with (
+        patch.object(
+            config_flow, "_probe_and_validate", return_value=_probe_result(recognized=True)
+        ) as probe,
+        patch.object(hass.config_entries, "async_schedule_reload"),
+    ):
+        flow = await entry.start_reconfigure_flow(hass)
+        schema = flow["data_schema"]
+        assert schema is not None
+        suggested = {
+            str(key): key.description["suggested_value"]
+            for key in schema.schema
+            if key.description and "suggested_value" in key.description
+        }
+        assert suggested[CONF_USE_MFL] is True
+        flow = await hass.config_entries.flow.async_configure(
+            flow["flow_id"], {CONF_HOST: MOCK_HOST, CONF_USE_MFL: False}
+        )
+
+    assert flow["type"] is FlowResultType.ABORT
+    assert flow["reason"] == "reconfigure_successful"
+    assert probe.call_args.args[-1] is False
+    for key in (CONF_DTLS_ENGINE, CONF_READ_MODE, CONF_MFL_HREFS):
+        assert key not in entry.data

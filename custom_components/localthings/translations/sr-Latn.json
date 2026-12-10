@@ -2816,20 +2816,24 @@
         "title": "Dodajte Samsung uređaj",
         "description": "Unesite IP adresu vašeg Samsung uređaja. LocalThings ga automatski podešava pomoću samopotpisanog sertifikata — većini uređaja ništa drugo nije potrebno.",
         "data": {
-          "host": "IP adresa"
+          "host": "IP adresa",
+          "use_max_fragment_length": "Koristi max_fragment_length"
         },
         "data_description": {
-          "host": "Lokalna IP adresa vašeg Samsung uređaja (npr. 192.168.1.50)."
+          "host": "Lokalna IP adresa vašeg Samsung uređaja (npr. 192.168.1.50).",
+          "use_max_fragment_length": "Za uređaje koji se tokom podešavanja isključe sa Wi-Fi mreže. Podešavanje to već samo pokušava kada handshake istekne; označite da biste ga koristili od početka."
         }
       },
       "user_reuse": {
         "title": "Dodajte Samsung uređaj",
         "description": "Unesite IP adresu vašeg Samsung uređaja. Akreditivi sertifikacionog tela (CA) sa postojećeg LocalThings uređaja će biti ponovo iskorišćeni.",
         "data": {
-          "host": "IP adresa"
+          "host": "IP adresa",
+          "use_max_fragment_length": "Koristi max_fragment_length"
         },
         "data_description": {
-          "host": "Lokalna IP adresa vašeg Samsung uređaja (npr. 192.168.1.50)."
+          "host": "Lokalna IP adresa vašeg Samsung uređaja (npr. 192.168.1.50).",
+          "use_max_fragment_length": "Za uređaje koji se tokom podešavanja isključe sa Wi-Fi mreže. Podešavanje to već samo pokušava kada handshake istekne; označite da biste ga koristili od početka."
         }
       },
       "credential": {
@@ -2907,10 +2911,12 @@
         "title": "Promenite adresu uređaja",
         "description": "Unesite trenutnu IP adresu uređaja. Sve ostalo u vezi sa ovim uređajem ostaje nepromenjeno — njegovi entiteti, istorija i automatizacije se zadržavaju.",
         "data": {
-          "host": "IP adresa"
+          "host": "IP adresa",
+          "use_max_fragment_length": "Koristi max_fragment_length"
         },
         "data_description": {
-          "host": "Lokalna IP adresa vašeg Samsung uređaja (npr. 192.168.1.50)."
+          "host": "Lokalna IP adresa vašeg Samsung uređaja (npr. 192.168.1.50).",
+          "use_max_fragment_length": "Označeno: uvek koristi. Neoznačeno: prvo običan handshake, a max_fragment_length samo ako istekne."
         }
       },
       "confirm_unknown_type": {

@@ -2816,20 +2816,24 @@
         "title": "Pridať spotrebič Samsung",
         "description": "Zadajte IP adresu svojho spotrebiča Samsung. LocalThings ho automaticky nastaví pomocou certifikátu s vlastným podpisom – väčšina spotrebičov nepotrebuje nič ďalšie.",
         "data": {
-          "host": "IP adresa"
+          "host": "IP adresa",
+          "use_max_fragment_length": "Použiť max_fragment_length"
         },
         "data_description": {
-          "host": "Lokálna IP adresa vášho spotrebiča Samsung (napr. 192.168.1.50)."
+          "host": "Lokálna IP adresa vášho spotrebiča Samsung (napr. 192.168.1.50).",
+          "use_max_fragment_length": "Pre spotrebiče, ktoré sa počas nastavenia odpoja od Wi-Fi. Nastavenie to skúsi samo, keď handshake vyprší; zaškrtnite na použitie hneď od začiatku."
         }
       },
       "user_reuse": {
         "title": "Pridať spotrebič Samsung",
         "description": "Zadajte IP adresu svojho spotrebiča Samsung. Použijú sa prihlasovacie údaje CA z existujúceho spotrebiča v LocalThings.",
         "data": {
-          "host": "IP adresa"
+          "host": "IP adresa",
+          "use_max_fragment_length": "Použiť max_fragment_length"
         },
         "data_description": {
-          "host": "Lokálna IP adresa vášho spotrebiča Samsung (napr. 192.168.1.50)."
+          "host": "Lokálna IP adresa vášho spotrebiča Samsung (napr. 192.168.1.50).",
+          "use_max_fragment_length": "Pre spotrebiče, ktoré sa počas nastavenia odpoja od Wi-Fi. Nastavenie to skúsi samo, keď handshake vyprší; zaškrtnite na použitie hneď od začiatku."
         }
       },
       "credential": {
@@ -2907,10 +2911,12 @@
         "title": "Zmeniť adresu spotrebiča",
         "description": "Zadajte aktuálnu IP adresu spotrebiča. Všetko ostatné zostane zachované – jeho entity, história aj automatizácie.",
         "data": {
-          "host": "IP adresa"
+          "host": "IP adresa",
+          "use_max_fragment_length": "Použiť max_fragment_length"
         },
         "data_description": {
-          "host": "Lokálna IP adresa vášho spotrebiča Samsung (napr. 192.168.1.50)."
+          "host": "Lokálna IP adresa vášho spotrebiča Samsung (napr. 192.168.1.50).",
+          "use_max_fragment_length": "Zaškrtnuté: použiť vždy. Nezaškrtnuté: najprv bežný handshake a max_fragment_length len vtedy, keď vyprší."
         }
       },
       "confirm_unknown_type": {

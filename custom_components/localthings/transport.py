@@ -16,10 +16,11 @@ import ipaddress
 import time
 import zlib
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 from uuid import UUID
 
 import cbor2
+from smartthings_local.errors import FragmentLimitTimeoutError
 from smartthings_local.protocol.auth import AuthenticationProvider
 from smartthings_local.protocol.dtls_session import ConnectCancellation, DtlsCoapSession
 
@@ -35,6 +36,9 @@ from .const import (
     TRANSPORT_LEGACY_HTTP,
 )
 from .session import authentication_provider_from_entry, entry_endpoint
+
+if TYPE_CHECKING:
+    from .registry.mfl import HrefBackoff
 
 # Ports for a host whose last octet another entry's host shares (#918): above
 # every last-octet port, up to the top of the range.
@@ -219,10 +223,14 @@ class DtlsTransport:
         auth: AuthenticationProvider | None = None,
         on_notification: Callable[[str, bytes], None] | None = None,
         local_port: int | None = None,
+        href_backoff: HrefBackoff | None = None,
     ) -> None:
         """`auth` is what an entry's session uses (session.py picks it);
         `cert_pem`/`key_pem` are the config flow's probe, which has no entry
-        yet. One or the other, as the library itself requires."""
+        yet. One or the other, as the library itself requires.
+
+        `href_backoff` is the coordinator's, for an entry on a fragment
+        length: an href in it answers 4.04 here without being asked."""
         self._host = host
         self._port = port
         self._cert_pem = cert_pem
@@ -235,6 +243,12 @@ class DtlsTransport:
         # /device/<n> paths that answered links and then a batch: asked for
         # the batch straight away from then on, one GET instead of two.
         self._batch_paths: set[tuple[str, ...]] = set()
+        self._href_backoff = href_backoff
+        # Set when a reply didn't fit the negotiated fragment length. The
+        # session is dead after that on the boards measured (#504), so later
+        # reads fail at once instead of each waiting out its timeout.
+        self.fragment_limit_hit = False
+        self.last_fragment_limit_href: str | None = None
 
     @property
     def host(self) -> str:
@@ -258,6 +272,12 @@ class DtlsTransport:
         session.connect(cancel=self._connect_cancel)
         session.start_reader()
         self._session = session
+        self.fragment_limit_hit = False
+
+    @property
+    def negotiated_fragment_length(self) -> int | None:
+        """The fragment length in force on this session, or None."""
+        return self._session.negotiated_fragment_length if self._session is not None else None
 
     def cancel_connect(self) -> None:
         """End a handshake in progress at once; it raises SessionClosedError.
@@ -289,6 +309,45 @@ class DtlsTransport:
         """`max_payload_bytes` and `max_blocks` lift the library's Block2
         caps for this one read; only a user-run large read sets them."""
         session = self._live()
+        href = "/" + "/".join(path_segs)
+        if self.fragment_limit_hit:
+            raise TimeoutError("session lost to a reply over the fragment length")
+        # A Collection is left to the coordinator, which moves the entry to
+        # per-href reads when it keeps not fitting.
+        backoff = (
+            self._href_backoff if not query and not _is_device_collection(list(path_segs)) else None
+        )
+        if backoff is not None and backoff.blocked(href):
+            return 0x84, None
+        try:
+            code, body = self._read(
+                session,
+                path_segs,
+                timeout,
+                query,
+                max_payload_bytes=max_payload_bytes,
+                max_blocks=max_blocks,
+            )
+        except FragmentLimitTimeoutError:
+            self.fragment_limit_hit = True
+            self.last_fragment_limit_href = href
+            if backoff is not None:
+                backoff.failed(href)
+            raise
+        if backoff is not None and _is_success(code):
+            backoff.answered(href)
+        return code, body
+
+    def _read(
+        self,
+        session: DtlsCoapSession,
+        path_segs: Sequence[str],
+        timeout: float,
+        query: Sequence[str],
+        *,
+        max_payload_bytes: int | None,
+        max_blocks: int | None,
+    ) -> tuple[int, Any]:
         path = list(path_segs)
         # LCD_R18 collections (#597) and the R18_BIXBY wall unit's
         # UUID-prefixed collection return links unless asked for the batch.
@@ -347,6 +406,7 @@ def create_transport(
     *,
     on_notification: Callable[[str, bytes], None] | None = None,
     local_port: int | None = None,
+    href_backoff: HrefBackoff | None = None,
 ) -> Transport:
     """The transport an entry's appliance speaks.
 
@@ -373,4 +433,5 @@ def create_transport(
         auth=authentication_provider_from_entry(data),
         on_notification=on_notification,
         local_port=local_port,
+        href_backoff=href_backoff,
     )

@@ -36,7 +36,7 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
-from smartthings_local.errors import PeerInitiatedHandshakeError
+from smartthings_local.errors import FragmentLimitTimeoutError, PeerInitiatedHandshakeError
 from smartthings_local.protocol.auth import AuthenticationProvider, PskAuth
 
 from . import cloudcourse, probing
@@ -55,6 +55,7 @@ from .const import (
     CONF_DEVICE_TOKEN,
     CONF_DEVICE_TYPE,
     CONF_DISABLED_SUBDEVICES,
+    CONF_DTLS_ENGINE,
     CONF_FINISH_TIME_HYSTERESIS_MINUTES,
     CONF_HOST,
     CONF_LEAF_CERT_PEM,
@@ -63,6 +64,7 @@ from .const import (
     CONF_LEGACY_FAMILY,
     CONF_MAC,
     CONF_MANUFACTURER,
+    CONF_MFL_HREFS,
     CONF_MODEL,
     CONF_OCF_DEVICE_ID,
     CONF_PORT,
@@ -72,17 +74,20 @@ from .const import (
     CONF_READ_MODE,
     CONF_SERIAL,
     CONF_TRANSPORT,
+    CONF_USE_MFL,
     DEFAULT_CAMERA_CASTING,
     DEFAULT_CLOUD_COURSES_ENABLED,
     DEFAULT_FINISH_TIME_HYSTERESIS_MINUTES,
     DEFAULT_LEARN_MODES,
     DOMAIN,
+    DTLS_ENGINE_MFL,
     LEGACY_HTTP_PORT,
     PROBE_GET_TIMEOUT_S,
     PROBE_PORT_RANGE,
     PSK_PROFILE_OWNER,
     PSK_PROFILE_PEER,
     PSK_TRACKING_ISSUE_URL,
+    READ_MODE_MFL_PER_HREF,
     READ_MODE_PER_HREF,
     SERVICE_WRITE_RESOURCE,
     TRANSPORT_LEGACY_HTTP,
@@ -108,7 +113,7 @@ from .legacy_http_token import (
 )
 from .registry.capabilities.laundry import cycle_options, personal_course_labels
 from .registry.subdevices import MAIN
-from .session import psk_provider
+from .session import certificate_provider, psk_provider, uses_mfl
 from .transport import AuthRejected, DtlsTransport, earlier_hosts, local_source_port
 
 _TEXT = TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT))
@@ -739,7 +744,39 @@ def _mint_self_signed_credentials() -> tuple[str, str]:
     return _mint_for_current_uuid(_mint_self_signed)
 
 
-def _read_device(transport, host: str, port: int) -> dict:
+def _reconnect(transport) -> None:
+    transport.close()
+    transport.connect()
+
+
+def _read_mfl_per_href(transport, identity) -> dict[str, dict]:
+    """A fragment-length board's resources when its /device/0 can't arrive.
+    Blocking. See registry/mfl.py for where the hrefs come from."""
+    from .registry.by_type import for_device_by_oic_type
+    from .registry.flat import FLAT_TIMEOUT_S
+    from .registry.mfl import MFL_ENUMERATION_BUDGET_S, candidate_hrefs, iter_reconnecting
+
+    sources = candidate_hrefs(
+        transport,
+        links=identity.raw.get("/oic/res"),
+        registry=for_device_by_oic_type(identity.device_types),
+        logger=_LOGGER,
+    )
+    if transport.fragment_limit_hit:
+        _reconnect(transport)
+    _LOGGER.debug("reading %d hrefs one at a time under the fragment length", len(sources))
+    return dict(
+        iter_reconnecting(
+            transport,
+            list(sources),
+            timeout=FLAT_TIMEOUT_S,
+            budget=MFL_ENUMERATION_BUDGET_S,
+            logger=_LOGGER,
+        )
+    )
+
+
+def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
     """Resolve this device's identity over an already-connected session.
 
     /oic/d before /device/0, deliberately: the device's own OCF device-type
@@ -769,9 +806,26 @@ def _read_device(transport, host: str, port: int) -> dict:
 
     identity = read_identity(transport, None)
 
-    code, body = transport.read(["device", "0"], timeout=PROBE_GET_TIMEOUT_S)
+    mfl_per_href = False
+    if mfl:
+        # Small blocks first: the library asks for them under a fragment
+        # length, and the batch is the only list of every href a board has.
+        if transport.fragment_limit_hit:
+            _reconnect(transport)
+        try:
+            code, body = transport.read(["device", "0"], timeout=3 * PROBE_GET_TIMEOUT_S)
+        except FragmentLimitTimeoutError:
+            _LOGGER.debug("%s:%d /device/0 didn't fit the fragment length", host, port)
+            _reconnect(transport)
+            code, body = None, None
+            mfl_per_href = True
+    else:
+        code, body = transport.read(["device", "0"], timeout=PROBE_GET_TIMEOUT_S)
     per_href = code == 0x84
-    if per_href:
+    if mfl_per_href:
+        resources = _read_mfl_per_href(transport, identity)
+        usable = bool(resources)
+    elif per_href:
         # No /device/0 Collection: read /oic/res's hrefs as the coordinator
         # will poll them (registry/flat.py). A batch board stored this way
         # while booting is moved back by the coordinator's /device/0 check.
@@ -794,6 +848,10 @@ def _read_device(transport, host: str, port: int) -> dict:
         # Authenticated fine, so this isn't a connectivity or credentials
         # problem -- whatever is on this port just isn't an appliance whose
         # resources we understand.
+        if code is None:
+            raise UnexpectedResponse(
+                f"{host}:{port} answered no resource read one at a time under the fragment length"
+            )
         raise UnexpectedResponse(
             f"{host}:{port} answered /device/0 with {code >> 5}.{code & 0x1F:02d} ({code:#04x})"
         )
@@ -828,7 +886,14 @@ def _read_device(transport, host: str, port: int) -> dict:
         # bridge still keys its course table and model settings by it (#168).
         "description": info.get("x.com.samsung.da.description", ""),
         # Stored as CONF_READ_MODE; None keeps the /device/0 Collection.
-        "read_mode": READ_MODE_PER_HREF if per_href else None,
+        "read_mode": (
+            READ_MODE_MFL_PER_HREF if mfl_per_href else READ_MODE_PER_HREF if per_href else None
+        ),
+        "mfl_hrefs": sorted(resources) if mfl_per_href else None,
+        "dtls_engine": DTLS_ENGINE_MFL if mfl else None,
+        "negotiated_fragment_length": (
+            getattr(transport, "negotiated_fragment_length", None) if mfl else None
+        ),
     }
 
 
@@ -905,6 +970,7 @@ def _connect_and_read(
     local_port: int | None,
     *,
     auth: AuthenticationProvider | None = None,
+    mfl: bool = False,
 ) -> dict:
     transport = None
     try:
@@ -916,7 +982,7 @@ def _connect_and_read(
             )
         )
         transport.connect()
-        return _read_device(transport, host, port)
+        return _read_device(transport, host, port, mfl=mfl)
     finally:
         if transport is not None:
             with contextlib.suppress(Exception):
@@ -931,6 +997,7 @@ def _handshake_and_read(
     local_port: int | None = None,
     *,
     psk: PskAuth | None = None,
+    mfl: bool = False,
 ) -> dict:
     """Handshake each candidate in turn, returning the first device that answers.
 
@@ -938,7 +1005,8 @@ def _handshake_and_read(
     from (transport.local_source_port), or None for an ephemeral one -- see
     LocalThingsConfigFlow._setup_source_port for when each applies.
 
-    `psk`, when given, is offered instead of the certificate.
+    `psk`, when given, is offered instead of the certificate. `mfl` runs the
+    certificate on the engine that offers max_fragment_length (#504).
 
     A failure carries the appliance's plaintext port as `plaintext_port`,
     so the credential step reads that stack's doxm and not another's (#540).
@@ -948,12 +1016,17 @@ def _handshake_and_read(
     if local_port is not None and scan.candidates and not _source_port_bindable(host, local_port):
         _LOGGER.debug("source port %d unavailable; using an ephemeral one", local_port)
         local_port = None
+    auth: AuthenticationProvider | None = psk
+    if mfl and psk is None and cert_pem and key_pem:
+        auth = certificate_provider(cert_pem, key_pem, mfl=True)
     failures: list[tuple[int, Exception]] = []
     for port in scan.candidates:
         retried = False
         while True:
             try:
-                return _connect_and_read(host, port, cert_pem, key_pem, local_port, auth=psk)
+                return _connect_and_read(
+                    host, port, cert_pem, key_pem, local_port, auth=auth, mfl=auth is not psk
+                )
             except CannotConnect as err:
                 # The device answered, just not with something we can use --
                 # trying the remaining ports can't improve on that.
@@ -973,7 +1046,7 @@ def _handshake_and_read(
                 failures.append((port, exc))
                 _LOGGER.debug("port %d failed: %s", port, exc)
                 break
-    alerts = _diagnose_failures(host, scan, failures, cert_pem, key_pem, auth=psk)
+    alerts = _diagnose_failures(host, scan, failures, cert_pem, key_pem, auth=auth)
     raise _stack_failure(
         host, scan, _classify_handshake_failure(host, scan, failures, alerts, psk=psk is not None)
     )
@@ -994,6 +1067,7 @@ def _probe_and_validate(
     ca_key_pem: str = "",
     existing_leaf: tuple[str, str] | None = None,
     local_port: int | None = None,
+    mfl: bool = False,
 ) -> dict:
     """Find the device's port, authenticate to it, and resolve its identity.
 
@@ -1017,6 +1091,10 @@ def _probe_and_validate(
     Raises CertRejected when a freshly minted leaf is refused: only new
     credentials from the caller (the AC14K_M fallback step) can change that,
     so the retry is worthwhile solely for a reused leaf.
+
+    `mfl` offers max_fragment_length from the start. Without it, a plain
+    handshake that times out on a confirmed port is tried once more with it
+    (_mfl_fallback), and only that success marks the entry for it.
     """
     scan = probing.look(host)
     if scan.legacy_http and not scan.candidates:
@@ -1037,17 +1115,63 @@ def _probe_and_validate(
         cert_pem, key_pem = _mint_preferred(ca_cert_pem, ca_key_pem)
 
     try:
-        info = _handshake_and_read(host, scan, cert_pem, key_pem, local_port)
-    except CertRejected:
-        # The only failure a fresh certificate can fix, and only worth a
-        # second pass when the certificate wasn't freshly minted already.
-        if existing_leaf is None:
+        try:
+            info = _handshake_and_read(host, scan, cert_pem, key_pem, local_port, mfl=mfl)
+        except CertRejected:
+            # The only failure a fresh certificate can fix, and only worth a
+            # second pass when the certificate wasn't freshly minted already.
+            if existing_leaf is None:
+                raise
+            _LOGGER.debug("Reused leaf rejected by %s; re-minting and retrying", host)
+            cert_pem, key_pem = _mint_preferred(ca_cert_pem, ca_key_pem)
+            info = _handshake_and_read(host, scan, cert_pem, key_pem, local_port, mfl=mfl)
+    except HandshakeTimeout as exc:
+        if mfl:
             raise
-        _LOGGER.debug("Reused leaf rejected by %s; re-minting and retrying", host)
-        cert_pem, key_pem = _mint_preferred(ca_cert_pem, ca_key_pem)
-        info = _handshake_and_read(host, scan, cert_pem, key_pem, local_port)
+        info = _mfl_fallback(host, scan, cert_pem, key_pem, local_port, exc)
 
     return {**info, "leaf_cert_pem": cert_pem, "leaf_key_pem": key_pem}
+
+
+# The boards that need max_fragment_length leave Wi-Fi for several seconds
+# when a plain handshake fails, and are back after about ten (#504).
+MFL_FALLBACK_SETTLE_S = 15.0
+
+
+def _mfl_fallback(
+    host: str,
+    scan: probing.HostProbe,
+    cert_pem: str,
+    key_pem: str,
+    local_port: int | None,
+    timeout: HandshakeTimeout,
+) -> dict:
+    """One handshake offering max_fragment_length after a plain one timed out.
+
+    Its success is the evidence an entry is stored on the fragmenting engine
+    for, never the timeout alone: a washer that has just switched its Wi-Fi
+    off times out the same way. If it fails too, the plain timeout is what's
+    reported, as the more ordinary explanation.
+    """
+    _LOGGER.debug(
+        "%s: retrying in %.0f s offering max_fragment_length", host, MFL_FALLBACK_SETTLE_S
+    )
+    time.sleep(MFL_FALLBACK_SETTLE_S)
+    try:
+        return _handshake_and_read(host, scan, cert_pem, key_pem, local_port, mfl=True)
+    except CannotConnect as err:
+        _LOGGER.debug("%s: max_fragment_length handshake failed too: %s", host, err)
+        raise timeout from err
+
+
+def _mfl_fields(info: dict) -> dict[str, Any]:
+    """The entry fields a probe on the fragmenting engine adds."""
+    fields: dict[str, Any] = {}
+    if info.get("dtls_engine"):
+        fields[CONF_DTLS_ENGINE] = info["dtls_engine"]
+    if info.get("mfl_hrefs"):
+        fields[CONF_MFL_HREFS] = info["mfl_hrefs"]
+    return fields
 
 
 def _probe_psk(host: str, identity: str, key: str, local_port: int | None = None) -> dict:
@@ -1098,6 +1222,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         # refused on, for reading its doxm (#540).
         self._plaintext_port: int | None = None
         self._credential_hint = probing.CredentialHint()
+        self._use_mfl = False
 
     def _setup_source_port(
         self, host: str, entry: config_entries.ConfigEntry | None = None
@@ -1160,6 +1285,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 CONF_MANUFACTURER: info["manufacturer"],
                 CONF_DEVICE_TYPE: info["device_type_name"],
                 **({CONF_READ_MODE: info["read_mode"]} if info.get("read_mode") else {}),
+                **_mfl_fields(info),
                 **(
                     {
                         CONF_TRANSPORT: TRANSPORT_LEGACY_HTTP,
@@ -1187,6 +1313,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         if user_input is not None:
             self._host = user_input[CONF_HOST].strip()
+            self._use_mfl = bool(user_input.get(CONF_USE_MFL, self._use_mfl))
             existing_leaf = None
             if has_creds:
                 # Reuse an existing entry's credentials. Prefer one that has
@@ -1222,6 +1349,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     self._ca_key_pem,
                     existing_leaf,
                     self._setup_source_port(self._host),
+                    self._use_mfl,
                 )
             except LegacyHttpFamily:
                 # The washer authenticates nothing about the certificate (a
@@ -1274,7 +1402,9 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         # Both the first device and every later one now ask only for the host:
         # the first tries self-signed, later ones reuse the stored leaf. The
         # step_id still distinguishes them so their form text can differ.
-        schema = vol.Schema({vol.Required(CONF_HOST): _TEXT})
+        schema = vol.Schema(
+            {vol.Required(CONF_HOST): _TEXT, vol.Optional(CONF_USE_MFL, default=False): bool}
+        )
         step_id = "user_reuse" if has_creds else "user"
 
         return self.async_show_form(
@@ -1363,6 +1493,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         self._ca_key_pem,
                         None,
                         self._setup_source_port(self._host),
+                        self._use_mfl,
                     )
                 except CertRejected as exc:
                     _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
@@ -1890,6 +2021,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         entry.data.get(CONF_CA_KEY_PEM, ""),
                         (leaf_cert, leaf_key) if leaf_cert and leaf_key else None,
                         self._setup_source_port(host),
+                        bool(user_input.get(CONF_USE_MFL, False)),
                     )
             except (LegacyHttpFamily, AuthRejected):
                 # An 8888 appliance where a DTLS one was, or one that refuses
@@ -1947,15 +2079,27 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                             **(
                                 {CONF_READ_MODE: info["read_mode"]} if info.get("read_mode") else {}
                             ),
+                            # Unticking the box goes back to a plain
+                            # handshake, unless that times out again.
+                            **_mfl_fields(info),
                         },
-                        drop=() if info.get("read_mode") else (CONF_READ_MODE,),
+                        drop=tuple(
+                            key
+                            for key, present in (
+                                (CONF_READ_MODE, info.get("read_mode")),
+                                (CONF_DTLS_ENGINE, info.get("dtls_engine")),
+                                (CONF_MFL_HREFS, info.get("mfl_hrefs")),
+                            )
+                            if not present
+                        ),
                     )
 
         return self.async_show_form(
             step_id="reconfigure",
             data_schema=self.add_suggested_values_to_schema(
-                vol.Schema({vol.Required(CONF_HOST): _TEXT}),
-                user_input or {CONF_HOST: entry.data.get(CONF_HOST)},
+                vol.Schema({vol.Required(CONF_HOST): _TEXT, vol.Optional(CONF_USE_MFL): bool}),
+                user_input
+                or {CONF_HOST: entry.data.get(CONF_HOST), CONF_USE_MFL: uses_mfl(entry.data)},
             ),
             errors=errors,
             description_placeholders={
