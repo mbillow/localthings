@@ -151,9 +151,6 @@
       "grease_filter_alarm": {
         "name": "Grease filter alarm"
       },
-      "front_vent_open": {
-        "name": "Front vent"
-      },
       "dual_setpoint_enabled": {
         "name": "Dual setpoint enabled"
       },
@@ -341,6 +338,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Hood fan"
       }
     },
     "light": {
@@ -355,6 +355,9 @@
       },
       "drum_light": {
         "name": "Drum light"
+      },
+      "hood_light": {
+        "name": "Hood light"
       }
     },
     "number": {
@@ -2730,6 +2733,9 @@
       },
       "ai_energy_mode": {
         "name": "AI Energy Mode"
+      },
+      "front_vent": {
+        "name": "Front vent"
       }
     },
     "time": {

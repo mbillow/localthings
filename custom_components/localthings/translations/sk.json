@@ -151,9 +151,6 @@
       "grease_filter_alarm": {
         "name": "Alarm tukového filtra"
       },
-      "front_vent_open": {
-        "name": "Predný vetrací otvor"
-      },
       "dual_setpoint_enabled": {
         "name": "Dvojitá požadovaná teplota zapnutá"
       },
@@ -341,6 +338,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilátor digestora"
       }
     },
     "light": {
@@ -355,6 +355,9 @@
       },
       "drum_light": {
         "name": "Osvetlenie bubna"
+      },
+      "hood_light": {
+        "name": "Svetlo digestora"
       }
     },
     "number": {
@@ -2730,6 +2733,9 @@
       },
       "ai_energy_mode": {
         "name": "Režim AI Energy"
+      },
+      "front_vent": {
+        "name": "Predný vetrací otvor"
       }
     },
     "time": {

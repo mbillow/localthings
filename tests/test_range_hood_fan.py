@@ -3,7 +3,7 @@
 from typing import ClassVar, cast
 
 from custom_components.localthings.coordinator import LocalThingsCoordinator
-from custom_components.localthings.fan import LocalThingsRangeHoodFan
+from custom_components.localthings.fan import LocalThingsHoodControlFan, LocalThingsRangeHoodFan
 from custom_components.localthings.registry.by_type import microwave, range_hood
 from custom_components.localthings.registry.discovery import discover
 from custom_components.localthings.registry.entities import FanDesc
@@ -236,3 +236,36 @@ def test_microwave_vent_fan_missing_supported_fan_speed_falls_back_to_settable_m
     assert entity._active_speed_codes() == ["1", "2", "3"]
     assert entity.speed_count == 3
     assert entity.supported_features & 1  # FanEntityFeature.SET_SPEED is present
+
+
+def _hood_control_fan(fan_speed, coordinator=None):
+    resources = _load_device("microwave_me80h2160raa")
+    resources["/hood/status/vs/0"] = {**resources["/hood/status/vs/0"], "fanSpeed": fan_speed}
+    bound = discover(
+        resources, microwave.REGISTRY.capabilities, microwave.REGISTRY.pattern_capabilities
+    )
+    fan_bound = next(item for item in bound if isinstance(item.desc, FanDesc))
+    coordinator = coordinator or _FakeCoordinator(resources)
+    return LocalThingsHoodControlFan(cast(LocalThingsCoordinator, coordinator), fan_bound)
+
+
+def test_hood_control_fan_maps_named_speeds_to_percentages():
+    off = _hood_control_fan("off")
+    assert off.is_on is False
+    assert off.percentage == 0
+    assert off.speed_count == 4
+    assert _hood_control_fan("low").percentage == 25
+    assert _hood_control_fan("boost").percentage == 100
+    assert _hood_control_fan("low").is_on is True
+
+
+async def test_hood_control_fan_commands():
+    resources = _load_device("microwave_me80h2160raa")
+    coordinator = _FakeCoordinator(resources)
+    entity = _hood_control_fan("off", coordinator)
+
+    await entity.async_turn_on()
+    await entity.async_set_percentage(75)
+    await entity.async_turn_off()
+    await entity.async_set_percentage(0)
+    assert [payload for _, payload in coordinator.commands] == ["low", "high", "off", "off"]

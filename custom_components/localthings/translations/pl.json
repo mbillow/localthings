@@ -151,9 +151,6 @@
       "grease_filter_alarm": {
         "name": "Alarm filtra tłuszczu"
       },
-      "front_vent_open": {
-        "name": "Przedni wylot powietrza"
-      },
       "dual_setpoint_enabled": {
         "name": "Podwójna nastawa włączona"
       },
@@ -341,6 +338,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Wentylator okapu"
       }
     },
     "light": {
@@ -355,6 +355,9 @@
       },
       "drum_light": {
         "name": "Oświetlenie bębna"
+      },
+      "hood_light": {
+        "name": "Oświetlenie okapu"
       }
     },
     "number": {
@@ -2730,6 +2733,9 @@
       },
       "ai_energy_mode": {
         "name": "Tryb energii AI"
+      },
+      "front_vent": {
+        "name": "Przedni wylot powietrza"
       }
     },
     "time": {

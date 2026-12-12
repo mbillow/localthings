@@ -151,9 +151,6 @@
       "grease_filter_alarm": {
         "name": "Vetfilteralarm"
       },
-      "front_vent_open": {
-        "name": "Voorste ventilatie"
-      },
       "dual_setpoint_enabled": {
         "name": "Dubbel setpoint ingeschakeld"
       },
@@ -341,6 +338,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilator afzuigkap"
       }
     },
     "light": {
@@ -355,6 +355,9 @@
       },
       "drum_light": {
         "name": "Trommellicht"
+      },
+      "hood_light": {
+        "name": "Verlichting afzuigkap"
       }
     },
     "number": {
@@ -2730,6 +2733,9 @@
       },
       "ai_energy_mode": {
         "name": "AI-energiemodus"
+      },
+      "front_vent": {
+        "name": "Voorste ventilatie"
       }
     },
     "time": {
