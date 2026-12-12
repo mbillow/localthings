@@ -47,11 +47,13 @@ and panel preferences in `/oven/settings/status/vs/0`.
 Every resource in this generation is read-only over the local API: issue
 #433's reporter got CoAP 4.05 (Method Not Allowed) writing all five of
 them, and the board declares them `oic.if.s` (sensor) where all 77
-writable hrefs in the fixture corpus declare `oic.if.a`. Cloud control
-still works from the SmartThings app, so what's missing is a local write
-path, not permission. Same call as common.py's KIDS_LOCK_VS_FALLBACK
-(issues #181/#183): no write_fn anywhere below, rather than controls that
-always error.
+writable hrefs in the fixture corpus declare `oic.if.a`. Same call as
+common.py's KIDS_LOCK_VS_FALLBACK (issues #181/#183): no write_fn anywhere
+below, rather than controls that always error. The board does take writes
+on unadvertised `/<name>/control/vs/0` hrefs, which answer a GET with 4.05
+where an absent href answers 4.04: the hood's is wired up in range_hood.py,
+while `/oven/control/vs/0` and `/oven/settings/control/vs/0` exist but have
+no verified write contract yet.
 """
 
 from ..capability import Capability

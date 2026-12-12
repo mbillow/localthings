@@ -9,6 +9,7 @@ from custom_components.localthings.registry.capabilities import microwave, oven,
 from custom_components.localthings.registry.discovery import discover
 from custom_components.localthings.registry.entities import (
     BinarySensorDesc,
+    FanDesc,
     LightDesc,
     NumberDesc,
     SelectDesc,
@@ -653,17 +654,23 @@ def test_me80h2160raa_fixture_resolves_and_has_no_unbound_hrefs():
     assert unbound == []
 
 
-def test_dawit_generation_is_entirely_read_only():
+def test_dawit_generation_writes_only_the_hood_control():
     """Issue #433's reporter got CoAP 4.05 (Method Not Allowed) writing
-    every one of this generation's five resources, and the board declares
-    them oic.if.s where every writable href in the corpus declares
-    oic.if.a. So none of these descriptors may carry a write_fn -- a
-    control that always errors is worse than a sensor (issues #181/#183,
-    common.KIDS_LOCK_VS_FALLBACK)."""
+    every one of this generation's status resources, so nothing writes to
+    them. The hood's fan, light and front vent write to the separate, write-only
+    /hood/control/vs/0 instead, verified on an OT80H30."""
     reg, resources = _me80h2160raa()
     bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
     writable = sorted({b.desc.key for b in bound if getattr(b.desc, "write_fn", None) is not None})
-    assert writable == []
+    assert writable == ["front_vent", "hood_fan", "hood_light"]
+    fan = _hood_entity("hood_fan", FanDesc)
+    light = _hood_entity("hood_light", LightDesc)
+    assert fan.write_fn is not None and light.write_fn is not None
+    assert fan.write_fn("low", {}, None, resources)[0] == ["hood", "control", "vs", "0"]
+    assert light.write_fn(255, {})[0] == ["hood", "control", "vs", "0"]
+    for desc in (fan, light):
+        assert desc.command_fn is not None and desc.command_fn(None) is True
+        assert desc.needs_remote_control is False
 
 
 def _status_entity(key, cls=None):
@@ -845,10 +852,15 @@ def test_hood_grease_filter_alarm_detects_any_active_alarm():
     assert desc.value_fn(None) is False
 
 
-def test_hood_front_vent_reads_raw_on_off():
-    desc = _hood_entity("front_vent_open")
+def test_hood_front_vent_switch_reads_and_writes_on_off():
+    desc = _hood_entity("front_vent", SwitchDesc)
     assert desc.value_fn("on") is True
     assert desc.value_fn("off") is False
+    assert desc.write_fn is not None
+    assert desc.write_fn("On", {}) == (["hood", "control", "vs", "0"], {"frontVent": "on"})
+    assert desc.write_fn("Off", {}) == (["hood", "control", "vs", "0"], {"frontVent": "off"})
+    assert desc.write_fn("Open", {}) is None
+    assert desc.supersedes == (("binary_sensor", "front_vent_open"),)
 
 
 # ---------------------------------------------------------------------------
@@ -996,3 +1008,54 @@ def test_an_empty_mode_list_does_not_type_from_the_mode_spec():
     }
     reg = resolve({**resources, "/mode/vs/0": mode}, device_types=("oic.wk.d", "oic.d.oven"))
     assert reg is not None and reg.name != "microwave"
+
+
+_HOOD_SPEC = {
+    "fanSpeedList": ["off", "low", "medium", "high", "boost"],
+    "lampStateList": ["off", "medium", "on"],
+}
+
+
+def test_hood_fan_writes_spec_speeds_and_off():
+    desc = _hood_entity("hood_fan")
+    resources = {"/hood/spec/vs/0": _HOOD_SPEC}
+    assert desc.write_fn("low", {}, None, resources) == (
+        ["hood", "control", "vs", "0"],
+        {"fanSpeed": "low"},
+    )
+    assert desc.write_fn("boost", {}, None, resources)[1] == {"fanSpeed": "boost"}
+    assert desc.write_fn("off", {}, None, resources)[1] == {"fanSpeed": "off"}
+    assert desc.write_fn("turbo", {}, None, resources) is None
+
+
+def test_hood_light_reads_status_levels_as_brightness():
+    desc = _hood_entity("hood_light", LightDesc)
+    assert desc.value_fn("off") == 0
+    assert desc.value_fn("medium") == 128
+    assert desc.value_fn("on") == 255
+    assert desc.value_fn(None) is None
+
+
+def test_hood_light_writes_the_control_vocabulary():
+    """Writing low/high reads back as medium/on; medium and on are ignored."""
+    desc = _hood_entity("hood_light", LightDesc)
+    assert desc.write_fn(0, {}) == (["hood", "control", "vs", "0"], {"lamp": "off"})
+    assert desc.write_fn(1, {})[1] == {"lamp": "low"}
+    assert desc.write_fn(128, {})[1] == {"lamp": "low"}
+    assert desc.write_fn(129, {})[1] == {"lamp": "high"}
+    assert desc.write_fn(255, {})[1] == {"lamp": "high"}
+    assert desc.write_fn("bright", {}) is None
+
+
+def test_hood_controls_gated_on_spec_vocabulary():
+    status = {"fanSpeed": "off", "lamp": "off"}
+    fan = _hood_entity("hood_fan")
+    light = _hood_entity("hood_light", LightDesc)
+    assert fan.exists_fn(status, {}) is False
+    assert light.exists_fn(status, {}) is False
+    with_spec = {"/hood/spec/vs/0": _HOOD_SPEC}
+    assert fan.exists_fn(status, with_spec) is True
+    assert light.exists_fn(status, with_spec) is True
+    # A lamp vocabulary other than the verified one has no known write mapping.
+    other = {"/hood/spec/vs/0": {**_HOOD_SPEC, "lampStateList": ["off", "on"]}}
+    assert light.exists_fn(status, other) is False
