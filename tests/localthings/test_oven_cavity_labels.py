@@ -163,8 +163,8 @@ async def test_offline_start_retains_device_labels_on_reconnect(hass, monkeypatc
         restored._observe.apply(href, rep, source="poll")
     restored.last_update_success = True
     await _set_divider(hass, restored, "Off" if divided else "On")
-    assert restored.device_info_for(MAIN)["name"] == main.name
-    assert restored.device_info_for(restored.subdevices[0])["name"] == lower.name
+    assert restored.device_info_for(MAIN).name == main.name
+    assert restored.device_info_for(restored.subdevices[0]).name == lower.name
     await hass.config_entries.async_unload(restored._entry.entry_id)
 
 
@@ -185,13 +185,13 @@ async def test_diagnostic_registration_keeps_main_device_label(
     main_id = _rows(hass, coordinator)["number", "oven_setpoint"].device_id
     assert main_id is not None
     main = devices.async_update_device(
-        main_id, name=f"{coordinator.device_info['name']} Main oven", name_by_user="My oven"
+        main_id, name=f"{coordinator.device_info.name} Main oven", name_by_user="My oven"
     )
     assert main is not None
     # Platforms register concurrently; diagnostics must also be safe to register last.
     registered = devices.async_get_or_create(
         config_entry_id=coordinator._entry.entry_id,
-        **sensor_class(coordinator).device_info,
+        **sensor_class(coordinator).device_info.as_dict(),
     )
     assert registered.id == main_id
     assert registered.identifiers == main.identifiers
@@ -210,11 +210,11 @@ async def test_ovens_and_ranges_with_a_lower_cavity_use_main_label(hass, fixture
         coordinator = LocalThingsCoordinator(hass, coordinator._entry)
         assert await coordinator.async_rehydrate()
         assert coordinator.last_resources == {}
-    base_name = coordinator.device_info["name"]
-    assert coordinator.device_info_for(MAIN)["name"] == f"{base_name} Main oven"
+    base_name = coordinator.device_info.name
+    assert coordinator.device_info_for(MAIN).name == f"{base_name} Main oven"
     assert len(coordinator.subdevices) == 1
     assert (
-        coordinator.device_info_for(coordinator.subdevices[0])["name"] == f"{base_name} Lower oven"
+        coordinator.device_info_for(coordinator.subdevices[0]).name == f"{base_name} Lower oven"
     )
 
 
@@ -222,10 +222,10 @@ async def test_ovens_and_ranges_with_a_lower_cavity_use_main_label(hass, fixture
 async def test_cavities_share_the_same_fallback_name(hass, name):
     coordinator = _coordinator(hass)
     await _discover(coordinator, "oven_nv75n_dual_cook")
-    coordinator.device_info["name"] = name
-    assert coordinator.device_info_for(MAIN)["name"] == "Samsung Appliance Main oven"
+    coordinator.device_info.name = name
+    assert coordinator.device_info_for(MAIN).name == "Samsung Appliance Main oven"
     assert (
-        coordinator.device_info_for(coordinator.subdevices[0])["name"]
+        coordinator.device_info_for(coordinator.subdevices[0]).name
         == "Samsung Appliance Lower oven"
     )
 
@@ -248,10 +248,10 @@ async def test_unrelated_master_devices_keep_their_names(hass, fixture):
 async def test_legacy_combo_keeps_its_master_and_cavity_labels(hass, divided):
     coordinator = await _discovered(hass, _combo_routes(divided=divided))
     assert coordinator.device_info_for(MAIN) == coordinator.device_info
-    before = {s: coordinator.device_info_for(s)["name"] for s in coordinator.subdevices}
+    before = {s: coordinator.device_info_for(s).name for s in coordinator.subdevices}
     for state in ("Off", "On", None):
         await _set_divider(hass, coordinator, state)
-        assert {s: coordinator.device_info_for(s)["name"] for s in coordinator.subdevices} == before
+        assert {s: coordinator.device_info_for(s).name for s in coordinator.subdevices} == before
 
 
 async def test_disabled_lower_does_not_affect_main_device_name(hass):

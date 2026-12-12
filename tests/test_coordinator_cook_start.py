@@ -216,7 +216,7 @@ async def test_running_start_does_not_silently_accept_held_settings(coordinator)
 def device_id(hass: HomeAssistant, coordinator: LocalThingsCoordinator) -> str:
     device = dr.async_get(hass).async_get_or_create(
         config_entry_id=coordinator._entry.entry_id,
-        identifiers=coordinator.device_info["identifiers"],
+        identifiers=coordinator.device_info.identifiers,
     )
     return device.id
 

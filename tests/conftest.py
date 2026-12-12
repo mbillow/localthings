@@ -69,7 +69,7 @@ def linked_parent(hass, info) -> tuple[str, str] | None:
     """
     from homeassistant.helpers import device_registry as dr
 
-    raw = cast("dict[str, Any]", info)
+    raw = cast("dict[str, Any]", info.as_dict())
     if (parent := raw.get("via_device")) is not None:
         return parent
     if (device_id := raw.get("via_device_id")) is None:

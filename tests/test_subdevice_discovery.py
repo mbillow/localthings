@@ -165,11 +165,11 @@ async def test_pattern_a_sub1_device_info_links_via_device_to_master(hass: HomeA
     _register_master(hass, coordinator)
     info = coordinator.device_info_for(sub1)
 
-    assert info["identifiers"] == {(DOMAIN, f"{master_serial}_1")}
+    assert info.identifiers == {(DOMAIN, f"{master_serial}_1")}
     assert linked_parent(hass, info) == (DOMAIN, master_serial)
     # The subdevice's own /information/vs/1 (real, ARTIK051_DONGLE_FAC_RAC_18K)
     # is what names/models this device, not the master's.
-    assert info["model"] == "ARTIK051_DONGLE_FAC_RAC_18K"
+    assert info.model == "ARTIK051_DONGLE_FAC_RAC_18K"
 
 
 # ---------------------------------------------------------------------------
@@ -264,11 +264,11 @@ async def test_fac_bora_2in1_subdevice_device_info(hass: HomeAssistant):
     _register_master(hass, coordinator)
     info = coordinator.device_info_for(subdevice)
 
-    assert info["identifiers"] == {(DOMAIN, f"{master_serial}_{_SUB_UUID}")}
+    assert info.identifiers == {(DOMAIN, f"{master_serial}_{_SUB_UUID}")}
     assert linked_parent(hass, info) == (DOMAIN, master_serial)
     # Confirmed live by the reporter (DESIGN-177.md section 1): the wall
     # subdevice's own identity, distinct from the master's TP2X_FAC_BORA_21K.
-    assert info["model"] == "TP2X_FAC_BORA_RAC_21K"
+    assert info.model == "TP2X_FAC_BORA_RAC_21K"
 
 
 async def test_fac_bora_2in1_unique_ids_include_subdevice_prefix(hass: HomeAssistant):
@@ -686,9 +686,9 @@ async def test_dual_cavity_oven_names_each_cavity_from_the_device(hass: HomeAssi
 
     assert [(s.kind, s.key) for s in coordinator.subdevices] == [("indexed", "1")]
     info = coordinator.device_info_for(coordinator.subdevices[0])
-    assert (info["name"] or "").endswith("Lower oven")
+    assert info.name.endswith("Lower oven")
     # The model is still recorded, just no longer doing the naming.
-    assert info["model"] == "ARTIK051_GB_WO_003"
+    assert info.model == "ARTIK051_GB_WO_003"
 
 
 async def test_a_subdevice_with_no_cavity_keeps_its_model_label(hass: HomeAssistant) -> None:
@@ -705,7 +705,7 @@ async def test_a_subdevice_with_no_cavity_keeps_its_model_label(hass: HomeAssist
     coordinator._observe.apply(sub.to_actual("/mode/vs/0"), mode, source="poll")
     coordinator._canonical_cache.clear()
 
-    assert (coordinator.device_info_for(sub)["name"] or "").endswith("Artik051 Gb Wo 003")
+    assert coordinator.device_info_for(sub).name.endswith("Artik051 Gb Wo 003")
 
 
 async def test_the_cavity_label_also_covers_the_flex_range(hass: HomeAssistant) -> None:
@@ -717,7 +717,7 @@ async def test_the_cavity_label_also_covers_the_flex_range(hass: HomeAssistant) 
     _register_master(hass, coordinator)
     await _discover(coordinator, "range_tp1x_da_ks_range_0101x")
 
-    labels = [(coordinator.device_info_for(s)["name"] or "") for s in coordinator.subdevices]
+    labels = [coordinator.device_info_for(s).name for s in coordinator.subdevices]
     assert any(label.endswith("Lower oven") for label in labels), labels
 
 

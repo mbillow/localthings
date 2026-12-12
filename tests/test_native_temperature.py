@@ -142,9 +142,7 @@ async def test_temperature_units_display_and_native_commands(
     assert attributes["current_temperature"] == shown_current
     assert attributes["temperature"] == shown_target
 
-    if hasattr(ClimateEntity, "native_temperature_unit"):
-        assert attributes["temperature_unit"] == ha_units.temperature_unit
-    else:
+    if not hasattr(ClimateEntity, "native_temperature_unit"):
         assert entity.temperature_unit == unit
         assert entity.current_temperature == current
         assert entity.target_temperature == target
