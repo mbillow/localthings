@@ -559,3 +559,84 @@ LEGACY_HOOD_MODE = Capability(
         ),
     ),
 )
+
+
+def is_artik051_hood_slot(resources):
+    """The ARTIK051 cooktop's /device/1, which holds its Bluetooth hood.
+
+    The slot repeats the cooktop's own /information/vs/0, so only the hood's
+    NK model in DeviceType tells it apart (NZ64N7757GK with NK24N9804VB)."""
+    information = resources.get("/information/vs/0") or {}
+    options = (resources.get("/mode/vs/0") or {}).get("x.com.samsung.da.options")
+    model = _option_value(options, "DeviceType") or ""
+    return information.get(
+        "x.com.samsung.da.description"
+    ) == "ARTIK051_GLOBAL_COOKTOP" and model.startswith("NK")
+
+
+def _artik051_hood_model(resources):
+    if not is_artik051_hood_slot(resources):
+        return None
+    options = (resources.get("/mode/vs/0") or {}).get("x.com.samsung.da.options")
+    return _option_value(options, "DeviceType")
+
+
+def _artik051_hood_slot(rep, resources):
+    return is_artik051_hood_slot(resources)
+
+
+# The ARTIK051 slot takes the TP6X hood's writes (power on /power/vs/0, Lamp_
+# and FanSpeed_ 1-4 on /mode/vs/0, verified on an NK24N9804VB), but never
+# reads back what the hood does: /mode/vs/0 and /power/vs/0 stay Off with the
+# light or fan switched on by a write or on the hood itself. So the fan and
+# light are write-only with an assumed state, and the slot's other readings
+# (fan setting, timer) are left out as constants. The writes land with Smart
+# Control off.
+ARTIK051_HOOD_POWER = Capability(
+    href="/power/vs/0",
+    match_fn=_artik051_hood_slot,
+    entities=(
+        FanDesc(
+            key="paired_hood_fan",
+            field="x.com.samsung.da.power",
+            write_fn=_hood_fan_write,
+            needs_remote_control=False,
+            command_fn=lambda payload: True,
+            assumed_state=True,
+        ),
+    ),
+)
+
+ARTIK051_HOOD_MODE = Capability(
+    href="/mode/vs/0",
+    match_fn=_artik051_hood_slot,
+    model_fn=_artik051_hood_model,
+    entities=(
+        BinarySensorDesc(
+            key="paired_hood_connected",
+            field="x.com.samsung.da.options",
+            device_class="connectivity",
+            value_fn=lambda options: _option_on(options, "Bluetooth"),
+            exists_fn=_option_present("Bluetooth"),
+        ),
+        LightDesc(
+            key="paired_hood_light",
+            field="x.com.samsung.da.options",
+            icon="mdi:light-recessed",
+            write_fn=_hood_light_write,
+            needs_remote_control=False,
+            command_fn=lambda payload: True,
+            assumed_state=True,
+            exists_fn=_option_present("Lamp"),
+        ),
+        SensorDesc(
+            key="paired_hood_model",
+            field="x.com.samsung.da.options",
+            icon="mdi:information-outline",
+            entity_category="diagnostic",
+            enabled_default=False,
+            value_fn=lambda options: _option_value(options, "DeviceType"),
+            exists_fn=_option_present("DeviceType"),
+        ),
+    ),
+)

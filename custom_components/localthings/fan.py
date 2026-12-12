@@ -35,6 +35,7 @@ from .registry.capabilities.air_purifier import (
 )
 from .registry.capabilities.common import option_value
 from .registry.capabilities.cooktop import (
+    ARTIK051_HOOD_POWER,
     HOOD_FAN_SPEEDS,
     LEGACY_HOOD_POWER,
     paired_hood_running,
@@ -69,6 +70,8 @@ async def async_setup_entry(
     def _fan(bound: BoundEntity) -> FanEntity:
         if bound.capability is LEGACY_HOOD_POWER:
             return LocalThingsPairedHoodFan(coordinator, bound)
+        if bound.capability is ARTIK051_HOOD_POWER:
+            return LocalThingsAssumedHoodFan(coordinator, bound)
         if bound.href in (AIR_PURIFIER_FAN_HREF, AIR_PURIFIER_WIND_STRENGTH_HREF):
             return LocalThingsAirPurifierFan(coordinator, bound)
         if bound.href == HREF_AIRFLOW or bound.capability is AIRFLOW_LEVEL_FAN:
@@ -286,6 +289,70 @@ class LocalThingsPairedHoodFan(LocalThingsEntity, FanEntity):
             await self.coordinator.async_send_command(self._bound, ("power", True))
         code = percentage_to_ordered_list_item(_PAIRED_HOOD_SPEEDS, percentage)
         await self.coordinator.async_send_command(self._bound, ("speed", code))
+
+
+class LocalThingsAssumedHoodFan(LocalThingsPairedHoodFan):
+    """The ARTIK051 cooktop's hood: the paired hood's writes, but the slot
+    never reports the fan (see cooktop.ARTIK051_HOOD_POWER), so its state is
+    the last command, starting unknown."""
+
+    _attr_assumed_state = True
+
+    def __init__(self, coordinator: LocalThingsCoordinator, bound) -> None:
+        super().__init__(coordinator, bound)
+        self._assumed_on: bool | None = None
+        self._assumed_speed: str | None = None
+
+    @property
+    def is_on(self) -> bool | None:
+        return self._assumed_on
+
+    @property
+    def percentage(self) -> int | None:
+        if self._assumed_on is None:
+            return None
+        if not self._assumed_on:
+            return 0
+        if self._assumed_speed is None:
+            return None
+        return ordered_list_item_to_percentage(_PAIRED_HOOD_SPEEDS, self._assumed_speed)
+
+    async def async_turn_on(
+        self,
+        percentage: int | None = None,
+        preset_mode: str | None = None,
+        **kwargs,
+    ) -> None:
+        if percentage is not None:
+            await self.async_set_percentage(percentage)
+            return
+        if not self._assumed_on:
+            await self._send_power_on()
+
+    async def async_turn_off(self, **kwargs) -> None:
+        if await self.coordinator.async_send_command(self._bound, ("power", False)):
+            self._assumed_on = False
+            self.async_write_ha_state()
+
+    async def async_set_percentage(self, percentage: int) -> None:
+        if percentage <= 0:
+            await self.async_turn_off()
+            return
+        if not self._assumed_on and not await self._send_power_on():
+            return
+        code = percentage_to_ordered_list_item(_PAIRED_HOOD_SPEEDS, percentage)
+        if await self.coordinator.async_send_command(self._bound, ("speed", code)):
+            self._assumed_speed = code
+            self.async_write_ha_state()
+
+    async def _send_power_on(self) -> bool:
+        # Power On starts the fan on Low, as on the TP6X hood.
+        sent = await self.coordinator.async_send_command(self._bound, ("power", True))
+        if sent:
+            self._assumed_on = True
+            self._assumed_speed = _PAIRED_HOOD_SPEEDS[0]
+            self.async_write_ha_state()
+        return sent
 
 
 class LocalThingsAirPurifierFan(LocalThingsEntity, FanEntity):
