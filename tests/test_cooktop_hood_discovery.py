@@ -51,7 +51,7 @@ async def test_empty_hood_is_skipped_and_existing_device_can_be_deleted(hass):
     )
     master = registry.async_get_or_create(
         config_entry_id=entry.entry_id,
-        identifiers=coordinator.device_info["identifiers"],
+        identifiers=coordinator.device_info.identifiers,
     )
     assert await async_remove_config_entry_device(hass, entry, stale) is True
     assert await async_remove_config_entry_device(hass, entry, master) is False

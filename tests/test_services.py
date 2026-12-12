@@ -136,7 +136,7 @@ def device_id(hass: HomeAssistant, coordinator: LocalThingsCoordinator) -> str:
     dev_reg = dr.async_get(hass)
     device = dev_reg.async_get_or_create(
         config_entry_id=coordinator._entry.entry_id,
-        identifiers=coordinator.device_info["identifiers"],
+        identifiers=coordinator.device_info.identifiers,
     )
     return device.id
 
@@ -549,7 +549,7 @@ async def test_write_resource_translates_href_for_indexed_subdevice(hass, coordi
     dev_reg = dr.async_get(hass)
     device = dev_reg.async_get_or_create(
         config_entry_id=coordinator._entry.entry_id,
-        identifiers=coordinator.device_info_for(sub)["identifiers"],
+        identifiers=coordinator.device_info_for(sub).identifiers,
     )
     fake = _FakeSession()
     coordinator._session = fake
@@ -578,7 +578,7 @@ async def test_write_resource_normalizes_href_before_subdevice_translation(hass,
     dev_reg = dr.async_get(hass)
     device = dev_reg.async_get_or_create(
         config_entry_id=coordinator._entry.entry_id,
-        identifiers=coordinator.device_info_for(sub)["identifiers"],
+        identifiers=coordinator.device_info_for(sub).identifiers,
     )
     fake = _FakeSession()
     coordinator._session = fake
@@ -601,7 +601,7 @@ async def test_write_resource_verified_is_keyed_by_canonical_href_for_subdevice(
     dev_reg = dr.async_get(hass)
     device = dev_reg.async_get_or_create(
         config_entry_id=coordinator._entry.entry_id,
-        identifiers=coordinator.device_info_for(sub)["identifiers"],
+        identifiers=coordinator.device_info_for(sub).identifiers,
     )
     fake = _FakeSession()
     fake.queue_get("/mode/vs/1", {"x": 1})
@@ -1198,7 +1198,7 @@ async def test_write_resource_never_rewrites_a_batchs_inner_hrefs_for_a_subdevic
     dev_reg = dr.async_get(hass)
     device = dev_reg.async_get_or_create(
         config_entry_id=coordinator._entry.entry_id,
-        identifiers=coordinator.device_info_for(sub)["identifiers"],
+        identifiers=coordinator.device_info_for(sub).identifiers,
     )
     fake = _FakeSession()
     coordinator._session = fake
@@ -1861,7 +1861,7 @@ async def test_cooking_cannot_use_another_cavity_permission(
     coordinator.bound.append(sibling_bound)
     sibling_device = dr.async_get(hass).async_get_or_create(
         config_entry_id=coordinator._entry.entry_id,
-        identifiers=coordinator.device_info_for(subdevice)["identifiers"],
+        identifiers=coordinator.device_info_for(subdevice).identifiers,
     )
     sibling_unique_id = entity_unique_id(coordinator.device_key, sibling_bound)
     sibling_button = er.async_get(hass).async_get_or_create(

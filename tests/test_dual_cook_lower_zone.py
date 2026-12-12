@@ -255,7 +255,7 @@ async def test_the_lower_zone_gets_its_entities(bare_coordinator) -> None:  # no
     _load(bare_coordinator, _resources())
 
     assert bare_coordinator.subdevices == [LOWER]
-    assert "Lower oven" in bare_coordinator.device_info_for(LOWER)["name"]
+    assert "Lower oven" in bare_coordinator.device_info_for(LOWER).name
     for key in ("start_cooking", "divider"):
         bound = _bound(bare_coordinator, key, LOWER)
         view = bare_coordinator.discovery_canonical(LOWER)

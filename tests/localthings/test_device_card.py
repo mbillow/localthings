@@ -7,6 +7,7 @@ them: a key left out keeps what the device registry already has.
 from __future__ import annotations
 
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.typing import Undefined
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.localthings.const import (
@@ -71,8 +72,8 @@ async def test_a_poll_puts_the_serial_and_firmware_on_the_card(hass: HomeAssista
 
     coordinator._run_discovery(_dishwasher("0A1B2C3D4E5F"))
 
-    assert coordinator.device_info["serial_number"] == "0A1B2C3D4E5F"
-    assert coordinator.device_info["sw_version"] == FIRMWARE
+    assert coordinator.device_info.serial_number == "0A1B2C3D4E5F"
+    assert coordinator.device_info.sw_version == FIRMWARE
 
 
 async def test_what_the_device_did_not_report_is_left_to_the_registry(
@@ -84,8 +85,8 @@ async def test_what_the_device_did_not_report_is_left_to_the_registry(
 
     coordinator._run_discovery(_dishwasher("FFFFFFFFFFFF"), from_snapshot=True)
 
-    assert "serial_number" not in coordinator.device_info
-    assert "sw_version" not in coordinator.device_info
+    assert coordinator.device_info.serial_number == Undefined
+    assert coordinator.device_info.sw_version == Undefined
 
 
 async def test_an_appliance_the_entry_did_not_adopt_adds_nothing(hass: HomeAssistant) -> None:
@@ -96,8 +97,8 @@ async def test_an_appliance_the_entry_did_not_adopt_adds_nothing(hass: HomeAssis
     coordinator._run_discovery(_dishwasher("0A1B2C3D4E5F"))
 
     assert coordinator.device_key == "unit-a"  # refused, not re-keyed
-    assert "serial_number" not in coordinator.device_info
-    assert "sw_version" not in coordinator.device_info
+    assert coordinator.device_info.serial_number == Undefined
+    assert coordinator.device_info.sw_version == Undefined
 
 
 async def test_a_subdevice_card_shows_only_a_real_serial(hass: HomeAssistant) -> None:
@@ -109,12 +110,12 @@ async def test_a_subdevice_card_shows_only_a_real_serial(hass: HomeAssistant) ->
     coordinator._observe.apply(
         "/information/vs/1", {"x.com.samsung.da.serialNum": "0A1B2C3D4E60"}, source="poll"
     )
-    assert coordinator.device_info_for(sub)["serial_number"] == "0A1B2C3D4E60"
+    assert coordinator.device_info_for(sub).serial_number == "0A1B2C3D4E60"
 
     coordinator._observe.apply(
         "/information/vs/1", {"x.com.samsung.da.serialNum": "Nothing(SVC)"}, source="poll"
     )
-    assert "serial_number" not in coordinator.device_info_for(sub)
+    assert coordinator.device_info.serial_number == Undefined
 
 
 def test_display_serial_shows_only_a_real_reported_serial() -> None:

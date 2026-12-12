@@ -74,7 +74,7 @@ async def test_device_info_populated(
 
     coordinator: LocalThingsCoordinator = hass.data[DOMAIN][mock_entry.entry_id]
     assert coordinator.device_info is not None
-    assert any(DOMAIN in str(i) for i in coordinator.device_info.get("identifiers", set()))
+    assert any(DOMAIN in str(i) for i in coordinator.device_info.identifiers)
 
 
 async def test_summary_interval(hass: HomeAssistant, mock_entry, mock_coordinator_session) -> None:
@@ -281,21 +281,21 @@ def test_identity_is_resolved_before_any_poll(hass: HomeAssistant, mock_entry) -
     coordinator = LocalThingsCoordinator(hass, mock_entry)
 
     assert coordinator.device_key == MOCK_DEVICE_KEY
-    assert coordinator.device_info["identifiers"] == {(DOMAIN, MOCK_DEVICE_KEY)}
-    assert coordinator.device_info["model"] == MOCK_MODEL
-    assert coordinator.device_info["name"] == f"Samsung Refrigerator ({MOCK_MODEL})"
-    assert mock_entry.data[CONF_HOST] not in str(coordinator.device_info["identifiers"])
+    assert coordinator.device_info.identifiers == {(DOMAIN, MOCK_DEVICE_KEY)}
+    assert coordinator.device_info.model == MOCK_MODEL
+    assert coordinator.device_info.name == f"Samsung Refrigerator ({MOCK_MODEL})"
+    assert mock_entry.data[CONF_HOST] not in str(coordinator.device_info.identifiers)
 
 
 def test_identity_survives_a_first_poll_that_never_happens(hass: HomeAssistant, mock_entry) -> None:
     """A device that is slow or unreachable at startup no longer changes what
     its entities are called -- there is no placeholder left to correct."""
     coordinator = LocalThingsCoordinator(hass, mock_entry)
-    before = coordinator.device_info["identifiers"]
+    before = coordinator.device_info.identifiers
 
     coordinator._run_discovery(_load_fridge())
 
-    assert coordinator.device_info["identifiers"] == before
+    assert coordinator.device_info.identifiers == before
 
 
 def test_discovery_keeps_the_registered_identity(hass: HomeAssistant, mock_entry) -> None:

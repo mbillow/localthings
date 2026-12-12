@@ -54,7 +54,7 @@ async def test_master_device_cannot_be_removed(
     await hass.async_block_till_done()
 
     coordinator = hass.data[DOMAIN][mock_entry.entry_id]
-    master = _device(hass, mock_entry, set(coordinator.device_info["identifiers"]))
+    master = _device(hass, mock_entry, set(coordinator.device_info.identifiers))
 
     assert await async_remove_config_entry_device(hass, mock_entry, master) is False
 
@@ -74,7 +74,7 @@ async def test_live_subdevice_device_cannot_be_removed(
     live = _device(
         hass,
         mock_entry,
-        set(coordinator.device_info_for(subdevice)["identifiers"]),
+        set(coordinator.device_info_for(subdevice).identifiers),
     )
 
     assert await async_remove_config_entry_device(hass, mock_entry, live) is False

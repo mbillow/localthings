@@ -417,8 +417,8 @@ async def test_the_hood_device_is_named_by_its_own_record(bare_coordinator, monk
 
     info = bare_coordinator.device_info_for(HOOD)
 
-    assert info["name"] == f"{bare_coordinator.device_info['name']} Hood"
-    assert info["model"] == "NK9300KM"
+    assert info.name == f"{bare_coordinator.device_info.name} Hood"
+    assert info.model == "NK9300KM"
 
 
 # GET /devices and /devices/1 on the reporter's cooktop both carry the record
