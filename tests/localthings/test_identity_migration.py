@@ -19,6 +19,7 @@ from contextlib import contextmanager
 from unittest.mock import patch
 
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -300,6 +301,8 @@ async def test_every_user_customization_on_the_row_survives(
     override and a deliberate hide are each things they would have to redo
     by hand if the row were recreated instead.
     """
+    a_reg = ar.async_get(hass)
+    a_reg.async_create("kitchen")
     entry = _entry(hass, version=3, key=MOCK_SERIAL)
     ent_reg = er.async_get(hass)
     device, existing = _seed_registry(
