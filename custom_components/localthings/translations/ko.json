@@ -151,9 +151,6 @@
       "grease_filter_alarm": {
         "name": "기름 필터 알림"
       },
-      "front_vent_open": {
-        "name": "전면 배기구"
-      },
       "dual_setpoint_enabled": {
         "name": "이중 설정 온도 사용"
       },
@@ -341,6 +338,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "후드 팬"
       }
     },
     "light": {
@@ -355,6 +355,9 @@
       },
       "drum_light": {
         "name": "통 조명"
+      },
+      "hood_light": {
+        "name": "후드 조명"
       }
     },
     "number": {
@@ -2730,6 +2733,9 @@
       },
       "ai_energy_mode": {
         "name": "AI 절약 모드"
+      },
+      "front_vent": {
+        "name": "전면 배기구"
       }
     },
     "time": {

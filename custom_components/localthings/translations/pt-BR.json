@@ -151,9 +151,6 @@
       "grease_filter_alarm": {
         "name": "Alarme do filtro de gordura"
       },
-      "front_vent_open": {
-        "name": "Saída de ar frontal"
-      },
       "dual_setpoint_enabled": {
         "name": "Temperatura de ajuste dupla ativada"
       },
@@ -341,6 +338,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilador da coifa"
       }
     },
     "light": {
@@ -355,6 +355,9 @@
       },
       "drum_light": {
         "name": "Luz do tambor"
+      },
+      "hood_light": {
+        "name": "Luz da coifa"
       }
     },
     "number": {
@@ -2730,6 +2733,9 @@
       },
       "ai_energy_mode": {
         "name": "Modo de Energia IA"
+      },
+      "front_vent": {
+        "name": "Saída de ar frontal"
       }
     },
     "time": {

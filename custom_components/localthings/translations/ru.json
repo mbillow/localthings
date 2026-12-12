@@ -151,9 +151,6 @@
       "grease_filter_alarm": {
         "name": "Сигнал о жировом фильтре"
       },
-      "front_vent_open": {
-        "name": "Передняя вентиляция"
-      },
       "dual_setpoint_enabled": {
         "name": "Двойная уставка включена"
       },
@@ -341,6 +338,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Вентилятор вытяжки"
       }
     },
     "light": {
@@ -355,6 +355,9 @@
       },
       "drum_light": {
         "name": "Подсветка барабана"
+      },
+      "hood_light": {
+        "name": "Подсветка вытяжки"
       }
     },
     "number": {
@@ -2730,6 +2733,9 @@
       },
       "ai_energy_mode": {
         "name": "Режим AI Energy"
+      },
+      "front_vent": {
+        "name": "Передняя вентиляция"
       }
     },
     "time": {

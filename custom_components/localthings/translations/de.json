@@ -151,9 +151,6 @@
       "grease_filter_alarm": {
         "name": "Fettfilter-Alarm"
       },
-      "front_vent_open": {
-        "name": "Vordere Lüftung"
-      },
       "dual_setpoint_enabled": {
         "name": "Doppelter Sollwert aktiviert"
       },
@@ -341,6 +338,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Dunstabzugslüfter"
       }
     },
     "light": {
@@ -355,6 +355,9 @@
       },
       "drum_light": {
         "name": "Trommellicht"
+      },
+      "hood_light": {
+        "name": "Dunstabzugslicht"
       }
     },
     "number": {
@@ -2730,6 +2733,9 @@
       },
       "ai_energy_mode": {
         "name": "KI-Energiemodus"
+      },
+      "front_vent": {
+        "name": "Vordere Lüftung"
       }
     },
     "time": {

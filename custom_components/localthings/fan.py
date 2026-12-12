@@ -39,6 +39,7 @@ from .registry.capabilities.cooktop import (
     LEGACY_HOOD_POWER,
     paired_hood_running,
 )
+from .registry.capabilities.range_hood import HOOD_FAN_OFF, HOOD_STATUS, hood_fan_speeds
 from .registry.discovery import BoundEntity
 from .registry.entities import FanDesc
 
@@ -69,6 +70,8 @@ async def async_setup_entry(
     def _fan(bound: BoundEntity) -> FanEntity:
         if bound.capability is LEGACY_HOOD_POWER:
             return LocalThingsPairedHoodFan(coordinator, bound)
+        if bound.href == HOOD_STATUS.href:
+            return LocalThingsHoodControlFan(coordinator, bound)
         if bound.href in (AIR_PURIFIER_FAN_HREF, AIR_PURIFIER_WIND_STRENGTH_HREF):
             return LocalThingsAirPurifierFan(coordinator, bound)
         if bound.href == HREF_AIRFLOW or bound.capability is AIRFLOW_LEVEL_FAN:
@@ -286,6 +289,65 @@ class LocalThingsPairedHoodFan(LocalThingsEntity, FanEntity):
             await self.coordinator.async_send_command(self._bound, ("power", True))
         code = percentage_to_ordered_list_item(_PAIRED_HOOD_SPEEDS, percentage)
         await self.coordinator.async_send_command(self._bound, ("speed", code))
+
+
+class LocalThingsHoodControlFan(LocalThingsEntity, FanEntity):
+    """A DAWIT 3.0 combi's vent fan: fanSpeed is both its power and speed,
+    named speeds from /hood/spec/vs/0, written to /hood/control/vs/0."""
+
+    _enable_turn_on_off_backwards_compatibility = False
+    _attr_supported_features = (
+        FanEntityFeature.SET_SPEED | FanEntityFeature.TURN_ON | FanEntityFeature.TURN_OFF
+    )
+
+    def _speeds(self) -> list[str]:
+        return hood_fan_speeds(self._resources)
+
+    def _current(self) -> str | None:
+        return (self._resources.get(HOOD_STATUS.href) or {}).get("fanSpeed")
+
+    @property
+    def speed_count(self) -> int:
+        return max(len(self._speeds()), 1)
+
+    @property
+    def is_on(self) -> bool | None:
+        current = self._current()
+        return None if current is None else current != HOOD_FAN_OFF
+
+    @property
+    def percentage(self) -> int | None:
+        current = self._current()
+        if current == HOOD_FAN_OFF:
+            return 0
+        speeds = self._speeds()
+        if current not in speeds:
+            return None
+        return ordered_list_item_to_percentage(speeds, current)
+
+    async def async_turn_on(
+        self,
+        percentage: int | None = None,
+        preset_mode: str | None = None,
+        **kwargs,
+    ) -> None:
+        if percentage is not None:
+            await self.async_set_percentage(percentage)
+            return
+        speeds = self._speeds()
+        if not self.is_on and speeds:
+            await self.coordinator.async_send_command(self._bound, speeds[0])
+
+    async def async_turn_off(self, **kwargs) -> None:
+        await self.coordinator.async_send_command(self._bound, HOOD_FAN_OFF)
+
+    async def async_set_percentage(self, percentage: int) -> None:
+        speeds = self._speeds()
+        if percentage <= 0 or not speeds:
+            await self.async_turn_off()
+            return
+        speed = percentage_to_ordered_list_item(speeds, percentage)
+        await self.coordinator.async_send_command(self._bound, speed)
 
 
 class LocalThingsAirPurifierFan(LocalThingsEntity, FanEntity):

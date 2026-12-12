@@ -651,9 +651,6 @@
       "grease_filter_alarm": {
         "name": "Alarma del filtro de grasa"
       },
-      "front_vent_open": {
-        "name": "Ventilación frontal"
-      },
       "dual_setpoint_enabled": {
         "name": "Doble consigna activada"
       },
@@ -841,6 +838,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilador de la campana"
       }
     },
     "light": {
@@ -855,6 +855,9 @@
       },
       "drum_light": {
         "name": "Luz del tambor"
+      },
+      "hood_light": {
+        "name": "Luz de la campana"
       }
     },
     "number": {
@@ -3230,6 +3233,9 @@
       },
       "ai_energy_mode": {
         "name": "Modo de energía IA"
+      },
+      "front_vent": {
+        "name": "Ventilación frontal"
       }
     },
     "time": {

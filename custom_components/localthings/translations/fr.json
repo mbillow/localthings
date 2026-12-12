@@ -151,9 +151,6 @@
       "grease_filter_alarm": {
         "name": "Alarme du filtre à graisse"
       },
-      "front_vent_open": {
-        "name": "Aération avant"
-      },
       "dual_setpoint_enabled": {
         "name": "Double consigne activée"
       },
@@ -341,6 +338,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilateur de la hotte"
       }
     },
     "light": {
@@ -355,6 +355,9 @@
       },
       "drum_light": {
         "name": "Éclairage du tambour"
+      },
+      "hood_light": {
+        "name": "Éclairage de la hotte"
       }
     },
     "number": {
@@ -2730,6 +2733,9 @@
       },
       "ai_energy_mode": {
         "name": "Mode Énergie IA"
+      },
+      "front_vent": {
+        "name": "Aération avant"
       }
     },
     "time": {

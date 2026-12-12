@@ -151,9 +151,6 @@
       "grease_filter_alarm": {
         "name": "Allarme filtro antigrasso"
       },
-      "front_vent_open": {
-        "name": "Presa d'aria anteriore"
-      },
       "dual_setpoint_enabled": {
         "name": "Doppio setpoint attivo"
       },
@@ -341,6 +338,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventola cappa"
       }
     },
     "light": {
@@ -355,6 +355,9 @@
       },
       "drum_light": {
         "name": "Luce cestello"
+      },
+      "hood_light": {
+        "name": "Luce cappa"
       }
     },
     "number": {
@@ -2730,6 +2733,9 @@
       },
       "ai_energy_mode": {
         "name": "Modalità Energia IA"
+      },
+      "front_vent": {
+        "name": "Presa d'aria anteriore"
       }
     },
     "time": {
