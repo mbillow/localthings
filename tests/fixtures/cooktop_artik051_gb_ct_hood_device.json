@@ -1,0 +1,258 @@
+{
+  "seeds_note": "NZ64N7757GK cooktop (ARTIK051_GB_CT_001) with an NK24N9804VB hood paired over Bluetooth. device0 (less the probed /file/list/vs/0) and the /device/1 reps are a LocalThings 0.41.0 diagnostics download; the /device/1 entries without a rep were listed so by a live read of the batch. The hood's /mode/vs/1 and /power/vs/1 read Off here and stayed Off while its light and fan ran, whether switched by a write or on the hood.",
+  "device0": [
+    {
+      "rt": [
+        "x.com.samsung.devcol",
+        "oic.wk.col"
+      ],
+      "if": [
+        "oic.if.baseline",
+        "oic.if.ll",
+        "oic.if.b"
+      ]
+    },
+    {
+      "href": "/alarms/vs/0",
+      "rep": {
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.description": "Alarm",
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.code": "CT_E",
+            "x.com.samsung.da.triggeredTime": "2026-12-12T12:56:54"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/diagnosis/vs/0",
+      "rep": {
+        "x.com.samsung.da.diagnosisStart": "Ready"
+      }
+    },
+    {
+      "href": "/mode/vs/0",
+      "rep": {
+        "x.com.samsung.da.supportedModes": [
+          "HOMECARE_WIZARD_V2"
+        ],
+        "x.com.samsung.da.options": [
+          "DeviceType_NV6000N-/EU3",
+          "SyncFlex_Off",
+          "FlexCoil_000000",
+          "SyncFlexCenter_NotSupported",
+          "Pause_On",
+          "OperationState0_Ready",
+          "OperationState1_Ready",
+          "OperationState2_Ready",
+          "OperationState3_Ready",
+          "OperationState4_Ready",
+          "OperationState5_Ready",
+          "HotSurface0_Normal",
+          "HotSurface1_Normal",
+          "HotSurface2_Normal",
+          "HotSurface3_Normal",
+          "HotSurface4_Normal",
+          "HotSurface5_Normal",
+          "PowerLevel0_0",
+          "PowerLevel1_0",
+          "PowerLevel2_0",
+          "PowerLevel3_0",
+          "PowerLevel4_0",
+          "PowerLevel5_0",
+          "DownTimerState0_NotSupported",
+          "DownTimerState1_NotSupported",
+          "DownTimerState2_NotSupported",
+          "DownTimerState3_NotSupported",
+          "DownTimerState4_NotSupported",
+          "DownTimerState5_NotSupported",
+          "MainTimerCurrent_0",
+          "MainTimerSet_0",
+          "MainTimerState_Finish",
+          "IndependentTimerCheck_Enable",
+          "PanSize0_NotSupported",
+          "PanSize1_NotSupported",
+          "PanSize2_NotSupported",
+          "PanSize3_NotSupported",
+          "PanSize4_NotSupported",
+          "PanSize5_NotSupported",
+          "Sound_NotSupported"
+        ]
+      }
+    },
+    {
+      "href": "/mode/0",
+      "rep": {
+        "supportedModes": [
+          "HOMECARE_WIZARD_V2"
+        ]
+      }
+    },
+    {
+      "href": "/power/vs/0",
+      "rep": {
+        "x.com.samsung.da.power": "Off"
+      }
+    },
+    {
+      "href": "/power/0",
+      "rep": {
+        "value": false
+      }
+    },
+    {
+      "href": "/kidslock/vs/0",
+      "rep": {
+        "x.com.samsung.da.kidsLock": "Ready"
+      }
+    },
+    {
+      "href": "/kidslock/0",
+      "rep": {
+        "value": false
+      }
+    },
+    {
+      "href": "/operational/state/vs/0",
+      "rep": {}
+    },
+    {
+      "href": "/operational/state/0",
+      "rep": {}
+    },
+    {
+      "href": "/information/vs/0",
+      "rep": {
+        "x.com.samsung.da.modelNum": "ARTIK051_GB_CT_001|40424141|50000204001211000200000000000000",
+        "x.com.samsung.da.description": "ARTIK051_GLOBAL_COOKTOP",
+        "x.com.samsung.da.serialNum": "**REDACTED**",
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.description": "Version",
+            "x.com.samsung.da.type": "Software",
+            "x.com.samsung.da.number": "01056A200819",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          },
+          {
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.description": "Version",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.number": "20121500,ffffffff",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/remotectrl/vs/0",
+      "rep": {}
+    },
+    {
+      "href": "/remotectrl/0",
+      "rep": {}
+    },
+    {
+      "href": "/configuration/vs/0",
+      "rep": {}
+    },
+    {
+      "href": "/connected/vs/0",
+      "rep": {
+        "x.com.samsung.da.connected": "Off"
+      }
+    }
+  ],
+  "oic_res": [],
+  "seeds": {
+    "/device/1": [
+      {
+        "rt": [
+          "x.com.samsung.devcol",
+          "oic.wk.col"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.ll",
+          "oic.if.b"
+        ]
+      },
+      {
+        "href": "/alarms/vs/1",
+        "rep": {
+          "x.com.samsung.da.items": [
+            {
+              "x.com.samsung.da.id": "0",
+              "x.com.samsung.da.description": "Alarm",
+              "x.com.samsung.da.alarmType": "Device",
+              "x.com.samsung.da.code": "HD_E",
+              "x.com.samsung.da.triggeredTime": "2026-12-12T12:56:54"
+            }
+          ]
+        }
+      },
+      {
+        "href": "/diagnosis/vs/1"
+      },
+      {
+        "href": "/mode/vs/1",
+        "rep": {
+          "x.com.samsung.da.options": [
+            "DeviceType_NK7000MM_VT",
+            "BTState_180315",
+            "Bluetooth_On",
+            "FanSpeed_0",
+            "Lamp_Off",
+            "ShutOffTimerSet_0",
+            "ShutOffTimerCurrent_0",
+            "ShutOffTimerState_Ready"
+          ]
+        }
+      },
+      {
+        "href": "/mode/1",
+        "rep": {}
+      },
+      {
+        "href": "/power/vs/1",
+        "rep": {
+          "x.com.samsung.da.power": "Off"
+        }
+      },
+      {
+        "href": "/power/1",
+        "rep": {
+          "value": false
+        }
+      },
+      {
+        "href": "/kidslock/vs/1"
+      },
+      {
+        "href": "/kidslock/1"
+      },
+      {
+        "href": "/operational/state/vs/1"
+      },
+      {
+        "href": "/operational/state/1"
+      },
+      {
+        "href": "/information/vs/1",
+        "rep": {
+          "x.com.samsung.da.modelNum": "ARTIK051_GB_CT_001|40424141|50000204001211000200000000000000",
+          "x.com.samsung.da.description": "ARTIK051_GLOBAL_COOKTOP",
+          "x.com.samsung.da.serialNum": "**REDACTED**"
+        }
+      },
+      {
+        "href": "/connected/vs/1",
+        "rep": {
+          "x.com.samsung.da.connected": "On"
+        }
+      }
+    ]
+  }
+}

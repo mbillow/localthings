@@ -38,9 +38,13 @@ class LocalThingsLight(LocalThingsEntity, LightEntity):
         color_mode = ColorMode.BRIGHTNESS if self._supports_brightness else ColorMode.ONOFF
         self._attr_color_mode = color_mode
         self._attr_supported_color_modes = {color_mode}
+        self._attr_assumed_state = desc.assumed_state
+        self._assumed_on: bool | None = None
 
     @property
     def is_on(self) -> bool | None:
+        if self._attr_assumed_state:
+            return self._assumed_on
         value = (self.coordinator.data or {}).get(self._state_key)
         return bool(value) if value is not None else None
 
@@ -53,9 +57,16 @@ class LocalThingsLight(LocalThingsEntity, LightEntity):
 
     async def async_turn_on(self, **kwargs) -> None:
         payload = kwargs.get(ATTR_BRIGHTNESS, 255) if self._supports_brightness else True
-        await self.coordinator.async_send_command(self._bound, payload)
+        sent = await self.coordinator.async_send_command(self._bound, payload)
+        self._assume(sent, True)
 
     async def async_turn_off(self, **kwargs) -> None:
-        await self.coordinator.async_send_command(
+        sent = await self.coordinator.async_send_command(
             self._bound, 0 if self._supports_brightness else False
         )
+        self._assume(sent, False)
+
+    def _assume(self, sent: bool, on: bool) -> None:
+        if sent and self._attr_assumed_state:
+            self._assumed_on = on
+            self.async_write_ha_state()
