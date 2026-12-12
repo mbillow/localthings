@@ -191,7 +191,7 @@ async def test_diagnostic_registration_keeps_main_device_label(
     # Platforms register concurrently; diagnostics must also be safe to register last.
     registered = devices.async_get_or_create(
         config_entry_id=coordinator._entry.entry_id,
-        **sensor_class(coordinator).device_info,
+        **sensor_class(coordinator).device_info.as_dict(),
     )
     assert registered.id == main_id
     assert registered.identifiers == main.identifiers
