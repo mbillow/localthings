@@ -315,6 +315,9 @@
     "resource_href_required": {
       "message": "Se requiere un recurso (href)."
     },
+    "write_href_query": {
+      "message": "Una escritura no puede llevar una consulta: {href} tiene una. Escribe en la ruta sin ella."
+    },
     "bubble_soak_unavailable_for_cycle": {
       "message": "El remojo con burbujas no está disponible en el ciclo seleccionado."
     },
@@ -917,6 +920,9 @@
       },
       "channel_level_center": {
         "name": "Nivel central"
+      },
+      "channel_level_front": {
+        "name": "Nivel frontal"
       },
       "channel_level_front_top": {
         "name": "Nivel frontal superior"

@@ -687,6 +687,9 @@ async def test_a_tv_gone_silent_after_reading_off_is_not_reconnected(
     entry = _tv_entry(hass, **{CONF_MAC: TV_MAC})
     session = await _setup_tv(hass, entry)
     coordinator = hass.data[DOMAIN][entry.entry_id]
+    # The session too: a background read still in flight from setup would
+    # otherwise put the session's own switch value back in the cache.
+    session.resources[_SWITCH] = {"value": switch}
     coordinator._observe.apply(_SWITCH, {"value": switch}, source="poll")
 
     with (

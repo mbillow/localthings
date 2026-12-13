@@ -273,6 +273,8 @@ EQ = Capability(
 # Per-channel trims in one list resource. The plugin posts only the changed
 # row, never the whole list (ChannelLevelD2SDataSource).
 _CH_LEVELS: tuple[tuple[str, str], ...] = (
+    # Reported and writable on the HW-Q950T and HW-Q800T (#768).
+    ("Spk_Front", "channel_level_front"),
     ("Spk_Center", "channel_level_center"),
     ("Spk_Side", "channel_level_side"),
     ("Spk_Wide", "channel_level_wide"),
@@ -324,6 +326,16 @@ def _ch_write(name: str):
 # surroundspeaker reports isSupport 0 even with a rear pair connected.
 REAR_FAMILY = ("Spk_Rear", "Spk_Rear_Top", "Spk_Rear_Side")
 
+
+def _rear_speakers(rep: dict) -> bool:
+    rows = [item for item in rep.get(_CH_FIELD) or [] if isinstance(item, dict)]
+    # Older firmware (HW-Q950T, HW-Q800T) reports no per-row status at all;
+    # the SmartThings plugin then takes a listed rear row as present (#768).
+    if not any("status" in item for item in rows):
+        return any(item.get("name") in REAR_FAMILY for item in rows)
+    return any(item.get("name") in REAR_FAMILY and item.get("status") == 1 for item in rows)
+
+
 CHANNEL_LEVEL = Capability(
     href="/sec/networkaudio/channelVolume",
     rt_filter="x.com.samsung.networkaudio.channelVolume",
@@ -345,11 +357,7 @@ CHANNEL_LEVEL = Capability(
         ),
         BinarySensorDesc(
             key="rear_speakers",
-            rep_fn=lambda rep: any(
-                item.get("name") in REAR_FAMILY and item.get("status") == 1
-                for item in rep.get(_CH_FIELD) or []
-                if isinstance(item, dict)
-            ),
+            rep_fn=_rear_speakers,
             entity_category="diagnostic",
         ),
     ),
