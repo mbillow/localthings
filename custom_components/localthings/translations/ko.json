@@ -151,6 +151,9 @@
       "grease_filter_alarm": {
         "name": "기름 필터 알림"
       },
+      "front_vent_open": {
+        "name": "전면 배기구"
+      },
       "dual_setpoint_enabled": {
         "name": "이중 설정 온도 사용"
       },

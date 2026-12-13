@@ -151,6 +151,9 @@
       "grease_filter_alarm": {
         "name": "Alarm filtera za masnoću"
       },
+      "front_vent_open": {
+        "name": "Prednji ventilator"
+      },
       "dual_setpoint_enabled": {
         "name": "Dvostruka zadana tačka omogućena"
       },

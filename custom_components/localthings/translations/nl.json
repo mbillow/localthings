@@ -151,6 +151,9 @@
       "grease_filter_alarm": {
         "name": "Vetfilteralarm"
       },
+      "front_vent_open": {
+        "name": "Voorste ventilatie"
+      },
       "dual_setpoint_enabled": {
         "name": "Dubbel setpoint ingeschakeld"
       },

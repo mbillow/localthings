@@ -661,6 +661,9 @@
       "grease_filter_alarm": {
         "name": "Alarma del filtro de grasa"
       },
+      "front_vent_open": {
+        "name": "Ventilación frontal"
+      },
       "dual_setpoint_enabled": {
         "name": "Doble consigna activada"
       },

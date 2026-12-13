@@ -151,6 +151,9 @@
       "grease_filter_alarm": {
         "name": "Alarm tukového filtru"
       },
+      "front_vent_open": {
+        "name": "Přední ventilace"
+      },
       "dual_setpoint_enabled": {
         "name": "Dvojí žádaná teplota zapnuta"
       },

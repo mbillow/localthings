@@ -1011,6 +1011,7 @@ def test_an_empty_mode_list_does_not_type_from_the_mode_spec():
 
 
 _HOOD_SPEC = {
+    "micomModelId": "OT80H30-/AA0",
     "fanSpeedList": ["off", "low", "medium", "high", "boost"],
     "lampStateList": ["off", "medium", "on"],
 }
@@ -1059,3 +1060,20 @@ def test_hood_controls_gated_on_spec_vocabulary():
     # A lamp vocabulary other than the verified one has no known write mapping.
     other = {"/hood/spec/vs/0": {**_HOOD_SPEC, "lampStateList": ["off", "on"]}}
     assert light.exists_fn(status, other) is False
+
+
+def test_hood_controls_gated_on_verified_micom():
+    """Only a hood micom whose /hood/control/vs/0 contract was verified gets
+    the controls; another DAWIT hood keeps the read-only front vent sensor."""
+    status = {"fanSpeed": "off", "lamp": "off", "frontVent": "off"}
+    fan = _hood_entity("hood_fan")
+    light = _hood_entity("hood_light", LightDesc)
+    switch = _hood_entity("front_vent", SwitchDesc)
+    sensor = _hood_entity("front_vent_open", BinarySensorDesc)
+    verified = {"/hood/spec/vs/0": _HOOD_SPEC}
+    other = {"/hood/spec/vs/0": {**_HOOD_SPEC, "micomModelId": "OT90X00-/AA0"}}
+    for desc in (fan, light, switch):
+        assert desc.exists_fn(status, verified) is True
+        assert desc.exists_fn(status, other) is False
+    assert sensor.exists_fn(status, verified) is False
+    assert sensor.exists_fn(status, other) is True

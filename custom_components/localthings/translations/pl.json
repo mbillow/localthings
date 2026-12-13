@@ -151,6 +151,9 @@
       "grease_filter_alarm": {
         "name": "Alarm filtra tłuszczu"
       },
+      "front_vent_open": {
+        "name": "Przedni wylot powietrza"
+      },
       "dual_setpoint_enabled": {
         "name": "Podwójna nastawa włączona"
       },

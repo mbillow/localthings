@@ -151,6 +151,9 @@
       "grease_filter_alarm": {
         "name": "Alarme do filtro de gordura"
       },
+      "front_vent_open": {
+        "name": "Saída de ar frontal"
+      },
       "dual_setpoint_enabled": {
         "name": "Temperatura de ajuste dupla ativada"
       },

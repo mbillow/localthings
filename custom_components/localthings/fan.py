@@ -77,7 +77,7 @@ async def async_setup_entry(
             return LocalThingsAssumedHoodFan(coordinator, bound)
         if bound.capability is LEGACY_HOOD_POWER:
             return LocalThingsPairedHoodFan(coordinator, bound)
-        if bound.href == HOOD_STATUS.href:
+        if bound.capability is HOOD_STATUS:
             return LocalThingsHoodControlFan(coordinator, bound)
         if bound.href in (AIR_PURIFIER_FAN_HREF, AIR_PURIFIER_WIND_STRENGTH_HREF):
             return LocalThingsAirPurifierFan(coordinator, bound)

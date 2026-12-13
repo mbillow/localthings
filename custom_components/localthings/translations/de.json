@@ -151,6 +151,9 @@
       "grease_filter_alarm": {
         "name": "Fettfilter-Alarm"
       },
+      "front_vent_open": {
+        "name": "Vordere Lüftung"
+      },
       "dual_setpoint_enabled": {
         "name": "Doppelter Sollwert aktiviert"
       },

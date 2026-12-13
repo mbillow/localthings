@@ -151,6 +151,9 @@
       "grease_filter_alarm": {
         "name": "Сигнал о жировом фильтре"
       },
+      "front_vent_open": {
+        "name": "Передняя вентиляция"
+      },
       "dual_setpoint_enabled": {
         "name": "Двойная уставка включена"
       },

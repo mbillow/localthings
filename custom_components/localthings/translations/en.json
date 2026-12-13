@@ -151,6 +151,9 @@
       "grease_filter_alarm": {
         "name": "Grease filter alarm"
       },
+      "front_vent_open": {
+        "name": "Front vent"
+      },
       "dual_setpoint_enabled": {
         "name": "Dual setpoint enabled"
       },

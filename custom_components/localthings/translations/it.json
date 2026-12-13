@@ -151,6 +151,9 @@
       "grease_filter_alarm": {
         "name": "Allarme filtro antigrasso"
       },
+      "front_vent_open": {
+        "name": "Presa d'aria anteriore"
+      },
       "dual_setpoint_enabled": {
         "name": "Doppio setpoint attivo"
       },
