@@ -18,6 +18,17 @@ def _no_live_port_rediscovery(monkeypatch):
     )
 
 
+@pytest.fixture(autouse=True)
+def _no_write_delays(monkeypatch):
+    """Real-time waits around a write: the read-back of one sent with Remote
+    Control off (coordinator._took_effect), and the WindFree one below."""
+    monkeypatch.setattr(
+        "custom_components.localthings.coordinator.LocalThingsCoordinator._CONFIRM_DELAY_S", 0.0
+    )
+    # The WindFree token's wait for a legacy board to settle into Cool.
+    monkeypatch.setattr("custom_components.localthings.climate._NANO_AFTER_MODE_DELAY", 0)
+
+
 def _resources_from_dump(dump: dict) -> dict[str, dict]:
     from custom_components.localthings.registry.batch import parse_device0_batch
 
