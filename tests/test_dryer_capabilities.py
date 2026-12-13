@@ -470,3 +470,17 @@ def test_a_dryer_gets_the_washers_diagnosis_button():
         ["diagnosis", "vs", "0"],
         {"x.com.samsung.da.diagnosisStart": "Start"},
     )
+
+
+def test_the_diagnosis_button_stays_off_unconfirmed_dryer_boards():
+    """Only the DA_WM_TP1_21 board's start write is matched to the washer's (#1017)."""
+    resources = _load_device("dryer_tp6x_8888")
+    reg = resolve(resources)
+    assert reg is not None
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
+    keys = {b.desc.key for b in bound if b.href == "/diagnosis/vs/0"}
+    assert "diagnosis" in keys
+    assert any(
+        b.desc.key == "diagnosis_start" and b.desc.exists_fn and not b.desc.exists_fn({}, resources)
+        for b in bound
+    )
