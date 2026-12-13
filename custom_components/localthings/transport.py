@@ -313,9 +313,14 @@ class DtlsTransport:
         if self.fragment_limit_hit:
             raise TimeoutError("session lost to a reply over the fragment length")
         # A Collection is left to the coordinator, which moves the entry to
-        # per-href reads when it keeps not fitting.
+        # per-href reads when it keeps not fitting. /oic/* is identity and the
+        # liveness probe: a made-up answer there would pass a board that's off.
         backoff = (
-            self._href_backoff if not query and not _is_device_collection(list(path_segs)) else None
+            self._href_backoff
+            if not query
+            and not _is_device_collection(list(path_segs))
+            and list(path_segs[:1]) != ["oic"]
+            else None
         )
         if backoff is not None and backoff.blocked(href):
             return 0x84, None

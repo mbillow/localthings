@@ -744,9 +744,13 @@ def _mint_self_signed_credentials() -> tuple[str, str]:
     return _mint_for_current_uuid(_mint_self_signed)
 
 
-def _reconnect(transport) -> None:
-    transport.close()
-    transport.connect()
+def _reconnect(transport, host: str) -> None:
+    """A new session after one lost to the fragment length, or the timeout
+    the user sees when the board doesn't come back from it."""
+    from .registry.mfl import reconnect
+
+    if not reconnect(transport, _LOGGER):
+        raise HandshakeTimeout(f"{host} didn't answer again after a reply over the fragment length")
 
 
 def _read_mfl_per_href(transport, identity) -> dict[str, dict]:
@@ -754,16 +758,23 @@ def _read_mfl_per_href(transport, identity) -> dict[str, dict]:
     Blocking. See registry/mfl.py for where the hrefs come from."""
     from .registry.by_type import for_device_by_oic_type
     from .registry.flat import FLAT_TIMEOUT_S
-    from .registry.mfl import MFL_ENUMERATION_BUDGET_S, candidate_hrefs, iter_reconnecting
+    from .registry.mfl import (
+        MFL_ENUMERATION_BUDGET_S,
+        candidate_hrefs,
+        iter_reconnecting,
+        reconnect,
+    )
 
     sources = candidate_hrefs(
         transport,
         links=identity.raw.get("/oic/res"),
         registry=for_device_by_oic_type(identity.device_types),
         logger=_LOGGER,
+        reconnect=lambda: reconnect(transport, _LOGGER),
     )
     if transport.fragment_limit_hit:
-        _reconnect(transport)
+        # A filtered query took the session and the board didn't come back.
+        return {}
     _LOGGER.debug("reading %d hrefs one at a time under the fragment length", len(sources))
     return dict(
         iter_reconnecting(
@@ -811,14 +822,18 @@ def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
         # Small blocks first: the library asks for them under a fragment
         # length, and the batch is the only list of every href a board has.
         if transport.fragment_limit_hit:
-            _reconnect(transport)
+            _reconnect(transport, host)
         try:
             code, body = transport.read(["device", "0"], timeout=3 * PROBE_GET_TIMEOUT_S)
         except FragmentLimitTimeoutError:
             _LOGGER.debug("%s:%d /device/0 didn't fit the fragment length", host, port)
-            _reconnect(transport)
+            _reconnect(transport, host)
             code, body = None, None
             mfl_per_href = True
+        else:
+            # No Collection at all: still an appliance on a fragment length,
+            # which read_all's single session and AV handling don't suit.
+            mfl_per_href = code == 0x84
     else:
         code, body = transport.read(["device", "0"], timeout=PROBE_GET_TIMEOUT_S)
     per_href = code == 0x84
@@ -848,7 +863,7 @@ def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
         # Authenticated fine, so this isn't a connectivity or credentials
         # problem -- whatever is on this port just isn't an appliance whose
         # resources we understand.
-        if code is None:
+        if mfl_per_href or code is None:
             raise UnexpectedResponse(
                 f"{host}:{port} answered no resource read one at a time under the fragment length"
             )
@@ -1114,21 +1129,28 @@ def _probe_and_validate(
     else:
         cert_pem, key_pem = _mint_preferred(ca_cert_pem, ca_key_pem)
 
-    try:
+    reused = existing_leaf is not None
+
+    def attempt(use_mfl: bool) -> dict:
+        nonlocal cert_pem, key_pem, reused
         try:
-            info = _handshake_and_read(host, scan, cert_pem, key_pem, local_port, mfl=mfl)
+            return _handshake_and_read(host, scan, cert_pem, key_pem, local_port, mfl=use_mfl)
         except CertRejected:
             # The only failure a fresh certificate can fix, and only worth a
             # second pass when the certificate wasn't freshly minted already.
-            if existing_leaf is None:
+            if not reused:
                 raise
             _LOGGER.debug("Reused leaf rejected by %s; re-minting and retrying", host)
             cert_pem, key_pem = _mint_preferred(ca_cert_pem, ca_key_pem)
-            info = _handshake_and_read(host, scan, cert_pem, key_pem, local_port, mfl=mfl)
+            reused = False
+            return _handshake_and_read(host, scan, cert_pem, key_pem, local_port, mfl=use_mfl)
+
+    try:
+        info = attempt(mfl)
     except HandshakeTimeout as exc:
         if mfl:
             raise
-        info = _mfl_fallback(host, scan, cert_pem, key_pem, local_port, exc)
+        info = _mfl_fallback(host, lambda: attempt(True), exc)
 
     return {**info, "leaf_cert_pem": cert_pem, "leaf_key_pem": key_pem}
 
@@ -1138,27 +1160,24 @@ def _probe_and_validate(
 MFL_FALLBACK_SETTLE_S = 15.0
 
 
-def _mfl_fallback(
-    host: str,
-    scan: probing.HostProbe,
-    cert_pem: str,
-    key_pem: str,
-    local_port: int | None,
-    timeout: HandshakeTimeout,
-) -> dict:
+def _mfl_fallback(host: str, attempt: Callable[[], dict], timeout: HandshakeTimeout) -> dict:
     """One handshake offering max_fragment_length after a plain one timed out.
 
     Its success is the evidence an entry is stored on the fragmenting engine
     for, never the timeout alone: a washer that has just switched its Wi-Fi
     off times out the same way. If it fails too, the plain timeout is what's
-    reported, as the more ordinary explanation.
+    reported, as the more ordinary explanation; except a rejected certificate,
+    which proves the board answered and needs the caller's own fallback.
+    `attempt` carries the reused-leaf retry the plain handshake has.
     """
     _LOGGER.debug(
         "%s: retrying in %.0f s offering max_fragment_length", host, MFL_FALLBACK_SETTLE_S
     )
     time.sleep(MFL_FALLBACK_SETTLE_S)
     try:
-        return _handshake_and_read(host, scan, cert_pem, key_pem, local_port, mfl=True)
+        return attempt()
+    except CertRejected:
+        raise
     except CannotConnect as err:
         _LOGGER.debug("%s: max_fragment_length handshake failed too: %s", host, err)
         raise timeout from err

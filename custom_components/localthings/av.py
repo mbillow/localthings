@@ -139,7 +139,7 @@ class AVControl:
     def unreachable(self) -> bool:
         """An AV board that stopped answering: switched off or gone, so its
         last state isn't carried on as an appliance's is."""
-        return self._coordinator._flat and self._coordinator._failed_cycles > 0
+        return self._coordinator._av_flat and self._coordinator._failed_cycles > 0
 
     def reads_as_off(self) -> bool:
         """Keep a wakeable, unreachable TV callable by reporting it as off.

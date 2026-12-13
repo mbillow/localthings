@@ -29,6 +29,7 @@ from custom_components.localthings.const import (
 )
 from custom_components.localthings.coordinator import DeviceSilent, LocalThingsCoordinator
 from custom_components.localthings.probing import HostProbe
+from custom_components.localthings.registry import mfl
 from custom_components.localthings.registry.by_type import registry_for
 from custom_components.localthings.registry.mfl import (
     SOURCE_OIC_RES,
@@ -39,6 +40,7 @@ from custom_components.localthings.registry.mfl import (
     candidate_hrefs,
     iter_reconnecting,
     registry_rts,
+    rt_query_key,
 )
 from custom_components.localthings.session import authentication_provider_from_entry
 from custom_components.localthings.transport import DtlsTransport
@@ -520,3 +522,219 @@ async def test_unticking_in_reconfigure_goes_back_to_a_plain_handshake(
     assert probe.call_args.args[-1] is False
     for key in (CONF_DTLS_ENGINE, CONF_READ_MODE, CONF_MFL_HREFS):
         assert key not in entry.data
+
+
+# -- losing a session to a filtered query or a reconnect ----------------------
+
+
+def test_a_filtered_query_that_doesnt_fit_is_backed_off_and_the_rest_go_on() -> None:
+    rts = registry_rts(_WASHER)
+    board = _Board(
+        {},
+        rt_answers={f"rt={rts[-1]}": [{"href": "/found/late/vs/0"}]},
+        too_big=[],
+    )
+    lost = f"rt={rts[0]}"
+    read = board.read
+
+    def read_losing_first(path, timeout=None, query=()):
+        if query and query[0] == lost and board.connects == 0:
+            board.reads.append(f"/oic/res?{lost}")
+            board._lose("/oic/res")
+        return read(path, timeout, query)
+
+    board.read = read_losing_first
+    backoff = HrefBackoff()
+
+    sources = candidate_hrefs(
+        board,
+        links=[],
+        registry=_WASHER,
+        logger=_LOG,
+        backoff=backoff,
+        reconnect=lambda: (board.connect(), True)[1],
+    )
+
+    assert board.connects == 1
+    assert sources["/found/late/vs/0"] == SOURCE_RT_QUERY
+    assert backoff.blocked(rt_query_key(rts[0]))
+    # The next discovery doesn't ask it again while it's backed off.
+    board.reads.clear()
+    candidate_hrefs(board, links=[], registry=_WASHER, logger=_LOG, backoff=backoff)
+    assert f"/oic/res?{lost}" not in board.reads
+
+
+def test_without_a_reconnect_the_queries_stop_at_a_lost_session() -> None:
+    board = _Board({})
+    board.rt_answers = {}
+    board.read_orig = board.read
+
+    def lose_on_query(path, timeout=None, query=()):
+        if query:
+            board.reads.append("?")
+            board._lose("/oic/res")
+        return board.read_orig(path, timeout, query)
+
+    board.read = lose_on_query
+    candidate_hrefs(board, links=[], registry=_WASHER, logger=_LOG)
+
+    assert board.reads == ["?"]
+    assert board.fragment_limit_hit
+
+
+def test_filtered_queries_share_one_time_budget(monkeypatch) -> None:
+    monkeypatch.setattr(mfl, "_RT_QUERY_BUDGET_S", 0.0)
+    board = _Board({})
+
+    sources = candidate_hrefs(board, links=[], registry=_WASHER, logger=_LOG)
+
+    assert not any("?rt=" in read for read in board.reads)
+    assert set(sources.values()) == {SOURCE_REGISTRY}
+
+
+class _GoneAfterLoss(_Board):
+    """A board that steps off Wi-Fi after a reply over the fragment length."""
+
+    def connect(self):
+        if self.fragment_limit_hit:
+            self.connects += 1
+            raise TimeoutError("handshake timed out")
+        super().connect()
+
+
+def test_a_board_that_doesnt_come_back_ends_the_list_with_what_was_read(monkeypatch) -> None:
+    monkeypatch.setattr(mfl, "RECONNECT_SETTLE_S", 0.0)
+    board = _GoneAfterLoss({"/a/vs/0": {"v": 1}, "/c/vs/0": {"v": 3}}, too_big=["/b/vs/0"])
+
+    out = dict(
+        iter_reconnecting(
+            board, ["/a/vs/0", "/b/vs/0", "/c/vs/0"], timeout=1.0, budget=30.0, logger=_LOG
+        )
+    )
+
+    assert out == {"/a/vs/0": {"v": 1}}
+    # Tried twice, the second after the settle.
+    assert board.connects == 2
+
+
+def test_setup_reports_a_timeout_when_the_board_doesnt_come_back(monkeypatch) -> None:
+    monkeypatch.setattr(mfl, "RECONNECT_SETTLE_S", 0.0)
+    board = _GoneAfterLoss({}, links=[])
+
+    with pytest.raises(config_flow.HandshakeTimeout):
+        config_flow._read_device(board, MOCK_HOST, 49154, mfl=True)
+
+
+def test_setup_reads_a_board_without_device0_as_mfl_per_href() -> None:
+    class _NoCollection(_Board):
+        def read(self, path, timeout=None, query=()):
+            if list(path) == ["device", "0"]:
+                self.reads.append("/device/0")
+                return 0x84, None
+            return super().read(path, timeout, query)
+
+    board = _NoCollection(
+        {
+            "/power/vs/0": {"x.com.samsung.da.power": "On"},
+            "/information/vs/0": {"x.com.samsung.da.modelNum": "DA_WM_TP2_20_COMMON|1|2"},
+        },
+        links=[{"href": "/power/vs/0"}, {"href": "/information/vs/0"}],
+        too_big=["/course/vs/0"],
+    )
+
+    info = config_flow._read_device(board, MOCK_HOST, 49154, mfl=True)
+
+    assert info["read_mode"] == READ_MODE_MFL_PER_HREF
+    assert "/power/vs/0" in info["mfl_hrefs"]
+    # The oversized course list cost a session, not the rest of the list.
+    assert board.connects == 1
+
+
+def test_a_reused_leaf_rejected_on_the_fallback_is_reminted(handshakes, monkeypatch) -> None:
+    calls, outcomes = handshakes
+    outcomes[False] = config_flow.HandshakeTimeout("plain timed out")
+    outcomes[True] = config_flow.CertRejected("reused leaf")
+    monkeypatch.setattr(config_flow, "_mint_preferred", lambda *_: ("NEW", "KEY"))
+    real = config_flow._handshake_and_read
+
+    def fresh_leaf_works(host, scan, cert_pem, key_pem, local_port=None, *, psk=None, mfl=False):
+        if cert_pem == "NEW":
+            outcomes[True] = None
+        return real(host, scan, cert_pem, key_pem, local_port, psk=psk, mfl=mfl)
+
+    monkeypatch.setattr(config_flow, "_handshake_and_read", fresh_leaf_works)
+
+    info = _probe()
+
+    assert info["dtls_engine"] == DTLS_ENGINE_MFL
+    assert info["leaf_cert_pem"] == "NEW"
+    assert calls == [False, True, True]
+
+
+def test_identity_and_liveness_reads_are_never_backed_off() -> None:
+    backoff = HrefBackoff()
+    transport = DtlsTransport(MOCK_HOST, 49154, auth=cast(Any, object()), href_backoff=backoff)
+    transport._session = cast(Any, _LibrarySession(too_big=["/oic/d"]))
+
+    with pytest.raises(FragmentLimitTimeoutError):
+        transport.read(["oic", "d"], timeout=1.0)
+    assert not backoff.blocked("/oic/d")
+
+
+# -- the coordinator treats it as an appliance --------------------------------
+
+
+def test_an_mfl_appliance_isnt_unreachable_like_a_tv(hass: HomeAssistant) -> None:
+    entry = _mfl_entry(hass, **{CONF_READ_MODE: READ_MODE_MFL_PER_HREF})
+    coordinator = LocalThingsCoordinator(hass, entry)
+    coordinator._failed_cycles = 1
+    coordinator._discovered = True
+
+    assert not coordinator.av.unreachable()
+    # Its handshake timeout is deferred like any appliance's.
+    assert coordinator._defer_reconnect_for(TimeoutError("handshake"))
+
+
+def test_hrefs_skipped_while_backed_off_are_retried_and_remembered(
+    hass: HomeAssistant,
+) -> None:
+    entry = _mfl_entry(hass, **{CONF_READ_MODE: READ_MODE_MFL_PER_HREF})
+    coordinator = LocalThingsCoordinator(hass, entry)
+    assert coordinator._href_backoff is not None
+    coordinator._href_backoff.failed("/course/vs/0")
+    board = _Board(
+        {"/power/vs/0": {"x.com.samsung.da.power": "On"}, "/course/vs/0": {"v": 1}},
+        links=[{"href": "/power/vs/0"}, {"href": "/course/vs/0"}],
+    )
+
+    class _Skipping(_Board):
+        def read(self, path, timeout=None, query=()):
+            href = "/" + "/".join(path)
+            if coordinator._href_backoff.blocked(href):
+                return 0x84, None
+            return super().read(path, timeout, query)
+
+    board.__class__ = _Skipping
+    coordinator._session = cast(Any, board)
+    coordinator._last_oic_res = board.links
+    coordinator.device_type_name = "washer"
+
+    results = coordinator._read_mfl_candidates(board)
+
+    assert "/course/vs/0" not in results
+    assert coordinator._mfl_retry_hrefs == ["/course/vs/0"]
+
+    # Once its backoff lapses, a sweep reads it and it leaves the retry list.
+    coordinator._href_backoff.answered("/course/vs/0")
+    assert coordinator._mfl_still_to_retry(board, {}) == []
+
+
+async def test_discovered_hrefs_are_added_to_the_entry(hass: HomeAssistant) -> None:
+    entry = _mfl_entry(
+        hass, **{CONF_READ_MODE: READ_MODE_MFL_PER_HREF, CONF_MFL_HREFS: ["/a/vs/0"]}
+    )
+    coordinator = LocalThingsCoordinator(hass, entry)
+
+    coordinator._persist_mfl_hrefs(["/b/vs/0"])
+
+    assert entry.data[CONF_MFL_HREFS] == ["/a/vs/0", "/b/vs/0"]

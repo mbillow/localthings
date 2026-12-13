@@ -37,6 +37,36 @@ SOURCE_REMEMBERED = "remembered"
 # budget only has to cover the ones that time out and cost a reconnect.
 MFL_ENUMERATION_BUDGET_S = 90.0
 _RT_QUERY_TIMEOUT_S = 2.5
+# All filtered queries together: a board that ignores them would otherwise
+# spend 2.5 s on each of ~50 while the session lock is held.
+_RT_QUERY_BUDGET_S = 20.0
+# These boards step off Wi-Fi for about ten seconds after trouble (#504), so
+# a reconnect that fails is tried once more after this.
+RECONNECT_SETTLE_S = 15.0
+
+
+def rt_query_key(rt: str) -> str:
+    """The HrefBackoff key for a filtered /oic/res query."""
+    return f"/oic/res?rt={rt}"
+
+
+def reconnect(transport, logger: logging.Logger) -> bool:
+    """A new session after one lost to the fragment length. Blocking.
+
+    False when the board still doesn't answer after a settle, so a caller
+    keeps what it read instead of failing on the handshake.
+    """
+    for attempt in range(2):
+        if attempt:
+            time.sleep(RECONNECT_SETTLE_S)
+        transport.close()
+        try:
+            transport.connect()
+        except Exception as e:
+            logger.debug("reconnect after a fragment-length loss failed: %s", e)
+            continue
+        return True
+    return False
 
 
 def readable(href: str) -> bool:
@@ -117,6 +147,8 @@ def candidate_hrefs(
     registry: DeviceRegistry | None,
     remembered: Iterable[str] = (),
     logger: logging.Logger,
+    backoff: HrefBackoff | None = None,
+    reconnect: Callable[[], bool] | None = None,
 ) -> dict[str, str]:
     """Every href worth one GET, mapped to the first source that named it. Blocking.
 
@@ -130,14 +162,34 @@ def candidate_hrefs(
     for href in flat_hrefs(links or []):
         sources.setdefault(href, SOURCE_OIC_RES)
     if not links:
+        deadline = time.monotonic() + _RT_QUERY_BUDGET_S
+        asked = False
         for rt in registry_rts(registry):
+            key = rt_query_key(rt)
+            if backoff is not None and backoff.blocked(key):
+                continue
+            if time.monotonic() >= deadline:
+                logger.debug("filtered /oic/res queries out of time at rt=%s", rt)
+                break
+            if asked:
+                transport.pace()
+            asked = True
             try:
                 code, body = transport.read(
                     ["oic", "res"], timeout=_RT_QUERY_TIMEOUT_S, query=[f"rt={rt}"]
                 )
             except Exception as e:
-                logger.debug("/oic/res?rt=%s: %s", rt, e)
+                logger.debug("%s: %s", key, e)
+                if not transport.fragment_limit_hit:
+                    continue
+                if backoff is not None:
+                    backoff.failed(key)
+                if reconnect is None or not reconnect():
+                    break
+                asked = False
                 continue
+            if backoff is not None:
+                backoff.answered(key)
             if code != 0x45 or not body:
                 continue
             for link in _iter_oic_res_hrefs(body):
@@ -200,7 +252,7 @@ def iter_reconnecting(
 ) -> Iterator[tuple[str, dict]]:
     """`flat.iter_resources` for setup, starting a new session after an href
     whose reply couldn't fit, so one oversized resource doesn't end the list.
-    Blocking."""
+    A board that doesn't come back ends it with what was read. Blocking."""
     from .flat import iter_resources
 
     deadline = time.monotonic() + budget
@@ -223,5 +275,6 @@ def iter_reconnecting(
         failed = transport.last_fragment_limit_href
         remaining = remaining[remaining.index(failed) + 1 :] if failed in remaining else []
         logger.debug("%s didn't fit the fragment length; new session for the rest", failed)
-        transport.close()
-        transport.connect()
+        if not reconnect(transport, logger):
+            logger.debug("no new session; keeping what was read, %d hrefs unread", len(remaining))
+            return

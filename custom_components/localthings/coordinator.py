@@ -820,6 +820,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._fragment_limit_polls = 0
         # Where each href of an MFL per-href read came from (registry/mfl.py).
         self._mfl_sources: dict[str, str] = {}
+        # Candidates discovery skipped while backed off: read again on full
+        # sweeps until they answer or stop timing out, so _regrow binds them.
+        self._mfl_retry_hrefs: list[str] = []
         self._read_mode_checked = False
         self._flat_poll = 0
         self._subpoll_turn = 0
@@ -1599,6 +1602,21 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.hass.config_entries.async_update_entry(self._entry, data=data)
 
     @callback
+    def _persist_mfl_hrefs(self, hrefs: list[str]) -> None:
+        """Add what an MFL discovery found to the entry's remembered hrefs, so
+        the next start lists them even if /oic/res and its queries don't
+        arrive. Only ever grows: a timeout this run isn't proof of absence."""
+        if not self._mfl_reads:
+            return
+        stored = list(self._entry.data.get(CONF_MFL_HREFS) or ())
+        merged = sorted({*stored, *hrefs})
+        if merged == sorted(stored):
+            return
+        self.hass.config_entries.async_update_entry(
+            self._entry, data={**self._entry.data, CONF_MFL_HREFS: merged}
+        )
+
+    @callback
     def _persist_moved_port(self) -> None:
         """Record a port `_connect_session` followed, once a poll proved it."""
         port, self._moved_port = self._moved_port, None
@@ -2083,7 +2101,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # Hrefs not heard from this run go last, so their timeouts can't
             # use up the budget before the ones that answer are read.
             hrefs = sorted(
-                ({bound.href for bound in self.bound} | set(self._cold_hrefs)) - skip,
+                (
+                    {bound.href for bound in self.bound}
+                    | set(self._cold_hrefs)
+                    | set(self._mfl_retry_hrefs)
+                )
+                - skip,
                 key=lambda href: (href in self._unconfirmed or href in self._pruned, href),
             )
             if hrefs and results and self._read_per_href_lock:
@@ -2103,6 +2126,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         stop=lambda: self._session is not sess or _fragment_lost(sess),
                     )
                 )
+                if self._mfl_retry_hrefs:
+                    self._mfl_retry_hrefs = self._mfl_still_to_retry(sess, results)
             elif not results:
                 return {}
         if not results:
@@ -2123,6 +2148,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             registry=family,
             remembered=self._entry.data.get(CONF_MFL_HREFS, ()),
             logger=self._log,
+            backoff=self._href_backoff,
+            # Same transport, so the reads below and their stop check go on
+            # with it; no settle wait while the session lock is held.
+            reconnect=lambda: self._reconnect_in_place(sess),
         )
         results = dict(
             iter_resources(
@@ -2139,7 +2168,37 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 f"{sess.last_fragment_limit_href} didn't fit the fragment length; "
                 "reading again on a new session"
             )
+        backoff = self._href_backoff
+        self._mfl_retry_hrefs = sorted(
+            href
+            for href in self._mfl_sources
+            if href not in results and backoff is not None and backoff.blocked(href)
+        )
+        self.hass.add_job(self._persist_mfl_hrefs, sorted({*results, *self._mfl_retry_hrefs}))
         return results
+
+    def _reconnect_in_place(self, sess) -> bool:
+        """A new session on `sess` after a filtered query took it. Blocking."""
+        if self._session is not sess:
+            return False
+        try:
+            sess.close()
+            sess.connect()
+        except Exception as e:
+            self._log.debug("reconnect after a filtered query failed: %s", e)
+            return False
+        return True
+
+    def _mfl_still_to_retry(self, sess, results: dict[str, dict]) -> list[str]:
+        """Retry hrefs a sweep didn't settle: still backed off, or not reached
+        before a reply over the fragment length ended it."""
+        backoff = self._href_backoff
+        lost = _fragment_lost(sess)
+        return [
+            href
+            for href in self._mfl_retry_hrefs
+            if href not in results and (lost or (backoff is not None and backoff.blocked(href)))
+        ]
 
     def _poll_hrefs_blocking(
         self,
@@ -3715,8 +3774,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # A flat board's reads never raise one (iter_resources swallows them,
         # the liveness GET fails as RuntimeError), so a TimeoutError here is
         # its handshake: the board is off. Deferring would carry its last
-        # state on as live every other cycle (see _device_unreachable).
-        if self._flat:
+        # state on as live every other cycle (see _device_unreachable). An
+        # MFL per-href board is an appliance, whose state is carried anyway.
+        if self._av_flat:
             return False
         self._consecutive_poll_timeouts += 1
         return self._consecutive_poll_timeouts < self._POLL_TIMEOUT_LIMIT
