@@ -543,7 +543,7 @@ def test_a_filtered_query_that_doesnt_fit_is_backed_off_and_the_rest_go_on() -> 
             board._lose("/oic/res")
         return read(path, timeout, query)
 
-    board.read = read_losing_first
+    board.read = cast(Any, read_losing_first)
     backoff = HrefBackoff()
 
     sources = candidate_hrefs(
@@ -567,15 +567,15 @@ def test_a_filtered_query_that_doesnt_fit_is_backed_off_and_the_rest_go_on() -> 
 def test_without_a_reconnect_the_queries_stop_at_a_lost_session() -> None:
     board = _Board({})
     board.rt_answers = {}
-    board.read_orig = board.read
+    read = board.read
 
     def lose_on_query(path, timeout=None, query=()):
         if query:
             board.reads.append("?")
             board._lose("/oic/res")
-        return board.read_orig(path, timeout, query)
+        return read(path, timeout, query)
 
-    board.read = lose_on_query
+    board.read = cast(Any, lose_on_query)
     candidate_hrefs(board, links=[], registry=_WASHER, logger=_LOG)
 
     assert board.reads == ["?"]
@@ -700,8 +700,9 @@ def test_hrefs_skipped_while_backed_off_are_retried_and_remembered(
 ) -> None:
     entry = _mfl_entry(hass, **{CONF_READ_MODE: READ_MODE_MFL_PER_HREF})
     coordinator = LocalThingsCoordinator(hass, entry)
-    assert coordinator._href_backoff is not None
-    coordinator._href_backoff.failed("/course/vs/0")
+    backoff = coordinator._href_backoff
+    assert backoff is not None
+    backoff.failed("/course/vs/0")
     board = _Board(
         {"/power/vs/0": {"x.com.samsung.da.power": "On"}, "/course/vs/0": {"v": 1}},
         links=[{"href": "/power/vs/0"}, {"href": "/course/vs/0"}],
@@ -710,13 +711,13 @@ def test_hrefs_skipped_while_backed_off_are_retried_and_remembered(
     class _Skipping(_Board):
         def read(self, path, timeout=None, query=()):
             href = "/" + "/".join(path)
-            if coordinator._href_backoff.blocked(href):
+            if backoff.blocked(href):
                 return 0x84, None
             return super().read(path, timeout, query)
 
     board.__class__ = _Skipping
     coordinator._session = cast(Any, board)
-    coordinator._last_oic_res = board.links
+    coordinator._last_oic_res = board.links or []
     coordinator.device_type_name = "washer"
 
     results = coordinator._read_mfl_candidates(board)
@@ -725,7 +726,7 @@ def test_hrefs_skipped_while_backed_off_are_retried_and_remembered(
     assert coordinator._mfl_retry_hrefs == ["/course/vs/0"]
 
     # Once its backoff lapses, a sweep reads it and it leaves the retry list.
-    coordinator._href_backoff.answered("/course/vs/0")
+    backoff.answered("/course/vs/0")
     assert coordinator._mfl_still_to_retry(board, {}) == []
 
 
