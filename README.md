@@ -110,6 +110,8 @@ An appliance that exposes more than one device, such as each indoor unit of a mu
 
 **Keep appliances registered in SmartThings.** If you remove an appliance from SmartThings, it resets its network settings the next time it reaches Samsung's servers. It then drops off Wi-Fi until you set it up in the app again. This happens even if you block its internet access most of the time.
 
+**Some appliances drop off Wi-Fi during setup.** Some washers, dryers, fridges and heat pumps leave Wi-Fi for several seconds whenever setup tries to connect, and setup ends with a handshake timeout. These appliances need max_fragment_length, which keeps each DTLS message small enough to fit in one Wi-Fi frame. When a plain handshake times out, setup waits for the appliance to come back and tries once more with max_fragment_length. Only if that works does the entry keep using it. To use it from the start, tick **Use max_fragment_length** when adding the appliance or in **Reconfigure**. Unticking it in **Reconfigure** goes back to a plain handshake. Under max_fragment_length, some appliances can't send their full resource list in one reply. LocalThings then reads each resource on its own, and the entry's diagnostics show where its list of resources came from.
+
 **Some washers and dryers stop counting energy without SmartThings.** On the DA_WM_TP2_20_COMMON board (for example the WW80T654ALX and DV80T6220LX), the energy total stops increasing while the appliance can't reach SmartThings, and resumes once it reconnects. LocalThings can only show what the appliance records, so if your energy sensor stays at one value while cycles run, check that the appliance can reach Samsung's servers.
 
 ### Restarting while an appliance is powered off
