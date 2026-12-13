@@ -21,6 +21,9 @@ with Smart Monitors, plus its own entities:
 - The `search`, `open_settings`, `set_sleep_timer` and `forget_known_apps`
   actions.
 - A **picture mode** select.
+- A read-only **sound output** sensor (TV speaker, HDMI eARC, optical), with
+  the output list as attributes. The TV acknowledges output writes but doesn't
+  switch, so it is not a select ([sound output](investigations/tv-sound-output.md)).
 - Optional low-latency **camera casting**, off by default (below).
 
 Source and sound-mode names come from the TV; duplicate input names are
@@ -124,6 +127,13 @@ redacted for publication. Its `device0` list is only the fixture loader's wrappe
 for flat per-href resources; the TV does not serve a `/device/0` Collection.
 Resources absent from the cache or timed out are not fabricated. The capture's
 Game HDR current mode is not advertised as writable, so it is not a new option.
+
+A second fixture is the full 66-resource diagnostics download from a
+KQ77SC95AFXKR (2023, Korea) on 2026-12-08, TV on with an HDMI eARC soundbar,
+redacted the same way. On that TV the sound-mode list follows the input (a game
+mode on a console input), the Ambient Mode button enters Ambient Mode even on
+an OLED and `KEY_EXIT` leaves it, and `KEY_CHUP`/`KEY_CHDOWN` change channel on
+an HDMI set-top box over CEC (`KEY_PAUSE`/`KEY_PLAY` did nothing on that box).
 
 WSS remote tokens and external-speaker mute routing are not included. With
 external audio, the TV can report stale audio state: target the speaker entity

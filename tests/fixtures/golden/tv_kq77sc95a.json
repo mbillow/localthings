@@ -1,0 +1,12 @@
+{
+  "state_keys": [
+    "channel",
+    "illuminance",
+    "media_player",
+    "network_connection",
+    "now_showing",
+    "open_app",
+    "picture_mode",
+    "sound_output"
+  ]
+}
