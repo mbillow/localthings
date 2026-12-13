@@ -34,6 +34,12 @@ REGISTRY = DeviceRegistry(
             # current speed and grill-area ids with no state; it has no hood.
             Capability(href="/hood/fanspeed/vs/0"),
             Capability(href="/multigrills/vs/0"),
+            # A propane NX6512A's energy meter (#1048) reads -500 W and
+            # 0x38000000 Wh at rest: placeholders, so no entity.
+            Capability(href="/energy/energy/consumption/0"),
+            Capability(href="/energy/energy/consumption/1"),
+            Capability(href="/energy/energy/consumption/vs/0"),
+            Capability(href="/energy/energy/consumption/vs/1"),
             # The diagnosisStart shape the oven registry binds (#300), here on
             # an NX58K7850SS Flex Duo's two cavities (#624).
             dishwasher.DIAGNOSIS,
