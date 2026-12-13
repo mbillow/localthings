@@ -1,7 +1,8 @@
 # Samsung TV
 
 A Samsung TV reporting `oic.d.tv` uses the Tizen capability profile shared
-with Smart Monitors, plus its own entities:
+with Smart Monitors and The Premiere projectors (`x.com.st.d.projector`), plus
+its own entities:
 
 - **Media player** on the shared AV platform: power-off, volume, mute, input
   and sound mode, each offered only while the TV reports it writable. Channel,

@@ -1,0 +1,16 @@
+"""Samsung projector registry (x.com.st.d.projector, #1054).
+
+A flat Tizen TV board (registry/flat.py) with no /information/vs/0, so it
+routes on /oic/d alone.
+"""
+
+import dataclasses
+
+from .tv import REGISTRY as TV_REGISTRY
+
+# The Premiere (SP-LSP9TFAX, #1054) serves the TV's /sec/tv/* tree and calls
+# itself a projector in /sec/tv/deviceinfo. Like the monitor, it waits for a
+# capture in standby before getting the TV's awake_href and per-href reads.
+REGISTRY = dataclasses.replace(
+    TV_REGISTRY, name="projector", awake_href=None, read_per_href_lock=False
+)

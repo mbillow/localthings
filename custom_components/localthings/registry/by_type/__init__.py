@@ -19,6 +19,7 @@ from . import (
     microwave,
     monitor,
     oven,
+    projector,
     range_hood,
     refrigerator,
     robot_vacuum,
@@ -63,6 +64,7 @@ _REGISTRY_BY_KEY: dict[str, DeviceRegistry] = {
     "microwave": microwave.REGISTRY,
     "monitor": monitor.REGISTRY,
     "oven": oven.REGISTRY,
+    "projector": projector.REGISTRY,
     "range": _range.REGISTRY,
     "range_hood": range_hood.REGISTRY,
     "refrigerator": refrigerator.REGISTRY,
@@ -295,6 +297,7 @@ _OIC_TYPE_TO_KEY: dict[str, str] = {
     # reports washer resources too, but nothing that runs a cycle (#626).
     "x.com.st.d.microfiberfilter": "microfiber_filter",
     "x.com.st.d.monitor": "monitor",  # issue #815
+    "x.com.st.d.projector": "projector",  # issue #1054
     "x.com.st.d.stickcleaner": "vacuum_station",
     "x.com.st.d.steamcloset": "air_dresser",
     "x.com.st.d.winecellar": "refrigerator",  # issue #328 -- same TP1X_REF_21K board
