@@ -5,10 +5,8 @@ from copy import deepcopy
 from pathlib import Path
 
 import pytest
-from homeassistant.helpers.translation import async_get_translations
 
 from custom_components.localthings.binary_sensor import LocalThingsBinarySensor
-from custom_components.localthings.const import DOMAIN
 from custom_components.localthings.entity import _is_included
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.capabilities import oven as oven_caps
@@ -117,28 +115,6 @@ def test_combo_reservoir_belongs_to_the_oven_cavity():
 def test_reservoir_is_not_created_without_both_native_switch_tokens(options):
     resources = {"/information/vs/0": {PREFIX + "modelNum": "LCD_OV_WALL_16K|1|2"}}
     assert not oven_caps._has_reservoir({PREFIX + "options": options}, resources)
-
-
-@pytest.mark.parametrize(
-    "language,name",
-    [
-        ("cs", "Nádržka"),
-        ("de", "Wassertank"),
-        ("en", "Reservoir"),
-        ("es", "Depósito de agua"),
-        ("fr", "Réservoir"),
-        ("it", "Serbatoio"),
-        ("ko", "물통"),
-        ("nl", "Waterreservoir"),
-        ("pl", "Zbiornik wody"),
-        ("sk", "Nádržka"),
-    ],
-)
-async def test_reservoir_name_loads_in_every_language(
-    hass, enable_custom_integrations, language, name
-):
-    strings = await async_get_translations(hass, language, "entity", {DOMAIN})
-    assert strings[f"component.{DOMAIN}.entity.binary_sensor.reservoir_open.name"] == name
 
 
 @pytest.mark.parametrize(

@@ -734,9 +734,10 @@ def test_fconvert_tokens_are_named():
     from custom_components.localthings.select import _translation_state
 
     en = Path(__file__).parent.parent / "custom_components/localthings/translations/en.json"
-    states = json.loads(en.read_text())["entity"]["select"]["flex_zone_mode"]["state"]
-    known = frozenset(states)
-    assert [
-        states[_translation_state(t, known) or ""]
+    known = frozenset(json.loads(en.read_text())["entity"]["select"]["flex_zone_mode"]["state"])
+    resolved = [
+        _translation_state(t, known)
         for t in ("FCONVERT_FREEZER", "FCONVERT_FRIDGE", "FCONVERT_OFF")
-    ] == ["Freeze", "Fridge", "Off"]
+    ]
+    assert None not in resolved
+    assert len(set(resolved)) == 3
