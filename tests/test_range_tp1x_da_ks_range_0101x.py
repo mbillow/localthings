@@ -125,3 +125,31 @@ def test_divider_sensor_reads_off_when_the_divider_is_out():
     assert connected == "/connected/vs/1"
     resources = {**full_resources, connected: {"x.com.samsung.da.connected": "Off"}}
     assert flatten(bound, resources)["subdevice1_divider"] is False
+
+
+def test_a_gas_ranges_placeholder_energy_meter_is_not_a_gap():
+    """An NX6512A reports -500 W and 939524096 Wh on four doubled
+    /energy/energy/... hrefs (#1048); they bind no entity and leave no gap."""
+    resources, _oic_res, _seeds = _load_device_full(FIXTURE)
+    meter = {
+        "x.com.samsung.da.instantaneousPower": "-500",
+        "x.com.samsung.da.instantaneousPowerUnit": "W",
+        "x.com.samsung.da.cumulativePower": "939524096",
+        "x.com.samsung.da.cumulativeUnit": "Wh",
+    }
+    hrefs = [
+        "/energy/energy/consumption/0",
+        "/energy/energy/consumption/1",
+        "/energy/energy/consumption/vs/0",
+        "/energy/energy/consumption/vs/1",
+    ]
+    for href in hrefs:
+        resources[href] = dict(meter) if "/vs/" in href else {}
+    from custom_components.localthings.registry.discovery import discover
+
+    reg = resolve(resources, device_types=DEVICE_TYPES)
+    assert reg is not None
+    unbound = []
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=unbound.append)
+    assert not set(hrefs) & set(unbound)
+    assert not {b.href for b in bound} & set(hrefs)

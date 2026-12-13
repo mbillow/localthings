@@ -158,6 +158,9 @@ IGNORED: list[Capability] = [
     # SmartThings built-in hub module state (onboarding flags, hub and
     # account IDs), issue #786 -- account plumbing, not appliance state.
     Capability(href="/sec/da/iotHub"),
+    # A misspelled copy of /remotectrl/vs/0 with the same flag, served next to
+    # it by a DA_WM_TP1_21_COMMON washer (WW90DG6U85LBU1, #1022).
+    Capability(href="/remotectrl/vsvs"),
 ]
 
 

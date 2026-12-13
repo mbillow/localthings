@@ -4,7 +4,7 @@ from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import for_device_by_model, resolve
 from custom_components.localthings.registry.capabilities import dryer, ignored
 from custom_components.localthings.registry.discovery import discover
-from custom_components.localthings.registry.entities import SelectDesc, SensorDesc
+from custom_components.localthings.registry.entities import ButtonDesc, SelectDesc, SensorDesc
 from tests.conftest import _load_device
 
 
@@ -453,3 +453,34 @@ def test_awm_m64_dryer_binds_its_sound_and_panel_resources():
     assert state["sound_tone"] == "1"
     assert state["sound_volume"] == 7
     assert state["sound_output"] == "speaker"
+
+
+def test_a_dryer_gets_the_washers_diagnosis_button():
+    """The DV90DB7845GEU4 serves the washer's /diagnosis/vs/0 (#1017): the
+    button is added and the sensor keeps its key."""
+    resources = _load_device("dryer_dv90db7845geu4")
+    reg = resolve(resources, device_types=("oic.wk.d", "oic.d.dryer"))
+    assert reg is not None
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
+    keys = {b.desc.key for b in bound if b.href == "/diagnosis/vs/0"}
+    assert keys == {"diagnosis", "diagnosis_start"}
+    button = next(b.desc for b in bound if b.desc.key == "diagnosis_start")
+    assert isinstance(button, ButtonDesc) and button.write_fn is not None
+    assert button.write_fn("Start", {}) == (
+        ["diagnosis", "vs", "0"],
+        {"x.com.samsung.da.diagnosisStart": "Start"},
+    )
+
+
+def test_the_diagnosis_button_stays_off_unconfirmed_dryer_boards():
+    """Only the DA_WM_TP1_21 board's start write is matched to the washer's (#1017)."""
+    resources = _load_device("dryer_tp6x_8888")
+    reg = resolve(resources)
+    assert reg is not None
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
+    keys = {b.desc.key for b in bound if b.href == "/diagnosis/vs/0"}
+    assert "diagnosis" in keys
+    assert any(
+        b.desc.key == "diagnosis_start" and b.desc.exists_fn and not b.desc.exists_fn({}, resources)
+        for b in bound
+    )

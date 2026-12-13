@@ -219,6 +219,9 @@ def _app_locked(dial, field, options):
 
 WASHER_SETTINGS = Capability(
     href="/washer/vs/0",
+    # Sub-polled like the dryer's: on the summary batch alone, a temperature
+    # or spin change made on the panel took up to 30 s to show (#1040).
+    poll_tier="warm",
     entities=(
         # The wash-control selects self-gate on the device reporting
         # the control at all (see _wash_control_present) -- invisible on real

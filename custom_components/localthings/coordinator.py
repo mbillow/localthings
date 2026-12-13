@@ -2670,8 +2670,17 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     def _judged(self, resources: dict[str, dict]) -> Callable[[BoundEntity], bool]:
         """is_included against one discovery's evidence, which the state
-        cache doesn't hold yet."""
-        return lambda bound: is_included(bound, self, evidence=resources)
+        cache doesn't hold yet. Each subdevice's canonical view is built once
+        for the pass rather than once per entity, so callers must use the
+        result before `resources` changes."""
+        views: dict[Subdevice, dict] = {}
+
+        def view(subdevice: Subdevice) -> dict:
+            if subdevice not in views:
+                views[subdevice] = self.evidence_canonical(resources, subdevice)
+            return views[subdevice]
+
+        return lambda bound: is_included(bound, self, evidence=resources, evidence_view=view)
 
     def _judge_registration(self, resources: dict[str, dict]) -> None:
         self.registration.judge(self.bound, self._late_bound(), self._judged(resources))

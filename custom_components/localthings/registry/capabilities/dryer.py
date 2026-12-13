@@ -11,7 +11,7 @@ the /course/vs/0 cycle select -- lives in laundry.py.
 """
 
 from ..capability import Capability
-from ..entities import BinarySensorDesc, SelectDesc, SensorDesc, SwitchDesc
+from ..entities import BinarySensorDesc, ButtonDesc, SelectDesc, SensorDesc, SwitchDesc
 from .common import diagnosis_status, option_value
 from .laundry import (
     LAUNDRY_OUT_TIME,
@@ -256,6 +256,12 @@ DRYER_COURSE = Capability(
     ),
 )
 
+
+def _is_tp1_21_board(resources) -> bool:
+    info = (resources or {}).get("/information/vs/0") or {}
+    return str(info.get("x.com.samsung.da.modelNum", "")).startswith("DA_WM_TP1_21_")
+
+
 DRYER_DIAGNOSIS = Capability(
     href="/diagnosis/vs/0",
     poll_tier="warm",
@@ -267,6 +273,21 @@ DRYER_DIAGNOSIS = Capability(
             device_class="enum",
             options=("ready",),
             value_fn=diagnosis_status,
+        ),
+        # The washer's button through dishwasher.DIAGNOSIS, on the board where
+        # a dryer serves the same /diagnosis/vs/0 (DV90DB7845GEU4, #1017). The
+        # sensor keeps its own key so existing entity IDs don't change.
+        ButtonDesc(
+            key="diagnosis_start",
+            field="",
+            payload="Start",
+            icon="mdi:play-circle-outline",
+            entity_category="diagnostic",
+            exists_fn=lambda rep, resources: _is_tp1_21_board(resources),
+            write_fn=lambda p, rep, href=None: (
+                ["diagnosis", "vs", "0"],
+                {"x.com.samsung.da.diagnosisStart": p},
+            ),
         ),
     ),
 )

@@ -3,6 +3,9 @@ requires-python = ">=3.13"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+# With -n, hand idle workers queued tests rather than fixed batches: the
+# per-fixture parametrizations vary from 0.1 s to 3 s apiece.
+addopts = "--dist worksteal"
 
 [tool.ruff]
 target-version = "py313"

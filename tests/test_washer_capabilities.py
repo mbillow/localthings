@@ -23,6 +23,21 @@ class TestWasherSettings:
     def test_href(self):
         assert washer.WASHER_SETTINGS.href == "/washer/vs/0"
 
+    def test_sub_polled_like_the_dryers(self):
+        """Panel changes to temperature and spin showed up to 30 s late on the
+        summary batch alone (#1040)."""
+        from custom_components.localthings.registry.by_type import washer as washer_registry
+        from custom_components.localthings.registry.discovery import discover
+
+        tiers = {}
+        discover(
+            _load_device("washer"),
+            washer_registry.REGISTRY.capabilities,
+            washer_registry.REGISTRY.pattern_capabilities,
+            tier_log=tiers.__setitem__,
+        )
+        assert tiers["/washer/vs/0"] == "warm"
+
     def test_wash_temperature_read(self):
         desc = next(
             e
