@@ -9,8 +9,9 @@ import dataclasses
 from .tv import REGISTRY as TV_REGISTRY
 
 # The Premiere (SP-LSP9TFAX, #1054) serves the TV's /sec/tv/* tree and calls
-# itself a projector in /sec/tv/deviceinfo. Like the monitor, it waits for a
-# capture in standby before getting the TV's awake_href and per-href reads.
+# itself a projector in /sec/tv/deviceinfo. In standby it answers every read
+# with its switch off, so it keeps polling and reads as off. The TV's
+# awake_href would make it unavailable instead: it has no Wake-on-LAN path.
 REGISTRY = dataclasses.replace(
     TV_REGISTRY, name="projector", awake_href=None, read_per_href_lock=False
 )

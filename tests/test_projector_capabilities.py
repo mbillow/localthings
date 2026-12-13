@@ -42,9 +42,24 @@ def test_reads_the_tv_media_surface():
     }
 
 
+def test_reads_as_off_in_standby():
+    """In standby it still answers every read, with its switch off (#1054)."""
+    resources = _load_device(f"{NAME}_standby")
+    reg = resolve(resources, device_types=DEVICE_TYPES)
+    assert reg is not None
+    unbound = []
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=unbound.append)
+    assert unbound == []
+    state = flatten(bound, resources)
+    assert state["media_player"] == "off"
+    # The picture mode ids drop their HDR suffix in standby; the select's
+    # options come from supportedModes, so they follow.
+    assert state["picture_mode"] == "modeStandard"
+
+
 def test_shares_the_tv_capabilities_but_not_its_standby_handling():
-    """No projector has been captured in standby, so it waits for one, as
-    the monitor did (#815)."""
+    """Standby answers every read, so the TV's awake_href, which would make
+    it unavailable rather than off, is left out (#1054)."""
     reg = resolve(_load_device(NAME), device_types=DEVICE_TYPES)
     assert reg is not None
     assert reg.capabilities == TV_REGISTRY.capabilities
