@@ -29,6 +29,7 @@ from .registry.entities import PLATFORM_OF
 
 if TYPE_CHECKING:
     from .coordinator import LocalThingsCoordinator
+    from .registry.subdevices import Subdevice
 
 EntityId = tuple[str, str, str]
 
@@ -61,6 +62,7 @@ def is_included(
     *,
     live: bool = False,
     evidence: dict[str, dict] | None = None,
+    evidence_view: Callable[[Subdevice], dict] | None = None,
 ) -> bool:
     """Return False if the entity should not be registered for this device.
 
@@ -85,8 +87,9 @@ def is_included(
     load (issue #295) doesn't filter rehydrated entities away. Runtime
     presence checks use `live=True` so the saved snapshot can't freeze them.
     `evidence` judges against a discovery's resources the state cache
-    doesn't hold yet. A `requires_href` entity also needs the device to
-    have that href (coordinator.has_href).
+    doesn't hold yet; `evidence_view`, if given, supplies its canonical view
+    per subdevice, so a whole pass builds each view once. A `requires_href`
+    entity also needs the device to have that href (coordinator.has_href).
     """
     if bound.desc.requires_href and not coordinator.has_href(bound.desc.requires_href):
         return False
@@ -95,9 +98,12 @@ def is_included(
         if rep is None:
             return False
         if bound.desc.exists_fn is not None:
-            return bound.desc.exists_fn(
-                rep, coordinator.evidence_canonical(evidence, bound.subdevice)
+            view = (
+                evidence_view(bound.subdevice)
+                if evidence_view is not None
+                else coordinator.evidence_canonical(evidence, bound.subdevice)
             )
+            return bound.desc.exists_fn(rep, view)
         return _field_included(bound, rep)
     # live reads the one rep: last_resources copies the whole cache, and this
     # runs on every update for each dynamic-presence entity.
