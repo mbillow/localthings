@@ -590,8 +590,9 @@ def _artik051_hood_slot(rep, resources):
 # reads back what the hood does: /mode/vs/0 and /power/vs/0 stay Off with the
 # light or fan switched on by a write or on the hood itself. So the fan and
 # light are write-only with an assumed state, and the slot's other readings
-# (fan setting, timer) are left out as constants. The writes land with Smart
-# Control off.
+# (fan setting, timer, Bluetooth) are left out: they are constant or come and
+# go between reads, which can also report Lamp_NotSupported while the light
+# works. The writes land with Smart Control off.
 ARTIK051_HOOD_POWER = Capability(
     href="/power/vs/0",
     match_fn=_artik051_hood_slot,
@@ -612,13 +613,6 @@ ARTIK051_HOOD_MODE = Capability(
     match_fn=_artik051_hood_slot,
     model_fn=_artik051_hood_model,
     entities=(
-        BinarySensorDesc(
-            key="paired_hood_connected",
-            field="x.com.samsung.da.options",
-            device_class="connectivity",
-            value_fn=lambda options: _option_on(options, "Bluetooth"),
-            exists_fn=_option_present("Bluetooth"),
-        ),
         LightDesc(
             key="paired_hood_light",
             field="x.com.samsung.da.options",
@@ -627,7 +621,6 @@ ARTIK051_HOOD_MODE = Capability(
             needs_remote_control=False,
             command_fn=lambda payload: True,
             assumed_state=True,
-            exists_fn=_option_present("Lamp"),
         ),
         SensorDesc(
             key="paired_hood_model",

@@ -42,7 +42,6 @@ def test_the_hood_is_subdevice_1_with_hood_entities_only():
     assert hood_keys == {
         "alarm_code",
         "cloud_connected",
-        "paired_hood_connected",
         "paired_hood_fan",
         "paired_hood_light",
         "paired_hood_model",
@@ -50,6 +49,32 @@ def test_the_hood_is_subdevice_1_with_hood_entities_only():
     hood_caps = {b.capability for b in bound if b.subdevice.key == "1"}
     assert ARTIK051_HOOD_POWER in hood_caps and ARTIK051_HOOD_MODE in hood_caps
     assert LEGACY_HOOD_POWER not in hood_caps and LEGACY_HOOD_MODE not in hood_caps
+
+
+# The same slot, read after a Home Assistant restart: a shorter options list
+# without Bluetooth, reporting Lamp_NotSupported while the light worked.
+_SHORT_OPTIONS = [
+    "DeviceType_NK7000MM_VT",
+    "FanSpeed_5",
+    "Lamp_NotSupported",
+    "ShutOffTimerState_Ready",
+]
+
+
+def test_the_hood_binds_the_same_from_its_short_read():
+    resources, oic_res, seeds = _load_device_full(NAME)
+    seed = [
+        {**e, "rep": {"x.com.samsung.da.options": _SHORT_OPTIONS}}
+        if e.get("href") == "/mode/vs/1"
+        else e
+        for e in seeds["/device/1"]
+    ]
+    bound, _materialized, _skipped, _full, _name = _discover_full(
+        resources, oic_res, {"/device/1": seed}
+    )
+
+    hood_keys = {b.desc.key for b in bound if b.subdevice.key == "1"}
+    assert {"paired_hood_fan", "paired_hood_light", "paired_hood_model"} <= hood_keys
 
 
 def test_the_cooktop_keeps_its_burners():
