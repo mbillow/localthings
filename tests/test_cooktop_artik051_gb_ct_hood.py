@@ -7,6 +7,9 @@ hood with write-only controls rather than as a second cooktop.
 
 from typing import ClassVar, cast
 
+from homeassistant.core import HomeAssistant, State
+from pytest_homeassistant_custom_component.common import mock_restore_cache
+
 from custom_components.localthings.coordinator import LocalThingsCoordinator
 from custom_components.localthings.fan import LocalThingsAssumedHoodFan
 from custom_components.localthings.light import LocalThingsLight
@@ -118,6 +121,9 @@ class _FakeCoordinator:
     def device_info_for(self, subdevice):
         return {}
 
+    def async_add_listener(self, update_callback, context=None):
+        return lambda: None
+
     async def async_send_command(self, bound, payload):
         self.commands.append(payload)
         return self._sent
@@ -161,8 +167,9 @@ async def test_the_fan_shows_the_last_command():
     assert coordinator.commands == [("power", True), ("speed", "2")]
     assert fan.is_on is True and fan.percentage == 50
 
+    # Power On again: the hood may have been switched off on its own buttons.
     await fan.async_set_percentage(100)
-    assert coordinator.commands[-1] == ("speed", "4")
+    assert coordinator.commands[-2:] == [("power", True), ("speed", "4")]
     assert fan.percentage == 100
 
     await fan.async_turn_off()
@@ -170,14 +177,57 @@ async def test_the_fan_shows_the_last_command():
     assert fan.is_on is False and fan.percentage == 0
 
 
-async def test_turning_the_fan_on_starts_it_on_low():
+async def test_turning_the_fan_on_always_sends_power_on():
     fan, coordinator = _entity(LocalThingsAssumedHoodFan, "paired_hood_fan")
 
     await fan.async_turn_on()
     await fan.async_turn_on()
 
-    assert coordinator.commands == [("power", True)]
+    assert coordinator.commands == [("power", True), ("power", True)]
     assert fan.percentage == 25
+
+
+async def test_the_light_always_sends_its_command():
+    light, coordinator = _entity(LocalThingsLight, "paired_hood_light")
+
+    await light.async_turn_on()
+    await light.async_turn_on()
+
+    assert coordinator.commands == [True, True]
+
+
+async def test_the_fan_restores_its_last_command(hass: HomeAssistant):
+    fan, _coordinator = _entity(LocalThingsAssumedHoodFan, "paired_hood_fan")
+    fan.hass = hass
+    fan.entity_id = "fan.test_hood"
+    mock_restore_cache(hass, [State(fan.entity_id, "on", {"percentage": 75})])
+
+    await fan.async_added_to_hass()
+
+    assert fan.is_on is True
+    assert fan.percentage == 75
+
+
+async def test_the_light_restores_its_last_command(hass: HomeAssistant):
+    light, _coordinator = _entity(LocalThingsLight, "paired_hood_light")
+    light.hass = hass
+    light.entity_id = "light.test_hood"
+    mock_restore_cache(hass, [State(light.entity_id, "on")])
+
+    await light.async_added_to_hass()
+
+    assert light.is_on is True
+
+
+async def test_an_unknown_last_state_stays_unknown(hass: HomeAssistant):
+    fan, _coordinator = _entity(LocalThingsAssumedHoodFan, "paired_hood_fan")
+    fan.hass = hass
+    fan.entity_id = "fan.test_hood"
+    mock_restore_cache(hass, [State(fan.entity_id, "unavailable")])
+
+    await fan.async_added_to_hass()
+
+    assert fan.is_on is None
 
 
 async def test_a_speed_after_a_failed_power_on_is_not_sent():

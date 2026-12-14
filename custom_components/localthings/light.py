@@ -6,8 +6,10 @@ from typing import cast
 
 from homeassistant.components.light import ATTR_BRIGHTNESS, ColorMode, LightEntity
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import STATE_OFF, STATE_ON
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.restore_state import RestoreEntity
 
 from .const import DOMAIN
 from .coordinator import LocalThingsCoordinator
@@ -30,7 +32,7 @@ async def async_setup_entry(
     )
 
 
-class LocalThingsLight(LocalThingsEntity, LightEntity):
+class LocalThingsLight(LocalThingsEntity, LightEntity, RestoreEntity):
     def __init__(self, coordinator: LocalThingsCoordinator, bound) -> None:
         super().__init__(coordinator, bound)
         desc = cast(LightDesc, bound.desc)
@@ -40,6 +42,15 @@ class LocalThingsLight(LocalThingsEntity, LightEntity):
         self._attr_supported_color_modes = {color_mode}
         self._attr_assumed_state = desc.assumed_state
         self._assumed_on: bool | None = None
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        if not self._attr_assumed_state:
+            return
+        # An assumed state is the last command, so it survives a restart.
+        last = await self.async_get_last_state()
+        if last is not None and last.state in (STATE_ON, STATE_OFF):
+            self._assumed_on = last.state == STATE_ON
 
     @property
     def is_on(self) -> bool | None:
