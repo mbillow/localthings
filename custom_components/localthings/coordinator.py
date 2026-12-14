@@ -1660,7 +1660,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # (issue #435).
         sess = create_transport(
             {**self._entry.data, CONF_PORT: port},
-            on_notification=self._observe.on_notification,
+            on_observe_delivery=self._observe.on_delivery,
             local_port=local_port,
             href_backoff=self._href_backoff,
         )
@@ -2368,9 +2368,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         In observe-primary mode this is a no-op for hrefs the device is
         actually pushing, unless `force` is set (sweep disagreed with the
-        cache -- see log_sweep_discrepancies). Hrefs that were subscribed
-        but stayed silent through the grace period (issue #92) stay on
-        the hot/warm cadence via `fallback_hrefs`.
+        cache -- see log_sweep_discrepancies). Hrefs that push isn't known
+        to cover (issue #92) stay on the hot/warm cadence via
+        `fallback_hrefs`.
         """
         if self._observe.mode == MODE_OBSERVE and not force:
             silent = self._observe.fallback_hrefs
