@@ -7,6 +7,7 @@ import contextlib
 import threading
 import time
 from datetime import timedelta
+from types import SimpleNamespace
 from typing import Any, cast
 from unittest.mock import AsyncMock, patch
 
@@ -1401,6 +1402,54 @@ async def test_observe_mode_skips_empty_subpoll_slots(
     assert polled
     for batch in polled:
         assert batch == ["/warm/vs/0"]
+
+
+@pytest.mark.parametrize(
+    ("hot_s", "warm_s", "flat", "starts"),
+    [
+        # A range: the warm pass overruns its slot a little, and the next
+        # pass follows at once instead of 3 s later.
+        (1.0, 2.25, False, [3, 6, 9.25, 12, 15.25, 18, 21.25, 24, 27.25]),
+        # A pass a whole slot late rests a step, as a flat board always does.
+        (14.0, 0.0, False, [3, 20, 37, 54, 71, 88, 105, 122, 139]),
+        (1.0, 0.0, True, [3, 7, 11, 15, 19, 23, 27, 31, 35]),
+    ],
+)
+async def test_subpoll_passes_keep_to_their_slots(
+    hass: HomeAssistant, mock_entry, hot_s, warm_s, flat, starts
+) -> None:
+    coordinator = LocalThingsCoordinator(hass, mock_entry)
+    coordinator._flat = flat
+    coordinator._hot_hrefs = ["/hot/vs/0"]
+    coordinator._warm_hrefs = ["/warm/vs/0"]
+    now = 100.0
+    passes: list[float] = []
+
+    async def _sleep(delay: float) -> None:
+        nonlocal now
+        now += delay
+
+    async def _read(hrefs, limits, **_):
+        nonlocal now
+        if "/hot/vs/0" in hrefs:
+            passes.append(now - 100.0)
+            now += hot_s
+        if "/warm/vs/0" in hrefs:
+            now += warm_s
+        return {}, 0.0
+
+    with (
+        patch.object(coordinator, "_SUBPOLL_STEP_S", 3.0),
+        patch.object(coordinator, "_async_subpoll_batch", side_effect=_read),
+        patch(
+            "custom_components.localthings.coordinator.time",
+            SimpleNamespace(monotonic=lambda: now),
+        ),
+        patch("custom_components.localthings.coordinator.asyncio.sleep", side_effect=_sleep),
+    ):
+        await coordinator._run_subpolls()
+
+    assert passes == starts
 
 
 async def test_write_marks_href_pending_before_post(
