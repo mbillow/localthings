@@ -2841,7 +2841,7 @@
       },
       "credential": {
         "title": "Certifikát odmietnutý",
-        "description": "{host} odmietol automatický certifikát. Niektoré spotrebiče namiesto certifikátu používajú vopred zdieľaný kľúč (PSK). LocalThings tento kľúč nedokáže získať sám, preto importujte kľúč, ktorý už máte. Ponúka sa aj certifikát CA AC14K_M, ale zatiaľ nebol nahlásený žiadny spotrebič, ktorý by odmietol automatický certifikát a tento prijal.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Náš plán, doterajšie zistenia a miesto na spätnú väzbu nájdete v [issue #435]({issue_url}).",
+        "description": "{host} odmietol automatický certifikát a jeho nešifrované bezpečnostné metadáta neuvádzajú, aké prihlasovacie údaje namiesto neho používa. Niektoré spotrebiče používajú vopred zdieľaný kľúč (PSK), ktorý LocalThings nedokáže získať sám, preto importujte kľúč, ktorý už máte. Iné overujú certifikát voči CA AC14K_M od Samsungu.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.",
         "menu_options": {
           "psk_owner": "Importovať vopred zdieľaný kľúč vlastníka",
           "psk_peer": "Importovať vopred zdieľaný kľúč peera",
@@ -2850,7 +2850,7 @@
       },
       "credential_psk": {
         "title": "Tento spotrebič pravdepodobne používa vopred zdieľaný kľúč",
-        "description": "{host} odmietol automatický certifikát a jeho nešifrované bezpečnostné metadáta uvádzajú, že sa namiesto toho overuje vopred zdieľaným kľúčom (PSK). LocalThings tento kľúč nedokáže získať sám, preto importujte kľúč, ktorý už máte. Ponúka sa aj certifikát CA AC14K_M, ale zatiaľ nebol nahlásený žiadny spotrebič, ktorý by odmietol automatický certifikát a tento prijal.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Náš plán, doterajšie zistenia a miesto na spätnú väzbu nájdete v [issue #435]({issue_url}).",
+        "description": "{host} odmietol automatický certifikát a jeho nešifrované bezpečnostné metadáta uvádzajú, že sa namiesto toho overuje vopred zdieľaným kľúčom (PSK). LocalThings tento kľúč nedokáže získať sám, preto importujte kľúč, ktorý už máte.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.",
         "menu_options": {
           "psk_owner": "Importovať vopred zdieľaný kľúč vlastníka",
           "psk_peer": "Importovať vopred zdieľaný kľúč peera",
@@ -2859,7 +2859,7 @@
       },
       "credential_timeout": {
         "title": "Spotrebič prestal odpovedať",
-        "description": "{host} odpovedal na porte svojho lokálneho API, ale počas výmeny certifikátu prestal reagovať, a to aj po opakovanom pokuse. Niektoré spotrebiče sa tak správajú, keď namiesto certifikátu používajú vopred zdieľaný kľúč (PSK). Iné ešte držia staré spojenie, ktoré uvoľní reštart spotrebiča. Ak ste ho práve reštartovali, skúste to znova. Inak importujte vopred zdieľaný kľúč, ktorý už máte: LocalThings ho nedokáže získať sám. Ponúka sa aj certifikát CA AC14K_M, ale zatiaľ nebol nahlásený žiadny spotrebič, ktorý by ignoroval automatický certifikát a tento prijal.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Náš plán, doterajšie zistenia a miesto na spätnú väzbu nájdete v [issue #435]({issue_url}).",
+        "description": "{host} odpovedal na porte svojho lokálneho API, ale počas handshaku certifikátu prestal reagovať, a to aj po opakovanom pokuse. Niektoré spotrebiče to robia, keď potrebujú iné prihlasovacie údaje ako automatický certifikát. Iné ešte držia staré spojenie, ktoré uvoľní reštart spotrebiča. Ak ste ho práve reštartovali, skúste to znova. Inak zvoľte prihlasovacie údaje. LocalThings nedokáže vopred zdieľaný kľúč získať sám, preto ho importujte, len ak ho už máte.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.",
         "menu_options": {
           "retry_probe": "Skúsiť znova",
           "psk_owner": "Importovať vopred zdieľaný kľúč vlastníka",
@@ -2869,7 +2869,7 @@
       },
       "ca_rejected": {
         "title": "Certifikát stále odmietnutý",
-        "description": "{host} odmietol aj certifikát podpísaný touto CA. To zodpovedá všetkým doterajším hláseniam: žiadny spotrebič, ktorý odmietol automatický certifikát, neprijal CA AC14K_M. Možno používa vopred zdieľaný kľúč. Presný alert je v logu Home Assistant.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Náš plán, doterajšie zistenia a miesto na spätnú väzbu nájdete v [issue #435]({issue_url}).",
+        "description": "{host} odmietol aj certifikát podpísaný touto CA. Skontrolujte, či ste vložili CA AC14K_M a zodpovedajúci kľúč, alebo namiesto toho importujte vopred zdieľaný kľúč: spotrebič ho možno používa. Presný alert je v logu Home Assistant.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.",
         "menu_options": {
           "psk_owner": "Importovať vopred zdieľaný kľúč vlastníka",
           "psk_peer": "Importovať vopred zdieľaný kľúč peera",
@@ -2878,7 +2878,7 @@
       },
       "fallback_ca": {
         "title": "Certifikát CA AC14K_M",
-        "description": "Vložte certifikát CA AC14K_M a súkromný kľúč. LocalThings nimi podpíše certifikát zariadenia pre {host}.",
+        "description": "Niektoré spotrebiče overujú certifikát voči CA AC14K_M od Samsungu a automatický certifikát podpísaný sám sebou odmietajú. Vložte certifikát CA AC14K_M a súkromný kľúč. LocalThings nimi podpíše certifikát zariadenia pre {host}.",
         "data": {
           "ca_cert_pem": "Certifikát CA (PEM)",
           "ca_key_pem": "Súkromný kľúč CA (PEM)"
@@ -2890,7 +2890,7 @@
       },
       "psk_owner": {
         "title": "Vopred zdieľaný kľúč vlastníka",
-        "description": "Zadajte vopred zdieľaný kľúč vlastníka pre {host}. Identita je UUID vlastníka OCF, predvyplnené, ak ho spotrebič hlási. Pred pridaním LocalThings overí kľúč na spotrebiči a zaznamená, ktorý spotrebič odpovedal.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Náš plán, doterajšie zistenia a miesto na spätnú väzbu nájdete v [issue #435]({issue_url}).",
+        "description": "Zadajte vopred zdieľaný kľúč vlastníka pre {host}. Identita je UUID vlastníka OCF, predvyplnené, ak ho spotrebič hlási. Pred pridaním LocalThings overí kľúč na spotrebiči a zaznamená, ktorý spotrebič odpovedal.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.",
         "data": {
           "psk_identity": "Identita (UUID vlastníka)",
           "psk_key": "Kľúč"
@@ -2901,7 +2901,7 @@
       },
       "psk_peer": {
         "title": "Vopred zdieľaný kľúč peera",
-        "description": "Zadajte párové poverenie peera nainštalované na {host} popri vlastníctve Samsungu presne tak, ako ho vypísal nástroj, ktorý ho nainštaloval. Identitu ani kľúč nemožno zo spotrebiča prečítať. Pred pridaním LocalThings overí kľúč na spotrebiči a zaznamená, ktorý spotrebič odpovedal.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Náš plán, doterajšie zistenia a miesto na spätnú väzbu nájdete v [issue #435]({issue_url}).",
+        "description": "Zadajte párové poverenie peera nainštalované na {host} popri vlastníctve Samsungu presne tak, ako ho vypísal nástroj, ktorý ho nainštaloval. Identitu ani kľúč nemožno zo spotrebiča prečítať. Pred pridaním LocalThings overí kľúč na spotrebiči a zaznamená, ktorý spotrebič odpovedal.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.",
         "data": {
           "psk_identity": "Identita (UUID peera)",
           "psk_key": "Kľúč"
@@ -2960,7 +2960,7 @@
       "handshake_timeout": "Spotrebič odpovedal na porte lokálneho API, ale nedokončil nadviazanie spojenia DTLS ani po opakovanom pokuse. Skúste to znova. Ak to stále zlyháva, reštart spotrebiča uvoľní spojenia, ktoré ešte drží; presnú chybu nájdete v logu Home Assistantu.",
       "cert_rejected": "Spotrebič odmietol certifikát. Certifikát a kľúč CA pravdepodobne nepatria CA AC14K_M, ktorej tento spotrebič dôveruje, alebo sa navzájom nezhodujú. Presné upozornenie odoslané spotrebičom nájdete v protokole Home Assistant.",
       "psk_rejected": "Spotrebič odmietol vopred zdieľaný kľúč. Identita alebo kľúč sú nesprávne, alebo patria inému spotrebiču či vlastníkovi, ktorý sa medzitým zmenil. Presný alert je v logu Home Assistant.",
-      "identity_unproven": "Kľúč fungoval, ale spotrebič cez šifrované spojenie nenahlásil svoje ID zariadenia OCF, takže LocalThings nemôže potvrdiť, ktorý spotrebič kľúč drží, a nepridá ho. Skúste to znova, keď je spotrebič prebudený. Ak sa to opakuje, dajte nám vedieť v [issue #435]({issue_url}) a priložte log Home Assistant.",
+      "identity_unproven": "Kľúč fungoval, ale spotrebič cez šifrované spojenie nenahlásil svoje ID zariadenia OCF, takže LocalThings nemôže potvrdiť, ktorý spotrebič kľúč drží, a nepridá ho. Skúste to znova, keď je spotrebič prebudený. Ak sa to opakuje, [založte issue]({issues_url}) a priložte log Home Assistant.",
       "invalid_psk_identity": "Zadajte identitu ako UUID, napríklad 12345678-1234-1234-1234-123456789abc.",
       "psk_identity_zero_byte": "Toto UUID obsahuje nulový bajt, ktorý nainštalovaný transport nedokáže odoslať. Obnovenú identitu ponechajte bez zmeny.",
       "invalid_psk_key": "Zadajte kľúč ako 32 alebo 64 šestnástkových znakov.",
@@ -2976,7 +2976,8 @@
       "invalid_token": "Spotrebič tento token zariadenia odmietol. Nechajte pole prázdne a požiadajte o nový.",
       "callback_port_in_use": "Port 8889 je v Home Assistant už obsadený, zvyčajne ešte čakajúcou žiadosťou o token. Skúste to znova o minútu a pol.",
       "callback_cert_rejected": "Spotrebič sa ozval späť na porte 8889, ale odmietol certifikát Home Assistant podpísaný sám sebou. Vložte certifikát a kľúč CA AC14K_M, aby LocalThings podpísal certifikát, ktorý prijme; žiadosť o token sa potom spustí znova.",
-      "callback_ca_rejected": "Spotrebič sa ozval späť na porte 8889, ale odmietol aj certifikát podpísaný AC14K_M. Vložte token získaný iným spôsobom; chybu handshaku nájdete v protokole Home Assistant."
+      "callback_ca_rejected": "Spotrebič sa ozval späť na porte 8889, ale odmietol aj certifikát podpísaný AC14K_M. Vložte token získaný iným spôsobom; chybu handshaku nájdete v protokole Home Assistant.",
+      "ca_refused": "{host} odmietol aj certifikát podpísaný touto CA. Podľa bezpečnostných metadát používa len certifikáty, preto skontrolujte, či ste vložili CA AC14K_M a zodpovedajúci kľúč. Presný alert je v logu Home Assistant."
     },
     "abort": {
       "already_configured": "Zariadenie je už nakonfigurované",

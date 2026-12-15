@@ -2841,7 +2841,7 @@
       },
       "credential": {
         "title": "Zertifikat abgelehnt",
-        "description": "{host} hat das automatische Zertifikat abgelehnt. Manche Geräte verwenden statt eines Zertifikats einen Pre-Shared Key. LocalThings kann diesen Schlüssel nicht selbst beschaffen, importieren Sie also einen, den Sie bereits besitzen. Ein AC14K_M-CA-Zertifikat wird ebenfalls angeboten, aber bisher wurde kein Gerät gemeldet, das das automatische Zertifikat ablehnte und ein solches annahm.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. Unseren Plan, unsere bisherigen Erkenntnisse und einen Ort für Rückmeldungen finden Sie in [Issue #435]({issue_url}).",
+        "description": "{host} hat das automatische Zertifikat abgelehnt, und seine unverschlüsselten Sicherheitsmetadaten verraten nicht, welche Zugangsdaten es stattdessen verwendet. Manche Geräte verwenden einen Pre-Shared Key, den LocalThings nicht selbst beschaffen kann, importieren Sie also einen, den Sie bereits besitzen. Andere prüfen das Zertifikat gegen Samsungs AC14K_M-CA.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.",
         "menu_options": {
           "psk_owner": "Owner-Pre-Shared-Key importieren",
           "psk_peer": "Peer-Pre-Shared-Key importieren",
@@ -2850,7 +2850,7 @@
       },
       "credential_psk": {
         "title": "Dieses Gerät verwendet vermutlich einen Pre-Shared Key",
-        "description": "{host} hat das automatische Zertifikat abgelehnt, und seine unverschlüsselten Sicherheitsmetadaten besagen, dass es sich stattdessen mit einem Pre-Shared Key authentifiziert. LocalThings kann diesen Schlüssel nicht selbst beschaffen, importieren Sie also einen, den Sie bereits besitzen. Ein AC14K_M-CA-Zertifikat wird ebenfalls angeboten, aber bisher wurde kein Gerät gemeldet, das das automatische Zertifikat ablehnte und ein solches annahm.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. Unseren Plan, unsere bisherigen Erkenntnisse und einen Ort für Rückmeldungen finden Sie in [Issue #435]({issue_url}).",
+        "description": "{host} hat das automatische Zertifikat abgelehnt, und seine unverschlüsselten Sicherheitsmetadaten besagen, dass es sich stattdessen mit einem Pre-Shared Key authentifiziert. LocalThings kann diesen Schlüssel nicht selbst beschaffen, importieren Sie also einen, den Sie bereits besitzen.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.",
         "menu_options": {
           "psk_owner": "Owner-Pre-Shared-Key importieren",
           "psk_peer": "Peer-Pre-Shared-Key importieren",
@@ -2859,7 +2859,7 @@
       },
       "credential_timeout": {
         "title": "Gerät antwortet nicht mehr",
-        "description": "{host} hat auf seinem lokalen API-Port geantwortet, beim Zertifikats-Handshake aber auch nach einem erneuten Versuch nicht mehr reagiert. Manche Geräte tun das, wenn sie statt eines Zertifikats einen Pre-Shared Key verwenden. Andere halten noch eine alte Verbindung, die ein Neustart des Geräts freigibt. Wenn Sie das Gerät gerade neu gestartet haben, versuchen Sie es erneut. Andernfalls importieren Sie einen Pre-Shared Key, den Sie bereits besitzen: LocalThings kann ihn nicht selbst beschaffen. Ein AC14K_M-CA-Zertifikat wird ebenfalls angeboten, aber bisher wurde kein Gerät gemeldet, das das automatische Zertifikat ignorierte und ein solches annahm.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. Unseren Plan, unsere bisherigen Erkenntnisse und einen Ort für Rückmeldungen finden Sie in [Issue #435]({issue_url}).",
+        "description": "{host} hat auf seinem lokalen API-Port geantwortet, beim Zertifikats-Handshake aber auch nach einem erneuten Versuch nicht mehr reagiert. Manche Geräte tun das, wenn sie andere Zugangsdaten als das automatische Zertifikat benötigen. Andere halten noch eine alte Verbindung, die ein Neustart des Geräts freigibt. Wenn Sie das Gerät gerade neu gestartet haben, versuchen Sie es erneut. Andernfalls wählen Sie Zugangsdaten aus. LocalThings kann einen Pre-Shared Key nicht selbst beschaffen, importieren Sie also nur einen, den Sie bereits besitzen.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.",
         "menu_options": {
           "retry_probe": "Erneut versuchen",
           "psk_owner": "Owner-Pre-Shared-Key importieren",
@@ -2869,7 +2869,7 @@
       },
       "ca_rejected": {
         "title": "Zertifikat weiterhin abgelehnt",
-        "description": "{host} hat auch das von dieser CA signierte Zertifikat abgelehnt. Das deckt sich mit allen bisherigen Berichten: Kein Gerät, das das automatische Zertifikat ablehnte, hat eine AC14K_M-CA angenommen. Möglicherweise verwendet es stattdessen einen Pre-Shared Key. Das Home-Assistant-Protokoll enthält den genauen Alert.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. Unseren Plan, unsere bisherigen Erkenntnisse und einen Ort für Rückmeldungen finden Sie in [Issue #435]({issue_url}).",
+        "description": "{host} hat auch das von dieser CA signierte Zertifikat abgelehnt. Prüfen Sie, ob Sie die AC14K_M-CA und den passenden Schlüssel eingefügt haben, oder importieren Sie stattdessen einen Pre-Shared Key: Das Gerät verwendet möglicherweise einen. Das Home-Assistant-Protokoll enthält den genauen Alert.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.",
         "menu_options": {
           "psk_owner": "Owner-Pre-Shared-Key importieren",
           "psk_peer": "Peer-Pre-Shared-Key importieren",
@@ -2878,7 +2878,7 @@
       },
       "fallback_ca": {
         "title": "AC14K_M-CA-Zertifikat",
-        "description": "Fügen Sie das AC14K_M-CA-Zertifikat und den privaten Schlüssel ein. LocalThings signiert damit ein Gerätezertifikat für {host}.",
+        "description": "Manche Geräte prüfen das Zertifikat gegen Samsungs AC14K_M-CA und lehnen das automatische selbstsignierte Zertifikat ab. Fügen Sie das AC14K_M-CA-Zertifikat und den privaten Schlüssel ein. LocalThings signiert damit ein Gerätezertifikat für {host}.",
         "data": {
           "ca_cert_pem": "CA-Zertifikat (PEM)",
           "ca_key_pem": "CA-Privatschlüssel (PEM)"
@@ -2890,7 +2890,7 @@
       },
       "psk_owner": {
         "title": "Owner-Pre-Shared-Key",
-        "description": "Geben Sie den Owner-Pre-Shared-Key für {host} ein. Die Identität ist die OCF-Owner-UUID; sie ist vorausgefüllt, wenn das Gerät eine meldet. LocalThings prüft den Schlüssel am Gerät und hält fest, welches Gerät geantwortet hat, bevor es hinzugefügt wird.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. Unseren Plan, unsere bisherigen Erkenntnisse und einen Ort für Rückmeldungen finden Sie in [Issue #435]({issue_url}).",
+        "description": "Geben Sie den Owner-Pre-Shared-Key für {host} ein. Die Identität ist die OCF-Owner-UUID; sie ist vorausgefüllt, wenn das Gerät eine meldet. LocalThings prüft den Schlüssel am Gerät und hält fest, welches Gerät geantwortet hat, bevor es hinzugefügt wird.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.",
         "data": {
           "psk_identity": "Identität (Owner-UUID)",
           "psk_key": "Schlüssel"
@@ -2901,7 +2901,7 @@
       },
       "psk_peer": {
         "title": "Peer-Pre-Shared-Key",
-        "description": "Geben Sie die paarweise Peer-Anmeldung ein, die neben Samsungs Eigentümerschaft auf {host} installiert wurde, genau so, wie das installierende Werkzeug sie ausgegeben hat. Weder Identität noch Schlüssel lassen sich vom Gerät auslesen. LocalThings prüft den Schlüssel am Gerät und hält fest, welches Gerät geantwortet hat, bevor es hinzugefügt wird.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. Unseren Plan, unsere bisherigen Erkenntnisse und einen Ort für Rückmeldungen finden Sie in [Issue #435]({issue_url}).",
+        "description": "Geben Sie die paarweise Peer-Anmeldung ein, die neben Samsungs Eigentümerschaft auf {host} installiert wurde, genau so, wie das installierende Werkzeug sie ausgegeben hat. Weder Identität noch Schlüssel lassen sich vom Gerät auslesen. LocalThings prüft den Schlüssel am Gerät und hält fest, welches Gerät geantwortet hat, bevor es hinzugefügt wird.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.",
         "data": {
           "psk_identity": "Identität (Peer-UUID)",
           "psk_key": "Schlüssel"
@@ -2960,7 +2960,7 @@
       "handshake_timeout": "Das Gerät hat auf seinem lokalen API-Port geantwortet, den DTLS-Handshake aber auch nach einem erneuten Versuch nicht abgeschlossen. Versuchen Sie es noch einmal. Schlägt es weiter fehl, gibt ein Neustart des Geräts die Verbindungen frei, die es noch hält; den genauen Fehler finden Sie im Home-Assistant-Protokoll.",
       "cert_rejected": "Das Gerät hat das Zertifikat abgelehnt. Das CA-Zertifikat und der Schlüssel sind höchstwahrscheinlich nicht die AC14K_M-CA, der dieses Gerät vertraut, oder sie passen nicht zueinander. Weitere Informationen in den Logs.",
       "psk_rejected": "Das Gerät hat den Pre-Shared Key abgelehnt. Identität oder Schlüssel sind falsch, oder sie gehören zu einem anderen Gerät oder zu einem inzwischen geänderten Eigentümer. Das Home-Assistant-Protokoll enthält den genauen Alert.",
-      "identity_unproven": "Der Schlüssel hat funktioniert, aber das Gerät hat seine OCF-Geräte-ID nicht über die verschlüsselte Verbindung gemeldet. LocalThings kann daher nicht bestätigen, welches Gerät den Schlüssel besitzt, und fügt es nicht hinzu. Versuchen Sie es erneut, während das Gerät wach ist. Tritt das weiterhin auf, melden Sie es in [Issue #435]({issue_url}) zusammen mit dem Home-Assistant-Protokoll.",
+      "identity_unproven": "Der Schlüssel hat funktioniert, aber das Gerät hat seine OCF-Geräte-ID nicht über die verschlüsselte Verbindung gemeldet. LocalThings kann daher nicht bestätigen, welches Gerät den Schlüssel besitzt, und fügt es nicht hinzu. Versuchen Sie es erneut, während das Gerät wach ist. Tritt das weiterhin auf, [eröffnen Sie ein Issue]({issues_url}) und fügen Sie das Home-Assistant-Protokoll bei.",
       "invalid_psk_identity": "Geben Sie die Identität als UUID ein, zum Beispiel 12345678-1234-1234-1234-123456789abc.",
       "psk_identity_zero_byte": "Diese UUID enthält ein Null-Byte, das der installierte Transport nicht senden kann. Lassen Sie die wiederhergestellte Identität unverändert.",
       "invalid_psk_key": "Geben Sie den Schlüssel als 32 oder 64 Hexadezimalzeichen ein.",
@@ -2976,7 +2976,8 @@
       "invalid_token": "Das Gerät hat dieses Gerätetoken abgelehnt. Lassen Sie das Feld leer, um ein neues anzufordern.",
       "callback_port_in_use": "Port 8889 ist auf Home Assistant bereits belegt, meist durch eine noch wartende Token-Anfrage. Versuchen Sie es in anderthalb Minuten erneut.",
       "callback_cert_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber das selbstsignierte Zertifikat von Home Assistant abgelehnt. Fügen Sie das AC14K_M-CA-Zertifikat und den Schlüssel ein, damit LocalThings ein akzeptiertes Zertifikat signieren kann; die Token-Anfrage wird dann erneut ausgeführt.",
-      "callback_ca_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber auch das mit AC14K_M signierte Zertifikat abgelehnt. Fügen Sie ein auf anderem Weg beschafftes Token ein; der genaue Handshake-Fehler steht im Home Assistant-Protokoll."
+      "callback_ca_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber auch das mit AC14K_M signierte Zertifikat abgelehnt. Fügen Sie ein auf anderem Weg beschafftes Token ein; der genaue Handshake-Fehler steht im Home Assistant-Protokoll.",
+      "ca_refused": "{host} hat auch das von dieser CA signierte Zertifikat abgelehnt. Laut seinen Sicherheitsmetadaten verwendet es nur Zertifikate, prüfen Sie also, ob Sie die AC14K_M-CA und den passenden Schlüssel eingefügt haben. Das Home-Assistant-Protokoll enthält den genauen Alert."
     },
     "abort": {
       "already_configured": "Gerät ist bereits konfiguriert",

@@ -35,11 +35,17 @@ is the place to report a new route or a result.
 ## Importing a credential
 
 Add the appliance by IP as usual. If it refuses the automatic certificate, setup
-offers an owner pre-shared key, a peer pre-shared key and, last, an AC14K_M CA
-certificate. No appliance that refused the automatic certificate has been
-reported to accept AC14K_M. When the appliance's unencrypted `/oic/sec/doxm`
-reports a PSK credential type (`sct` with bit `1` set and bit `8` clear), the
-menu says so.
+reads the credential type (`sct`) from the appliance's unencrypted
+`/oic/sec/doxm` and picks the next step from it:
+
+- **`sct: 1`** (PSK bit set, certificate bit clear): the appliance needs a
+  pre-shared key, so setup offers only the owner and peer PSK imports.
+- **`sct: 8`** (certificate bit set, PSK bit clear): the appliance takes a
+  certificate, and one that refuses the self-signed leaf wants a leaf chained to
+  Samsung's AC14K_M CA. Setup goes straight to the AC14K_M CA form and asks
+  again if that CA is refused too.
+- **Anything else**, or no answer: setup offers both PSK imports and the
+  AC14K_M CA.
 
 - **Owner** is an OwnerPSK. Its identity is the OCF owner UUID, which setup
   fills in from `devowneruuid` when the appliance reports one.
@@ -49,8 +55,8 @@ menu says so.
 The identity is a UUID and the key is 32 or 64 hex characters. Setup adds the
 appliance only after the key completes a handshake and the appliance reports its
 `/oic/d` `di` over that session. That `di` is recorded, and later connections
-must match it. If the automatic certificate probe times out, setup offers the
-credential menu with a retry (#822).
+must match it. If the automatic certificate probe times out, setup offers a
+retry ahead of the same credentials (#822).
 
 The secure port can change when the appliance restarts. When a handshake on
 the stored port fails, LocalThings asks the appliance which port it now

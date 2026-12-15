@@ -2841,7 +2841,7 @@
       },
       "credential": {
         "title": "Certificate refused",
-        "description": "{host} refused the automatic certificate. Some appliances take a pre-shared key instead of a certificate. LocalThings can't obtain that key itself, so import one you already hold. An AC14K_M CA certificate is also offered, but no appliance that refused the automatic certificate has been reported to accept one.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. Our plan, what we've found so far, and a place to leave feedback are in [issue #435]({issue_url}).",
+        "description": "{host} refused the automatic certificate, and its unencrypted security metadata doesn't say which credential it takes instead. Some appliances take a pre-shared key, which LocalThings can't obtain itself, so import one you already hold. Others check the certificate against Samsung's AC14K_M CA.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.",
         "menu_options": {
           "psk_owner": "Import an owner pre-shared key",
           "psk_peer": "Import a peer pre-shared key",
@@ -2850,7 +2850,7 @@
       },
       "credential_psk": {
         "title": "This appliance likely uses a pre-shared key",
-        "description": "{host} refused the automatic certificate, and its unencrypted security metadata says it authenticates with a pre-shared key instead. LocalThings can't obtain that key itself, so import one you already hold. An AC14K_M CA certificate is also offered, but no appliance that refused the automatic certificate has been reported to accept one.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. Our plan, what we've found so far, and a place to leave feedback are in [issue #435]({issue_url}).",
+        "description": "{host} refused the automatic certificate, and its unencrypted security metadata says it authenticates with a pre-shared key instead. LocalThings can't obtain that key itself, so import one you already hold.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.",
         "menu_options": {
           "psk_owner": "Import an owner pre-shared key",
           "psk_peer": "Import a peer pre-shared key",
@@ -2859,7 +2859,7 @@
       },
       "credential_timeout": {
         "title": "Appliance stopped answering",
-        "description": "{host} answered on its local API port but stopped responding during the certificate handshake, even after a retry. Some appliances do this when they take a pre-shared key instead of a certificate. Others are still holding an old connection, which restarting the appliance clears. If you've just restarted it, try again. Otherwise, import a pre-shared key you already hold: LocalThings can't obtain one itself. An AC14K_M CA certificate is also offered, but no appliance that ignored the automatic certificate has been reported to accept one.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. Our plan, what we've found so far, and a place to leave feedback are in [issue #435]({issue_url}).",
+        "description": "{host} answered on its local API port but stopped responding during the certificate handshake, even after a retry. Some appliances do this when they need a credential other than the automatic certificate. Others are still holding an old connection, which restarting the appliance clears. If you've just restarted it, try again. Otherwise, choose a credential. LocalThings can't obtain a pre-shared key itself, so import one only if you already hold it.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.",
         "menu_options": {
           "retry_probe": "Try again",
           "psk_owner": "Import an owner pre-shared key",
@@ -2869,7 +2869,7 @@
       },
       "ca_rejected": {
         "title": "Certificate still refused",
-        "description": "{host} also refused the certificate signed by that CA. That matches every report so far: no appliance that refused the automatic certificate has accepted an AC14K_M CA. It may take a pre-shared key instead. The Home Assistant log records the exact alert.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. Our plan, what we've found so far, and a place to leave feedback are in [issue #435]({issue_url}).",
+        "description": "{host} also refused the certificate signed by that CA. Check that you pasted the AC14K_M CA and its matching key, or import a pre-shared key instead: the appliance may take one. The Home Assistant log records the exact alert.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.",
         "menu_options": {
           "psk_owner": "Import an owner pre-shared key",
           "psk_peer": "Import a peer pre-shared key",
@@ -2878,7 +2878,7 @@
       },
       "fallback_ca": {
         "title": "AC14K_M CA certificate",
-        "description": "Paste the AC14K_M CA certificate and private key. LocalThings signs a device certificate for {host} with them.",
+        "description": "Some appliances check the certificate against Samsung's AC14K_M CA and refuse the automatic self-signed one. Paste the AC14K_M CA certificate and private key. LocalThings signs a device certificate for {host} with them.",
         "data": {
           "ca_cert_pem": "CA certificate (PEM)",
           "ca_key_pem": "CA private key (PEM)"
@@ -2890,7 +2890,7 @@
       },
       "psk_owner": {
         "title": "Owner pre-shared key",
-        "description": "Enter the owner pre-shared key held for {host}. The identity is the OCF owner UUID, filled in when the appliance reports one. LocalThings checks the key against the appliance, and records which appliance answered, before adding it.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. Our plan, what we've found so far, and a place to leave feedback are in [issue #435]({issue_url}).",
+        "description": "Enter the owner pre-shared key held for {host}. The identity is the OCF owner UUID, filled in when the appliance reports one. LocalThings checks the key against the appliance, and records which appliance answered, before adding it.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.",
         "data": {
           "psk_identity": "Identity (owner UUID)",
           "psk_key": "Key"
@@ -2901,7 +2901,7 @@
       },
       "psk_peer": {
         "title": "Peer pre-shared key",
-        "description": "Enter the pairwise peer credential installed on {host} alongside Samsung's ownership, exactly as the tool that installed it reported. Neither the identity nor the key can be read from the appliance. LocalThings checks the key against the appliance, and records which appliance answered, before adding it.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. Our plan, what we've found so far, and a place to leave feedback are in [issue #435]({issue_url}).",
+        "description": "Enter the pairwise peer credential installed on {host} alongside Samsung's ownership, exactly as the tool that installed it reported. Neither the identity nor the key can be read from the appliance. LocalThings checks the key against the appliance, and records which appliance answered, before adding it.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.",
         "data": {
           "psk_identity": "Identity (peer UUID)",
           "psk_key": "Key"
@@ -2960,7 +2960,7 @@
       "handshake_timeout": "The appliance answered on its local API port but never finished the DTLS handshake, even after a retry. Try again. If it keeps failing, restarting the appliance clears the connections it is still holding; the Home Assistant log has the exact failure.",
       "cert_rejected": "The appliance rejected the certificate. The CA certificate and key are most likely not the AC14K_M CA this appliance trusts, or they don't pair. The Home Assistant log records the exact alert the appliance sent.",
       "psk_rejected": "The appliance refused the pre-shared key. The identity or key is wrong, or it belongs to another appliance or to an owner that has since changed. The Home Assistant log records the exact alert.",
-      "identity_unproven": "The key worked, but the appliance didn't report its OCF device ID over the encrypted connection, so LocalThings can't confirm which appliance holds the key and won't add it. Try again while the appliance is awake. If it keeps happening, tell us in [issue #435]({issue_url}) and include the Home Assistant log.",
+      "identity_unproven": "The key worked, but the appliance didn't report its OCF device ID over the encrypted connection, so LocalThings can't confirm which appliance holds the key and won't add it. Try again while the appliance is awake. If it keeps happening, [open an issue]({issues_url}) and include the Home Assistant log.",
       "invalid_psk_identity": "Enter the identity as a UUID, for example 12345678-1234-1234-1234-123456789abc.",
       "psk_identity_zero_byte": "This UUID contains a zero byte that the installed transport cannot send. Keep the recovered identity unchanged.",
       "invalid_psk_key": "Enter the key as 32 or 64 hexadecimal characters.",
@@ -2976,7 +2976,8 @@
       "invalid_token": "The appliance rejected that device token. Leave the field empty to request a new one.",
       "callback_port_in_use": "Port 8889 is already in use on Home Assistant, usually by a token request still waiting. Try again in a minute and a half.",
       "callback_cert_rejected": "The appliance called back on port 8889 but refused Home Assistant's self-signed certificate. Paste the AC14K_M CA certificate and key so LocalThings can sign one it accepts; the token request then runs again.",
-      "callback_ca_rejected": "The appliance called back on port 8889 but refused the AC14K_M-signed certificate too. Paste a token you obtained another way, and see the Home Assistant log for the handshake error."
+      "callback_ca_rejected": "The appliance called back on port 8889 but refused the AC14K_M-signed certificate too. Paste a token you obtained another way, and see the Home Assistant log for the handshake error.",
+      "ca_refused": "{host} also refused the certificate signed by that CA. Its security metadata says it takes only certificates, so check that you pasted the AC14K_M CA and its matching key. The Home Assistant log records the exact alert."
     },
     "abort": {
       "already_configured": "Device is already configured",

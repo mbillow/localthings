@@ -75,18 +75,19 @@ from .const import (
     CONF_SERIAL,
     CONF_TRANSPORT,
     CONF_USE_MFL,
+    CREDENTIAL_GUIDE_URL,
     DEFAULT_CAMERA_CASTING,
     DEFAULT_CLOUD_COURSES_ENABLED,
     DEFAULT_FINISH_TIME_HYSTERESIS_MINUTES,
     DEFAULT_LEARN_MODES,
     DOMAIN,
     DTLS_ENGINE_MFL,
+    ISSUES_URL,
     LEGACY_HTTP_PORT,
     PROBE_GET_TIMEOUT_S,
     PROBE_PORT_RANGE,
     PSK_PROFILE_OWNER,
     PSK_PROFILE_PEER,
-    PSK_TRACKING_ISSUE_URL,
     READ_MODE_MFL_PER_HREF,
     READ_MODE_PER_HREF,
     SERVICE_WRITE_RESOURCE,
@@ -1481,14 +1482,13 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Ask for the AC14K_M CA after a device rejects the self-signed leaf.
 
-        Reached from the credential menu, or from the 8888 token exchange
-        when the appliance's callback refused the self-signed leaf (#524).
-        DTLS-side, it is kept for an appliance that checks the chain against
-        AC14K_M, though none has been confirmed since the self-signed default
-        landed (#435). The pasted CA cert and key mint a chain-signed leaf,
-        which is then stored on the entry so the retry is never needed again
-        for this appliance. A DTLS refusal goes back to a menu
-        (async_step_ca_rejected), since a PSK appliance refuses every CA.
+        Reached straight from a refusal when doxm says certificate-only, from
+        the credential menu otherwise, or from the 8888 token exchange when
+        the appliance's callback refused the self-signed leaf (#524). The
+        pasted CA cert and key mint a chain-signed leaf, which is then stored
+        on the entry so the retry is never needed again for this appliance.
+        A DTLS refusal goes back to a menu (async_step_ca_rejected), since a
+        PSK appliance refuses every CA, unless doxm said certificate-only.
         """
         existing = self.hass.config_entries.async_entries(DOMAIN)
         errors: dict[str, str] = {}
@@ -1516,7 +1516,11 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     )
                 except CertRejected as exc:
                     _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
-                    return await self.async_step_ca_rejected()
+                    if not self._credential_hint.suggests_certificate:
+                        return await self.async_step_ca_rejected()
+                    # Certificate-only, so a PSK menu would be a dead end: the
+                    # CA itself was wrong.
+                    errors["base"] = "ca_refused"
                 except (CannotConnect, InvalidCA) as exc:
                     _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
                     errors["base"] = exc.error_key
@@ -1568,19 +1572,20 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Choose the next credential after the automatic certificate is refused.
 
-        Every option stays offered. Plaintext doxm only decides what the
-        description says, because it is unauthenticated. The AC14K_M CA goes
-        last on every menu: no appliance that refused the self-signed leaf
-        has been reported to accept it (#435, #494, #520).
+        Plaintext doxm's `sct` picks it: a PSK-only device goes to the PSK
+        menu, a certificate-only one straight to the AC14K_M CA. Only unknown
+        or mixed bits get every option.
         """
         self._credential_hint = await self.hass.async_add_executor_job(
             probing.read_credential_hint, self._host, self._plaintext_port
         )
         if self._credential_hint.suggests_psk:
             return await self.async_step_credential_psk()
+        if self._credential_hint.suggests_certificate:
+            return await self.async_step_fallback_ca()
         return self.async_show_menu(
             step_id="credential",
-            menu_options=["psk_owner", "psk_peer", "fallback_ca"],
+            menu_options=self._credential_options(),
             description_placeholders=self._psk_placeholders(),
         )
 
@@ -1598,7 +1603,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
         return self.async_show_menu(
             step_id="credential_timeout",
-            menu_options=["retry_probe", "psk_owner", "psk_peer", "fallback_ca"],
+            menu_options=["retry_probe", *self._credential_options()],
             description_placeholders=self._psk_placeholders(),
         )
 
@@ -1627,10 +1632,10 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_credential_psk(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """The same choice, described as PSK, when doxm says the device takes one."""
+        """The PSK profiles alone, when doxm says the device takes only a PSK."""
         return self.async_show_menu(
             step_id="credential_psk",
-            menu_options=["psk_owner", "psk_peer", "fallback_ca"],
+            menu_options=self._credential_options(),
             description_placeholders=self._psk_placeholders(),
         )
 
@@ -1641,15 +1646,25 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         A menu rather than the CA form again, so an appliance that was never
         on the certificate carrier doesn't leave the user stuck pasting CAs.
+        Only reached when doxm didn't say certificate-only: that device gets
+        the CA form back instead (async_step_fallback_ca).
         """
         return self.async_show_menu(
             step_id="ca_rejected",
-            menu_options=["psk_owner", "psk_peer", "fallback_ca"],
+            menu_options=self._credential_options(),
             description_placeholders=self._psk_placeholders(),
         )
 
+    def _credential_options(self) -> list[str]:
+        """The credential menu entries the doxm hint leaves open."""
+        if self._credential_hint.suggests_psk:
+            return ["psk_owner", "psk_peer"]
+        if self._credential_hint.suggests_certificate:
+            return ["fallback_ca"]
+        return ["psk_owner", "psk_peer", "fallback_ca"]
+
     def _psk_placeholders(self) -> dict[str, str]:
-        return {"host": self._host, "issue_url": PSK_TRACKING_ISSUE_URL}
+        return {"host": self._host, "guide_url": CREDENTIAL_GUIDE_URL, "issues_url": ISSUES_URL}
 
     async def async_step_psk_owner(
         self, user_input: dict[str, Any] | None = None
@@ -2122,8 +2137,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             ),
             errors=errors,
             description_placeholders={
-                # identity_unproven links the tracking issue.
-                "issue_url": PSK_TRACKING_ISSUE_URL,
+                # identity_unproven links the issue tracker.
+                "issues_url": ISSUES_URL,
                 "model": "unknown",
                 "port": "unknown",
                 **self._error_placeholders,

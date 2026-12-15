@@ -1,10 +1,11 @@
 """Config-flow tests for importing a pre-shared key (issue #435).
 
-The certificate is still tried first. When the appliance refuses it, a
-menu offers the AC14K_M CA and both PSK profiles, ordered by what plaintext
-doxm hinted. A PSK entry is created only once the key has completed a
-handshake *and* the appliance has reported its `/oic/d` di over that
-session, because that di is the only binding a PSK entry has.
+The certificate is still tried first. When the appliance refuses it,
+plaintext doxm's `sct` picks what comes next: the PSK profiles for `sct: 1`,
+the AC14K_M CA for `sct: 8`, and a menu of all three otherwise. A PSK
+entry is created only once the key has completed a handshake *and* the
+appliance has reported its `/oic/d` di over that session, because that di
+is the only binding a PSK entry has.
 """
 
 from __future__ import annotations
@@ -142,15 +143,24 @@ async def test_psk_hint_says_so_on_the_menu(hass: HomeAssistant, monkeypatch, ap
     result = await _refused(hass)
     assert result["type"] == FlowResultType.MENU
     assert result["step_id"] == "credential_psk"
-    assert result["menu_options"] == ["psk_owner", "psk_peer", "fallback_ca"]
+    # A PSK-only device refuses every certificate, so no CA is offered.
+    assert result["menu_options"] == ["psk_owner", "psk_peer"]
 
 
-@pytest.mark.parametrize("sct", [None, 8, 9])
-async def test_no_psk_hint_still_puts_the_ca_last(
+async def test_certificate_hint_goes_straight_to_the_ca(
+    hass: HomeAssistant, monkeypatch, appliance
+) -> None:
+    _hint(monkeypatch, CredentialHint(sct=8))
+    result = await _refused(hass)
+    assert result["type"] == FlowResultType.FORM
+    assert result["step_id"] == "fallback_ca"
+    assert result["errors"] == {}
+
+
+@pytest.mark.parametrize("sct", [None, 9])
+async def test_no_clear_hint_offers_every_credential(
     hass: HomeAssistant, monkeypatch, appliance, sct
 ) -> None:
-    """Unknown, certificate-only and mixed bits change the wording, not the
-    order: no refusing appliance has been reported to accept AC14K_M."""
     _hint(monkeypatch, CredentialHint(sct=sct))
     result = await _refused(hass)
     assert result["step_id"] == "credential"
@@ -343,17 +353,25 @@ def silent_appliance(monkeypatch, appliance):
     return SilentAppliance
 
 
-@pytest.mark.parametrize("sct", [1, None])
+@pytest.mark.parametrize(
+    ("sct", "credentials"),
+    [
+        (1, ["psk_owner", "psk_peer"]),
+        (8, ["fallback_ca"]),
+        (None, ["psk_owner", "psk_peer", "fallback_ca"]),
+    ],
+)
 async def test_a_timeout_offers_a_retry_ahead_of_the_credentials(
-    hass: HomeAssistant, monkeypatch, silent_appliance, sct
+    hass: HomeAssistant, monkeypatch, silent_appliance, sct, credentials
 ) -> None:
     """A timeout isn't a refusal, so it gets its own menu whatever the hint:
-    a unit holding an old association needs a retry, not a key."""
+    a unit holding an old association needs a retry, not a key. The hint
+    still narrows the credentials after it."""
     _hint(monkeypatch, CredentialHint(sct=sct))
     result = await _refused(hass)
     assert result["type"] == FlowResultType.MENU
     assert result["step_id"] == "credential_timeout"
-    assert result["menu_options"] == ["retry_probe", "psk_owner", "psk_peer", "fallback_ca"]
+    assert result["menu_options"] == ["retry_probe", *credentials]
 
 
 async def test_retry_probes_the_same_address_again(
@@ -509,15 +527,15 @@ def test_psk_alerts_are_not_read_as_a_certificate_rejection() -> None:
     assert isinstance(err, config_flow.CertRejected)
 
 
-async def test_every_psk_screen_links_the_tracking_issue(
+async def test_every_psk_screen_links_the_credential_guide(
     hass: HomeAssistant, monkeypatch, appliance
 ) -> None:
-    """Each PSK screen's text links #435 through {issue_url}, so every one
-    of them has to be given it."""
-    from custom_components.localthings.const import PSK_TRACKING_ISSUE_URL
+    """Each PSK screen's text links docs/credential-acquisition.md through
+    {guide_url}, so every one of them has to be given it."""
+    from custom_components.localthings.const import CREDENTIAL_GUIDE_URL
 
     _hint(monkeypatch, CredentialHint(sct=1))
     menu = await _refused(hass)
-    assert menu["description_placeholders"]["issue_url"] == PSK_TRACKING_ISSUE_URL
+    assert menu["description_placeholders"]["guide_url"] == CREDENTIAL_GUIDE_URL
     form = await _choose(hass, menu, "psk_peer")
-    assert form["description_placeholders"]["issue_url"] == PSK_TRACKING_ISSUE_URL
+    assert form["description_placeholders"]["guide_url"] == CREDENTIAL_GUIDE_URL

@@ -1180,8 +1180,8 @@ async def test_self_signed_rejection_advances_to_the_fallback_ca_step(
         result["flow_id"], {CONF_HOST: MOCK_HOST}
     )
 
-    # Not an error on the host form: a menu that still offers the CA, last
-    # (#435: no refusing appliance has been reported to accept it).
+    # Not an error on the host form: with no doxm hint, a menu of every
+    # credential.
     assert result["type"] == FlowResultType.MENU
     assert result["step_id"] == "credential"
     assert result["menu_options"] == ["psk_owner", "psk_peer", "fallback_ca"]
@@ -1231,6 +1231,41 @@ async def test_fallback_ca_rejection_offers_another_ca_or_a_psk(
     result = await _choose(hass, result, "psk_owner")
     assert result["type"] == FlowResultType.FORM
     assert result["step_id"] == "psk_owner"
+
+
+async def test_certificate_only_appliance_gets_the_ca_form_back(
+    hass: HomeAssistant, monkeypatch, fake_dtls
+) -> None:
+    """`sct: 8` says no PSK will help, so a refused CA means the CA was
+    wrong: the form comes back with an error instead of a PSK menu."""
+    _patch_clienthello(monkeypatch, {49154})
+    FakeSession.reject_certs = {"SELFSIGNED", "FULLCHAIN"}
+    monkeypatch.setattr(
+        "custom_components.localthings.probing.read_credential_hint",
+        lambda host, port=None: CredentialHint(sct=8),
+    )
+
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_HOST: MOCK_HOST}
+    )
+    assert result["step_id"] == "fallback_ca"
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {CONF_CA_CERT_PEM: MOCK_CA_CERT_PEM, CONF_CA_KEY_PEM: MOCK_CA_KEY_PEM},
+    )
+    assert result["type"] == FlowResultType.FORM
+    assert result["step_id"] == "fallback_ca"
+    assert result["errors"] == {"base": "ca_refused"}
+
+    FakeSession.reject_certs = {"SELFSIGNED"}
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {CONF_CA_CERT_PEM: MOCK_CA_CERT_PEM, CONF_CA_KEY_PEM: MOCK_CA_KEY_PEM},
+    )
+    assert result["type"] == FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_LEAF_CERT_PEM] == "FULLCHAIN"
 
 
 async def test_unreachable_cloud_gateway_is_reported_separately(
