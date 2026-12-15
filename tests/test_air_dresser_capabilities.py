@@ -75,7 +75,6 @@ def test_expected_entities_present():
         "completion_minutes",
         "delay_start_hours",
         "diagnosis_status",
-        "job_beginning_status",
         "wrinkle_prevent",
         "energy_kwh",
     ):

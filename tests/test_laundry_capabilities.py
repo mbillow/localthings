@@ -889,3 +889,12 @@ class TestJobBeginningStatus:
         desc = laundry.JOB_BEGINNING_STATUS.entities[0]
         assert desc.field == "x.com.samsung.da.currentStatus"
         assert desc.entity_category == "diagnostic"
+
+
+def test_job_beginning_status_needs_its_field():
+    """A WW6500 answers {} even when a start fails (the reason came as
+    ErrorCode_DDC), so only a rep that carries the field creates it."""
+    (desc,) = laundry.JOB_BEGINNING_STATUS.entities
+    assert desc.dynamic_presence
+    assert not desc.exists_fn({}, {})
+    assert desc.exists_fn({"x.com.samsung.da.currentStatus": "None"}, {})
