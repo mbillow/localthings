@@ -54,6 +54,12 @@ _RECORD = struct.Struct("<III")
 _TS_MIN = 1_420_070_400  # 2015-01-01
 _TS_MAX = 4_102_444_800  # 2100-01-01
 
+# A DV5000T dryer's file steps down once by one tenth of a kWh (1731 -> 1730)
+# among 298 otherwise non-decreasing records; refusing that drops the whole
+# history. A dip this small is held at the previous value, a larger one is
+# still a misread.
+_ROUNDING_DIP = 1
+
 # There is deliberately no bound on the gap between records. One record is
 # written per day the appliance actually *ran* -- #301 notes a 25th-to-29th
 # gap on an AC -- so a seasonally-used one legitimately skips months, and any
@@ -92,12 +98,12 @@ def records(rep: dict) -> list[tuple[int, int, int]] | None:
             return None
         if out:
             previous_ts, previous_value, _ = out[-1]
-            # Strictly increasing in time and never decreasing in a
-            # cumulative counter.
             if timestamp <= previous_ts:
                 return None
             if value < previous_value:
-                return None
+                if previous_value - value > _ROUNDING_DIP:
+                    return None
+                value = previous_value
         out.append((timestamp, value, third))
 
     # A cumulative energy counter that is zero, or that never moved across
