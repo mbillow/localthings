@@ -271,9 +271,12 @@ DEVICE_SUPPORT_ISSUE_URL = (
     "https://github.com/mbillow/localthings/issues/new?template=device-support.yml"
 )
 
-# Where setup points anyone taking the pre-shared-key path: the plan, what
-# has been learned so far, and the place to report how it went.
-PSK_TRACKING_ISSUE_URL = "https://github.com/mbillow/localthings/issues/435"
+# Where setup points anyone who needs a pre-shared key: what owners have tried
+# so far, its risks, and how to check a key before importing it.
+CREDENTIAL_GUIDE_URL = (
+    "https://github.com/mbillow/localthings/blob/main/docs/credential-acquisition.md"
+)
+ISSUES_URL = "https://github.com/mbillow/localthings/issues"
 
 # Service names (services.py), shared with config_flow.py so the
 # options-flow debug panel calls the exact same service a user could call

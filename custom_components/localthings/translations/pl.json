@@ -2841,7 +2841,7 @@
       },
       "credential": {
         "title": "Certyfikat odrzucony",
-        "description": "{host} odrzucił automatyczny certyfikat. Niektóre urządzenia zamiast certyfikatu używają klucza współdzielonego (PSK). LocalThings nie może sam uzyskać tego klucza, więc zaimportuj klucz, który już masz. Dostępny jest też certyfikat CA AC14K_M, ale nie zgłoszono żadnego urządzenia, które odrzuciło automatyczny certyfikat, a przyjęło taki.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Nasz plan, dotychczasowe ustalenia i miejsce na opinie znajdziesz w [zgłoszeniu #435]({issue_url}).",
+        "description": "{host} odrzucił automatyczny certyfikat, a jego niezaszyfrowane metadane zabezpieczeń nie mówią, jakich poświadczeń używa zamiast niego. Niektóre urządzenia używają klucza współdzielonego (PSK), którego LocalThings nie może sam uzyskać, więc zaimportuj klucz, który już masz. Inne sprawdzają certyfikat względem CA AC14K_M firmy Samsung.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
         "menu_options": {
           "psk_owner": "Zaimportuj klucz współdzielony właściciela",
           "psk_peer": "Zaimportuj klucz współdzielony peera",
@@ -2850,7 +2850,7 @@
       },
       "credential_psk": {
         "title": "To urządzenie prawdopodobnie używa klucza współdzielonego",
-        "description": "{host} odrzucił automatyczny certyfikat, a jego nieszyfrowane metadane bezpieczeństwa wskazują, że uwierzytelnia się zamiast tego kluczem współdzielonym (PSK). LocalThings nie może sam uzyskać tego klucza, więc zaimportuj klucz, który już masz. Dostępny jest też certyfikat CA AC14K_M, ale nie zgłoszono żadnego urządzenia, które odrzuciło automatyczny certyfikat, a przyjęło taki.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Nasz plan, dotychczasowe ustalenia i miejsce na opinie znajdziesz w [zgłoszeniu #435]({issue_url}).",
+        "description": "{host} odrzucił automatyczny certyfikat, a jego nieszyfrowane metadane bezpieczeństwa wskazują, że uwierzytelnia się zamiast tego kluczem współdzielonym (PSK). LocalThings nie może sam uzyskać tego klucza, więc zaimportuj klucz, który już masz.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
         "menu_options": {
           "psk_owner": "Zaimportuj klucz współdzielony właściciela",
           "psk_peer": "Zaimportuj klucz współdzielony peera",
@@ -2859,7 +2859,7 @@
       },
       "credential_timeout": {
         "title": "Urządzenie przestało odpowiadać",
-        "description": "{host} odpowiedział na porcie swojego lokalnego API, ale przestał odpowiadać podczas wymiany certyfikatu, także po ponownej próbie. Niektóre urządzenia tak się zachowują, gdy zamiast certyfikatu używają klucza współdzielonego (PSK). Inne wciąż utrzymują stare połączenie, które zwalnia ponowne uruchomienie urządzenia. Jeśli właśnie je uruchomiłeś ponownie, spróbuj jeszcze raz. W przeciwnym razie zaimportuj klucz współdzielony, który już masz: LocalThings nie może go sam uzyskać. Dostępny jest też certyfikat CA AC14K_M, ale nie zgłoszono żadnego urządzenia, które zignorowało automatyczny certyfikat, a przyjęło taki.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Nasz plan, dotychczasowe ustalenia i miejsce na opinie znajdziesz w [zgłoszeniu #435]({issue_url}).",
+        "description": "{host} odpowiedział na porcie swojego lokalnego API, ale przestał odpowiadać podczas uzgadniania certyfikatu, nawet po ponownej próbie. Niektóre urządzenia tak robią, gdy potrzebują innych poświadczeń niż automatyczny certyfikat. Inne wciąż utrzymują stare połączenie, które zwalnia ponowne uruchomienie urządzenia. Jeśli właśnie je uruchomiono ponownie, spróbuj jeszcze raz. W przeciwnym razie wybierz poświadczenia. LocalThings nie może sam uzyskać klucza współdzielonego, więc importuj go tylko, jeśli już go masz.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
         "menu_options": {
           "retry_probe": "Spróbuj ponownie",
           "psk_owner": "Zaimportuj klucz współdzielony właściciela",
@@ -2869,7 +2869,7 @@
       },
       "ca_rejected": {
         "title": "Certyfikat nadal odrzucony",
-        "description": "{host} odrzucił również certyfikat podpisany przez to CA. To zgadza się ze wszystkimi dotychczasowymi zgłoszeniami: żadne urządzenie, które odrzuciło automatyczny certyfikat, nie przyjęło CA AC14K_M. Możliwe, że używa klucza współdzielonego. Dokładny alert znajdziesz w logu Home Assistant.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Nasz plan, dotychczasowe ustalenia i miejsce na opinie znajdziesz w [zgłoszeniu #435]({issue_url}).",
+        "description": "{host} odrzucił również certyfikat podpisany przez to CA. Sprawdź, czy wklejono CA AC14K_M i pasujący do niego klucz, albo zaimportuj zamiast tego klucz współdzielony: urządzenie może go używać. Dokładny alert znajdziesz w logu Home Assistant.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
         "menu_options": {
           "psk_owner": "Zaimportuj klucz współdzielony właściciela",
           "psk_peer": "Zaimportuj klucz współdzielony peera",
@@ -2878,7 +2878,7 @@
       },
       "fallback_ca": {
         "title": "Certyfikat CA AC14K_M",
-        "description": "Wklej certyfikat CA AC14K_M i klucz prywatny. LocalThings podpisze nimi certyfikat urządzenia dla {host}.",
+        "description": "Niektóre urządzenia sprawdzają certyfikat względem CA AC14K_M firmy Samsung i odrzucają automatyczny certyfikat z podpisem własnym. Wklej certyfikat CA AC14K_M i klucz prywatny. LocalThings podpisze nimi certyfikat urządzenia dla {host}.",
         "data": {
           "ca_cert_pem": "Certyfikat CA (PEM)",
           "ca_key_pem": "Klucz prywatny CA (PEM)"
@@ -2890,7 +2890,7 @@
       },
       "psk_owner": {
         "title": "Klucz współdzielony właściciela",
-        "description": "Wprowadź klucz współdzielony właściciela dla {host}. Tożsamość to UUID właściciela OCF, uzupełniany automatycznie, jeśli urządzenie go podaje. Przed dodaniem LocalThings sprawdza klucz na urządzeniu i zapisuje, które urządzenie odpowiedziało.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Nasz plan, dotychczasowe ustalenia i miejsce na opinie znajdziesz w [zgłoszeniu #435]({issue_url}).",
+        "description": "Wprowadź klucz współdzielony właściciela dla {host}. Tożsamość to UUID właściciela OCF, uzupełniany automatycznie, jeśli urządzenie go podaje. Przed dodaniem LocalThings sprawdza klucz na urządzeniu i zapisuje, które urządzenie odpowiedziało.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
         "data": {
           "psk_identity": "Tożsamość (UUID właściciela)",
           "psk_key": "Klucz"
@@ -2901,7 +2901,7 @@
       },
       "psk_peer": {
         "title": "Klucz współdzielony peera",
-        "description": "Wprowadź parowe poświadczenie peera zainstalowane na {host} obok własności Samsunga, dokładnie tak, jak podało je narzędzie, które je zainstalowało. Ani tożsamości, ani klucza nie da się odczytać z urządzenia. Przed dodaniem LocalThings sprawdza klucz na urządzeniu i zapisuje, które urządzenie odpowiedziało.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Nasz plan, dotychczasowe ustalenia i miejsce na opinie znajdziesz w [zgłoszeniu #435]({issue_url}).",
+        "description": "Wprowadź parowe poświadczenie peera zainstalowane na {host} obok własności Samsunga, dokładnie tak, jak podało je narzędzie, które je zainstalowało. Ani tożsamości, ani klucza nie da się odczytać z urządzenia. Przed dodaniem LocalThings sprawdza klucz na urządzeniu i zapisuje, które urządzenie odpowiedziało.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
         "data": {
           "psk_identity": "Tożsamość (UUID peera)",
           "psk_key": "Klucz"
@@ -2960,7 +2960,7 @@
       "handshake_timeout": "Urządzenie odpowiedziało na porcie lokalnego API, ale nie ukończyło uzgadniania DTLS. Zwykle oznacza to, że wciąż utrzymuje sesję z poprzedniej próby — odczekaj około minuty i spróbuj ponownie.",
       "cert_rejected": "Urządzenie odrzuciło certyfikat. Najprawdopodobniej certyfikat i klucz CA nie pochodzą z CA AC14K_M, któremu ufa to urządzenie, albo do siebie nie pasują. Dokładny alert wysłany przez urządzenie znajdziesz w dzienniku Home Assistant.",
       "psk_rejected": "Urządzenie odrzuciło klucz współdzielony. Tożsamość lub klucz są nieprawidłowe albo należą do innego urządzenia lub do właściciela, który się od tego czasu zmienił. Dokładny alert znajdziesz w logu Home Assistant.",
-      "identity_unproven": "Klucz zadziałał, ale urządzenie nie podało swojego identyfikatora urządzenia OCF przez szyfrowane połączenie, więc LocalThings nie może potwierdzić, które urządzenie ma ten klucz, i go nie doda. Spróbuj ponownie, gdy urządzenie jest wybudzone. Jeśli problem się powtarza, daj nam znać w [zgłoszeniu #435]({issue_url}) i dołącz log Home Assistant.",
+      "identity_unproven": "Klucz zadziałał, ale urządzenie nie podało swojego identyfikatora urządzenia OCF przez szyfrowane połączenie, więc LocalThings nie może potwierdzić, które urządzenie ma ten klucz, i go nie doda. Spróbuj ponownie, gdy urządzenie jest wybudzone. Jeśli problem się powtarza, [utwórz zgłoszenie]({issues_url}) i dołącz log Home Assistant.",
       "invalid_psk_identity": "Wprowadź tożsamość jako UUID, na przykład 12345678-1234-1234-1234-123456789abc.",
       "psk_identity_zero_byte": "Ten UUID zawiera bajt zerowy, którego zainstalowany transport nie może przesłać. Zachowaj odzyskaną tożsamość bez zmian.",
       "invalid_psk_key": "Wprowadź klucz jako 32 lub 64 znaki szesnastkowe.",
@@ -2976,7 +2976,8 @@
       "invalid_token": "Urządzenie odrzuciło ten token. Pozostaw pole puste, aby poprosić o nowy.",
       "callback_port_in_use": "Port 8889 jest już zajęty w Home Assistant, zwykle przez wciąż oczekujące żądanie tokenu. Spróbuj ponownie za półtorej minuty.",
       "callback_cert_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło samopodpisany certyfikat Home Assistant. Wklej certyfikat i klucz CA AC14K_M, aby LocalThings podpisał certyfikat, który zostanie zaakceptowany; potem żądanie tokenu zostanie powtórzone.",
-      "callback_ca_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło również certyfikat podpisany przez AC14K_M. Wklej token uzyskany w inny sposób; błąd uzgadniania znajdziesz w dzienniku Home Assistant."
+      "callback_ca_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło również certyfikat podpisany przez AC14K_M. Wklej token uzyskany w inny sposób; błąd uzgadniania znajdziesz w dzienniku Home Assistant.",
+      "ca_refused": "{host} odrzucił również certyfikat podpisany przez to CA. Według metadanych zabezpieczeń używa tylko certyfikatów, więc sprawdź, czy wklejono CA AC14K_M i pasujący do niego klucz. Dokładny alert znajdziesz w logu Home Assistant."
     },
     "abort": {
       "already_configured": "Urządzenie jest już skonfigurowane",
