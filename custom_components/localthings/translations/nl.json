@@ -2817,7 +2817,7 @@
     "step": {
       "user": {
         "title": "Samsung-apparaat toevoegen",
-        "description": "Voer het IP-adres van je Samsung-apparaat in. LocalThings stelt het automatisch in met een zelfondertekend certificaat; de meeste apparaten hebben verder niets nodig.",
+        "description": "Voer het IP-adres van je Samsung-apparaat in. LocalThings stelt het automatisch in met een zelfondertekend certificaat; de meeste apparaten hebben verder niets nodig.{diagnostics}",
         "data": {
           "host": "IP-adres",
           "use_max_fragment_length": "max_fragment_length gebruiken"
@@ -2829,7 +2829,7 @@
       },
       "user_reuse": {
         "title": "Samsung-apparaat toevoegen",
-        "description": "Voer het IP-adres van je Samsung-apparaat in. De CA-inloggegevens van een bestaand LocalThings-apparaat worden hergebruikt.",
+        "description": "Voer het IP-adres van je Samsung-apparaat in. De CA-inloggegevens van een bestaand LocalThings-apparaat worden hergebruikt.{diagnostics}",
         "data": {
           "host": "IP-adres",
           "use_max_fragment_length": "max_fragment_length gebruiken"
@@ -2841,7 +2841,7 @@
       },
       "credential": {
         "title": "Certificaat geweigerd",
-        "description": "{host} heeft het automatische certificaat geweigerd, en de onversleutelde beveiligingsmetadata zeggen niet welke inloggegevens het in plaats daarvan gebruikt. Sommige apparaten gebruiken een pre-shared key, die LocalThings niet zelf kan verkrijgen, dus importeer er een die je al hebt. Andere controleren het certificaat tegen Samsungs AC14K_M-CA.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.",
+        "description": "{host} heeft het automatische certificaat geweigerd, en de onversleutelde beveiligingsmetadata zeggen niet welke inloggegevens het in plaats daarvan gebruikt. Sommige apparaten gebruiken een pre-shared key, die LocalThings niet zelf kan verkrijgen, dus importeer er een die je al hebt. Andere controleren het certificaat tegen Samsungs AC14K_M-CA.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.{diagnostics}",
         "menu_options": {
           "psk_owner": "Een owner-pre-shared key importeren",
           "psk_peer": "Een peer-pre-shared key importeren",
@@ -2850,7 +2850,7 @@
       },
       "credential_psk": {
         "title": "Dit apparaat gebruikt waarschijnlijk een pre-shared key",
-        "description": "{host} heeft het automatische certificaat geweigerd, en de onversleutelde beveiligingsgegevens geven aan dat het zich in plaats daarvan met een pre-shared key authenticeert. LocalThings kan die sleutel niet zelf verkrijgen, dus importeer er een die je al hebt.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.",
+        "description": "{host} heeft het automatische certificaat geweigerd, en de onversleutelde beveiligingsgegevens geven aan dat het zich in plaats daarvan met een pre-shared key authenticeert. LocalThings kan die sleutel niet zelf verkrijgen, dus importeer er een die je al hebt.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.{diagnostics}",
         "menu_options": {
           "psk_owner": "Een owner-pre-shared key importeren",
           "psk_peer": "Een peer-pre-shared key importeren",
@@ -2859,7 +2859,7 @@
       },
       "credential_timeout": {
         "title": "Apparaat reageert niet meer",
-        "description": "{host} antwoordde op de poort van zijn lokale API, maar reageerde niet meer tijdens de certificaat-handshake, ook niet na een nieuwe poging. Sommige apparaten doen dat als ze andere inloggegevens nodig hebben dan het automatische certificaat. Andere houden nog een oude verbinding vast, die een herstart van het apparaat vrijgeeft. Heb je het apparaat net herstart, probeer het dan opnieuw. Kies anders inloggegevens. LocalThings kan een pre-shared key niet zelf verkrijgen, dus importeer er alleen een als je die al hebt.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.",
+        "description": "{host} antwoordde op de poort van zijn lokale API, maar reageerde niet meer tijdens de certificaat-handshake, ook niet na een nieuwe poging. Sommige apparaten doen dat als ze andere inloggegevens nodig hebben dan het automatische certificaat. Andere houden nog een oude verbinding vast, die een herstart van het apparaat vrijgeeft. Heb je het apparaat net herstart, probeer het dan opnieuw. Kies anders inloggegevens. LocalThings kan een pre-shared key niet zelf verkrijgen, dus importeer er alleen een als je die al hebt.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.{diagnostics}",
         "menu_options": {
           "retry_probe": "Opnieuw proberen",
           "psk_owner": "Een owner-pre-shared key importeren",
@@ -2869,7 +2869,7 @@
       },
       "ca_rejected": {
         "title": "Certificaat nog steeds geweigerd",
-        "description": "{host} heeft ook het certificaat geweigerd dat met die CA is ondertekend. Controleer of je de AC14K_M-CA en de bijbehorende sleutel hebt geplakt, of importeer in plaats daarvan een pre-shared key: het apparaat gebruikt er mogelijk een. Het Home Assistant-logboek bevat de exacte alert.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.",
+        "description": "{host} heeft ook het certificaat geweigerd dat met die CA is ondertekend. Controleer of je de AC14K_M-CA en de bijbehorende sleutel hebt geplakt, of importeer in plaats daarvan een pre-shared key: het apparaat gebruikt er mogelijk een. Het Home Assistant-logboek bevat de exacte alert.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.{diagnostics}",
         "menu_options": {
           "psk_owner": "Een owner-pre-shared key importeren",
           "psk_peer": "Een peer-pre-shared key importeren",
@@ -2878,7 +2878,7 @@
       },
       "fallback_ca": {
         "title": "AC14K_M-CA-certificaat",
-        "description": "Sommige apparaten controleren het certificaat tegen Samsungs AC14K_M-CA en weigeren het automatische zelfondertekende certificaat. Plak het AC14K_M-CA-certificaat en de privésleutel. LocalThings ondertekent daarmee een apparaatcertificaat voor {host}.",
+        "description": "Sommige apparaten controleren het certificaat tegen Samsungs AC14K_M-CA en weigeren het automatische zelfondertekende certificaat. Plak het AC14K_M-CA-certificaat en de privésleutel. LocalThings ondertekent daarmee een apparaatcertificaat voor {host}.{diagnostics}",
         "data": {
           "ca_cert_pem": "CA-certificaat (PEM)",
           "ca_key_pem": "Privésleutel van CA (PEM)"
@@ -2890,7 +2890,7 @@
       },
       "psk_owner": {
         "title": "Owner-pre-shared key",
-        "description": "Voer de owner-pre-shared key voor {host} in. De identiteit is de OCF-owner-UUID, die wordt ingevuld als het apparaat er een meldt. LocalThings controleert de sleutel bij het apparaat, en legt vast welk apparaat antwoordde, voordat het wordt toegevoegd.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.",
+        "description": "Voer de owner-pre-shared key voor {host} in. De identiteit is de OCF-owner-UUID, die wordt ingevuld als het apparaat er een meldt. LocalThings controleert de sleutel bij het apparaat, en legt vast welk apparaat antwoordde, voordat het wordt toegevoegd.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.{diagnostics}",
         "data": {
           "psk_identity": "Identiteit (owner-UUID)",
           "psk_key": "Sleutel"
@@ -2901,7 +2901,7 @@
       },
       "psk_peer": {
         "title": "Peer-pre-shared key",
-        "description": "Voer de paarsgewijze peer-referentie in die naast Samsungs eigendom op {host} is geïnstalleerd, precies zoals het installatieprogramma die meldde. Identiteit noch sleutel kan van het apparaat worden gelezen. LocalThings controleert de sleutel bij het apparaat, en legt vast welk apparaat antwoordde, voordat het wordt toegevoegd.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.",
+        "description": "Voer de paarsgewijze peer-referentie in die naast Samsungs eigendom op {host} is geïnstalleerd, precies zoals het installatieprogramma die meldde. Identiteit noch sleutel kan van het apparaat worden gelezen. LocalThings controleert de sleutel bij het apparaat, en legt vast welk apparaat antwoordde, voordat het wordt toegevoegd.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.{diagnostics}",
         "data": {
           "psk_identity": "Identiteit (peer-UUID)",
           "psk_key": "Sleutel"
@@ -2912,7 +2912,7 @@
       },
       "reconfigure": {
         "title": "Apparaatadres wijzigen",
-        "description": "Voer het huidige IP-adres van het apparaat in. De rest blijft ongewijzigd — de entiteiten, geschiedenis en automatiseringen blijven behouden.",
+        "description": "Voer het huidige IP-adres van het apparaat in. De rest blijft ongewijzigd — de entiteiten, geschiedenis en automatiseringen blijven behouden.{diagnostics}",
         "data": {
           "host": "IP-adres",
           "use_max_fragment_length": "max_fragment_length gebruiken"
@@ -2928,21 +2928,21 @@
       },
       "legacy_token": {
         "title": "Apparaattoken",
-        "description": "Dit apparaat ({host}) gebruikt Samsungs oudere lokale API, die naast het certificaat ook een apparaattoken nodig heeft.\n\nLaat dit leeg en verstuur het formulier om het apparaat er zelf een te laten afgeven: er wordt om een token gevraagd en het apparaat stuurt dat terug naar Home Assistant op poort 8889. Zet eerst de afstandsbediening (Smart Control) aan op het apparaat, met de deur dicht, anders verdwijnt het binnen enkele minuten van wifi en antwoordt het niet meer. Dit duurt tot anderhalve minuut.\n\nKan het apparaat Home Assistant niet bereiken op poort 8889, haal dan op een andere manier een token op en plak het hier.",
+        "description": "Dit apparaat ({host}) gebruikt Samsungs oudere lokale API, die naast het certificaat ook een apparaattoken nodig heeft.\n\nLaat dit leeg en verstuur het formulier om het apparaat er zelf een te laten afgeven: er wordt om een token gevraagd en het apparaat stuurt dat terug naar Home Assistant op poort 8889. Zet eerst de afstandsbediening (Smart Control) aan op het apparaat, met de deur dicht, anders verdwijnt het binnen enkele minuten van wifi en antwoordt het niet meer. Dit duurt tot anderhalve minuut.\n\nKan het apparaat Home Assistant niet bereiken op poort 8889, haal dan op een andere manier een token op en plak het hier.{diagnostics}",
         "data": {
           "device_token": "Apparaattoken (leeg laten om er een aan te vragen)"
         }
       },
       "reauth_confirm": {
         "title": "Apparaattoken geweigerd",
-        "description": "{host} accepteert zijn apparaattoken niet meer. Laat dit veld leeg en verstuur om het apparaat een nieuw token te laten uitgeven (afstandsbediening aan, deur dicht en poort 8889 op Home Assistant bereikbaar), of plak een token dat je op een andere manier hebt verkregen.",
+        "description": "{host} accepteert zijn apparaattoken niet meer. Laat dit veld leeg en verstuur om het apparaat een nieuw token te laten uitgeven (afstandsbediening aan, deur dicht en poort 8889 op Home Assistant bereikbaar), of plak een token dat je op een andere manier hebt verkregen.{diagnostics}",
         "data": {
           "device_token": "Apparaattoken (leeg laten om er een aan te vragen)"
         }
       },
       "non_appliance_stack": {
         "title": "Geen apparaat gevonden achter dit adres",
-        "description": "{host} antwoordde, maar alleen met een OCF-hulpdienst, niet met de eigen dienst van het apparaat. Samsung-apparaten draaien deze hulpdienst naast hun eigen dienst, en sommige laten in slaapstand of stand-by alleen de hulpdienst antwoorden. LocalThings heeft naar de eigen dienst van het apparaat gezocht en die niet gevonden. Meestal betekent dat een van deze dingen:\n\n- **Het apparaat staat in slaapstand of stand-by.** Wek het: zet de tv of soundbar aan, of raak het scherm of bedieningspaneel van het apparaat aan. Probeer het daarna binnen een minuut opnieuw.\n- **Home Assistant ziet het detectieverkeer van het apparaat niet.** Het moet in hetzelfde subnet en VLAN zitten. Een Home Assistant-container op een Docker-bridgenetwerk telt niet: gebruik hostnetwerk of een macvlan-netwerk.\n\nEen pre-shared key helpt hier niet. De hulpdienst weigert elke inloggegevens, dus de installatie moet eerst de eigen dienst van het apparaat bereiken.",
+        "description": "{host} antwoordde, maar alleen met een OCF-hulpdienst, niet met de eigen dienst van het apparaat. Samsung-apparaten draaien deze hulpdienst naast hun eigen dienst, en sommige laten in slaapstand of stand-by alleen de hulpdienst antwoorden. LocalThings heeft naar de eigen dienst van het apparaat gezocht en die niet gevonden. Meestal betekent dat een van deze dingen:\n\n- **Het apparaat staat in slaapstand of stand-by.** Wek het: zet de tv of soundbar aan, of raak het scherm of bedieningspaneel van het apparaat aan. Probeer het daarna binnen een minuut opnieuw.\n- **Home Assistant ziet het detectieverkeer van het apparaat niet.** Het moet in hetzelfde subnet en VLAN zitten. Een Home Assistant-container op een Docker-bridgenetwerk telt niet: gebruik hostnetwerk of een macvlan-netwerk.\n\nEen pre-shared key helpt hier niet. De hulpdienst weigert elke inloggegevens, dus de installatie moet eerst de eigen dienst van het apparaat bereiken.{diagnostics}",
         "menu_options": {
           "retry_probe": "Opnieuw proberen",
           "user": "Ander adres invoeren"

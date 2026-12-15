@@ -2817,7 +2817,7 @@
     "step": {
       "user": {
         "title": "Samsung-Gerät hinzufügen",
-        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. LocalThings richtet es automatisch mit einem selbstsignierten Zertifikat ein – die meisten Geräte benötigen nichts weiter.",
+        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. LocalThings richtet es automatisch mit einem selbstsignierten Zertifikat ein – die meisten Geräte benötigen nichts weiter.{diagnostics}",
         "data": {
           "host": "IP-Adresse",
           "use_max_fragment_length": "max_fragment_length verwenden"
@@ -2829,7 +2829,7 @@
       },
       "user_reuse": {
         "title": "Samsung-Gerät hinzufügen",
-        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. Die CA-Zugangsdaten eines bereits vorhandenen LocalThings-Geräts werden wiederverwendet.",
+        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. Die CA-Zugangsdaten eines bereits vorhandenen LocalThings-Geräts werden wiederverwendet.{diagnostics}",
         "data": {
           "host": "IP-Adresse",
           "use_max_fragment_length": "max_fragment_length verwenden"
@@ -2841,7 +2841,7 @@
       },
       "credential": {
         "title": "Zertifikat abgelehnt",
-        "description": "{host} hat das automatische Zertifikat abgelehnt, und seine unverschlüsselten Sicherheitsmetadaten verraten nicht, welche Zugangsdaten es stattdessen verwendet. Manche Geräte verwenden einen Pre-Shared Key, den LocalThings nicht selbst beschaffen kann, importieren Sie also einen, den Sie bereits besitzen. Andere prüfen das Zertifikat gegen Samsungs AC14K_M-CA.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.",
+        "description": "{host} hat das automatische Zertifikat abgelehnt, und seine unverschlüsselten Sicherheitsmetadaten verraten nicht, welche Zugangsdaten es stattdessen verwendet. Manche Geräte verwenden einen Pre-Shared Key, den LocalThings nicht selbst beschaffen kann, importieren Sie also einen, den Sie bereits besitzen. Andere prüfen das Zertifikat gegen Samsungs AC14K_M-CA.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.{diagnostics}",
         "menu_options": {
           "psk_owner": "Owner-Pre-Shared-Key importieren",
           "psk_peer": "Peer-Pre-Shared-Key importieren",
@@ -2850,7 +2850,7 @@
       },
       "credential_psk": {
         "title": "Dieses Gerät verwendet vermutlich einen Pre-Shared Key",
-        "description": "{host} hat das automatische Zertifikat abgelehnt, und seine unverschlüsselten Sicherheitsmetadaten besagen, dass es sich stattdessen mit einem Pre-Shared Key authentifiziert. LocalThings kann diesen Schlüssel nicht selbst beschaffen, importieren Sie also einen, den Sie bereits besitzen.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.",
+        "description": "{host} hat das automatische Zertifikat abgelehnt, und seine unverschlüsselten Sicherheitsmetadaten besagen, dass es sich stattdessen mit einem Pre-Shared Key authentifiziert. LocalThings kann diesen Schlüssel nicht selbst beschaffen, importieren Sie also einen, den Sie bereits besitzen.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.{diagnostics}",
         "menu_options": {
           "psk_owner": "Owner-Pre-Shared-Key importieren",
           "psk_peer": "Peer-Pre-Shared-Key importieren",
@@ -2859,7 +2859,7 @@
       },
       "credential_timeout": {
         "title": "Gerät antwortet nicht mehr",
-        "description": "{host} hat auf seinem lokalen API-Port geantwortet, beim Zertifikats-Handshake aber auch nach einem erneuten Versuch nicht mehr reagiert. Manche Geräte tun das, wenn sie andere Zugangsdaten als das automatische Zertifikat benötigen. Andere halten noch eine alte Verbindung, die ein Neustart des Geräts freigibt. Wenn Sie das Gerät gerade neu gestartet haben, versuchen Sie es erneut. Andernfalls wählen Sie Zugangsdaten aus. LocalThings kann einen Pre-Shared Key nicht selbst beschaffen, importieren Sie also nur einen, den Sie bereits besitzen.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.",
+        "description": "{host} hat auf seinem lokalen API-Port geantwortet, beim Zertifikats-Handshake aber auch nach einem erneuten Versuch nicht mehr reagiert. Manche Geräte tun das, wenn sie andere Zugangsdaten als das automatische Zertifikat benötigen. Andere halten noch eine alte Verbindung, die ein Neustart des Geräts freigibt. Wenn Sie das Gerät gerade neu gestartet haben, versuchen Sie es erneut. Andernfalls wählen Sie Zugangsdaten aus. LocalThings kann einen Pre-Shared Key nicht selbst beschaffen, importieren Sie also nur einen, den Sie bereits besitzen.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.{diagnostics}",
         "menu_options": {
           "retry_probe": "Erneut versuchen",
           "psk_owner": "Owner-Pre-Shared-Key importieren",
@@ -2869,7 +2869,7 @@
       },
       "ca_rejected": {
         "title": "Zertifikat weiterhin abgelehnt",
-        "description": "{host} hat auch das von dieser CA signierte Zertifikat abgelehnt. Prüfen Sie, ob Sie die AC14K_M-CA und den passenden Schlüssel eingefügt haben, oder importieren Sie stattdessen einen Pre-Shared Key: Das Gerät verwendet möglicherweise einen. Das Home-Assistant-Protokoll enthält den genauen Alert.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.",
+        "description": "{host} hat auch das von dieser CA signierte Zertifikat abgelehnt. Prüfen Sie, ob Sie die AC14K_M-CA und den passenden Schlüssel eingefügt haben, oder importieren Sie stattdessen einen Pre-Shared Key: Das Gerät verwendet möglicherweise einen. Das Home-Assistant-Protokoll enthält den genauen Alert.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.{diagnostics}",
         "menu_options": {
           "psk_owner": "Owner-Pre-Shared-Key importieren",
           "psk_peer": "Peer-Pre-Shared-Key importieren",
@@ -2878,7 +2878,7 @@
       },
       "fallback_ca": {
         "title": "AC14K_M-CA-Zertifikat",
-        "description": "Manche Geräte prüfen das Zertifikat gegen Samsungs AC14K_M-CA und lehnen das automatische selbstsignierte Zertifikat ab. Fügen Sie das AC14K_M-CA-Zertifikat und den privaten Schlüssel ein. LocalThings signiert damit ein Gerätezertifikat für {host}.",
+        "description": "Manche Geräte prüfen das Zertifikat gegen Samsungs AC14K_M-CA und lehnen das automatische selbstsignierte Zertifikat ab. Fügen Sie das AC14K_M-CA-Zertifikat und den privaten Schlüssel ein. LocalThings signiert damit ein Gerätezertifikat für {host}.{diagnostics}",
         "data": {
           "ca_cert_pem": "CA-Zertifikat (PEM)",
           "ca_key_pem": "CA-Privatschlüssel (PEM)"
@@ -2890,7 +2890,7 @@
       },
       "psk_owner": {
         "title": "Owner-Pre-Shared-Key",
-        "description": "Geben Sie den Owner-Pre-Shared-Key für {host} ein. Die Identität ist die OCF-Owner-UUID; sie ist vorausgefüllt, wenn das Gerät eine meldet. LocalThings prüft den Schlüssel am Gerät und hält fest, welches Gerät geantwortet hat, bevor es hinzugefügt wird.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.",
+        "description": "Geben Sie den Owner-Pre-Shared-Key für {host} ein. Die Identität ist die OCF-Owner-UUID; sie ist vorausgefüllt, wenn das Gerät eine meldet. LocalThings prüft den Schlüssel am Gerät und hält fest, welches Gerät geantwortet hat, bevor es hinzugefügt wird.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.{diagnostics}",
         "data": {
           "psk_identity": "Identität (Owner-UUID)",
           "psk_key": "Schlüssel"
@@ -2901,7 +2901,7 @@
       },
       "psk_peer": {
         "title": "Peer-Pre-Shared-Key",
-        "description": "Geben Sie die paarweise Peer-Anmeldung ein, die neben Samsungs Eigentümerschaft auf {host} installiert wurde, genau so, wie das installierende Werkzeug sie ausgegeben hat. Weder Identität noch Schlüssel lassen sich vom Gerät auslesen. LocalThings prüft den Schlüssel am Gerät und hält fest, welches Gerät geantwortet hat, bevor es hinzugefügt wird.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.",
+        "description": "Geben Sie die paarweise Peer-Anmeldung ein, die neben Samsungs Eigentümerschaft auf {host} installiert wurde, genau so, wie das installierende Werkzeug sie ausgegeben hat. Weder Identität noch Schlüssel lassen sich vom Gerät auslesen. LocalThings prüft den Schlüssel am Gerät und hält fest, welches Gerät geantwortet hat, bevor es hinzugefügt wird.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.{diagnostics}",
         "data": {
           "psk_identity": "Identität (Peer-UUID)",
           "psk_key": "Schlüssel"
@@ -2912,7 +2912,7 @@
       },
       "reconfigure": {
         "title": "Geräteadresse ändern",
-        "description": "Geben Sie die aktuelle IP-Adresse des Geräts ein. Alles andere bleibt unverändert — Entitäten, Verlauf und Automationen bleiben erhalten.",
+        "description": "Geben Sie die aktuelle IP-Adresse des Geräts ein. Alles andere bleibt unverändert — Entitäten, Verlauf und Automationen bleiben erhalten.{diagnostics}",
         "data": {
           "host": "IP-Adresse",
           "use_max_fragment_length": "max_fragment_length verwenden"
@@ -2928,21 +2928,21 @@
       },
       "legacy_token": {
         "title": "Gerätetoken",
-        "description": "Dieses Gerät ({host}) nutzt Samsungs ältere lokale API, die neben dem Zertifikat auch einen Gerätetoken benötigt.\n\nLassen Sie das Feld leer und senden Sie ab, damit das Gerät selbst einen ausstellt: Es wird danach gefragt und schickt ihn an Home Assistant auf Port 8889 zurück. Schalten Sie zuvor am Gerät die Fernsteuerung (Smart Control) bei geschlossener Tür ein, sonst verlässt es binnen Minuten das WLAN und antwortet nicht mehr. Das dauert bis zu anderthalb Minuten.\n\nErreicht das Gerät Home Assistant auf Port 8889 nicht, besorgen Sie den Token anders und fügen Sie ihn hier ein.",
+        "description": "Dieses Gerät ({host}) nutzt Samsungs ältere lokale API, die neben dem Zertifikat auch einen Gerätetoken benötigt.\n\nLassen Sie das Feld leer und senden Sie ab, damit das Gerät selbst einen ausstellt: Es wird danach gefragt und schickt ihn an Home Assistant auf Port 8889 zurück. Schalten Sie zuvor am Gerät die Fernsteuerung (Smart Control) bei geschlossener Tür ein, sonst verlässt es binnen Minuten das WLAN und antwortet nicht mehr. Das dauert bis zu anderthalb Minuten.\n\nErreicht das Gerät Home Assistant auf Port 8889 nicht, besorgen Sie den Token anders und fügen Sie ihn hier ein.{diagnostics}",
         "data": {
           "device_token": "Gerätetoken (leer lassen, um einen anzufordern)"
         }
       },
       "reauth_confirm": {
         "title": "Gerätetoken abgelehnt",
-        "description": "{host} akzeptiert sein Gerätetoken nicht mehr. Lassen Sie das Feld leer und senden Sie ab, damit das Gerät ein neues ausstellt (Fernsteuerung an, Tür geschlossen, Port 8889 auf Home Assistant erreichbar), oder fügen Sie ein anderweitig beschafftes Token ein.",
+        "description": "{host} akzeptiert sein Gerätetoken nicht mehr. Lassen Sie das Feld leer und senden Sie ab, damit das Gerät ein neues ausstellt (Fernsteuerung an, Tür geschlossen, Port 8889 auf Home Assistant erreichbar), oder fügen Sie ein anderweitig beschafftes Token ein.{diagnostics}",
         "data": {
           "device_token": "Gerätetoken (leer lassen, um eines anzufordern)"
         }
       },
       "non_appliance_stack": {
         "title": "Kein Gerät hinter dieser Adresse gefunden",
-        "description": "{host} hat geantwortet, aber nur mit einem OCF-Hilfsdienst, nicht mit dem Dienst des Geräts selbst. Samsung-Geräte betreiben diesen Hilfsdienst neben ihrem eigenen, und manche lassen im Ruhezustand oder Standby nur ihn antworten. LocalThings hat nach dem eigenen Dienst des Geräts gesucht und ihn nicht gefunden. Meist liegt das an einem dieser Punkte:\n\n- **Das Gerät ist im Ruhezustand oder Standby.** Wecke es: Schalte einen Fernseher oder eine Soundbar ein oder tippe auf das Display oder Bedienfeld des Geräts. Versuche es dann innerhalb einer Minute erneut.\n- **Home Assistant sieht den Erkennungsverkehr des Geräts nicht.** Es muss im selben Subnetz und VLAN sein. Ein Home-Assistant-Container in einem Docker-Bridge-Netzwerk zählt nicht: Verwende Host-Netzwerk oder ein macvlan-Netzwerk.\n\nEin Pre-Shared Key hilft hier nicht. Der Hilfsdienst lehnt jede Anmeldung ab, daher muss die Einrichtung zuerst den eigenen Dienst des Geräts erreichen.",
+        "description": "{host} hat geantwortet, aber nur mit einem OCF-Hilfsdienst, nicht mit dem Dienst des Geräts selbst. Samsung-Geräte betreiben diesen Hilfsdienst neben ihrem eigenen, und manche lassen im Ruhezustand oder Standby nur ihn antworten. LocalThings hat nach dem eigenen Dienst des Geräts gesucht und ihn nicht gefunden. Meist liegt das an einem dieser Punkte:\n\n- **Das Gerät ist im Ruhezustand oder Standby.** Wecke es: Schalte einen Fernseher oder eine Soundbar ein oder tippe auf das Display oder Bedienfeld des Geräts. Versuche es dann innerhalb einer Minute erneut.\n- **Home Assistant sieht den Erkennungsverkehr des Geräts nicht.** Es muss im selben Subnetz und VLAN sein. Ein Home-Assistant-Container in einem Docker-Bridge-Netzwerk zählt nicht: Verwende Host-Netzwerk oder ein macvlan-Netzwerk.\n\nEin Pre-Shared Key hilft hier nicht. Der Hilfsdienst lehnt jede Anmeldung ab, daher muss die Einrichtung zuerst den eigenen Dienst des Geräts erreichen.{diagnostics}",
         "menu_options": {
           "retry_probe": "Erneut versuchen",
           "user": "Andere Adresse eingeben"

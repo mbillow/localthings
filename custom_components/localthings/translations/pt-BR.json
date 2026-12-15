@@ -2817,7 +2817,7 @@
     "step": {
       "user": {
         "title": "Adicionar aparelho Samsung",
-        "description": "Insira o endereço IP do seu aparelho Samsung. O LocalThings faz a configuração automaticamente com um certificado autoassinado — a maioria dos aparelhos não precisa de mais nada.",
+        "description": "Insira o endereço IP do seu aparelho Samsung. O LocalThings faz a configuração automaticamente com um certificado autoassinado — a maioria dos aparelhos não precisa de mais nada.{diagnostics}",
         "data": {
           "host": "Endereço IP",
           "use_max_fragment_length": "Usar max_fragment_length"
@@ -2829,7 +2829,7 @@
       },
       "user_reuse": {
         "title": "Adicionar aparelho Samsung",
-        "description": "Insira o endereço IP do seu aparelho Samsung. As credenciais da autoridade certificadora de um aparelho já configurado no LocalThings serão reutilizadas.",
+        "description": "Insira o endereço IP do seu aparelho Samsung. As credenciais da autoridade certificadora de um aparelho já configurado no LocalThings serão reutilizadas.{diagnostics}",
         "data": {
           "host": "Endereço IP",
           "use_max_fragment_length": "Usar max_fragment_length"
@@ -2841,7 +2841,7 @@
       },
       "credential": {
         "title": "Certificado recusado",
-        "description": "{host} recusou o certificado automático, e seus metadados de segurança não criptografados não indicam qual credencial ele usa no lugar. Alguns aparelhos usam uma chave pré-compartilhada, que o LocalThings não consegue obter por conta própria, então importe uma que você já tenha. Outros validam o certificado com a autoridade certificadora AC14K_M da Samsung.\n\nAinda estamos estudando os aparelhos que usam chave pré-compartilhada, e é provável que você encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "description": "{host} recusou o certificado automático, e seus metadados de segurança não criptografados não indicam qual credencial ele usa no lugar. Alguns aparelhos usam uma chave pré-compartilhada, que o LocalThings não consegue obter por conta própria, então importe uma que você já tenha. Outros validam o certificado com a autoridade certificadora AC14K_M da Samsung.\n\nAinda estamos estudando os aparelhos que usam chave pré-compartilhada, e é provável que você encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.{diagnostics}",
         "menu_options": {
           "psk_owner": "Importar chave pré-compartilhada do proprietário",
           "psk_peer": "Importar chave pré-compartilhada de um par",
@@ -2850,7 +2850,7 @@
       },
       "credential_psk": {
         "title": "Este aparelho provavelmente usa uma chave pré-compartilhada",
-        "description": "{host} recusou o certificado automático, e seus metadados de segurança não criptografados indicam autenticação por chave pré-compartilhada. O LocalThings não consegue obter essa chave por conta própria, então importe uma que você já tenha.\n\nAinda estamos estudando os aparelhos que usam chave pré-compartilhada, e é provável que você encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "description": "{host} recusou o certificado automático, e seus metadados de segurança não criptografados indicam autenticação por chave pré-compartilhada. O LocalThings não consegue obter essa chave por conta própria, então importe uma que você já tenha.\n\nAinda estamos estudando os aparelhos que usam chave pré-compartilhada, e é provável que você encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.{diagnostics}",
         "menu_options": {
           "psk_owner": "Importar chave pré-compartilhada do proprietário",
           "psk_peer": "Importar chave pré-compartilhada de um par",
@@ -2859,7 +2859,7 @@
       },
       "credential_timeout": {
         "title": "O aparelho parou de responder",
-        "description": "{host} respondeu na porta da sua API local, mas parou de responder durante o handshake do certificado, mesmo após uma nova tentativa. Alguns aparelhos fazem isso quando precisam de uma credencial diferente do certificado automático. Outros ainda mantêm uma conexão antiga, que é liberada ao reiniciar o aparelho. Se você acabou de reiniciá-lo, tente novamente. Caso contrário, escolha uma credencial. O LocalThings não consegue obter uma chave pré-compartilhada por conta própria, então importe uma apenas se você já a tiver.\n\nAinda estamos estudando os aparelhos que usam chave pré-compartilhada, e é provável que você encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "description": "{host} respondeu na porta da sua API local, mas parou de responder durante o handshake do certificado, mesmo após uma nova tentativa. Alguns aparelhos fazem isso quando precisam de uma credencial diferente do certificado automático. Outros ainda mantêm uma conexão antiga, que é liberada ao reiniciar o aparelho. Se você acabou de reiniciá-lo, tente novamente. Caso contrário, escolha uma credencial. O LocalThings não consegue obter uma chave pré-compartilhada por conta própria, então importe uma apenas se você já a tiver.\n\nAinda estamos estudando os aparelhos que usam chave pré-compartilhada, e é provável que você encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.{diagnostics}",
         "menu_options": {
           "retry_probe": "Tentar novamente",
           "psk_owner": "Importar chave pré-compartilhada do proprietário",
@@ -2869,7 +2869,7 @@
       },
       "ca_rejected": {
         "title": "Certificado recusado novamente",
-        "description": "{host} também recusou o certificado assinado por essa autoridade certificadora. Verifique se você colou a autoridade certificadora AC14K_M e a chave correspondente, ou importe uma chave pré-compartilhada: talvez o aparelho use uma. O log do Home Assistant registra o alerta exato.\n\nAinda estamos estudando os aparelhos que usam chave pré-compartilhada, e é provável que você encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "description": "{host} também recusou o certificado assinado por essa autoridade certificadora. Verifique se você colou a autoridade certificadora AC14K_M e a chave correspondente, ou importe uma chave pré-compartilhada: talvez o aparelho use uma. O log do Home Assistant registra o alerta exato.\n\nAinda estamos estudando os aparelhos que usam chave pré-compartilhada, e é provável que você encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.{diagnostics}",
         "menu_options": {
           "psk_owner": "Importar chave pré-compartilhada do proprietário",
           "psk_peer": "Importar chave pré-compartilhada de um par",
@@ -2878,7 +2878,7 @@
       },
       "fallback_ca": {
         "title": "Certificado da autoridade certificadora AC14K_M",
-        "description": "Alguns aparelhos validam o certificado com a autoridade certificadora AC14K_M da Samsung e recusam o certificado autoassinado automático. Insira o certificado e a chave privada da autoridade certificadora AC14K_M. O LocalThings os usa para assinar um certificado de dispositivo para {host}.",
+        "description": "Alguns aparelhos validam o certificado com a autoridade certificadora AC14K_M da Samsung e recusam o certificado autoassinado automático. Insira o certificado e a chave privada da autoridade certificadora AC14K_M. O LocalThings os usa para assinar um certificado de dispositivo para {host}.{diagnostics}",
         "data": {
           "ca_cert_pem": "Certificado da autoridade certificadora (PEM)",
           "ca_key_pem": "Chave privada da autoridade certificadora (PEM)"
@@ -2890,7 +2890,7 @@
       },
       "psk_owner": {
         "title": "Chave pré-compartilhada do proprietário",
-        "description": "Insira a chave pré-compartilhada do proprietário de {host}. A identidade é o UUID do proprietário OCF, preenchido quando o aparelho o informa. O LocalThings verifica a chave com o aparelho e registra qual aparelho respondeu antes de adicioná-lo.\n\nAinda estamos estudando os aparelhos que usam chave pré-compartilhada, e é provável que você encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "description": "Insira a chave pré-compartilhada do proprietário de {host}. A identidade é o UUID do proprietário OCF, preenchido quando o aparelho o informa. O LocalThings verifica a chave com o aparelho e registra qual aparelho respondeu antes de adicioná-lo.\n\nAinda estamos estudando os aparelhos que usam chave pré-compartilhada, e é provável que você encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.{diagnostics}",
         "data": {
           "psk_identity": "Identidade (UUID do proprietário)",
           "psk_key": "Chave"
@@ -2901,7 +2901,7 @@
       },
       "psk_peer": {
         "title": "Chave pré-compartilhada de um par",
-        "description": "Insira a credencial de par instalada em {host} junto à propriedade da Samsung, exatamente como informada pela ferramenta que a instalou. Nem a identidade nem a chave podem ser lidas do aparelho. O LocalThings verifica a chave com o aparelho e registra qual aparelho respondeu antes de adicioná-lo.\n\nAinda estamos estudando os aparelhos que usam chave pré-compartilhada, e é provável que você encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "description": "Insira a credencial de par instalada em {host} junto à propriedade da Samsung, exatamente como informada pela ferramenta que a instalou. Nem a identidade nem a chave podem ser lidas do aparelho. O LocalThings verifica a chave com o aparelho e registra qual aparelho respondeu antes de adicioná-lo.\n\nAinda estamos estudando os aparelhos que usam chave pré-compartilhada, e é provável que você encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.{diagnostics}",
         "data": {
           "psk_identity": "Identidade (UUID do par)",
           "psk_key": "Chave"
@@ -2912,7 +2912,7 @@
       },
       "reconfigure": {
         "title": "Alterar endereço do aparelho",
-        "description": "Insira o endereço IP atual do aparelho. Todo o restante permanece como está — as entidades, o histórico e as automações são preservados.",
+        "description": "Insira o endereço IP atual do aparelho. Todo o restante permanece como está — as entidades, o histórico e as automações são preservados.{diagnostics}",
         "data": {
           "host": "Endereço IP",
           "use_max_fragment_length": "Usar max_fragment_length"
@@ -2928,21 +2928,21 @@
       },
       "legacy_token": {
         "title": "Token do dispositivo",
-        "description": "Este aparelho ({host}) usa a API local antiga da Samsung, que exige um token de dispositivo além do certificado.\n\nDeixe o campo vazio e envie para solicitar um token ao aparelho: ele receberá a solicitação e enviará o token ao Home Assistant pela porta 8889. Primeiro, ative o controle remoto (Smart Control) no aparelho com a porta fechada; caso contrário, ele se desconecta do Wi-Fi em poucos minutos e não responde. Isso leva até um minuto e meio.\n\nSe o aparelho não conseguir acessar o Home Assistant pela porta 8889, obtenha um token de outra forma e cole-o aqui.",
+        "description": "Este aparelho ({host}) usa a API local antiga da Samsung, que exige um token de dispositivo além do certificado.\n\nDeixe o campo vazio e envie para solicitar um token ao aparelho: ele receberá a solicitação e enviará o token ao Home Assistant pela porta 8889. Primeiro, ative o controle remoto (Smart Control) no aparelho com a porta fechada; caso contrário, ele se desconecta do Wi-Fi em poucos minutos e não responde. Isso leva até um minuto e meio.\n\nSe o aparelho não conseguir acessar o Home Assistant pela porta 8889, obtenha um token de outra forma e cole-o aqui.{diagnostics}",
         "data": {
           "device_token": "Token do dispositivo (deixe vazio para solicitar um)"
         }
       },
       "reauth_confirm": {
         "title": "Token do dispositivo rejeitado",
-        "description": "{host} não aceita mais seu token de dispositivo. Deixe o campo vazio e envie para solicitar um novo token ao aparelho (controle remoto ativado, porta fechada e porta 8889 acessível no Home Assistant), ou cole um token obtido de outra forma.",
+        "description": "{host} não aceita mais seu token de dispositivo. Deixe o campo vazio e envie para solicitar um novo token ao aparelho (controle remoto ativado, porta fechada e porta 8889 acessível no Home Assistant), ou cole um token obtido de outra forma.{diagnostics}",
         "data": {
           "device_token": "Token do dispositivo (deixe vazio para solicitar um)"
         }
       },
       "non_appliance_stack": {
         "title": "Nenhum aparelho encontrado neste endereço",
-        "description": "{host} respondeu, mas apenas com um serviço OCF auxiliar, não com o do próprio aparelho. Os aparelhos Samsung executam esse serviço auxiliar junto ao seu, e alguns deixam só ele responder enquanto estão em repouso ou em espera. O LocalThings procurou o serviço do próprio aparelho e não o encontrou. Normalmente isso significa uma destas situações:\n\n- **O aparelho está em repouso ou em espera.** Desperte-o: ligue a TV ou a soundbar, ou toque na tela ou no painel de controle do aparelho. Depois tente novamente em até um minuto.\n- **O Home Assistant não vê o tráfego de descoberta do aparelho.** Ele precisa estar na mesma sub-rede e VLAN. Um contêiner do Home Assistant em uma rede bridge do Docker não serve: use a rede do host ou uma rede macvlan.\n\nUma chave pré-compartilhada não vai ajudar aqui. O serviço auxiliar recusa qualquer credencial, então a configuração precisa alcançar primeiro o serviço do próprio aparelho.",
+        "description": "{host} respondeu, mas apenas com um serviço OCF auxiliar, não com o do próprio aparelho. Os aparelhos Samsung executam esse serviço auxiliar junto ao seu, e alguns deixam só ele responder enquanto estão em repouso ou em espera. O LocalThings procurou o serviço do próprio aparelho e não o encontrou. Normalmente isso significa uma destas situações:\n\n- **O aparelho está em repouso ou em espera.** Desperte-o: ligue a TV ou a soundbar, ou toque na tela ou no painel de controle do aparelho. Depois tente novamente em até um minuto.\n- **O Home Assistant não vê o tráfego de descoberta do aparelho.** Ele precisa estar na mesma sub-rede e VLAN. Um contêiner do Home Assistant em uma rede bridge do Docker não serve: use a rede do host ou uma rede macvlan.\n\nUma chave pré-compartilhada não vai ajudar aqui. O serviço auxiliar recusa qualquer credencial, então a configuração precisa alcançar primeiro o serviço do próprio aparelho.{diagnostics}",
         "menu_options": {
           "retry_probe": "Tentar novamente",
           "user": "Digitar outro endereço"

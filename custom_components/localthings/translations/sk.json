@@ -2817,7 +2817,7 @@
     "step": {
       "user": {
         "title": "Pridať spotrebič Samsung",
-        "description": "Zadajte IP adresu svojho spotrebiča Samsung. LocalThings ho automaticky nastaví pomocou certifikátu s vlastným podpisom – väčšina spotrebičov nepotrebuje nič ďalšie.",
+        "description": "Zadajte IP adresu svojho spotrebiča Samsung. LocalThings ho automaticky nastaví pomocou certifikátu s vlastným podpisom – väčšina spotrebičov nepotrebuje nič ďalšie.{diagnostics}",
         "data": {
           "host": "IP adresa",
           "use_max_fragment_length": "Použiť max_fragment_length"
@@ -2829,7 +2829,7 @@
       },
       "user_reuse": {
         "title": "Pridať spotrebič Samsung",
-        "description": "Zadajte IP adresu svojho spotrebiča Samsung. Použijú sa prihlasovacie údaje CA z existujúceho spotrebiča v LocalThings.",
+        "description": "Zadajte IP adresu svojho spotrebiča Samsung. Použijú sa prihlasovacie údaje CA z existujúceho spotrebiča v LocalThings.{diagnostics}",
         "data": {
           "host": "IP adresa",
           "use_max_fragment_length": "Použiť max_fragment_length"
@@ -2841,7 +2841,7 @@
       },
       "credential": {
         "title": "Certifikát odmietnutý",
-        "description": "{host} odmietol automatický certifikát a jeho nešifrované bezpečnostné metadáta neuvádzajú, aké prihlasovacie údaje namiesto neho používa. Niektoré spotrebiče používajú vopred zdieľaný kľúč (PSK), ktorý LocalThings nedokáže získať sám, preto importujte kľúč, ktorý už máte. Iné overujú certifikát voči CA AC14K_M od Samsungu.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.",
+        "description": "{host} odmietol automatický certifikát a jeho nešifrované bezpečnostné metadáta neuvádzajú, aké prihlasovacie údaje namiesto neho používa. Niektoré spotrebiče používajú vopred zdieľaný kľúč (PSK), ktorý LocalThings nedokáže získať sám, preto importujte kľúč, ktorý už máte. Iné overujú certifikát voči CA AC14K_M od Samsungu.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.{diagnostics}",
         "menu_options": {
           "psk_owner": "Importovať vopred zdieľaný kľúč vlastníka",
           "psk_peer": "Importovať vopred zdieľaný kľúč peera",
@@ -2850,7 +2850,7 @@
       },
       "credential_psk": {
         "title": "Tento spotrebič pravdepodobne používa vopred zdieľaný kľúč",
-        "description": "{host} odmietol automatický certifikát a jeho nešifrované bezpečnostné metadáta uvádzajú, že sa namiesto toho overuje vopred zdieľaným kľúčom (PSK). LocalThings tento kľúč nedokáže získať sám, preto importujte kľúč, ktorý už máte.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.",
+        "description": "{host} odmietol automatický certifikát a jeho nešifrované bezpečnostné metadáta uvádzajú, že sa namiesto toho overuje vopred zdieľaným kľúčom (PSK). LocalThings tento kľúč nedokáže získať sám, preto importujte kľúč, ktorý už máte.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.{diagnostics}",
         "menu_options": {
           "psk_owner": "Importovať vopred zdieľaný kľúč vlastníka",
           "psk_peer": "Importovať vopred zdieľaný kľúč peera",
@@ -2859,7 +2859,7 @@
       },
       "credential_timeout": {
         "title": "Spotrebič prestal odpovedať",
-        "description": "{host} odpovedal na porte svojho lokálneho API, ale počas handshaku certifikátu prestal reagovať, a to aj po opakovanom pokuse. Niektoré spotrebiče to robia, keď potrebujú iné prihlasovacie údaje ako automatický certifikát. Iné ešte držia staré spojenie, ktoré uvoľní reštart spotrebiča. Ak ste ho práve reštartovali, skúste to znova. Inak zvoľte prihlasovacie údaje. LocalThings nedokáže vopred zdieľaný kľúč získať sám, preto ho importujte, len ak ho už máte.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.",
+        "description": "{host} odpovedal na porte svojho lokálneho API, ale počas handshaku certifikátu prestal reagovať, a to aj po opakovanom pokuse. Niektoré spotrebiče to robia, keď potrebujú iné prihlasovacie údaje ako automatický certifikát. Iné ešte držia staré spojenie, ktoré uvoľní reštart spotrebiča. Ak ste ho práve reštartovali, skúste to znova. Inak zvoľte prihlasovacie údaje. LocalThings nedokáže vopred zdieľaný kľúč získať sám, preto ho importujte, len ak ho už máte.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.{diagnostics}",
         "menu_options": {
           "retry_probe": "Skúsiť znova",
           "psk_owner": "Importovať vopred zdieľaný kľúč vlastníka",
@@ -2869,7 +2869,7 @@
       },
       "ca_rejected": {
         "title": "Certifikát stále odmietnutý",
-        "description": "{host} odmietol aj certifikát podpísaný touto CA. Skontrolujte, či ste vložili CA AC14K_M a zodpovedajúci kľúč, alebo namiesto toho importujte vopred zdieľaný kľúč: spotrebič ho možno používa. Presný alert je v logu Home Assistant.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.",
+        "description": "{host} odmietol aj certifikát podpísaný touto CA. Skontrolujte, či ste vložili CA AC14K_M a zodpovedajúci kľúč, alebo namiesto toho importujte vopred zdieľaný kľúč: spotrebič ho možno používa. Presný alert je v logu Home Assistant.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.{diagnostics}",
         "menu_options": {
           "psk_owner": "Importovať vopred zdieľaný kľúč vlastníka",
           "psk_peer": "Importovať vopred zdieľaný kľúč peera",
@@ -2878,7 +2878,7 @@
       },
       "fallback_ca": {
         "title": "Certifikát CA AC14K_M",
-        "description": "Niektoré spotrebiče overujú certifikát voči CA AC14K_M od Samsungu a automatický certifikát podpísaný sám sebou odmietajú. Vložte certifikát CA AC14K_M a súkromný kľúč. LocalThings nimi podpíše certifikát zariadenia pre {host}.",
+        "description": "Niektoré spotrebiče overujú certifikát voči CA AC14K_M od Samsungu a automatický certifikát podpísaný sám sebou odmietajú. Vložte certifikát CA AC14K_M a súkromný kľúč. LocalThings nimi podpíše certifikát zariadenia pre {host}.{diagnostics}",
         "data": {
           "ca_cert_pem": "Certifikát CA (PEM)",
           "ca_key_pem": "Súkromný kľúč CA (PEM)"
@@ -2890,7 +2890,7 @@
       },
       "psk_owner": {
         "title": "Vopred zdieľaný kľúč vlastníka",
-        "description": "Zadajte vopred zdieľaný kľúč vlastníka pre {host}. Identita je UUID vlastníka OCF, predvyplnené, ak ho spotrebič hlási. Pred pridaním LocalThings overí kľúč na spotrebiči a zaznamená, ktorý spotrebič odpovedal.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.",
+        "description": "Zadajte vopred zdieľaný kľúč vlastníka pre {host}. Identita je UUID vlastníka OCF, predvyplnené, ak ho spotrebič hlási. Pred pridaním LocalThings overí kľúč na spotrebiči a zaznamená, ktorý spotrebič odpovedal.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.{diagnostics}",
         "data": {
           "psk_identity": "Identita (UUID vlastníka)",
           "psk_key": "Kľúč"
@@ -2901,7 +2901,7 @@
       },
       "psk_peer": {
         "title": "Vopred zdieľaný kľúč peera",
-        "description": "Zadajte párové poverenie peera nainštalované na {host} popri vlastníctve Samsungu presne tak, ako ho vypísal nástroj, ktorý ho nainštaloval. Identitu ani kľúč nemožno zo spotrebiča prečítať. Pred pridaním LocalThings overí kľúč na spotrebiči a zaznamená, ktorý spotrebič odpovedal.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.",
+        "description": "Zadajte párové poverenie peera nainštalované na {host} popri vlastníctve Samsungu presne tak, ako ho vypísal nástroj, ktorý ho nainštaloval. Identitu ani kľúč nemožno zo spotrebiča prečítať. Pred pridaním LocalThings overí kľúč na spotrebiči a zaznamená, ktorý spotrebič odpovedal.\n\nSpotrebiče s vopred zdieľaným kľúčom sa ešte len snažíme pochopiť a pravdepodobne s nimi narazíte na problémy. Stránka [Získanie prihlasovacích údajov]({guide_url}) opisuje, čo majitelia doteraz vyskúšali, aby kľúč získali, aké to prináša riziká a ako kľúč pred importom overiť.{diagnostics}",
         "data": {
           "psk_identity": "Identita (UUID peera)",
           "psk_key": "Kľúč"
@@ -2912,7 +2912,7 @@
       },
       "reconfigure": {
         "title": "Zmeniť adresu spotrebiča",
-        "description": "Zadajte aktuálnu IP adresu spotrebiča. Všetko ostatné zostane zachované – jeho entity, história aj automatizácie.",
+        "description": "Zadajte aktuálnu IP adresu spotrebiča. Všetko ostatné zostane zachované – jeho entity, história aj automatizácie.{diagnostics}",
         "data": {
           "host": "IP adresa",
           "use_max_fragment_length": "Použiť max_fragment_length"
@@ -2928,21 +2928,21 @@
       },
       "legacy_token": {
         "title": "Token zariadenia",
-        "description": "Tento spotrebič ({host}) používa staršie lokálne API Samsung, ktoré okrem certifikátu vyžaduje aj token zariadenia.\n\nNechajte pole prázdne a odošlite, aby ho spotrebič vydal: požiada sa o token a spotrebič ho pošle späť do Home Assistant na port 8889. Najprv na spotrebiči zapnite diaľkové ovládanie (Smart Control) so zatvorenými dvierkami, inak sa do niekoľkých minút odpojí od Wi-Fi a nikdy neodpovie. Trvá to až minútu a pol.\n\nAk sa spotrebič nedostane k Home Assistant na port 8889, získajte token iným spôsobom a vložte ho sem.",
+        "description": "Tento spotrebič ({host}) používa staršie lokálne API Samsung, ktoré okrem certifikátu vyžaduje aj token zariadenia.\n\nNechajte pole prázdne a odošlite, aby ho spotrebič vydal: požiada sa o token a spotrebič ho pošle späť do Home Assistant na port 8889. Najprv na spotrebiči zapnite diaľkové ovládanie (Smart Control) so zatvorenými dvierkami, inak sa do niekoľkých minút odpojí od Wi-Fi a nikdy neodpovie. Trvá to až minútu a pol.\n\nAk sa spotrebič nedostane k Home Assistant na port 8889, získajte token iným spôsobom a vložte ho sem.{diagnostics}",
         "data": {
           "device_token": "Token zariadenia (nechajte prázdne a požiada sa o nový)"
         }
       },
       "reauth_confirm": {
         "title": "Token zariadenia odmietnutý",
-        "description": "{host} už neprijíma svoj token zariadenia. Nechajte pole prázdne a odošlite, aby spotrebič vydal nový (diaľkové ovládanie zapnuté, dvierka zatvorené a port 8889 na Home Assistant dosiahnuteľný), alebo vložte token získaný inak.",
+        "description": "{host} už neprijíma svoj token zariadenia. Nechajte pole prázdne a odošlite, aby spotrebič vydal nový (diaľkové ovládanie zapnuté, dvierka zatvorené a port 8889 na Home Assistant dosiahnuteľný), alebo vložte token získaný inak.{diagnostics}",
         "data": {
           "device_token": "Token zariadenia (nechajte prázdne a požiada sa o nový)"
         }
       },
       "non_appliance_stack": {
         "title": "Na tejto adrese sa nenašiel žiadny spotrebič",
-        "description": "{host} odpovedal, ale len pomocnou službou OCF, nie službou samotného spotrebiča. Spotrebiče Samsung prevádzkujú túto pomocnú službu popri svojej vlastnej a niektoré v spánku alebo v pohotovostnom režime nechávajú odpovedať len ju. LocalThings hľadal vlastnú službu spotrebiča a nenašiel ju. Zvyčajne to znamená jedno z toho:\n\n- **Spotrebič spí alebo je v pohotovostnom režime.** Zobuďte ho: zapnite televízor alebo soundbar, alebo sa dotknite displeja či ovládacieho panela spotrebiča. Potom to do minúty skúste znova.\n- **Home Assistant nevidí zisťovaciu prevádzku spotrebiča.** Musí byť v rovnakej podsieti a VLAN. Kontajner Home Assistant v sieti Docker bridge sa nepočíta: použite sieť hostiteľa alebo sieť macvlan.\n\nPredzdieľaný kľúč tu nepomôže. Pomocná služba odmieta všetky prihlasovacie údaje, takže nastavenie musí najprv zastihnúť vlastnú službu spotrebiča.",
+        "description": "{host} odpovedal, ale len pomocnou službou OCF, nie službou samotného spotrebiča. Spotrebiče Samsung prevádzkujú túto pomocnú službu popri svojej vlastnej a niektoré v spánku alebo v pohotovostnom režime nechávajú odpovedať len ju. LocalThings hľadal vlastnú službu spotrebiča a nenašiel ju. Zvyčajne to znamená jedno z toho:\n\n- **Spotrebič spí alebo je v pohotovostnom režime.** Zobuďte ho: zapnite televízor alebo soundbar, alebo sa dotknite displeja či ovládacieho panela spotrebiča. Potom to do minúty skúste znova.\n- **Home Assistant nevidí zisťovaciu prevádzku spotrebiča.** Musí byť v rovnakej podsieti a VLAN. Kontajner Home Assistant v sieti Docker bridge sa nepočíta: použite sieť hostiteľa alebo sieť macvlan.\n\nPredzdieľaný kľúč tu nepomôže. Pomocná služba odmieta všetky prihlasovacie údaje, takže nastavenie musí najprv zastihnúť vlastnú službu spotrebiča.{diagnostics}",
         "menu_options": {
           "retry_probe": "Skúsiť znova",
           "user": "Zadať inú adresu"

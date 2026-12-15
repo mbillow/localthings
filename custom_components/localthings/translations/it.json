@@ -2817,7 +2817,7 @@
     "step": {
       "user": {
         "title": "Aggiungi un elettrodomestico Samsung",
-        "description": "Inserisci l'indirizzo IP del tuo dispositivo Samsung. LocalThings lo configura automaticamente con un certificato autofirmato: la maggior parte dei dispositivi non richiede altro.",
+        "description": "Inserisci l'indirizzo IP del tuo dispositivo Samsung. LocalThings lo configura automaticamente con un certificato autofirmato: la maggior parte dei dispositivi non richiede altro.{diagnostics}",
         "data": {
           "host": "Indirizzo IP",
           "use_max_fragment_length": "Usa max_fragment_length"
@@ -2829,7 +2829,7 @@
       },
       "user_reuse": {
         "title": "Aggiungi un elettrodomestico Samsung",
-        "description": "Inserisci l'indirizzo IP del tuo dispositivo Samsung. Le credenziali CA di un dispositivo LocalThings esistente verranno riutilizzate.",
+        "description": "Inserisci l'indirizzo IP del tuo dispositivo Samsung. Le credenziali CA di un dispositivo LocalThings esistente verranno riutilizzate.{diagnostics}",
         "data": {
           "host": "Indirizzo IP",
           "use_max_fragment_length": "Usa max_fragment_length"
@@ -2841,7 +2841,7 @@
       },
       "credential": {
         "title": "Certificato rifiutato",
-        "description": "{host} ha rifiutato il certificato automatico, e i suoi metadati di sicurezza non cifrati non indicano quale credenziale usa al suo posto. Alcuni elettrodomestici usano una chiave precondivisa, che LocalThings non può ottenere da solo, quindi importane una che possiedi già. Altri verificano il certificato con la CA AC14K_M di Samsung.\n\nGli elettrodomestici che usano una chiave precondivisa sono qualcosa che stiamo ancora cercando di capire, ed è probabile che tu incontri problemi. [Acquisizione delle credenziali]({guide_url}) descrive cosa hanno provato finora i proprietari per ottenere una chiave, i rischi e come verificarne una prima di importarla.",
+        "description": "{host} ha rifiutato il certificato automatico, e i suoi metadati di sicurezza non cifrati non indicano quale credenziale usa al suo posto. Alcuni elettrodomestici usano una chiave precondivisa, che LocalThings non può ottenere da solo, quindi importane una che possiedi già. Altri verificano il certificato con la CA AC14K_M di Samsung.\n\nGli elettrodomestici che usano una chiave precondivisa sono qualcosa che stiamo ancora cercando di capire, ed è probabile che tu incontri problemi. [Acquisizione delle credenziali]({guide_url}) descrive cosa hanno provato finora i proprietari per ottenere una chiave, i rischi e come verificarne una prima di importarla.{diagnostics}",
         "menu_options": {
           "psk_owner": "Importa una chiave precondivisa del proprietario",
           "psk_peer": "Importa una chiave precondivisa peer",
@@ -2850,7 +2850,7 @@
       },
       "credential_psk": {
         "title": "Questo elettrodomestico probabilmente usa una chiave precondivisa",
-        "description": "{host} ha rifiutato il certificato automatico e i suoi metadati di sicurezza non cifrati indicano che si autentica invece con una chiave precondivisa. LocalThings non può ottenere quella chiave da solo, quindi importane una che possiedi già.\n\nGli elettrodomestici che usano una chiave precondivisa sono qualcosa che stiamo ancora cercando di capire, ed è probabile che tu incontri problemi. [Acquisizione delle credenziali]({guide_url}) descrive cosa hanno provato finora i proprietari per ottenere una chiave, i rischi e come verificarne una prima di importarla.",
+        "description": "{host} ha rifiutato il certificato automatico e i suoi metadati di sicurezza non cifrati indicano che si autentica invece con una chiave precondivisa. LocalThings non può ottenere quella chiave da solo, quindi importane una che possiedi già.\n\nGli elettrodomestici che usano una chiave precondivisa sono qualcosa che stiamo ancora cercando di capire, ed è probabile che tu incontri problemi. [Acquisizione delle credenziali]({guide_url}) descrive cosa hanno provato finora i proprietari per ottenere una chiave, i rischi e come verificarne una prima di importarla.{diagnostics}",
         "menu_options": {
           "psk_owner": "Importa una chiave precondivisa del proprietario",
           "psk_peer": "Importa una chiave precondivisa peer",
@@ -2859,7 +2859,7 @@
       },
       "credential_timeout": {
         "title": "L'elettrodomestico ha smesso di rispondere",
-        "description": "{host} ha risposto sulla porta della sua API locale ma ha smesso di rispondere durante l'handshake del certificato, anche dopo un nuovo tentativo. Alcuni elettrodomestici lo fanno quando richiedono una credenziale diversa dal certificato automatico. Altri mantengono ancora una vecchia connessione, che si libera riavviando l'elettrodomestico. Se lo hai appena riavviato, riprova. Altrimenti, scegli una credenziale. LocalThings non può ottenere da solo una chiave precondivisa, quindi importane una solo se la possiedi già.\n\nGli elettrodomestici che usano una chiave precondivisa sono qualcosa che stiamo ancora cercando di capire, ed è probabile che tu incontri problemi. [Acquisizione delle credenziali]({guide_url}) descrive cosa hanno provato finora i proprietari per ottenere una chiave, i rischi e come verificarne una prima di importarla.",
+        "description": "{host} ha risposto sulla porta della sua API locale ma ha smesso di rispondere durante l'handshake del certificato, anche dopo un nuovo tentativo. Alcuni elettrodomestici lo fanno quando richiedono una credenziale diversa dal certificato automatico. Altri mantengono ancora una vecchia connessione, che si libera riavviando l'elettrodomestico. Se lo hai appena riavviato, riprova. Altrimenti, scegli una credenziale. LocalThings non può ottenere da solo una chiave precondivisa, quindi importane una solo se la possiedi già.\n\nGli elettrodomestici che usano una chiave precondivisa sono qualcosa che stiamo ancora cercando di capire, ed è probabile che tu incontri problemi. [Acquisizione delle credenziali]({guide_url}) descrive cosa hanno provato finora i proprietari per ottenere una chiave, i rischi e come verificarne una prima di importarla.{diagnostics}",
         "menu_options": {
           "retry_probe": "Riprova",
           "psk_owner": "Importa una chiave precondivisa del proprietario",
@@ -2869,7 +2869,7 @@
       },
       "ca_rejected": {
         "title": "Certificato ancora rifiutato",
-        "description": "{host} ha rifiutato anche il certificato firmato da quella CA. Verifica di aver incollato la CA AC14K_M e la relativa chiave, oppure importa una chiave precondivisa: l'elettrodomestico potrebbe usarne una. Il log di Home Assistant riporta l'avviso esatto.\n\nGli elettrodomestici che usano una chiave precondivisa sono qualcosa che stiamo ancora cercando di capire, ed è probabile che tu incontri problemi. [Acquisizione delle credenziali]({guide_url}) descrive cosa hanno provato finora i proprietari per ottenere una chiave, i rischi e come verificarne una prima di importarla.",
+        "description": "{host} ha rifiutato anche il certificato firmato da quella CA. Verifica di aver incollato la CA AC14K_M e la relativa chiave, oppure importa una chiave precondivisa: l'elettrodomestico potrebbe usarne una. Il log di Home Assistant riporta l'avviso esatto.\n\nGli elettrodomestici che usano una chiave precondivisa sono qualcosa che stiamo ancora cercando di capire, ed è probabile che tu incontri problemi. [Acquisizione delle credenziali]({guide_url}) descrive cosa hanno provato finora i proprietari per ottenere una chiave, i rischi e come verificarne una prima di importarla.{diagnostics}",
         "menu_options": {
           "psk_owner": "Importa una chiave precondivisa del proprietario",
           "psk_peer": "Importa una chiave precondivisa peer",
@@ -2878,7 +2878,7 @@
       },
       "fallback_ca": {
         "title": "Certificato CA AC14K_M",
-        "description": "Alcuni elettrodomestici verificano il certificato con la CA AC14K_M di Samsung e rifiutano il certificato automatico autofirmato. Incolla il certificato della CA AC14K_M e la relativa chiave privata. LocalThings li usa per firmare un certificato di dispositivo per {host}.",
+        "description": "Alcuni elettrodomestici verificano il certificato con la CA AC14K_M di Samsung e rifiutano il certificato automatico autofirmato. Incolla il certificato della CA AC14K_M e la relativa chiave privata. LocalThings li usa per firmare un certificato di dispositivo per {host}.{diagnostics}",
         "data": {
           "ca_cert_pem": "Certificato CA (PEM)",
           "ca_key_pem": "Chiave privata CA (PEM)"
@@ -2890,7 +2890,7 @@
       },
       "psk_owner": {
         "title": "Chiave precondivisa del proprietario",
-        "description": "Inserisci la chiave precondivisa del proprietario di {host}. L'identità è l'UUID del proprietario OCF, precompilato se l'elettrodomestico lo riporta. LocalThings verifica la chiave sull'elettrodomestico, e registra quale elettrodomestico ha risposto, prima di aggiungerlo.\n\nGli elettrodomestici che usano una chiave precondivisa sono qualcosa che stiamo ancora cercando di capire, ed è probabile che tu incontri problemi. [Acquisizione delle credenziali]({guide_url}) descrive cosa hanno provato finora i proprietari per ottenere una chiave, i rischi e come verificarne una prima di importarla.",
+        "description": "Inserisci la chiave precondivisa del proprietario di {host}. L'identità è l'UUID del proprietario OCF, precompilato se l'elettrodomestico lo riporta. LocalThings verifica la chiave sull'elettrodomestico, e registra quale elettrodomestico ha risposto, prima di aggiungerlo.\n\nGli elettrodomestici che usano una chiave precondivisa sono qualcosa che stiamo ancora cercando di capire, ed è probabile che tu incontri problemi. [Acquisizione delle credenziali]({guide_url}) descrive cosa hanno provato finora i proprietari per ottenere una chiave, i rischi e come verificarne una prima di importarla.{diagnostics}",
         "data": {
           "psk_identity": "Identità (UUID del proprietario)",
           "psk_key": "Chiave"
@@ -2901,7 +2901,7 @@
       },
       "psk_peer": {
         "title": "Chiave precondivisa peer",
-        "description": "Inserisci la credenziale peer installata su {host} accanto alla proprietà di Samsung, esattamente come l'ha riportata lo strumento che l'ha installata. Né l'identità né la chiave si possono leggere dall'elettrodomestico. LocalThings verifica la chiave sull'elettrodomestico, e registra quale elettrodomestico ha risposto, prima di aggiungerlo.\n\nGli elettrodomestici che usano una chiave precondivisa sono qualcosa che stiamo ancora cercando di capire, ed è probabile che tu incontri problemi. [Acquisizione delle credenziali]({guide_url}) descrive cosa hanno provato finora i proprietari per ottenere una chiave, i rischi e come verificarne una prima di importarla.",
+        "description": "Inserisci la credenziale peer installata su {host} accanto alla proprietà di Samsung, esattamente come l'ha riportata lo strumento che l'ha installata. Né l'identità né la chiave si possono leggere dall'elettrodomestico. LocalThings verifica la chiave sull'elettrodomestico, e registra quale elettrodomestico ha risposto, prima di aggiungerlo.\n\nGli elettrodomestici che usano una chiave precondivisa sono qualcosa che stiamo ancora cercando di capire, ed è probabile che tu incontri problemi. [Acquisizione delle credenziali]({guide_url}) descrive cosa hanno provato finora i proprietari per ottenere una chiave, i rischi e come verificarne una prima di importarla.{diagnostics}",
         "data": {
           "psk_identity": "Identità (UUID del peer)",
           "psk_key": "Chiave"
@@ -2912,7 +2912,7 @@
       },
       "reconfigure": {
         "title": "Modifica l'indirizzo dell'elettrodomestico",
-        "description": "Inserisci l'indirizzo IP attuale dell'elettrodomestico. Tutto il resto resta invariato: entità, cronologia e automazioni vengono mantenute.",
+        "description": "Inserisci l'indirizzo IP attuale dell'elettrodomestico. Tutto il resto resta invariato: entità, cronologia e automazioni vengono mantenute.{diagnostics}",
         "data": {
           "host": "Indirizzo IP",
           "use_max_fragment_length": "Usa max_fragment_length"
@@ -2928,21 +2928,21 @@
       },
       "legacy_token": {
         "title": "Token del dispositivo",
-        "description": "Questo elettrodomestico ({host}) usa la vecchia API locale di Samsung, che oltre al certificato richiede un token del dispositivo.\n\nLascia il campo vuoto e invia per farlo emettere all'elettrodomestico stesso: gli verrà chiesto un token e lo rispedirà a Home Assistant sulla porta 8889. Attiva prima il controllo remoto (Smart Control) sull'elettrodomestico, con lo sportello chiuso, altrimenti si scollega dal Wi-Fi in pochi minuti e non risponde più. Può richiedere fino a un minuto e mezzo.\n\nSe l'elettrodomestico non raggiunge Home Assistant sulla porta 8889, procurati un token in altro modo e incollalo qui.",
+        "description": "Questo elettrodomestico ({host}) usa la vecchia API locale di Samsung, che oltre al certificato richiede un token del dispositivo.\n\nLascia il campo vuoto e invia per farlo emettere all'elettrodomestico stesso: gli verrà chiesto un token e lo rispedirà a Home Assistant sulla porta 8889. Attiva prima il controllo remoto (Smart Control) sull'elettrodomestico, con lo sportello chiuso, altrimenti si scollega dal Wi-Fi in pochi minuti e non risponde più. Può richiedere fino a un minuto e mezzo.\n\nSe l'elettrodomestico non raggiunge Home Assistant sulla porta 8889, procurati un token in altro modo e incollalo qui.{diagnostics}",
         "data": {
           "device_token": "Token del dispositivo (vuoto per richiederlo)"
         }
       },
       "reauth_confirm": {
         "title": "Token del dispositivo rifiutato",
-        "description": "{host} non accetta più il suo token del dispositivo. Lascia vuoto il campo e invia per far emettere un nuovo token all'apparecchio (controllo remoto attivo, sportello chiuso e porta 8889 raggiungibile su Home Assistant), oppure incolla un token ottenuto in altro modo.",
+        "description": "{host} non accetta più il suo token del dispositivo. Lascia vuoto il campo e invia per far emettere un nuovo token all'apparecchio (controllo remoto attivo, sportello chiuso e porta 8889 raggiungibile su Home Assistant), oppure incolla un token ottenuto in altro modo.{diagnostics}",
         "data": {
           "device_token": "Token del dispositivo (lascia vuoto per richiederne uno)"
         }
       },
       "non_appliance_stack": {
         "title": "Nessun elettrodomestico trovato a questo indirizzo",
-        "description": "{host} ha risposto, ma solo con un servizio OCF ausiliario, non con quello dell'elettrodomestico. Gli elettrodomestici Samsung eseguono questo servizio ausiliario accanto al proprio, e alcuni lasciano rispondere solo lui mentre sono in sospensione o in standby. LocalThings ha cercato il servizio dell'elettrodomestico senza trovarlo. Di solito significa una di queste cose:\n\n- **L'elettrodomestico è in sospensione o in standby.** Riattivalo: accendi il televisore o la soundbar, oppure tocca lo schermo o il pannello di controllo. Poi riprova entro un minuto.\n- **Home Assistant non vede il traffico di rilevamento dell'elettrodomestico.** Deve trovarsi nella stessa sottorete e VLAN. Un container di Home Assistant su una rete bridge di Docker non va bene: usa la rete dell'host o una rete macvlan.\n\nUna chiave pre-condivisa qui non serve. Il servizio ausiliario rifiuta qualsiasi credenziale, quindi la configurazione deve prima raggiungere il servizio dell'elettrodomestico.",
+        "description": "{host} ha risposto, ma solo con un servizio OCF ausiliario, non con quello dell'elettrodomestico. Gli elettrodomestici Samsung eseguono questo servizio ausiliario accanto al proprio, e alcuni lasciano rispondere solo lui mentre sono in sospensione o in standby. LocalThings ha cercato il servizio dell'elettrodomestico senza trovarlo. Di solito significa una di queste cose:\n\n- **L'elettrodomestico è in sospensione o in standby.** Riattivalo: accendi il televisore o la soundbar, oppure tocca lo schermo o il pannello di controllo. Poi riprova entro un minuto.\n- **Home Assistant non vede il traffico di rilevamento dell'elettrodomestico.** Deve trovarsi nella stessa sottorete e VLAN. Un container di Home Assistant su una rete bridge di Docker non va bene: usa la rete dell'host o una rete macvlan.\n\nUna chiave pre-condivisa qui non serve. Il servizio ausiliario rifiuta qualsiasi credenziale, quindi la configurazione deve prima raggiungere il servizio dell'elettrodomestico.{diagnostics}",
         "menu_options": {
           "retry_probe": "Riprova",
           "user": "Inserisci un altro indirizzo"

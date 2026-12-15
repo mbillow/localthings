@@ -117,6 +117,7 @@ def test_a_refused_handshake_ends_the_exchange_early(monkeypatch):
     class _Listener:
         token = None
         handshake_failed = False
+        called_back = False
 
         def __init__(self, cert, key, peer):
             pass
@@ -140,10 +141,16 @@ def test_a_refused_handshake_ends_the_exchange_early(monkeypatch):
     monkeypatch.setattr(legacy_http_token.socket, "gethostbyname", lambda host: host)
     monkeypatch.setattr(legacy_http_token.time, "sleep", lambda _s: None)
 
+    log = legacy_http_token.TokenExchangeLog()
     with pytest.raises(CallbackCertRejected):
-        legacy_http_token.obtain_device_token("10.0.0.7", 8888, "C", "K", listen_address="10.0.0.2")
+        legacy_http_token.obtain_device_token(
+            "10.0.0.7", 8888, "C", "K", listen_address="10.0.0.2", log=log
+        )
 
     assert requests == ["10.0.0.7"]
+    # What the setup page reports for a stuck exchange.
+    assert log.statuses == ["200"]
+    assert log.callback_handshake_failed
 
 
 @pytest.mark.parametrize(

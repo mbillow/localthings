@@ -22,6 +22,7 @@ import socket
 import ssl
 import threading
 import time
+from dataclasses import dataclass, field
 from http.client import HTTPSConnection
 
 from .legacy_http_tls import client_context, server_context
@@ -62,6 +63,15 @@ class CallbackCertRejected(Exception):
     """
 
 
+@dataclass
+class TokenExchangeLog:
+    """What one exchange saw, for the details setup shows when it fails."""
+
+    statuses: list[str] = field(default_factory=list)
+    called_back: bool = False
+    callback_handshake_failed: bool = False
+
+
 class TokenListener:
     """The HTTPS listener the appliance POSTs the token to. Start it before
     asking for a token, stop it when you have one.
@@ -79,6 +89,7 @@ class TokenListener:
         self._stop = threading.Event()
         self._token: str | None = None
         self._handshake_failed = False
+        self._called_back = False
 
     @property
     def token(self) -> str | None:
@@ -88,6 +99,11 @@ class TokenListener:
     def handshake_failed(self) -> bool:
         """The appliance connected back but the TLS handshake did not complete."""
         return self._handshake_failed
+
+    @property
+    def called_back(self) -> bool:
+        """The appliance opened a connection to the listener at all."""
+        return self._called_back
 
     def start(self) -> None:
         server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -130,6 +146,7 @@ class TokenListener:
                 _LOGGER.debug("token callback from %s ignored; expected %s", address[0], self._peer)
                 raw.close()
                 continue
+            self._called_back = True
             try:
                 self._handle(raw, address[0])
             except Exception as err:  # one bad callback must not kill the listener
@@ -222,6 +239,7 @@ def obtain_device_token(
     *,
     timeout: float = 90.0,
     listen_address: str | None = None,
+    log: TokenExchangeLog | None = None,
 ) -> str | None:
     """Run the exchange; returns the token, or None if none arrived.
 
@@ -232,7 +250,11 @@ def obtain_device_token(
 
     Raises CallbackCertRejected when the appliance called back but refused
     the handshake: asking again with the same certificate cannot help.
+
+    `log`, when given, collects each request's outcome and whether the
+    appliance called back.
     """
+    log = log if log is not None else TokenExchangeLog()
     listener = TokenListener(cert_pem, key_pem, peer=socket.gethostbyname(host))
     listener.start()
     try:
@@ -245,8 +267,13 @@ def obtain_device_token(
             try:
                 status = request_token(host, port, address, context)
                 _LOGGER.debug("token request answered %s", status)
+                log.statuses.append(str(status))
+            except CallbackCertRejected:
+                log.statuses.append("400 certificate refused")
+                raise
             except OSError as err:
                 _LOGGER.debug("token request failed: %s", err)
+                log.statuses.append(type(err).__name__)
             waited = 0.0
             while (
                 listener.token is None
@@ -261,4 +288,6 @@ def obtain_device_token(
             raise CallbackCertRejected(f"{host} refused the TLS handshake on its token callback")
         return listener.token
     finally:
+        log.called_back = listener.called_back
+        log.callback_handshake_failed = listener.handshake_failed
         listener.stop()

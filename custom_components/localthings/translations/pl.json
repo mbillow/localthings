@@ -2817,7 +2817,7 @@
     "step": {
       "user": {
         "title": "Dodaj urządzenie Samsung",
-        "description": "Podaj adres IP urządzenia Samsung. LocalThings skonfiguruje je automatycznie przy użyciu certyfikatu z własnym podpisem — w przypadku większości urządzeń nic więcej nie jest potrzebne.",
+        "description": "Podaj adres IP urządzenia Samsung. LocalThings skonfiguruje je automatycznie przy użyciu certyfikatu z własnym podpisem — w przypadku większości urządzeń nic więcej nie jest potrzebne.{diagnostics}",
         "data": {
           "host": "Adres IP",
           "use_max_fragment_length": "Użyj max_fragment_length"
@@ -2829,7 +2829,7 @@
       },
       "user_reuse": {
         "title": "Dodaj urządzenie Samsung",
-        "description": "Podaj adres IP urządzenia Samsung. Zostaną ponownie użyte poświadczenia CA z istniejącego urządzenia LocalThings.",
+        "description": "Podaj adres IP urządzenia Samsung. Zostaną ponownie użyte poświadczenia CA z istniejącego urządzenia LocalThings.{diagnostics}",
         "data": {
           "host": "Adres IP",
           "use_max_fragment_length": "Użyj max_fragment_length"
@@ -2841,7 +2841,7 @@
       },
       "credential": {
         "title": "Certyfikat odrzucony",
-        "description": "{host} odrzucił automatyczny certyfikat, a jego niezaszyfrowane metadane zabezpieczeń nie mówią, jakich poświadczeń używa zamiast niego. Niektóre urządzenia używają klucza współdzielonego (PSK), którego LocalThings nie może sam uzyskać, więc zaimportuj klucz, który już masz. Inne sprawdzają certyfikat względem CA AC14K_M firmy Samsung.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
+        "description": "{host} odrzucił automatyczny certyfikat, a jego niezaszyfrowane metadane zabezpieczeń nie mówią, jakich poświadczeń używa zamiast niego. Niektóre urządzenia używają klucza współdzielonego (PSK), którego LocalThings nie może sam uzyskać, więc zaimportuj klucz, który już masz. Inne sprawdzają certyfikat względem CA AC14K_M firmy Samsung.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.{diagnostics}",
         "menu_options": {
           "psk_owner": "Zaimportuj klucz współdzielony właściciela",
           "psk_peer": "Zaimportuj klucz współdzielony peera",
@@ -2850,7 +2850,7 @@
       },
       "credential_psk": {
         "title": "To urządzenie prawdopodobnie używa klucza współdzielonego",
-        "description": "{host} odrzucił automatyczny certyfikat, a jego nieszyfrowane metadane bezpieczeństwa wskazują, że uwierzytelnia się zamiast tego kluczem współdzielonym (PSK). LocalThings nie może sam uzyskać tego klucza, więc zaimportuj klucz, który już masz.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
+        "description": "{host} odrzucił automatyczny certyfikat, a jego nieszyfrowane metadane bezpieczeństwa wskazują, że uwierzytelnia się zamiast tego kluczem współdzielonym (PSK). LocalThings nie może sam uzyskać tego klucza, więc zaimportuj klucz, który już masz.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.{diagnostics}",
         "menu_options": {
           "psk_owner": "Zaimportuj klucz współdzielony właściciela",
           "psk_peer": "Zaimportuj klucz współdzielony peera",
@@ -2859,7 +2859,7 @@
       },
       "credential_timeout": {
         "title": "Urządzenie przestało odpowiadać",
-        "description": "{host} odpowiedział na porcie swojego lokalnego API, ale przestał odpowiadać podczas uzgadniania certyfikatu, nawet po ponownej próbie. Niektóre urządzenia tak robią, gdy potrzebują innych poświadczeń niż automatyczny certyfikat. Inne wciąż utrzymują stare połączenie, które zwalnia ponowne uruchomienie urządzenia. Jeśli właśnie je uruchomiono ponownie, spróbuj jeszcze raz. W przeciwnym razie wybierz poświadczenia. LocalThings nie może sam uzyskać klucza współdzielonego, więc importuj go tylko, jeśli już go masz.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
+        "description": "{host} odpowiedział na porcie swojego lokalnego API, ale przestał odpowiadać podczas uzgadniania certyfikatu, nawet po ponownej próbie. Niektóre urządzenia tak robią, gdy potrzebują innych poświadczeń niż automatyczny certyfikat. Inne wciąż utrzymują stare połączenie, które zwalnia ponowne uruchomienie urządzenia. Jeśli właśnie je uruchomiono ponownie, spróbuj jeszcze raz. W przeciwnym razie wybierz poświadczenia. LocalThings nie może sam uzyskać klucza współdzielonego, więc importuj go tylko, jeśli już go masz.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.{diagnostics}",
         "menu_options": {
           "retry_probe": "Spróbuj ponownie",
           "psk_owner": "Zaimportuj klucz współdzielony właściciela",
@@ -2869,7 +2869,7 @@
       },
       "ca_rejected": {
         "title": "Certyfikat nadal odrzucony",
-        "description": "{host} odrzucił również certyfikat podpisany przez to CA. Sprawdź, czy wklejono CA AC14K_M i pasujący do niego klucz, albo zaimportuj zamiast tego klucz współdzielony: urządzenie może go używać. Dokładny alert znajdziesz w logu Home Assistant.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
+        "description": "{host} odrzucił również certyfikat podpisany przez to CA. Sprawdź, czy wklejono CA AC14K_M i pasujący do niego klucz, albo zaimportuj zamiast tego klucz współdzielony: urządzenie może go używać. Dokładny alert znajdziesz w logu Home Assistant.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.{diagnostics}",
         "menu_options": {
           "psk_owner": "Zaimportuj klucz współdzielony właściciela",
           "psk_peer": "Zaimportuj klucz współdzielony peera",
@@ -2878,7 +2878,7 @@
       },
       "fallback_ca": {
         "title": "Certyfikat CA AC14K_M",
-        "description": "Niektóre urządzenia sprawdzają certyfikat względem CA AC14K_M firmy Samsung i odrzucają automatyczny certyfikat z podpisem własnym. Wklej certyfikat CA AC14K_M i klucz prywatny. LocalThings podpisze nimi certyfikat urządzenia dla {host}.",
+        "description": "Niektóre urządzenia sprawdzają certyfikat względem CA AC14K_M firmy Samsung i odrzucają automatyczny certyfikat z podpisem własnym. Wklej certyfikat CA AC14K_M i klucz prywatny. LocalThings podpisze nimi certyfikat urządzenia dla {host}.{diagnostics}",
         "data": {
           "ca_cert_pem": "Certyfikat CA (PEM)",
           "ca_key_pem": "Klucz prywatny CA (PEM)"
@@ -2890,7 +2890,7 @@
       },
       "psk_owner": {
         "title": "Klucz współdzielony właściciela",
-        "description": "Wprowadź klucz współdzielony właściciela dla {host}. Tożsamość to UUID właściciela OCF, uzupełniany automatycznie, jeśli urządzenie go podaje. Przed dodaniem LocalThings sprawdza klucz na urządzeniu i zapisuje, które urządzenie odpowiedziało.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
+        "description": "Wprowadź klucz współdzielony właściciela dla {host}. Tożsamość to UUID właściciela OCF, uzupełniany automatycznie, jeśli urządzenie go podaje. Przed dodaniem LocalThings sprawdza klucz na urządzeniu i zapisuje, które urządzenie odpowiedziało.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.{diagnostics}",
         "data": {
           "psk_identity": "Tożsamość (UUID właściciela)",
           "psk_key": "Klucz"
@@ -2901,7 +2901,7 @@
       },
       "psk_peer": {
         "title": "Klucz współdzielony peera",
-        "description": "Wprowadź parowe poświadczenie peera zainstalowane na {host} obok własności Samsunga, dokładnie tak, jak podało je narzędzie, które je zainstalowało. Ani tożsamości, ani klucza nie da się odczytać z urządzenia. Przed dodaniem LocalThings sprawdza klucz na urządzeniu i zapisuje, które urządzenie odpowiedziało.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
+        "description": "Wprowadź parowe poświadczenie peera zainstalowane na {host} obok własności Samsunga, dokładnie tak, jak podało je narzędzie, które je zainstalowało. Ani tożsamości, ani klucza nie da się odczytać z urządzenia. Przed dodaniem LocalThings sprawdza klucz na urządzeniu i zapisuje, które urządzenie odpowiedziało.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.{diagnostics}",
         "data": {
           "psk_identity": "Tożsamość (UUID peera)",
           "psk_key": "Klucz"
@@ -2912,7 +2912,7 @@
       },
       "reconfigure": {
         "title": "Zmień adres urządzenia",
-        "description": "Podaj aktualny adres IP urządzenia. Wszystko inne pozostanie bez zmian — encje, historia i automatyzacje zostaną zachowane.",
+        "description": "Podaj aktualny adres IP urządzenia. Wszystko inne pozostanie bez zmian — encje, historia i automatyzacje zostaną zachowane.{diagnostics}",
         "data": {
           "host": "Adres IP",
           "use_max_fragment_length": "Użyj max_fragment_length"
@@ -2928,21 +2928,21 @@
       },
       "legacy_token": {
         "title": "Token urządzenia",
-        "description": "To urządzenie ({host}) korzysta ze starszego lokalnego API Samsunga, które oprócz certyfikatu wymaga tokenu urządzenia.\n\nPozostaw to pole puste i zatwierdź, aby urządzenie samo wystawiło token: zostanie o niego poproszone i odeśle go do Home Assistant na porcie 8889. Najpierw włącz w urządzeniu Zdalne sterowanie (Smart Control) przy zamkniętych drzwiach — w przeciwnym razie w ciągu kilku minut zniknie z sieci Wi-Fi i nie odpowie. Może to potrwać do półtorej minuty.\n\nJeśli urządzenie nie może połączyć się z Home Assistant na porcie 8889, uzyskaj token w inny sposób i wklej go tutaj.",
+        "description": "To urządzenie ({host}) korzysta ze starszego lokalnego API Samsunga, które oprócz certyfikatu wymaga tokenu urządzenia.\n\nPozostaw to pole puste i zatwierdź, aby urządzenie samo wystawiło token: zostanie o niego poproszone i odeśle go do Home Assistant na porcie 8889. Najpierw włącz w urządzeniu Zdalne sterowanie (Smart Control) przy zamkniętych drzwiach — w przeciwnym razie w ciągu kilku minut zniknie z sieci Wi-Fi i nie odpowie. Może to potrwać do półtorej minuty.\n\nJeśli urządzenie nie może połączyć się z Home Assistant na porcie 8889, uzyskaj token w inny sposób i wklej go tutaj.{diagnostics}",
         "data": {
           "device_token": "Token urządzenia (pozostaw puste, aby o niego poprosić)"
         }
       },
       "reauth_confirm": {
         "title": "Token urządzenia odrzucony",
-        "description": "Urządzenie {host} nie akceptuje już swojego tokenu. Pozostaw to pole puste i zatwierdź, aby urządzenie wystawiło nowy token (Zdalne sterowanie włączone, drzwi zamknięte, port 8889 osiągalny w Home Assistant), albo wklej token uzyskany w inny sposób.",
+        "description": "Urządzenie {host} nie akceptuje już swojego tokenu. Pozostaw to pole puste i zatwierdź, aby urządzenie wystawiło nowy token (Zdalne sterowanie włączone, drzwi zamknięte, port 8889 osiągalny w Home Assistant), albo wklej token uzyskany w inny sposób.{diagnostics}",
         "data": {
           "device_token": "Token urządzenia (pozostaw puste, aby o niego poprosić)"
         }
       },
       "non_appliance_stack": {
         "title": "Nie znaleziono urządzenia pod tym adresem",
-        "description": "{host} odpowiedział, ale tylko pomocniczą usługą OCF, a nie usługą samego urządzenia. Urządzenia Samsung uruchamiają tę usługę pomocniczą obok własnej, a niektóre w trybie uśpienia lub czuwania zostawiają tylko ją. LocalThings szukał usługi samego urządzenia i jej nie znalazł. Zwykle oznacza to jedną z tych sytuacji:\n\n- **Urządzenie jest uśpione lub w trybie czuwania.** Obudź je: włącz telewizor lub soundbar albo dotknij ekranu lub panelu sterowania urządzenia. Następnie spróbuj ponownie w ciągu minuty.\n- **Home Assistant nie widzi ruchu wykrywania urządzenia.** Musi być w tej samej podsieci i sieci VLAN. Kontener Home Assistant w sieci bridge Dockera się nie liczy: użyj sieci hosta lub sieci macvlan.\n\nKlucz współdzielony tu nie pomoże. Usługa pomocnicza odrzuca wszystkie dane uwierzytelniające, więc konfiguracja musi najpierw dotrzeć do usługi samego urządzenia.",
+        "description": "{host} odpowiedział, ale tylko pomocniczą usługą OCF, a nie usługą samego urządzenia. Urządzenia Samsung uruchamiają tę usługę pomocniczą obok własnej, a niektóre w trybie uśpienia lub czuwania zostawiają tylko ją. LocalThings szukał usługi samego urządzenia i jej nie znalazł. Zwykle oznacza to jedną z tych sytuacji:\n\n- **Urządzenie jest uśpione lub w trybie czuwania.** Obudź je: włącz telewizor lub soundbar albo dotknij ekranu lub panelu sterowania urządzenia. Następnie spróbuj ponownie w ciągu minuty.\n- **Home Assistant nie widzi ruchu wykrywania urządzenia.** Musi być w tej samej podsieci i sieci VLAN. Kontener Home Assistant w sieci bridge Dockera się nie liczy: użyj sieci hosta lub sieci macvlan.\n\nKlucz współdzielony tu nie pomoże. Usługa pomocnicza odrzuca wszystkie dane uwierzytelniające, więc konfiguracja musi najpierw dotrzeć do usługi samego urządzenia.{diagnostics}",
         "menu_options": {
           "retry_probe": "Spróbuj ponownie",
           "user": "Wpisz inny adres"

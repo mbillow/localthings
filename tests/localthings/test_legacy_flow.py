@@ -534,3 +534,27 @@ async def test_refused_minted_identity_retries_original_ca_once(hass, legacy_bri
     assert token.call_args_list[-2].args[2:] == ("CA-FULLCHAIN", "CA-LEAFKEY")
     assert token.call_args_list[-1].args[2:] == ("CA-CERT", "CA-KEY")
     assert token.call_count == 3
+
+
+async def test_no_token_shows_what_the_exchange_saw(hass: HomeAssistant, legacy_bridge) -> None:
+    """The appliance's answers to the token request are the first thing a
+    report on a stuck 8888 setup needs (#1024)."""
+    token, _, _ = legacy_bridge
+
+    def _silent(host, port, cert, key, *, log):
+        log.statuses.extend(["403", "403"])
+
+    token.side_effect = _silent
+    result = await _start(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_DEVICE_TOKEN: ""}
+    )
+
+    assert result["errors"] == {"base": "token_not_received"}
+    placeholders = result["description_placeholders"]
+    assert placeholders is not None
+    details = placeholders["diagnostics"]
+    assert "tcp 8888: open" in details
+    assert "token requests answered: 403 x2" in details
+    assert "appliance called back on 8889: no" in details
+    assert MOCK_HOST not in details

@@ -41,7 +41,7 @@ from custom_components.localthings.const import (
     READ_MODE_PER_HREF,
 )
 from custom_components.localthings.credentials import psk_credentials
-from custom_components.localthings.probing import CredentialHint, HostProbe
+from custom_components.localthings.probing import CredentialHint, HostProbe, PlaintextIdentity
 
 from .conftest import MOCK_HOST
 from .test_config_flow import WASHER_DEVICE0
@@ -539,3 +539,55 @@ async def test_every_psk_screen_links_the_credential_guide(
     assert menu["description_placeholders"]["guide_url"] == CREDENTIAL_GUIDE_URL
     form = await _choose(hass, menu, "psk_peer")
     assert form["description_placeholders"]["guide_url"] == CREDENTIAL_GUIDE_URL
+
+
+async def test_a_refused_certificate_shows_what_setup_found(
+    hass: HomeAssistant, monkeypatch, appliance
+) -> None:
+    """The credential page carries what a triager needs, and nothing that
+    identifies the owner's appliance or network."""
+    identity = PlaintextIdentity(
+        device_id=DEVICE_ID,
+        model="TP1X_DA-WM-WD-01011",
+        vendor_id="DA-WM-WD-000001",
+        firmware="20250101",
+        name="Washer",
+        device_types=("oic.d.washer",),
+    )
+    scan = HostProbe(
+        MOCK_HOST, [PORT], [PORT], advertised=(PORT,), plaintext=identity, plaintext_port=5683
+    )
+    monkeypatch.setattr(config_flow.probing, "look", lambda host: scan)
+    _hint(monkeypatch, CredentialHint(sct=1, owner_uuid=OWNER_UUID))
+
+    result = await _refused(hass)
+
+    details = result["description_placeholders"]["diagnostics"]
+    for expected in (
+        "failure: cert_rejected",
+        "tls alert: unknown_ca",
+        "credential offered: self-signed leaf",
+        f"ports tried: {PORT} ConnectionError",
+        f"secure ports: advertised {PORT}; dtls confirmed {PORT}; candidates {PORT}",
+        "plaintext coap port: 5683",
+        "oic/d types: oic.d.washer",
+        "oic/p model: TP1X_DA-WM-WD-01011",
+        "doxm sct: 1 (PSK)",
+        "doxm owner: owned",
+        "smartthings-local ",
+    ):
+        assert expected in details, expected
+    for private in (MOCK_HOST, DEVICE_ID, OWNER_UUID):
+        assert private not in details
+
+    form = await _choose(hass, result, "psk_owner")
+    assert form["description_placeholders"]["diagnostics"] == details
+
+
+async def test_the_address_form_has_no_details_until_something_fails(
+    hass: HomeAssistant, appliance
+) -> None:
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    placeholders = result["description_placeholders"]
+    assert placeholders is not None
+    assert placeholders["diagnostics"] == ""

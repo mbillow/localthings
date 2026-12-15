@@ -14,6 +14,7 @@ import socket
 import ssl
 import time
 from collections.abc import Callable, Mapping
+from functools import partial
 from typing import Any
 
 import voluptuous as vol
@@ -110,11 +111,13 @@ from .learned import stored as learned_stored
 from .legacy_http_token import (
     CallbackCertRejected,
     CallbackPortUnavailable,
+    TokenExchangeLog,
     obtain_device_token,
 )
 from .registry.capabilities.laundry import cycle_options, personal_course_labels
 from .registry.subdevices import MAIN
 from .session import certificate_provider, psk_provider, uses_mfl
+from .setup_details import SetupDetails
 from .transport import AuthRejected, DtlsTransport, earlier_hosts, local_source_port
 
 _TEXT = TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT))
@@ -155,6 +158,11 @@ class CannotConnect(Exception):
     error_key = "cannot_connect"
     # The plaintext port the appliance answered on, when the probe found one.
     plaintext_port: int | None = None
+    # Evidence for the details block (setup_details.py), when the probe got
+    # that far: what it found, the alert it drew, and how each port failed.
+    scan: probing.HostProbe | None = None
+    alert: str | None = None
+    port_failures: list[tuple[int, str]] = []  # noqa: RUF012 -- replaced, never mutated
 
 
 class NoResponse(CannotConnect):
@@ -300,6 +308,8 @@ class LegacyHttpFamily(Exception):
     Raised before any credential work: there is nothing at this address to
     handshake with; the flow takes the device-token step instead.
     """
+
+    scan: probing.HostProbe | None = None
 
 
 def _fetch_samsung_uuid() -> str:
@@ -736,6 +746,24 @@ def _mint_preferred(ca_cert_pem: str, ca_key_pem: str) -> tuple[str, str]:
     return _mint_self_signed_credentials()
 
 
+def _leaf_kind(ca_cert_pem: str) -> str:
+    """Which leaf _mint_preferred makes, named for the details block."""
+    return "AC14K_M-signed leaf" if ca_cert_pem else "self-signed leaf"
+
+
+def _versions() -> str:
+    """This integration's and the protocol library's versions, for a report."""
+    from importlib.metadata import PackageNotFoundError, version
+    from pathlib import Path
+
+    manifest = json.loads((Path(__file__).parent / "manifest.json").read_text())
+    try:
+        library = version("smartthings-local")
+    except PackageNotFoundError:
+        library = "unknown"
+    return f"localthings {manifest.get('version', 'unknown')}, smartthings-local {library}"
+
+
 def _mint_self_signed_credentials() -> tuple[str, str]:
     """Mint a self-signed leaf -- the no-credentials default.
 
@@ -1028,7 +1056,9 @@ def _handshake_and_read(
     so the credential step reads that stack's doxm and not another's (#540).
     """
     if scan.appliance_responders > 1:
-        raise MultipleAppliances(f"{scan.appliance_responders} OCF appliances answer at {host}")
+        err = MultipleAppliances(f"{scan.appliance_responders} OCF appliances answer at {host}")
+        err.scan = scan
+        raise err
     if local_port is not None and scan.candidates and not _source_port_bindable(host, local_port):
         _LOGGER.debug("source port %d unavailable; using an ephemeral one", local_port)
         local_port = None
@@ -1063,17 +1093,24 @@ def _handshake_and_read(
                 _LOGGER.debug("port %d failed: %s", port, exc)
                 break
     alerts = _diagnose_failures(host, scan, failures, cert_pem, key_pem, auth=auth)
-    raise _stack_failure(
-        host, scan, _classify_handshake_failure(host, scan, failures, alerts, psk=psk is not None)
+    err = _classify_handshake_failure(host, scan, failures, alerts, psk=psk is not None)
+    err.alert = next(
+        filter(None, [*alerts.values(), *(_alert_name(exc) for _, exc in failures)]), None
     )
+    err.port_failures = [(port, type(exc).__name__) for port, exc in failures]
+    raise _stack_failure(host, scan, err)
 
 
 def _stack_failure(host: str, scan: probing.HostProbe, err: CannotConnect) -> CannotConnect:
     """`err`, or NonApplianceStack when the stack dialled declared no
     appliance type: its refusal says nothing about our credential (#540)."""
     if scan.typeless_stack:
-        err = NonApplianceStack(f"{host} answers as an OCF stack with no appliance type ({err})")
+        stack = NonApplianceStack(f"{host} answers as an OCF stack with no appliance type ({err})")
+        stack.alert = getattr(err, "alert", None)
+        stack.port_failures = getattr(err, "port_failures", [])
+        err = stack
     err.plaintext_port = scan.plaintext_port
+    err.scan = scan
     return err
 
 
@@ -1114,7 +1151,9 @@ def _probe_and_validate(
     """
     scan = probing.look(host)
     if scan.legacy_http and not scan.candidates:
-        raise LegacyHttpFamily(f"{host} serves the legacy bridge on TCP 8888")
+        legacy = LegacyHttpFamily(f"{host} serves the legacy bridge on TCP 8888")
+        legacy.scan = scan
+        raise legacy
 
     # An identity used directly by the 8888 bridge is not a DTLS client leaf.
     if (
@@ -1243,6 +1282,9 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._plaintext_port: int | None = None
         self._credential_hint = probing.CredentialHint()
         self._use_mfl = False
+        # What setup learned about an appliance it couldn't add, shown on
+        # the pages where people get stuck so a report can carry it.
+        self._details = SetupDetails()
 
     def _setup_source_port(
         self, host: str, entry: config_entries.ConfigEntry | None = None
@@ -1362,7 +1404,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 self._ca_key_pem = ""
 
             try:
-                info = await self.hass.async_add_executor_job(
+                info = await self._probe(
+                    "reused leaf" if existing_leaf else _leaf_kind(self._ca_cert_pem),
                     _probe_and_validate,
                     self._host,
                     self._ca_cert_pem,
@@ -1434,9 +1477,42 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             description_placeholders={
                 "model": "unknown",
                 "port": "unknown",
+                **self._details_placeholder(errors),
                 **self._error_placeholders,
             },
         )
+
+    async def _probe(self, credential: str, func: Callable[..., dict], *args: Any) -> dict:
+        """Run a probe in the executor, keeping what a failure found.
+
+        The details block on the following page is built from it, so a stuck
+        owner can paste what setup saw into a report.
+        """
+        await self._load_versions()
+        self._details.credential = credential
+        self._details.mfl = self._use_mfl
+        self._details.failure = self._details.alert = None
+        self._details.port_failures = []
+        try:
+            return await self.hass.async_add_executor_job(func, *args)
+        except (CannotConnect, LegacyHttpFamily) as exc:
+            if exc.scan is not None:
+                self._details.scan = exc.scan
+            if isinstance(exc, CannotConnect):
+                self._details.failure = exc.error_key
+                self._details.alert = exc.alert
+                self._details.port_failures = exc.port_failures
+            raise
+
+    async def _load_versions(self) -> None:
+        if not self._details.versions:
+            self._details.versions = await self.hass.async_add_executor_job(_versions)
+
+    def _details_placeholder(self, errors: dict[str, str] | None = None) -> dict[str, str]:
+        """The `{diagnostics}` placeholder: empty on a form nothing has failed on yet."""
+        if errors is not None and not errors:
+            return {"diagnostics": ""}
+        return {"diagnostics": self._details.render()}
 
     async def _finish_probe(
         self, info: dict, existing: list[config_entries.ConfigEntry]
@@ -1505,7 +1581,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     return result
             else:
                 try:
-                    info = await self.hass.async_add_executor_job(
+                    info = await self._probe(
+                        "AC14K_M-signed leaf",
                         _probe_and_validate,
                         self._host,
                         self._ca_cert_pem,
@@ -1545,6 +1622,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 "host": self._host,
                 "model": "unknown",
                 "port": "unknown",
+                **self._details_placeholder(),
                 **self._error_placeholders,
             },
         )
@@ -1576,7 +1654,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         menu, a certificate-only one straight to the AC14K_M CA. Only unknown
         or mixed bits get every option.
         """
-        self._credential_hint = await self.hass.async_add_executor_job(
+        self._credential_hint = self._details.hint = await self.hass.async_add_executor_job(
             probing.read_credential_hint, self._host, self._plaintext_port
         )
         if self._credential_hint.suggests_psk:
@@ -1598,7 +1676,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         one still holding an old association, which a retry or a restart
         clears. The hint is read as on the refused path, for the PSK forms.
         """
-        self._credential_hint = await self.hass.async_add_executor_job(
+        self._credential_hint = self._details.hint = await self.hass.async_add_executor_job(
             probing.read_credential_hint, self._host, self._plaintext_port
         )
         return self.async_show_menu(
@@ -1620,7 +1698,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return self.async_show_menu(
             step_id="non_appliance_stack",
             menu_options=["retry_probe", "user"],
-            description_placeholders={"host": self._host},
+            description_placeholders={"host": self._host, **self._details_placeholder()},
         )
 
     async def async_step_retry_probe(
@@ -1664,7 +1742,12 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return ["psk_owner", "psk_peer", "fallback_ca"]
 
     def _psk_placeholders(self) -> dict[str, str]:
-        return {"host": self._host, "guide_url": CREDENTIAL_GUIDE_URL, "issues_url": ISSUES_URL}
+        return {
+            "host": self._host,
+            "guide_url": CREDENTIAL_GUIDE_URL,
+            "issues_url": ISSUES_URL,
+            **self._details_placeholder(),
+        }
 
     async def async_step_psk_owner(
         self, user_input: dict[str, Any] | None = None
@@ -1702,8 +1785,13 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
             if identity is not None and key is not None:
                 try:
-                    info = await self.hass.async_add_executor_job(
-                        _probe_psk, self._host, identity, key, self._setup_source_port(self._host)
+                    info = await self._probe(
+                        f"{profile} PSK",
+                        _probe_psk,
+                        self._host,
+                        identity,
+                        key,
+                        self._setup_source_port(self._host),
                     )
                 except CannotConnect as exc:
                     _LOGGER.warning(
@@ -1796,6 +1884,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """
         if self._token_task is None:
             assert self._legacy_leaf is not None
+            await self._load_versions()
             cert_pem, key_pem = self._legacy_leaf
             self._token_task = self.hass.async_create_task(self._request_token(cert_pem, key_pem))
         if not self._token_task.done():
@@ -1808,9 +1897,15 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return self.async_show_progress_done(next_step_id="legacy_token_received")
 
     async def _request_token(self, cert_pem: str, key_pem: str) -> str | None:
+        self._details.credential = f"{_leaf_kind(self._ca_cert_pem)} on the 8889 callback"
+        self._details.token_log = log = TokenExchangeLog()
         try:
             return await self.hass.async_add_executor_job(
-                obtain_device_token, self._host, LEGACY_HTTP_PORT, cert_pem, key_pem
+                partial(obtain_device_token, log=log),
+                self._host,
+                LEGACY_HTTP_PORT,
+                cert_pem,
+                key_pem,
             )
         except CallbackCertRejected:
             # TP6X_RAC_16K accepts the original AC14K_M identity, not a minted leaf.
@@ -1818,8 +1913,10 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             if not all(identity) or self._legacy_leaf == identity:
                 raise
             self._legacy_leaf = identity
+            self._details.credential = "AC14K_M identity on the 8889 callback"
+            self._details.token_log = log = TokenExchangeLog()
             return await self.hass.async_add_executor_job(
-                obtain_device_token, self._host, LEGACY_HTTP_PORT, *identity
+                partial(obtain_device_token, log=log), self._host, LEGACY_HTTP_PORT, *identity
             )
 
     async def async_step_legacy_token_received(
@@ -1910,11 +2007,12 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return self.async_abort(reason="reauth_successful")
 
     def _legacy_token_form(self, errors: dict[str, str] | None = None) -> ConfigFlowResult:
+        errors = errors or {}
         return self.async_show_form(
             step_id=self._legacy_step,
             data_schema=vol.Schema({vol.Optional(CONF_DEVICE_TOKEN, default=""): _TEXT}),
-            errors=errors or {},
-            description_placeholders={"host": self._host},
+            errors=errors,
+            description_placeholders={"host": self._host, **self._details_placeholder(errors)},
         )
 
     async def async_step_confirm_unknown_type(
@@ -2030,8 +2128,10 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             leaf_key = entry.data.get(CONF_LEAF_KEY_PEM)
             info: dict[str, Any]
             try:
+                self._use_mfl = bool(user_input.get(CONF_USE_MFL, False))
                 if authentication_carrier(entry.data) == AUTH_PSK:
-                    info = await self.hass.async_add_executor_job(
+                    info = await self._probe(
+                        f"stored {entry.data.get(CONF_PSK_PROFILE, PSK_PROFILE_OWNER)} PSK",
                         _probe_psk,
                         host,
                         *psk_credentials(entry.data),
@@ -2048,14 +2148,15 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         "leaf_key_pem": leaf_key,
                     }
                 else:
-                    info = await self.hass.async_add_executor_job(
+                    info = await self._probe(
+                        "stored leaf",
                         _probe_and_validate,
                         host,
                         entry.data.get(CONF_CA_CERT_PEM, ""),
                         entry.data.get(CONF_CA_KEY_PEM, ""),
                         (leaf_cert, leaf_key) if leaf_cert and leaf_key else None,
                         self._setup_source_port(host),
-                        bool(user_input.get(CONF_USE_MFL, False)),
+                        self._use_mfl,
                     )
             except (LegacyHttpFamily, AuthRejected):
                 # An 8888 appliance where a DTLS one was, or one that refuses
@@ -2141,6 +2242,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 "issues_url": ISSUES_URL,
                 "model": "unknown",
                 "port": "unknown",
+                **self._details_placeholder(errors),
                 **self._error_placeholders,
             },
         )

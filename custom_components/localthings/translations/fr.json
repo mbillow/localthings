@@ -2817,7 +2817,7 @@
     "step": {
       "user": {
         "title": "Ajouter un appareil Samsung",
-        "description": "Saisissez l'adresse IP de votre appareil Samsung. LocalThings le configure automatiquement avec un certificat auto-signé — la plupart des appareils n'ont besoin de rien d'autre.",
+        "description": "Saisissez l'adresse IP de votre appareil Samsung. LocalThings le configure automatiquement avec un certificat auto-signé — la plupart des appareils n'ont besoin de rien d'autre.{diagnostics}",
         "data": {
           "host": "Adresse IP",
           "use_max_fragment_length": "Utiliser max_fragment_length"
@@ -2829,7 +2829,7 @@
       },
       "user_reuse": {
         "title": "Ajouter un appareil Samsung",
-        "description": "Saisissez l'adresse IP de votre appareil Samsung. Les identifiants de l'autorité de certification (CA) d'un appareil LocalThings existant seront réutilisés.",
+        "description": "Saisissez l'adresse IP de votre appareil Samsung. Les identifiants de l'autorité de certification (CA) d'un appareil LocalThings existant seront réutilisés.{diagnostics}",
         "data": {
           "host": "Adresse IP",
           "use_max_fragment_length": "Utiliser max_fragment_length"
@@ -2841,7 +2841,7 @@
       },
       "credential": {
         "title": "Certificat refusé",
-        "description": "{host} a refusé le certificat automatique, et ses métadonnées de sécurité non chiffrées n'indiquent pas quel identifiant il accepte à la place. Certains appareils acceptent une clé pré-partagée, que LocalThings ne peut pas obtenir lui-même : importez-en une que vous possédez déjà. D'autres vérifient le certificat auprès de la CA AC14K_M de Samsung.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.",
+        "description": "{host} a refusé le certificat automatique, et ses métadonnées de sécurité non chiffrées n'indiquent pas quel identifiant il accepte à la place. Certains appareils acceptent une clé pré-partagée, que LocalThings ne peut pas obtenir lui-même : importez-en une que vous possédez déjà. D'autres vérifient le certificat auprès de la CA AC14K_M de Samsung.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.{diagnostics}",
         "menu_options": {
           "psk_owner": "Importer une clé pré-partagée de propriétaire",
           "psk_peer": "Importer une clé pré-partagée de pair",
@@ -2850,7 +2850,7 @@
       },
       "credential_psk": {
         "title": "Cet appareil utilise probablement une clé pré-partagée",
-        "description": "{host} a refusé le certificat automatique, et ses métadonnées de sécurité non chiffrées indiquent qu'il s'authentifie plutôt avec une clé pré-partagée. LocalThings ne peut pas obtenir cette clé lui-même : importez-en une que vous possédez déjà.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.",
+        "description": "{host} a refusé le certificat automatique, et ses métadonnées de sécurité non chiffrées indiquent qu'il s'authentifie plutôt avec une clé pré-partagée. LocalThings ne peut pas obtenir cette clé lui-même : importez-en une que vous possédez déjà.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.{diagnostics}",
         "menu_options": {
           "psk_owner": "Importer une clé pré-partagée de propriétaire",
           "psk_peer": "Importer une clé pré-partagée de pair",
@@ -2859,7 +2859,7 @@
       },
       "credential_timeout": {
         "title": "L'appareil ne répond plus",
-        "description": "{host} a répondu sur le port de son API locale mais a cessé de répondre pendant la négociation du certificat, même après une nouvelle tentative. Certains appareils font cela lorsqu'ils ont besoin d'un autre identifiant que le certificat automatique. D'autres maintiennent encore une ancienne connexion, que le redémarrage de l'appareil libère. Si vous venez de le redémarrer, réessayez. Sinon, choisissez un identifiant. LocalThings ne peut pas obtenir de clé pré-partagée lui-même : n'en importez une que si vous la possédez déjà.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.",
+        "description": "{host} a répondu sur le port de son API locale mais a cessé de répondre pendant la négociation du certificat, même après une nouvelle tentative. Certains appareils font cela lorsqu'ils ont besoin d'un autre identifiant que le certificat automatique. D'autres maintiennent encore une ancienne connexion, que le redémarrage de l'appareil libère. Si vous venez de le redémarrer, réessayez. Sinon, choisissez un identifiant. LocalThings ne peut pas obtenir de clé pré-partagée lui-même : n'en importez une que si vous la possédez déjà.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.{diagnostics}",
         "menu_options": {
           "retry_probe": "Réessayer",
           "psk_owner": "Importer une clé pré-partagée de propriétaire",
@@ -2869,7 +2869,7 @@
       },
       "ca_rejected": {
         "title": "Certificat toujours refusé",
-        "description": "{host} a également refusé le certificat signé par cette CA. Vérifiez que vous avez collé la CA AC14K_M et la clé correspondante, ou importez plutôt une clé pré-partagée : l'appareil en accepte peut-être une. Le journal de Home Assistant indique l'alerte exacte.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.",
+        "description": "{host} a également refusé le certificat signé par cette CA. Vérifiez que vous avez collé la CA AC14K_M et la clé correspondante, ou importez plutôt une clé pré-partagée : l'appareil en accepte peut-être une. Le journal de Home Assistant indique l'alerte exacte.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.{diagnostics}",
         "menu_options": {
           "psk_owner": "Importer une clé pré-partagée de propriétaire",
           "psk_peer": "Importer une clé pré-partagée de pair",
@@ -2878,7 +2878,7 @@
       },
       "fallback_ca": {
         "title": "Certificat CA AC14K_M",
-        "description": "Certains appareils vérifient le certificat auprès de la CA AC14K_M de Samsung et refusent le certificat automatique autosigné. Collez le certificat CA AC14K_M et sa clé privée. LocalThings s'en sert pour signer un certificat d'appareil pour {host}.",
+        "description": "Certains appareils vérifient le certificat auprès de la CA AC14K_M de Samsung et refusent le certificat automatique autosigné. Collez le certificat CA AC14K_M et sa clé privée. LocalThings s'en sert pour signer un certificat d'appareil pour {host}.{diagnostics}",
         "data": {
           "ca_cert_pem": "Certificat CA (PEM)",
           "ca_key_pem": "Clé privée de la CA (PEM)"
@@ -2890,7 +2890,7 @@
       },
       "psk_owner": {
         "title": "Clé pré-partagée de propriétaire",
-        "description": "Saisissez la clé pré-partagée de propriétaire détenue pour {host}. L'identité est l'UUID du propriétaire OCF, renseigné automatiquement lorsque l'appareil en indique un. LocalThings vérifie la clé auprès de l'appareil, et enregistre quel appareil a répondu, avant de l'ajouter.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.",
+        "description": "Saisissez la clé pré-partagée de propriétaire détenue pour {host}. L'identité est l'UUID du propriétaire OCF, renseigné automatiquement lorsque l'appareil en indique un. LocalThings vérifie la clé auprès de l'appareil, et enregistre quel appareil a répondu, avant de l'ajouter.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.{diagnostics}",
         "data": {
           "psk_identity": "Identité (UUID du propriétaire)",
           "psk_key": "Clé"
@@ -2901,7 +2901,7 @@
       },
       "psk_peer": {
         "title": "Clé pré-partagée de pair",
-        "description": "Saisissez l'identifiant de pair (pairwise) installé sur {host} en plus de la propriété Samsung, exactement tel que l'outil qui l'a installé l'a indiqué. Ni l'identité ni la clé ne peuvent être lues depuis l'appareil. LocalThings vérifie la clé auprès de l'appareil, et enregistre quel appareil a répondu, avant de l'ajouter.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.",
+        "description": "Saisissez l'identifiant de pair (pairwise) installé sur {host} en plus de la propriété Samsung, exactement tel que l'outil qui l'a installé l'a indiqué. Ni l'identité ni la clé ne peuvent être lues depuis l'appareil. LocalThings vérifie la clé auprès de l'appareil, et enregistre quel appareil a répondu, avant de l'ajouter.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.{diagnostics}",
         "data": {
           "psk_identity": "Identité (UUID du pair)",
           "psk_key": "Clé"
@@ -2912,7 +2912,7 @@
       },
       "reconfigure": {
         "title": "Modifier l'adresse de l'appareil",
-        "description": "Saisissez l'adresse IP actuelle de l'appareil. Tout le reste de cet appareil reste inchangé — ses entités, son historique et ses automatisations sont conservés.",
+        "description": "Saisissez l'adresse IP actuelle de l'appareil. Tout le reste de cet appareil reste inchangé — ses entités, son historique et ses automatisations sont conservés.{diagnostics}",
         "data": {
           "host": "Adresse IP",
           "use_max_fragment_length": "Utiliser max_fragment_length"
@@ -2928,21 +2928,21 @@
       },
       "legacy_token": {
         "title": "Jeton d'appareil",
-        "description": "Cet appareil ({host}) utilise l'ancienne API locale de Samsung, qui nécessite un jeton d'appareil en plus du certificat.\n\nLaissez ce champ vide et validez pour que l'appareil en émette un : un jeton lui sera demandé et il le renverra à Home Assistant sur le port 8889. Activez d'abord le contrôle à distance (Smart Control) sur l'appareil, porte fermée, sinon il se déconnecte du Wi-Fi en quelques minutes et ne répond jamais. Cela prend jusqu'à une minute et demie.\n\nSi l'appareil ne peut pas joindre Home Assistant sur le port 8889, obtenez un jeton par un autre moyen et collez-le ici.",
+        "description": "Cet appareil ({host}) utilise l'ancienne API locale de Samsung, qui nécessite un jeton d'appareil en plus du certificat.\n\nLaissez ce champ vide et validez pour que l'appareil en émette un : un jeton lui sera demandé et il le renverra à Home Assistant sur le port 8889. Activez d'abord le contrôle à distance (Smart Control) sur l'appareil, porte fermée, sinon il se déconnecte du Wi-Fi en quelques minutes et ne répond jamais. Cela prend jusqu'à une minute et demie.\n\nSi l'appareil ne peut pas joindre Home Assistant sur le port 8889, obtenez un jeton par un autre moyen et collez-le ici.{diagnostics}",
         "data": {
           "device_token": "Jeton d'appareil (laisser vide pour en demander un)"
         }
       },
       "reauth_confirm": {
         "title": "Jeton d'appareil refusé",
-        "description": "{host} n'accepte plus son jeton d'appareil. Laissez ce champ vide et validez pour que l'appareil en émette un nouveau (contrôle à distance activé, porte fermée et port 8889 joignable sur Home Assistant), ou collez un jeton obtenu par un autre moyen.",
+        "description": "{host} n'accepte plus son jeton d'appareil. Laissez ce champ vide et validez pour que l'appareil en émette un nouveau (contrôle à distance activé, porte fermée et port 8889 joignable sur Home Assistant), ou collez un jeton obtenu par un autre moyen.{diagnostics}",
         "data": {
           "device_token": "Jeton d'appareil (laisser vide pour en demander un)"
         }
       },
       "non_appliance_stack": {
         "title": "Aucun appareil trouvé derrière cette adresse",
-        "description": "{host} a répondu, mais uniquement avec un service OCF auxiliaire, pas avec celui de l'appareil. Les appareils Samsung exécutent ce service auxiliaire en parallèle du leur, et certains ne laissent que lui répondre lorsqu'ils sont en veille. LocalThings a cherché le service propre à l'appareil sans le trouver. Cela signifie généralement l'une de ces situations :\n\n- **L'appareil est en veille.** Réveillez-le : allumez le téléviseur ou la barre de son, ou touchez l'écran ou le panneau de commande de l'appareil. Puis réessayez dans la minute.\n- **Home Assistant ne voit pas le trafic de découverte de l'appareil.** Il doit être sur le même sous-réseau et le même VLAN. Un conteneur Home Assistant sur un réseau Docker en mode bridge ne convient pas : utilisez le réseau de l'hôte ou un réseau macvlan.\n\nUne clé pré-partagée n'aidera pas ici. Le service auxiliaire refuse tout identifiant, la configuration doit donc d'abord atteindre le service propre à l'appareil.",
+        "description": "{host} a répondu, mais uniquement avec un service OCF auxiliaire, pas avec celui de l'appareil. Les appareils Samsung exécutent ce service auxiliaire en parallèle du leur, et certains ne laissent que lui répondre lorsqu'ils sont en veille. LocalThings a cherché le service propre à l'appareil sans le trouver. Cela signifie généralement l'une de ces situations :\n\n- **L'appareil est en veille.** Réveillez-le : allumez le téléviseur ou la barre de son, ou touchez l'écran ou le panneau de commande de l'appareil. Puis réessayez dans la minute.\n- **Home Assistant ne voit pas le trafic de découverte de l'appareil.** Il doit être sur le même sous-réseau et le même VLAN. Un conteneur Home Assistant sur un réseau Docker en mode bridge ne convient pas : utilisez le réseau de l'hôte ou un réseau macvlan.\n\nUne clé pré-partagée n'aidera pas ici. Le service auxiliaire refuse tout identifiant, la configuration doit donc d'abord atteindre le service propre à l'appareil.{diagnostics}",
         "menu_options": {
           "retry_probe": "Réessayer",
           "user": "Saisir une autre adresse"

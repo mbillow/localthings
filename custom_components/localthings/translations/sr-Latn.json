@@ -2817,7 +2817,7 @@
     "step": {
       "user": {
         "title": "Dodajte Samsung uređaj",
-        "description": "Unesite IP adresu vašeg Samsung uređaja. LocalThings ga automatski podešava pomoću samopotpisanog sertifikata — većini uređaja ništa drugo nije potrebno.",
+        "description": "Unesite IP adresu vašeg Samsung uređaja. LocalThings ga automatski podešava pomoću samopotpisanog sertifikata — većini uređaja ništa drugo nije potrebno.{diagnostics}",
         "data": {
           "host": "IP adresa",
           "use_max_fragment_length": "Koristi max_fragment_length"
@@ -2829,7 +2829,7 @@
       },
       "user_reuse": {
         "title": "Dodajte Samsung uređaj",
-        "description": "Unesite IP adresu vašeg Samsung uređaja. Akreditivi sertifikacionog tela (CA) sa postojećeg LocalThings uređaja će biti ponovo iskorišćeni.",
+        "description": "Unesite IP adresu vašeg Samsung uređaja. Akreditivi sertifikacionog tela (CA) sa postojećeg LocalThings uređaja će biti ponovo iskorišćeni.{diagnostics}",
         "data": {
           "host": "IP adresa",
           "use_max_fragment_length": "Koristi max_fragment_length"
@@ -2841,7 +2841,7 @@
       },
       "credential": {
         "title": "Sertifikat je odbijen",
-        "description": "{host} je odbio automatski sertifikat, a njegovi nešifrovani bezbednosni metapodaci ne govore koje akreditive koristi umesto njega. Neki uređaji koriste unapred deljeni ključ (PSK), koji LocalThings ne može samostalno da pribavi, pa uvezite onaj koji već posedujete. Drugi proveravaju sertifikat prema Samsung-ovom AC14K_M CA.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.",
+        "description": "{host} je odbio automatski sertifikat, a njegovi nešifrovani bezbednosni metapodaci ne govore koje akreditive koristi umesto njega. Neki uređaji koriste unapred deljeni ključ (PSK), koji LocalThings ne može samostalno da pribavi, pa uvezite onaj koji već posedujete. Drugi proveravaju sertifikat prema Samsung-ovom AC14K_M CA.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.{diagnostics}",
         "menu_options": {
           "psk_owner": "Uvezite unapred deljeni ključ vlasnika",
           "psk_peer": "Uvezite unapred deljeni ključ klijenta",
@@ -2850,7 +2850,7 @@
       },
       "credential_psk": {
         "title": "Ovaj uređaj verovatno koristi unapred deljeni ključ",
-        "description": "{host} je odbio automatski sertifikat, a njegovi nešifrovani bezbednosni metapodaci pokazuju da se umesto toga autentifikuje pomoću unapred deljenog ključa (PSK). LocalThings ne može samostalno da pribavi taj ključ, pa uvezite onaj koji već posedujete.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.",
+        "description": "{host} je odbio automatski sertifikat, a njegovi nešifrovani bezbednosni metapodaci pokazuju da se umesto toga autentifikuje pomoću unapred deljenog ključa (PSK). LocalThings ne može samostalno da pribavi taj ključ, pa uvezite onaj koji već posedujete.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.{diagnostics}",
         "menu_options": {
           "psk_owner": "Uvezite unapred deljeni ključ vlasnika (owner PSK)",
           "psk_peer": "Uvezite unapred deljeni ključ klijenta (peer PSK)",
@@ -2859,7 +2859,7 @@
       },
       "credential_timeout": {
         "title": "Uređaj je prestao da odgovara",
-        "description": "{host} je odgovorio na portu svog lokalnog API-ja, ali je prestao da odgovara tokom razmene sertifikata, čak i nakon ponovnog pokušaja. Neki uređaji to rade kada im trebaju drugi akreditivi umesto automatskog sertifikata. Drugi još uvek drže staru vezu, koju ponovno pokretanje uređaja oslobađa. Ako ste ga upravo ponovo pokrenuli, pokušajte ponovo. U suprotnom, izaberite akreditive. LocalThings ne može samostalno da pribavi unapred deljeni ključ, pa ga uvezite samo ako ga već posedujete.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.",
+        "description": "{host} je odgovorio na portu svog lokalnog API-ja, ali je prestao da odgovara tokom razmene sertifikata, čak i nakon ponovnog pokušaja. Neki uređaji to rade kada im trebaju drugi akreditivi umesto automatskog sertifikata. Drugi još uvek drže staru vezu, koju ponovno pokretanje uređaja oslobađa. Ako ste ga upravo ponovo pokrenuli, pokušajte ponovo. U suprotnom, izaberite akreditive. LocalThings ne može samostalno da pribavi unapred deljeni ključ, pa ga uvezite samo ako ga već posedujete.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.{diagnostics}",
         "menu_options": {
           "retry_probe": "Pokušajte ponovo",
           "psk_owner": "Uvezite unapred deljeni ključ vlasnika",
@@ -2869,7 +2869,7 @@
       },
       "ca_rejected": {
         "title": "Sertifikat je i dalje odbijen",
-        "description": "{host} je takođe odbio sertifikat koji je potpisalo to sertifikaciono telo (CA). Proverite da li ste nalepili AC14K_M CA i odgovarajući ključ, ili umesto toga uvezite unapred deljeni ključ: uređaj ga možda koristi. Dnevnik (log) Home Assistant-a beleži tačno upozorenje.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.",
+        "description": "{host} je takođe odbio sertifikat koji je potpisalo to sertifikaciono telo (CA). Proverite da li ste nalepili AC14K_M CA i odgovarajući ključ, ili umesto toga uvezite unapred deljeni ključ: uređaj ga možda koristi. Dnevnik (log) Home Assistant-a beleži tačno upozorenje.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.{diagnostics}",
         "menu_options": {
           "psk_owner": "Uvezite unapred deljeni ključ vlasnika (owner PSK)",
           "psk_peer": "Uvezite unapred deljeni ključ klijenta (peer PSK)",
@@ -2878,7 +2878,7 @@
       },
       "fallback_ca": {
         "title": "AC14K_M CA sertifikat",
-        "description": "Neki uređaji proveravaju sertifikat prema Samsung-ovom AC14K_M CA i odbijaju automatski samopotpisani sertifikat. Nalepite AC14K_M CA sertifikat i privatni ključ. LocalThings ih koristi za potpisivanje sertifikata uređaja za {host}.",
+        "description": "Neki uređaji proveravaju sertifikat prema Samsung-ovom AC14K_M CA i odbijaju automatski samopotpisani sertifikat. Nalepite AC14K_M CA sertifikat i privatni ključ. LocalThings ih koristi za potpisivanje sertifikata uređaja za {host}.{diagnostics}",
         "data": {
           "ca_cert_pem": "CA sertifikat (PEM)",
           "ca_key_pem": "CA privatni ključ (PEM)"
@@ -2890,7 +2890,7 @@
       },
       "psk_owner": {
         "title": "Unapred deljeni ključ vlasnika",
-        "description": "Unesite unapred deljeni ključ vlasnika koji se čuva za {host}. Identitet je OCF vlasnički UUID, koji se automatski popunjava kada ga uređaj prijavi. LocalThings proverava ključ sa uređajem i beleži koji je uređaj odgovorio pre nego što ga doda.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.",
+        "description": "Unesite unapred deljeni ključ vlasnika koji se čuva za {host}. Identitet je OCF vlasnički UUID, koji se automatski popunjava kada ga uređaj prijavi. LocalThings proverava ključ sa uređajem i beleži koji je uređaj odgovorio pre nego što ga doda.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.{diagnostics}",
         "data": {
           "psk_identity": "Identitet (vlasnički UUID)",
           "psk_key": "Ključ"
@@ -2901,7 +2901,7 @@
       },
       "psk_peer": {
         "title": "Unapred deljeni ključ klijenta",
-        "description": "Unesite upareni kredencijal klijenta koji je instaliran na {host} uporedo sa Samsungovim vlasništvom, tačno onako kako je prijavio alat koji ga je instalirao. Ni identitet ni ključ se ne mogu pročitati sa uređaja. LocalThings proverava ključ sa uređajem i beleži koji je uređaj odgovorio pre nego što ga doda.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.",
+        "description": "Unesite upareni kredencijal klijenta koji je instaliran na {host} uporedo sa Samsungovim vlasništvom, tačno onako kako je prijavio alat koji ga je instalirao. Ni identitet ni ključ se ne mogu pročitati sa uređaja. LocalThings proverava ključ sa uređajem i beleži koji je uređaj odgovorio pre nego što ga doda.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.{diagnostics}",
         "data": {
           "psk_identity": "Identitet (peer UUID)",
           "psk_key": "Ključ"
@@ -2912,7 +2912,7 @@
       },
       "reconfigure": {
         "title": "Promenite adresu uređaja",
-        "description": "Unesite trenutnu IP adresu uređaja. Sve ostalo u vezi sa ovim uređajem ostaje nepromenjeno — njegovi entiteti, istorija i automatizacije se zadržavaju.",
+        "description": "Unesite trenutnu IP adresu uređaja. Sve ostalo u vezi sa ovim uređajem ostaje nepromenjeno — njegovi entiteti, istorija i automatizacije se zadržavaju.{diagnostics}",
         "data": {
           "host": "IP adresa",
           "use_max_fragment_length": "Koristi max_fragment_length"
@@ -2928,21 +2928,21 @@
       },
       "legacy_token": {
         "title": "Token uređaja",
-        "description": "Ovaj uređaj ({host}) koristi Samsungov stariji lokalni API, koji zahteva token uređaja kao i sertifikat.\n\nOstavite ovo prazno i potvrdite da bi uređaj izdao token: od uređaja će se tražiti token i on će ga poslati nazad u Home Assistant na port 8889. Najpre uključite daljinsko upravljanje (Smart Control) na uređaju sa zatvorenim vratima, inače će se prekinuti Wi-Fi veza u roku od nekoliko minuta i uređaj nikada neće odgovoriti. Ovo traje do minut i po.\n\nAko uređaj ne može da pristupi Home Assistant-u na portu 8889, pribavite token na drugi način i umesto toga ga nalepite ovde.",
+        "description": "Ovaj uređaj ({host}) koristi Samsungov stariji lokalni API, koji zahteva token uređaja kao i sertifikat.\n\nOstavite ovo prazno i potvrdite da bi uređaj izdao token: od uređaja će se tražiti token i on će ga poslati nazad u Home Assistant na port 8889. Najpre uključite daljinsko upravljanje (Smart Control) na uređaju sa zatvorenim vratima, inače će se prekinuti Wi-Fi veza u roku od nekoliko minuta i uređaj nikada neće odgovoriti. Ovo traje do minut i po.\n\nAko uređaj ne može da pristupi Home Assistant-u na portu 8889, pribavite token na drugi način i umesto toga ga nalepite ovde.{diagnostics}",
         "data": {
           "device_token": "Token uređaja (ostavite prazno da biste zatražili novi)"
         }
       },
       "reauth_confirm": {
         "title": "Token uređaja je odbijen",
-        "description": "{host} više ne prihvata svoj token uređaja. Ostavite ovo prazno i potvrdite da bi uređaj izdao novi (daljinsko upravljanje uključeno, vrata zatvorena i port 8889 dostupan na Home Assistant-u), ili nalepite token koji ste pribavili na drugi način.",
+        "description": "{host} više ne prihvata svoj token uređaja. Ostavite ovo prazno i potvrdite da bi uređaj izdao novi (daljinsko upravljanje uključeno, vrata zatvorena i port 8889 dostupan na Home Assistant-u), ili nalepite token koji ste pribavili na drugi način.{diagnostics}",
         "data": {
           "device_token": "Token uređaja (ostavite prazno da biste zatražili novi)"
         }
       },
       "non_appliance_stack": {
         "title": "Na ovoj adresi nije pronađen aparat",
-        "description": "{host} je odgovorio, ali samo pomoćnom OCF uslugom, a ne uslugom samog aparata. Samsung aparati pokreću ovu pomoćnu uslugu uporedo sa sopstvenom, a neki u stanju spavanja ili pripravnosti ostavljaju da odgovara samo ona. LocalThings je tražio sopstvenu uslugu aparata i nije je pronašao. To obično znači jedno od sledećeg:\n\n- **Aparat spava ili je u stanju pripravnosti.** Probudite ga: uključite televizor ili saundbar, ili dodirnite ekran ili kontrolnu tablu aparata. Zatim pokušajte ponovo u roku od minuta.\n- **Home Assistant ne vidi saobraćaj otkrivanja aparata.** Mora biti na istom subnet-u i VLAN-u. Home Assistant kontejner na Docker bridge mreži se ne računa: koristite mrežu hosta ili macvlan mrežu.\n\nUnapred deljeni ključ ovde neće pomoći. Pomoćna usluga odbija sve akreditive, pa podešavanje mora prvo da dođe do sopstvene usluge aparata.",
+        "description": "{host} je odgovorio, ali samo pomoćnom OCF uslugom, a ne uslugom samog aparata. Samsung aparati pokreću ovu pomoćnu uslugu uporedo sa sopstvenom, a neki u stanju spavanja ili pripravnosti ostavljaju da odgovara samo ona. LocalThings je tražio sopstvenu uslugu aparata i nije je pronašao. To obično znači jedno od sledećeg:\n\n- **Aparat spava ili je u stanju pripravnosti.** Probudite ga: uključite televizor ili saundbar, ili dodirnite ekran ili kontrolnu tablu aparata. Zatim pokušajte ponovo u roku od minuta.\n- **Home Assistant ne vidi saobraćaj otkrivanja aparata.** Mora biti na istom subnet-u i VLAN-u. Home Assistant kontejner na Docker bridge mreži se ne računa: koristite mrežu hosta ili macvlan mrežu.\n\nUnapred deljeni ključ ovde neće pomoći. Pomoćna usluga odbija sve akreditive, pa podešavanje mora prvo da dođe do sopstvene usluge aparata.{diagnostics}",
         "menu_options": {
           "retry_probe": "Pokušaj ponovo",
           "user": "Unesi drugu adresu"

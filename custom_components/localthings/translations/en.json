@@ -2817,7 +2817,7 @@
     "step": {
       "user": {
         "title": "Add Samsung appliance",
-        "description": "Enter the IP address of your Samsung appliance. LocalThings sets it up automatically with a self-signed certificate — most appliances need nothing else.",
+        "description": "Enter the IP address of your Samsung appliance. LocalThings sets it up automatically with a self-signed certificate — most appliances need nothing else.{diagnostics}",
         "data": {
           "host": "IP address",
           "use_max_fragment_length": "Use max_fragment_length"
@@ -2829,7 +2829,7 @@
       },
       "user_reuse": {
         "title": "Add Samsung appliance",
-        "description": "Enter the IP address of your Samsung appliance. The CA credentials from an existing LocalThings appliance will be reused.",
+        "description": "Enter the IP address of your Samsung appliance. The CA credentials from an existing LocalThings appliance will be reused.{diagnostics}",
         "data": {
           "host": "IP address",
           "use_max_fragment_length": "Use max_fragment_length"
@@ -2841,7 +2841,7 @@
       },
       "credential": {
         "title": "Certificate refused",
-        "description": "{host} refused the automatic certificate, and its unencrypted security metadata doesn't say which credential it takes instead. Some appliances take a pre-shared key, which LocalThings can't obtain itself, so import one you already hold. Others check the certificate against Samsung's AC14K_M CA.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.",
+        "description": "{host} refused the automatic certificate, and its unencrypted security metadata doesn't say which credential it takes instead. Some appliances take a pre-shared key, which LocalThings can't obtain itself, so import one you already hold. Others check the certificate against Samsung's AC14K_M CA.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.{diagnostics}",
         "menu_options": {
           "psk_owner": "Import an owner pre-shared key",
           "psk_peer": "Import a peer pre-shared key",
@@ -2850,7 +2850,7 @@
       },
       "credential_psk": {
         "title": "This appliance likely uses a pre-shared key",
-        "description": "{host} refused the automatic certificate, and its unencrypted security metadata says it authenticates with a pre-shared key instead. LocalThings can't obtain that key itself, so import one you already hold.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.",
+        "description": "{host} refused the automatic certificate, and its unencrypted security metadata says it authenticates with a pre-shared key instead. LocalThings can't obtain that key itself, so import one you already hold.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.{diagnostics}",
         "menu_options": {
           "psk_owner": "Import an owner pre-shared key",
           "psk_peer": "Import a peer pre-shared key",
@@ -2859,7 +2859,7 @@
       },
       "credential_timeout": {
         "title": "Appliance stopped answering",
-        "description": "{host} answered on its local API port but stopped responding during the certificate handshake, even after a retry. Some appliances do this when they need a credential other than the automatic certificate. Others are still holding an old connection, which restarting the appliance clears. If you've just restarted it, try again. Otherwise, choose a credential. LocalThings can't obtain a pre-shared key itself, so import one only if you already hold it.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.",
+        "description": "{host} answered on its local API port but stopped responding during the certificate handshake, even after a retry. Some appliances do this when they need a credential other than the automatic certificate. Others are still holding an old connection, which restarting the appliance clears. If you've just restarted it, try again. Otherwise, choose a credential. LocalThings can't obtain a pre-shared key itself, so import one only if you already hold it.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.{diagnostics}",
         "menu_options": {
           "retry_probe": "Try again",
           "psk_owner": "Import an owner pre-shared key",
@@ -2869,7 +2869,7 @@
       },
       "ca_rejected": {
         "title": "Certificate still refused",
-        "description": "{host} also refused the certificate signed by that CA. Check that you pasted the AC14K_M CA and its matching key, or import a pre-shared key instead: the appliance may take one. The Home Assistant log records the exact alert.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.",
+        "description": "{host} also refused the certificate signed by that CA. Check that you pasted the AC14K_M CA and its matching key, or import a pre-shared key instead: the appliance may take one. The Home Assistant log records the exact alert.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.{diagnostics}",
         "menu_options": {
           "psk_owner": "Import an owner pre-shared key",
           "psk_peer": "Import a peer pre-shared key",
@@ -2878,7 +2878,7 @@
       },
       "fallback_ca": {
         "title": "AC14K_M CA certificate",
-        "description": "Some appliances check the certificate against Samsung's AC14K_M CA and refuse the automatic self-signed one. Paste the AC14K_M CA certificate and private key. LocalThings signs a device certificate for {host} with them.",
+        "description": "Some appliances check the certificate against Samsung's AC14K_M CA and refuse the automatic self-signed one. Paste the AC14K_M CA certificate and private key. LocalThings signs a device certificate for {host} with them.{diagnostics}",
         "data": {
           "ca_cert_pem": "CA certificate (PEM)",
           "ca_key_pem": "CA private key (PEM)"
@@ -2890,7 +2890,7 @@
       },
       "psk_owner": {
         "title": "Owner pre-shared key",
-        "description": "Enter the owner pre-shared key held for {host}. The identity is the OCF owner UUID, filled in when the appliance reports one. LocalThings checks the key against the appliance, and records which appliance answered, before adding it.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.",
+        "description": "Enter the owner pre-shared key held for {host}. The identity is the OCF owner UUID, filled in when the appliance reports one. LocalThings checks the key against the appliance, and records which appliance answered, before adding it.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.{diagnostics}",
         "data": {
           "psk_identity": "Identity (owner UUID)",
           "psk_key": "Key"
@@ -2901,7 +2901,7 @@
       },
       "psk_peer": {
         "title": "Peer pre-shared key",
-        "description": "Enter the pairwise peer credential installed on {host} alongside Samsung's ownership, exactly as the tool that installed it reported. Neither the identity nor the key can be read from the appliance. LocalThings checks the key against the appliance, and records which appliance answered, before adding it.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.",
+        "description": "Enter the pairwise peer credential installed on {host} alongside Samsung's ownership, exactly as the tool that installed it reported. Neither the identity nor the key can be read from the appliance. LocalThings checks the key against the appliance, and records which appliance answered, before adding it.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.{diagnostics}",
         "data": {
           "psk_identity": "Identity (peer UUID)",
           "psk_key": "Key"
@@ -2912,7 +2912,7 @@
       },
       "reconfigure": {
         "title": "Change appliance address",
-        "description": "Enter the appliance's current IP address. Everything else about this device stays as it is — its entities, history and automations are kept.",
+        "description": "Enter the appliance's current IP address. Everything else about this device stays as it is — its entities, history and automations are kept.{diagnostics}",
         "data": {
           "host": "IP address",
           "use_max_fragment_length": "Use max_fragment_length"
@@ -2928,21 +2928,21 @@
       },
       "legacy_token": {
         "title": "Device token",
-        "description": "This appliance ({host}) uses Samsung's older local API, which needs a device token as well as the certificate.\n\nLeave this empty and submit to have the appliance issue one: it will be asked for a token and will send it back to Home Assistant on port 8889. Switch Remote Control (Smart Control) on at the appliance first, with the door closed, or it drops off Wi-Fi within minutes and never answers. This takes up to a minute and a half.\n\nIf the appliance cannot reach Home Assistant on port 8889, obtain a token another way and paste it here instead.",
+        "description": "This appliance ({host}) uses Samsung's older local API, which needs a device token as well as the certificate.\n\nLeave this empty and submit to have the appliance issue one: it will be asked for a token and will send it back to Home Assistant on port 8889. Switch Remote Control (Smart Control) on at the appliance first, with the door closed, or it drops off Wi-Fi within minutes and never answers. This takes up to a minute and a half.\n\nIf the appliance cannot reach Home Assistant on port 8889, obtain a token another way and paste it here instead.{diagnostics}",
         "data": {
           "device_token": "Device token (leave empty to request one)"
         }
       },
       "reauth_confirm": {
         "title": "Device token rejected",
-        "description": "{host} no longer accepts its device token. Leave this empty and submit to have the appliance issue a new one (Remote Control on, door closed, and port 8889 reachable on Home Assistant), or paste a token you obtained another way.",
+        "description": "{host} no longer accepts its device token. Leave this empty and submit to have the appliance issue a new one (Remote Control on, door closed, and port 8889 reachable on Home Assistant), or paste a token you obtained another way.{diagnostics}",
         "data": {
           "device_token": "Device token (leave empty to request one)"
         }
       },
       "non_appliance_stack": {
         "title": "Appliance not found behind this address",
-        "description": "{host} answered, but only with a helper OCF service, not the appliance's own. Samsung appliances run this helper alongside their own service, and some leave only the helper answering while they're asleep or in standby. LocalThings looked for the appliance's own service and didn't find it. That usually means one of these:\n\n- **The appliance is asleep or in standby.** Wake it: turn a TV or soundbar on, or touch the appliance's screen or control panel. Then try again within a minute.\n- **Home Assistant can't see the appliance's discovery traffic.** It has to be on the same subnet and VLAN. A Home Assistant container on a Docker bridge network doesn't count: use host networking or a macvlan network.\n\nA pre-shared key won't help here. The helper refuses every credential, so setup has to reach the appliance's own service first.",
+        "description": "{host} answered, but only with a helper OCF service, not the appliance's own. Samsung appliances run this helper alongside their own service, and some leave only the helper answering while they're asleep or in standby. LocalThings looked for the appliance's own service and didn't find it. That usually means one of these:\n\n- **The appliance is asleep or in standby.** Wake it: turn a TV or soundbar on, or touch the appliance's screen or control panel. Then try again within a minute.\n- **Home Assistant can't see the appliance's discovery traffic.** It has to be on the same subnet and VLAN. A Home Assistant container on a Docker bridge network doesn't count: use host networking or a macvlan network.\n\nA pre-shared key won't help here. The helper refuses every credential, so setup has to reach the appliance's own service first.{diagnostics}",
         "menu_options": {
           "retry_probe": "Try again",
           "user": "Enter a different address"
