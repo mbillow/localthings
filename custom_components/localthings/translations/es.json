@@ -614,7 +614,7 @@
         "name": "Sonda conectada"
       },
       "power_switch": {
-        "name": "Energía"
+        "name": "Encendido"
       },
       "rapid_freezing": {
         "name": "Congelación rápida"
@@ -632,7 +632,7 @@
         "name": "AddWash permitido"
       },
       "add_wash_indicator": {
-        "name": "AddWash disponible"
+        "name": "AddWash listo"
       },
       "pre_wash_selected": {
         "name": "Prelavado seleccionado"
@@ -3083,7 +3083,7 @@
         "name": "Alerta de placa encendida"
       },
       "power_switch": {
-        "name": "Energía"
+        "name": "Encendido"
       },
       "pre_wash": {
         "name": "Prelavado"
