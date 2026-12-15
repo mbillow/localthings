@@ -896,5 +896,6 @@ def test_job_beginning_status_needs_its_field():
     ErrorCode_DDC), so only a rep that carries the field creates it."""
     (desc,) = laundry.JOB_BEGINNING_STATUS.entities
     assert desc.dynamic_presence
+    assert desc.exists_fn is not None
     assert not desc.exists_fn({}, {})
     assert desc.exists_fn({"x.com.samsung.da.currentStatus": "None"}, {})
