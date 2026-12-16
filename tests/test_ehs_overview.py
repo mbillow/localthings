@@ -9,51 +9,93 @@ from custom_components.localthings.registry.capabilities.ehs import (
     _overview_running,
 )
 from custom_components.localthings.registry.discovery import discover
+from custom_components.localthings.registry.entities import BinarySensorDesc, SensorDesc
+from tests.conftest import _load_device
 
 HREF = "/overview/vs/0"
 
 
-def test_overview_discovery_and_values():
-    # Minimal anonymized representation of the live EHS overview.
-    resources = {
-        HREF: {
-            "rt": ["x.com.samsung.da.overview"],
-            "if": ["oic.if.a"],
-            "x.com.samsung.da.compwaterouttemp": "32,5",
-            "x.com.samsung.da.compwaterintemp": "28,0",
-            "x.com.samsung.da.lpm": "21",
-            "x.com.samsung.da.outsidetemp": "-1,2",
-            "x.com.samsung.da.waterpressure": "0,9",
-            "x.com.samsung.da.comp": "On",
-            "x.com.samsung.da.waterpump": "On",
-            "x.com.samsung.da.heater": "Off",
-            "x.com.samsung.da.boosterheater": "Off",
-            "x.com.samsung.da.waterflowdhw": "Off",
-            "x.com.samsung.da.waterflowzone1": "On",
-            "x.com.samsung.da.outdoormode": "Heating",
-            "x.com.samsung.da.pressureunit": "bar",
-            "x.com.samsung.da.waterflowunit": "LPM",
-        }
-    }
+def _state(resources):
     bound = discover(resources, REGISTRY.capabilities, REGISTRY.pattern_capabilities)
+    return flatten(bound, resources)
+
+
+def test_overview_discovery_and_values():
+    resources = _load_device("ehs_mim_e03fn")
+    bound = discover({HREF: resources[HREF]}, REGISTRY.capabilities, REGISTRY.pattern_capabilities)
     assert len(REGISTRY.capabilities[HREF]) == 1
     assert len(bound) == 12
     assert all(b.capability.poll_tier == "warm" for b in bound)
     assert all(getattr(b.desc, "write_fn", None) is None for b in bound)
     assert flatten(bound, resources) == {
-        "overview_flow_temperature": 32.5,
-        "overview_return_temperature": 28.0,
-        "overview_flow_rate": 21.0,
-        "overview_outdoor_temperature": -1.2,
-        "overview_water_pressure": 0.9,
-        "overview_compressor": True,
-        "overview_water_pump": True,
-        "overview_backup_heater": False,
-        "overview_booster_heater": False,
-        "overview_dhw_flow": False,
-        "overview_zone1_flow": True,
-        "overview_operating_mode": "Heating",
+        "flow_temperature": 32.5,
+        "return_temperature": 28.0,
+        "flow_rate": 21.0,
+        "outdoor_temperature": -1.2,
+        "water_pressure": 0.9,
+        "compressor": True,
+        "water_pump": True,
+        "backup_heater": False,
+        "booster_heater": False,
+        "dhw_flow": False,
+        "zone1_flow": True,
+        "outdoor_operating_mode": "heating",
     }
+
+
+def test_overview_descriptors():
+    rep = _load_device("ehs_mim_e03fn")[HREF]
+    entities = REGISTRY.capabilities[HREF][0].entities
+    sensors = {d.key: d for d in entities if isinstance(d, SensorDesc)}
+    binary = {d.key: d for d in entities if isinstance(d, BinarySensorDesc)}
+
+    def unit(key):
+        fn = sensors[key].unit_fn
+        assert fn is not None
+        return fn(rep)
+
+    assert unit("water_pressure") == "bar"
+    assert unit("flow_rate") == "L/min"
+    rep.update(
+        {
+            "x.com.samsung.da.pressureunit": "kPa",
+            "x.com.samsung.da.waterflowunit": "GPM",
+            "x.com.samsung.da.unit": "Fahrenheit",
+        }
+    )
+    assert unit("water_pressure") == "kPa"
+    assert unit("flow_rate") == "gal/min"
+    for key in ("flow_temperature", "return_temperature", "outdoor_temperature"):
+        assert unit(key) == "°F"
+    for key in ("dhw_flow", "zone1_flow"):
+        assert binary[key].device_class is None
+    for key in ("water_pump", "compressor", "booster_heater", "backup_heater"):
+        assert binary[key].device_class == "running"
+    assert sensors["outdoor_operating_mode"].device_class == "enum"
+    assert "heating" in sensors["outdoor_operating_mode"].options
+
+
+def test_partial_overview_prefers_each_live_reading_independently():
+    resources = _load_device("ehs_mim_e03fn")
+    resources["/temperatures/outside/vs/0"] = {"x.com.samsung.da.current": 12}
+    resources["/controllerstatus/ehs/vs/0"] = {"x.com.samsung.da.ehs.boosterHeater": True}
+    state = _state(resources)
+    assert state["outdoor_temperature"] == -1.2
+    assert state["booster_heater"] is False
+    assert "cycle_outdoor_temperature" not in state
+    for field in ("outsidetemp", "compwaterintemp", "boosterheater"):
+        del resources[HREF]["x.com.samsung.da." + field]
+    state = _state(resources)
+    assert state["outdoor_temperature"] == 12
+    assert state["booster_heater"] is True
+    assert "cycle_outdoor_temperature" not in state
+    assert "cycle_return_temperature" in state
+    assert "return_temperature" not in state
+    assert "cycle_flow_temperature" not in state
+    assert "cycle_flow_rate" not in state
+    assert state["flow_temperature"] == 32.5
+    del resources["/temperatures/outside/vs/0"]
+    assert "cycle_outdoor_temperature" in _state(resources)
 
 
 @pytest.mark.parametrize(

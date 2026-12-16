@@ -511,22 +511,19 @@
   },
   "entity": {
     "binary_sensor": {
-      "overview_compressor": {
+      "compressor": {
         "name": "Compresor en marcha"
       },
-      "overview_water_pump": {
+      "water_pump": {
         "name": "Bomba de agua en marcha"
       },
-      "overview_backup_heater": {
+      "backup_heater": {
         "name": "Calentador auxiliar en marcha"
       },
-      "overview_booster_heater": {
-        "name": "Calentador de refuerzo en marcha"
-      },
-      "overview_dhw_flow": {
+      "dhw_flow": {
         "name": "Caudal de agua caliente sanitaria"
       },
-      "overview_zone1_flow": {
+      "zone1_flow": {
         "name": "Caudal de agua de la zona 1"
       },
       "after_run_active": {
@@ -2163,23 +2160,23 @@
       }
     },
     "sensor": {
-      "overview_flow_temperature": {
-        "name": "Temperatura de salida del agua (local)"
+      "flow_temperature": {
+        "name": "Temperatura de salida del agua"
       },
-      "overview_return_temperature": {
-        "name": "Temperatura de entrada del agua (local)"
+      "return_temperature": {
+        "name": "Temperatura de entrada del agua"
       },
-      "overview_flow_rate": {
-        "name": "Caudal de agua (local)"
+      "flow_rate": {
+        "name": "Caudal de agua"
       },
-      "overview_outdoor_temperature": {
-        "name": "Temperatura exterior (resumen)"
+      "water_pressure": {
+        "name": "Presión del agua"
       },
-      "overview_water_pressure": {
-        "name": "Presión del agua (local)"
-      },
-      "overview_operating_mode": {
-        "name": "Modo de funcionamiento de la unidad exterior (local)"
+      "outdoor_operating_mode": {
+        "name": "Modo de funcionamiento de la unidad exterior",
+        "state": {
+          "heating": "Calefacción"
+        }
       },
       "welcome_lighting_sense_level": {
         "name": "Nivel de detección de la iluminación de bienvenida",

@@ -1,0 +1,74 @@
+{
+  "device0": [
+    {
+      "href": "/information/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.information"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.modelNum": "S905D3_SAC_EHS_24"
+      }
+    },
+    {
+      "href": "/overview/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.overview"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.watertank": "On",
+        "x.com.samsung.da.comp": "On",
+        "x.com.samsung.da.boiler": "Disable",
+        "x.com.samsung.da.heater": "Off",
+        "x.com.samsung.da.waterpump": "On",
+        "x.com.samsung.da.solar": "Disable",
+        "x.com.samsung.da.boosterheater": "Off",
+        "x.com.samsung.da.waterflowzone1": "On",
+        "x.com.samsung.da.waterflowzone2": "Off",
+        "x.com.samsung.da.waterflowdhw": "Off",
+        "x.com.samsung.da.backupboiler": "Off",
+        "x.com.samsung.da.lpm": "21",
+        "x.com.samsung.da.demandresponse": "Off",
+        "x.com.samsung.da.surpluspower": "0",
+        "x.com.samsung.da.zone1heatingtype": "FCU",
+        "x.com.samsung.da.zone2heatingtype": "FCU",
+        "x.com.samsung.da.compwaterintemp": "28,0",
+        "x.com.samsung.da.compwaterouttemp": "32,5",
+        "x.com.samsung.da.outsidetemp": "-1,2",
+        "x.com.samsung.da.waterpressure": "0,9",
+        "x.com.samsung.da.outdoormode": "Heating",
+        "x.com.samsung.da.pressureunit": "bar",
+        "x.com.samsung.da.waterflowunit": "LPM"
+      }
+    },
+    {
+      "href": "/ehscycle/vs/0",
+      "rep": {
+        "rt": [
+          "ehscycle"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "indoor": [
+          {
+            "cycledata": "50055357595300d40000000000000000000100000001d9400000005554544b4b64644f4f",
+            "datetime": "2026-01-01T00:00:00"
+          }
+        ],
+        "outdoor": [
+          {
+            "cycledata": "002a002a676732323502010d024e0003ffff00200071a06900000100",
+            "datetime": "2026-01-01T00:00:00"
+          }
+        ],
+        "unit": "Celsius"
+      }
+    }
+  ]
+}

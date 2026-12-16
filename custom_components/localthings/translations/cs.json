@@ -1,22 +1,19 @@
 {
   "entity": {
     "binary_sensor": {
-      "overview_compressor": {
+      "compressor": {
         "name": "Kompresor běží"
       },
-      "overview_water_pump": {
+      "water_pump": {
         "name": "Vodní čerpadlo běží"
       },
-      "overview_backup_heater": {
+      "backup_heater": {
         "name": "Záložní ohřívač běží"
       },
-      "overview_booster_heater": {
-        "name": "Přídavný ohřívač běží"
-      },
-      "overview_dhw_flow": {
+      "dhw_flow": {
         "name": "Průtok teplé užitkové vody"
       },
-      "overview_zone1_flow": {
+      "zone1_flow": {
         "name": "Průtok vody v zóně 1"
       },
       "auto_clean_running": {
@@ -1653,23 +1650,23 @@
       }
     },
     "sensor": {
-      "overview_flow_temperature": {
-        "name": "Teplota výstupní vody (lokální)"
+      "flow_temperature": {
+        "name": "Teplota výstupní vody"
       },
-      "overview_return_temperature": {
-        "name": "Teplota vstupní vody (lokální)"
+      "return_temperature": {
+        "name": "Teplota vstupní vody"
       },
-      "overview_flow_rate": {
-        "name": "Průtok vody (lokální)"
+      "flow_rate": {
+        "name": "Průtok vody"
       },
-      "overview_outdoor_temperature": {
-        "name": "Venkovní teplota (přehled)"
+      "water_pressure": {
+        "name": "Tlak vody"
       },
-      "overview_water_pressure": {
-        "name": "Tlak vody (lokální)"
-      },
-      "overview_operating_mode": {
-        "name": "Provozní režim venkovní jednotky (lokální)"
+      "outdoor_operating_mode": {
+        "name": "Provozní režim venkovní jednotky",
+        "state": {
+          "heating": "Vytápění"
+        }
       },
       "welcome_lighting_sense_level": {
         "name": "Úroveň snímání uvítacího osvětlení",

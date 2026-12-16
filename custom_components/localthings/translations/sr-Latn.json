@@ -1,22 +1,19 @@
 {
   "entity": {
     "binary_sensor": {
-      "overview_compressor": {
+      "compressor": {
         "name": "Kompresor radi"
       },
-      "overview_water_pump": {
+      "water_pump": {
         "name": "Pumpa za vodu radi"
       },
-      "overview_backup_heater": {
+      "backup_heater": {
         "name": "Rezervni grejač radi"
       },
-      "overview_booster_heater": {
-        "name": "Dodatni grejač radi"
-      },
-      "overview_dhw_flow": {
+      "dhw_flow": {
         "name": "Protok sanitarne tople vode"
       },
-      "overview_zone1_flow": {
+      "zone1_flow": {
         "name": "Protok vode u zoni 1"
       },
       "auto_clean_running": {
@@ -1653,23 +1650,23 @@
       }
     },
     "sensor": {
-      "overview_flow_temperature": {
-        "name": "Temperatura izlazne vode (lokalno)"
+      "flow_temperature": {
+        "name": "Temperatura izlazne vode"
       },
-      "overview_return_temperature": {
-        "name": "Temperatura ulazne vode (lokalno)"
+      "return_temperature": {
+        "name": "Temperatura ulazne vode"
       },
-      "overview_flow_rate": {
-        "name": "Protok vode (lokalno)"
+      "flow_rate": {
+        "name": "Protok vode"
       },
-      "overview_outdoor_temperature": {
-        "name": "Spoljna temperatura (pregled)"
+      "water_pressure": {
+        "name": "Pritisak vode"
       },
-      "overview_water_pressure": {
-        "name": "Pritisak vode (lokalno)"
-      },
-      "overview_operating_mode": {
-        "name": "Režim rada spoljne jedinice (lokalno)"
+      "outdoor_operating_mode": {
+        "name": "Režim rada spoljne jedinice",
+        "state": {
+          "heating": "Grejanje"
+        }
       },
       "welcome_lighting_sense_level": {
         "name": "Nivo osetljivosti svetla dobrodošlice",
