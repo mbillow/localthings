@@ -614,7 +614,7 @@
         "name": "Sonda conectada"
       },
       "power_switch": {
-        "name": "Energía"
+        "name": "Encendido"
       },
       "rapid_freezing": {
         "name": "Congelación rápida"
@@ -623,7 +623,7 @@
         "name": "Frío rápido"
       },
       "remote_control": {
-        "name": "Control inteligente"
+        "name": "Smart Control"
       },
       "softener_low": {
         "name": "Poco suavizante"
@@ -632,7 +632,7 @@
         "name": "AddWash permitido"
       },
       "add_wash_indicator": {
-        "name": "AddWash disponible"
+        "name": "AddWash listo"
       },
       "pre_wash_selected": {
         "name": "Prelavado seleccionado"
@@ -674,7 +674,7 @@
         "name": "Depósito de agua"
       },
       "wrinkle_prevent_active": {
-        "name": "Anti-arrugas activo"
+        "name": "Prevención de arrugas activa"
       },
       "cooktop_sync_control": {
         "name": "Control sincronizado"
@@ -742,7 +742,7 @@
         "name": "Cancelar tras finalizar"
       },
       "diagnosis_start": {
-        "name": "Iniciar diagnóstico"
+        "name": "Iniciar autodiagnóstico"
       },
       "auto_clean_stop": {
         "name": "Detener la autolimpieza"
@@ -1210,7 +1210,7 @@
           "22": "Secado silencioso",
           "23": "Secado rápido 35'",
           "24": "Aire frío",
-          "25": "Aire caliente",
+          "25": "Aire tibio",
           "27": "Secado por tiempo",
           "29": "Secado IA",
           "1a": "Lana",
@@ -1218,8 +1218,8 @@
           "1c": "Camisas",
           "43": "Camisas",
           "1d": "Toallas",
-          "1e": "Exterior",
-          "1f": "Carga mixta",
+          "1e": "Impermeable",
+          "1f": "Mezcla",
           "2b": "Secado de tambor",
           "4c": "Renovación de aire",
           "51": "Eco algodón",
@@ -1271,7 +1271,7 @@
         }
       },
       "drying_temperature": {
-        "name": "Temperatura",
+        "name": "Temperatura de secado",
         "state": {
           "none": "Sin calor",
           "extra_low": "Extra baja",
@@ -1502,7 +1502,7 @@
         "name": "Aclarados"
       },
       "laundry_out_time": {
-        "name": "Aviso de ropa en el tambor",
+        "name": "Aviso de colada sin recoger",
         "state": {
           "0": "Apagado",
           "30": "Cada 30 min",
@@ -1576,15 +1576,15 @@
         }
       },
       "spin_speed": {
-        "name": "Velocidad de centrifugado",
+        "name": "Centrifugado",
         "state": {
-          "rinse_hold": "Solo aclarado",
+          "rinse_hold": "Mantener en remojo",
           "no_spin": "Sin centrifugado",
           "low": "Baja",
           "medium": "Media",
           "high": "Alta",
-          "extra_low": "Extra bajo",
-          "extra_high": "Extra alto",
+          "extra_low": "Muy baja",
+          "extra_high": "Muy alta",
           "400": "400 rpm",
           "600": "600 rpm",
           "800": "800 rpm",
@@ -1595,7 +1595,7 @@
         }
       },
       "wash_temperature": {
-        "name": "Temperatura del agua",
+        "name": "Temperatura de lavado",
         "state": {
           "none": "Ninguna",
           "cold": "Frío",
@@ -1646,18 +1646,18 @@
           "55": "Blancos",
           "57": "Autolimpieza+",
           "5b": "Algodón",
-          "5c": "Extra rápido",
+          "5c": "Super Speed",
           "5d": "Super Eco",
           "5e": "Delicados",
           "5f": "Cuidado del bebé",
-          "60": "Exterior",
-          "61": "Prendas oscuras",
-          "63": "Limpieza de Tambor",
+          "60": "Impermeable",
+          "61": "Ropa oscura",
+          "63": "Limpieza del tambor",
           "64": "Aclarar + Centrifugar",
           "65": "Lana",
           "66": "Ropa de cama",
           "67": "Sintéticos",
-          "68": "Algodón E",
+          "68": "Algodón Eco",
           "6b": "Solo centrifugar",
           "6c": "Denim",
           "70": "Servicio intensivo",
@@ -2016,7 +2016,7 @@
         }
       },
       "dryer_temperature": {
-        "name": "Temperatura",
+        "name": "Temperatura de secado",
         "state": {
           "none": "Ninguna",
           "extra_low": "Extra bajo",
@@ -2275,13 +2275,13 @@
         "name": "Temperatura"
       },
       "diagnosis": {
-        "name": "Diagnóstico",
+        "name": "Autodiagnóstico",
         "state": {
           "ready": "Listo"
         }
       },
       "diagnosis_status": {
-        "name": "Estado del diagnóstico",
+        "name": "Autodiagnóstico",
         "state": {
           "ready": "Listo"
         }
@@ -2353,7 +2353,7 @@
         "name": "Finalización estimada"
       },
       "completion_minutes": {
-        "name": "Tiempo de finalización"
+        "name": "Tiempo restante"
       },
       "freezer_temperature": {
         "name": "Temperatura del congelador"
@@ -3069,16 +3069,16 @@
         "name": "Intensivo"
       },
       "add_wash_alarm": {
-        "name": "Aviso AddWash"
+        "name": "Alarma AddWash"
       },
       "add_wash_alarm_rinse": {
-        "name": "AddWash en aclarado"
+        "name": "Alarma AddWash en aclarado"
       },
       "add_wash_alarm_final_rinse": {
-        "name": "AddWash en último aclarado"
+        "name": "Alarma AddWash en último aclarado"
       },
       "add_wash_alarm_spin": {
-        "name": "AddWash en centrifugado"
+        "name": "Alarma AddWash en centrifugado"
       },
       "lamp": {
         "name": "Lámpara"
@@ -3102,7 +3102,7 @@
         "name": "Alerta de placa encendida"
       },
       "power_switch": {
-        "name": "Energía"
+        "name": "Encendido"
       },
       "pre_wash": {
         "name": "Prelavado"
@@ -3141,7 +3141,7 @@
         "name": "Iluminación de bienvenida"
       },
       "wrinkle_prevent": {
-        "name": "Anti-arrugas"
+        "name": "Prevención de arrugas"
       },
       "away_mode": {
         "name": "Modo ausencia"
@@ -3210,7 +3210,7 @@
         "name": "Alerta de humedad"
       },
       "stay_connect": {
-        "name": "Mantener conectado"
+        "name": "Permanecer conectado"
       },
       "extra_rinse": {
         "name": "Aclarado extra"
@@ -3266,7 +3266,7 @@
     },
     "time": {
       "delay_finish_at": {
-        "name": "Terminar a las"
+        "name": "Fin diferido"
       },
       "dnd_end": {
         "name": "Fin de no molestar"
