@@ -15,7 +15,10 @@ elsewhere costs an override row rather than a table of its own.
 
 from __future__ import annotations
 
+import base64
+import binascii
 import re
+import sqlite3
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from functools import cache
@@ -374,6 +377,42 @@ def _split_joined(value: Any) -> Any:
             if part != "" and part not in out:
                 out.append(part)
     return out
+
+
+# What the bridge answers for `EnergyConsumption.saveLocation`: a SQLite file,
+# base64-encoded. Its `power_usage` is a lifetime counter in tenths of a kWh,
+# one row per hour of use (`date` YYYYMMDDHH): on the DW60M9970SS (#1085) the
+# record's own `EnergyKW_396` is that counter's growth over the year the file
+# keeps, divided by ten, and a wash adds about 1.2 kWh.
+_SQLITE_MAGIC = b"SQLite format 3\x00"
+_USAGE_QUERY = "SELECT power_usage FROM power_usage_table ORDER BY date DESC LIMIT 1"
+
+
+def usage_db_cumulative_wh(payload: object) -> int | None:
+    """The newest lifetime energy reading in an 8888 usage log, in Wh, or
+    None for anything that isn't one: no entity beats a wrong number."""
+    if not isinstance(payload, str | bytes):
+        return None
+    try:
+        raw = base64.b64decode(payload)
+    except (binascii.Error, ValueError):
+        return None
+    if not raw.startswith(_SQLITE_MAGIC):
+        return None
+    db = sqlite3.connect(":memory:")
+    try:
+        db.deserialize(raw)
+        row = db.execute(_USAGE_QUERY).fetchone()
+    except sqlite3.Error:
+        return None
+    finally:
+        db.close()
+    value = row[0] if row else None
+    # 0 is what a counter that never ran reads as, and a total_increasing
+    # sensor would book the next real reading as the whole lifetime again.
+    if isinstance(value, bool) or not isinstance(value, int | float) or value <= 0:
+        return None
+    return int(value) * 100
 
 
 def unwrap(*responses: Mapping[str, Any]) -> dict[str, Any]:

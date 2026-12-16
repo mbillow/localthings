@@ -58,6 +58,7 @@ from .legacy_http import (
     to_write,
     unmapped_wrappers,
     unwrap,
+    usage_db_cumulative_wh,
     with_cavity_modes,
     with_panel_unit,
     with_record_type,
@@ -150,6 +151,10 @@ class _ApplianceState:
     # On device 0's state: whether it serves CLOCK_ENDPOINT, None until a
     # probe has had an answer.
     clock: bool | None = None
+    # On device 0's state: the energy meter rep its usage log last gave, and
+    # when that log was last asked for (monotonic), None until then.
+    usage: dict[str, Any] | None = None
+    usage_read_at: float | None = None
 
 
 # Keyed by (host, port, device index).
@@ -161,6 +166,18 @@ def _device_path(index: int) -> str:
 
 
 _CLOCK_PATH = f"{_device_path(0)}/{CLOCK_ENDPOINT}"
+
+# Where the usage log's energy counter lands, ENERGY_METER's own href. The log
+# gains a row per hour of use and runs to ~50 kB, so it is read again at most
+# this often rather than on every sweep.
+_ENERGY_HREF = "/energy/consumption/vs/0"
+_ENERGY_FIELD = "x.com.samsung.da.cumulativePower"
+_USAGE_INTERVAL_S = 600.0
+# Record types whose usage log scale is measured: the DW60M9970SS (#1085),
+# whose own EnergyKW_ equals a year of the counter over ten. The washer and
+# dryer name a usage log too, but nobody has checked what their counter
+# counts, and a wrong scale in a total_increasing sensor is never corrected.
+_USAGE_LOG_TYPES = frozenset({"Dishwasher"})
 
 
 class LegacyHttpTransport:
@@ -265,6 +282,9 @@ class LegacyHttpTransport:
                 self._state_at(index).listed = None
                 return code, None
             return 0x45, self._listed_rep(index, devices)
+        if not index and href == _ENERGY_HREF and self._state_at(0).usage is not None:
+            # No endpoint of its own: the sweep fills it from the usage log.
+            return 0x45, dict(self._state_at(0).usage or {})
         device_type = self._type_at(index)
         table = table_for(device_type)
         resource = _index_by_href(device_type).get(href)
@@ -365,7 +385,37 @@ class LegacyHttpTransport:
         else:
             if CLOCK_HREF not in resources and self._has_clock(timeout):
                 resources[CLOCK_HREF] = {}
+            usage = self._usage_meter(record, timeout)
+            if usage is not None and _ENERGY_HREF not in resources:
+                resources[_ENERGY_HREF] = dict(usage)
         return 0x45, [{"href": href, "rep": rep} for href, rep in resources.items()]
+
+    def _usage_meter(self, record: Mapping[str, Any], timeout: float) -> dict[str, Any] | None:
+        """The energy meter rep from the usage log `EnergyConsumption` names,
+        read again at most every _USAGE_INTERVAL_S. A failed read keeps the
+        last good rep, so a slow file can't make the meter blink."""
+        state = self._state_at(0)
+        if _record_type(record) not in _USAGE_LOG_TYPES:
+            return None
+        consumption = record.get("EnergyConsumption")
+        location = consumption.get("saveLocation") if isinstance(consumption, dict) else None
+        if not isinstance(location, str) or not location.startswith("/"):
+            return state.usage
+        now = time.monotonic()
+        if state.usage_read_at is not None and now - state.usage_read_at < _USAGE_INTERVAL_S:
+            return state.usage
+        state.usage_read_at = now
+        try:
+            status, body = self._request("GET", location, timeout=timeout)
+        except (OSError, http.client.HTTPException) as err:
+            _LOGGER.debug("%s: %s failed: %s", self._host, location, err)
+            return state.usage
+        wh = usage_db_cumulative_wh(body) if status == 200 else None
+        if wh is None:
+            _LOGGER.debug("%s: %s gave no usage counter (HTTP %s)", self._host, location, status)
+            return state.usage
+        state.usage = {_ENERGY_FIELD: wh}
+        return state.usage
 
     def _has_clock(self, timeout: float) -> bool:
         """Whether device 0 serves CLOCK_ENDPOINT, probed once: a 200 says
