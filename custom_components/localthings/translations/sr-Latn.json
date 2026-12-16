@@ -1644,7 +1644,10 @@
         "name": "Status uzorkovanja vazduha"
       },
       "alarm_code": {
-        "name": "Kod alarma"
+        "name": "Kod alarma",
+        "state": {
+          "none": "Nema"
+        }
       },
       "auto_ventilation_action": {
         "name": "Akcija automatske ventilacije"
@@ -1991,7 +1994,7 @@
           "finish": "Završeno",
           "steaming": "Tretman parom",
           "airwashing": "Osvežavanje vazduhom",
-          "aidrying": "Sušenje",
+          "aidrying": "AI sušenje",
           "drying": "Sušenje",
           "dryingwithdooropen": "Provetravanje",
           "cooling": "Hlađenje",

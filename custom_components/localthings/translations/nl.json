@@ -1644,7 +1644,10 @@
         "name": "Status luchtmeting"
       },
       "alarm_code": {
-        "name": "Alarmcode"
+        "name": "Alarmcode",
+        "state": {
+          "none": "Geen"
+        }
       },
       "auto_ventilation_action": {
         "name": "Actie automatische ventilatie"
@@ -1991,7 +1994,7 @@
           "finish": "Voltooid",
           "steaming": "Stomen",
           "airwashing": "Luchtreiniging",
-          "aidrying": "Drogen",
+          "aidrying": "AI-drogen",
           "drying": "Drogen",
           "dryingwithdooropen": "Ventileren",
           "cooling": "Koelen",

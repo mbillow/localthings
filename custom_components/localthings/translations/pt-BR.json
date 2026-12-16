@@ -1644,7 +1644,10 @@
         "name": "Estado do monitoramento do ar"
       },
       "alarm_code": {
-        "name": "Código de alarme"
+        "name": "Código de alarme",
+        "state": {
+          "none": "Nenhum"
+        }
       },
       "auto_ventilation_action": {
         "name": "Ação da ventilação automática"
@@ -1991,7 +1994,7 @@
           "finish": "Concluído",
           "steaming": "Aplicando vapor",
           "airwashing": "Lavando a ar",
-          "aidrying": "Secando",
+          "aidrying": "Secando com IA",
           "drying": "Secando",
           "dryingwithdooropen": "Ventilando",
           "cooling": "Resfriando",

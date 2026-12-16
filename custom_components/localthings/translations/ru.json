@@ -1644,7 +1644,10 @@
         "name": "Состояние анализа воздуха"
       },
       "alarm_code": {
-        "name": "Код ошибки"
+        "name": "Код ошибки",
+        "state": {
+          "none": "Нет"
+        }
       },
       "auto_ventilation_action": {
         "name": "Действие автовентиляции"
@@ -1991,7 +1994,7 @@
           "finish": "Завершено",
           "steaming": "Пар",
           "airwashing": "Воздушная стирка",
-          "aidrying": "Сушка",
+          "aidrying": "ИИ-сушка",
           "drying": "Сушка",
           "dryingwithdooropen": "Проветривание",
           "cooling": "Охлаждение",

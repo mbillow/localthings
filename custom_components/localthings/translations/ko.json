@@ -1644,7 +1644,10 @@
         "name": "공기질 감지 상태"
       },
       "alarm_code": {
-        "name": "알람 코드"
+        "name": "알람 코드",
+        "state": {
+          "none": "없음"
+        }
       },
       "auto_ventilation_action": {
         "name": "자동 환기 동작"
@@ -1991,7 +1994,7 @@
           "finish": "완료",
           "steaming": "스팀",
           "airwashing": "에어워시",
-          "aidrying": "건조",
+          "aidrying": "AI 건조",
           "drying": "건조",
           "dryingwithdooropen": "환기",
           "cooling": "냉각",

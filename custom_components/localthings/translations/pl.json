@@ -1644,7 +1644,10 @@
         "name": "Stan pomiaru powietrza"
       },
       "alarm_code": {
-        "name": "Kod alarmu"
+        "name": "Kod alarmu",
+        "state": {
+          "none": "Brak"
+        }
       },
       "auto_ventilation_action": {
         "name": "Działanie automatycznej wentylacji"
@@ -1991,7 +1994,7 @@
           "finish": "Zakończono",
           "steaming": "Para",
           "airwashing": "Air Wash",
-          "aidrying": "Suszenie",
+          "aidrying": "Suszenie AI",
           "drying": "Suszenie",
           "dryingwithdooropen": "Wentylacja",
           "cooling": "Chłodzenie",

@@ -1644,7 +1644,10 @@
         "name": "État de l'analyse de l'air"
       },
       "alarm_code": {
-        "name": "Code d'alarme"
+        "name": "Code d'alarme",
+        "state": {
+          "none": "Aucune"
+        }
       },
       "auto_ventilation_action": {
         "name": "Action de ventilation automatique"
@@ -1991,7 +1994,7 @@
           "finish": "Terminé",
           "steaming": "Vapeur",
           "airwashing": "Lavage à l'air",
-          "aidrying": "Séchage",
+          "aidrying": "Séchage IA",
           "drying": "Séchage",
           "dryingwithdooropen": "Aération",
           "cooling": "Refroidissement",

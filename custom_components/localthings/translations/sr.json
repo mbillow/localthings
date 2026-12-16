@@ -1644,7 +1644,10 @@
         "name": "Статус узорковања ваздуха"
       },
       "alarm_code": {
-        "name": "Код аларма"
+        "name": "Код аларма",
+        "state": {
+          "none": "Нема"
+        }
       },
       "auto_ventilation_action": {
         "name": "Акција аутоматске вентилације"
@@ -1991,7 +1994,7 @@
           "finish": "Завршено",
           "steaming": "Третман паром",
           "airwashing": "Освежавање ваздухом",
-          "aidrying": "Сушење",
+          "aidrying": "AI сушење",
           "drying": "Сушење",
           "dryingwithdooropen": "Проветравање",
           "cooling": "Хлађење",

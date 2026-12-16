@@ -1644,7 +1644,10 @@
         "name": "Stav měření kvality vzduchu"
       },
       "alarm_code": {
-        "name": "Kód alarmu"
+        "name": "Kód alarmu",
+        "state": {
+          "none": "Žádný"
+        }
       },
       "auto_ventilation_action": {
         "name": "Akce automatického větrání"
@@ -1991,7 +1994,7 @@
           "finish": "Dokončeno",
           "steaming": "Napařování",
           "airwashing": "Osvěžení vzduchem",
-          "aidrying": "Sušení",
+          "aidrying": "Sušení AI",
           "drying": "Sušení",
           "dryingwithdooropen": "Větrání",
           "cooling": "Chlazení",

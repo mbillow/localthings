@@ -1644,7 +1644,10 @@
         "name": "Luftmesszustand"
       },
       "alarm_code": {
-        "name": "Alarmcode"
+        "name": "Alarmcode",
+        "state": {
+          "none": "Keine"
+        }
       },
       "auto_ventilation_action": {
         "name": "Automatische Lüftungsaktion"
@@ -1985,7 +1988,7 @@
           "finish": "Fertig",
           "steaming": "Dämpfen",
           "airwashing": "Luftreinigung",
-          "aidrying": "Trocknen",
+          "aidrying": "KI-Trocknen",
           "drying": "Trocknen",
           "dryingwithdooropen": "Lüften",
           "cooling": "Abkühlen",

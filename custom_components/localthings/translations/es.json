@@ -2151,7 +2151,10 @@
         "name": "Estado de detección de aire"
       },
       "alarm_code": {
-        "name": "Código de alarma"
+        "name": "Código de alarma",
+        "state": {
+          "none": "Ninguna"
+        }
       },
       "auto_ventilation_action": {
         "name": "Acción de ventilación automática"
@@ -2498,7 +2501,7 @@
           "finish": "Finalizado",
           "steaming": "Vaporización",
           "airwashing": "Lavado con aire",
-          "aidrying": "Secado",
+          "aidrying": "Secado IA",
           "drying": "Secado",
           "dryingwithdooropen": "Ventilación",
           "cooling": "Enfriamiento",
