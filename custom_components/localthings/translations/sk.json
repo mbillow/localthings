@@ -1857,7 +1857,10 @@
         "name": "{instance_name} – teplota"
       },
       "job_beginning_status": {
-        "name": "Stav začiatku úlohy"
+        "name": "Stav začiatku úlohy",
+        "state": {
+          "none": "Žiadny"
+        }
       },
       "last_air_sensing_level": {
         "name": "Posledná nameraná úroveň kvality vzduchu"

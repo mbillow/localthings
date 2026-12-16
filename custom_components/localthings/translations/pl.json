@@ -1857,7 +1857,10 @@
         "name": "{instance_name} — temperatura"
       },
       "job_beginning_status": {
-        "name": "Stan rozpoczęcia zadania"
+        "name": "Stan rozpoczęcia zadania",
+        "state": {
+          "none": "Brak"
+        }
       },
       "last_air_sensing_level": {
         "name": "Ostatni poziom pomiaru powietrza"

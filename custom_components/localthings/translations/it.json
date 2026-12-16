@@ -1857,7 +1857,10 @@
         "name": "{instance_name}: temperatura"
       },
       "job_beginning_status": {
-        "name": "Stato avvio ciclo"
+        "name": "Stato avvio ciclo",
+        "state": {
+          "none": "Nessuno"
+        }
       },
       "last_air_sensing_level": {
         "name": "Ultimo livello rilevamento aria"

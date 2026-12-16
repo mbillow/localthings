@@ -1136,6 +1136,10 @@ JOB_BEGINNING_STATUS = Capability(
             entity_category="diagnostic",
             exists_fn=lambda rep, resources: "x.com.samsung.da.currentStatus" in rep,
             dynamic_presence=True,
+            # Lower-cased so "None" can be translated; "" is no reading at all.
+            device_class="enum",
+            options=("none",),
+            value_fn=lambda v: (v.lower() or None) if isinstance(v, str) else v,
         ),
     ),
 )

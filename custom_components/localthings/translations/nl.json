@@ -1857,7 +1857,10 @@
         "name": "{instance_name} temperatuur"
       },
       "job_beginning_status": {
-        "name": "Status programmastart"
+        "name": "Status programmastart",
+        "state": {
+          "none": "Geen"
+        }
       },
       "last_air_sensing_level": {
         "name": "Laatste luchtmeetniveau"
