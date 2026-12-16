@@ -323,6 +323,7 @@ def for_device_by_oic_type(device_types: Sequence[str]) -> DeviceRegistry | None
 # signatures tell apart.
 _DEVICE_SUBTYPE_TO_KEY: dict[str, str] = {
     "Cooktop": "cooktop",
+    "Dishwasher": "dishwasher",  # TP6X_DISHWASHER, DW60M9970SS (#1085)
     "Dryer": "dryer",  # TP6X_DRYER, DV80M8214AW (#636, #646)
     "Refrigerator": "refrigerator",  # DONGLE_0281, from the record's `type` (#698)
     "Room_Air_Conditioner": "airconditioner",

@@ -1,0 +1,141 @@
+{
+  "seeds_note": "Canonical hrefs generated with legacy_http.to_resources from the real issue #1085 capture in dishwasher_tp6x_dw60m9970ss_8888.json; these hrefs are bridge mappings, not appliance-served OCF resources.",
+  "device0": [
+    {
+      "href": "/operational/state/vs/0",
+      "rep": {
+        "x.com.samsung.da.delayStartTime": "00:00:00",
+        "x.com.samsung.da.progress": "None",
+        "x.com.samsung.da.progressPercentage": 1,
+        "x.com.samsung.da.remainingTime": "03:57:00",
+        "x.com.samsung.da.state": "Ready",
+        "x.com.samsung.da.supportedProgress": [
+          "None",
+          "Predrain",
+          "Prewash",
+          "Wash",
+          "Rinse",
+          "Drying",
+          "Finish"
+        ]
+      }
+    },
+    {
+      "href": "/kidslock/vs/0",
+      "rep": {
+        "x.com.samsung.da.kidsLock": "Ready"
+      }
+    },
+    {
+      "href": "/power/vs/0",
+      "rep": {
+        "x.com.samsung.da.power": "On"
+      }
+    },
+    {
+      "href": "/course/vs/0",
+      "rep": {
+        "x.com.samsung.da.options": [
+          "EnergyKW_396",
+          "DrumCleanLog_2021-11-16T20:09:32_022|2021-12-28T16:31:44_022|2022-02-24T20:27:41_046|2022-03-30T19:52:41_027|2022-05-12T13:10:21_022|2022-10-22T15:34:37_092|2025-09-24T10:43:26_658|2025-12-31T17:28:44_091|2026-07-02T21:06:38_128|2026-11-15T09:46:39_130",
+          "Course_8A",
+          "DeviceType_0813",
+          "AutoDoorRelease_On",
+          "Sound_Off",
+          "UsagesDB_ok",
+          "WashingTimes_39",
+          "DrumCleanProposal_20"
+        ],
+        "x.com.samsung.da.supportedOptions": [
+          "582830C9002A002B002C0028A830C9002A002B002C002A7830C9002A002B002C00285830C9000A002B000C000A8830C9000A000B000C0008B830C9000A000B000C0008883089000A000B000C000"
+        ]
+      }
+    },
+    {
+      "href": "/dishwasher/vs/0",
+      "rep": {
+        "x.com.samsung.da.highTemperatureDry": "Off",
+        "x.com.samsung.da.sanitize": "Off",
+        "x.com.samsung.da.selectedZone": "ON_ON",
+        "x.com.samsung.da.speedBooster": "Off",
+        "x.com.samsung.da.supportedHighTemperatureDry": [
+          "Off",
+          "On"
+        ],
+        "x.com.samsung.da.supportedSanitize": [
+          "Off",
+          "On"
+        ],
+        "x.com.samsung.da.supportedSelectedZone": [
+          "OFF_OFF",
+          "ON_OFF",
+          "OFF_ON",
+          "ON_ON"
+        ],
+        "x.com.samsung.da.supportedSpeedBooster": [
+          "Off",
+          "On"
+        ],
+        "x.com.samsung.da.supportedZoneBooster": [
+          "OFF_OFF",
+          "ON_OFF",
+          "OFF_ON",
+          "ON_ON"
+        ],
+        "x.com.samsung.da.zoneBooster": "OFF_OFF"
+      }
+    },
+    {
+      "href": "/remotectrl/vs/0",
+      "rep": {
+        "x.com.samsung.da.remoteControlEnabled": true
+      }
+    },
+    {
+      "href": "/information/vs/0",
+      "rep": {
+        "x.com.samsung.da.description": "TP6X_DISHWASHER",
+        "x.com.samsung.da.deviceSubType": "Dishwasher",
+        "x.com.samsung.da.manufacturer": "Samsung Electronics",
+        "x.com.samsung.da.modelNum": "TP6X_DW60M9970SS"
+      }
+    },
+    {
+      "href": "/diagnosis/vs/0",
+      "rep": {
+        "x.com.samsung.da.diagnosisStart": "Ready"
+      }
+    },
+    {
+      "href": "/alarms/vs/0",
+      "rep": {
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.code": "DrumClean_Needless",
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.triggeredTime": "2000-01-01T00:00:00"
+          },
+          {
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.code": "RinseA_Normal",
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.triggeredTime": "2000-01-01T00:00:00"
+          },
+          {
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.code": "DoorA_Closed",
+            "x.com.samsung.da.id": "2",
+            "x.com.samsung.da.triggeredTime": "2000-01-01T00:00:00"
+          },
+          {
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.code": "DishA_Disable",
+            "x.com.samsung.da.id": "3",
+            "x.com.samsung.da.triggeredTime": "2000-01-01T00:00:00"
+          }
+        ]
+      }
+    }
+  ]
+}
