@@ -2098,11 +2098,80 @@ _AC_IGNORED = [
     "/modeoption/windlong/vs/0",
 ]
 
+# Energy recovery ventilator behind a MIM-H04EN (SAC_ERV, issue #1061): power,
+# mode and fan speed on their own hrefs, with the speeds and modes the unit
+# lists. The writes mirror the reads' shapes and are unconfirmed on hardware.
+HREF_ERV_POWER = "/power/ventilator/vs/0"
+
+
+def _is_erv(rep, resources):
+    return HREF_ERV_POWER in resources
+
+
+ERV_POWER = Capability(
+    href=HREF_ERV_POWER,
+    poll_tier="warm",
+    entities=(
+        SwitchDesc(
+            key="erv_power",
+            field="x.com.samsung.da.power",
+            icon="mdi:hvac",
+            value_fn=lambda v: v == "On",
+            write_fn=lambda p, rep, href=None: (
+                ["power", "ventilator", "vs", "0"],
+                {"x.com.samsung.da.power": "On" if p == "On" else "Off"},
+            ),
+        ),
+    ),
+)
+
+ERV_MODE = Capability(
+    href="/mode/ventilator/vs/0",
+    poll_tier="warm",
+    entities=(
+        SelectDesc(
+            key="erv_mode",
+            icon="mdi:air-filter",
+            rep_fn=_first_mode,
+            options_field="x.com.samsung.da.supportedModes",
+            write_fn=lambda p, rep, href=None: (
+                ["mode", "ventilator", "vs", "0"],
+                {"x.com.samsung.da.modes": [p]},
+            ),
+        ),
+    ),
+)
+
+ERV_FAN_SPEED = Capability(
+    href=HREF_AIRFLOW,
+    poll_tier="warm",
+    match_fn=_is_erv,
+    entities=(
+        SelectDesc(
+            key="erv_fan_speed",
+            icon="mdi:fan",
+            field="x.com.samsung.da.speedLevel",
+            options_field="x.com.samsung.da.supportedSpeedLevels",
+            write_fn=lambda p, rep, href=None: (
+                ["airflow", "vs", "0"],
+                {"x.com.samsung.da.speedLevel": p},
+            ),
+        ),
+    ),
+)
+
+
 # Built as bare no-entity caps; folded into the AC registry (not global).
 # HREF_TEMP_CURRENT and HREF_TEMPS_VS are excluded -- CURRENT_TEMPERATURE /
 # CURRENT_TEMPERATURE_VS above already cover those with real entities.
 COVERAGE = [
-    Capability(href=h, poll_tier="warm")
+    Capability(
+        href=h,
+        poll_tier="warm",
+        match_fn=(lambda rep, resources: not _is_erv(rep, resources))
+        if h == HREF_AIRFLOW
+        else None,
+    )
     for h in CLIMATE_CONSUMED_HREFS
     if h not in (HREF_TEMP_CURRENT, HREF_TEMPS_VS, HREF_WIND_OSCILLATION)
 ] + [Capability(href=h) for h in _AC_IGNORED]

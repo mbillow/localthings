@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Startverzögerung"
       },
+      "delay_end_hours": {
+        "name": "Endzeitvorwahl"
+      },
       "dispense_capacity": {
         "name": "Ausgabemenge"
       },
@@ -583,12 +586,12 @@
           "03": "Hoch"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Wasserhärte für Waschmittel",
+      "detergent_concentration": {
+        "name": "Waschmittelkonzentration",
         "state": {
-          "01": "Weich",
-          "02": "Mittel",
-          "03": "Hart"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {
@@ -689,7 +692,19 @@
           "b0": "Accessoires",
           "92": "Frischluft",
           "b4": "Outdoor-Pflege",
-          "95": "Zeittrocknen"
+          "95": "Zeittrocknen",
+          "f1": "Baumwolle",
+          "2c": "Synthetik",
+          "23": "Feinwäsche",
+          "ce": "Bettwäsche",
+          "56": "Handtücher",
+          "24": "Zeittrocknen",
+          "25": "Schnelltrocknen",
+          "ec": "Hemden",
+          "0b": "Luftauffrischung",
+          "0d": "Bettwäschepflege mit Luft",
+          "0c": "Hygiene mit Luft",
+          "87": "Trocknen im Trockengestell"
         }
       },
       "dryer_cycle_table_03": {
@@ -1158,7 +1173,14 @@
           "dc": "Schnelle Wäsche 15'",
           "e3": "Tägliche Wäsche",
           "e4": "Anti-Allergie",
-          "e7": "Schnell Waschen + Trocknen"
+          "e7": "Schnell Waschen + Trocknen",
+          "be": "Baumwolle",
+          "bf": "Wolle",
+          "c2": "Babypflege",
+          "e5": "Handtücher",
+          "c3": "Outdoor",
+          "c1": "Power Bubble",
+          "3c": "Energiesparen"
         }
       },
       "washer_cycle_table_02": {
@@ -1598,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Horizontaler Lamellenwinkel"
+      },
+      "erv_mode": {
+        "name": "Modus",
+        "state": {
+          "auto": "Automatisch",
+          "heatex": "Wärmerückgewinnung",
+          "bypass": "Bypass",
+          "sleep": "Schlaf"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Lüfterstufe"
       }
     },
     "sensor": {
@@ -1794,7 +1828,6 @@
       "quick_wash": {
         "name": "Schnellwäsche",
         "state": {
-          "not_used": "Nicht verfügbar",
           "off": "Aus",
           "on": "Ein"
         }
@@ -2761,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "KI-Energiemodus"
+      },
+      "erv_power": {
+        "name": "Lüftung"
       },
       "front_vent": {
         "name": "Vordere Lüftung"

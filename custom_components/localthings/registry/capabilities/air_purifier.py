@@ -24,6 +24,7 @@ round (collided Low/Medium on one, stuck at 0 on the other).
 
 import re
 
+from ..batch import is_stub_rep
 from ..capability import Capability
 from ..entities import (
     BinarySensorDesc,
@@ -182,6 +183,13 @@ FILTER = Capability(
             state_class="measurement",
             icon="mdi:air-filter",
             entity_category="diagnostic",
+            # Only where the list carries the item: an AC reusing this (#1065)
+            # may list other consumables. A not-yet-fetched stub still binds.
+            exists_fn=lambda rep, resources: (
+                is_stub_rep(rep)
+                or _consumable_state(rep.get("x.com.samsung.da.items"), "FilterProgress")
+                is not None
+            ),
             value_fn=lambda items: int_or_none(_consumable_state(items, "FilterProgress")),
         ),
     ),

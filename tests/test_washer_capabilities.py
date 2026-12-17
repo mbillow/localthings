@@ -392,7 +392,8 @@ class TestDetergentSoftenerDosing:
         """Each entity gets its own translated name and state vocabulary."""
         assert self._desc("detergent_quantity").translation_key == "detergent_quantity"
         assert self._desc("softener_quantity").translation_key == "softener_quantity"
-        assert self._desc("detergent_water_hardness").translation_key == "detergent_water_hardness"
+        # Issue #1058: the key keeps existing entity IDs, the name says concentration.
+        assert self._desc("detergent_water_hardness").translation_key == "detergent_concentration"
         assert self._desc("softener_concentration").translation_key == "softener_concentration"
 
     def test_quantity_and_hardness_options_decode_supported_list(self):
@@ -1087,10 +1088,11 @@ class TestLaundryOutTime:
 
 
 class TestQuickWash:
-    def test_not_used_is_its_own_state(self):
+    def test_not_used_binds_nothing(self):
+        # Issue #1080: a WW6500 reports Not_Used while its Quick Wash runs.
         rep = {"x.com.samsung.da.options": ["QuickWash_Not_Used"]}
 
-        assert _course_desc("quick_wash").rep_fn(rep) == "not_used"
+        assert _course_desc("quick_wash").exists_fn(rep, {}) is False
 
     def test_off(self):
         rep = {"x.com.samsung.da.options": ["QuickWash_Off", "QuickWashSet_5B847E933FA53F"]}

@@ -162,7 +162,8 @@ DRYER_SETTINGS = Capability(
 # only advertises a different subset of this same table (each model exposes
 # whichever courses its hardware supports), not a conflicting code family --
 # the one code both reporters confirmed, 'a5', means Bedding on both. Folded
-# into the same catalog entry below rather than a new one.
+# into the same catalog entry below rather than a new one. A DV10R8540GV/SA,
+# also A51, added 12 more read off its panel (issue #1067).
 #
 # Drum Clean+ maintenance tracking (issue #258) reuses washer.py's
 # DrumCleanProposal_/WashingTimes_/DrumCleanLog_ tokens on this same

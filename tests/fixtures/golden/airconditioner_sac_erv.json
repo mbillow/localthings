@@ -1,0 +1,12 @@
+{
+  "state_keys": [
+    "air_filter_status",
+    "air_filter_usage",
+    "air_filter_usage_hours",
+    "alarm_code",
+    "erv_fan_speed",
+    "erv_mode",
+    "erv_power",
+    "remote_control"
+  ]
+}

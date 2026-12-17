@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Odložen start"
       },
+      "delay_end_hours": {
+        "name": "Odložen završetak"
+      },
       "dispense_capacity": {
         "name": "Kapacitet doziranja"
       },
@@ -583,12 +586,12 @@
           "03": "Mnogo"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Tvrdoća vode za deterdžent",
+      "detergent_concentration": {
+        "name": "Koncentracija deterdženta",
         "state": {
-          "01": "Meka",
-          "02": "Srednja",
-          "03": "Tvrda"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {
@@ -689,7 +692,19 @@
           "b0": "Dodaci",
           "92": "Osvežavanje vazduhom",
           "b4": "Odeća za spoljne aktivnosti",
-          "95": "Vremensko sušenje"
+          "95": "Vremensko sušenje",
+          "f1": "Pamuk",
+          "2c": "Sintetika",
+          "23": "Osetljivo",
+          "ce": "Posteljina",
+          "56": "Peškiri",
+          "24": "Vremensko sušenje",
+          "25": "Brzo sušenje",
+          "ec": "Košulje",
+          "0b": "Osvežavanje vazduhom",
+          "0d": "Nega posteljine vazduhom",
+          "0c": "Higijena vazduhom",
+          "87": "Sušenje na rešetki"
         }
       },
       "dryer_cycle_table_03": {
@@ -1206,7 +1221,14 @@
           "dc": "Brzo pranje 15'",
           "e3": "Svakodnevno pranje",
           "e4": "Antialergijski program",
-          "e7": "Brzo pranje+Sušenje"
+          "e7": "Brzo pranje+Sušenje",
+          "be": "Pamuk",
+          "bf": "Vuna",
+          "c2": "Nega beba",
+          "e5": "Peškiri",
+          "c3": "Odeća za spoljne aktivnosti",
+          "c1": "Power Bubble",
+          "3c": "Ušteda energije"
         }
       },
       "washer_cycle_table_02": {
@@ -1598,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Horizontalni ugao lamela"
+      },
+      "erv_mode": {
+        "name": "Režim",
+        "state": {
+          "auto": "Automatski",
+          "heatex": "Razmena toplote",
+          "bypass": "Bajpas",
+          "sleep": "Spavanje"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Brzina ventilatora"
       }
     },
     "sensor": {
@@ -1800,7 +1834,6 @@
       "quick_wash": {
         "name": "Brzo pranje",
         "state": {
-          "not_used": "Nije dostupno",
           "off": "Isključeno",
           "on": "Uključeno"
         }
@@ -2761,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "AI režim energije"
+      },
+      "erv_power": {
+        "name": "Ventilacija"
       },
       "front_vent": {
         "name": "Prednji ventilator"

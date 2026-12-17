@@ -87,7 +87,7 @@ from .operational import OPERATIONAL_STATE, _remaining_seconds, _state_is_active
 # overlapping hex values. A WD80N645OOW/EU washer-dryer's owner read six more
 # out of the app (issue #736), and a WW10M86INOA/EN's owner named BD (#798).
 # A WW9000HE's owner named its 22 codes from the panel (#635); none overlap
-# the codes above.
+# the codes above. A WF13N7510KW/NZ's owner named seven more (#1059).
 # ---------------------------------------------------------------------------
 
 # /washer/vs/0 -- wash temperature, spin speed, rinse cycle count, soil level.
@@ -384,17 +384,16 @@ WASHER_SETTINGS = Capability(
 
 # Detergent/softener auto-dispense dosing, from the same options[] array
 # (issue #9). '<Prefix>LevelCtrl_<code>' is the selected dose quantity;
-# '<Prefix>Level2Ctrl_<code>' is a second dial (water hardness for
-# detergent, concentration for softener), matching the app's two-field
-# dispenser screens. 'Supported<Prefix>Ctrl_<hexpairs>' lists the valid raw
-# codes, same hex-pair shape as EditCourseList. '<Prefix>Alarm_<On/Off>' is
-# a low-reservoir warning flag.
+# '<Prefix>Level2Ctrl_<code>' is the concentration (1x/2x/3x) for both
+# dispensers: a WD90DG6G94BKU2 owner changed the detergent's on the panel
+# and saw this code follow (issue #1058; issue #9 had read it as water
+# hardness). The key stays detergent_water_hardness so entity IDs don't
+# move. 'Supported<Prefix>Ctrl_<hexpairs>' lists the valid raw codes, same
+# hex-pair shape as EditCourseList. '<Prefix>Alarm_<On/Off>' is a
+# low-reservoir warning flag.
 #
-# Label mapping (translations/en.json's {detergent,softener}_quantity /
-# detergent_water_hardness / softener_concentration) is an assumed reading
-# of the single issue #9 dump + screenshots, cross-checked against the
-# selected value on both dispensers, not independently verified per code --
-# revisit if a second device's dump contradicts it.
+# The quantity labels are still an assumed reading of the issue #9 dump and
+# screenshots, not verified per code.
 def _supported_level_options(resources, prefix):
     rep = resources.get("/course/vs/0") or {}
     raw = option_value(rep.get("x.com.samsung.da.options"), f"Supported{prefix}")
@@ -557,10 +556,11 @@ def _add_wash_indicator(rep):
     return raw.lower() == "on" if isinstance(raw, str) else None
 
 
-# QuickWash_<Not_Used|Off|On>: Not_Used means the model has no QuickWash at
-# all, the other two whether it is selected. Read-only; nothing writes it,
-# the app included.
-_QUICK_WASH_STATES = ("not_used", "off", "on")
+# QuickWash_<Not_Used|Off|On>: Off/On say whether it is selected. Not_Used
+# says nothing: a WW6500 with a Quick Wash 15'/30' button reports it idle and
+# while running either (issue #1080), so it binds no entity. Read-only;
+# nothing writes it, the app included.
+_QUICK_WASH_STATES = ("off", "on")
 
 
 def _quick_wash(rep):
@@ -765,8 +765,8 @@ WASHER_COURSE = Capability(
         ),
         SelectDesc(
             key="detergent_water_hardness",
-            icon="mdi:water-opacity",
-            translation_key="detergent_water_hardness",
+            icon="mdi:flask-plus-outline",
+            translation_key="detergent_concentration",
             entity_category="config",
             options=_level_options("DetergentLevel2Ctrl"),
             exists_fn=lambda rep, resources: bool(_level_options("DetergentLevel2Ctrl")(resources)),

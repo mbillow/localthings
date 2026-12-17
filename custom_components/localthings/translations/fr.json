@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Départ différé"
       },
+      "delay_end_hours": {
+        "name": "Fin différée"
+      },
       "dispense_capacity": {
         "name": "Quantité distribuée"
       },
@@ -583,12 +586,12 @@
           "03": "Élevée"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Dureté de l'eau pour le dosage de lessive",
+      "detergent_concentration": {
+        "name": "Concentration de la lessive",
         "state": {
-          "01": "Douce",
-          "02": "Moyenne",
-          "03": "Dure"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {
@@ -689,7 +692,19 @@
           "b0": "Accessoires",
           "92": "Lavage à l'air",
           "b4": "Vêtements d'extérieur",
-          "95": "Séchage minuté"
+          "95": "Séchage minuté",
+          "f1": "Coton",
+          "2c": "Synthétiques",
+          "23": "Délicat",
+          "ce": "Draps",
+          "56": "Serviettes",
+          "24": "Séchage minuté",
+          "25": "Séchage rapide",
+          "ec": "Chemises",
+          "0b": "Rafraîchissement à l'air",
+          "0d": "Soin de la literie à l'air",
+          "0c": "Assainissement à l'air",
+          "87": "Séchage sur grille"
         }
       },
       "dryer_cycle_table_03": {
@@ -1195,7 +1210,14 @@
           "dc": "Rapide 15'",
           "e3": "Lavage quotidien",
           "e4": "Anti-allergènes",
-          "e7": "Lavage + séchage rapide"
+          "e7": "Lavage + séchage rapide",
+          "be": "Coton",
+          "bf": "Laine",
+          "c2": "Spécial bébé",
+          "e5": "Serviettes",
+          "c3": "Vêtements d'extérieur",
+          "c1": "Power Bubble",
+          "3c": "Économie d'énergie"
         }
       },
       "washer_cycle_table_02": {
@@ -1598,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Angle horizontal des volets"
+      },
+      "erv_mode": {
+        "name": "Mode",
+        "state": {
+          "auto": "Auto",
+          "heatex": "Échange de chaleur",
+          "bypass": "Bypass",
+          "sleep": "Sommeil"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Vitesse du ventilateur"
       }
     },
     "sensor": {
@@ -1800,7 +1834,6 @@
       "quick_wash": {
         "name": "Lavage rapide",
         "state": {
-          "not_used": "Non disponible",
           "off": "Désactivé",
           "on": "Activé"
         }
@@ -2761,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "Mode Énergie IA"
+      },
+      "erv_power": {
+        "name": "Ventilation"
       },
       "front_vent": {
         "name": "Aération avant"

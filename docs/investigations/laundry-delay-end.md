@@ -104,9 +104,11 @@ nothing here writes these.
   request: pick a clock time, and it writes the delay that reaches it. It
   exists only where `delayEndTime` does, so dishwashers do not get it.
 
-`delay_start_hours` is unchanged. On laundry it is really "finish in N
-hours", but renaming it would change every existing user's `entity_id` for a
-wording fix, and the new entity gives that reading a home without the churn.
+`delay_start_hours` keeps its key. On laundry it is really "finish in N
+hours", so since #1078 it takes the `delay_end_hours` translation ("Delay
+end") wherever the device uses `delayEndTime`. Home Assistant keeps an
+entity's stored `entity_id` when only its name changes, so existing installs
+see the new name without the ID moving; dishwashers keep "Delay start".
 
 ### The one wart in `delay_finish_at`
 

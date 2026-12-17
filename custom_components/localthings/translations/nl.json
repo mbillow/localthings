@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Uitgestelde start"
       },
+      "delay_end_hours": {
+        "name": "Uitgesteld einde"
+      },
       "dispense_capacity": {
         "name": "Schenkhoeveelheid"
       },
@@ -583,12 +586,12 @@
           "03": "Hoog"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Waterhardheid voor wasmiddel",
+      "detergent_concentration": {
+        "name": "Concentratie wasmiddel",
         "state": {
-          "01": "Zacht",
-          "02": "Gemiddeld",
-          "03": "Hard"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {
@@ -689,7 +692,19 @@
           "b0": "Accessoires",
           "92": "Luchtverfrissing",
           "b4": "Outdoorverzorging",
-          "95": "Tijdprogramma"
+          "95": "Tijdprogramma",
+          "f1": "Katoen",
+          "2c": "Synthetisch",
+          "23": "Fijne was",
+          "ce": "Beddengoed",
+          "56": "Handdoeken",
+          "24": "Tijdprogramma",
+          "25": "Snel drogen",
+          "ec": "Overhemden",
+          "0b": "Opfrissen met lucht",
+          "0d": "Beddengoedverzorging met lucht",
+          "0c": "Hygiëne met lucht",
+          "87": "Drogen op rek"
         }
       },
       "dryer_cycle_table_03": {
@@ -1195,7 +1210,14 @@
           "dc": "15' Snelle was",
           "e3": "Dagelijkse was",
           "e4": "Anti-allergie",
-          "e7": "Snel wassen+drogen"
+          "e7": "Snel wassen+drogen",
+          "be": "Katoen",
+          "bf": "Wol",
+          "c2": "Babykleding",
+          "e5": "Handdoeken",
+          "c3": "Outdoor",
+          "c1": "Power Bubble",
+          "3c": "Energiebesparing"
         }
       },
       "washer_cycle_table_02": {
@@ -1598,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Horizontale lamelhoek"
+      },
+      "erv_mode": {
+        "name": "Modus",
+        "state": {
+          "auto": "Automatisch",
+          "heatex": "Warmteterugwinning",
+          "bypass": "Bypass",
+          "sleep": "Slaap"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Ventilatorsnelheid"
       }
     },
     "sensor": {
@@ -1800,7 +1834,6 @@
       "quick_wash": {
         "name": "Snelwas",
         "state": {
-          "not_used": "Niet beschikbaar",
           "off": "Uit",
           "on": "Aan"
         }
@@ -2761,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "AI-energiemodus"
+      },
+      "erv_power": {
+        "name": "Ventilatie"
       },
       "front_vent": {
         "name": "Voorste ventilatie"

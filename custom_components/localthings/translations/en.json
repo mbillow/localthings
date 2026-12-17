@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Delay start"
       },
+      "delay_end_hours": {
+        "name": "Delay end"
+      },
       "dispense_capacity": {
         "name": "Dispense capacity"
       },
@@ -583,12 +586,12 @@
           "03": "High"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Detergent water hardness",
+      "detergent_concentration": {
+        "name": "Detergent concentration",
         "state": {
-          "01": "Soft",
-          "02": "Medium",
-          "03": "Hard"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {
@@ -689,7 +692,19 @@
           "b0": "Accessory",
           "92": "Air Wash",
           "b4": "Outdoor Care",
-          "95": "Time Dry"
+          "95": "Time Dry",
+          "f1": "Cotton",
+          "2c": "Synthetics",
+          "23": "Delicates",
+          "ce": "Bedding",
+          "56": "Towels",
+          "24": "Time Dry",
+          "25": "Quick Dry",
+          "ec": "Shirts",
+          "0b": "Air Refresh",
+          "0d": "Air Bedding Care",
+          "0c": "Air Sanitize",
+          "87": "Rack Dry"
         }
       },
       "dryer_cycle_table_03": {
@@ -1206,7 +1221,14 @@
           "dc": "15' Quick Wash",
           "e3": "Daily Wash",
           "e4": "Anti Allergen",
-          "e7": "Speed Wash+Dry"
+          "e7": "Speed Wash+Dry",
+          "be": "Cotton",
+          "bf": "Wool",
+          "c2": "Baby Care",
+          "e5": "Towels",
+          "c3": "Outdoor",
+          "c1": "Power Bubble",
+          "3c": "Energy Saving"
         }
       },
       "washer_cycle_table_02": {
@@ -1598,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Horizontal vane angle"
+      },
+      "erv_mode": {
+        "name": "Mode",
+        "state": {
+          "auto": "Auto",
+          "heatex": "Heat exchange",
+          "bypass": "Bypass",
+          "sleep": "Sleep"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Fan speed"
       }
     },
     "sensor": {
@@ -1800,7 +1834,6 @@
       "quick_wash": {
         "name": "Quick wash",
         "state": {
-          "not_used": "Not available",
           "off": "Off",
           "on": "On"
         }
@@ -2761,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "AI Energy Mode"
+      },
+      "erv_power": {
+        "name": "Ventilation"
       },
       "front_vent": {
         "name": "Front vent"

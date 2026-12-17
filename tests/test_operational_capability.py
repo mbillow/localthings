@@ -445,3 +445,32 @@ def test_device_reporting_no_delay_key_at_all_writes_the_end_key():
     assert result is not None
     _path, body = result
     assert body == {"x.com.samsung.da.delayEndTime": "01:30:00"}
+
+
+class TestDelayName:
+    """Issue #1078: laundry's delay is named "Delay end", without a new key."""
+
+    @staticmethod
+    def _key(rep):
+        from custom_components.localthings.registry.capabilities.operational import (
+            OPERATIONAL_STATE,
+        )
+
+        desc = next(
+            e
+            for e in OPERATIONAL_STATE.entities
+            if e.key == "delay_start_hours" and isinstance(e, NumberDesc)
+        )
+        return desc.translation_key({"/operational/state/vs/0": rep})
+
+    def test_laundry_reporting_delay_end_time(self):
+        assert self._key({"x.com.samsung.da.delayEndTime": "00:00:00"}) == "delay_end_hours"
+
+    def test_ww6500_reporting_neither_field_writes_delay_end(self):
+        assert self._key({"x.com.samsung.da.state": "Ready"}) == "delay_end_hours"
+
+    def test_dishwasher_reporting_delay_start_time(self):
+        assert self._key({"x.com.samsung.da.delayStartTime": "00:00:00"}) == "delay_start_hours"
+
+    def test_no_reading_yet_keeps_the_old_name(self):
+        assert self._key({}) == "delay_start_hours"

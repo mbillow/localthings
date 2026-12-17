@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Odložený štart"
       },
+      "delay_end_hours": {
+        "name": "Odložené dokončenie"
+      },
       "dispense_capacity": {
         "name": "Dávkované množstvo"
       },
@@ -583,12 +586,12 @@
           "03": "Vysoké"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Tvrdosť vody pre prací prostriedok",
+      "detergent_concentration": {
+        "name": "Koncentrácia pracieho prostriedku",
         "state": {
-          "01": "Mäkká",
-          "02": "Stredná",
-          "03": "Tvrdá"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {
@@ -689,7 +692,19 @@
           "b0": "Doplnky",
           "92": "Prevetranie",
           "b4": "Starostlivosť o outdoorové oblečenie",
-          "95": "Časové sušenie"
+          "95": "Časové sušenie",
+          "f1": "Bavlna",
+          "2c": "Syntetika",
+          "23": "Jemná bielizeň",
+          "ce": "Posteľná bielizeň",
+          "56": "Uteráky",
+          "24": "Časové sušenie",
+          "25": "Rýchle sušenie",
+          "ec": "Košele",
+          "0b": "Osvieženie vzduchom",
+          "0d": "Starostlivosť o posteľnú bielizeň vzduchom",
+          "0c": "Hygiena vzduchom",
+          "87": "Sušenie na rošte"
         }
       },
       "dryer_cycle_table_03": {
@@ -1195,7 +1210,14 @@
           "dc": "15-minútové rýchle pranie",
           "e3": "Denné pranie",
           "e4": "Antialergénny",
-          "e7": "Rýchle pranie + sušenie"
+          "e7": "Rýchle pranie + sušenie",
+          "be": "Bavlna",
+          "bf": "Vlna",
+          "c2": "Starostlivosť o detskú bielizeň",
+          "e5": "Uteráky",
+          "c3": "Outdoor",
+          "c1": "Power Bubble",
+          "3c": "Úspora energie"
         }
       },
       "washer_cycle_table_02": {
@@ -1598,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Vodorovný uhol lamiel"
+      },
+      "erv_mode": {
+        "name": "Režim",
+        "state": {
+          "auto": "Automatický",
+          "heatex": "Výmena tepla",
+          "bypass": "Bypass",
+          "sleep": "Spánok"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Rýchlosť ventilátora"
       }
     },
     "sensor": {
@@ -1800,7 +1834,6 @@
       "quick_wash": {
         "name": "Rýchle pranie",
         "state": {
-          "not_used": "Nedostupné",
           "off": "Vypnuté",
           "on": "Zapnuté"
         }
@@ -2761,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "Režim AI Energy"
+      },
+      "erv_power": {
+        "name": "Vetranie"
       },
       "front_vent": {
         "name": "Predný vetrací otvor"

@@ -8,6 +8,7 @@ wide and top levels, so those are untested; they send the same writes as
 their checked neighbours.
 """
 
+import dataclasses
 import functools
 
 from ..capability import Capability
@@ -833,6 +834,42 @@ def _media_player(media: av.MediaHrefs) -> Capability:
 # One per layout; a bar serves only one, so only one binds.
 MEDIA_PLAYERS = [_media_player(media) for media in av.MEDIA_LAYOUTS]
 MEDIA_PLAYER = MEDIA_PLAYERS[0]
+
+
+def _serves_no_playback(rep: dict, resources: dict) -> bool:
+    return not any(media.playback in resources for media in av.MEDIA_LAYOUTS)
+
+
+# A HW-Q950A serves the media surfaces but no mediaPlayback in either layout
+# (issue #1089), so its media player anchors on the power switch instead. Play,
+# pause and seek have nothing to write to; the rest goes where it always does.
+_NO_PLAYBACK_COMMANDS = frozenset(
+    {
+        "power_on",
+        "power_off",
+        "volume",
+        "mute",
+        "source",
+        "sound_mode",
+        "shuffle",
+        "next_track",
+        "previous_track",
+    }
+)
+MEDIA_PLAYER_WITHOUT_PLAYBACK = dataclasses.replace(
+    MEDIA_PLAYER,
+    href=HREF_SWITCH,
+    rt_filter="oic.r.switch.binary",
+    match_fn=_serves_no_playback,
+    entities=(
+        dataclasses.replace(
+            MEDIA_PLAYER.entities[0],
+            rep_fn=lambda rep: rep.get("value"),
+            playback_href=av.CAPABILITY_MEDIA.playback,
+            supported_commands_fn=lambda resources: _NO_PLAYBACK_COMMANDS,
+        ),
+    ),
+)
 
 
 def _wifi_signal_pct(rep: dict):

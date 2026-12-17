@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Opóźniony start"
       },
+      "delay_end_hours": {
+        "name": "Opóźnione zakończenie"
+      },
       "dispense_capacity": {
         "name": "Ilość nalewania"
       },
@@ -583,12 +586,12 @@
           "03": "Wysoka"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Twardość wody dla detergentu",
+      "detergent_concentration": {
+        "name": "Stężenie detergentu",
         "state": {
-          "01": "Miękka",
-          "02": "Średnia",
-          "03": "Twarda"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {
@@ -689,7 +692,19 @@
           "b0": "Akcesoria",
           "92": "Air Wash",
           "b4": "Odzież outdoorowa",
-          "95": "Suszenie czasowe"
+          "95": "Suszenie czasowe",
+          "f1": "Bawełna",
+          "2c": "Syntetyki",
+          "23": "Delikatne",
+          "ce": "Pościel",
+          "56": "Ręczniki",
+          "24": "Suszenie czasowe",
+          "25": "Szybkie suszenie",
+          "ec": "Koszule",
+          "0b": "Odświeżanie powietrzem",
+          "0d": "Pielęgnacja pościeli powietrzem",
+          "0c": "Higiena powietrzem",
+          "87": "Suszenie na półce"
         }
       },
       "dryer_cycle_table_03": {
@@ -1195,7 +1210,14 @@
           "dc": "Szybkie pranie 15'",
           "e3": "Pranie codzienne",
           "e4": "Antyalergiczny",
-          "e7": "Szybkie pranie + suszenie"
+          "e7": "Szybkie pranie + suszenie",
+          "be": "Bawełna",
+          "bf": "Wełna",
+          "c2": "Dziecięce",
+          "e5": "Ręczniki",
+          "c3": "Odzież wierzchnia",
+          "c1": "Power Bubble",
+          "3c": "Oszczędzanie energii"
         }
       },
       "washer_cycle_table_02": {
@@ -1598,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Poziomy kąt żaluzji"
+      },
+      "erv_mode": {
+        "name": "Tryb",
+        "state": {
+          "auto": "Automatyczny",
+          "heatex": "Wymiana ciepła",
+          "bypass": "Bypass",
+          "sleep": "Uśpienie"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Prędkość wentylatora"
       }
     },
     "sensor": {
@@ -1800,7 +1834,6 @@
       "quick_wash": {
         "name": "Szybkie pranie",
         "state": {
-          "not_used": "Niedostępne",
           "off": "Wyłączone",
           "on": "Włączone"
         }
@@ -2761,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "Tryb energii AI"
+      },
+      "erv_power": {
+        "name": "Wentylacja"
       },
       "front_vent": {
         "name": "Przedni wylot powietrza"
