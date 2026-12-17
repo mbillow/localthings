@@ -4904,7 +4904,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         path = list(subdevice.seed_path)
         # Inner hrefs as this cavity's reads and writes already spell them,
         # which started the NV7B6665IAA's lower zone (#597).
-        body = plan.batch(None if subdevice == MAIN else subdevice.to_actual)
+        body = plan.batch(
+            None if subdevice == MAIN else subdevice.to_actual,
+            stage_only=cook.using_cached_modes(resources),
+        )
         self._log.info("starting cook on /%s: %s", "/".join(path), plan)
         # No readback after the write: smartthings-local found the
         # fetch-back itself is what reverts some boards, and neither
