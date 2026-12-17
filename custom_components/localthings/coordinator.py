@@ -89,7 +89,7 @@ from .registration import Registration, bound_id, by_id, is_included, is_late
 from .registry import CAPABILITIES
 from .registry.adapter import flatten
 from .registry.batch import is_stub_rep, parse_device0_batch
-from .registry.by_type import registry_for
+from .registry.by_type import WRITE_ONLY_PROBES, registry_for
 from .registry.by_type import resolve as resolve_registry
 from .registry.capabilities import cook, range_hood
 from .registry.capabilities.common import (
@@ -282,6 +282,8 @@ def _coap_code_str(code: int) -> str:
 
 
 _COAP_BAD_REQUEST = 0x80
+_COAP_NOT_FOUND = 0x84
+_COAP_METHOD_NOT_ALLOWED = 0x85
 
 
 def _coap_accepted(code: int) -> bool:
@@ -790,6 +792,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # identity read failed, since write-only hrefs are known only from it.
         self._last_oic_res: list = []
         self._advertised: tuple[list, frozenset[str]] | None = None
+        # Write-only hrefs /oic/res doesn't list that answered a probe 4.05
+        # (_probe_write_only_blocking), kept in the snapshot like /oic/res.
+        self._write_only_hrefs: frozenset[str] = frozenset()
         self.av = AVControl(self)
         self.playback = PlaybackController(self)
         # Consecutive cycles that ended with no data from the device, so an
@@ -2268,6 +2273,58 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             results[href] = rep
         return results
 
+    async def _async_probe_write_only(self, resources: dict[str, dict]) -> None:
+        """Probe the write-only hrefs behind the resources this read found
+        (by_type.WRITE_ONLY_PROBES). Only a 4.05 or a 4.04 decides; any
+        other answer keeps what the snapshot remembered, which on a first
+        setup is nothing, so the controls stay away rather than guess."""
+        hrefs = [href for href, behind in WRITE_ONLY_PROBES.items() if behind in resources]
+        if not hrefs:
+            return
+        try:
+            found, absent = await self.hass.async_add_executor_job(
+                self._probe_write_only_blocking, hrefs
+            )
+        except Exception as e:
+            self._log.debug("write-only probe failed on first discovery: %s", e)
+            found, absent = set(), set()
+        known = self._write_only_hrefs
+        if not self.rehydrated and set(hrefs) - found - absent:
+            known = await self._stored_write_only_hrefs()
+        self._write_only_hrefs = frozenset((known - absent) | found)
+
+    def _probe_write_only_blocking(self, hrefs: list[str]) -> tuple[set[str], set[str]]:
+        """GET each href: those that answered 4.05, and those that answered
+        4.04. Blocking; the caller holds the session lock."""
+        found: set[str] = set()
+        absent: set[str] = set()
+        session = self._session
+        if session is None:
+            return found, absent
+        for href in hrefs:
+            try:
+                session.pace()
+                code, _ = session.read(href.strip("/").split("/"), timeout=self._PROBE_TIMEOUT_S)
+            except Exception as e:
+                self._log.debug("write-only probe %s: %s", href, e)
+                continue
+            if code == _COAP_METHOD_NOT_ALLOWED:
+                found.add(href)
+            elif code == _COAP_NOT_FOUND:
+                absent.add(href)
+            else:
+                self._log.debug("write-only probe %s: code %#04x", href, code)
+        return found, absent
+
+    async def _stored_write_only_hrefs(self) -> frozenset[str]:
+        try:
+            stored = await self._snapshot_store.async_load()
+        except Exception as e:  # corrupt or unreadable store
+            self._log.debug("could not read discovery snapshot: %s", e)
+            return frozenset()
+        hrefs = stored.get("write_only_hrefs") if isinstance(stored, dict) else None
+        return frozenset(hrefs or ())
+
     def _probe_blocking(self, subdevices: list[Subdevice], apply: bool = True) -> dict[str, dict]:
         """GET the hrefs no /device/0 batch carries (registry.PROBE_HREFS),
         once per subdevice in `subdevices`.
@@ -2852,6 +2909,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     "resources": json_safe(dict(resources)),
                     "subdevice_candidates": [asdict(su) for su in candidates],
                     "identity": asdict(ident) if ident is not None else None,
+                    "write_only_hrefs": sorted(self._write_only_hrefs),
                 }
             )
         except Exception as e:
@@ -3383,6 +3441,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 )
                 for su in stored.get("subdevice_candidates") or ()
             ]
+            self._write_only_hrefs = frozenset(stored.get("write_only_hrefs") or ())
             self._run_discovery(resources, from_snapshot=True)
             self._registration_evidence = resources
         except Exception as e:
@@ -4060,6 +4119,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     )
                 except Exception as e:
                     self._log.debug("probe failed on first discovery: %s", e)
+                if WRITE_ONLY_PROBES:
+                    await self._async_probe_write_only(resources)
 
         source = "sweep" if self._discovered else "poll"
         first_cycle = not self._discovered
@@ -4623,7 +4684,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return True
         if self._rehydrate_resources is not None and href in self._rehydrate_resources:
             return True
-        return href in self._advertised_hrefs()
+        return href in self._write_only_hrefs or href in self._advertised_hrefs()
 
     def has_resource_type(self, href: str, resource_type: str) -> bool:
         """True when `href` reports `resource_type` in its rt, in its last

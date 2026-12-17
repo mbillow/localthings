@@ -341,6 +341,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilator aspiratora"
       }
     },
     "light": {
@@ -355,6 +358,9 @@
       },
       "drum_light": {
         "name": "Svetlo bubnja"
+      },
+      "hood_light": {
+        "name": "Svetlo aspiratora"
       }
     },
     "number": {
@@ -2755,6 +2761,9 @@
       },
       "ai_energy_mode": {
         "name": "AI režim energije"
+      },
+      "front_vent": {
+        "name": "Prednji ventilator"
       }
     },
     "time": {

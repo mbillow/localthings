@@ -341,6 +341,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Wentylator okapu"
       }
     },
     "light": {
@@ -355,6 +358,9 @@
       },
       "drum_light": {
         "name": "Oświetlenie bębna"
+      },
+      "hood_light": {
+        "name": "Oświetlenie okapu"
       }
     },
     "number": {
@@ -2755,6 +2761,9 @@
       },
       "ai_energy_mode": {
         "name": "Tryb energii AI"
+      },
+      "front_vent": {
+        "name": "Przedni wylot powietrza"
       }
     },
     "time": {

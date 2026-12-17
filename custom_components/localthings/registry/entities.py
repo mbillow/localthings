@@ -85,6 +85,9 @@ class SamsungEntityDescription:
     # An href the entity writes to that never answers a read: the entity
     # exists only when the device has it (coordinator.has_href).
     requires_href: str | None = None
+    # The read-only fallback for a control that writes to this href: the
+    # entity exists only when the device lacks it (coordinator.has_href).
+    absent_href: str | None = None
     extra_state_attributes_fn: Callable[[dict, dict], dict[str, Any]] | None = None
     # One of cook.PARAM_*: a cook parameter the coordinator holds while an
     # idle oven can be started, instead of writing it (issue #473).

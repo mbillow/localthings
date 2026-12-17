@@ -89,9 +89,12 @@ def is_included(
     `evidence` judges against a discovery's resources the state cache
     doesn't hold yet; `evidence_view`, if given, supplies its canonical view
     per subdevice, so a whole pass builds each view once. A `requires_href`
-    entity also needs the device to have that href (coordinator.has_href).
+    entity also needs the device to have that href (coordinator.has_href),
+    and an `absent_href` one needs it missing.
     """
     if bound.desc.requires_href and not coordinator.has_href(bound.desc.requires_href):
+        return False
+    if bound.desc.absent_href and coordinator.has_href(bound.desc.absent_href):
         return False
     if evidence is not None:
         rep = evidence.get(bound.href)

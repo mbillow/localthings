@@ -341,6 +341,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilátor odsavače"
       }
     },
     "light": {
@@ -355,6 +358,9 @@
       },
       "drum_light": {
         "name": "Osvětlení bubnu"
+      },
+      "hood_light": {
+        "name": "Světlo odsavače"
       }
     },
     "number": {
@@ -2755,6 +2761,9 @@
       },
       "ai_energy_mode": {
         "name": "Režim AI Energy"
+      },
+      "front_vent": {
+        "name": "Přední ventilace"
       }
     },
     "time": {

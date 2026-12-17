@@ -37,6 +37,7 @@ from ._base import DeviceRegistry
 __all__ = [
     "KEY_PLATFORMS",
     "WASHER_ONLY_ENTITIES",
+    "WRITE_ONLY_PROBES",
     "DeviceRegistry",
     "_board_tokens",
     "for_device_by_model",
@@ -100,6 +101,18 @@ def _key_platforms() -> dict[str, frozenset[str]]:
 
 # Descriptor key -> every platform any registry binds it on, for cleanup.py.
 KEY_PLATFORMS = _key_platforms()
+
+# Write-only href -> the href whose presence makes it worth probing; see
+# Capability.write_only_hrefs. Probed only behind that resource, unlike
+# PROBE_HREFS, so it costs nothing on any other appliance.
+WRITE_ONLY_PROBES: dict[str, str] = {
+    href: cap.href
+    for registry in _REGISTRY_BY_KEY.values()
+    for caps in registry.capabilities.values()
+    for cap in caps
+    if cap.href is not None
+    for href in cap.write_only_hrefs
+}
 
 
 # Consumer-model prefix (first two letters of the '_'-delimited token in

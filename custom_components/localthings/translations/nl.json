@@ -341,6 +341,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilator afzuigkap"
       }
     },
     "light": {
@@ -355,6 +358,9 @@
       },
       "drum_light": {
         "name": "Trommellicht"
+      },
+      "hood_light": {
+        "name": "Verlichting afzuigkap"
       }
     },
     "number": {
@@ -2755,6 +2761,9 @@
       },
       "ai_energy_mode": {
         "name": "AI-energiemodus"
+      },
+      "front_vent": {
+        "name": "Voorste ventilatie"
       }
     },
     "time": {

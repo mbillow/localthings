@@ -341,6 +341,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilateur de la hotte"
       }
     },
     "light": {
@@ -355,6 +358,9 @@
       },
       "drum_light": {
         "name": "Éclairage du tambour"
+      },
+      "hood_light": {
+        "name": "Éclairage de la hotte"
       }
     },
     "number": {
@@ -2755,6 +2761,9 @@
       },
       "ai_energy_mode": {
         "name": "Mode Énergie IA"
+      },
+      "front_vent": {
+        "name": "Aération avant"
       }
     },
     "time": {

@@ -341,6 +341,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilátor digestora"
       }
     },
     "light": {
@@ -355,6 +358,9 @@
       },
       "drum_light": {
         "name": "Osvetlenie bubna"
+      },
+      "hood_light": {
+        "name": "Svetlo digestora"
       }
     },
     "number": {
@@ -2755,6 +2761,9 @@
       },
       "ai_energy_mode": {
         "name": "Režim AI Energy"
+      },
+      "front_vent": {
+        "name": "Predný vetrací otvor"
       }
     },
     "time": {

@@ -341,6 +341,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilador da coifa"
       }
     },
     "light": {
@@ -355,6 +358,9 @@
       },
       "drum_light": {
         "name": "Luz do tambor"
+      },
+      "hood_light": {
+        "name": "Luz da coifa"
       }
     },
     "number": {
@@ -2755,6 +2761,9 @@
       },
       "ai_energy_mode": {
         "name": "Modo de Energia IA"
+      },
+      "front_vent": {
+        "name": "Saída de ar frontal"
       }
     },
     "time": {

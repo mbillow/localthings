@@ -341,6 +341,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventola cappa"
       }
     },
     "light": {
@@ -355,6 +358,9 @@
       },
       "drum_light": {
         "name": "Luce cestello"
+      },
+      "hood_light": {
+        "name": "Luce cappa"
       }
     },
     "number": {
@@ -2755,6 +2761,9 @@
       },
       "ai_energy_mode": {
         "name": "Modalità Energia IA"
+      },
+      "front_vent": {
+        "name": "Presa d'aria anteriore"
       }
     },
     "time": {
