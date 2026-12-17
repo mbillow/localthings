@@ -1620,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Horizontale lamelhoek"
+      },
+      "erv_mode": {
+        "name": "Modus",
+        "state": {
+          "auto": "Automatisch",
+          "heatex": "Warmteterugwinning",
+          "bypass": "Bypass",
+          "sleep": "Slaap"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Ventilatorsnelheid"
       }
     },
     "sensor": {
@@ -2782,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "AI-energiemodus"
+      },
+      "erv_power": {
+        "name": "Ventilatie"
       },
       "front_vent": {
         "name": "Voorste ventilatie"

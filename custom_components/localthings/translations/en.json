@@ -1620,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Horizontal vane angle"
+      },
+      "erv_mode": {
+        "name": "Mode",
+        "state": {
+          "auto": "Auto",
+          "heatex": "Heat exchange",
+          "bypass": "Bypass",
+          "sleep": "Sleep"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Fan speed"
       }
     },
     "sensor": {
@@ -2782,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "AI Energy Mode"
+      },
+      "erv_power": {
+        "name": "Ventilation"
       },
       "front_vent": {
         "name": "Front vent"

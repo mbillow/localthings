@@ -1620,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Angle horizontal des volets"
+      },
+      "erv_mode": {
+        "name": "Mode",
+        "state": {
+          "auto": "Auto",
+          "heatex": "Échange de chaleur",
+          "bypass": "Bypass",
+          "sleep": "Sommeil"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Vitesse du ventilateur"
       }
     },
     "sensor": {
@@ -2782,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "Mode Énergie IA"
+      },
+      "erv_power": {
+        "name": "Ventilation"
       },
       "front_vent": {
         "name": "Aération avant"

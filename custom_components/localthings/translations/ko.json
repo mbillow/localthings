@@ -1620,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "좌우 날개 각도"
+      },
+      "erv_mode": {
+        "name": "모드",
+        "state": {
+          "auto": "자동",
+          "heatex": "열교환",
+          "bypass": "바이패스",
+          "sleep": "수면"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "팬 세기"
       }
     },
     "sensor": {
@@ -2782,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "AI 절약 모드"
+      },
+      "erv_power": {
+        "name": "환기"
       },
       "front_vent": {
         "name": "전면 배기구"

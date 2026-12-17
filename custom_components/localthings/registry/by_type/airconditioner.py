@@ -95,6 +95,9 @@ REGISTRY = DeviceRegistry(
             airconditioner.INTERLOCK,
             ehs.AWAY_MODE,
             airconditioner.OUTDOOR_TEMPERATURE,
+            airconditioner.ERV_POWER,
+            airconditioner.ERV_MODE,
+            airconditioner.ERV_FAN_SPEED,
             *airconditioner.COVERAGE,
         ]
     ),

@@ -1620,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Горизонтальный угол жалюзи"
+      },
+      "erv_mode": {
+        "name": "Режим",
+        "state": {
+          "auto": "Авто",
+          "heatex": "Теплообмен",
+          "bypass": "Байпас",
+          "sleep": "Сон"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Скорость вентилятора"
       }
     },
     "sensor": {
@@ -2782,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "Режим AI Energy"
+      },
+      "erv_power": {
+        "name": "Вентиляция"
       },
       "front_vent": {
         "name": "Передняя вентиляция"

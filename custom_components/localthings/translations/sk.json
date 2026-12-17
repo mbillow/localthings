@@ -1620,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Vodorovný uhol lamiel"
+      },
+      "erv_mode": {
+        "name": "Režim",
+        "state": {
+          "auto": "Automatický",
+          "heatex": "Výmena tepla",
+          "bypass": "Bypass",
+          "sleep": "Spánok"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Rýchlosť ventilátora"
       }
     },
     "sensor": {
@@ -2782,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "Režim AI Energy"
+      },
+      "erv_power": {
+        "name": "Vetranie"
       },
       "front_vent": {
         "name": "Predný vetrací otvor"

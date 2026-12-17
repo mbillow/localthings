@@ -1620,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Ângulo horizontal das aletas"
+      },
+      "erv_mode": {
+        "name": "Modo",
+        "state": {
+          "auto": "Automático",
+          "heatex": "Troca de calor",
+          "bypass": "Bypass",
+          "sleep": "Dormir"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Velocidade do ventilador"
       }
     },
     "sensor": {
@@ -2782,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "Modo de Energia IA"
+      },
+      "erv_power": {
+        "name": "Ventilação"
       },
       "front_vent": {
         "name": "Saída de ar frontal"

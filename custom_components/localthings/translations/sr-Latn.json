@@ -1620,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Horizontalni ugao lamela"
+      },
+      "erv_mode": {
+        "name": "Režim",
+        "state": {
+          "auto": "Automatski",
+          "heatex": "Razmena toplote",
+          "bypass": "Bajpas",
+          "sleep": "Spavanje"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Brzina ventilatora"
       }
     },
     "sensor": {
@@ -2782,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "AI režim energije"
+      },
+      "erv_power": {
+        "name": "Ventilacija"
       },
       "front_vent": {
         "name": "Prednji ventilator"

@@ -1620,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Horizontaler Lamellenwinkel"
+      },
+      "erv_mode": {
+        "name": "Modus",
+        "state": {
+          "auto": "Automatisch",
+          "heatex": "Wärmerückgewinnung",
+          "bypass": "Bypass",
+          "sleep": "Schlaf"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Lüfterstufe"
       }
     },
     "sensor": {
@@ -2782,6 +2794,9 @@
       },
       "ai_energy_mode": {
         "name": "KI-Energiemodus"
+      },
+      "erv_power": {
+        "name": "Lüftung"
       },
       "front_vent": {
         "name": "Vordere Lüftung"

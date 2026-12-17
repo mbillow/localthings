@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "model": "SAC_ERV",
+    "device_type": "airconditioner",
+    "source": "issue #1061 diagnostics: the ERV subdevice's canonical resources, verbatim apart from identifiers and the user-given name",
+    "note": "Energy recovery ventilator behind a MIM-H04EN; typed by the master's oic.d.airconditioner."
+  },
+  "oic_device_types": [
+    "oic.wk.d",
+    "oic.d.airconditioner"
+  ],
+  "device0": [
+    {
+      "rt": [
+        "x.com.samsung.devcol",
+        "oic.wk.col"
+      ],
+      "if": [
+        "oic.if.baseline",
+        "oic.if.ll",
+        "oic.if.b"
+      ]
+    },
+    {
+      "href": "/configuration/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.configuration"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.region": "",
+        "x.com.samsung.da.countryCode": "IT",
+        "x.com.samsung.da.airconOptionList": [
+          "ENERGY_2.0"
+        ]
+      }
+    },
+    {
+      "href": "/information/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.information"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.modelNum": "SAC_ERV|210719|61036400001500000400010000000000",
+        "x.com.samsung.da.description": "ERV",
+        "x.com.samsung.da.serialNum": "<REDACTED>",
+        "x.com.samsung.da.versionId": "Samsung Electronics",
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.number": "DB91-02102A 2026-03-20",
+            "x.com.samsung.da.type": "Software",
+            "x.com.samsung.da.newVersionAvailable": "false",
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.description": "Version"
+          },
+          {
+            "x.com.samsung.da.number": "DB91-02100A 2020-07-10",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.newVersionAvailable": "false",
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.description": "Version"
+          },
+          {
+            "x.com.samsung.da.number": "DB91-01584A 2021-07-19",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.newVersionAvailable": "false",
+            "x.com.samsung.da.id": "2",
+            "x.com.samsung.da.description": ""
+          },
+          {
+            "x.com.samsung.da.number": "DB91-01582A 2013-12-18",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.newVersionAvailable": "false",
+            "x.com.samsung.da.id": "3",
+            "x.com.samsung.da.description": "ERV MASTER UNIT"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/subdevice/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.subdevice"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.registerState": "Registered",
+        "x.com.samsung.da.connectState": "Connected",
+        "x.com.samsung.da.deviceId": "<REDACTED>",
+        "x.com.samsung.da.masterUuid": "<REDACTED>",
+        "x.com.samsung.da.name": "ERV",
+        "x.com.samsung.da.description": "ERV"
+      }
+    },
+    {
+      "href": "/power/ventilator/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.operation"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.power": "Off",
+        "x.com.samsung.da.displaycondition": "Enable"
+      }
+    },
+    {
+      "href": "/airflow/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.wind"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.speedLevel": "2",
+        "x.com.samsung.da.supportedSpeedLevels": [
+          "2",
+          "3",
+          "4"
+        ],
+        "x.com.samsung.da.displaycondition.speedLevel": "Disable"
+      }
+    },
+    {
+      "href": "/mode/ventilator/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.mode"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.supportedModes": [
+          "Auto",
+          "HeatEx",
+          "Bypass",
+          "Sleep"
+        ],
+        "x.com.samsung.da.modes": [
+          "HeatEx"
+        ],
+        "x.com.samsung.da.options": [
+          "Defrost_Off",
+          "Control_Enable"
+        ]
+      }
+    },
+    {
+      "href": "/alarms/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.alarms"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.code": "DA_SAC_E_E000",
+            "x.com.samsung.da.state": "Created",
+            "x.com.samsung.da.triggeredTime": "2026-12-15 10:30:57"
+          },
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.state": "Created",
+            "x.com.samsung.da.code": "FilterAlarm_Off",
+            "x.com.samsung.da.triggeredTime": "2026-12-15 10:30:57"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/filter/airdustfilter/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.filter.airdust"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.filterUsage": 0,
+        "x.com.samsung.da.filterStatus": "normal",
+        "x.com.samsung.da.filterResetType": [
+          "washable"
+        ],
+        "x.com.samsung.da.filterCapacity": "2000",
+        "x.com.samsung.da.filterCapacityUnit": "Hour",
+        "x.com.samsung.da.displaycondition": "Disable",
+        "x.com.samsung.da.filterResetable": "false"
+      }
+    },
+    {
+      "href": "/remotectrl/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.configuration"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.remoteControlEnabled": "true"
+      }
+    }
+  ]
+}
