@@ -563,8 +563,10 @@ def _hood_filter_alarm(items):
     return False
 
 
-# Neither /oic/res nor the batch lists it, but a GET answers 4.05 where an
-# absent href answers 4.04, so the coordinator probes it (write_only_hrefs).
+# Neither /oic/res nor the batch lists it, but a write of an unknown field
+# answers 2.04 where an absent href answers 4.04, so the coordinator probes
+# it (write_only_hrefs). A GET answers 4.05, but not under a negotiated
+# max_fragment_length.
 HOOD_CONTROL_HREF = "/hood/control/vs/0"
 HOOD_CONTROL_PATH = HOOD_CONTROL_HREF.strip("/").split("/")
 HOOD_FAN_OFF = "off"

@@ -283,7 +283,10 @@ def _coap_code_str(code: int) -> str:
 
 _COAP_BAD_REQUEST = 0x80
 _COAP_NOT_FOUND = 0x84
-_COAP_METHOD_NOT_ALLOWED = 0x85
+# The write-only probe's body: a field no board knows. The OT80H30 drops an
+# unknown field and answers 2.04 on /hood/control/vs/0, and 4.04 on an href
+# it doesn't have.
+_WRITE_ONLY_PROBE_BODY = {"probe": "localthings"}
 
 
 def _coap_accepted(code: int) -> bool:
@@ -796,7 +799,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # identity read failed, since write-only hrefs are known only from it.
         self._last_oic_res: list = []
         self._advertised: tuple[list, frozenset[str]] | None = None
-        # Write-only hrefs /oic/res doesn't list that answered a probe 4.05
+        # Write-only hrefs /oic/res doesn't list that accepted a probe write
         # (_probe_write_only_blocking), kept in the snapshot like /oic/res.
         self._write_only_hrefs: frozenset[str] = frozenset()
         self.av = AVControl(self)
@@ -2279,7 +2282,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def _async_probe_write_only(self, resources: dict[str, dict]) -> None:
         """Probe the write-only hrefs behind the resources this read found
-        (by_type.WRITE_ONLY_PROBES). Only a 4.05 or a 4.04 decides; any
+        (by_type.WRITE_ONLY_PROBES). Only a 2.xx or a 4.04 decides; any
         other answer keeps what the snapshot remembered, which on a first
         setup is nothing, so the controls stay away rather than guess."""
         hrefs = [href for href, behind in WRITE_ONLY_PROBES.items() if behind in resources]
@@ -2298,21 +2301,46 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._write_only_hrefs = frozenset((known - absent) | found)
 
     def _probe_write_only_blocking(self, hrefs: list[str]) -> tuple[set[str], set[str]]:
-        """GET each href: those that answered 4.05, and those that answered
-        4.04. Blocking; the caller holds the session lock."""
+        """Write a field no board knows to each href: those that accepted it
+        (2.xx), and those that answered 4.04. Blocking; the caller holds the
+        session lock.
+
+        A write rather than a GET: a GET answers 4.05 on these hrefs, but
+        under a negotiated max_fragment_length the library primes every read
+        with a Block2 request, and the OT80H30 then answers neither the
+        primer nor the GET, which also costs the session. A write needs no
+        primer and gets 2.04 or 4.04 either way; the board drops the unknown
+        field, so nothing changes.
+
+        Reconnects first if the reads before it lost the session: on a
+        max_fragment_length board, first discovery's subdevice enumeration
+        can time out on /device/1 and the probe pass after it then closes
+        the session, which left this with nothing to ask (an OT80H30)."""
         found: set[str] = set()
         absent: set[str] = set()
+        if self._session is not None and _fragment_lost(self._session):
+            self._close_session()
+        if self._session is None:
+            try:
+                self._connect_session()
+            except Exception as e:
+                self._log.debug("write-only probe: reconnect failed: %s", e)
+                return found, absent
         session = self._session
         if session is None:
             return found, absent
         for href in hrefs:
             try:
                 session.pace()
-                code, _ = session.read(href.strip("/").split("/"), timeout=self._PROBE_TIMEOUT_S)
+                code, _ = session.write(
+                    href.strip("/").split("/"),
+                    dict(_WRITE_ONLY_PROBE_BODY),
+                    timeout=self._PROBE_TIMEOUT_S,
+                )
             except Exception as e:
                 self._log.debug("write-only probe %s: %s", href, e)
                 continue
-            if code == _COAP_METHOD_NOT_ALLOWED:
+            if code >> 5 == 2:
                 found.add(href)
             elif code == _COAP_NOT_FOUND:
                 absent.add(href)

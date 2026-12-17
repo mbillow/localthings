@@ -41,6 +41,6 @@ class Capability:
     expand_fn: Callable[[dict], Iterable[tuple[str, SamsungEntityDescription]]] | None = None
     # Write-only hrefs that neither /oic/res nor a batch lists, which this
     # resource's controls write to. Once per first discovery the coordinator
-    # GETs each one when this href was read; a 4.05 (exists, no GET) makes
-    # it known to has_href, for the entities' requires_href.
+    # writes a field no board knows to each one when this href was read; a
+    # 2.xx makes it known to has_href, for the entities' requires_href.
     write_only_hrefs: tuple[str, ...] = ()
