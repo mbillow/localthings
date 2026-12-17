@@ -14,7 +14,6 @@
     "finish_time",
     "firmware_update",
     "heated_dry",
-    "job_beginning_status",
     "led_brightness",
     "led_night_brightness",
     "led_night_end",

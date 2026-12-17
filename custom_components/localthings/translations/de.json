@@ -1851,7 +1851,10 @@
         "name": "{instance_name} Temperatur"
       },
       "job_beginning_status": {
-        "name": "Startstatus"
+        "name": "Startstatus",
+        "state": {
+          "none": "Keiner"
+        }
       },
       "last_air_sensing_level": {
         "name": "Letzte Luftmessstufe"

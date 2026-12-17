@@ -1857,7 +1857,10 @@
         "name": "{instance_name} temperature"
       },
       "job_beginning_status": {
-        "name": "Job beginning status"
+        "name": "Job beginning status",
+        "state": {
+          "none": "None"
+        }
       },
       "last_air_sensing_level": {
         "name": "Last air sensing level"

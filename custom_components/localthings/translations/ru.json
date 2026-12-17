@@ -1857,7 +1857,10 @@
         "name": "{instance_name}: температура"
       },
       "job_beginning_status": {
-        "name": "Состояние начала задания"
+        "name": "Состояние начала задания",
+        "state": {
+          "none": "Нет"
+        }
       },
       "last_air_sensing_level": {
         "name": "Последний уровень анализа воздуха"

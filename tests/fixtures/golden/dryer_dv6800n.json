@@ -14,7 +14,6 @@
     "dryer_type",
     "energy_kwh",
     "finish_time",
-    "job_beginning_status",
     "laundry_out_time",
     "machine_state",
     "power_switch",

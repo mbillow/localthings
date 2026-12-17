@@ -1857,7 +1857,10 @@
         "name": "{instance_name} - temperatura"
       },
       "job_beginning_status": {
-        "name": "Status početka zadatka"
+        "name": "Status početka zadatka",
+        "state": {
+          "none": "Nema"
+        }
       },
       "last_air_sensing_level": {
         "name": "Poslednji nivo uzorkovanja vazduha"

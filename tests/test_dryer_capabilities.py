@@ -78,7 +78,7 @@ def test_job_beginning_status_reads_current_status():
     """The dump carries x.com.samsung.da.currentStatus (not the old
     jobBeginingStatus field the dryer descriptor used to read), so the sensor
     is populated instead of blank."""
-    assert _state()["job_beginning_status"] == "None"  # the dump's currentStatus value
+    assert _state()["job_beginning_status"] == "none"  # the dump's "None", lower-cased
 
 
 def test_power_watts_gated_for_dead_sentinel():

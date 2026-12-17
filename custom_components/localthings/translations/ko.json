@@ -1857,7 +1857,10 @@
         "name": "{instance_name} 온도"
       },
       "job_beginning_status": {
-        "name": "작업 시작 상태"
+        "name": "작업 시작 상태",
+        "state": {
+          "none": "없음"
+        }
       },
       "last_air_sensing_level": {
         "name": "마지막 공기질 감지 단계"

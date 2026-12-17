@@ -1857,7 +1857,10 @@
         "name": "{instance_name} : température"
       },
       "job_beginning_status": {
-        "name": "État de démarrage du programme"
+        "name": "État de démarrage du programme",
+        "state": {
+          "none": "Aucun"
+        }
       },
       "last_air_sensing_level": {
         "name": "Dernier niveau d'analyse de l'air"

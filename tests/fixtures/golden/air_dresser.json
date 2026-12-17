@@ -10,7 +10,6 @@
     "diagnosis_status",
     "energy_kwh",
     "finish_time",
-    "job_beginning_status",
     "machine_state",
     "power_switch",
     "progress",
