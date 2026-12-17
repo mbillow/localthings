@@ -641,12 +641,13 @@ def test_registry_reproduces_golden_state_keys_for_cooktop():
     )
 
 
-def test_registry_reproduces_golden_state_keys_for_tp1x_ref_21k_us():
+@pytest.mark.parametrize("name", ["refrigerator_tp1x_ref_21k_us", "refrigerator_tp1x_ref_21k_mx"])
+def test_registry_reproduces_golden_state_keys_for_tp1x_ref_21k(name):
     from tests.conftest import _load_device
 
-    resources = _load_device("refrigerator_tp1x_ref_21k_us")
-    golden = json.loads((GOLDEN / "refrigerator_tp1x_ref_21k_us.json").read_text())
-    state_keys = _new_state_keys("refrigerator_tp1x_ref_21k_us", resources)
+    resources = _load_device(name)
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    state_keys = _new_state_keys(name, resources)
     assert set(state_keys) == set(golden["state_keys"]), (
         f"state_keys mismatch:\n"
         f"  extra:   {sorted(set(state_keys) - set(golden['state_keys']))}\n"
