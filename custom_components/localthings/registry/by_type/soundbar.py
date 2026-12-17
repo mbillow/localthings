@@ -26,6 +26,7 @@ REGISTRY = DeviceRegistry(
             *soundbar.MEDIA_SURFACE_COVERAGE,
             *av.MEDIA_RESOURCES,
             *soundbar.MEDIA_PLAYERS,
+            soundbar.MEDIA_PLAYER_WITHOUT_PLAYBACK,
             soundbar.TONE,
             soundbar.WOOFER,
             soundbar.AUDIO_SYNC,
