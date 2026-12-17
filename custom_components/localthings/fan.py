@@ -71,23 +71,31 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     coordinator: LocalThingsCoordinator = hass.data[DOMAIN][entry.entry_id]
-
-    def _fan(bound: BoundEntity) -> FanEntity:
-        if cast(FanDesc, bound.desc).assumed_state:
-            return LocalThingsAssumedHoodFan(coordinator, bound)
-        if bound.capability is LEGACY_HOOD_POWER:
-            return LocalThingsPairedHoodFan(coordinator, bound)
-        if bound.capability is HOOD_STATUS:
-            return LocalThingsHoodControlFan(coordinator, bound)
-        if bound.href in (AIR_PURIFIER_FAN_HREF, AIR_PURIFIER_WIND_STRENGTH_HREF):
-            return LocalThingsAirPurifierFan(coordinator, bound)
-        if bound.href == HREF_AIRFLOW or bound.capability is AIRFLOW_LEVEL_FAN:
-            return LocalThingsAirflowFan(coordinator, bound)
-        return LocalThingsRangeHoodFan(coordinator, bound)
-
     async_add_bound_entities(
-        entry, coordinator, async_add_entities, lambda b: isinstance(b.desc, FanDesc), _fan
+        entry,
+        coordinator,
+        async_add_entities,
+        lambda b: isinstance(b.desc, FanDesc),
+        lambda bound: fan_entity(coordinator, bound),
     )
+
+
+def fan_entity(coordinator: LocalThingsCoordinator, bound: BoundEntity) -> FanEntity:
+    """The fan entity class for `bound`."""
+    if cast(FanDesc, bound.desc).assumed_state:
+        return LocalThingsAssumedHoodFan(coordinator, bound)
+    if bound.capability is LEGACY_HOOD_POWER:
+        return LocalThingsPairedHoodFan(coordinator, bound)
+    # By href, not identity: the microwave registry binds a copy of
+    # HOOD_STATUS (read_only_when, exclude_when), so `is` never matched there
+    # and the OT80H30's vent fan came up as a range hood fan with no speeds.
+    if bound.capability.href == HOOD_STATUS.href:
+        return LocalThingsHoodControlFan(coordinator, bound)
+    if bound.href in (AIR_PURIFIER_FAN_HREF, AIR_PURIFIER_WIND_STRENGTH_HREF):
+        return LocalThingsAirPurifierFan(coordinator, bound)
+    if bound.href == HREF_AIRFLOW or bound.capability is AIRFLOW_LEVEL_FAN:
+        return LocalThingsAirflowFan(coordinator, bound)
+    return LocalThingsRangeHoodFan(coordinator, bound)
 
 
 class LocalThingsRangeHoodFan(LocalThingsEntity, FanEntity):

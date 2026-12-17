@@ -169,3 +169,21 @@ async def test_a_failed_reconnect_stays_read_only(hass: HomeAssistant, mock_entr
     with patch.object(coordinator, "_connect_session", connect):
         await coordinator._async_probe_write_only({_STATUS: {}})
     assert not coordinator.has_href(_CONTROL)
+
+
+async def test_the_microwaves_hood_fan_is_the_control_fan(hass: HomeAssistant, mock_entry) -> None:
+    # The microwave registry binds a copy of HOOD_STATUS, so the fan class
+    # can't be picked by identity (the OT80H30's fan had no speeds).
+    from custom_components.localthings.fan import LocalThingsHoodControlFan, fan_entity
+    from tests.conftest import _load_device
+
+    resources = _load_device("microwave_me80h2160raa")
+    bound = next(
+        b
+        for b in discover(
+            resources, microwave.REGISTRY.capabilities, microwave.REGISTRY.pattern_capabilities
+        )
+        if b.desc.key == "hood_fan"
+    )
+    coordinator = LocalThingsCoordinator(hass, mock_entry)
+    assert isinstance(fan_entity(coordinator, bound), LocalThingsHoodControlFan)
