@@ -154,12 +154,14 @@ class _FakeCoordinator:
         return self._sent
 
 
-def _entity(cls, key, sent=True):
+def _entity(cls, key, sent=True, hass=None, coordinator=None):
     bound, _materialized, _full = _discover()
     hood_bound = next(b for b in bound if b.desc.key == key)
-    coordinator = _FakeCoordinator(sent)
+    coordinator = coordinator or _FakeCoordinator(sent)
     entity = cls(cast(LocalThingsCoordinator, coordinator), hood_bound)
     entity.async_write_ha_state = lambda: None
+    if hass is not None:
+        entity.hass = hass
     return entity, coordinator
 
 
@@ -183,8 +185,8 @@ async def test_a_failed_light_write_changes_nothing():
     assert light.is_on is None
 
 
-async def test_the_fan_shows_the_last_command():
-    fan, coordinator = _entity(LocalThingsAssumedHoodFan, "paired_hood_fan")
+async def test_the_fan_shows_the_last_command(hass: HomeAssistant):
+    fan, coordinator = _entity(LocalThingsAssumedHoodFan, "paired_hood_fan", hass=hass)
     assert fan.assumed_state
     assert fan.is_on is None and fan.percentage is None
 
@@ -202,8 +204,8 @@ async def test_the_fan_shows_the_last_command():
     assert fan.is_on is False and fan.percentage == 0
 
 
-async def test_turning_the_fan_on_always_sends_power_on():
-    fan, coordinator = _entity(LocalThingsAssumedHoodFan, "paired_hood_fan")
+async def test_turning_the_fan_on_always_sends_power_on(hass: HomeAssistant):
+    fan, coordinator = _entity(LocalThingsAssumedHoodFan, "paired_hood_fan", hass=hass)
 
     await fan.async_turn_on()
     await fan.async_turn_on()
@@ -262,3 +264,27 @@ async def test_a_speed_after_a_failed_power_on_is_not_sent():
 
     assert coordinator.commands == [("power", True)]
     assert fan.is_on is None
+
+
+async def test_the_light_follows_the_fan_starting_and_stopping(hass: HomeAssistant):
+    """On the NK24N9804VB, starting the fan switches the lamp on and stopping
+    it switches the lamp off (#1044)."""
+    fan, coordinator = _entity(LocalThingsAssumedHoodFan, "paired_hood_fan", hass=hass)
+    light, _ = _entity(LocalThingsLight, "paired_hood_light", hass=hass, coordinator=coordinator)
+    light.entity_id = "light.test_hood"
+    await light.async_added_to_hass()
+
+    await fan.async_set_percentage(75)
+    assert light.is_on is True
+
+    # A lamp switched off while the fan runs stays off through a speed change.
+    await light.async_turn_off()
+    await fan.async_set_percentage(100)
+    assert light.is_on is False
+
+    await fan.async_turn_off()
+    assert light.is_on is False
+    await fan.async_turn_on()
+    assert light.is_on is True
+    await fan.async_turn_off()
+    assert light.is_on is False

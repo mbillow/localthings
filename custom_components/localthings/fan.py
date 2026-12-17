@@ -21,6 +21,7 @@ from homeassistant.components.fan import FanEntity, FanEntityFeature
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import STATE_OFF, STATE_ON
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.util.percentage import (
@@ -31,6 +32,7 @@ from homeassistant.util.percentage import (
 from .const import DOMAIN
 from .coordinator import LocalThingsCoordinator
 from .entity import LocalThingsEntity, async_add_bound_entities
+from .light import assumed_light_signal
 from .registry.capabilities.air_purifier import AIRFLOW_LEVEL_FAN, HREF_AIRFLOW
 from .registry.capabilities.air_purifier import HREF_MODE as AIR_PURIFIER_FAN_HREF
 from .registry.capabilities.air_purifier import (
@@ -344,6 +346,7 @@ class LocalThingsAssumedHoodFan(LocalThingsPairedHoodFan, RestoreEntity):
     async def async_turn_off(self, **kwargs) -> None:
         if await self.coordinator.async_send_command(self._bound, ("power", False)):
             self._assume(False, None)
+            self._assume_light(False)
 
     async def async_set_percentage(self, percentage: int) -> None:
         if percentage <= 0:
@@ -358,10 +361,21 @@ class LocalThingsAssumedHoodFan(LocalThingsPairedHoodFan, RestoreEntity):
 
     async def _send_power_on(self) -> bool:
         # Power On starts the fan on Low, as on the TP6X hood.
+        was_on = self._assumed_on is True
         sent = await self.coordinator.async_send_command(self._bound, ("power", True))
         if sent:
             self._assume(True, _PAIRED_HOOD_SPEEDS[0])
+            if not was_on:
+                self._assume_light(True)
         return sent
+
+    def _assume_light(self, on: bool) -> None:
+        # Starting the fan switches the hood's lamp on and stopping it
+        # switches it off (NK24N9804VB, #1044); the light's assumed state
+        # follows. A power On while already running leaves the lamp alone.
+        async_dispatcher_send(
+            self.hass, assumed_light_signal(self.coordinator.device_key, self._bound), on
+        )
 
     def _assume(self, on: bool, speed: str | None) -> None:
         self._assumed_on = on
