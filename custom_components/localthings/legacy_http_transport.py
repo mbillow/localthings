@@ -407,7 +407,9 @@ class LegacyHttpTransport:
         state.usage_read_at = now
         try:
             status, body = self._request("GET", location, timeout=timeout)
-        except (OSError, http.client.HTTPException) as err:
+        except (OSError, http.client.HTTPException, AuthRejected) as err:
+            # A 401 here is not the token failing: the record reads in this
+            # same sweep have just used it, so it only means no reading.
             _LOGGER.debug("%s: %s failed: %s", self._host, location, err)
             return state.usage
         wh = usage_db_cumulative_wh(body) if status == 200 else None

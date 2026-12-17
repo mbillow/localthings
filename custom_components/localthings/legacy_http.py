@@ -384,23 +384,33 @@ def _split_joined(value: Any) -> Any:
 # one row per hour of use (`date` YYYYMMDDHH): on the DW60M9970SS (#1085) the
 # record's own `EnergyKW_396` is that counter's growth over the year the file
 # keeps, divided by ten, and a wash adds about 1.2 kWh.
+#
+# The largest reading, not the newest row: an appliance kept off the internet
+# can have a wrong clock, which would put a stale row last by `date`. For a
+# lifetime counter the two agree whenever the clock is right.
 _SQLITE_MAGIC = b"SQLite format 3\x00"
-_USAGE_QUERY = "SELECT power_usage FROM power_usage_table ORDER BY date DESC LIMIT 1"
+_USAGE_QUERY = "SELECT MAX(power_usage) FROM power_usage_table"
+# The file comes over TLS 1.0 that nothing verifies, so it is untrusted input:
+# bounded (the DW60M9970SS's year of hours is ~50 kB) and opened in SQLite's
+# defensive mode. The text cap leaves room for base64 and its line breaks.
+_USAGE_LOG_MAX_BYTES = 1 << 20
+_USAGE_LOG_MAX_TEXT = 2 * _USAGE_LOG_MAX_BYTES
 
 
 def usage_db_cumulative_wh(payload: object) -> int | None:
-    """The newest lifetime energy reading in an 8888 usage log, in Wh, or
-    None for anything that isn't one: no entity beats a wrong number."""
-    if not isinstance(payload, str | bytes):
+    """The lifetime energy reading in an 8888 usage log, in Wh, or None for
+    anything that isn't one: no entity beats a wrong number."""
+    if not isinstance(payload, str | bytes) or len(payload) > _USAGE_LOG_MAX_TEXT:
         return None
     try:
         raw = base64.b64decode(payload)
     except (binascii.Error, ValueError):
         return None
-    if not raw.startswith(_SQLITE_MAGIC):
+    if len(raw) > _USAGE_LOG_MAX_BYTES or not raw.startswith(_SQLITE_MAGIC):
         return None
     db = sqlite3.connect(":memory:")
     try:
+        db.setconfig(sqlite3.SQLITE_DBCONFIG_DEFENSIVE, True)
         db.deserialize(raw)
         row = db.execute(_USAGE_QUERY).fetchone()
     except sqlite3.Error:

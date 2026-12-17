@@ -12,7 +12,7 @@ import sqlite3
 
 import pytest
 
-from custom_components.localthings import legacy_http_transport
+from custom_components.localthings import legacy_http, legacy_http_transport
 from custom_components.localthings.legacy_http import usage_db_cumulative_wh
 from custom_components.localthings.legacy_http_transport import LegacyHttpTransport
 from custom_components.localthings.registry.adapter import flatten
@@ -51,9 +51,59 @@ LOG = _usage_log([(2026121613, 20431), (2026121614, 20444), (2026121522, 20420)]
 
 
 class TestDecoder:
-    def test_the_newest_hour_is_the_reading(self):
-        """By `date`, not file order: 2044.4 kWh, the newest of the three."""
+    def test_the_largest_reading_is_the_reading(self):
+        """2044.4 kWh, whatever order the file keeps the rows in."""
         assert usage_db_cumulative_wh(LOG) == 2_044_400
+
+    def test_a_wrong_clock_does_not_pick_a_stale_row(self):
+        """An appliance kept off the internet can date a row years ahead; the
+        lifetime counter, not the date, says which reading is current."""
+        log = _usage_log([(2026121614, 20444), (2030010100, 20300)])
+
+        assert usage_db_cumulative_wh(log) == 2_044_400
+
+    def test_the_log_is_opened_in_defensive_mode_before_it_is_loaded(self, monkeypatch):
+        """The file comes over TLS nothing verifies: SQLite's own guidance for
+        an untrusted database is defensive mode, set before the bytes load."""
+        calls: list[str] = []
+
+        class Spy(sqlite3.Connection):
+            def setconfig(self, op, enable=True, /):
+                if op == sqlite3.SQLITE_DBCONFIG_DEFENSIVE and enable:
+                    calls.append("defensive")
+                return super().setconfig(op, enable)
+
+            def deserialize(self, data, /, *, name="main"):
+                calls.append("deserialize")
+                return super().deserialize(data, name=name)
+
+        connect = sqlite3.connect
+        monkeypatch.setattr(
+            legacy_http.sqlite3, "connect", lambda *a, **kw: connect(*a, factory=Spy, **kw)
+        )
+
+        assert usage_db_cumulative_wh(LOG) == 2_044_400
+        assert calls == ["defensive", "deserialize"]
+
+    def test_a_log_over_the_cap_is_no_reading(self):
+        """~50 kB is a year of hours; a megabyte is not a usage log."""
+        db = sqlite3.connect(":memory:")
+        db.execute(
+            "CREATE TABLE power_usage_table (date NUMERIC(12) PRIMARY KEY,"
+            " power_usage NUMERIC(14), running_time NUMERIC(14))"
+        )
+        db.execute("INSERT INTO power_usage_table VALUES (2026121614, 20444, 0)")
+        db.execute("CREATE TABLE padding (x BLOB)")
+        db.execute("INSERT INTO padding VALUES (zeroblob(1100000))")
+        db.commit()
+        raw = db.serialize()
+        db.close()
+        assert len(raw) > legacy_http._USAGE_LOG_MAX_BYTES
+
+        assert usage_db_cumulative_wh(base64.b64encode(raw).decode()) is None
+
+    def test_text_over_the_cap_is_refused_before_decoding(self):
+        assert usage_db_cumulative_wh("A" * (legacy_http._USAGE_LOG_MAX_TEXT + 4)) is None
 
     @pytest.mark.parametrize(
         "payload",
@@ -153,6 +203,20 @@ class TestTheSweep:
         _sweep(dishwasher)
 
         _FakeConnection.routes["/files/usage.db"] = (500, None)
+        clock[0] += 600
+        resources = _sweep(dishwasher)
+
+        assert _usage_reads() == 2
+        assert resources[ENERGY] == {"x.com.samsung.da.cumulativePower": 2_044_400}
+
+    def test_a_401_on_the_log_is_no_reading_not_reauth(self, dishwasher, monkeypatch):
+        """The record reads in the same sweep have just used the token, so a
+        401 on the log alone must not send the entry into reauthentication."""
+        clock = [1000.0]
+        monkeypatch.setattr(legacy_http_transport.time, "monotonic", lambda: clock[0])
+        _sweep(dishwasher)
+
+        _FakeConnection.routes["/files/usage.db"] = (401, None)
         clock[0] += 600
         resources = _sweep(dishwasher)
 
