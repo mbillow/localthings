@@ -229,6 +229,22 @@ def test_a_backwards_counter_is_refused():
     assert usagedb.records(_rep(_synthetic([(100, 0), (90, 0)]))) is None
 
 
+def test_a_one_tenth_dip_is_held_at_the_previous_value():
+    """A DV5000T dryer's 298-record file dips once, 1731 -> 1730, and was
+    otherwise readable. Held flat, so a total_increasing sensor never sees a
+    reset."""
+    parsed = usagedb.records(_rep(_synthetic([(1724, 0), (1731, 0), (1730, 0), (1741, 0)])))
+    assert parsed is not None
+    assert [r[1] for r in parsed] == [1724, 1731, 1731, 1741]
+    assert usagedb.cumulative_energy_kwh(
+        _rep(_synthetic([(1724, 0), (1731, 0), (1730, 0), (1741, 0)]))
+    ) == pytest.approx(174.1)
+
+
+def test_a_dip_larger_than_one_tenth_is_refused():
+    assert usagedb.records(_rep(_synthetic([(1731, 0), (1729, 0), (1741, 0)]))) is None
+
+
 def test_records_out_of_time_order_are_refused():
     blob = struct.pack("<III", 1_780_086_400, 10, 0) + struct.pack("<III", 1_780_000_000, 20, 0)
     assert usagedb.records(_rep(blob)) is None
