@@ -1206,7 +1206,14 @@
           "dc": "Brzo pranje 15'",
           "e3": "Svakodnevno pranje",
           "e4": "Antialergijski program",
-          "e7": "Brzo pranje+Sušenje"
+          "e7": "Brzo pranje+Sušenje",
+          "be": "Pamuk",
+          "bf": "Vuna",
+          "c2": "Nega beba",
+          "e5": "Peškiri",
+          "c3": "Odeća za spoljne aktivnosti",
+          "c1": "Power Bubble",
+          "3c": "Ušteda energije"
         }
       },
       "washer_cycle_table_02": {

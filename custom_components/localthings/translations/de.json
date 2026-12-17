@@ -1158,7 +1158,14 @@
           "dc": "Schnelle Wäsche 15'",
           "e3": "Tägliche Wäsche",
           "e4": "Anti-Allergie",
-          "e7": "Schnell Waschen + Trocknen"
+          "e7": "Schnell Waschen + Trocknen",
+          "be": "Baumwolle",
+          "bf": "Wolle",
+          "c2": "Babypflege",
+          "e5": "Handtücher",
+          "c3": "Outdoor",
+          "c1": "Power Bubble",
+          "3c": "Energiesparen"
         }
       },
       "washer_cycle_table_02": {

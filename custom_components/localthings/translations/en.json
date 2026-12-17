@@ -1206,7 +1206,14 @@
           "dc": "15' Quick Wash",
           "e3": "Daily Wash",
           "e4": "Anti Allergen",
-          "e7": "Speed Wash+Dry"
+          "e7": "Speed Wash+Dry",
+          "be": "Cotton",
+          "bf": "Wool",
+          "c2": "Baby Care",
+          "e5": "Towels",
+          "c3": "Outdoor",
+          "c1": "Power Bubble",
+          "3c": "Energy Saving"
         }
       },
       "washer_cycle_table_02": {

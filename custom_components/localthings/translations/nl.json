@@ -1195,7 +1195,14 @@
           "dc": "15' Snelle was",
           "e3": "Dagelijkse was",
           "e4": "Anti-allergie",
-          "e7": "Snel wassen+drogen"
+          "e7": "Snel wassen+drogen",
+          "be": "Katoen",
+          "bf": "Wol",
+          "c2": "Babykleding",
+          "e5": "Handdoeken",
+          "c3": "Outdoor",
+          "c1": "Power Bubble",
+          "3c": "Energiebesparing"
         }
       },
       "washer_cycle_table_02": {

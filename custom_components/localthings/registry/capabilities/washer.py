@@ -87,7 +87,7 @@ from .operational import OPERATIONAL_STATE, _remaining_seconds, _state_is_active
 # overlapping hex values. A WD80N645OOW/EU washer-dryer's owner read six more
 # out of the app (issue #736), and a WW10M86INOA/EN's owner named BD (#798).
 # A WW9000HE's owner named its 22 codes from the panel (#635); none overlap
-# the codes above.
+# the codes above. A WF13N7510KW/NZ's owner named seven more (#1059).
 # ---------------------------------------------------------------------------
 
 # /washer/vs/0 -- wash temperature, spin speed, rinse cycle count, soil level.

@@ -1195,7 +1195,14 @@
           "dc": "Szybkie pranie 15'",
           "e3": "Pranie codzienne",
           "e4": "Antyalergiczny",
-          "e7": "Szybkie pranie + suszenie"
+          "e7": "Szybkie pranie + suszenie",
+          "be": "Bawełna",
+          "bf": "Wełna",
+          "c2": "Dziecięce",
+          "e5": "Ręczniki",
+          "c3": "Odzież wierzchnia",
+          "c1": "Power Bubble",
+          "3c": "Oszczędzanie energii"
         }
       },
       "washer_cycle_table_02": {

@@ -1195,7 +1195,14 @@
           "dc": "Rapide 15'",
           "e3": "Lavage quotidien",
           "e4": "Anti-allergènes",
-          "e7": "Lavage + séchage rapide"
+          "e7": "Lavage + séchage rapide",
+          "be": "Coton",
+          "bf": "Laine",
+          "c2": "Spécial bébé",
+          "e5": "Serviettes",
+          "c3": "Vêtements d'extérieur",
+          "c1": "Power Bubble",
+          "3c": "Économie d'énergie"
         }
       },
       "washer_cycle_table_02": {

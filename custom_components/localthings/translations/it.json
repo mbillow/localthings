@@ -1195,7 +1195,14 @@
           "dc": "Rapido 15'",
           "e3": "Lavaggio quotidiano",
           "e4": "Anti-allergia",
-          "e7": "Lavaggio+Asciugatura rapido"
+          "e7": "Lavaggio+Asciugatura rapido",
+          "be": "Cotone",
+          "bf": "Lana",
+          "c2": "Bambini",
+          "e5": "Asciugamani",
+          "c3": "Capi outdoor",
+          "c1": "Power Bubble",
+          "3c": "Risparmio energetico"
         }
       },
       "washer_cycle_table_02": {

@@ -1705,7 +1705,14 @@
           "dc": "Lavado rápido 15'",
           "e3": "Lavado diario",
           "e4": "Antialérgico",
-          "e7": "Lavado + Secado rápido"
+          "e7": "Lavado + Secado rápido",
+          "be": "Algodón",
+          "bf": "Lana",
+          "c2": "Cuidado del bebé",
+          "e5": "Toallas",
+          "c3": "Impermeable",
+          "c1": "Power Bubble",
+          "3c": "Ahorro de energía"
         }
       },
       "washer_cycle_table_02": {

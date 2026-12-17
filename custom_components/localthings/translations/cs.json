@@ -1195,7 +1195,14 @@
           "dc": "15min rychlé praní",
           "e3": "Denní praní",
           "e4": "Antialergenní",
-          "e7": "Rychlé praní+sušení"
+          "e7": "Rychlé praní+sušení",
+          "be": "Bavlna",
+          "bf": "Vlna",
+          "c2": "Dětské potřeby",
+          "e5": "Ručníky",
+          "c3": "Outdoor",
+          "c1": "Power Bubble",
+          "3c": "Úspora energie"
         }
       },
       "washer_cycle_table_02": {
