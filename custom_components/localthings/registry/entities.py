@@ -190,6 +190,9 @@ class SwitchDesc(SamsungEntityDescription):
 class LightDesc(SamsungEntityDescription):
     supports_brightness: bool = False
     write_fn: WriteFn = None
+    # The device never reports this light's state: show the last command as
+    # Home Assistant's assumed state instead of a reading.
+    assumed_state: bool = False
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -259,6 +262,8 @@ class FanDesc(SamsungEntityDescription):
     # Composite fan entity: reads power from /power/0 and speed/support data
     # from its bound href. Payloads are (kind, value), like ClimateDesc.
     write_fn: WriteFn = None
+    # Same as LightDesc.assumed_state.
+    assumed_state: bool = False
 
 
 @dataclass(frozen=True, kw_only=True)
