@@ -2608,6 +2608,18 @@ def test_registry_reproduces_golden_state_keys_for_monitor_ls27c902p():
     assert set(state_keys) == set(golden["state_keys"])
 
 
+def test_registry_reproduces_golden_state_keys_for_projector_sp_lsp9tfax():
+    """The Premiere (#1054): a projector on the TV's /sec/tv/* tree."""
+    from tests.conftest import _load_device
+
+    name = "projector_sp_lsp9tfax"
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    state_keys = _new_state_keys(
+        name, _load_device(name), device_types=("oic.wk.d", "x.com.st.d.projector")
+    )
+    assert set(state_keys) == set(golden["state_keys"])
+
+
 def test_flexdry_upper_section_binds_its_connection_flag():
     """#906: the upper section's /connected/vs/0 left the coverage repair open."""
     from custom_components.localthings.registry.adapter import flatten
