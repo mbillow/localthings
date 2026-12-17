@@ -51,6 +51,12 @@ CONF_USE_MFL = "use_max_fragment_length"
 # its href list among several (registry/mfl.py).
 CONF_MFL_HREFS = "mfl_hrefs"
 
+# Set at setup only when a PSK appliance answered from an ephemeral source port
+# after the fixed one (transport.local_source_port) timed out, as the Family
+# Hub does (#679). Such an entry skips the fixed port; nothing is guessed at
+# runtime, so an appliance that is merely off never latches it.
+CONF_EPHEMERAL_SOURCE_PORT = "ephemeral_source_port"
+
 # The legacy 8888 bridge needs one credential the CoAP path does not: a
 # device token, which only the appliance can issue (see
 # legacy_http_token.py). Stored on the entry beside the leaf.

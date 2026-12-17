@@ -56,6 +56,7 @@ from .const import (
     CONF_DEVICE_TYPE,
     CONF_DISABLED_SUBDEVICES,
     CONF_DTLS_ENGINE,
+    CONF_EPHEMERAL_SOURCE_PORT,
     CONF_FINISH_TIME_HYSTERESIS_MINUTES,
     CONF_HOST,
     CONF_LEAF_CERT_PEM,
@@ -788,6 +789,29 @@ def _read_mfl_per_href(transport, identity) -> dict[str, dict]:
     )
 
 
+def _answers_links(transport) -> bool:
+    """Whether /device/0 lists its links when asked for them alone.
+
+    The caller's own query makes DtlsTransport.read send one GET under it,
+    with no batch follow-up. A list or a map of links counts; anything else,
+    a 4.04 included, does not.
+    """
+    try:
+        code, body = transport.read(
+            ["device", "0"], timeout=PROBE_GET_TIMEOUT_S, query=("if=oic.if.ll",)
+        )
+    except TimeoutError:
+        return False
+    if code != 0x45:
+        return False
+    links = body.get("links") if isinstance(body, dict) else body
+    return (
+        isinstance(links, list)
+        and bool(links)
+        and all(isinstance(link, dict) and "href" in link and "rep" not in link for link in links)
+    )
+
+
 def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
     """Resolve this device's identity over an already-connected session.
 
@@ -819,6 +843,7 @@ def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
     identity = read_identity(transport, None)
 
     mfl_per_href = False
+    links_without_batch = False
     if mfl:
         # Small blocks first: the library asks for them under a fragment
         # length, and the batch is the only list of every href a board has.
@@ -836,8 +861,20 @@ def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
             # which read_all's single session and AV handling don't suit.
             mfl_per_href = code == 0x84
     else:
-        code, body = transport.read(["device", "0"], timeout=PROBE_GET_TIMEOUT_S)
-    per_href = code == 0x84
+        # The Family Hub (25K_REF_LCD_FHUB10.0) lists its links and then never
+        # answers the batch query, which DtlsTransport.read reports as a timeout.
+        # Only that answer, still silent on one retry, makes the entry per-href:
+        # a timeout from a normal batch board, or any other error, propagates.
+        try:
+            code, body = transport.read(["device", "0"], timeout=PROBE_GET_TIMEOUT_S)
+        except TimeoutError:
+            if not _answers_links(transport):
+                raise
+            try:
+                code, body = transport.read(["device", "0"], timeout=PROBE_GET_TIMEOUT_S)
+            except TimeoutError:
+                code, body, links_without_batch = 0x45, None, True
+    per_href = code == 0x84 or links_without_batch
     if mfl_per_href:
         resources = _read_mfl_per_href(transport, identity)
         usable = bool(resources)
@@ -868,9 +905,12 @@ def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
             raise UnexpectedResponse(
                 f"{host}:{port} answered no resource read one at a time under the fragment length"
             )
-        raise UnexpectedResponse(
-            f"{host}:{port} answered /device/0 with {code >> 5}.{code & 0x1F:02d} ({code:#04x})"
+        answer = (
+            "links but no batch"
+            if links_without_batch
+            else f"{code >> 5}.{code & 0x1F:02d} ({code:#04x})"
         )
+        raise UnexpectedResponse(f"{host}:{port} answered /device/0 with {answer}")
 
     info = resources.get("/information/vs/0", {})
     registry = resolve_registry(resources, device_types=identity.device_types)
@@ -1204,10 +1244,28 @@ def _probe_psk(host: str, identity: str, key: str, local_port: int | None = None
     (#435).
     """
     scan = probing.look(host)
-    info = _handshake_and_read(host, scan, None, None, local_port, psk=psk_provider(identity, key))
+    auth = psk_provider(identity, key)
+    # None when no fixed port was attempted (same-host reconfigure), False when
+    # the fixed port succeeded, True when it timed out and ephemeral succeeded.
+    ephemeral_source_port: bool | None = None if local_port is None else False
+    try:
+        info = _handshake_and_read(host, scan, None, None, local_port, psk=auth)
+    except HandshakeTimeout:
+        if local_port is None:
+            raise
+        # Some PSK boards (25K_REF_LCD_FHUB10.0) drop handshakes from the
+        # fixed source port; fall back to an ephemeral port only after it
+        # times out and store it on the entry so runtime skips it (#679).
+        _LOGGER.debug(
+            "PSK handshake to %s timed out from fixed port %d; retrying with an ephemeral port",
+            host,
+            local_port,
+        )
+        info = _handshake_and_read(host, scan, None, None, None, psk=auth)
+        ephemeral_source_port = True
     if info["ocf_device_id"] is None:
         raise IdentityUnproven(f"{host} authenticated but reported no usable /oic/d di")
-    return info
+    return {**info, "ephemeral_source_port": ephemeral_source_port}
 
 
 class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -1306,6 +1364,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 CONF_DEVICE_TYPE: info["device_type_name"],
                 **({CONF_READ_MODE: info["read_mode"]} if info.get("read_mode") else {}),
                 **_mfl_fields(info),
+                **({CONF_EPHEMERAL_SOURCE_PORT: True} if info.get("ephemeral_source_port") else {}),
                 **(
                     {
                         CONF_TRANSPORT: TRANSPORT_LEGACY_HTTP,
@@ -2109,22 +2168,35 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                             ),
                             **({CONF_MAC: info["mac"]} if info["mac"] is not None else {}),
                             # A new address can be a different board, so
-                            # the probe's read mode replaces the stored one.
+                            # the probe's read mode and source-port mode replace
+                            # the stored ones (preserved if untested).
                             **(
                                 {CONF_READ_MODE: info["read_mode"]} if info.get("read_mode") else {}
                             ),
                             # Unticking the box goes back to a plain
                             # handshake, unless that times out again.
                             **_mfl_fields(info),
+                            **(
+                                {CONF_EPHEMERAL_SOURCE_PORT: True}
+                                if info.get("ephemeral_source_port") is True
+                                else {}
+                            ),
                         },
-                        drop=tuple(
-                            key
-                            for key, present in (
-                                (CONF_READ_MODE, info.get("read_mode")),
-                                (CONF_DTLS_ENGINE, info.get("dtls_engine")),
-                                (CONF_MFL_HREFS, info.get("mfl_hrefs")),
-                            )
-                            if not present
+                        drop=(
+                            *(
+                                key
+                                for key, present in (
+                                    (CONF_READ_MODE, info.get("read_mode")),
+                                    (CONF_DTLS_ENGINE, info.get("dtls_engine")),
+                                    (CONF_MFL_HREFS, info.get("mfl_hrefs")),
+                                )
+                                if not present
+                            ),
+                            *(
+                                (CONF_EPHEMERAL_SOURCE_PORT,)
+                                if info.get("ephemeral_source_port") is False
+                                else ()
+                            ),
                         ),
                     )
 
