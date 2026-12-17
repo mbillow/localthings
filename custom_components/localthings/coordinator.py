@@ -612,6 +612,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     # Keep enough time for a real blockwise Collection response, then use
     # short timeouts for the small Property resources, all under one budget.
     _SUBDEVICE_ENUMERATION_BUDGET_S: float = 15.0
+    # A MIM-H04EN with ten units listed needed ~45 s to answer every seed
+    # (issue #1060), so the budget grows with the units the bridge lists.
+    _SUBDEVICE_ENUMERATION_PER_UNIT_S: float = 4.5
+    _SUBDEVICE_ENUMERATION_MAX_BUDGET_S: float = 90.0
     _SUBDEVICE_COLLECTION_TIMEOUT_S: float = 10.0
     _SUBDEVICE_PROPERTY_TIMEOUT_S: float = 1.0
 
@@ -2498,6 +2502,22 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             ranked.append((rank, order, href))
         return tuple(href for _, _, href in sorted(ranked))
 
+    @classmethod
+    def _subdevice_enumeration_budget(cls, resources: dict[str, dict]) -> float:
+        """The enumeration deadline, scaled by how many units
+        /subdevices/vs/0 lists (its id list, else its items)."""
+        rep = resources.get("/subdevices/vs/0") or {}
+        ids = rep.get("x.com.samsung.da.subdeviceIdList")
+        items = rep.get("x.com.samsung.da.items")
+        listed = ids if isinstance(ids, list) else items if isinstance(items, list) else []
+        return min(
+            cls._SUBDEVICE_ENUMERATION_MAX_BUDGET_S,
+            max(
+                cls._SUBDEVICE_ENUMERATION_BUDGET_S,
+                cls._SUBDEVICE_ENUMERATION_PER_UNIT_S * len(listed),
+            ),
+        )
+
     def _enumerate_subdevices_blocking(self, resources: dict[str, dict]) -> dict[str, dict]:
         """One-time (first discovery only) probe for sibling indoor
         subdevices on this connection (issue #177) -- see
@@ -2524,7 +2544,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             oic_res,
             probe_log=lambda href, found: probes.__setitem__(href, found),
             preferred_hrefs=self._subdevice_probe_priority(resources),
-            time_budget=self._SUBDEVICE_ENUMERATION_BUDGET_S,
+            time_budget=self._subdevice_enumeration_budget(resources),
             collection_timeout=self._SUBDEVICE_COLLECTION_TIMEOUT_S,
             property_timeout=self._SUBDEVICE_PROPERTY_TIMEOUT_S,
         )
