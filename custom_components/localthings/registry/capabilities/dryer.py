@@ -174,6 +174,9 @@ DRYER_SETTINGS = Capability(
 # Damp Alert maps to MixedLoadBell; its Enable/Disable vocabulary requires a
 # dedicated writer. The per-course bitmap is not confirmed enough to safely
 # reject a write, so this control stays ungated.
+_ENABLE_DISABLE = frozenset({"Enable", "Disable"})
+
+
 def _enable_option_write(prefix):
     def write(p, rep, href=None):
         if p == "On":
@@ -197,7 +200,11 @@ def _enable_option_switch(key: str, icon: str, prefix: str) -> SwitchDesc:
         icon=icon,
         entity_category="config",
         exists_fn=bool_option_exists(prefix),
-        rep_fn=lambda rep: option_value(rep.get("x.com.samsung.da.options"), prefix) == "Enable",
+        # Read only Enable/Disable: a TP2X_WM_COM_19K dryer also reports the
+        # damp alert's status as MixedLoadBell_Nothing.
+        rep_fn=lambda rep: (
+            option_value(rep.get("x.com.samsung.da.options"), prefix, _ENABLE_DISABLE) == "Enable"
+        ),
         write_fn=_enable_option_write(prefix),
     )
 
