@@ -689,7 +689,19 @@
           "b0": "Doplnky",
           "92": "Prevetranie",
           "b4": "Starostlivosť o outdoorové oblečenie",
-          "95": "Časové sušenie"
+          "95": "Časové sušenie",
+          "f1": "Bavlna",
+          "2c": "Syntetika",
+          "23": "Jemná bielizeň",
+          "ce": "Posteľná bielizeň",
+          "56": "Uteráky",
+          "24": "Časové sušenie",
+          "25": "Rýchle sušenie",
+          "ec": "Košele",
+          "0b": "Osvieženie vzduchom",
+          "0d": "Starostlivosť o posteľnú bielizeň vzduchom",
+          "0c": "Hygiena vzduchom",
+          "87": "Sušenie na rošte"
         }
       },
       "dryer_cycle_table_03": {

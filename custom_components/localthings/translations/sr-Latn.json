@@ -689,7 +689,19 @@
           "b0": "Dodaci",
           "92": "Osvežavanje vazduhom",
           "b4": "Odeća za spoljne aktivnosti",
-          "95": "Vremensko sušenje"
+          "95": "Vremensko sušenje",
+          "f1": "Pamuk",
+          "2c": "Sintetika",
+          "23": "Osetljivo",
+          "ce": "Posteljina",
+          "56": "Peškiri",
+          "24": "Vremensko sušenje",
+          "25": "Brzo sušenje",
+          "ec": "Košulje",
+          "0b": "Osvežavanje vazduhom",
+          "0d": "Nega posteljine vazduhom",
+          "0c": "Higijena vazduhom",
+          "87": "Sušenje na rešetki"
         }
       },
       "dryer_cycle_table_03": {

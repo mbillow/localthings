@@ -1199,7 +1199,19 @@
           "b0": "Accesorios",
           "92": "Aireación",
           "b4": "Cuidado para exterior",
-          "95": "Secado por tiempo"
+          "95": "Secado por tiempo",
+          "f1": "Algodón",
+          "2c": "Sintéticos",
+          "23": "Delicados",
+          "ce": "Ropa de cama",
+          "56": "Toallas",
+          "24": "Secado por tiempo",
+          "25": "Secado rápido",
+          "ec": "Camisas",
+          "0b": "Renovación con aire",
+          "0d": "Cuidado de ropa de cama con aire",
+          "0c": "Higienización con aire",
+          "87": "Secado en rejilla"
         }
       },
       "dryer_cycle_table_03": {

@@ -689,7 +689,19 @@
           "b0": "Accessori",
           "92": "Arieggiatura",
           "b4": "Cura outdoor",
-          "95": "Asciugatura a tempo"
+          "95": "Asciugatura a tempo",
+          "f1": "Cotone",
+          "2c": "Sintetici",
+          "23": "Delicati",
+          "ce": "Biancheria da letto",
+          "56": "Asciugamani",
+          "24": "Asciugatura a tempo",
+          "25": "Asciugatura rapida",
+          "ec": "Camicie",
+          "0b": "Rinfresco ad aria",
+          "0d": "Cura biancheria da letto ad aria",
+          "0c": "Igienizzazione ad aria",
+          "87": "Asciugatura su griglia"
         }
       },
       "dryer_cycle_table_03": {

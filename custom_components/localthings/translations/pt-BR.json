@@ -689,7 +689,19 @@
           "b0": "Acessórios",
           "92": "Air Wash",
           "b4": "Roupas de atividades ao ar livre",
-          "95": "Secagem por tempo"
+          "95": "Secagem por tempo",
+          "f1": "Algodão",
+          "2c": "Sintéticos",
+          "23": "Delicados",
+          "ce": "Roupas de cama",
+          "56": "Toalhas",
+          "24": "Secagem por tempo",
+          "25": "Secagem rápida",
+          "ec": "Camisas",
+          "0b": "Renovação com ar",
+          "0d": "Cuidado de roupas de cama com ar",
+          "0c": "Higienização com ar",
+          "87": "Secagem em rack"
         }
       },
       "dryer_cycle_table_03": {

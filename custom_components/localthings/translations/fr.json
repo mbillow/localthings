@@ -689,7 +689,19 @@
           "b0": "Accessoires",
           "92": "Lavage à l'air",
           "b4": "Vêtements d'extérieur",
-          "95": "Séchage minuté"
+          "95": "Séchage minuté",
+          "f1": "Coton",
+          "2c": "Synthétiques",
+          "23": "Délicat",
+          "ce": "Draps",
+          "56": "Serviettes",
+          "24": "Séchage minuté",
+          "25": "Séchage rapide",
+          "ec": "Chemises",
+          "0b": "Rafraîchissement à l'air",
+          "0d": "Soin de la literie à l'air",
+          "0c": "Assainissement à l'air",
+          "87": "Séchage sur grille"
         }
       },
       "dryer_cycle_table_03": {

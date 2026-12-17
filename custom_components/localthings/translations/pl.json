@@ -689,7 +689,19 @@
           "b0": "Akcesoria",
           "92": "Air Wash",
           "b4": "Odzież outdoorowa",
-          "95": "Suszenie czasowe"
+          "95": "Suszenie czasowe",
+          "f1": "Bawełna",
+          "2c": "Syntetyki",
+          "23": "Delikatne",
+          "ce": "Pościel",
+          "56": "Ręczniki",
+          "24": "Suszenie czasowe",
+          "25": "Szybkie suszenie",
+          "ec": "Koszule",
+          "0b": "Odświeżanie powietrzem",
+          "0d": "Pielęgnacja pościeli powietrzem",
+          "0c": "Higiena powietrzem",
+          "87": "Suszenie na półce"
         }
       },
       "dryer_cycle_table_03": {

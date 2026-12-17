@@ -689,7 +689,19 @@
           "b0": "Accessory",
           "92": "Air Wash",
           "b4": "Outdoor Care",
-          "95": "Time Dry"
+          "95": "Time Dry",
+          "f1": "Cotton",
+          "2c": "Synthetics",
+          "23": "Delicates",
+          "ce": "Bedding",
+          "56": "Towels",
+          "24": "Time Dry",
+          "25": "Quick Dry",
+          "ec": "Shirts",
+          "0b": "Air Refresh",
+          "0d": "Air Bedding Care",
+          "0c": "Air Sanitize",
+          "87": "Rack Dry"
         }
       },
       "dryer_cycle_table_03": {

@@ -689,7 +689,19 @@
           "b0": "Accessoires",
           "92": "Frischluft",
           "b4": "Outdoor-Pflege",
-          "95": "Zeittrocknen"
+          "95": "Zeittrocknen",
+          "f1": "Baumwolle",
+          "2c": "Synthetik",
+          "23": "Feinwäsche",
+          "ce": "Bettwäsche",
+          "56": "Handtücher",
+          "24": "Zeittrocknen",
+          "25": "Schnelltrocknen",
+          "ec": "Hemden",
+          "0b": "Luftauffrischung",
+          "0d": "Bettwäschepflege mit Luft",
+          "0c": "Hygiene mit Luft",
+          "87": "Trocknen im Trockengestell"
         }
       },
       "dryer_cycle_table_03": {

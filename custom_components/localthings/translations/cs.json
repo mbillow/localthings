@@ -689,7 +689,19 @@
           "b0": "Doplňky",
           "92": "Provětrání",
           "b4": "Outdoor péče",
-          "95": "Časové sušení"
+          "95": "Časové sušení",
+          "f1": "Bavlna",
+          "2c": "Syntetika",
+          "23": "Jemné prádlo",
+          "ce": "Ložní prádlo",
+          "56": "Ručníky",
+          "24": "Časové sušení",
+          "25": "Rychlé sušení",
+          "ec": "Košile",
+          "0b": "Osvěžení vzduchem",
+          "0d": "Péče o lůžkoviny vzduchem",
+          "0c": "Hygiena vzduchem",
+          "87": "Sušení na roštu"
         }
       },
       "dryer_cycle_table_03": {
