@@ -128,15 +128,9 @@ About half of Samsung's appliances report their Wi-Fi MAC address. For those, Ho
 
 ### Older appliances on TCP 8888
 
-Some appliances from about 2018 to 2022 have a different local interface, HTTPS on TCP port 8888. So far this covers WW6500 and WW9000HE washers, TP6X air conditioners, a Samsung FlexDry dryer, an NV51K777OS Flex Duo wall oven, an NQ70M6650DS microwave/oven combo, NZ36K7570R and NZ30K7570RS cooktops, an RF28K9380SR refrigerator, and a DW60M9970SS dishwasher. Setup detects the interface from the IP address and then asks for a **device token**. Leave the field empty and the appliance issues a token, sending it back to Home Assistant on port 8889. For that to work, switch Remote Control on at the appliance with the door closed, and make sure the appliance can reach Home Assistant on port 8889. If the appliance later rejects its token, Home Assistant asks for a new one.
+Some appliances from about 2018 to 2022 have a different local interface, HTTPS on TCP port 8888. So far this covers WW6500 and WW9000HE washers, TP6X air conditioners, a Samsung FlexDry dryer, an NV51K777OS Flex Duo wall oven, an NQ70M6650DS microwave/oven combo, NZ36K7570R and NZ30K7570RS cooktops, an RF28K9380SR refrigerator, and a DW60M9970SS dishwasher. Setup detects the interface from the IP address and then asks for a **device token**. Leave the field empty and submit to request a token. Make sure the appliance can reach Home Assistant on port 8889. While Home Assistant waits, switch on Remote Control, Smart Control or Smart Connect, whichever your model has, as its manual describes.
 
-On the RF28K9380SR refrigerator, when setup asks for the token, hold **Lighting / Control Lock** for about 5 seconds, until "on" shows in the freezer temperature display. It refuses the automatic certificate, so setup then asks for an AC14K_M CA certificate and key, and it needs both to finish.
-
-For the tested NZ36K7570R and NZ30K7570RS cooktops, NV51K777OS oven and NQ70M6650DS combo, **if Smart Connect is already on, no token will be returned**. Turn it off, request a token in LocalThings, then turn it on.
-
-The WW9000HE washer, and a sibling washer reporting `LCD_Washer_14K`, **won't return a token while they can reach Samsung's servers**. Block the washer's internet access at your router while keeping it on your local network, then turn Smart Control off and on at the washer and request the token.
-
-The DW60M9970SS dishwasher behaves the same way: it returned a token only with its internet access blocked and after Smart Control was turned off and on while setup was waiting. It also refuses the automatic certificate, so setup then asks for the AC14K_M CA certificate and key.
+See [Device token setup for TCP 8888 appliances](docs/legacy-8888-token.md) for model-specific steps reported by owners. If the appliance later rejects its token, Home Assistant asks for a new one.
 
 On these appliances, a chosen cycle, temperature, rinse count or spin speed takes effect only when the cycle starts. The selects hold your choice, and the **Start** button sends it. If you turn the dial on the appliance, the dial's setting replaces the held choice.
 

@@ -2995,14 +2995,14 @@
       },
       "legacy_token": {
         "title": "Token urządzenia",
-        "description": "To urządzenie ({host}) korzysta ze starszego lokalnego API Samsunga, które oprócz certyfikatu wymaga tokenu urządzenia.\n\nPozostaw to pole puste i zatwierdź, aby urządzenie samo wystawiło token: zostanie o niego poproszone i odeśle go do Home Assistant na porcie 8889. Najpierw włącz w urządzeniu Zdalne sterowanie (Smart Control) przy zamkniętych drzwiach — w przeciwnym razie w ciągu kilku minut zniknie z sieci Wi-Fi i nie odpowie. Może to potrwać do półtorej minuty.\n\nJeśli urządzenie nie może połączyć się z Home Assistant na porcie 8889, uzyskaj token w inny sposób i wklej go tutaj.",
+        "description": "To urządzenie ({host}) korzysta ze starszego lokalnego API Samsunga, które oprócz certyfikatu wymaga tokenu urządzenia.\n\nPozostaw to pole puste i zatwierdź, aby poprosić o token. Gdy Home Assistant czeka, włącz funkcję Remote Control, Smart Control lub Smart Connect zgodnie z instrukcją obsługi Twojego modelu. Może to potrwać do półtorej minuty.\n\nUpewnij się, że urządzenie może połączyć się z Home Assistant na porcie 8889. Jeśli nie może, uzyskaj token w inny sposób i wklej go tutaj.",
         "data": {
           "device_token": "Token urządzenia (pozostaw puste, aby o niego poprosić)"
         }
       },
       "reauth_confirm": {
         "title": "Token urządzenia odrzucony",
-        "description": "Urządzenie {host} nie akceptuje już swojego tokenu. Pozostaw to pole puste i zatwierdź, aby urządzenie wystawiło nowy token (Zdalne sterowanie włączone, drzwi zamknięte, port 8889 osiągalny w Home Assistant), albo wklej token uzyskany w inny sposób.",
+        "description": "Urządzenie {host} nie akceptuje już swojego tokenu. Pozostaw to pole puste i zatwierdź, aby poprosić o nowy. Gdy Home Assistant czeka, włącz funkcję Remote Control, Smart Control lub Smart Connect zgodnie z instrukcją obsługi Twojego modelu. Upewnij się, że urządzenie może połączyć się z Home Assistant na porcie 8889. Jeśli nie może, uzyskaj token w inny sposób i wklej go tutaj.",
         "data": {
           "device_token": "Token urządzenia (pozostaw puste, aby o niego poprosić)"
         }
@@ -3039,7 +3039,7 @@
       "invalid_ca": "Nie udało się wczytać certyfikatu CA lub klucza prywatnego. Sprawdź, czy zawartość PEM jest poprawna i czy klucz pasuje do certyfikatu.",
       "unknown": "Nieoczekiwany błąd. Szczegóły znajdziesz w dziennikach Home Assistant.",
       "wrong_device": "Pod tym adresem odpowiedziało urządzenie Samsung, ale nie to — zgłosiło inną tożsamość. Sprawdź, czy adres należy do tego urządzenia. Aby dodać to drugie, użyj opcji Dodaj urządzenie.",
-      "token_not_received": "Nie otrzymano tokenu urządzenia. Sprawdź, czy w urządzeniu włączone jest Zdalne sterowanie przy zamkniętych drzwiach i czy urządzenie może połączyć się z Home Assistant na porcie 8889 — albo wklej token uzyskany w inny sposób.",
+      "token_not_received": "Nie otrzymano tokenu urządzenia. Pozostaw pole puste. Gdy Home Assistant czeka, włącz funkcję Remote Control, Smart Control lub Smart Connect zgodnie z instrukcją obsługi Twojego modelu. Upewnij się, że urządzenie może połączyć się z Home Assistant na porcie 8889. Jeśli nie może, uzyskaj token w inny sposób i wklej go tutaj.",
       "invalid_token": "Urządzenie odrzuciło ten token. Pozostaw pole puste, aby poprosić o nowy.",
       "callback_port_in_use": "Port 8889 jest już zajęty w Home Assistant, zwykle przez wciąż oczekujące żądanie tokenu. Spróbuj ponownie za półtorej minuty.",
       "callback_cert_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło samopodpisany certyfikat Home Assistant. Wklej certyfikat i klucz CA AC14K_M, aby LocalThings podpisał certyfikat, który zostanie zaakceptowany; potem żądanie tokenu zostanie powtórzone.",
@@ -3056,7 +3056,7 @@
       "reauth_unsupported": "To urządzenie nie ma tutaj poświadczeń do odnowienia. Jeśli przestało odpowiadać, usuń je i dodaj ponownie."
     },
     "progress": {
-      "legacy_token": "Oczekiwanie, aż {host} wyśle token urządzenia do Home Assistant na porcie 8889. Może to potrwać do półtorej minuty."
+      "legacy_token": "Oczekiwanie, aż {host} wyśle token urządzenia do Home Assistant na porcie 8889. Gdy Home Assistant czeka, włącz funkcję Remote Control, Smart Control lub Smart Connect zgodnie z instrukcją obsługi Twojego modelu. Może to potrwać do półtorej minuty."
     }
   },
   "options": {
