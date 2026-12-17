@@ -1,0 +1,112 @@
+{
+  "capture_note": "Captured /devices/0, /devices/0/configuration and /devices/0/information from a DW60M9970SS (TP6X_DISHWASHER) over the 8888 bridge, idle with Remote Control on (issue #1085). Information.modelID suffix removed; Versions, uuid, name, description and link/collection metadata omitted, except the record's own `type`; alarm id and triggeredTime replaced with placeholders. Operation, Washer, Mode, Diagnosis and the alarm codes are unchanged. No write capture.",
+  "bodies": {
+    "type": "Dishwasher",
+    "Information": {
+      "description": "TP6X_DISHWASHER",
+      "deviceSubType": "Dishwasher",
+      "manufacturer": "Samsung Electronics",
+      "modelID": "TP6X_DW60M9970SS"
+    },
+    "Operation": {
+      "delayStartTime": "00:00:00",
+      "kidsLock": "Ready",
+      "power": "On",
+      "progress": "None",
+      "progressPercentage": 1,
+      "remainingTime": "03:57:00",
+      "state": "Ready",
+      "supportedProgress": [
+        "None",
+        "Predrain",
+        "Prewash",
+        "Wash",
+        "Rinse",
+        "Drying",
+        "Finish"
+      ]
+    },
+    "Washer": {
+      "highTemperatureDry": "Off",
+      "sanitize": "Off",
+      "selectedZone": "ON_ON",
+      "speedBooster": "Off",
+      "supportedHighTemperatureDry": [
+        "Off",
+        "On"
+      ],
+      "supportedSanitize": [
+        "Off",
+        "On"
+      ],
+      "supportedSelectedZone": [
+        "OFF_OFF",
+        "ON_OFF",
+        "OFF_ON",
+        "ON_ON"
+      ],
+      "supportedSpeedBooster": [
+        "Off",
+        "On"
+      ],
+      "supportedZoneBooster": [
+        "OFF_OFF",
+        "ON_OFF",
+        "OFF_ON",
+        "ON_ON"
+      ],
+      "zoneBooster": "OFF_OFF"
+    },
+    "Mode": {
+      "options": [
+        "EnergyKW_396",
+        "DrumCleanLog_2021-11-16T20:09:32_022|2021-12-28T16:31:44_022|2022-02-24T20:27:41_046|2022-03-30T19:52:41_027|2022-05-12T13:10:21_022|2022-10-22T15:34:37_092|2025-09-24T10:43:26_658|2025-12-31T17:28:44_091|2026-07-02T21:06:38_128|2026-11-15T09:46:39_130",
+        "Course_8A",
+        "DeviceType_0813",
+        "AutoDoorRelease_On",
+        "Sound_Off",
+        "UsagesDB_ok",
+        "WashingTimes_39",
+        "DrumCleanProposal_20"
+      ],
+      "supportedOptions": [
+        "582830C9002A002B002C0028A830C9002A002B002C002A7830C9002A002B002C00285830C9000A002B000C000A8830C9000A000B000C0008B830C9000A000B000C0008883089000A000B000C000"
+      ]
+    },
+    "Configuration": {
+      "remoteControlEnabled": true
+    },
+    "Diagnosis": {
+      "diagnosisStart": "Ready"
+    },
+    "Alarms": [
+      {
+        "alarmType": "Device",
+        "code": "DrumClean_Needless",
+        "id": "0",
+        "triggeredTime": "2000-01-01T00:00:00"
+      },
+      {
+        "alarmType": "Device",
+        "code": "RinseA_Normal",
+        "id": "1",
+        "triggeredTime": "2000-01-01T00:00:00"
+      },
+      {
+        "alarmType": "Device",
+        "code": "DoorA_Closed",
+        "id": "2",
+        "triggeredTime": "2000-01-01T00:00:00"
+      },
+      {
+        "alarmType": "Device",
+        "code": "DishA_Disable",
+        "id": "3",
+        "triggeredTime": "2000-01-01T00:00:00"
+      }
+    ],
+    "EnergyConsumption": {
+      "saveLocation": "/files/usage.db"
+    }
+  }
+}

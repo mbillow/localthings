@@ -151,11 +151,21 @@ _REGION_CONFIGURATION = (
     Resource(endpoint="configuration", wrapper="Configuration", href="/configuration/vs/0"),
 )
 
+# A dishwasher's Mode carries the same Course_/WashingTimes_/DrumClean tokens CoAP
+# dishwashers serve on /course/vs/0, and its Washer the sanitize/speedBooster/zone
+# settings they keep on /dishwasher/vs/0 (DW60M9970SS, #1085). Writes are unmeasured,
+# so the course is held for a start as on the washer.
+_DISHWASHER = (
+    *_LAUNDRY,
+    Resource(endpoint="washer", wrapper="Washer", href="/dishwasher/vs/0"),
+)
+
 # Resources a device type keeps somewhere else, keyed by the `type` its own
 # record reports.
 _BY_TYPE: dict[str, tuple[Resource, ...]] = {
     "Washer": _LAUNDRY,
     "Dryer": _LAUNDRY,
+    "Dishwasher": _DISHWASHER,
     "Air_Conditioner": _REGION_CONFIGURATION,
     "Air_Purifier": _REGION_CONFIGURATION,  # TP6X_VTL_16K (#608)
     "Refrigerator": _REGION_CONFIGURATION,  # DONGLE_0281 (#698)

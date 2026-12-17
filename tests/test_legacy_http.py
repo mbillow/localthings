@@ -47,6 +47,7 @@ from custom_components.localthings.registry.discovery import discover
 
 FIXTURE = Path(__file__).parent / "fixtures" / "washer_tp6x_ww6500_8888.json"
 DRYER_CAPTURE = Path(__file__).parent / "fixtures" / "dryer_tp6x_dv80m8214aw_cooling_8888.json"
+DISHWASHER_CAPTURE = Path(__file__).parent / "fixtures" / "dishwasher_tp6x_dw60m9970ss_8888.json"
 
 WASHER = table_for("Washer")
 AIR_CONDITIONER = table_for("Air_Conditioner")
@@ -458,12 +459,80 @@ class TestAgainstTheDryerCapture:
         assert state["cycle"] == "96"
 
 
+class TestAgainstTheDishwasherCapture:
+    """The DW60M9970SS idle with Remote Control on (#1085), through the CoAP
+    dishwasher registry. Before its `deviceSubType` ('Dishwasher') had a row it
+    fell back to common capabilities: no course, settings or Drum Clean."""
+
+    @staticmethod
+    def _resources():
+        bodies = json.loads(DISHWASHER_CAPTURE.read_text(encoding="utf-8"))["bodies"]
+        return to_resources(bodies, table_for(bodies["type"]))
+
+    def _state(self):
+        from custom_components.localthings.registry.adapter import flatten
+
+        resources = self._resources()
+        registry = resolve(resources)
+        assert registry is not None
+        return flatten(discover(resources, registry.capabilities), resources)
+
+    def test_it_types_as_a_dishwasher(self):
+        registry = resolve(self._resources())
+
+        assert registry is not None
+        assert registry.name == "dishwasher"
+
+    def test_nothing_is_left_unbound(self):
+        """An unbound href raises the incomplete-coverage repair."""
+        resources = self._resources()
+        registry = resolve(resources)
+        assert registry is not None
+        unbound: list[str] = []
+
+        discover(
+            resources, registry.capabilities, registry.pattern_capabilities, log=unbound.append
+        )
+
+        assert unbound == []
+
+    def test_its_washer_settings_read_as_the_dishwashers(self):
+        """The Washer wrapper carries what CoAP dishwashers keep on /dishwasher/vs/0."""
+        state = self._state()
+
+        assert state["wash_zone"] == "ON_ON"
+        assert state["zone_booster"] is False
+        assert state["sanitize"] is False
+        assert state["speed_booster"] is False
+        assert state["hi_temp_wash"] is False
+
+    def test_the_course_and_its_options_read_through(self):
+        """Course, the panel's own course list and the Mode-token settings."""
+        from custom_components.localthings.registry.capabilities.laundry import cycle_options
+
+        state = self._state()
+
+        assert state["cycle"] == "8A"
+        assert len(cycle_options(self._resources())) == 7
+        assert state["auto_release_dry"] is True
+        assert state["sound"] is False
+
+    def test_drum_clean_is_due(self):
+        """WashingTimes_39 against DrumCleanProposal_20: past the proposal."""
+        assert self._state()["drum_clean_cycles_remaining"] == 0
+
+
 class TestDeviceTypes:
-    @pytest.mark.parametrize("device_type", ["Washer", "Dryer"])
+    @pytest.mark.parametrize("device_type", ["Washer", "Dryer", "Dishwasher"])
     def test_laundrys_mode_is_its_course(self, device_type):
         resources = to_resources({"Mode": {"options": ["Course_1C"]}}, table_for(device_type))
 
         assert resources == {"/course/vs/0": {PREFIX + "options": ["Course_1C"]}}
+
+    def test_a_dishwashers_washer_is_its_dishwasher_settings(self):
+        resources = to_resources({"Washer": {"sanitize": "Off"}}, table_for("Dishwasher"))
+
+        assert resources == {"/dishwasher/vs/0": {PREFIX + "sanitize": "Off"}}
 
     def test_any_other_types_mode_is_its_mode(self):
         for device_type in ("Oven", "Cooktop", "Air_Conditioner", "Unmapped", None):
