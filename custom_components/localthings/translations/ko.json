@@ -1822,7 +1822,6 @@
       "quick_wash": {
         "name": "빠른 세탁",
         "state": {
-          "not_used": "사용 안 함",
           "off": "끄기",
           "on": "켜기"
         }

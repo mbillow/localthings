@@ -1822,7 +1822,6 @@
       "quick_wash": {
         "name": "Rychlé praní",
         "state": {
-          "not_used": "Nedostupné",
           "off": "Vypnuto",
           "on": "Zapnuto"
         }

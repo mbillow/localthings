@@ -1822,7 +1822,6 @@
       "quick_wash": {
         "name": "Quick wash",
         "state": {
-          "not_used": "Not available",
           "off": "Off",
           "on": "On"
         }

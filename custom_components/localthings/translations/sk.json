@@ -1822,7 +1822,6 @@
       "quick_wash": {
         "name": "Rýchle pranie",
         "state": {
-          "not_used": "Nedostupné",
           "off": "Vypnuté",
           "on": "Zapnuté"
         }

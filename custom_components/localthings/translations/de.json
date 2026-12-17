@@ -1816,7 +1816,6 @@
       "quick_wash": {
         "name": "Schnellwäsche",
         "state": {
-          "not_used": "Nicht verfügbar",
           "off": "Aus",
           "on": "Ein"
         }

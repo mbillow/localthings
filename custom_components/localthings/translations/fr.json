@@ -1822,7 +1822,6 @@
       "quick_wash": {
         "name": "Lavage rapide",
         "state": {
-          "not_used": "Non disponible",
           "off": "Désactivé",
           "on": "Activé"
         }

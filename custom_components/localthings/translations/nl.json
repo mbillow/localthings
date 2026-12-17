@@ -1822,7 +1822,6 @@
       "quick_wash": {
         "name": "Snelwas",
         "state": {
-          "not_used": "Niet beschikbaar",
           "off": "Uit",
           "on": "Aan"
         }

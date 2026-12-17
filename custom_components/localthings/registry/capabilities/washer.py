@@ -556,10 +556,11 @@ def _add_wash_indicator(rep):
     return raw.lower() == "on" if isinstance(raw, str) else None
 
 
-# QuickWash_<Not_Used|Off|On>: Not_Used means the model has no QuickWash at
-# all, the other two whether it is selected. Read-only; nothing writes it,
-# the app included.
-_QUICK_WASH_STATES = ("not_used", "off", "on")
+# QuickWash_<Not_Used|Off|On>: Off/On say whether it is selected. Not_Used
+# says nothing: a WW6500 with a Quick Wash 15'/30' button reports it idle and
+# while running either (issue #1080), so it binds no entity. Read-only;
+# nothing writes it, the app included.
+_QUICK_WASH_STATES = ("off", "on")
 
 
 def _quick_wash(rep):

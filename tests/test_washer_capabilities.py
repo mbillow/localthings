@@ -1088,10 +1088,11 @@ class TestLaundryOutTime:
 
 
 class TestQuickWash:
-    def test_not_used_is_its_own_state(self):
+    def test_not_used_binds_nothing(self):
+        # Issue #1080: a WW6500 reports Not_Used while its Quick Wash runs.
         rep = {"x.com.samsung.da.options": ["QuickWash_Not_Used"]}
 
-        assert _course_desc("quick_wash").rep_fn(rep) == "not_used"
+        assert _course_desc("quick_wash").exists_fn(rep, {}) is False
 
     def test_off(self):
         rep = {"x.com.samsung.da.options": ["QuickWash_Off", "QuickWashSet_5B847E933FA53F"]}

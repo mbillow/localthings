@@ -1822,7 +1822,6 @@
       "quick_wash": {
         "name": "Brzo pranje",
         "state": {
-          "not_used": "Nije dostupno",
           "off": "Isključeno",
           "on": "Uključeno"
         }
