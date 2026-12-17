@@ -12,7 +12,10 @@ its own entities:
 - **Turn-on** by Wake-on-LAN, offered once the entry knows the TV's MAC. The OCF
   endpoint is gone in standby, except during the TV's short wakes from network
   standby, when the power switch is written instead (see below). Wi-Fi wake
-  needs the TV's "Power On with Mobile" setting.
+  needs the TV's "Power On with Mobile" setting. The packet goes to the
+  entry's MAC and to the Ethernet and Wi-Fi MACs the TV reports, because a
+  wired set can be stored under its Wi-Fi MAC. A projector turns on the same
+  way; The Premiere woke from its wired MAC with Power On with Mobile on.
 - **Remote** (`remote.send_command` with `KEY_*` names or aliases; while the TV
   is off (in standby, unreachable, or two polls failed) a key fails at once with
   "The TV is off", unless a turn-on is under way, which it waits for, up to 30

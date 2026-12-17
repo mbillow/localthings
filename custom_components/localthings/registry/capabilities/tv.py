@@ -35,6 +35,7 @@ CURRENT_MODE = PREFIX + "currentMode"
 SUPPORTED_MODES = PREFIX + "supportedModes"
 
 HREF_SWITCH = "/sec/tv/switch/binary"
+HREF_DEVICE_INFO = "/sec/tv/deviceinfo"
 HREF_AUDIO = "/sec/tv/audio"
 HREF_INPUT = "/sec/tv/inputsource"
 HREF_PICTURE = "/sec/tv/mode/picture"
@@ -150,7 +151,7 @@ COVERAGE: list[Capability] = [
     Capability(href="/sec/tv/camera/context"),
     Capability(href="/sec/tv/camera/status"),
     # Static model, category and feature flags.
-    Capability(href="/sec/tv/deviceinfo"),
+    Capability(href=HREF_DEVICE_INFO),
     Capability(href="/sec/tv/category/monitor"),
     Capability(href="/sec/tv/category/tv"),
     Capability(href="/sec/tv/category/frametv"),
