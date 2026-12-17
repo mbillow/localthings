@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Uitgestelde start"
       },
+      "delay_end_hours": {
+        "name": "Uitgesteld einde"
+      },
       "dispense_capacity": {
         "name": "Schenkhoeveelheid"
       },

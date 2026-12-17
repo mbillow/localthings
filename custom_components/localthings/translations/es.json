@@ -880,6 +880,9 @@
       "delay_start_hours": {
         "name": "Inicio diferido"
       },
+      "delay_end_hours": {
+        "name": "Fin diferido (horas)"
+      },
       "dispense_capacity": {
         "name": "Capacidad de dosificación"
       },

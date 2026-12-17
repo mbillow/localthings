@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Odložený štart"
       },
+      "delay_end_hours": {
+        "name": "Odložené dokončenie"
+      },
       "dispense_capacity": {
         "name": "Dávkované množstvo"
       },

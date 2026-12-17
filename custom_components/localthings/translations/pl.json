@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Opóźniony start"
       },
+      "delay_end_hours": {
+        "name": "Opóźnione zakończenie"
+      },
       "dispense_capacity": {
         "name": "Ilość nalewania"
       },

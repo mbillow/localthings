@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Startverzögerung"
       },
+      "delay_end_hours": {
+        "name": "Endzeitvorwahl"
+      },
       "dispense_capacity": {
         "name": "Ausgabemenge"
       },

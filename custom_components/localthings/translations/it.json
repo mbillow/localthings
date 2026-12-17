@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Ritardo di avvio"
       },
+      "delay_end_hours": {
+        "name": "Fine differita"
+      },
       "dispense_capacity": {
         "name": "Capacità erogazione"
       },

@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Adiar início"
       },
+      "delay_end_hours": {
+        "name": "Adiar término"
+      },
       "dispense_capacity": {
         "name": "Volume de água a servir"
       },

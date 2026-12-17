@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Одложен старт"
       },
+      "delay_end_hours": {
+        "name": "Одложен завршетак"
+      },
       "dispense_capacity": {
         "name": "Капацитет дозирања"
       },

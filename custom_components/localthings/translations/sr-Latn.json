@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Odložen start"
       },
+      "delay_end_hours": {
+        "name": "Odložen završetak"
+      },
       "dispense_capacity": {
         "name": "Kapacitet doziranja"
       },

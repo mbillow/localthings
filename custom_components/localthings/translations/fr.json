@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Départ différé"
       },
+      "delay_end_hours": {
+        "name": "Fin différée"
+      },
       "dispense_capacity": {
         "name": "Quantité distribuée"
       },

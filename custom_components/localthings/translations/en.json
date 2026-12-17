@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "Delay start"
       },
+      "delay_end_hours": {
+        "name": "Delay end"
+      },
       "dispense_capacity": {
         "name": "Dispense capacity"
       },

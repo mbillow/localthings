@@ -370,6 +370,9 @@
       "delay_start_hours": {
         "name": "예약 시작"
       },
+      "delay_end_hours": {
+        "name": "예약 종료"
+      },
       "dispense_capacity": {
         "name": "출수량"
       },
