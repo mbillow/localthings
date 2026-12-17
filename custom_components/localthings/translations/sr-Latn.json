@@ -131,7 +131,7 @@
         "name": "Pretpranje izabrano"
       },
       "delay_wash_set": {
-        "name": "Odložen start podešen"
+        "name": "Odložen završetak podešen"
       },
       "stick_ble_connected": {
         "name": "BLE modul povezan"

@@ -131,7 +131,7 @@
         "name": "Wybrano pranie wstępne"
       },
       "delay_wash_set": {
-        "name": "Ustawiono opóźniony start"
+        "name": "Ustawiono opóźnione zakończenie"
       },
       "stick_ble_connected": {
         "name": "Odkurzacz pionowy połączony przez BLE"

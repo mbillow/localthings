@@ -131,7 +131,7 @@
         "name": "Prélavage sélectionné"
       },
       "delay_wash_set": {
-        "name": "Départ différé programmé"
+        "name": "Fin différée programmée"
       },
       "stick_ble_connected": {
         "name": "Aspirateur balai connecté en BLE"

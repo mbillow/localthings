@@ -131,7 +131,7 @@
         "name": "Pre-wash selected"
       },
       "delay_wash_set": {
-        "name": "Delayed start set"
+        "name": "Delay end set"
       },
       "stick_ble_connected": {
         "name": "Stick BLE connected"

@@ -131,7 +131,7 @@
         "name": "애벌빨래 선택됨"
       },
       "delay_wash_set": {
-        "name": "예약 시작 설정됨"
+        "name": "예약 종료 설정됨"
       },
       "stick_ble_connected": {
         "name": "스틱 BLE 연결됨"
