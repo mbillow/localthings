@@ -392,7 +392,8 @@ class TestDetergentSoftenerDosing:
         """Each entity gets its own translated name and state vocabulary."""
         assert self._desc("detergent_quantity").translation_key == "detergent_quantity"
         assert self._desc("softener_quantity").translation_key == "softener_quantity"
-        assert self._desc("detergent_water_hardness").translation_key == "detergent_water_hardness"
+        # Issue #1058: the key keeps existing entity IDs, the name says concentration.
+        assert self._desc("detergent_water_hardness").translation_key == "detergent_concentration"
         assert self._desc("softener_concentration").translation_key == "softener_concentration"
 
     def test_quantity_and_hardness_options_decode_supported_list(self):

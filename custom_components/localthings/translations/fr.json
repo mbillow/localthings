@@ -583,12 +583,12 @@
           "03": "Élevée"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Dureté de l'eau pour le dosage de lessive",
+      "detergent_concentration": {
+        "name": "Concentration de la lessive",
         "state": {
-          "01": "Douce",
-          "02": "Moyenne",
-          "03": "Dure"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {

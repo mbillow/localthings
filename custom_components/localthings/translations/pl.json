@@ -583,12 +583,12 @@
           "03": "Wysoka"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Twardość wody dla detergentu",
+      "detergent_concentration": {
+        "name": "Stężenie detergentu",
         "state": {
-          "01": "Miękka",
-          "02": "Średnia",
-          "03": "Twarda"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {

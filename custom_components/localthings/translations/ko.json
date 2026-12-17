@@ -583,12 +583,12 @@
           "03": "많이"
         }
       },
-      "detergent_water_hardness": {
-        "name": "물 경도",
+      "detergent_concentration": {
+        "name": "세제 농축도",
         "state": {
-          "01": "연수",
-          "02": "보통",
-          "03": "경수"
+          "01": "1배",
+          "02": "2배",
+          "03": "3배"
         }
       },
       "dishwasher_cycle": {

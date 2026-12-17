@@ -583,12 +583,12 @@
           "03": "High"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Detergent water hardness",
+      "detergent_concentration": {
+        "name": "Detergent concentration",
         "state": {
-          "01": "Soft",
-          "02": "Medium",
-          "03": "Hard"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {

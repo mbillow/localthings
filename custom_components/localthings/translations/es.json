@@ -1093,12 +1093,12 @@
           "03": "Alta"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Dureza del agua del detergente",
+      "detergent_concentration": {
+        "name": "Concentración del detergente",
         "state": {
-          "01": "Blanda",
-          "02": "Media",
-          "03": "Dura"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {

@@ -583,12 +583,12 @@
           "03": "Alto"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Dureza da água para dosagem de sabão",
+      "detergent_concentration": {
+        "name": "Concentração do sabão",
         "state": {
-          "01": "Macia",
-          "02": "Médio",
-          "03": "Dura"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {

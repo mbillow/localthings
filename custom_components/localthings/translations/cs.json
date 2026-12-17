@@ -583,12 +583,12 @@
           "03": "Vysoké"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Tvrdost vody pro prací prostředek",
+      "detergent_concentration": {
+        "name": "Koncentrace pracího prostředku",
         "state": {
-          "01": "Měkká",
-          "02": "Střední",
-          "03": "Tvrdá"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {
