@@ -13,6 +13,7 @@
     "energy_kwh",
     "firmware_update",
     "front_vent",
+    "front_vent_open",
     "grease_filter_alarm",
     "hood_fan",
     "hood_fan_speed",

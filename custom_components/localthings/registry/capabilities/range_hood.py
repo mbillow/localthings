@@ -12,8 +12,9 @@ a different board reports the vent fan/lamp/filter as one bare-field
 doesn't carry), with the fan-speed/lamp vocabulary in a sibling
 `/hood/spec/vs/0`. The status resource itself refuses writes (4.05), but
 the board takes fan, lamp and front vent commands on an unadvertised,
-write-only `/hood/control/vs/0` (verified on an OT80H30), so those
-controls write there and read back from the status.
+write-only `/hood/control/vs/0` (verified on an OT80H30). Where the
+coordinator's probe finds that href, those controls write there and read
+back from the status; elsewhere the hood stays read-only.
 """
 
 import datetime
@@ -562,18 +563,11 @@ def _hood_filter_alarm(items):
     return False
 
 
-HOOD_CONTROL_PATH = ["hood", "control", "vs", "0"]
+# Neither /oic/res nor the batch lists it, but a GET answers 4.05 where an
+# absent href answers 4.04, so the coordinator probes it (write_only_hrefs).
+HOOD_CONTROL_HREF = "/hood/control/vs/0"
+HOOD_CONTROL_PATH = HOOD_CONTROL_HREF.strip("/").split("/")
 HOOD_FAN_OFF = "off"
-
-# Hood micoms whose /hood/control/vs/0 write contract was verified on
-# hardware (an OT80H30, PR #1042). #433's ME80H2160RAA reports the same
-# micom, so it binds too; another DAWIT hood stays read-only until checked.
-_VERIFIED_HOOD_CONTROL_MICOMS = frozenset({"OT80H30-/AA0"})
-
-
-def _hood_control_verified(resources):
-    spec = resources.get("/hood/spec/vs/0") or {}
-    return spec.get("micomModelId") in _VERIFIED_HOOD_CONTROL_MICOMS
 
 
 # The lamp's write vocabulary differs from what status reports: writing
@@ -587,9 +581,7 @@ def hood_fan_speeds(resources):
 
 
 def _hood_fan_exists(rep, resources):
-    return (
-        "fanSpeed" in rep and _hood_control_verified(resources) and bool(hood_fan_speeds(resources))
-    )
+    return "fanSpeed" in rep and bool(hood_fan_speeds(resources))
 
 
 def _hood_fan_write(speed, rep, href=None, resources=None):
@@ -599,11 +591,7 @@ def _hood_fan_write(speed, rep, href=None, resources=None):
 
 
 def _hood_light_exists(rep, resources):
-    return (
-        "lamp" in rep
-        and _hood_control_verified(resources)
-        and set(_hood_lamp_options(resources)) == set(_HOOD_LAMP_BRIGHTNESS)
-    )
+    return "lamp" in rep and set(_hood_lamp_options(resources)) == set(_HOOD_LAMP_BRIGHTNESS)
 
 
 def _hood_light_write(brightness, rep, href=None):
@@ -630,6 +618,7 @@ def _is_command(_payload):
 HOOD_STATUS = Capability(
     href="/hood/status/vs/0",
     poll_tier="hot",
+    write_only_hrefs=(HOOD_CONTROL_HREF,),
     entities=(
         SensorDesc(
             key="hood_fan_speed",
@@ -654,6 +643,7 @@ HOOD_STATUS = Capability(
             key="hood_fan",
             field="fanSpeed",
             exists_fn=_hood_fan_exists,
+            requires_href=HOOD_CONTROL_HREF,
             write_fn=_hood_fan_write,
             command_fn=_is_command,
             needs_remote_control=False,
@@ -664,6 +654,7 @@ HOOD_STATUS = Capability(
             icon="mdi:track-light",
             supports_brightness=True,
             exists_fn=_hood_light_exists,
+            requires_href=HOOD_CONTROL_HREF,
             value_fn=lambda v: _HOOD_LAMP_BRIGHTNESS.get(v),
             write_fn=_hood_light_write,
             command_fn=_is_command,
@@ -679,23 +670,23 @@ HOOD_STATUS = Capability(
         ),
         # Meaning not confirmed beyond the field name -- raw on/off
         # passthrough, same caution as AUTO_VENTILATION's `action` above.
-        # Only on a board without the verified front_vent switch below.
+        # Only on a board without the control href the switch below needs.
         BinarySensorDesc(
             key="front_vent_open",
             field="frontVent",
             entity_category="diagnostic",
             icon="mdi:fan",
             value_fn=lambda v: str(v).lower() == "on",
-            exists_fn=lambda rep, resources: not _hood_control_verified(resources),
+            absent_href=HOOD_CONTROL_HREF,
         ),
         # The over-the-range unit's front exhaust, verified writable
-        # through /hood/control/vs/0 like the fan and light.
+        # through /hood/control/vs/0 like the fan and light (an OT80H30).
         SwitchDesc(
             key="front_vent",
             field="frontVent",
             icon="mdi:fan",
             value_fn=lambda v: str(v).lower() == "on",
-            exists_fn=lambda rep, resources: _hood_control_verified(resources),
+            requires_href=HOOD_CONTROL_HREF,
             write_fn=_front_vent_write,
             command_fn=_is_command,
             needs_remote_control=False,

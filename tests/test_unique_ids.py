@@ -44,6 +44,9 @@ class _FakeCoordinator:
     def discovery_canonical(self, subdevice):
         return self.canonical_resources(subdevice)
 
+    def has_href(self, href):
+        return href in self.last_resources
+
 
 @pytest.mark.parametrize("name", _FIXTURE_NAMES)
 def test_key_is_unique_across_all_bound_entities(name):

@@ -657,8 +657,8 @@ def test_me80h2160raa_fixture_resolves_and_has_no_unbound_hrefs():
 def test_dawit_generation_writes_only_the_hood_control():
     """Issue #433's reporter got CoAP 4.05 (Method Not Allowed) writing
     every one of this generation's status resources, so nothing writes to
-    them. The hood's fan, light and front vent write to the separate, write-only
-    /hood/control/vs/0 instead, verified on an OT80H30."""
+    them. The hood's fan, light and front vent write to the separate,
+    write-only /hood/control/vs/0 instead, verified on an OT80H30."""
     reg, resources = _me80h2160raa()
     bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
     writable = sorted({b.desc.key for b in bound if getattr(b.desc, "write_fn", None) is not None})
@@ -1011,7 +1011,6 @@ def test_an_empty_mode_list_does_not_type_from_the_mode_spec():
 
 
 _HOOD_SPEC = {
-    "micomModelId": "OT80H30-/AA0",
     "fanSpeedList": ["off", "low", "medium", "high", "boost"],
     "lampStateList": ["off", "medium", "on"],
 }
@@ -1062,18 +1061,14 @@ def test_hood_controls_gated_on_spec_vocabulary():
     assert light.exists_fn(status, other) is False
 
 
-def test_hood_controls_gated_on_verified_micom():
-    """Only a hood micom whose /hood/control/vs/0 contract was verified gets
-    the controls; another DAWIT hood keeps the read-only front vent sensor."""
-    status = {"fanSpeed": "off", "lamp": "off", "frontVent": "off"}
-    fan = _hood_entity("hood_fan")
-    light = _hood_entity("hood_light", LightDesc)
-    switch = _hood_entity("front_vent", SwitchDesc)
+def test_hood_controls_gated_on_the_probed_control_href():
+    """No model list: the fan, light and front vent switch need the probed
+    /hood/control/vs/0, and the read-only sensor stands in where it's absent."""
+    for key, cls in (("hood_fan", FanDesc), ("hood_light", LightDesc), ("front_vent", SwitchDesc)):
+        desc = _hood_entity(key, cls)
+        assert desc.requires_href == "/hood/control/vs/0"
+        assert desc.absent_href is None
     sensor = _hood_entity("front_vent_open", BinarySensorDesc)
-    verified = {"/hood/spec/vs/0": _HOOD_SPEC}
-    other = {"/hood/spec/vs/0": {**_HOOD_SPEC, "micomModelId": "OT90X00-/AA0"}}
-    for desc in (fan, light, switch):
-        assert desc.exists_fn(status, verified) is True
-        assert desc.exists_fn(status, other) is False
-    assert sensor.exists_fn(status, verified) is False
-    assert sensor.exists_fn(status, other) is True
+    assert sensor.absent_href == "/hood/control/vs/0"
+    assert sensor.requires_href is None
+    assert range_hood.HOOD_STATUS.write_only_hrefs == ("/hood/control/vs/0",)
