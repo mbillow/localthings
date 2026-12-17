@@ -83,6 +83,9 @@ REGISTRY = DeviceRegistry(
             air_purifier.HEPA_FILTER,
             air_purifier.DEVICE_ACTIVE,
             air_purifier.AIR_LEVEL_CHECK,
+            # 2-in-1 FAC (A20_FAC_BORA_18K, issue #1065): the same
+            # FilterProgress items[] shape as the air purifier's, per unit.
+            air_purifier.FILTER,
             # TP1X_DA-AC-DUCT slim duct (issue #501).
             airconditioner.AUTO_CHANGEOVER,
             airconditioner.DUAL_SETPOINT,
