@@ -1074,7 +1074,14 @@
           "medium": "중",
           "high": "강",
           "extra_low": "매우 낮음",
-          "extra_high": "매우 높음"
+          "extra_high": "매우 높음",
+          "400": "400 rpm",
+          "600": "600 rpm",
+          "800": "800 rpm",
+          "1000": "1000 rpm",
+          "1200": "1200 rpm",
+          "1400": "1400 rpm",
+          "1600": "1600 rpm"
         }
       },
       "wash_temperature": {
@@ -1086,7 +1093,16 @@
           "warm": "미온수",
           "hot": "온수",
           "extra_hot": "고온수",
-          "tap_cold": "수돗물 냉수"
+          "tap_cold": "수돗물 냉수",
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "70": "70 °C",
+          "75": "75 °C",
+          "80": "80 °C",
+          "90": "90 °C",
+          "95": "95 °C"
         }
       },
       "washer_cycle_table_00": {
@@ -1610,7 +1626,10 @@
         "name": "공기질 감지 상태"
       },
       "alarm_code": {
-        "name": "알람 코드"
+        "name": "알람 코드",
+        "state": {
+          "none": "없음"
+        }
       },
       "auto_ventilation_action": {
         "name": "자동 환기 동작"
@@ -1960,7 +1979,7 @@
           "finish": "완료",
           "steaming": "스팀",
           "airwashing": "에어워시",
-          "aidrying": "건조",
+          "aidrying": "AI 건조",
           "drying": "건조",
           "dryingwithdooropen": "환기",
           "cooling": "냉각",

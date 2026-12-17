@@ -1037,7 +1037,14 @@
           "medium": "Mittel",
           "high": "Hoch",
           "extra_low": "Extra niedrig",
-          "extra_high": "Extra hoch"
+          "extra_high": "Extra hoch",
+          "400": "400 U/min",
+          "600": "600 U/min",
+          "800": "800 U/min",
+          "1000": "1000 U/min",
+          "1200": "1200 U/min",
+          "1400": "1400 U/min",
+          "1600": "1600 U/min"
         }
       },
       "wash_temperature": {
@@ -1049,7 +1056,16 @@
           "warm": "Warm",
           "hot": "Heiß",
           "extra_hot": "Extra heiß",
-          "tap_cold": "Leitungswasser kalt"
+          "tap_cold": "Leitungswasser kalt",
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "70": "70 °C",
+          "75": "75 °C",
+          "80": "80 °C",
+          "90": "90 °C",
+          "95": "95 °C"
         }
       },
       "washer_cycle_table_00": {
@@ -1610,7 +1626,10 @@
         "name": "Luftmesszustand"
       },
       "alarm_code": {
-        "name": "Alarmcode"
+        "name": "Alarmcode",
+        "state": {
+          "none": "Keine"
+        }
       },
       "auto_ventilation_action": {
         "name": "Automatische Lüftungsaktion"
@@ -1954,7 +1973,7 @@
           "finish": "Fertig",
           "steaming": "Dämpfen",
           "airwashing": "Luftreinigung",
-          "aidrying": "Trocknen",
+          "aidrying": "KI-Trocknen",
           "drying": "Trocknen",
           "dryingwithdooropen": "Lüften",
           "cooling": "Abkühlen",

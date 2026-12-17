@@ -1074,7 +1074,14 @@
           "medium": "Gemiddeld",
           "high": "Hoog",
           "extra_low": "Extra laag",
-          "extra_high": "Extra hoog"
+          "extra_high": "Extra hoog",
+          "400": "400 tpm",
+          "600": "600 tpm",
+          "800": "800 tpm",
+          "1000": "1000 tpm",
+          "1200": "1200 tpm",
+          "1400": "1400 tpm",
+          "1600": "1600 tpm"
         }
       },
       "wash_temperature": {
@@ -1086,7 +1093,16 @@
           "warm": "Warm",
           "hot": "Heet",
           "extra_hot": "Extra heet",
-          "tap_cold": "Koud leidingwater"
+          "tap_cold": "Koud leidingwater",
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "70": "70 °C",
+          "75": "75 °C",
+          "80": "80 °C",
+          "90": "90 °C",
+          "95": "95 °C"
         }
       },
       "washer_cycle_table_00": {
@@ -1610,7 +1626,10 @@
         "name": "Status luchtmeting"
       },
       "alarm_code": {
-        "name": "Alarmcode"
+        "name": "Alarmcode",
+        "state": {
+          "none": "Geen"
+        }
       },
       "auto_ventilation_action": {
         "name": "Actie automatische ventilatie"
@@ -1960,7 +1979,7 @@
           "finish": "Voltooid",
           "steaming": "Stomen",
           "airwashing": "Luchtreiniging",
-          "aidrying": "Drogen",
+          "aidrying": "AI-drogen",
           "drying": "Drogen",
           "dryingwithdooropen": "Ventileren",
           "cooling": "Koelen",

@@ -1074,7 +1074,14 @@
           "medium": "Średnia",
           "high": "Wysoka",
           "extra_low": "Bardzo niska",
-          "extra_high": "Bardzo wysoka"
+          "extra_high": "Bardzo wysoka",
+          "400": "400 obr/min",
+          "600": "600 obr/min",
+          "800": "800 obr/min",
+          "1000": "1000 obr/min",
+          "1200": "1200 obr/min",
+          "1400": "1400 obr/min",
+          "1600": "1600 obr/min"
         }
       },
       "wash_temperature": {
@@ -1086,7 +1093,16 @@
           "warm": "Ciepła",
           "hot": "Gorąca",
           "extra_hot": "Bardzo gorąca",
-          "tap_cold": "Zimna z kranu"
+          "tap_cold": "Zimna z kranu",
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "70": "70 °C",
+          "75": "75 °C",
+          "80": "80 °C",
+          "90": "90 °C",
+          "95": "95 °C"
         }
       },
       "washer_cycle_table_00": {
@@ -1610,7 +1626,10 @@
         "name": "Stan pomiaru powietrza"
       },
       "alarm_code": {
-        "name": "Kod alarmu"
+        "name": "Kod alarmu",
+        "state": {
+          "none": "Brak"
+        }
       },
       "auto_ventilation_action": {
         "name": "Działanie automatycznej wentylacji"
@@ -1960,7 +1979,7 @@
           "finish": "Zakończono",
           "steaming": "Para",
           "airwashing": "Air Wash",
-          "aidrying": "Suszenie",
+          "aidrying": "Suszenie AI",
           "drying": "Suszenie",
           "dryingwithdooropen": "Wentylacja",
           "cooling": "Chłodzenie",

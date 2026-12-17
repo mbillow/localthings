@@ -1584,7 +1584,14 @@
           "medium": "Media",
           "high": "Alta",
           "extra_low": "Muy baja",
-          "extra_high": "Muy alta"
+          "extra_high": "Muy alta",
+          "400": "400 rpm",
+          "600": "600 rpm",
+          "800": "800 rpm",
+          "1000": "1000 rpm",
+          "1200": "1200 rpm",
+          "1400": "1400 rpm",
+          "1600": "1600 rpm"
         }
       },
       "wash_temperature": {
@@ -1596,7 +1603,16 @@
           "warm": "Tibia",
           "hot": "Caliente",
           "extra_hot": "Muy caliente",
-          "tap_cold": "Frío del grifo"
+          "tap_cold": "Frío del grifo",
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "70": "70 °C",
+          "75": "75 °C",
+          "80": "80 °C",
+          "90": "90 °C",
+          "95": "95 °C"
         }
       },
       "washer_cycle_table_00": {
@@ -2117,7 +2133,10 @@
         "name": "Estado de detección de aire"
       },
       "alarm_code": {
-        "name": "Código de alarma"
+        "name": "Código de alarma",
+        "state": {
+          "none": "Ninguna"
+        }
       },
       "auto_ventilation_action": {
         "name": "Acción de ventilación automática"
@@ -2467,7 +2486,7 @@
           "finish": "Finalizado",
           "steaming": "Vaporización",
           "airwashing": "Lavado con aire",
-          "aidrying": "Secado",
+          "aidrying": "Secado IA",
           "drying": "Secado",
           "dryingwithdooropen": "Ventilación",
           "cooling": "Enfriamiento",
