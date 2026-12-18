@@ -645,6 +645,26 @@
           "01": "Vorspülen"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Programm",
+        "state": {
+          "83": "Normal",
+          "0e": "KI-Waschen",
+          "07": "Selbstreinigung",
+          "06": "Babyflasche",
+          "0a": "Dampfspülen",
+          "0b": "Abspülen und trocknen",
+          "03": "Nur trocknen",
+          "8e": "Plastik",
+          "80": "Feinwäsche",
+          "04": "Expressreinigung oben",
+          "14": "Schnell",
+          "05": "Kaltspülung",
+          "a7": "Intensiv",
+          "13": "Trinkflaschen",
+          "0f": "Nacht"
+        }
+      },
       "dispense_type": {
         "name": "Ausgabetyp"
       },
@@ -767,7 +787,9 @@
           "2e": "Eco Normal",
           "42": "Auffrischen",
           "44": "Schnelltrocknen",
-          "47": "Tierpflege Trocknen"
+          "47": "Tierpflege Trocknen",
+          "0d": "Schranktrocknen",
+          "48": "Raumpflege+"
         }
       },
       "dryer_dry_level": {

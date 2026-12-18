@@ -1155,6 +1155,26 @@
           "01": "Prelavado"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Ciclo",
+        "state": {
+          "83": "Normal",
+          "0e": "Lavado IA",
+          "07": "Autolimpieza",
+          "06": "Biberones",
+          "0a": "En remojo con vapor",
+          "0b": "Enjuague en seco",
+          "03": "Solo secado",
+          "8e": "Plástico",
+          "80": "Delicado",
+          "04": "Limpieza rápida rejilla superior",
+          "14": "Rápido",
+          "05": "Enjuague en frío",
+          "a7": "Intensivo",
+          "13": "Vasos y copas",
+          "0f": "Nocturno"
+        }
+      },
       "dispense_type": {
         "name": "Tipo de dosificación"
       },
@@ -1277,7 +1297,9 @@
           "2e": "Eco normal",
           "42": "Renovar",
           "44": "Secado rápido",
-          "47": "Secado cuidado de mascotas"
+          "47": "Secado cuidado de mascotas",
+          "0d": "Secado Rack",
+          "48": "Cuidado de sala+"
         }
       },
       "dryer_dry_level": {
