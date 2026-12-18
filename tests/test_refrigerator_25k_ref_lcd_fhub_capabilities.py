@@ -7,7 +7,9 @@ hrefs) and key live readings from the redacted diagnostics capture.
 
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import resolve
+from custom_components.localthings.registry.capabilities import fridge
 from custom_components.localthings.registry.discovery import discover
+from custom_components.localthings.registry.entities import NumberDesc
 from tests.conftest import _load_device
 
 FIXTURE = "refrigerator_25k_ref_lcd_fhub"
@@ -61,3 +63,62 @@ def test_key_fridge_readings():
     assert state["filter_status"] == "replace"
     assert state["ai_energy_level"] == "1"
     assert state["energy_this_month_kwh"] == 11.062
+
+
+def _setpoint_write():
+    desc = next(e for e in fridge.TEMP_SETPOINT.entities if isinstance(e, NumberDesc))
+    assert desc.write_fn is not None
+    return desc.write_fn
+
+
+def test_setpoint_write_sends_full_vendor_items_rmw():
+    """Issue #1113: a one-item partial write gets 4.00 on this Family Hub."""
+    _, resources = _fridge()
+    result = _setpoint_write()(
+        4,
+        resources["/temperature/desired/cooler/0"],
+        href="/temperature/desired/cooler/0",
+        resources=resources,
+    )
+    assert result is not None
+    path, body = result
+    assert path == ["temperatures", "vs", "0"]
+    assert body == {
+        "x.com.samsung.da.items": [
+            {
+                "x.com.samsung.da.id": "0",
+                "x.com.samsung.da.current": "-19",
+                "x.com.samsung.da.desired": "-19",
+                "x.com.samsung.da.minimum": "-23",
+                "x.com.samsung.da.maximum": "-15",
+                "x.com.samsung.da.unit": "Celsius",
+            },
+            {
+                "x.com.samsung.da.id": "1",
+                "x.com.samsung.da.current": "3",
+                "x.com.samsung.da.desired": "4",
+                "x.com.samsung.da.minimum": "1",
+                "x.com.samsung.da.maximum": "7",
+                "x.com.samsung.da.unit": "Celsius",
+            },
+        ]
+    }
+    assert (
+        resources["/temperatures/vs/0"]["x.com.samsung.da.items"][1]["x.com.samsung.da.desired"]
+        == "3"
+    )
+
+
+def test_setpoint_write_updates_freezer_item_and_rounds():
+    _, resources = _fridge()
+    result = _setpoint_write()(
+        -17.6,
+        resources["/temperature/desired/freezer/0"],
+        href="/temperature/desired/freezer/0",
+        resources=resources,
+    )
+    assert result is not None
+    _, body = result
+    items = body["x.com.samsung.da.items"]
+    assert items[0]["x.com.samsung.da.desired"] == "-18"
+    assert items[1]["x.com.samsung.da.desired"] == "3"

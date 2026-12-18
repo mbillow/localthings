@@ -72,15 +72,28 @@ TEMP_CURRENT_GENERIC = Capability(
 )
 
 
-def _temperatures_item_write(item_id, p):
-    """One compartment's setpoint as a /temperatures/vs/0 items write."""
+def _temperatures_item_write(item_id, p, rep=None):
+    """One compartment's setpoint as a /temperatures/vs/0 write.
+
+    When the current vendor rep has items, send the complete items array:
+    the 25K_REF_LCD_FHUB10.0 rejects a single partial item with 4.00 (#1113).
+    """
+    desired = str(round(float(p)))
+    items = (rep or {}).get("x.com.samsung.da.items")
+    if isinstance(items, list) and items:
+        updated = [dict(item) if isinstance(item, dict) else item for item in items]
+        for item in updated:
+            if isinstance(item, dict) and str(item.get("x.com.samsung.da.id")) == str(item_id):
+                item["x.com.samsung.da.desired"] = desired
+                return ["temperatures", "vs", "0"], {"x.com.samsung.da.items": updated}
+        return None
     return (
         ["temperatures", "vs", "0"],
         {
             "x.com.samsung.da.items": [
                 {
                     "x.com.samsung.da.id": item_id,
-                    "x.com.samsung.da.desired": str(round(float(p))),
+                    "x.com.samsung.da.desired": desired,
                 }
             ]
         },
@@ -101,7 +114,10 @@ def _temp_setpoint_write(p, rep, href=None, resources=None):
             item_id = "0"
         else:
             return None
-        return _temperatures_item_write(item_id, p)
+        vendor_rep = resources.get("/temperatures/vs/0")
+        return _temperatures_item_write(
+            item_id, p, vendor_rep if isinstance(vendor_rep, dict) else None
+        )
     return ([s for s in href.strip("/").split("/") if s], {"temperature": round(float(p))})
 
 
