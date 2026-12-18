@@ -225,6 +225,15 @@
       },
       "energy_saving_active": {
         "name": "Energiebesparing actief"
+      },
+      "voice_guide": {
+        "name": "Stemgids"
+      },
+      "grayscale_display": {
+        "name": "Grijswaardenweergave"
+      },
+      "color_inversion": {
+        "name": "Kleurinversie"
       }
     },
     "button": {
@@ -2468,6 +2477,12 @@
       },
       "uv_sterilization_type": {
         "name": "Type UV-sterilisatie"
+      },
+      "family_board_image_count": {
+        "name": "Family Board-afbeeldingen"
+      },
+      "family_board_updated": {
+        "name": "Family Board bijgewerkt"
       }
     },
     "switch": {

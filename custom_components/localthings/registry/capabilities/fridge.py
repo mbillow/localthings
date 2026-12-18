@@ -28,7 +28,7 @@ from ..entities import (
     SwitchDesc,
     TimeDesc,
 )
-from .common import filter_reset_button, int_or_none, normalize_temp_unit
+from .common import filter_reset_button, int_or_none, normalize_temp_unit, parse_iso_utc
 
 # Display names for the beverage zone, flex zone, ice type, and
 # ice-making-status enums below live in translations/en.json, keyed by the
@@ -1628,6 +1628,78 @@ REFRIGERATION_FALLBACK = Capability(
             entity_category="diagnostic",
             value_fn=lambda v: bool(v),
             exists_fn=lambda rep, resources: "/refrigeration/vs/0" not in resources,
+        ),
+    ),
+)
+
+
+# Family Hub screen resources. /accessibility/vs/0 nests each setting as
+# {value: "on"/"off", supportedValues: [...]}; both nested and flat writes
+# timed out live on a 24K_REF_LCD_FHUB9.0 (2026-12-18) and the value never
+# changed, so these stay read-only.
+def _accessibility_value(v):
+    if isinstance(v, dict):
+        return v.get("value") == "on"
+    return None
+
+
+def _accessibility_sensor(key, field, icon):
+    return BinarySensorDesc(
+        key=key,
+        field=field,
+        icon=icon,
+        entity_category="diagnostic",
+        value_fn=_accessibility_value,
+        exists_fn=lambda rep, resources, f=field: isinstance(rep.get(f), dict),
+    )
+
+
+FAMILY_HUB_ACCESSIBILITY = Capability(
+    href="/accessibility/vs/0",
+    poll_tier="warm",
+    entities=(
+        _accessibility_sensor("voice_guide", "voiceguide", "mdi:account-voice"),
+        _accessibility_sensor("grayscale_display", "grayscale", "mdi:invert-colors"),
+        _accessibility_sensor("color_inversion", "colorinversion", "mdi:contrast-circle"),
+    ),
+)
+
+
+def _udo_contents(rep):
+    contents = rep.get("x.com.samsung.da.contents")
+    return contents if isinstance(contents, list) else []
+
+
+# The photo frame's content list: file ids, MIME types and expiry times of
+# the images the screen shows. Only the count and update time are surfaced;
+# the file ids themselves identify nothing a user can act on.
+FAMILY_HUB_UDO_CONTENTS = Capability(
+    href="/udo/contents/provider/vs/0",
+    poll_tier="cold",
+    entities=(
+        SensorDesc(
+            key="family_board_image_count",
+            icon="mdi:image-multiple",
+            entity_category="diagnostic",
+            rep_fn=lambda rep: len(_udo_contents(rep)),
+            extra_state_attributes_fn=lambda rep, resources: {
+                "mimetypes": sorted(
+                    {
+                        c.get("x.com.samsung.da.mimetype")
+                        for c in _udo_contents(rep)
+                        if isinstance(c, dict)
+                    }
+                    - {None}
+                )
+            },
+        ),
+        SensorDesc(
+            key="family_board_updated",
+            field="x.com.samsung.da.updatetime",
+            icon="mdi:image-sync",
+            entity_category="diagnostic",
+            device_class="timestamp",
+            value_fn=parse_iso_utc,
         ),
     ),
 )

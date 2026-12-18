@@ -225,6 +225,15 @@
       },
       "energy_saving_active": {
         "name": "Energy saving active"
+      },
+      "voice_guide": {
+        "name": "Voice guide"
+      },
+      "grayscale_display": {
+        "name": "Grayscale display"
+      },
+      "color_inversion": {
+        "name": "Color inversion"
       }
     },
     "button": {
@@ -2468,6 +2477,12 @@
       },
       "uv_sterilization_type": {
         "name": "UV sterilization type"
+      },
+      "family_board_image_count": {
+        "name": "Family Board images"
+      },
+      "family_board_updated": {
+        "name": "Family Board updated"
       }
     },
     "switch": {
