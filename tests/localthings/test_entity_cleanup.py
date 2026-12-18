@@ -131,6 +131,7 @@ async def test_every_fixture_keeps_every_entity_it_registers(hass, name):
             bound=discover(resources, registry.capabilities, registry.pattern_capabilities),
             discovery_resources=resources,
             discovery_canonical=lambda subdevice: resources,
+            has_href=lambda href: href in resources,
             device_key=MOCK_SERIAL,
             device_type_name=registry.name,
             subdevices=[],

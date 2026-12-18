@@ -631,15 +631,24 @@ class CredentialHint:
 
     @property
     def suggests_psk(self) -> bool:
-        """PSK bit set and certificate bit clear.
+        """PSK bit set and certificate bit clear: the device needs a PSK.
 
-        Matched the carrier on every unit reported in #435: `sct: 8` boards
-        take our certificate, `sct: 1` boards refuse it. Unknown or mixed
-        bits suggest nothing, so the certificate step keeps its place.
+        Every `sct: 1` unit reported so far refused every certificate.
         """
-        return (
-            self.sct is not None and bool(self.sct & _SCT_PSK) and not self.sct & _SCT_CERTIFICATE
-        )
+        return self._only(_SCT_PSK, _SCT_CERTIFICATE)
+
+    @property
+    def suggests_certificate(self) -> bool:
+        """Certificate bit set and PSK bit clear: self-signed, then AC14K_M.
+
+        `sct: 8` units take the self-signed leaf, and the ones that refuse it
+        want a leaf chained to AC14K_M rather than a PSK.
+        """
+        return self._only(_SCT_CERTIFICATE, _SCT_PSK)
+
+    def _only(self, wanted: int, excluded: int) -> bool:
+        # Unknown or mixed bits suggest nothing, so every credential stays offered.
+        return self.sct is not None and bool(self.sct & wanted) and not self.sct & excluded
 
 
 def read_credential_hint(host: str, port: int | None = None) -> CredentialHint:

@@ -341,6 +341,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Wentylator okapu"
       }
     },
     "light": {
@@ -355,6 +358,9 @@
       },
       "drum_light": {
         "name": "Oświetlenie bębna"
+      },
+      "hood_light": {
+        "name": "Oświetlenie okapu"
       }
     },
     "number": {
@@ -363,6 +369,9 @@
       },
       "delay_start_hours": {
         "name": "Opóźniony start"
+      },
+      "delay_end_hours": {
+        "name": "Opóźnione zakończenie"
       },
       "dispense_capacity": {
         "name": "Ilość nalewania"
@@ -417,6 +426,9 @@
       },
       "channel_level_center": {
         "name": "Poziom centralnego"
+      },
+      "channel_level_front": {
+        "name": "Poziom przednich"
       },
       "channel_level_front_top": {
         "name": "Poziom przednich górnych"
@@ -574,12 +586,12 @@
           "03": "Wysoka"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Twardość wody dla detergentu",
+      "detergent_concentration": {
+        "name": "Stężenie detergentu",
         "state": {
-          "01": "Miękka",
-          "02": "Średnia",
-          "03": "Twarda"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {
@@ -680,7 +692,19 @@
           "b0": "Akcesoria",
           "92": "Air Wash",
           "b4": "Odzież outdoorowa",
-          "95": "Suszenie czasowe"
+          "95": "Suszenie czasowe",
+          "f1": "Bawełna",
+          "2c": "Syntetyki",
+          "23": "Delikatne",
+          "ce": "Pościel",
+          "56": "Ręczniki",
+          "24": "Suszenie czasowe",
+          "25": "Szybkie suszenie",
+          "ec": "Koszule",
+          "0b": "Odświeżanie powietrzem",
+          "0d": "Pielęgnacja pościeli powietrzem",
+          "0c": "Higiena powietrzem",
+          "87": "Suszenie na półce"
         }
       },
       "dryer_cycle_table_03": {
@@ -1071,7 +1095,14 @@
           "medium": "Średnia",
           "high": "Wysoka",
           "extra_low": "Bardzo niska",
-          "extra_high": "Bardzo wysoka"
+          "extra_high": "Bardzo wysoka",
+          "400": "400 obr/min",
+          "600": "600 obr/min",
+          "800": "800 obr/min",
+          "1000": "1000 obr/min",
+          "1200": "1200 obr/min",
+          "1400": "1400 obr/min",
+          "1600": "1600 obr/min"
         }
       },
       "wash_temperature": {
@@ -1083,7 +1114,16 @@
           "warm": "Ciepła",
           "hot": "Gorąca",
           "extra_hot": "Bardzo gorąca",
-          "tap_cold": "Zimna z kranu"
+          "tap_cold": "Zimna z kranu",
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "70": "70 °C",
+          "75": "75 °C",
+          "80": "80 °C",
+          "90": "90 °C",
+          "95": "95 °C"
         }
       },
       "washer_cycle_table_00": {
@@ -1170,7 +1210,14 @@
           "dc": "Szybkie pranie 15'",
           "e3": "Pranie codzienne",
           "e4": "Antyalergiczny",
-          "e7": "Szybkie pranie + suszenie"
+          "e7": "Szybkie pranie + suszenie",
+          "be": "Bawełna",
+          "bf": "Wełna",
+          "c2": "Dziecięce",
+          "e5": "Ręczniki",
+          "c3": "Odzież wierzchnia",
+          "c1": "Power Bubble",
+          "3c": "Oszczędzanie energii"
         }
       },
       "washer_cycle_table_02": {
@@ -1573,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Poziomy kąt żaluzji"
+      },
+      "erv_mode": {
+        "name": "Tryb",
+        "state": {
+          "auto": "Automatyczny",
+          "heatex": "Wymiana ciepła",
+          "bypass": "Bypass",
+          "sleep": "Uśpienie"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Prędkość wentylatora"
       }
     },
     "sensor": {
@@ -1607,7 +1666,10 @@
         "name": "Stan pomiaru powietrza"
       },
       "alarm_code": {
-        "name": "Kod alarmu"
+        "name": "Kod alarmu",
+        "state": {
+          "none": "Brak"
+        }
       },
       "auto_ventilation_action": {
         "name": "Działanie automatycznej wentylacji"
@@ -1772,7 +1834,6 @@
       "quick_wash": {
         "name": "Szybkie pranie",
         "state": {
-          "not_used": "Niedostępne",
           "off": "Wyłączone",
           "on": "Włączone"
         }
@@ -1854,7 +1915,10 @@
         "name": "{instance_name} — temperatura"
       },
       "job_beginning_status": {
-        "name": "Stan rozpoczęcia zadania"
+        "name": "Stan rozpoczęcia zadania",
+        "state": {
+          "none": "Brak"
+        }
       },
       "last_air_sensing_level": {
         "name": "Ostatni poziom pomiaru powietrza"
@@ -1954,7 +2018,7 @@
           "finish": "Zakończono",
           "steaming": "Para",
           "airwashing": "Air Wash",
-          "aidrying": "Suszenie",
+          "aidrying": "Suszenie AI",
           "drying": "Suszenie",
           "dryingwithdooropen": "Wentylacja",
           "cooling": "Chłodzenie",
@@ -2730,6 +2794,12 @@
       },
       "ai_energy_mode": {
         "name": "Tryb energii AI"
+      },
+      "erv_power": {
+        "name": "Wentylacja"
+      },
+      "front_vent": {
+        "name": "Przedni wylot powietrza"
       }
     },
     "time": {
@@ -2816,25 +2886,29 @@
         "title": "Dodaj urządzenie Samsung",
         "description": "Podaj adres IP urządzenia Samsung. LocalThings skonfiguruje je automatycznie przy użyciu certyfikatu z własnym podpisem — w przypadku większości urządzeń nic więcej nie jest potrzebne.",
         "data": {
-          "host": "Adres IP"
+          "host": "Adres IP",
+          "use_max_fragment_length": "Użyj max_fragment_length"
         },
         "data_description": {
-          "host": "Lokalny adres IP urządzenia Samsung (np. 192.168.1.50)."
+          "host": "Lokalny adres IP urządzenia Samsung (np. 192.168.1.50).",
+          "use_max_fragment_length": "Dla urządzeń, które rozłączają się z Wi-Fi podczas konfiguracji. Konfiguracja sama próbuje tego po przekroczeniu czasu handshake; zaznacz, aby używać od początku."
         }
       },
       "user_reuse": {
         "title": "Dodaj urządzenie Samsung",
         "description": "Podaj adres IP urządzenia Samsung. Zostaną ponownie użyte poświadczenia CA z istniejącego urządzenia LocalThings.",
         "data": {
-          "host": "Adres IP"
+          "host": "Adres IP",
+          "use_max_fragment_length": "Użyj max_fragment_length"
         },
         "data_description": {
-          "host": "Lokalny adres IP urządzenia Samsung (np. 192.168.1.50)."
+          "host": "Lokalny adres IP urządzenia Samsung (np. 192.168.1.50).",
+          "use_max_fragment_length": "Dla urządzeń, które rozłączają się z Wi-Fi podczas konfiguracji. Konfiguracja sama próbuje tego po przekroczeniu czasu handshake; zaznacz, aby używać od początku."
         }
       },
       "credential": {
         "title": "Certyfikat odrzucony",
-        "description": "{host} odrzucił automatyczny certyfikat. Niektóre urządzenia zamiast certyfikatu używają klucza współdzielonego (PSK). LocalThings nie może sam uzyskać tego klucza, więc zaimportuj klucz, który już masz. Dostępny jest też certyfikat CA AC14K_M, ale nie zgłoszono żadnego urządzenia, które odrzuciło automatyczny certyfikat, a przyjęło taki.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Nasz plan, dotychczasowe ustalenia i miejsce na opinie znajdziesz w [zgłoszeniu #435]({issue_url}).",
+        "description": "{host} odrzucił automatyczny certyfikat, a jego niezaszyfrowane metadane zabezpieczeń nie mówią, jakich poświadczeń używa zamiast niego. Niektóre urządzenia używają klucza współdzielonego (PSK), którego LocalThings nie może sam uzyskać, więc zaimportuj klucz, który już masz. Inne sprawdzają certyfikat względem CA AC14K_M firmy Samsung.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
         "menu_options": {
           "psk_owner": "Zaimportuj klucz współdzielony właściciela",
           "psk_peer": "Zaimportuj klucz współdzielony peera",
@@ -2843,7 +2917,7 @@
       },
       "credential_psk": {
         "title": "To urządzenie prawdopodobnie używa klucza współdzielonego",
-        "description": "{host} odrzucił automatyczny certyfikat, a jego nieszyfrowane metadane bezpieczeństwa wskazują, że uwierzytelnia się zamiast tego kluczem współdzielonym (PSK). LocalThings nie może sam uzyskać tego klucza, więc zaimportuj klucz, który już masz. Dostępny jest też certyfikat CA AC14K_M, ale nie zgłoszono żadnego urządzenia, które odrzuciło automatyczny certyfikat, a przyjęło taki.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Nasz plan, dotychczasowe ustalenia i miejsce na opinie znajdziesz w [zgłoszeniu #435]({issue_url}).",
+        "description": "{host} odrzucił automatyczny certyfikat, a jego nieszyfrowane metadane bezpieczeństwa wskazują, że uwierzytelnia się zamiast tego kluczem współdzielonym (PSK). LocalThings nie może sam uzyskać tego klucza, więc zaimportuj klucz, który już masz.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
         "menu_options": {
           "psk_owner": "Zaimportuj klucz współdzielony właściciela",
           "psk_peer": "Zaimportuj klucz współdzielony peera",
@@ -2852,7 +2926,7 @@
       },
       "credential_timeout": {
         "title": "Urządzenie przestało odpowiadać",
-        "description": "{host} odpowiedział na porcie swojego lokalnego API, ale przestał odpowiadać podczas wymiany certyfikatu, także po ponownej próbie. Niektóre urządzenia tak się zachowują, gdy zamiast certyfikatu używają klucza współdzielonego (PSK). Inne wciąż utrzymują stare połączenie, które zwalnia ponowne uruchomienie urządzenia. Jeśli właśnie je uruchomiłeś ponownie, spróbuj jeszcze raz. W przeciwnym razie zaimportuj klucz współdzielony, który już masz: LocalThings nie może go sam uzyskać. Dostępny jest też certyfikat CA AC14K_M, ale nie zgłoszono żadnego urządzenia, które zignorowało automatyczny certyfikat, a przyjęło taki.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Nasz plan, dotychczasowe ustalenia i miejsce na opinie znajdziesz w [zgłoszeniu #435]({issue_url}).",
+        "description": "{host} odpowiedział na porcie swojego lokalnego API, ale przestał odpowiadać podczas uzgadniania certyfikatu, nawet po ponownej próbie. Niektóre urządzenia tak robią, gdy potrzebują innych poświadczeń niż automatyczny certyfikat. Inne wciąż utrzymują stare połączenie, które zwalnia ponowne uruchomienie urządzenia. Jeśli właśnie je uruchomiono ponownie, spróbuj jeszcze raz. W przeciwnym razie wybierz poświadczenia. LocalThings nie może sam uzyskać klucza współdzielonego, więc importuj go tylko, jeśli już go masz.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
         "menu_options": {
           "retry_probe": "Spróbuj ponownie",
           "psk_owner": "Zaimportuj klucz współdzielony właściciela",
@@ -2862,7 +2936,7 @@
       },
       "ca_rejected": {
         "title": "Certyfikat nadal odrzucony",
-        "description": "{host} odrzucił również certyfikat podpisany przez to CA. To zgadza się ze wszystkimi dotychczasowymi zgłoszeniami: żadne urządzenie, które odrzuciło automatyczny certyfikat, nie przyjęło CA AC14K_M. Możliwe, że używa klucza współdzielonego. Dokładny alert znajdziesz w logu Home Assistant.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Nasz plan, dotychczasowe ustalenia i miejsce na opinie znajdziesz w [zgłoszeniu #435]({issue_url}).",
+        "description": "{host} odrzucił również certyfikat podpisany przez to CA. Sprawdź, czy wklejono CA AC14K_M i pasujący do niego klucz, albo zaimportuj zamiast tego klucz współdzielony: urządzenie może go używać. Dokładny alert znajdziesz w logu Home Assistant.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
         "menu_options": {
           "psk_owner": "Zaimportuj klucz współdzielony właściciela",
           "psk_peer": "Zaimportuj klucz współdzielony peera",
@@ -2871,7 +2945,7 @@
       },
       "fallback_ca": {
         "title": "Certyfikat CA AC14K_M",
-        "description": "Wklej certyfikat CA AC14K_M i klucz prywatny. LocalThings podpisze nimi certyfikat urządzenia dla {host}.",
+        "description": "Niektóre urządzenia sprawdzają certyfikat względem CA AC14K_M firmy Samsung i odrzucają automatyczny certyfikat z podpisem własnym. Wklej certyfikat CA AC14K_M i klucz prywatny. LocalThings podpisze nimi certyfikat urządzenia dla {host}.",
         "data": {
           "ca_cert_pem": "Certyfikat CA (PEM)",
           "ca_key_pem": "Klucz prywatny CA (PEM)"
@@ -2883,7 +2957,7 @@
       },
       "psk_owner": {
         "title": "Klucz współdzielony właściciela",
-        "description": "Wprowadź klucz współdzielony właściciela dla {host}. Tożsamość to UUID właściciela OCF, uzupełniany automatycznie, jeśli urządzenie go podaje. Przed dodaniem LocalThings sprawdza klucz na urządzeniu i zapisuje, które urządzenie odpowiedziało.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Nasz plan, dotychczasowe ustalenia i miejsce na opinie znajdziesz w [zgłoszeniu #435]({issue_url}).",
+        "description": "Wprowadź klucz współdzielony właściciela dla {host}. Tożsamość to UUID właściciela OCF, uzupełniany automatycznie, jeśli urządzenie go podaje. Przed dodaniem LocalThings sprawdza klucz na urządzeniu i zapisuje, które urządzenie odpowiedziało.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
         "data": {
           "psk_identity": "Tożsamość (UUID właściciela)",
           "psk_key": "Klucz"
@@ -2894,7 +2968,7 @@
       },
       "psk_peer": {
         "title": "Klucz współdzielony peera",
-        "description": "Wprowadź parowe poświadczenie peera zainstalowane na {host} obok własności Samsunga, dokładnie tak, jak podało je narzędzie, które je zainstalowało. Ani tożsamości, ani klucza nie da się odczytać z urządzenia. Przed dodaniem LocalThings sprawdza klucz na urządzeniu i zapisuje, które urządzenie odpowiedziało.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Nasz plan, dotychczasowe ustalenia i miejsce na opinie znajdziesz w [zgłoszeniu #435]({issue_url}).",
+        "description": "Wprowadź parowe poświadczenie peera zainstalowane na {host} obok własności Samsunga, dokładnie tak, jak podało je narzędzie, które je zainstalowało. Ani tożsamości, ani klucza nie da się odczytać z urządzenia. Przed dodaniem LocalThings sprawdza klucz na urządzeniu i zapisuje, które urządzenie odpowiedziało.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
         "data": {
           "psk_identity": "Tożsamość (UUID peera)",
           "psk_key": "Klucz"
@@ -2907,10 +2981,12 @@
         "title": "Zmień adres urządzenia",
         "description": "Podaj aktualny adres IP urządzenia. Wszystko inne pozostanie bez zmian — encje, historia i automatyzacje zostaną zachowane.",
         "data": {
-          "host": "Adres IP"
+          "host": "Adres IP",
+          "use_max_fragment_length": "Użyj max_fragment_length"
         },
         "data_description": {
-          "host": "Lokalny adres IP urządzenia Samsung (np. 192.168.1.50)."
+          "host": "Lokalny adres IP urządzenia Samsung (np. 192.168.1.50).",
+          "use_max_fragment_length": "Zaznaczone: zawsze używaj. Niezaznaczone: najpierw zwykły handshake, a max_fragment_length tylko po przekroczeniu czasu."
         }
       },
       "confirm_unknown_type": {
@@ -2951,7 +3027,7 @@
       "handshake_timeout": "Urządzenie odpowiedziało na porcie lokalnego API, ale nie ukończyło uzgadniania DTLS. Zwykle oznacza to, że wciąż utrzymuje sesję z poprzedniej próby — odczekaj około minuty i spróbuj ponownie.",
       "cert_rejected": "Urządzenie odrzuciło certyfikat. Najprawdopodobniej certyfikat i klucz CA nie pochodzą z CA AC14K_M, któremu ufa to urządzenie, albo do siebie nie pasują. Dokładny alert wysłany przez urządzenie znajdziesz w dzienniku Home Assistant.",
       "psk_rejected": "Urządzenie odrzuciło klucz współdzielony. Tożsamość lub klucz są nieprawidłowe albo należą do innego urządzenia lub do właściciela, który się od tego czasu zmienił. Dokładny alert znajdziesz w logu Home Assistant.",
-      "identity_unproven": "Klucz zadziałał, ale urządzenie nie podało swojego identyfikatora urządzenia OCF przez szyfrowane połączenie, więc LocalThings nie może potwierdzić, które urządzenie ma ten klucz, i go nie doda. Spróbuj ponownie, gdy urządzenie jest wybudzone. Jeśli problem się powtarza, daj nam znać w [zgłoszeniu #435]({issue_url}) i dołącz log Home Assistant.",
+      "identity_unproven": "Klucz zadziałał, ale urządzenie nie podało swojego identyfikatora urządzenia OCF przez szyfrowane połączenie, więc LocalThings nie może potwierdzić, które urządzenie ma ten klucz, i go nie doda. Spróbuj ponownie, gdy urządzenie jest wybudzone. Jeśli problem się powtarza, [utwórz zgłoszenie]({issues_url}) i dołącz log Home Assistant.",
       "invalid_psk_identity": "Wprowadź tożsamość jako UUID, na przykład 12345678-1234-1234-1234-123456789abc.",
       "psk_identity_zero_byte": "Ten UUID zawiera bajt zerowy, którego zainstalowany transport nie może przesłać. Zachowaj odzyskaną tożsamość bez zmian.",
       "invalid_psk_key": "Wprowadź klucz jako 32 lub 64 znaki szesnastkowe.",
@@ -2967,7 +3043,8 @@
       "invalid_token": "Urządzenie odrzuciło ten token. Pozostaw pole puste, aby poprosić o nowy.",
       "callback_port_in_use": "Port 8889 jest już zajęty w Home Assistant, zwykle przez wciąż oczekujące żądanie tokenu. Spróbuj ponownie za półtorej minuty.",
       "callback_cert_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło samopodpisany certyfikat Home Assistant. Wklej certyfikat i klucz CA AC14K_M, aby LocalThings podpisał certyfikat, który zostanie zaakceptowany; potem żądanie tokenu zostanie powtórzone.",
-      "callback_ca_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło również certyfikat podpisany przez AC14K_M. Wklej token uzyskany w inny sposób; błąd uzgadniania znajdziesz w dzienniku Home Assistant."
+      "callback_ca_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło również certyfikat podpisany przez AC14K_M. Wklej token uzyskany w inny sposób; błąd uzgadniania znajdziesz w dzienniku Home Assistant.",
+      "ca_refused": "{host} odrzucił również certyfikat podpisany przez to CA. Według metadanych zabezpieczeń używa tylko certyfikatów, więc sprawdź, czy wklejono CA AC14K_M i pasujący do niego klucz. Dokładny alert znajdziesz w logu Home Assistant."
     },
     "abort": {
       "already_configured": "Urządzenie jest już skonfigurowane",
@@ -3125,6 +3202,9 @@
     },
     "resource_href_required": {
       "message": "Wymagany jest href zasobu."
+    },
+    "write_href_query": {
+      "message": "Zapis nie może zawierać zapytania: {href} je zawiera. Zapisz do ścieżki bez niego."
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Namaczanie w pianie nie jest dostępne w wybranym cyklu."

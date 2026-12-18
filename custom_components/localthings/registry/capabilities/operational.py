@@ -126,6 +126,16 @@ def _delay_field(rep):
     )
 
 
+def _delay_translation_key(resources):
+    """Laundry's delay counts down to the cycle's end (see _delay_field), so
+    it is named "Delay end" there (#1078). Only the name moves: the key, and
+    with it the entity ID, stays delay_start_hours."""
+    rep = resources.get("/operational/state/vs/0")
+    if not rep or _delay_field(rep) != _DELAY_END:
+        return "delay_start_hours"
+    return "delay_end_hours"
+
+
 def _delay_finish_at(rep):
     """The clock time a pending delay currently points at.
 
@@ -280,6 +290,7 @@ OPERATIONAL_STATE = Capability(
         ),
         NumberDesc(
             key="delay_start_hours",
+            translation_key=_delay_translation_key,
             icon="mdi:timer-plus-outline",
             device_class="duration",
             unit="h",

@@ -341,6 +341,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilator afzuigkap"
       }
     },
     "light": {
@@ -355,6 +358,9 @@
       },
       "drum_light": {
         "name": "Trommellicht"
+      },
+      "hood_light": {
+        "name": "Verlichting afzuigkap"
       }
     },
     "number": {
@@ -363,6 +369,9 @@
       },
       "delay_start_hours": {
         "name": "Uitgestelde start"
+      },
+      "delay_end_hours": {
+        "name": "Uitgesteld einde"
       },
       "dispense_capacity": {
         "name": "Schenkhoeveelheid"
@@ -417,6 +426,9 @@
       },
       "channel_level_center": {
         "name": "Centerniveau"
+      },
+      "channel_level_front": {
+        "name": "Niveau voor"
       },
       "channel_level_front_top": {
         "name": "Topniveau voor"
@@ -574,12 +586,12 @@
           "03": "Hoog"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Waterhardheid voor wasmiddel",
+      "detergent_concentration": {
+        "name": "Concentratie wasmiddel",
         "state": {
-          "01": "Zacht",
-          "02": "Gemiddeld",
-          "03": "Hard"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {
@@ -680,7 +692,19 @@
           "b0": "Accessoires",
           "92": "Luchtverfrissing",
           "b4": "Outdoorverzorging",
-          "95": "Tijdprogramma"
+          "95": "Tijdprogramma",
+          "f1": "Katoen",
+          "2c": "Synthetisch",
+          "23": "Fijne was",
+          "ce": "Beddengoed",
+          "56": "Handdoeken",
+          "24": "Tijdprogramma",
+          "25": "Snel drogen",
+          "ec": "Overhemden",
+          "0b": "Opfrissen met lucht",
+          "0d": "Beddengoedverzorging met lucht",
+          "0c": "Hygiëne met lucht",
+          "87": "Drogen op rek"
         }
       },
       "dryer_cycle_table_03": {
@@ -1071,7 +1095,14 @@
           "medium": "Gemiddeld",
           "high": "Hoog",
           "extra_low": "Extra laag",
-          "extra_high": "Extra hoog"
+          "extra_high": "Extra hoog",
+          "400": "400 tpm",
+          "600": "600 tpm",
+          "800": "800 tpm",
+          "1000": "1000 tpm",
+          "1200": "1200 tpm",
+          "1400": "1400 tpm",
+          "1600": "1600 tpm"
         }
       },
       "wash_temperature": {
@@ -1083,7 +1114,16 @@
           "warm": "Warm",
           "hot": "Heet",
           "extra_hot": "Extra heet",
-          "tap_cold": "Koud leidingwater"
+          "tap_cold": "Koud leidingwater",
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "70": "70 °C",
+          "75": "75 °C",
+          "80": "80 °C",
+          "90": "90 °C",
+          "95": "95 °C"
         }
       },
       "washer_cycle_table_00": {
@@ -1170,7 +1210,14 @@
           "dc": "15' Snelle was",
           "e3": "Dagelijkse was",
           "e4": "Anti-allergie",
-          "e7": "Snel wassen+drogen"
+          "e7": "Snel wassen+drogen",
+          "be": "Katoen",
+          "bf": "Wol",
+          "c2": "Babykleding",
+          "e5": "Handdoeken",
+          "c3": "Outdoor",
+          "c1": "Power Bubble",
+          "3c": "Energiebesparing"
         }
       },
       "washer_cycle_table_02": {
@@ -1573,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Horizontale lamelhoek"
+      },
+      "erv_mode": {
+        "name": "Modus",
+        "state": {
+          "auto": "Automatisch",
+          "heatex": "Warmteterugwinning",
+          "bypass": "Bypass",
+          "sleep": "Slaap"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Ventilatorsnelheid"
       }
     },
     "sensor": {
@@ -1607,7 +1666,10 @@
         "name": "Status luchtmeting"
       },
       "alarm_code": {
-        "name": "Alarmcode"
+        "name": "Alarmcode",
+        "state": {
+          "none": "Geen"
+        }
       },
       "auto_ventilation_action": {
         "name": "Actie automatische ventilatie"
@@ -1772,7 +1834,6 @@
       "quick_wash": {
         "name": "Snelwas",
         "state": {
-          "not_used": "Niet beschikbaar",
           "off": "Uit",
           "on": "Aan"
         }
@@ -1854,7 +1915,10 @@
         "name": "{instance_name} temperatuur"
       },
       "job_beginning_status": {
-        "name": "Status programmastart"
+        "name": "Status programmastart",
+        "state": {
+          "none": "Geen"
+        }
       },
       "last_air_sensing_level": {
         "name": "Laatste luchtmeetniveau"
@@ -1954,7 +2018,7 @@
           "finish": "Voltooid",
           "steaming": "Stomen",
           "airwashing": "Luchtreiniging",
-          "aidrying": "Drogen",
+          "aidrying": "AI-drogen",
           "drying": "Drogen",
           "dryingwithdooropen": "Ventileren",
           "cooling": "Koelen",
@@ -2730,6 +2794,12 @@
       },
       "ai_energy_mode": {
         "name": "AI-energiemodus"
+      },
+      "erv_power": {
+        "name": "Ventilatie"
+      },
+      "front_vent": {
+        "name": "Voorste ventilatie"
       }
     },
     "time": {
@@ -2816,25 +2886,29 @@
         "title": "Samsung-apparaat toevoegen",
         "description": "Voer het IP-adres van je Samsung-apparaat in. LocalThings stelt het automatisch in met een zelfondertekend certificaat; de meeste apparaten hebben verder niets nodig.",
         "data": {
-          "host": "IP-adres"
+          "host": "IP-adres",
+          "use_max_fragment_length": "max_fragment_length gebruiken"
         },
         "data_description": {
-          "host": "Het lokale IP-adres van je Samsung-apparaat (bijvoorbeeld 192.168.1.50)."
+          "host": "Het lokale IP-adres van je Samsung-apparaat (bijvoorbeeld 192.168.1.50).",
+          "use_max_fragment_length": "Voor apparaten die tijdens het instellen van wifi wegvallen. Het instellen probeert het al zelf na een verlopen handshake; vink aan om het meteen te gebruiken."
         }
       },
       "user_reuse": {
         "title": "Samsung-apparaat toevoegen",
         "description": "Voer het IP-adres van je Samsung-apparaat in. De CA-inloggegevens van een bestaand LocalThings-apparaat worden hergebruikt.",
         "data": {
-          "host": "IP-adres"
+          "host": "IP-adres",
+          "use_max_fragment_length": "max_fragment_length gebruiken"
         },
         "data_description": {
-          "host": "Het lokale IP-adres van je Samsung-apparaat (bijvoorbeeld 192.168.1.50)."
+          "host": "Het lokale IP-adres van je Samsung-apparaat (bijvoorbeeld 192.168.1.50).",
+          "use_max_fragment_length": "Voor apparaten die tijdens het instellen van wifi wegvallen. Het instellen probeert het al zelf na een verlopen handshake; vink aan om het meteen te gebruiken."
         }
       },
       "credential": {
         "title": "Certificaat geweigerd",
-        "description": "{host} heeft het automatische certificaat geweigerd. Sommige apparaten gebruiken een pre-shared key in plaats van een certificaat. LocalThings kan die sleutel niet zelf verkrijgen, dus importeer er een die je al hebt. Er wordt ook een AC14K_M-CA-certificaat aangeboden, maar er is nog geen apparaat gemeld dat het automatische certificaat weigerde en dat wel accepteerde.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. Ons plan, wat we tot nu toe hebben ontdekt en een plek om feedback te geven staan in [issue #435]({issue_url}).",
+        "description": "{host} heeft het automatische certificaat geweigerd, en de onversleutelde beveiligingsmetadata zeggen niet welke inloggegevens het in plaats daarvan gebruikt. Sommige apparaten gebruiken een pre-shared key, die LocalThings niet zelf kan verkrijgen, dus importeer er een die je al hebt. Andere controleren het certificaat tegen Samsungs AC14K_M-CA.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.",
         "menu_options": {
           "psk_owner": "Een owner-pre-shared key importeren",
           "psk_peer": "Een peer-pre-shared key importeren",
@@ -2843,7 +2917,7 @@
       },
       "credential_psk": {
         "title": "Dit apparaat gebruikt waarschijnlijk een pre-shared key",
-        "description": "{host} heeft het automatische certificaat geweigerd, en de onversleutelde beveiligingsgegevens geven aan dat het zich in plaats daarvan met een pre-shared key authenticeert. LocalThings kan die sleutel niet zelf verkrijgen, dus importeer er een die je al hebt. Er wordt ook een AC14K_M-CA-certificaat aangeboden, maar er is nog geen apparaat gemeld dat het automatische certificaat weigerde en dat wel accepteerde.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. Ons plan, wat we tot nu toe hebben ontdekt en een plek om feedback te geven staan in [issue #435]({issue_url}).",
+        "description": "{host} heeft het automatische certificaat geweigerd, en de onversleutelde beveiligingsgegevens geven aan dat het zich in plaats daarvan met een pre-shared key authenticeert. LocalThings kan die sleutel niet zelf verkrijgen, dus importeer er een die je al hebt.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.",
         "menu_options": {
           "psk_owner": "Een owner-pre-shared key importeren",
           "psk_peer": "Een peer-pre-shared key importeren",
@@ -2852,7 +2926,7 @@
       },
       "credential_timeout": {
         "title": "Apparaat reageert niet meer",
-        "description": "{host} antwoordde op de poort van zijn lokale API, maar reageerde tijdens de certificaathandshake niet meer, ook niet na een nieuwe poging. Sommige apparaten doen dat wanneer ze een pre-shared key gebruiken in plaats van een certificaat. Andere houden nog een oude verbinding vast, die een herstart van het apparaat vrijgeeft. Heb je het apparaat net herstart, probeer het dan opnieuw. Importeer anders een pre-shared key die je al hebt: LocalThings kan die niet zelf verkrijgen. Er wordt ook een AC14K_M-CA-certificaat aangeboden, maar er is nog geen apparaat gemeld dat het automatische certificaat negeerde en dat wel accepteerde.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. Ons plan, wat we tot nu toe hebben ontdekt en een plek om feedback te geven staan in [issue #435]({issue_url}).",
+        "description": "{host} antwoordde op de poort van zijn lokale API, maar reageerde niet meer tijdens de certificaat-handshake, ook niet na een nieuwe poging. Sommige apparaten doen dat als ze andere inloggegevens nodig hebben dan het automatische certificaat. Andere houden nog een oude verbinding vast, die een herstart van het apparaat vrijgeeft. Heb je het apparaat net herstart, probeer het dan opnieuw. Kies anders inloggegevens. LocalThings kan een pre-shared key niet zelf verkrijgen, dus importeer er alleen een als je die al hebt.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.",
         "menu_options": {
           "retry_probe": "Opnieuw proberen",
           "psk_owner": "Een owner-pre-shared key importeren",
@@ -2862,7 +2936,7 @@
       },
       "ca_rejected": {
         "title": "Certificaat nog steeds geweigerd",
-        "description": "{host} heeft ook het certificaat geweigerd dat met die CA is ondertekend. Dat klopt met alle meldingen tot nu toe: geen apparaat dat het automatische certificaat weigerde, heeft een AC14K_M-CA geaccepteerd. Mogelijk gebruikt het een pre-shared key. Het Home Assistant-logboek bevat de exacte alert.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. Ons plan, wat we tot nu toe hebben ontdekt en een plek om feedback te geven staan in [issue #435]({issue_url}).",
+        "description": "{host} heeft ook het certificaat geweigerd dat met die CA is ondertekend. Controleer of je de AC14K_M-CA en de bijbehorende sleutel hebt geplakt, of importeer in plaats daarvan een pre-shared key: het apparaat gebruikt er mogelijk een. Het Home Assistant-logboek bevat de exacte alert.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.",
         "menu_options": {
           "psk_owner": "Een owner-pre-shared key importeren",
           "psk_peer": "Een peer-pre-shared key importeren",
@@ -2871,7 +2945,7 @@
       },
       "fallback_ca": {
         "title": "AC14K_M-CA-certificaat",
-        "description": "Plak het AC14K_M-CA-certificaat en de privésleutel. LocalThings ondertekent daarmee een apparaatcertificaat voor {host}.",
+        "description": "Sommige apparaten controleren het certificaat tegen Samsungs AC14K_M-CA en weigeren het automatische zelfondertekende certificaat. Plak het AC14K_M-CA-certificaat en de privésleutel. LocalThings ondertekent daarmee een apparaatcertificaat voor {host}.",
         "data": {
           "ca_cert_pem": "CA-certificaat (PEM)",
           "ca_key_pem": "Privésleutel van CA (PEM)"
@@ -2883,7 +2957,7 @@
       },
       "psk_owner": {
         "title": "Owner-pre-shared key",
-        "description": "Voer de owner-pre-shared key voor {host} in. De identiteit is de OCF-owner-UUID, die wordt ingevuld als het apparaat er een meldt. LocalThings controleert de sleutel bij het apparaat, en legt vast welk apparaat antwoordde, voordat het wordt toegevoegd.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. Ons plan, wat we tot nu toe hebben ontdekt en een plek om feedback te geven staan in [issue #435]({issue_url}).",
+        "description": "Voer de owner-pre-shared key voor {host} in. De identiteit is de OCF-owner-UUID, die wordt ingevuld als het apparaat er een meldt. LocalThings controleert de sleutel bij het apparaat, en legt vast welk apparaat antwoordde, voordat het wordt toegevoegd.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.",
         "data": {
           "psk_identity": "Identiteit (owner-UUID)",
           "psk_key": "Sleutel"
@@ -2894,7 +2968,7 @@
       },
       "psk_peer": {
         "title": "Peer-pre-shared key",
-        "description": "Voer de paarsgewijze peer-referentie in die naast Samsungs eigendom op {host} is geïnstalleerd, precies zoals het installatieprogramma die meldde. Identiteit noch sleutel kan van het apparaat worden gelezen. LocalThings controleert de sleutel bij het apparaat, en legt vast welk apparaat antwoordde, voordat het wordt toegevoegd.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. Ons plan, wat we tot nu toe hebben ontdekt en een plek om feedback te geven staan in [issue #435]({issue_url}).",
+        "description": "Voer de paarsgewijze peer-referentie in die naast Samsungs eigendom op {host} is geïnstalleerd, precies zoals het installatieprogramma die meldde. Identiteit noch sleutel kan van het apparaat worden gelezen. LocalThings controleert de sleutel bij het apparaat, en legt vast welk apparaat antwoordde, voordat het wordt toegevoegd.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.",
         "data": {
           "psk_identity": "Identiteit (peer-UUID)",
           "psk_key": "Sleutel"
@@ -2907,10 +2981,12 @@
         "title": "Apparaatadres wijzigen",
         "description": "Voer het huidige IP-adres van het apparaat in. De rest blijft ongewijzigd — de entiteiten, geschiedenis en automatiseringen blijven behouden.",
         "data": {
-          "host": "IP-adres"
+          "host": "IP-adres",
+          "use_max_fragment_length": "max_fragment_length gebruiken"
         },
         "data_description": {
-          "host": "Het lokale IP-adres van je Samsung-apparaat (bijvoorbeeld 192.168.1.50)."
+          "host": "Het lokale IP-adres van je Samsung-apparaat (bijvoorbeeld 192.168.1.50).",
+          "use_max_fragment_length": "Aangevinkt: altijd gebruiken. Niet aangevinkt: eerst een gewone handshake, max_fragment_length alleen als die verloopt."
         }
       },
       "confirm_unknown_type": {
@@ -2951,7 +3027,7 @@
       "handshake_timeout": "Het apparaat antwoordde op zijn lokale API-poort, maar voltooide de DTLS-handshake ook na een nieuwe poging niet. Probeer het opnieuw. Blijft het mislukken, dan maakt een herstart van het apparaat de verbindingen vrij die het nog vasthoudt; de exacte fout staat in het Home Assistant-logboek.",
       "cert_rejected": "Het apparaat heeft het certificaat geweigerd. Het CA-certificaat en de sleutel zijn waarschijnlijk niet van de AC14K_M-CA die dit apparaat vertrouwt, of ze horen niet bij elkaar. Het Home Assistant-logboek bevat de precieze alert die het apparaat stuurde.",
       "psk_rejected": "Het apparaat heeft de pre-shared key geweigerd. De identiteit of sleutel is onjuist, of hoort bij een ander apparaat of bij een eigenaar die inmiddels is gewijzigd. Het Home Assistant-logboek bevat de exacte alert.",
-      "identity_unproven": "De sleutel werkte, maar het apparaat meldde zijn OCF-apparaat-ID niet via de versleutelde verbinding. LocalThings kan dus niet bevestigen welk apparaat de sleutel heeft en voegt het niet toe. Probeer het opnieuw terwijl het apparaat wakker is. Blijft dit gebeuren, laat het ons dan weten in [issue #435]({issue_url}) met het Home Assistant-logboek erbij.",
+      "identity_unproven": "De sleutel werkte, maar het apparaat meldde zijn OCF-apparaat-ID niet via de versleutelde verbinding. LocalThings kan dus niet bevestigen welk apparaat de sleutel heeft en voegt het niet toe. Probeer het opnieuw terwijl het apparaat wakker is. Blijft dit gebeuren, [open dan een issue]({issues_url}) met het Home Assistant-logboek erbij.",
       "invalid_psk_identity": "Voer de identiteit in als UUID, bijvoorbeeld 12345678-1234-1234-1234-123456789abc.",
       "psk_identity_zero_byte": "Deze UUID bevat een nulbyte die het geïnstalleerde transport niet kan verzenden. Laat de herstelde identiteit ongewijzigd.",
       "invalid_psk_key": "Voer de sleutel in als 32 of 64 hexadecimale tekens.",
@@ -2967,7 +3043,8 @@
       "invalid_token": "Het apparaat heeft dat token geweigerd. Laat het veld leeg om een nieuw token aan te vragen.",
       "callback_port_in_use": "Poort 8889 is al in gebruik op Home Assistant, meestal door een tokenaanvraag die nog wacht. Probeer het over anderhalve minuut opnieuw.",
       "callback_cert_rejected": "Het apparaat belde terug op poort 8889, maar weigerde het zelfondertekende certificaat van Home Assistant. Plak het AC14K_M-CA-certificaat en de sleutel zodat LocalThings er een kan ondertekenen dat wel wordt geaccepteerd; daarna wordt de tokenaanvraag opnieuw uitgevoerd.",
-      "callback_ca_rejected": "Het apparaat belde terug op poort 8889, maar weigerde ook het met AC14K_M ondertekende certificaat. Plak een token dat je op een andere manier hebt verkregen; de handshakefout staat in het Home Assistant-logboek."
+      "callback_ca_rejected": "Het apparaat belde terug op poort 8889, maar weigerde ook het met AC14K_M ondertekende certificaat. Plak een token dat je op een andere manier hebt verkregen; de handshakefout staat in het Home Assistant-logboek.",
+      "ca_refused": "{host} heeft ook het certificaat geweigerd dat met die CA is ondertekend. Volgens de beveiligingsmetadata gebruikt het alleen certificaten, dus controleer of je de AC14K_M-CA en de bijbehorende sleutel hebt geplakt. Het Home Assistant-logboek bevat de exacte alert."
     },
     "abort": {
       "already_configured": "Apparaat is al geconfigureerd",
@@ -3125,6 +3202,9 @@
     },
     "resource_href_required": {
       "message": "Een resource-href is vereist."
+    },
+    "write_href_query": {
+      "message": "Een schrijfactie kan geen query bevatten: {href} heeft er een. Schrijf naar het pad zonder query."
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Bubble Soak is niet beschikbaar voor het geselecteerde programma."

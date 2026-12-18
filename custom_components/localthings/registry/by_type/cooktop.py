@@ -27,17 +27,20 @@ def _burner_list_board(rep, resources):
     return "/cooktop/status/vs/0" in resources
 
 
+def _hood_slot(resources):
+    return cooktop.is_legacy_hood_slot(resources) or cooktop.is_artik051_hood_slot(resources)
+
+
 _OPTIONS_POWER = dataclasses.replace(
     cooktop.COOKTOP_POWER,
     match_fn=lambda rep, resources: (
-        not _burner_list_board(rep, resources) and not cooktop.is_legacy_hood_slot(resources)
+        not _burner_list_board(rep, resources) and not _hood_slot(resources)
     ),
 )
 _OPTIONS_MODE = dataclasses.replace(
     cooktop.COOKTOP_MODE,
     match_fn=lambda rep, resources: (
-        not cooktop.is_legacy_radiant_cooktop(rep, resources)
-        and not cooktop.is_legacy_hood_slot(resources)
+        not cooktop.is_legacy_radiant_cooktop(rep, resources) and not _hood_slot(resources)
     ),
 )
 # POWER_VS_FALLBACK's own rule (the OCF-standard /power/0 wins) plus the
@@ -58,7 +61,12 @@ def _unique(caps):
 
 # They exclude the empty slot themselves, and fan.py and number.py pick their
 # entity classes by these capabilities.
-_HOOD_CAPS = (cooktop.LEGACY_HOOD_POWER, cooktop.LEGACY_HOOD_MODE)
+_HOOD_CAPS = (
+    cooktop.LEGACY_HOOD_POWER,
+    cooktop.LEGACY_HOOD_MODE,
+    cooktop.ARTIK051_HOOD_POWER,
+    cooktop.ARTIK051_HOOD_MODE,
+)
 
 
 REGISTRY = DeviceRegistry(
@@ -72,7 +80,9 @@ REGISTRY = DeviceRegistry(
                 [
                     *ignored.IGNORED,
                     *common.UNIVERSAL,
-                    common.POWER_GENERIC,
+                    # The ARTIK051 hood slot's /power/0 stays false whatever
+                    # the hood does.
+                    exclude_when(common.POWER_GENERIC, cooktop.is_artik051_hood_slot),
                     _OPTIONS_POWER,
                     _BURNER_LIST_POWER,
                     # /mode/vs/0 options-array boards.
@@ -80,6 +90,8 @@ REGISTRY = DeviceRegistry(
                     cooktop.LEGACY_RADIANT_MODE,
                     cooktop.LEGACY_HOOD_POWER,
                     cooktop.LEGACY_HOOD_MODE,
+                    cooktop.ARTIK051_HOOD_POWER,
+                    cooktop.ARTIK051_HOOD_MODE,
                     cooktop.DIAGNOSIS,
                     cooktop.COOKTOP_CONNECTED,
                     # /cooktop/status/vs/0 burnerList boards.

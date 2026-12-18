@@ -739,6 +739,8 @@ COVERAGE: list[Capability] = [
         "/preview/vs/0",
         "/schedule/vs/0",
         "/schedulewithoffset/vs/0",
+        # Two cleaning-schedule slots on a POWERbot VR7000 (issue #1084).
+        "/actions/vs/0",
         "/view/vs/0",
         # Command-only or one-off procedures: manual drive, homing, demo,
         # calibration, a manual dust emptying, descaling.

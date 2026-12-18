@@ -13,7 +13,6 @@
     "energy_saved_kwh",
     "finish_time",
     "firmware_update",
-    "job_beginning_status",
     "machine_state",
     "power_switch",
     "progress",

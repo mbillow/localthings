@@ -1,7 +1,8 @@
 # Samsung TV
 
 A Samsung TV reporting `oic.d.tv` uses the Tizen capability profile shared
-with Smart Monitors, plus its own entities:
+with Smart Monitors and The Premiere projectors (`x.com.st.d.projector`), plus
+its own entities:
 
 - **Media player** on the shared AV platform: power-off, volume, mute, input
   and sound mode, each offered only while the TV reports it writable. Channel,
@@ -11,7 +12,10 @@ with Smart Monitors, plus its own entities:
 - **Turn-on** by Wake-on-LAN, offered once the entry knows the TV's MAC. The OCF
   endpoint is gone in standby, except during the TV's short wakes from network
   standby, when the power switch is written instead (see below). Wi-Fi wake
-  needs the TV's "Power On with Mobile" setting.
+  needs the TV's "Power On with Mobile" setting. The packet goes to the
+  entry's MAC and to the Ethernet and Wi-Fi MACs the TV reports, because a
+  wired set can be stored under its Wi-Fi MAC. A projector turns on the same
+  way; The Premiere woke from its wired MAC with Power On with Mobile on.
 - **Remote** (`remote.send_command` with `KEY_*` names or aliases; while the TV
   is off (in standby, unreachable, or two polls failed) a key fails at once with
   "The TV is off", unless a turn-on is under way, which it waits for, up to 30
@@ -21,6 +25,9 @@ with Smart Monitors, plus its own entities:
 - The `search`, `open_settings`, `set_sleep_timer` and `forget_known_apps`
   actions.
 - A **picture mode** select.
+- A read-only **sound output** sensor (TV speaker, HDMI eARC, optical), with
+  the output list as attributes. The TV acknowledges output writes but doesn't
+  switch, so it is not a select ([sound output](investigations/tv-sound-output.md)).
 - Optional low-latency **camera casting**, off by default (below).
 
 Source and sound-mode names come from the TV; duplicate input names are
@@ -124,6 +131,13 @@ redacted for publication. Its `device0` list is only the fixture loader's wrappe
 for flat per-href resources; the TV does not serve a `/device/0` Collection.
 Resources absent from the cache or timed out are not fabricated. The capture's
 Game HDR current mode is not advertised as writable, so it is not a new option.
+
+A second fixture is the full 66-resource diagnostics download from a
+KQ77SC95AFXKR (2023, Korea) on 2026-12-08, TV on with an HDMI eARC soundbar,
+redacted the same way. On that TV the sound-mode list follows the input (a game
+mode on a console input), the Ambient Mode button enters Ambient Mode even on
+an OLED and `KEY_EXIT` leaves it, and `KEY_CHUP`/`KEY_CHDOWN` change channel on
+an HDMI set-top box over CEC (`KEY_PAUSE`/`KEY_PLAY` did nothing on that box).
 
 WSS remote tokens and external-speaker mute routing are not included. With
 external audio, the TV can report stale audio state: target the speaker entity

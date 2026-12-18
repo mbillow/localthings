@@ -537,9 +537,13 @@ def test_credential_hint_is_empty_when_doxm_is_unusable(monkeypatch) -> None:
 def test_mixed_credential_bits_suggest_nothing() -> None:
     from custom_components.localthings.probing import CredentialHint
 
-    assert not CredentialHint(sct=9).suggests_psk
-    assert not CredentialHint(sct=0).suggests_psk
+    for sct in (None, 0, 9):
+        assert not CredentialHint(sct=sct).suggests_psk
+        assert not CredentialHint(sct=sct).suggests_certificate
     assert CredentialHint(sct=3).suggests_psk
+    assert CredentialHint(sct=8).suggests_certificate
+    assert not CredentialHint(sct=8).suggests_psk
+    assert not CredentialHint(sct=1).suggests_certificate
 
 
 def _patch_tier(

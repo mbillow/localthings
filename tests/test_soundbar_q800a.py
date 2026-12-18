@@ -82,3 +82,23 @@ def test_missing_channel_row_does_not_create_a_trim():
     resources = _load_device("soundbar_q800a")
     resources[HREF][FIELD] = []
     assert flatten(_discover(resources), resources) == {"rear_speakers": False}
+
+
+@pytest.mark.parametrize("rears", [True, False])
+def test_status_less_firmware_exposes_front_trim_and_reads_listed_rears(rears):
+    """#768: an HW-Q950T or HW-Q800T reports rows with no status at all."""
+    resources = deepcopy(_load_device("soundbar_q800a"))
+    names = ["Spk_Front", "Spk_Center", "Spk_Side", "Spk_Front_Top"]
+    if rears:
+        names += ["Spk_Rear", "Spk_Rear_Top"]
+    resources[HREF][FIELD] = [{"name": name, "value": 0} for name in names]
+    bound = _discover(resources)
+    state = flatten(bound, resources)
+    assert state["channel_level_front"] == 0
+    assert state["rear_speakers"] is rears
+    front = next(b for b in bound if b.desc.key == "channel_level_front")
+    assert front.desc.write_fn is not None
+    assert front.desc.write_fn(2, resources[HREF], front.href) == (
+        ["sec", "networkaudio", "channelVolume"],
+        {FIELD: [{"name": "Spk_Front", "value": 2}]},
+    )

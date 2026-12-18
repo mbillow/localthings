@@ -341,6 +341,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilátor odsavače"
       }
     },
     "light": {
@@ -355,6 +358,9 @@
       },
       "drum_light": {
         "name": "Osvětlení bubnu"
+      },
+      "hood_light": {
+        "name": "Světlo odsavače"
       }
     },
     "number": {
@@ -363,6 +369,9 @@
       },
       "delay_start_hours": {
         "name": "Odložený start"
+      },
+      "delay_end_hours": {
+        "name": "Odložené dokončení"
       },
       "dispense_capacity": {
         "name": "Dávkované množství"
@@ -417,6 +426,9 @@
       },
       "channel_level_center": {
         "name": "Úroveň středu"
+      },
+      "channel_level_front": {
+        "name": "Úroveň předních"
       },
       "channel_level_front_top": {
         "name": "Úroveň předních horních"
@@ -574,12 +586,12 @@
           "03": "Vysoké"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Tvrdost vody pro prací prostředek",
+      "detergent_concentration": {
+        "name": "Koncentrace pracího prostředku",
         "state": {
-          "01": "Měkká",
-          "02": "Střední",
-          "03": "Tvrdá"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {
@@ -680,7 +692,19 @@
           "b0": "Doplňky",
           "92": "Provětrání",
           "b4": "Outdoor péče",
-          "95": "Časové sušení"
+          "95": "Časové sušení",
+          "f1": "Bavlna",
+          "2c": "Syntetika",
+          "23": "Jemné prádlo",
+          "ce": "Ložní prádlo",
+          "56": "Ručníky",
+          "24": "Časové sušení",
+          "25": "Rychlé sušení",
+          "ec": "Košile",
+          "0b": "Osvěžení vzduchem",
+          "0d": "Péče o lůžkoviny vzduchem",
+          "0c": "Hygiena vzduchem",
+          "87": "Sušení na roštu"
         }
       },
       "dryer_cycle_table_03": {
@@ -1071,7 +1095,14 @@
           "medium": "Střední",
           "high": "Vysoká",
           "extra_low": "Extra nízké",
-          "extra_high": "Extra vysoké"
+          "extra_high": "Extra vysoké",
+          "400": "400 ot/min",
+          "600": "600 ot/min",
+          "800": "800 ot/min",
+          "1000": "1000 ot/min",
+          "1200": "1200 ot/min",
+          "1400": "1400 ot/min",
+          "1600": "1600 ot/min"
         }
       },
       "wash_temperature": {
@@ -1083,7 +1114,16 @@
           "warm": "Teplá",
           "hot": "Horká",
           "extra_hot": "Extra horká",
-          "tap_cold": "Studená z kohoutku"
+          "tap_cold": "Studená z kohoutku",
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "70": "70 °C",
+          "75": "75 °C",
+          "80": "80 °C",
+          "90": "90 °C",
+          "95": "95 °C"
         }
       },
       "washer_cycle_table_00": {
@@ -1170,7 +1210,14 @@
           "dc": "15min rychlé praní",
           "e3": "Denní praní",
           "e4": "Antialergenní",
-          "e7": "Rychlé praní+sušení"
+          "e7": "Rychlé praní+sušení",
+          "be": "Bavlna",
+          "bf": "Vlna",
+          "c2": "Dětské potřeby",
+          "e5": "Ručníky",
+          "c3": "Outdoor",
+          "c1": "Power Bubble",
+          "3c": "Úspora energie"
         }
       },
       "washer_cycle_table_02": {
@@ -1573,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Vodorovný úhel lamel"
+      },
+      "erv_mode": {
+        "name": "Režim",
+        "state": {
+          "auto": "Automaticky",
+          "heatex": "Výměna tepla",
+          "bypass": "Bypass",
+          "sleep": "Spánek"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Otáčky ventilátoru"
       }
     },
     "sensor": {
@@ -1607,7 +1666,10 @@
         "name": "Stav měření kvality vzduchu"
       },
       "alarm_code": {
-        "name": "Kód alarmu"
+        "name": "Kód alarmu",
+        "state": {
+          "none": "Žádný"
+        }
       },
       "auto_ventilation_action": {
         "name": "Akce automatického větrání"
@@ -1772,7 +1834,6 @@
       "quick_wash": {
         "name": "Rychlé praní",
         "state": {
-          "not_used": "Nedostupné",
           "off": "Vypnuto",
           "on": "Zapnuto"
         }
@@ -1854,7 +1915,10 @@
         "name": "{instance_name} – teplota"
       },
       "job_beginning_status": {
-        "name": "Stav zahájení úlohy"
+        "name": "Stav zahájení úlohy",
+        "state": {
+          "none": "Žádný"
+        }
       },
       "last_air_sensing_level": {
         "name": "Poslední úroveň měření vzduchu"
@@ -1954,7 +2018,7 @@
           "finish": "Dokončeno",
           "steaming": "Napařování",
           "airwashing": "Osvěžení vzduchem",
-          "aidrying": "Sušení",
+          "aidrying": "Sušení AI",
           "drying": "Sušení",
           "dryingwithdooropen": "Větrání",
           "cooling": "Chlazení",
@@ -2730,6 +2794,12 @@
       },
       "ai_energy_mode": {
         "name": "Režim AI Energy"
+      },
+      "erv_power": {
+        "name": "Větrání"
+      },
+      "front_vent": {
+        "name": "Přední ventilace"
       }
     },
     "time": {
@@ -2816,25 +2886,29 @@
         "title": "Přidat spotřebič Samsung",
         "description": "Zadejte IP adresu vašeho spotřebiče Samsung. LocalThings jej nastaví automaticky pomocí vlastnoručně podepsaného certifikátu – většina spotřebičů nepotřebuje nic dalšího.",
         "data": {
-          "host": "IP adresa"
+          "host": "IP adresa",
+          "use_max_fragment_length": "Použít max_fragment_length"
         },
         "data_description": {
-          "host": "Lokální IP adresa vašeho spotřebiče Samsung (např. 192.168.1.50)."
+          "host": "Lokální IP adresa vašeho spotřebiče Samsung (např. 192.168.1.50).",
+          "use_max_fragment_length": "Pro spotřebiče, které se během nastavení odpojí od Wi-Fi. Nastavení to zkusí samo, když handshake vyprší; zaškrtněte pro použití hned od začátku."
         }
       },
       "user_reuse": {
         "title": "Přidat spotřebič Samsung",
         "description": "Zadejte IP adresu vašeho spotřebiče Samsung. Přihlašovací údaje CA z existujícího spotřebiče LocalThings budou znovu použity.",
         "data": {
-          "host": "IP adresa"
+          "host": "IP adresa",
+          "use_max_fragment_length": "Použít max_fragment_length"
         },
         "data_description": {
-          "host": "Lokální IP adresa vašeho spotřebiče Samsung (např. 192.168.1.50)."
+          "host": "Lokální IP adresa vašeho spotřebiče Samsung (např. 192.168.1.50).",
+          "use_max_fragment_length": "Pro spotřebiče, které se během nastavení odpojí od Wi-Fi. Nastavení to zkusí samo, když handshake vyprší; zaškrtněte pro použití hned od začátku."
         }
       },
       "credential": {
         "title": "Certifikát odmítnut",
-        "description": "{host} odmítl automatický certifikát. Některé spotřebiče místo certifikátu používají předsdílený klíč (PSK). LocalThings tento klíč nedokáže získat sám, proto importujte klíč, který už máte. Nabízí se i certifikát CA AC14K_M, ale zatím nebyl nahlášen žádný spotřebič, který by odmítl automatický certifikát a tento přijal.\n\nSpotřebiče s předsdíleným klíčem se teprve snažíme pochopit a pravděpodobně s nimi narazíte na problémy. Náš plán, dosavadní zjištění a místo pro zpětnou vazbu najdete v [issue #435]({issue_url}).",
+        "description": "{host} odmítl automatický certifikát a jeho nešifrovaná bezpečnostní metadata neříkají, jaké přihlašovací údaje místo něj používá. Některé spotřebiče používají předsdílený klíč (PSK), který LocalThings nedokáže získat sám, proto importujte klíč, který už máte. Jiné ověřují certifikát proti CA AC14K_M od Samsungu.\n\nSpotřebiče s předsdíleným klíčem se teprve snažíme pochopit a pravděpodobně s nimi narazíte na problémy. Stránka [Získání přihlašovacích údajů]({guide_url}) popisuje, co majitelé zatím vyzkoušeli, aby klíč získali, jaká to nese rizika a jak klíč před importem ověřit.",
         "menu_options": {
           "psk_owner": "Importovat předsdílený klíč vlastníka",
           "psk_peer": "Importovat předsdílený klíč peeru",
@@ -2843,7 +2917,7 @@
       },
       "credential_psk": {
         "title": "Tento spotřebič pravděpodobně používá předsdílený klíč",
-        "description": "{host} odmítl automatický certifikát a jeho nešifrovaná bezpečnostní metadata uvádějí, že se místo toho ověřuje předsdíleným klíčem (PSK). LocalThings tento klíč nedokáže získat sám, proto importujte klíč, který už máte. Nabízí se i certifikát CA AC14K_M, ale zatím nebyl nahlášen žádný spotřebič, který by odmítl automatický certifikát a tento přijal.\n\nSpotřebiče s předsdíleným klíčem se teprve snažíme pochopit a pravděpodobně s nimi narazíte na problémy. Náš plán, dosavadní zjištění a místo pro zpětnou vazbu najdete v [issue #435]({issue_url}).",
+        "description": "{host} odmítl automatický certifikát a jeho nešifrovaná bezpečnostní metadata uvádějí, že se místo toho ověřuje předsdíleným klíčem (PSK). LocalThings tento klíč nedokáže získat sám, proto importujte klíč, který už máte.\n\nSpotřebiče s předsdíleným klíčem se teprve snažíme pochopit a pravděpodobně s nimi narazíte na problémy. Stránka [Získání přihlašovacích údajů]({guide_url}) popisuje, co majitelé zatím vyzkoušeli, aby klíč získali, jaká to nese rizika a jak klíč před importem ověřit.",
         "menu_options": {
           "psk_owner": "Importovat předsdílený klíč vlastníka",
           "psk_peer": "Importovat předsdílený klíč peeru",
@@ -2852,7 +2926,7 @@
       },
       "credential_timeout": {
         "title": "Spotřebič přestal odpovídat",
-        "description": "{host} odpověděl na portu svého místního API, ale během výměny certifikátu přestal reagovat, a to i po opakovaném pokusu. Některé spotřebiče se tak chovají, když místo certifikátu používají předsdílený klíč (PSK). Jiné ještě drží staré spojení, které uvolní restart spotřebiče. Pokud jste ho právě restartovali, zkuste to znovu. Jinak importujte předsdílený klíč, který už máte: LocalThings ho nedokáže získat sám. Nabízí se i certifikát CA AC14K_M, ale zatím nebyl nahlášen žádný spotřebič, který by ignoroval automatický certifikát a tento přijal.\n\nSpotřebiče s předsdíleným klíčem se teprve snažíme pochopit a pravděpodobně s nimi narazíte na problémy. Náš plán, dosavadní zjištění a místo pro zpětnou vazbu najdete v [issue #435]({issue_url}).",
+        "description": "{host} odpověděl na portu svého lokálního API, ale během handshaku certifikátu přestal reagovat, a to i po opakovaném pokusu. Některé spotřebiče to dělají, když potřebují jiné přihlašovací údaje než automatický certifikát. Jiné ještě drží staré spojení, které uvolní restart spotřebiče. Pokud jste ho právě restartovali, zkuste to znovu. Jinak zvolte přihlašovací údaje. LocalThings nedokáže předsdílený klíč získat sám, proto ho importujte, jen pokud ho už máte.\n\nSpotřebiče s předsdíleným klíčem se teprve snažíme pochopit a pravděpodobně s nimi narazíte na problémy. Stránka [Získání přihlašovacích údajů]({guide_url}) popisuje, co majitelé zatím vyzkoušeli, aby klíč získali, jaká to nese rizika a jak klíč před importem ověřit.",
         "menu_options": {
           "retry_probe": "Zkusit znovu",
           "psk_owner": "Importovat předsdílený klíč vlastníka",
@@ -2862,7 +2936,7 @@
       },
       "ca_rejected": {
         "title": "Certifikát stále odmítnut",
-        "description": "{host} odmítl i certifikát podepsaný touto CA. To odpovídá všem dosavadním hlášením: žádný spotřebič, který odmítl automatický certifikát, nepřijal CA AC14K_M. Možná používá předsdílený klíč. Přesný alert je v logu Home Assistant.\n\nSpotřebiče s předsdíleným klíčem se teprve snažíme pochopit a pravděpodobně s nimi narazíte na problémy. Náš plán, dosavadní zjištění a místo pro zpětnou vazbu najdete v [issue #435]({issue_url}).",
+        "description": "{host} odmítl i certifikát podepsaný touto CA. Zkontrolujte, že jste vložili CA AC14K_M a odpovídající klíč, nebo místo toho importujte předsdílený klíč: spotřebič ho možná používá. Přesný alert je v logu Home Assistant.\n\nSpotřebiče s předsdíleným klíčem se teprve snažíme pochopit a pravděpodobně s nimi narazíte na problémy. Stránka [Získání přihlašovacích údajů]({guide_url}) popisuje, co majitelé zatím vyzkoušeli, aby klíč získali, jaká to nese rizika a jak klíč před importem ověřit.",
         "menu_options": {
           "psk_owner": "Importovat předsdílený klíč vlastníka",
           "psk_peer": "Importovat předsdílený klíč peeru",
@@ -2871,7 +2945,7 @@
       },
       "fallback_ca": {
         "title": "Certifikát CA AC14K_M",
-        "description": "Vložte certifikát CA AC14K_M a soukromý klíč. LocalThings jimi podepíše certifikát zařízení pro {host}.",
+        "description": "Některé spotřebiče ověřují certifikát proti CA AC14K_M od Samsungu a automatický certifikát podepsaný sám sebou odmítají. Vložte certifikát CA AC14K_M a soukromý klíč. LocalThings jimi podepíše certifikát zařízení pro {host}.",
         "data": {
           "ca_cert_pem": "Certifikát CA (PEM)",
           "ca_key_pem": "Privátní klíč CA (PEM)"
@@ -2883,7 +2957,7 @@
       },
       "psk_owner": {
         "title": "Předsdílený klíč vlastníka",
-        "description": "Zadejte předsdílený klíč vlastníka pro {host}. Identita je UUID vlastníka OCF, předvyplněné, pokud ho spotřebič hlásí. Před přidáním LocalThings ověří klíč na spotřebiči a zaznamená, který spotřebič odpověděl.\n\nSpotřebiče s předsdíleným klíčem se teprve snažíme pochopit a pravděpodobně s nimi narazíte na problémy. Náš plán, dosavadní zjištění a místo pro zpětnou vazbu najdete v [issue #435]({issue_url}).",
+        "description": "Zadejte předsdílený klíč vlastníka pro {host}. Identita je UUID vlastníka OCF, předvyplněné, pokud ho spotřebič hlásí. Před přidáním LocalThings ověří klíč na spotřebiči a zaznamená, který spotřebič odpověděl.\n\nSpotřebiče s předsdíleným klíčem se teprve snažíme pochopit a pravděpodobně s nimi narazíte na problémy. Stránka [Získání přihlašovacích údajů]({guide_url}) popisuje, co majitelé zatím vyzkoušeli, aby klíč získali, jaká to nese rizika a jak klíč před importem ověřit.",
         "data": {
           "psk_identity": "Identita (UUID vlastníka)",
           "psk_key": "Klíč"
@@ -2894,7 +2968,7 @@
       },
       "psk_peer": {
         "title": "Předsdílený klíč peeru",
-        "description": "Zadejte párové pověření peeru nainstalované na {host} vedle vlastnictví Samsungu přesně tak, jak ho vypsal nástroj, který ho nainstaloval. Identitu ani klíč nelze ze spotřebiče přečíst. Před přidáním LocalThings ověří klíč na spotřebiči a zaznamená, který spotřebič odpověděl.\n\nSpotřebiče s předsdíleným klíčem se teprve snažíme pochopit a pravděpodobně s nimi narazíte na problémy. Náš plán, dosavadní zjištění a místo pro zpětnou vazbu najdete v [issue #435]({issue_url}).",
+        "description": "Zadejte párové pověření peeru nainstalované na {host} vedle vlastnictví Samsungu přesně tak, jak ho vypsal nástroj, který ho nainstaloval. Identitu ani klíč nelze ze spotřebiče přečíst. Před přidáním LocalThings ověří klíč na spotřebiči a zaznamená, který spotřebič odpověděl.\n\nSpotřebiče s předsdíleným klíčem se teprve snažíme pochopit a pravděpodobně s nimi narazíte na problémy. Stránka [Získání přihlašovacích údajů]({guide_url}) popisuje, co majitelé zatím vyzkoušeli, aby klíč získali, jaká to nese rizika a jak klíč před importem ověřit.",
         "data": {
           "psk_identity": "Identita (UUID peeru)",
           "psk_key": "Klíč"
@@ -2907,10 +2981,12 @@
         "title": "Změnit adresu spotřebiče",
         "description": "Zadejte aktuální IP adresu spotřebiče. Vše ostatní u tohoto zařízení zůstane beze změny — jeho entity, historie i automatizace budou zachovány.",
         "data": {
-          "host": "IP adresa"
+          "host": "IP adresa",
+          "use_max_fragment_length": "Použít max_fragment_length"
         },
         "data_description": {
-          "host": "Lokální IP adresa vašeho spotřebiče Samsung (např. 192.168.1.50)."
+          "host": "Lokální IP adresa vašeho spotřebiče Samsung (např. 192.168.1.50).",
+          "use_max_fragment_length": "Zaškrtnuto: použít vždy. Nezaškrtnuto: nejprve běžný handshake a max_fragment_length jen tehdy, když vyprší."
         }
       },
       "confirm_unknown_type": {
@@ -2951,7 +3027,7 @@
       "handshake_timeout": "Spotřebič odpověděl na portu lokálního API, ale nedokončil DTLS handshake ani po opakovaném pokusu. Zkuste to znovu. Pokud to stále selhává, restart spotřebiče uvolní připojení, která stále drží; přesnou chybu najdete v logu Home Assistantu.",
       "cert_rejected": "Spotřebič odmítl certifikát. Certifikát CA a klíč pravděpodobně nepatří CA AC14K_M, které spotřebič důvěřuje, nebo k sobě nepasují. Přesný alert, který spotřebič odeslal, najdete v logu Home Assistanta.",
       "psk_rejected": "Spotřebič odmítl předsdílený klíč. Identita nebo klíč jsou chybné, nebo patří jinému spotřebiči či vlastníkovi, který se mezitím změnil. Přesný alert je v logu Home Assistant.",
-      "identity_unproven": "Klíč fungoval, ale spotřebič přes šifrované spojení nenahlásil své ID zařízení OCF, takže LocalThings nemůže potvrdit, který spotřebič klíč drží, a nepřidá ho. Zkuste to znovu, když je spotřebič probuzený. Pokud se to opakuje, dejte nám vědět v [issue #435]({issue_url}) a přiložte log Home Assistant.",
+      "identity_unproven": "Klíč fungoval, ale spotřebič přes šifrované spojení nenahlásil své ID zařízení OCF, takže LocalThings nemůže potvrdit, který spotřebič klíč drží, a nepřidá ho. Zkuste to znovu, když je spotřebič probuzený. Pokud se to opakuje, [založte issue]({issues_url}) a přiložte log Home Assistant.",
       "invalid_psk_identity": "Zadejte identitu jako UUID, například 12345678-1234-1234-1234-123456789abc.",
       "psk_identity_zero_byte": "Toto UUID obsahuje nulový bajt, který nainstalovaný transport nedokáže odeslat. Obnovenou identitu ponechte beze změny.",
       "invalid_psk_key": "Zadejte klíč jako 32 nebo 64 šestnáctkových znaků.",
@@ -2967,7 +3043,8 @@
       "invalid_token": "Spotřebič tento token zařízení odmítl. Nechte pole prázdné a vyžádejte si nový.",
       "callback_port_in_use": "Port 8889 je v Home Assistant už obsazený, obvykle ještě čekající žádostí o token. Zkuste to znovu za minutu a půl.",
       "callback_cert_rejected": "Spotřebič se ozval zpět na portu 8889, ale odmítl certifikát Home Assistant podepsaný sám sebou. Vložte certifikát a klíč CA AC14K_M, aby LocalThings podepsal certifikát, který přijme; žádost o token se pak spustí znovu.",
-      "callback_ca_rejected": "Spotřebič se ozval zpět na portu 8889, ale odmítl i certifikát podepsaný AC14K_M. Vložte token získaný jiným způsobem; chybu handshaku najdete v protokolu Home Assistant."
+      "callback_ca_rejected": "Spotřebič se ozval zpět na portu 8889, ale odmítl i certifikát podepsaný AC14K_M. Vložte token získaný jiným způsobem; chybu handshaku najdete v protokolu Home Assistant.",
+      "ca_refused": "{host} odmítl i certifikát podepsaný touto CA. Podle bezpečnostních metadat používá jen certifikáty, proto zkontrolujte, že jste vložili CA AC14K_M a odpovídající klíč. Přesný alert je v logu Home Assistant."
     },
     "abort": {
       "already_configured": "Zařízení je již nakonfigurováno",
@@ -3125,6 +3202,9 @@
     },
     "resource_href_required": {
       "message": "Je vyžadován href prostředku."
+    },
+    "write_href_query": {
+      "message": "Zápis nemůže obsahovat dotaz: {href} jej obsahuje. Zapište na cestu bez něj."
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Bublinkové namáčení není u vybraného cyklu k dispozici."

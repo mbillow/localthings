@@ -85,6 +85,9 @@ class SamsungEntityDescription:
     # An href the entity writes to that never answers a read: the entity
     # exists only when the device has it (coordinator.has_href).
     requires_href: str | None = None
+    # The read-only fallback for a control that writes to this href: the
+    # entity exists only when the device lacks it (coordinator.has_href).
+    absent_href: str | None = None
     extra_state_attributes_fn: Callable[[dict, dict], dict[str, Any]] | None = None
     # One of cook.PARAM_*: a cook parameter the coordinator holds while an
     # idle oven can be started, instead of writing it (issue #473).
@@ -190,6 +193,9 @@ class SwitchDesc(SamsungEntityDescription):
 class LightDesc(SamsungEntityDescription):
     supports_brightness: bool = False
     write_fn: WriteFn = None
+    # The device never reports this light's state: show the last command as
+    # Home Assistant's assumed state instead of a reading.
+    assumed_state: bool = False
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -259,6 +265,8 @@ class FanDesc(SamsungEntityDescription):
     # Composite fan entity: reads power from /power/0 and speed/support data
     # from its bound href. Payloads are (kind, value), like ClimateDesc.
     write_fn: WriteFn = None
+    # Same as LightDesc.assumed_state.
+    assumed_state: bool = False
 
 
 @dataclass(frozen=True, kw_only=True)

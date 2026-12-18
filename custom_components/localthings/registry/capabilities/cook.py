@@ -34,6 +34,8 @@ from .common import int_or_none
 MODE_HREF = "/mode/vs/0"
 TEMPERATURES_HREF = "/temperatures/vs/0"
 OPERATION_HREF = "/operational/state/vs/0"
+POWER_HREF = "/power/vs/0"
+_POWER = "x.com.samsung.da.power"
 CAVITY_HREF = "/oven/vs/0"
 
 _MODES = "x.com.samsung.da.modes"
@@ -291,18 +293,49 @@ def _reports_mode_spec(rep: dict | None) -> bool:
     return has_entries((rep or {}).get(MODE_SPEC))
 
 
+# Set on a mode rep whose supportedModes were restored from a remembered
+# modeSpec; read by using_cached_modes().
+_CACHED_MODES_FIELD = "localthings.cached_modes"
+
+
+def _with_cached_spec(rep: dict, spec: Any) -> dict:
+    """`rep` with `spec` in place of its empty modeSpec. Where the board also
+    lists no cooking mode (HOMECARE_WIZARD_V2 only, as LCD_R18 boards do
+    after their Wi-Fi module restarts, #1062), the spec's modes stand in for
+    them and the rep is marked as running on cached modes."""
+    out = {**rep, MODE_SPEC: spec}
+    live = rep.get(_SUPPORTED_MODES)
+    if isinstance(live, list) and live and not selectable_modes(live):
+        modes = [
+            e["mode"]
+            for e in _spec_entries(spec)
+            if isinstance(e, dict) and isinstance(e.get("mode"), str)
+        ]
+        if modes:
+            out[_SUPPORTED_MODES] = [*live, *(m for m in modes if m not in live)]
+            out[_CACHED_MODES_FIELD] = True
+    return out
+
+
 def with_cached_specs(resources: dict, cached: dict[str, Any]) -> dict:
     """`resources` with each href's last modeSpec that had entries standing
     in for an empty or missing one. An NV7B6665IAA reported `"[]"` after its
-    Wi-Fi board restarted until its power was cut (#600); the live
-    supportedModes still decides what can start. Returns `resources` itself
-    when nothing is filled in."""
+    Wi-Fi board restarted until its power was cut (#600); where it also
+    lists no cooking mode, the spec's modes stand in (see _with_cached_spec).
+    Returns `resources` itself when nothing is filled in."""
     filled = {
-        href: {**resources[href], MODE_SPEC: spec}
+        href: _with_cached_spec(resources[href], spec)
         for href, spec in cached.items()
         if href in resources and not _reports_mode_spec(resources[href])
     }
     return {**resources, **filled} if filled else resources
+
+
+def using_cached_modes(resources: dict) -> bool:
+    """Whether this cavity's modes were restored by with_cached_specs. Such a
+    board discards any write carrying `state: Run` but takes a start staged
+    for confirmation on its panel (#1062), so the start is sent that way."""
+    return bool((resources.get(MODE_HREF) or {}).get(_CACHED_MODES_FIELD))
 
 
 CONNECTED_HREF = "/connected/vs/0"
@@ -344,6 +377,8 @@ def share_mode_spec(resources: dict, siblings: Sequence[Callable[[str], str]]) -
         if rep is None or _reports_mode_spec(rep):
             continue
         rep = {**rep, MODE_SPEC: spec}
+        if main.get(_CACHED_MODES_FIELD):
+            rep[_CACHED_MODES_FIELD] = True
         live = rep.get(_SUPPORTED_MODES)
         # A cavity that lists no cooking mode at all (HOMECARE_WIZARD_V2 only
         # on the NV7B6665IAA); one omitting the list is left as reported.
@@ -515,7 +550,9 @@ class CookPlan:
     unit: str | None
     duration: int | None
 
-    def batch(self, to_actual: Callable[[str], str] | None = None) -> list[dict]:
+    def batch(
+        self, to_actual: Callable[[str], str] | None = None, *, stage_only: bool = False
+    ) -> list[dict]:
         """The Collection payload for the cavity's own collection, with
         `to_actual` spelling each element's href as that cavity's reads and
         writes already do (`/mode/vs/1` for a lower cavity).
@@ -523,9 +560,17 @@ class CookPlan:
         The bare `/devices/0` marker is not required on either board
         measured, but both measured payloads carried it, so the upper
         cavity keeps it. A lower cavity leaves it out, which started the
-        NV7B6665IAA's lower zone (#597)."""
+        NV7B6665IAA's lower zone (#597).
+
+        `stage_only` leaves `state: Run` out, so the cook waits for
+        confirmation on the panel: what an LCD_R18 board on cached modes
+        accepts (#1062). The upper cavity also powers the oven on, as the
+        measured batch did; a lower cavity has no power resource of its own
+        (the NV7000BS serves only /power/vs/0)."""
         actual = to_actual or (lambda href: href)
         elements: list[dict] = [{"href": "/devices/0"}] if to_actual is None else []
+        if stage_only and to_actual is None:
+            elements.append({"href": actual(POWER_HREF), "rep": {_POWER: "On"}})
         elements.append({"href": actual(MODE_HREF), "rep": {_MODES: [self.mode]}})
         if self.temperature is not None:
             elements.append(
@@ -545,7 +590,8 @@ class CookPlan:
         operation: dict[str, str] = {}
         if self.duration is not None:
             operation[_OPERATION_TIME] = format_hms(self.duration)
-        operation[_STATE] = "Run"
+        if not stage_only:
+            operation[_STATE] = "Run"
         elements.append({"href": actual(OPERATION_HREF), "rep": operation})
         return elements
 

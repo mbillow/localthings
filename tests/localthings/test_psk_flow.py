@@ -1,10 +1,11 @@
 """Config-flow tests for importing a pre-shared key (issue #435).
 
-The certificate is still tried first. When the appliance refuses it, a
-menu offers the AC14K_M CA and both PSK profiles, ordered by what plaintext
-doxm hinted. A PSK entry is created only once the key has completed a
-handshake *and* the appliance has reported its `/oic/d` di over that
-session, because that di is the only binding a PSK entry has.
+The certificate is still tried first. When the appliance refuses it,
+plaintext doxm's `sct` picks what comes next: the PSK profiles for `sct: 1`,
+the AC14K_M CA for `sct: 8`, and a menu of all three otherwise. A PSK
+entry is created only once the key has completed a handshake *and* the
+appliance has reported its `/oic/d` di over that session, because that di
+is the only binding a PSK entry has.
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ from custom_components.localthings.const import (
     CONF_CA_CERT_PEM,
     CONF_CA_KEY_PEM,
     CONF_DEVICE_KEY,
+    CONF_EPHEMERAL_SOURCE_PORT,
     CONF_HOST,
     CONF_LEAF_CERT_PEM,
     CONF_LEAF_KEY_PEM,
@@ -68,6 +70,7 @@ class PskAppliance:
         self.port = port
         self.cert_pem = cert_pem
         self.auth = auth
+        self.local_port = kwargs.get("local_port")
         PskAppliance.opened.append(self)
 
     def connect(self):
@@ -80,7 +83,10 @@ class PskAppliance:
                 "DTLS handshake error: [('SSL routines', '', 'tlsv1 alert unknown psk identity')]"
             )
 
-    def read(self, path, timeout=15.0):
+    def pace(self):
+        pass
+
+    def read(self, path, timeout=15.0, query=()):
         if list(path) == ["oic", "d"]:
             return 0x45, ({"di": self.device_id} if self.device_id else {})
         if list(path) == ["device", "0"]:
@@ -142,15 +148,24 @@ async def test_psk_hint_says_so_on_the_menu(hass: HomeAssistant, monkeypatch, ap
     result = await _refused(hass)
     assert result["type"] == FlowResultType.MENU
     assert result["step_id"] == "credential_psk"
-    assert result["menu_options"] == ["psk_owner", "psk_peer", "fallback_ca"]
+    # A PSK-only device refuses every certificate, so no CA is offered.
+    assert result["menu_options"] == ["psk_owner", "psk_peer"]
 
 
-@pytest.mark.parametrize("sct", [None, 8, 9])
-async def test_no_psk_hint_still_puts_the_ca_last(
+async def test_certificate_hint_goes_straight_to_the_ca(
+    hass: HomeAssistant, monkeypatch, appliance
+) -> None:
+    _hint(monkeypatch, CredentialHint(sct=8))
+    result = await _refused(hass)
+    assert result["type"] == FlowResultType.FORM
+    assert result["step_id"] == "fallback_ca"
+    assert result["errors"] == {}
+
+
+@pytest.mark.parametrize("sct", [None, 9])
+async def test_no_clear_hint_offers_every_credential(
     hass: HomeAssistant, monkeypatch, appliance, sct
 ) -> None:
-    """Unknown, certificate-only and mixed bits change the wording, not the
-    order: no refusing appliance has been reported to accept AC14K_M."""
     _hint(monkeypatch, CredentialHint(sct=sct))
     result = await _refused(hass)
     assert result["step_id"] == "credential"
@@ -343,17 +358,25 @@ def silent_appliance(monkeypatch, appliance):
     return SilentAppliance
 
 
-@pytest.mark.parametrize("sct", [1, None])
+@pytest.mark.parametrize(
+    ("sct", "credentials"),
+    [
+        (1, ["psk_owner", "psk_peer"]),
+        (8, ["fallback_ca"]),
+        (None, ["psk_owner", "psk_peer", "fallback_ca"]),
+    ],
+)
 async def test_a_timeout_offers_a_retry_ahead_of_the_credentials(
-    hass: HomeAssistant, monkeypatch, silent_appliance, sct
+    hass: HomeAssistant, monkeypatch, silent_appliance, sct, credentials
 ) -> None:
     """A timeout isn't a refusal, so it gets its own menu whatever the hint:
-    a unit holding an old association needs a retry, not a key."""
+    a unit holding an old association needs a retry, not a key. The hint
+    still narrows the credentials after it."""
     _hint(monkeypatch, CredentialHint(sct=sct))
     result = await _refused(hass)
     assert result["type"] == FlowResultType.MENU
     assert result["step_id"] == "credential_timeout"
-    assert result["menu_options"] == ["retry_probe", "psk_owner", "psk_peer", "fallback_ca"]
+    assert result["menu_options"] == ["retry_probe", *credentials]
 
 
 async def test_retry_probes_the_same_address_again(
@@ -447,7 +470,7 @@ class FlatPskAppliance(PskAppliance):
         "/sec/networkaudio/switch/binary": {"value": True},
     }
 
-    def read(self, path, timeout=15.0):
+    def read(self, path, timeout=15.0, query=()):
         href = "/" + "/".join(path)
         if href == "/oic/d":
             return 0x45, {"di": self.device_id, "rt": ["oic.wk.d", "oic.d.networkaudio"]}
@@ -457,7 +480,7 @@ class FlatPskAppliance(PskAppliance):
             return 0x45, dict(self._RESOURCES[href])
         if href == "/device/0":
             return 0x84, None
-        return super().read(path, timeout)
+        return super().read(path, timeout, query=query)
 
 
 async def test_a_board_without_device0_is_stored_per_href(
@@ -509,15 +532,205 @@ def test_psk_alerts_are_not_read_as_a_certificate_rejection() -> None:
     assert isinstance(err, config_flow.CertRejected)
 
 
-async def test_every_psk_screen_links_the_tracking_issue(
+async def test_every_psk_screen_links_the_credential_guide(
     hass: HomeAssistant, monkeypatch, appliance
 ) -> None:
-    """Each PSK screen's text links #435 through {issue_url}, so every one
-    of them has to be given it."""
-    from custom_components.localthings.const import PSK_TRACKING_ISSUE_URL
+    """Each PSK screen's text links docs/credential-acquisition.md through
+    {guide_url}, so every one of them has to be given it."""
+    from custom_components.localthings.const import CREDENTIAL_GUIDE_URL
 
     _hint(monkeypatch, CredentialHint(sct=1))
     menu = await _refused(hass)
-    assert menu["description_placeholders"]["issue_url"] == PSK_TRACKING_ISSUE_URL
+    assert menu["description_placeholders"]["guide_url"] == CREDENTIAL_GUIDE_URL
     form = await _choose(hass, menu, "psk_peer")
-    assert form["description_placeholders"]["issue_url"] == PSK_TRACKING_ISSUE_URL
+    assert form["description_placeholders"]["guide_url"] == CREDENTIAL_GUIDE_URL
+
+
+async def test_links_only_psk_appliance_sets_per_href_without_ephemeral_port(
+    hass: HomeAssistant, monkeypatch, appliance
+) -> None:
+    """A Family Hub that answers /device/0 with oic.if.ll links but times out
+    on batch oic.if.b finishes setup in per-href mode without latching an
+    ephemeral source port."""
+
+    class _LinksOnlyPskAppliance(FlatPskAppliance):
+        def read(self, path, timeout=15.0, query=()):
+            if list(path) == ["device", "0"]:
+                if tuple(query) == ("if=oic.if.ll",):
+                    return 0x45, {"links": [{"href": "/sec/networkaudio/switch/binary"}]}
+                raise TimeoutError("batch /device/0 timed out")
+            return super().read(path, timeout, query=query)
+
+    monkeypatch.setattr(config_flow, "DtlsTransport", _LinksOnlyPskAppliance)
+    _hint(monkeypatch, CredentialHint(sct=1, owner_uuid=OWNER_UUID))
+    result = await _choose(hass, await _refused(hass), "psk_owner")
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_PSK_IDENTITY: OWNER_UUID, CONF_PSK_KEY: KEY}
+    )
+
+    assert result["type"] == FlowResultType.CREATE_ENTRY, result.get("errors")
+    assert result["data"][CONF_READ_MODE] == READ_MODE_PER_HREF
+    assert CONF_EPHEMERAL_SOURCE_PORT not in result["data"]
+
+
+class _FixedTimeoutPskAppliance(PskAppliance):
+    """A PSK board that drops handshakes from the fixed source port."""
+
+    def connect(self):
+        if self.auth is not None and self.local_port is not None:
+            raise TimeoutError("fixed source port handshake timed out")
+        super().connect()
+
+
+async def test_psk_probe_falls_back_to_ephemeral_port_and_persists_flag(
+    hass: HomeAssistant, monkeypatch, appliance
+) -> None:
+    """When fixed source port handshake times out, _probe_psk retries on an
+    ephemeral port and persists CONF_EPHEMERAL_SOURCE_PORT in entry.data."""
+    monkeypatch.setattr(config_flow, "_diagnostic_alert", lambda *a, **k: _SilentDiagnostic())
+    monkeypatch.setattr(config_flow, "DtlsTransport", _FixedTimeoutPskAppliance)
+    _hint(monkeypatch, CredentialHint(sct=1, owner_uuid=OWNER_UUID))
+    result = await _choose(hass, await _refused(hass), "psk_owner")
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_PSK_IDENTITY: OWNER_UUID, CONF_PSK_KEY: KEY}
+    )
+
+    assert result["type"] == FlowResultType.CREATE_ENTRY, result.get("errors")
+    assert result["data"][CONF_EPHEMERAL_SOURCE_PORT] is True
+    psk_ports = [s.local_port for s in PskAppliance.opened if s.auth is not None]
+    assert len(psk_ports) >= 2
+    assert all(isinstance(p, int) for p in psk_ports[:-1])
+    assert psk_ports[-1] is None
+
+
+async def test_psk_wrong_key_does_not_fall_back_to_ephemeral_port(
+    hass: HomeAssistant, monkeypatch, appliance
+) -> None:
+    """A rejected PSK raises InvalidAuth, not HandshakeTimeout, so it must
+    never retry with an ephemeral source port."""
+    _hint(monkeypatch, CredentialHint(sct=1))
+    result = await _choose(hass, await _refused(hass), "psk_owner")
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_PSK_IDENTITY: OWNER_UUID, CONF_PSK_KEY: "ff" * 16}
+    )
+
+    assert result["type"] == FlowResultType.FORM
+    assert result["errors"] == {"base": "psk_rejected"}
+    psk_ports = [s.local_port for s in PskAppliance.opened if s.auth is not None]
+    assert len(psk_ports) == 1
+    assert isinstance(psk_ports[0], int)
+
+
+@pytest.mark.parametrize(
+    ("before", "host", "transport", "expected"),
+    [
+        # Fixed port times out on new host -> flag added.
+        ({}, MOCK_HOST, _FixedTimeoutPskAppliance, True),
+        # Same host skips fixed-port probe (local_port=None) -> existing flag preserved.
+        ({CONF_EPHEMERAL_SOURCE_PORT: True}, "10.0.0.9", PskAppliance, True),
+        # Different host where fixed port succeeds -> flag removed.
+        ({CONF_EPHEMERAL_SOURCE_PORT: True}, MOCK_HOST, PskAppliance, None),
+    ],
+)
+async def test_reconfigure_updates_and_preserves_ephemeral_source_port(
+    hass: HomeAssistant, monkeypatch, appliance, before, host, transport, expected
+) -> None:
+    """Reconfigure on a new host sets CONF_EPHEMERAL_SOURCE_PORT when fixed
+    port times out and drops it when fixed port succeeds; reconfiguring on
+    the same host preserves the existing flag."""
+    scan = HostProbe(host, [PORT], [PORT], advertised=(PORT,))
+    monkeypatch.setattr(config_flow.probing, "look", lambda _h: scan)
+    monkeypatch.setattr(config_flow, "_diagnostic_alert", lambda *a, **k: _SilentDiagnostic())
+    monkeypatch.setattr(config_flow, "DtlsTransport", transport)
+
+    entry = _psk_entry(**before)
+    entry.add_to_hass(hass)
+    with patch.object(hass.config_entries, "async_schedule_reload"):
+        result = await entry.start_reconfigure_flow(hass)
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_HOST: host}
+        )
+
+    assert result["type"] == FlowResultType.ABORT, result.get("errors")
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.data.get(CONF_EPHEMERAL_SOURCE_PORT) is expected
+
+
+async def test_reconfigure_mfl_entry_preserves_ephemeral_source_port(
+    hass: HomeAssistant, monkeypatch, appliance
+) -> None:
+    """Reconfiguring a certificate MFL entry drops MFL fields when unticked
+    without clearing CONF_EPHEMERAL_SOURCE_PORT, and a same-host PSK
+    reconfigure drops stale MFL fields while preserving the ephemeral flag."""
+    from custom_components.localthings.const import (
+        CONF_DTLS_ENGINE,
+        CONF_MFL_HREFS,
+        CONF_USE_MFL,
+        DTLS_ENGINE_MFL,
+        READ_MODE_MFL_PER_HREF,
+    )
+
+    from .conftest import _probe_result
+
+    # 1. Certificate MFL entry reconfigured to plain: MFL keys dropped,
+    #    ephemeral flag preserved because cert probe leaves it None.
+    cert_entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id="localthings_cert_mfl_ephemeral",
+        data={
+            CONF_HOST: "10.0.0.9",
+            CONF_PORT: PORT,
+            CONF_CA_CERT_PEM: "CA",
+            CONF_CA_KEY_PEM: "CAKEY",
+            CONF_LEAF_CERT_PEM: "LEAF",
+            CONF_LEAF_KEY_PEM: "LEAFKEY",
+            CONF_DEVICE_KEY: "cert-device-key",
+            CONF_DTLS_ENGINE: DTLS_ENGINE_MFL,
+            CONF_READ_MODE: READ_MODE_MFL_PER_HREF,
+            CONF_MFL_HREFS: ["/power/vs/0"],
+            CONF_EPHEMERAL_SOURCE_PORT: True,
+        },
+        version=4,
+    )
+    cert_entry.add_to_hass(hass)
+    with (
+        patch.object(
+            config_flow, "_probe_and_validate", return_value=_probe_result(recognized=True)
+        ),
+        patch.object(hass.config_entries, "async_schedule_reload"),
+    ):
+        flow = await cert_entry.start_reconfigure_flow(hass)
+        flow = await hass.config_entries.flow.async_configure(
+            flow["flow_id"], {CONF_HOST: MOCK_HOST, CONF_USE_MFL: False}
+        )
+
+    assert flow["type"] is FlowResultType.ABORT
+    assert flow["reason"] == "reconfigure_successful"
+    assert cert_entry.data.get(CONF_EPHEMERAL_SOURCE_PORT) is True
+    for key in (CONF_DTLS_ENGINE, CONF_READ_MODE, CONF_MFL_HREFS):
+        assert key not in cert_entry.data
+
+    # 2. Same-host PSK reconfigure with stale MFL keys: MFL keys dropped,
+    #    ephemeral flag preserved.
+    same_host = "10.0.0.9"
+    scan = HostProbe(same_host, [PORT], [PORT], advertised=(PORT,))
+    monkeypatch.setattr(config_flow.probing, "look", lambda _h: scan)
+    psk_entry = _psk_entry(
+        **{
+            CONF_DTLS_ENGINE: DTLS_ENGINE_MFL,
+            CONF_MFL_HREFS: ["/power/vs/0"],
+            CONF_EPHEMERAL_SOURCE_PORT: True,
+        }
+    )
+    psk_entry.add_to_hass(hass)
+    with patch.object(hass.config_entries, "async_schedule_reload"):
+        flow = await psk_entry.start_reconfigure_flow(hass)
+        flow = await hass.config_entries.flow.async_configure(
+            flow["flow_id"], {CONF_HOST: same_host}
+        )
+
+    assert flow["type"] is FlowResultType.ABORT
+    assert flow["reason"] == "reconfigure_successful"
+    assert psk_entry.data.get(CONF_EPHEMERAL_SOURCE_PORT) is True
+    for key in (CONF_DTLS_ENGINE, CONF_MFL_HREFS):
+        assert key not in psk_entry.data

@@ -29,6 +29,7 @@ from .registry.capabilities.av import (
     HREF_AUDIO_NOTIFICATION,
 )
 from .registry.discovery import BoundEntity
+from .registry.identity import normalized_mac
 
 if TYPE_CHECKING:
     from .coordinator import LocalThingsCoordinator
@@ -39,6 +40,12 @@ _URL_CREDENTIALS = re.compile(r"(authSig=)[^&#]+|(/camera_dash/[A-Za-z0-9_-]{6})
 # Latest-value-wins media commands whose queued writes coalesce behind
 # command_lock so bursts only send the final value (#931).
 _COALESCED_KINDS = frozenset({"volume", "sound_mode"})
+# Families woken by Wake-on-LAN. The Premiere wakes from its wired MAC with
+# Power On with Mobile on (#1054).
+_WAKE_FAMILIES = frozenset({"tv", "projector"})
+# A wired projector's stored MAC was its Wi-Fi one (#1054), so the packet also
+# goes to every interface the board reports.
+_BOARD_MAC_FIELDS = ("x.com.samsung.tv.ethmac", "x.com.samsung.tv.wifimac")
 
 
 def _without_credentials(url: str) -> str:
@@ -88,7 +95,8 @@ class AVControl:
             self._wake_task = None
 
     def _wake_mac(self) -> str | None:
-        """The MAC a TV's magic packet goes to, or None off the TV family.
+        """The MAC a TV's or projector's magic packet goes to, or None for
+        any other family.
 
         The entry's own, else the device registry's (a MAC another source
         put on this device -- the entry only stores one a poll reported).
@@ -97,7 +105,7 @@ class AVControl:
         if (
             self._coordinator.device_type_name
             or self._coordinator._entry.data.get(CONF_DEVICE_TYPE)
-        ) != "tv":
+        ) not in _WAKE_FAMILIES:
             return None
         if mac := self._coordinator._entry.data.get(CONF_MAC):
             return mac
@@ -108,6 +116,14 @@ class AVControl:
                 )
             self._registry_mac = (self._lookup_registry_mac(),)
         return self._registry_mac[0]
+
+    def _wake_macs(self) -> list[str]:
+        """_wake_mac, then the board's own Ethernet and Wi-Fi MACs."""
+        if (mac := self._wake_mac()) is None:
+            return []
+        info = self._coordinator.resource(tv_caps.HREF_DEVICE_INFO)
+        board = (normalized_mac(info.get(field)) for field in _BOARD_MAC_FIELDS)
+        return list(dict.fromkeys([normalized_mac(mac) or mac, *filter(None, board)]))
 
     def _lookup_registry_mac(self) -> str | None:
         device = find_entry_device(
@@ -125,7 +141,7 @@ class AVControl:
         self._registry_mac = None
 
     def wakeable(self) -> bool:
-        """True for a TV with a MAC to wake (async_power_on)."""
+        """True for a TV or projector with a MAC to wake (async_power_on)."""
         return self._wake_mac() is not None
 
     def _answering(self) -> bool:
@@ -139,7 +155,7 @@ class AVControl:
     def unreachable(self) -> bool:
         """An AV board that stopped answering: switched off or gone, so its
         last state isn't carried on as an appliance's is."""
-        return self._coordinator._flat and self._coordinator._failed_cycles > 0
+        return self._coordinator._av_flat and self._coordinator._failed_cycles > 0
 
     def reads_as_off(self) -> bool:
         """Keep a wakeable, unreachable TV callable by reporting it as off.
@@ -339,15 +355,18 @@ class AVControl:
         network standby (_async_follow_wake), and one whose switch answers on
         is on already.
         """
-        mac = self._wake_mac()
-        if mac is None:
+        macs = self._wake_macs()
+        if not macs:
             await self._coordinator.async_send_command(bound_entity, ("power", True))
             return
-        if self._answering() and self._coordinator.resource(tv_caps.HREF_SWITCH).get("value"):
+        if self._answering() and self._switch_on():
             return
-        await self._async_wake_on_lan(mac)
+        await self._async_wake_on_lan(macs)
 
-    async def _async_wake_on_lan(self, mac: str) -> None:
+    def _switch_on(self) -> bool:
+        return bool(self._coordinator.resource(tv_caps.HREF_SWITCH).get("value"))
+
+    async def _async_wake_on_lan(self, macs: list[str]) -> None:
         async with self._wake_lock:
             if self._closed or self.hass.is_stopping:
                 return
@@ -358,7 +377,7 @@ class AVControl:
             if self._closed or self.hass.is_stopping:
                 return
             try:
-                sent = await self.hass.async_add_executor_job(wol.send_magic_packet, mac, targets)
+                sent = await self.hass.async_add_executor_job(wol.send_magic_packet, macs, targets)
             except (OSError, ValueError) as err:
                 raise HomeAssistantError(
                     translation_domain=DOMAIN,
@@ -373,15 +392,19 @@ class AVControl:
                 )
             if self._closed or self.hass.is_stopping:
                 return
-            self._log.info("sent Wake-on-LAN to %s via %s", mac, ", ".join(targets))
+            self._log.info("sent Wake-on-LAN to %s via %s", ", ".join(macs), ", ".join(targets))
+            # A projector answers in standby on the same session (#1054), so
+            # the regular sub-poll sees its switch turn on; nothing to look for.
+            if not self._coordinator.is_tv():
+                return
             self._wake_task = self.hass.async_create_background_task(
-                self._async_follow_wake(mac, targets), name="localthings_wake"
+                self._async_follow_wake(macs, targets), name="localthings_wake"
             )
 
-    async def _async_send_packet(self, mac: str, targets: list[str]) -> None:
+    async def _async_send_packet(self, macs: list[str], targets: list[str]) -> None:
         """Send the magic packet again from the follow-up; a failure is logged."""
         try:
-            await self.hass.async_add_executor_job(wol.send_magic_packet, mac, targets)
+            await self.hass.async_add_executor_job(wol.send_magic_packet, macs, targets)
         except (OSError, ValueError) as err:
             self._log.debug("Wake-on-LAN resend failed: %s", err)
 
@@ -412,7 +435,7 @@ class AVControl:
         )
         return accepted
 
-    async def _async_follow_wake(self, mac: str, targets: list[str]) -> None:
+    async def _async_follow_wake(self, macs: list[str], targets: list[str]) -> None:
         """Look up the woken TV until it answers, or the window closes; it may
         return on a new port (#435). A TV awake in network standby ignores the
         packet but takes a switch write (QE85QN95A)."""
@@ -441,7 +464,7 @@ class AVControl:
             elif seen_standby:
                 written = seen_standby = False
                 self._log.debug("TV went back to standby; sending Wake-on-LAN again")
-                await self._async_send_packet(mac, targets)
+                await self._async_send_packet(macs, targets)
             await asyncio.sleep(max(0.0, self._WAKE_REFRESH_S - (time.monotonic() - started)))
         self._log.info(
             "TV did not answer within %.0f s of Wake-on-LAN; is Power On with Mobile enabled?",

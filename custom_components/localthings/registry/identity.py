@@ -278,12 +278,12 @@ def resolve_mac(resources: dict[str, dict]) -> str | None:
         *(("/sec/tv/deviceinfo", key) for key in tv_macs),
         ("/sec/networkaudio/deviceinfo", "x.com.samsung.networkaudio.wifimac"),
     ):
-        if (found := _normalized_mac((resources.get(href) or {}).get(key))) is not None:
+        if (found := normalized_mac((resources.get(href) or {}).get(key))) is not None:
             return found
     return None
 
 
-def _normalized_mac(raw) -> str | None:
+def normalized_mac(raw) -> str | None:
     """One candidate MAC in HA's colon form, or None if unusable."""
     if not isinstance(raw, str):
         return None

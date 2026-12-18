@@ -52,6 +52,7 @@ def test_routes_on_oic_d_alone():
                 "now_showing": "PC",
                 "channel": None,
                 "open_app": None,
+                "sound_output": "스마트 모니터 스피커",
             },
         ),
         (
@@ -64,6 +65,7 @@ def test_routes_on_oic_d_alone():
                 "now_showing": "삼성 TV Plus",
                 "channel": "MBC every1 어서와 한국은 처음이지?",
                 "open_app": None,
+                "sound_output": "스마트 모니터 스피커",
             },
         ),
         (

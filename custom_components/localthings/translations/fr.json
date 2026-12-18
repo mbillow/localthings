@@ -341,6 +341,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilateur de la hotte"
       }
     },
     "light": {
@@ -355,6 +358,9 @@
       },
       "drum_light": {
         "name": "Éclairage du tambour"
+      },
+      "hood_light": {
+        "name": "Éclairage de la hotte"
       }
     },
     "number": {
@@ -363,6 +369,9 @@
       },
       "delay_start_hours": {
         "name": "Départ différé"
+      },
+      "delay_end_hours": {
+        "name": "Fin différée"
       },
       "dispense_capacity": {
         "name": "Quantité distribuée"
@@ -417,6 +426,9 @@
       },
       "channel_level_center": {
         "name": "Niveau central"
+      },
+      "channel_level_front": {
+        "name": "Niveau avant"
       },
       "channel_level_front_top": {
         "name": "Niveau avant haut"
@@ -574,12 +586,12 @@
           "03": "Élevée"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Dureté de l'eau pour le dosage de lessive",
+      "detergent_concentration": {
+        "name": "Concentration de la lessive",
         "state": {
-          "01": "Douce",
-          "02": "Moyenne",
-          "03": "Dure"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {
@@ -680,7 +692,19 @@
           "b0": "Accessoires",
           "92": "Lavage à l'air",
           "b4": "Vêtements d'extérieur",
-          "95": "Séchage minuté"
+          "95": "Séchage minuté",
+          "f1": "Coton",
+          "2c": "Synthétiques",
+          "23": "Délicat",
+          "ce": "Draps",
+          "56": "Serviettes",
+          "24": "Séchage minuté",
+          "25": "Séchage rapide",
+          "ec": "Chemises",
+          "0b": "Rafraîchissement à l'air",
+          "0d": "Soin de la literie à l'air",
+          "0c": "Assainissement à l'air",
+          "87": "Séchage sur grille"
         }
       },
       "dryer_cycle_table_03": {
@@ -1071,7 +1095,14 @@
           "medium": "Moyenne",
           "high": "Élevée",
           "extra_low": "Très faible",
-          "extra_high": "Très élevée"
+          "extra_high": "Très élevée",
+          "400": "400 tr/min",
+          "600": "600 tr/min",
+          "800": "800 tr/min",
+          "1000": "1000 tr/min",
+          "1200": "1200 tr/min",
+          "1400": "1400 tr/min",
+          "1600": "1600 tr/min"
         }
       },
       "wash_temperature": {
@@ -1083,7 +1114,16 @@
           "warm": "Tiède",
           "hot": "Chaude",
           "extra_hot": "Très chaude",
-          "tap_cold": "Froide du robinet"
+          "tap_cold": "Froide du robinet",
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "70": "70 °C",
+          "75": "75 °C",
+          "80": "80 °C",
+          "90": "90 °C",
+          "95": "95 °C"
         }
       },
       "washer_cycle_table_00": {
@@ -1170,7 +1210,14 @@
           "dc": "Rapide 15'",
           "e3": "Lavage quotidien",
           "e4": "Anti-allergènes",
-          "e7": "Lavage + séchage rapide"
+          "e7": "Lavage + séchage rapide",
+          "be": "Coton",
+          "bf": "Laine",
+          "c2": "Spécial bébé",
+          "e5": "Serviettes",
+          "c3": "Vêtements d'extérieur",
+          "c1": "Power Bubble",
+          "3c": "Économie d'énergie"
         }
       },
       "washer_cycle_table_02": {
@@ -1573,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Angle horizontal des volets"
+      },
+      "erv_mode": {
+        "name": "Mode",
+        "state": {
+          "auto": "Auto",
+          "heatex": "Échange de chaleur",
+          "bypass": "Bypass",
+          "sleep": "Sommeil"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Vitesse du ventilateur"
       }
     },
     "sensor": {
@@ -1607,7 +1666,10 @@
         "name": "État de l'analyse de l'air"
       },
       "alarm_code": {
-        "name": "Code d'alarme"
+        "name": "Code d'alarme",
+        "state": {
+          "none": "Aucune"
+        }
       },
       "auto_ventilation_action": {
         "name": "Action de ventilation automatique"
@@ -1772,7 +1834,6 @@
       "quick_wash": {
         "name": "Lavage rapide",
         "state": {
-          "not_used": "Non disponible",
           "off": "Désactivé",
           "on": "Activé"
         }
@@ -1854,7 +1915,10 @@
         "name": "{instance_name} : température"
       },
       "job_beginning_status": {
-        "name": "État de démarrage du programme"
+        "name": "État de démarrage du programme",
+        "state": {
+          "none": "Aucun"
+        }
       },
       "last_air_sensing_level": {
         "name": "Dernier niveau d'analyse de l'air"
@@ -1954,7 +2018,7 @@
           "finish": "Terminé",
           "steaming": "Vapeur",
           "airwashing": "Lavage à l'air",
-          "aidrying": "Séchage",
+          "aidrying": "Séchage IA",
           "drying": "Séchage",
           "dryingwithdooropen": "Aération",
           "cooling": "Refroidissement",
@@ -2730,6 +2794,12 @@
       },
       "ai_energy_mode": {
         "name": "Mode Énergie IA"
+      },
+      "erv_power": {
+        "name": "Ventilation"
+      },
+      "front_vent": {
+        "name": "Aération avant"
       }
     },
     "time": {
@@ -2816,25 +2886,29 @@
         "title": "Ajouter un appareil Samsung",
         "description": "Saisissez l'adresse IP de votre appareil Samsung. LocalThings le configure automatiquement avec un certificat auto-signé — la plupart des appareils n'ont besoin de rien d'autre.",
         "data": {
-          "host": "Adresse IP"
+          "host": "Adresse IP",
+          "use_max_fragment_length": "Utiliser max_fragment_length"
         },
         "data_description": {
-          "host": "Adresse IP locale de votre appareil Samsung (par exemple 192.168.1.50)."
+          "host": "Adresse IP locale de votre appareil Samsung (par exemple 192.168.1.50).",
+          "use_max_fragment_length": "Pour les appareils qui se déconnectent du Wi-Fi pendant la configuration. La configuration l'essaie déjà d'elle-même après un handshake expiré ; cochez pour l'utiliser dès le départ."
         }
       },
       "user_reuse": {
         "title": "Ajouter un appareil Samsung",
         "description": "Saisissez l'adresse IP de votre appareil Samsung. Les identifiants de l'autorité de certification (CA) d'un appareil LocalThings existant seront réutilisés.",
         "data": {
-          "host": "Adresse IP"
+          "host": "Adresse IP",
+          "use_max_fragment_length": "Utiliser max_fragment_length"
         },
         "data_description": {
-          "host": "Adresse IP locale de votre appareil Samsung (par exemple 192.168.1.50)."
+          "host": "Adresse IP locale de votre appareil Samsung (par exemple 192.168.1.50).",
+          "use_max_fragment_length": "Pour les appareils qui se déconnectent du Wi-Fi pendant la configuration. La configuration l'essaie déjà d'elle-même après un handshake expiré ; cochez pour l'utiliser dès le départ."
         }
       },
       "credential": {
         "title": "Certificat refusé",
-        "description": "{host} a refusé le certificat automatique. Certains appareils acceptent une clé pré-partagée à la place d'un certificat. LocalThings ne peut pas obtenir cette clé lui-même : importez-en une que vous possédez déjà. Un certificat CA AC14K_M est également proposé, mais aucun appareil ayant refusé le certificat automatique n'a été signalé comme l'acceptant.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. Notre plan, ce que nous avons découvert jusqu'ici et un espace pour laisser vos retours se trouvent dans le [ticket #435]({issue_url}).",
+        "description": "{host} a refusé le certificat automatique, et ses métadonnées de sécurité non chiffrées n'indiquent pas quel identifiant il accepte à la place. Certains appareils acceptent une clé pré-partagée, que LocalThings ne peut pas obtenir lui-même : importez-en une que vous possédez déjà. D'autres vérifient le certificat auprès de la CA AC14K_M de Samsung.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.",
         "menu_options": {
           "psk_owner": "Importer une clé pré-partagée de propriétaire",
           "psk_peer": "Importer une clé pré-partagée de pair",
@@ -2843,7 +2917,7 @@
       },
       "credential_psk": {
         "title": "Cet appareil utilise probablement une clé pré-partagée",
-        "description": "{host} a refusé le certificat automatique, et ses métadonnées de sécurité non chiffrées indiquent qu'il s'authentifie plutôt avec une clé pré-partagée. LocalThings ne peut pas obtenir cette clé lui-même : importez-en une que vous possédez déjà. Un certificat CA AC14K_M est également proposé, mais aucun appareil ayant refusé le certificat automatique n'a été signalé comme l'acceptant.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. Notre plan, ce que nous avons découvert jusqu'ici et un espace pour laisser vos retours se trouvent dans le [ticket #435]({issue_url}).",
+        "description": "{host} a refusé le certificat automatique, et ses métadonnées de sécurité non chiffrées indiquent qu'il s'authentifie plutôt avec une clé pré-partagée. LocalThings ne peut pas obtenir cette clé lui-même : importez-en une que vous possédez déjà.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.",
         "menu_options": {
           "psk_owner": "Importer une clé pré-partagée de propriétaire",
           "psk_peer": "Importer une clé pré-partagée de pair",
@@ -2852,7 +2926,7 @@
       },
       "credential_timeout": {
         "title": "L'appareil ne répond plus",
-        "description": "{host} a répondu sur le port de son API locale mais a cessé de répondre pendant la négociation du certificat, même après une nouvelle tentative. Certains appareils font cela lorsqu'ils acceptent une clé pré-partagée à la place d'un certificat. D'autres maintiennent encore une ancienne connexion, que le redémarrage de l'appareil libère. Si vous venez de le redémarrer, réessayez. Sinon, importez une clé pré-partagée que vous possédez déjà : LocalThings ne peut pas l'obtenir lui-même. Un certificat CA AC14K_M est également proposé, mais aucun appareil ayant ignoré le certificat automatique n'a été signalé comme l'acceptant.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. Notre plan, ce que nous avons découvert jusqu'ici et un espace pour laisser vos retours se trouvent dans le [ticket #435]({issue_url}).",
+        "description": "{host} a répondu sur le port de son API locale mais a cessé de répondre pendant la négociation du certificat, même après une nouvelle tentative. Certains appareils font cela lorsqu'ils ont besoin d'un autre identifiant que le certificat automatique. D'autres maintiennent encore une ancienne connexion, que le redémarrage de l'appareil libère. Si vous venez de le redémarrer, réessayez. Sinon, choisissez un identifiant. LocalThings ne peut pas obtenir de clé pré-partagée lui-même : n'en importez une que si vous la possédez déjà.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.",
         "menu_options": {
           "retry_probe": "Réessayer",
           "psk_owner": "Importer une clé pré-partagée de propriétaire",
@@ -2862,7 +2936,7 @@
       },
       "ca_rejected": {
         "title": "Certificat toujours refusé",
-        "description": "{host} a également refusé le certificat signé par cette CA. Cela correspond à tous les signalements à ce jour : aucun appareil ayant refusé le certificat automatique n'a accepté de CA AC14K_M. Il accepte peut-être une clé pré-partagée à la place. Le journal de Home Assistant indique l'alerte exacte.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. Notre plan, ce que nous avons découvert jusqu'ici et un espace pour laisser vos retours se trouvent dans le [ticket #435]({issue_url}).",
+        "description": "{host} a également refusé le certificat signé par cette CA. Vérifiez que vous avez collé la CA AC14K_M et la clé correspondante, ou importez plutôt une clé pré-partagée : l'appareil en accepte peut-être une. Le journal de Home Assistant indique l'alerte exacte.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.",
         "menu_options": {
           "psk_owner": "Importer une clé pré-partagée de propriétaire",
           "psk_peer": "Importer une clé pré-partagée de pair",
@@ -2871,7 +2945,7 @@
       },
       "fallback_ca": {
         "title": "Certificat CA AC14K_M",
-        "description": "Collez le certificat CA AC14K_M et sa clé privée. LocalThings s'en sert pour signer un certificat d'appareil pour {host}.",
+        "description": "Certains appareils vérifient le certificat auprès de la CA AC14K_M de Samsung et refusent le certificat automatique autosigné. Collez le certificat CA AC14K_M et sa clé privée. LocalThings s'en sert pour signer un certificat d'appareil pour {host}.",
         "data": {
           "ca_cert_pem": "Certificat CA (PEM)",
           "ca_key_pem": "Clé privée de la CA (PEM)"
@@ -2883,7 +2957,7 @@
       },
       "psk_owner": {
         "title": "Clé pré-partagée de propriétaire",
-        "description": "Saisissez la clé pré-partagée de propriétaire détenue pour {host}. L'identité est l'UUID du propriétaire OCF, renseigné automatiquement lorsque l'appareil en indique un. LocalThings vérifie la clé auprès de l'appareil, et enregistre quel appareil a répondu, avant de l'ajouter.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. Notre plan, ce que nous avons découvert jusqu'ici et un espace pour laisser vos retours se trouvent dans le [ticket #435]({issue_url}).",
+        "description": "Saisissez la clé pré-partagée de propriétaire détenue pour {host}. L'identité est l'UUID du propriétaire OCF, renseigné automatiquement lorsque l'appareil en indique un. LocalThings vérifie la clé auprès de l'appareil, et enregistre quel appareil a répondu, avant de l'ajouter.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.",
         "data": {
           "psk_identity": "Identité (UUID du propriétaire)",
           "psk_key": "Clé"
@@ -2894,7 +2968,7 @@
       },
       "psk_peer": {
         "title": "Clé pré-partagée de pair",
-        "description": "Saisissez l'identifiant de pair (pairwise) installé sur {host} en plus de la propriété Samsung, exactement tel que l'outil qui l'a installé l'a indiqué. Ni l'identité ni la clé ne peuvent être lues depuis l'appareil. LocalThings vérifie la clé auprès de l'appareil, et enregistre quel appareil a répondu, avant de l'ajouter.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. Notre plan, ce que nous avons découvert jusqu'ici et un espace pour laisser vos retours se trouvent dans le [ticket #435]({issue_url}).",
+        "description": "Saisissez l'identifiant de pair (pairwise) installé sur {host} en plus de la propriété Samsung, exactement tel que l'outil qui l'a installé l'a indiqué. Ni l'identité ni la clé ne peuvent être lues depuis l'appareil. LocalThings vérifie la clé auprès de l'appareil, et enregistre quel appareil a répondu, avant de l'ajouter.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.",
         "data": {
           "psk_identity": "Identité (UUID du pair)",
           "psk_key": "Clé"
@@ -2907,10 +2981,12 @@
         "title": "Modifier l'adresse de l'appareil",
         "description": "Saisissez l'adresse IP actuelle de l'appareil. Tout le reste de cet appareil reste inchangé — ses entités, son historique et ses automatisations sont conservés.",
         "data": {
-          "host": "Adresse IP"
+          "host": "Adresse IP",
+          "use_max_fragment_length": "Utiliser max_fragment_length"
         },
         "data_description": {
-          "host": "Adresse IP locale de votre appareil Samsung (par exemple 192.168.1.50)."
+          "host": "Adresse IP locale de votre appareil Samsung (par exemple 192.168.1.50).",
+          "use_max_fragment_length": "Coché : toujours l'utiliser. Décoché : d'abord un handshake normal, puis max_fragment_length seulement s'il expire."
         }
       },
       "confirm_unknown_type": {
@@ -2951,7 +3027,7 @@
       "handshake_timeout": "L'appareil a répondu sur le port de son API locale mais n'a jamais terminé la négociation DTLS, même après une nouvelle tentative. Réessayez. Si l'échec persiste, redémarrer l'appareil libère les connexions qu'il maintient encore ; le journal de Home Assistant indique l'échec exact.",
       "cert_rejected": "L'appareil a rejeté le certificat. Le certificat CA et la clé ne sont très probablement pas ceux de la CA AC14K_M à laquelle cet appareil fait confiance, ou ils ne forment pas une paire. Le journal de Home Assistant indique l'alerte exacte envoyée par l'appareil.",
       "psk_rejected": "L'appareil a refusé la clé pré-partagée. L'identité ou la clé est incorrecte, ou elle appartient à un autre appareil ou à un propriétaire qui a changé depuis. Le journal de Home Assistant indique l'alerte exacte.",
-      "identity_unproven": "La clé a fonctionné, mais l'appareil n'a pas indiqué son identifiant d'appareil OCF via la connexion chiffrée : LocalThings ne peut donc pas confirmer quel appareil détient la clé et ne l'ajoutera pas. Réessayez pendant que l'appareil est actif. Si le problème persiste, signalez-le dans le [ticket #435]({issue_url}) en joignant le journal de Home Assistant.",
+      "identity_unproven": "La clé a fonctionné, mais l'appareil n'a pas indiqué son identifiant d'appareil OCF via la connexion chiffrée : LocalThings ne peut donc pas confirmer quel appareil détient la clé et ne l'ajoutera pas. Réessayez pendant que l'appareil est actif. Si le problème persiste, [ouvrez un ticket]({issues_url}) en joignant le journal de Home Assistant.",
       "invalid_psk_identity": "Saisissez l'identité sous forme d'UUID, par exemple 12345678-1234-1234-1234-123456789abc.",
       "psk_identity_zero_byte": "Cet UUID contient un octet nul que le transport installé ne peut pas envoyer. Conservez l'identité récupérée telle quelle.",
       "invalid_psk_key": "Saisissez la clé sous forme de 32 ou 64 caractères hexadécimaux.",
@@ -2967,7 +3043,8 @@
       "invalid_token": "L'appareil a rejeté ce jeton d'appareil. Laissez le champ vide pour en demander un nouveau.",
       "callback_port_in_use": "Le port 8889 est déjà utilisé sur Home Assistant, généralement par une demande de jeton encore en attente. Réessayez dans une minute et demie.",
       "callback_cert_rejected": "L'appareil a rappelé sur le port 8889 mais a refusé le certificat auto-signé de Home Assistant. Collez le certificat CA AC14K_M et sa clé pour que LocalThings puisse en signer un qu'il accepte ; la demande de jeton sera alors relancée.",
-      "callback_ca_rejected": "L'appareil a rappelé sur le port 8889 mais a également refusé le certificat signé par AC14K_M. Collez un jeton obtenu par un autre moyen, et consultez le journal de Home Assistant pour l'erreur de négociation."
+      "callback_ca_rejected": "L'appareil a rappelé sur le port 8889 mais a également refusé le certificat signé par AC14K_M. Collez un jeton obtenu par un autre moyen, et consultez le journal de Home Assistant pour l'erreur de négociation.",
+      "ca_refused": "{host} a également refusé le certificat signé par cette CA. Ses métadonnées de sécurité indiquent qu'il n'accepte que des certificats : vérifiez que vous avez collé la CA AC14K_M et la clé correspondante. Le journal de Home Assistant indique l'alerte exacte."
     },
     "abort": {
       "already_configured": "L'appareil est déjà configuré",
@@ -3125,6 +3202,9 @@
     },
     "resource_href_required": {
       "message": "Un href de ressource est requis."
+    },
+    "write_href_query": {
+      "message": "Une écriture ne peut pas contenir de requête : {href} en contient une. Écrivez sur le chemin sans elle."
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Le trempage bulles n'est pas disponible avec le programme sélectionné."

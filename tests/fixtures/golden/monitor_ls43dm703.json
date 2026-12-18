@@ -6,6 +6,7 @@
     "network_connection",
     "now_showing",
     "open_app",
-    "picture_mode"
+    "picture_mode",
+    "sound_output"
   ]
 }

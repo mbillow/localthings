@@ -19,6 +19,7 @@ from . import (
     microwave,
     monitor,
     oven,
+    projector,
     range_hood,
     refrigerator,
     robot_vacuum,
@@ -36,6 +37,7 @@ from ._base import DeviceRegistry
 __all__ = [
     "KEY_PLATFORMS",
     "WASHER_ONLY_ENTITIES",
+    "WRITE_ONLY_PROBES",
     "DeviceRegistry",
     "_board_tokens",
     "for_device_by_model",
@@ -63,6 +65,7 @@ _REGISTRY_BY_KEY: dict[str, DeviceRegistry] = {
     "microwave": microwave.REGISTRY,
     "monitor": monitor.REGISTRY,
     "oven": oven.REGISTRY,
+    "projector": projector.REGISTRY,
     "range": _range.REGISTRY,
     "range_hood": range_hood.REGISTRY,
     "refrigerator": refrigerator.REGISTRY,
@@ -98,6 +101,18 @@ def _key_platforms() -> dict[str, frozenset[str]]:
 
 # Descriptor key -> every platform any registry binds it on, for cleanup.py.
 KEY_PLATFORMS = _key_platforms()
+
+# Write-only href -> the href whose presence makes it worth probing; see
+# Capability.write_only_hrefs. Probed only behind that resource, unlike
+# PROBE_HREFS, so it costs nothing on any other appliance.
+WRITE_ONLY_PROBES: dict[str, str] = {
+    href: cap.href
+    for registry in _REGISTRY_BY_KEY.values()
+    for caps in registry.capabilities.values()
+    for cap in caps
+    if cap.href is not None
+    for href in cap.write_only_hrefs
+}
 
 
 # Consumer-model prefix (first two letters of the '_'-delimited token in
@@ -295,6 +310,7 @@ _OIC_TYPE_TO_KEY: dict[str, str] = {
     # reports washer resources too, but nothing that runs a cycle (#626).
     "x.com.st.d.microfiberfilter": "microfiber_filter",
     "x.com.st.d.monitor": "monitor",  # issue #815
+    "x.com.st.d.projector": "projector",  # issue #1054
     "x.com.st.d.stickcleaner": "vacuum_station",
     "x.com.st.d.steamcloset": "air_dresser",
     "x.com.st.d.winecellar": "refrigerator",  # issue #328 -- same TP1X_REF_21K board
@@ -323,6 +339,7 @@ def for_device_by_oic_type(device_types: Sequence[str]) -> DeviceRegistry | None
 # signatures tell apart.
 _DEVICE_SUBTYPE_TO_KEY: dict[str, str] = {
     "Cooktop": "cooktop",
+    "Dishwasher": "dishwasher",  # TP6X_DISHWASHER, DW60M9970SS (#1085)
     "Dryer": "dryer",  # TP6X_DRYER, DV80M8214AW (#636, #646)
     "Refrigerator": "refrigerator",  # DONGLE_0281, from the record's `type` (#698)
     "Room_Air_Conditioner": "airconditioner",

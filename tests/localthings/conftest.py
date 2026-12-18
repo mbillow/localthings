@@ -14,6 +14,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from custom_components.localthings import config_flow
 from custom_components.localthings.const import (
     CONF_CA_CERT_PEM,
     CONF_CA_KEY_PEM,
@@ -74,6 +75,9 @@ def _fast_coordinator_timers():
         patch.object(LocalThingsCoordinator, "_SUBPOLL_STEP_S", 0.001),
         patch.object(LocalThingsCoordinator, "_OBSERVE_GRACE_PERIOD_S", 0.02),
         patch.object(LocalThingsCoordinator, "_RECONNECT_PAUSE_S", 0.01),
+        # A config flow whose handshake times out sleeps this long before
+        # retrying with max_fragment_length (#504).
+        patch.object(config_flow, "MFL_FALLBACK_SETTLE_S", 0.0),
     ):
         yield
 

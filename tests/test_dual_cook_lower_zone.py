@@ -207,8 +207,10 @@ class TestCachedSpecs:
         filled = cook.with_cached_specs(resources, {"/mode/vs/0": SPEC})
 
         assert filled["/mode/vs/0"]["x.com.samsung.da.modeSpec"] == SPEC
-        # The live supportedModes still decides what can start.
-        assert cook.startable_modes(filled) == []
+        # The board still takes a staged start in this state (#1062), so the
+        # remembered spec's modes stand in for the missing ones.
+        assert cook.startable_modes(filled)
+        assert cook.using_cached_modes(filled)
         assert cook.can_start({}, filled)
 
     def test_a_reported_spec_wins(self):
@@ -354,7 +356,7 @@ async def test_a_seen_spec_is_remembered(hass: HomeAssistant, bare_coordinator) 
         fresh._observe.apply(href, rep, source="poll")
     view = fresh.canonical_resources(MAIN)
     assert view["/mode/vs/0"]["x.com.samsung.da.modeSpec"] == SPEC
-    assert cook.startable_modes(view) == []
+    assert cook.using_cached_modes(view)
 
 
 async def test_diagnostics_report_the_remembered_spec(

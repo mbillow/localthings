@@ -87,7 +87,7 @@ When you add your first appliance, LocalThings contacts Samsung's servers once t
 
 A few appliances need one more step:
 
-- **Some appliances refuse the automatic certificate.** Setup then offers to import a pre-shared key, which LocalThings can't obtain for you. [Credential acquisition](docs/credential-acquisition.md) records what owners have tried; none of it is a supported process yet, and some routes mean re-registering the appliance. We're still working to understand these appliances, and [#435](https://github.com/mbillow/localthings/issues/435) has the plan, what we've found so far, and a place to report how it went. Setup also offers the public `AC14K_M` CA certificate, which the `smartthings-local` project's [`setup_cert.py --fallback`](https://github.com/QuiteYellow/SmartThings-Local/blob/main/setup_cert.py) shows how to get, but no appliance that refused the automatic certificate has been reported to accept it.
+- **Some appliances refuse the automatic certificate.** Setup reads which credential the appliance reports it takes. One that takes a pre-shared key gets a form to import one, which LocalThings can't obtain for you. [Credential acquisition](docs/credential-acquisition.md) records what owners have tried; none of it is a supported process yet, and some routes mean re-registering the appliance. One that takes certificates is asked for the public `AC14K_M` CA certificate, which the `smartthings-local` project's [`setup_cert.py --fallback`](https://github.com/QuiteYellow/SmartThings-Local/blob/main/setup_cert.py) shows how to get. An appliance that doesn't say gets both options.
 - **Older appliances on TCP 8888 ask for a device token.** See [Older appliances on TCP 8888](#older-appliances-on-tcp-8888).
 
 You can rename devices. LocalThings identifies each appliance by its OCF device ID, not by its name or serial number. Some models ship the same serial number on every unit.
@@ -110,6 +110,8 @@ An appliance that exposes more than one device, such as each indoor unit of a mu
 
 **Keep appliances registered in SmartThings.** If you remove an appliance from SmartThings, it resets its network settings the next time it reaches Samsung's servers. It then drops off Wi-Fi until you set it up in the app again. This happens even if you block its internet access most of the time.
 
+**Some appliances drop off Wi-Fi during setup.** Some washers, dryers, fridges and heat pumps leave Wi-Fi for several seconds whenever setup tries to connect, and setup ends with a handshake timeout. These appliances need max_fragment_length, which keeps each DTLS message small enough to fit in one Wi-Fi frame. When a plain handshake times out, setup waits for the appliance to come back and tries once more with max_fragment_length. Only if that works does the entry keep using it. To use it from the start, tick **Use max_fragment_length** when adding the appliance or in **Reconfigure**. Unticking it in **Reconfigure** goes back to a plain handshake. Under max_fragment_length, some appliances can't send their full resource list in one reply. LocalThings then reads each resource on its own, and the entry's diagnostics show where its list of resources came from.
+
 **Some washers and dryers stop counting energy without SmartThings.** On the DA_WM_TP2_20_COMMON board (for example the WW80T654ALX and DV80T6220LX), the energy total stops increasing while the appliance can't reach SmartThings, and resumes once it reconnects. LocalThings can only show what the appliance records, so if your energy sensor stays at one value while cycles run, check that the appliance can reach Samsung's servers.
 
 ### Restarting while an appliance is powered off
@@ -126,13 +128,15 @@ About half of Samsung's appliances report their Wi-Fi MAC address. For those, Ho
 
 ### Older appliances on TCP 8888
 
-Some appliances from about 2018 to 2022 have a different local interface, HTTPS on TCP port 8888. So far this covers WW6500 and WW9000HE washers, TP6X air conditioners, a Samsung FlexDry dryer, an NV51K777OS Flex Duo wall oven, an NQ70M6650DS microwave/oven combo, NZ36K7570R and NZ30K7570RS cooktops, and an RF28K9380SR refrigerator. Setup detects the interface from the IP address and then asks for a **device token**. Leave the field empty and the appliance issues a token, sending it back to Home Assistant on port 8889. For that to work, switch Remote Control on at the appliance with the door closed, and make sure the appliance can reach Home Assistant on port 8889. If the appliance later rejects its token, Home Assistant asks for a new one.
+Some appliances from about 2018 to 2022 have a different local interface, HTTPS on TCP port 8888. So far this covers WW6500 and WW9000HE washers, TP6X air conditioners, a Samsung FlexDry dryer, an NV51K777OS Flex Duo wall oven, an NQ70M6650DS microwave/oven combo, NZ36K7570R and NZ30K7570RS cooktops, an RF28K9380SR refrigerator, and a DW60M9970SS dishwasher. Setup detects the interface from the IP address and then asks for a **device token**. Leave the field empty and the appliance issues a token, sending it back to Home Assistant on port 8889. For that to work, switch Remote Control on at the appliance with the door closed, and make sure the appliance can reach Home Assistant on port 8889. If the appliance later rejects its token, Home Assistant asks for a new one.
 
 On the RF28K9380SR refrigerator, when setup asks for the token, hold **Lighting / Control Lock** for about 5 seconds, until "on" shows in the freezer temperature display. It refuses the automatic certificate, so setup then asks for an AC14K_M CA certificate and key, and it needs both to finish.
 
 For the tested NZ36K7570R and NZ30K7570RS cooktops, NV51K777OS oven and NQ70M6650DS combo, **if Smart Connect is already on, no token will be returned**. Turn it off, request a token in LocalThings, then turn it on.
 
 The WW9000HE washer, and a sibling washer reporting `LCD_Washer_14K`, **won't return a token while they can reach Samsung's servers**. Block the washer's internet access at your router while keeping it on your local network, then turn Smart Control off and on at the washer and request the token.
+
+The DW60M9970SS dishwasher behaves the same way: it returned a token only with its internet access blocked and after Smart Control was turned off and on while setup was waiting. It also refuses the automatic certificate, so setup then asks for the AC14K_M CA certificate and key.
 
 On these appliances, a chosen cycle, temperature, rinse count or spin speed takes effect only when the cycle starts. The selects hold your choice, and the **Start** button sends it. If you turn the dial on the appliance, the dial's setting replaces the held choice.
 

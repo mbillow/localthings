@@ -508,6 +508,9 @@ ALARMS = Capability(
             key="alarm_code",
             icon="mdi:alert",
             entity_category="diagnostic",
+            # Codes are open-ended; only "none" is translated, the rest render raw.
+            device_class="enum",
+            options=("none",),
             # No field gate: a clear TP1X_REF_21K EU board answers with OCF
             # metadata and no items, which the gate dropped. `{}` is the clear
             # shape for most boards (observe.py, #348), so it reads "none".

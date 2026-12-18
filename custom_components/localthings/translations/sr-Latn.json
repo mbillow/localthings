@@ -341,6 +341,9 @@
             }
           }
         }
+      },
+      "hood_fan": {
+        "name": "Ventilator aspiratora"
       }
     },
     "light": {
@@ -355,6 +358,9 @@
       },
       "drum_light": {
         "name": "Svetlo bubnja"
+      },
+      "hood_light": {
+        "name": "Svetlo aspiratora"
       }
     },
     "number": {
@@ -363,6 +369,9 @@
       },
       "delay_start_hours": {
         "name": "Odložen start"
+      },
+      "delay_end_hours": {
+        "name": "Odložen završetak"
       },
       "dispense_capacity": {
         "name": "Kapacitet doziranja"
@@ -417,6 +426,9 @@
       },
       "channel_level_center": {
         "name": "Nivo centralnog kanala"
+      },
+      "channel_level_front": {
+        "name": "Nivo prednjeg kanala"
       },
       "channel_level_front_top": {
         "name": "Nivo prednjeg gornjeg kanala"
@@ -574,12 +586,12 @@
           "03": "Mnogo"
         }
       },
-      "detergent_water_hardness": {
-        "name": "Tvrdoća vode za deterdžent",
+      "detergent_concentration": {
+        "name": "Koncentracija deterdženta",
         "state": {
-          "01": "Meka",
-          "02": "Srednja",
-          "03": "Tvrda"
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
         }
       },
       "dishwasher_cycle": {
@@ -680,7 +692,19 @@
           "b0": "Dodaci",
           "92": "Osvežavanje vazduhom",
           "b4": "Odeća za spoljne aktivnosti",
-          "95": "Vremensko sušenje"
+          "95": "Vremensko sušenje",
+          "f1": "Pamuk",
+          "2c": "Sintetika",
+          "23": "Osetljivo",
+          "ce": "Posteljina",
+          "56": "Peškiri",
+          "24": "Vremensko sušenje",
+          "25": "Brzo sušenje",
+          "ec": "Košulje",
+          "0b": "Osvežavanje vazduhom",
+          "0d": "Nega posteljine vazduhom",
+          "0c": "Higijena vazduhom",
+          "87": "Sušenje na rešetki"
         }
       },
       "dryer_cycle_table_03": {
@@ -1071,7 +1095,14 @@
           "medium": "Srednja",
           "high": "Visoka",
           "extra_low": "Veoma niska",
-          "extra_high": "Veoma visoka"
+          "extra_high": "Veoma visoka",
+          "400": "400 o/min",
+          "600": "600 o/min",
+          "800": "800 o/min",
+          "1000": "1000 o/min",
+          "1200": "1200 o/min",
+          "1400": "1400 o/min",
+          "1600": "1600 o/min"
         }
       },
       "dryer_temperature": {
@@ -1094,7 +1125,16 @@
           "warm": "Toplo",
           "hot": "Vruće",
           "extra_hot": "Veoma vruće",
-          "tap_cold": "Hladna voda iz slavine"
+          "tap_cold": "Hladna voda iz slavine",
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "70": "70 °C",
+          "75": "75 °C",
+          "80": "80 °C",
+          "90": "90 °C",
+          "95": "95 °C"
         }
       },
       "washer_cycle_table_00": {
@@ -1181,7 +1221,14 @@
           "dc": "Brzo pranje 15'",
           "e3": "Svakodnevno pranje",
           "e4": "Antialergijski program",
-          "e7": "Brzo pranje+Sušenje"
+          "e7": "Brzo pranje+Sušenje",
+          "be": "Pamuk",
+          "bf": "Vuna",
+          "c2": "Nega beba",
+          "e5": "Peškiri",
+          "c3": "Odeća za spoljne aktivnosti",
+          "c1": "Power Bubble",
+          "3c": "Ušteda energije"
         }
       },
       "washer_cycle_table_02": {
@@ -1573,6 +1620,18 @@
       },
       "horizontal_angle": {
         "name": "Horizontalni ugao lamela"
+      },
+      "erv_mode": {
+        "name": "Režim",
+        "state": {
+          "auto": "Automatski",
+          "heatex": "Razmena toplote",
+          "bypass": "Bajpas",
+          "sleep": "Spavanje"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Brzina ventilatora"
       }
     },
     "sensor": {
@@ -1607,7 +1666,10 @@
         "name": "Status uzorkovanja vazduha"
       },
       "alarm_code": {
-        "name": "Kod alarma"
+        "name": "Kod alarma",
+        "state": {
+          "none": "Nema"
+        }
       },
       "auto_ventilation_action": {
         "name": "Akcija automatske ventilacije"
@@ -1772,7 +1834,6 @@
       "quick_wash": {
         "name": "Brzo pranje",
         "state": {
-          "not_used": "Nije dostupno",
           "off": "Isključeno",
           "on": "Uključeno"
         }
@@ -1854,7 +1915,10 @@
         "name": "{instance_name} - temperatura"
       },
       "job_beginning_status": {
-        "name": "Status početka zadatka"
+        "name": "Status početka zadatka",
+        "state": {
+          "none": "Nema"
+        }
       },
       "last_air_sensing_level": {
         "name": "Poslednji nivo uzorkovanja vazduha"
@@ -1954,7 +2018,7 @@
           "finish": "Završeno",
           "steaming": "Tretman parom",
           "airwashing": "Osvežavanje vazduhom",
-          "aidrying": "Sušenje",
+          "aidrying": "AI sušenje",
           "drying": "Sušenje",
           "dryingwithdooropen": "Provetravanje",
           "cooling": "Hlađenje",
@@ -2730,6 +2794,12 @@
       },
       "ai_energy_mode": {
         "name": "AI režim energije"
+      },
+      "erv_power": {
+        "name": "Ventilacija"
+      },
+      "front_vent": {
+        "name": "Prednji ventilator"
       }
     },
     "time": {
@@ -2816,25 +2886,29 @@
         "title": "Dodajte Samsung uređaj",
         "description": "Unesite IP adresu vašeg Samsung uređaja. LocalThings ga automatski podešava pomoću samopotpisanog sertifikata — većini uređaja ništa drugo nije potrebno.",
         "data": {
-          "host": "IP adresa"
+          "host": "IP adresa",
+          "use_max_fragment_length": "Koristi max_fragment_length"
         },
         "data_description": {
-          "host": "Lokalna IP adresa vašeg Samsung uređaja (npr. 192.168.1.50)."
+          "host": "Lokalna IP adresa vašeg Samsung uređaja (npr. 192.168.1.50).",
+          "use_max_fragment_length": "Za uređaje koji se tokom podešavanja isključe sa Wi-Fi mreže. Podešavanje to već samo pokušava kada handshake istekne; označite da biste ga koristili od početka."
         }
       },
       "user_reuse": {
         "title": "Dodajte Samsung uređaj",
         "description": "Unesite IP adresu vašeg Samsung uređaja. Akreditivi sertifikacionog tela (CA) sa postojećeg LocalThings uređaja će biti ponovo iskorišćeni.",
         "data": {
-          "host": "IP adresa"
+          "host": "IP adresa",
+          "use_max_fragment_length": "Koristi max_fragment_length"
         },
         "data_description": {
-          "host": "Lokalna IP adresa vašeg Samsung uređaja (npr. 192.168.1.50)."
+          "host": "Lokalna IP adresa vašeg Samsung uređaja (npr. 192.168.1.50).",
+          "use_max_fragment_length": "Za uređaje koji se tokom podešavanja isključe sa Wi-Fi mreže. Podešavanje to već samo pokušava kada handshake istekne; označite da biste ga koristili od početka."
         }
       },
       "credential": {
         "title": "Sertifikat je odbijen",
-        "description": "{host} je odbio automatski sertifikat. Neki uređaji zahtevaju unapred deljeni ključ (PSK) umesto sertifikata. LocalThings ne može samostalno da pribavi taj ključ, pa uvezite onaj koji već posedujete. Takođe je ponuđen i AC14K_M CA sertifikat, ali do sada nije prijavljeno da ga je prihvatio nijedan uređaj koji je odbio automatski sertifikat.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Naš plan, ono što smo do sada otkrili, kao i mesto za ostavljanje povratnih informacija nalaze se u [issue #435]({issue_url}).",
+        "description": "{host} je odbio automatski sertifikat, a njegovi nešifrovani bezbednosni metapodaci ne govore koje akreditive koristi umesto njega. Neki uređaji koriste unapred deljeni ključ (PSK), koji LocalThings ne može samostalno da pribavi, pa uvezite onaj koji već posedujete. Drugi proveravaju sertifikat prema Samsung-ovom AC14K_M CA.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.",
         "menu_options": {
           "psk_owner": "Uvezite unapred deljeni ključ vlasnika",
           "psk_peer": "Uvezite unapred deljeni ključ klijenta",
@@ -2843,7 +2917,7 @@
       },
       "credential_psk": {
         "title": "Ovaj uređaj verovatno koristi unapred deljeni ključ",
-        "description": "{host} je odbio automatski sertifikat, a njegovi nešifrovani bezbednosni metapodaci pokazuju da se umesto toga autentifikuje pomoću unapred deljenog ključa (PSK). LocalThings ne može samostalno da pribavi taj ključ, pa uvezite onaj koji već posedujete. Takođe je ponuđen i AC14K_M CA sertifikat, ali do sada nije prijavljeno da ga je prihvatio nijedan uređaj koji je odbio automatski sertifikat.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Naš plan, ono što smo do sada otkrili, kao i mesto za ostavljanje povratnih informacija nalaze se u [issue #435]({issue_url}).",
+        "description": "{host} je odbio automatski sertifikat, a njegovi nešifrovani bezbednosni metapodaci pokazuju da se umesto toga autentifikuje pomoću unapred deljenog ključa (PSK). LocalThings ne može samostalno da pribavi taj ključ, pa uvezite onaj koji već posedujete.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.",
         "menu_options": {
           "psk_owner": "Uvezite unapred deljeni ključ vlasnika (owner PSK)",
           "psk_peer": "Uvezite unapred deljeni ključ klijenta (peer PSK)",
@@ -2852,7 +2926,7 @@
       },
       "credential_timeout": {
         "title": "Uređaj je prestao da odgovara",
-        "description": "{host} je odgovorio na portu svog lokalnog API-ja, ali je prestao da odgovara tokom razmene sertifikata, čak i posle ponovnog pokušaja. Neki uređaji se tako ponašaju kada umesto sertifikata koriste unapred deljeni ključ (PSK). Drugi još uvek drže staru vezu, koju ponovno pokretanje uređaja oslobađa. Ako ste ga upravo ponovo pokrenuli, pokušajte ponovo. U suprotnom, uvezite unapred deljeni ključ koji već posedujete: LocalThings ne može samostalno da ga pribavi. Takođe je ponuđen i AC14K_M CA sertifikat, ali do sada nije prijavljeno da ga je prihvatio nijedan uređaj koji je ignorisao automatski sertifikat.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Naš plan, ono što smo do sada otkrili, kao i mesto za ostavljanje povratnih informacija nalaze se u [issue #435]({issue_url}).",
+        "description": "{host} je odgovorio na portu svog lokalnog API-ja, ali je prestao da odgovara tokom razmene sertifikata, čak i nakon ponovnog pokušaja. Neki uređaji to rade kada im trebaju drugi akreditivi umesto automatskog sertifikata. Drugi još uvek drže staru vezu, koju ponovno pokretanje uređaja oslobađa. Ako ste ga upravo ponovo pokrenuli, pokušajte ponovo. U suprotnom, izaberite akreditive. LocalThings ne može samostalno da pribavi unapred deljeni ključ, pa ga uvezite samo ako ga već posedujete.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.",
         "menu_options": {
           "retry_probe": "Pokušajte ponovo",
           "psk_owner": "Uvezite unapred deljeni ključ vlasnika",
@@ -2862,7 +2936,7 @@
       },
       "ca_rejected": {
         "title": "Sertifikat je i dalje odbijen",
-        "description": "{host} je takođe odbio sertifikat koji je potpisalo to sertifikaciono telo (CA). To se poklapa sa svim dosadašnjim izveštajima: nijedan uređaj koji je odbio automatski sertifikat nije prihvatio AC14K_M CA. Moguće je da umesto toga koristi unapred deljeni ključ. Dnevnik (log) Home Assistant-a beleži tačno upozorenje.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Naš plan, ono što smo do sada otkrili, kao i mesto za ostavljanje povratnih informacija nalaze se u [issue #435]({issue_url}).",
+        "description": "{host} je takođe odbio sertifikat koji je potpisalo to sertifikaciono telo (CA). Proverite da li ste nalepili AC14K_M CA i odgovarajući ključ, ili umesto toga uvezite unapred deljeni ključ: uređaj ga možda koristi. Dnevnik (log) Home Assistant-a beleži tačno upozorenje.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.",
         "menu_options": {
           "psk_owner": "Uvezite unapred deljeni ključ vlasnika (owner PSK)",
           "psk_peer": "Uvezite unapred deljeni ključ klijenta (peer PSK)",
@@ -2871,7 +2945,7 @@
       },
       "fallback_ca": {
         "title": "AC14K_M CA sertifikat",
-        "description": "Nalepite AC14K_M CA sertifikat i privatni ključ. LocalThings ih koristi za potpisivanje sertifikata uređaja za {host}.",
+        "description": "Neki uređaji proveravaju sertifikat prema Samsung-ovom AC14K_M CA i odbijaju automatski samopotpisani sertifikat. Nalepite AC14K_M CA sertifikat i privatni ključ. LocalThings ih koristi za potpisivanje sertifikata uređaja za {host}.",
         "data": {
           "ca_cert_pem": "CA sertifikat (PEM)",
           "ca_key_pem": "CA privatni ključ (PEM)"
@@ -2883,7 +2957,7 @@
       },
       "psk_owner": {
         "title": "Unapred deljeni ključ vlasnika",
-        "description": "Unesite unapred deljeni ključ vlasnika koji se čuva za {host}. Identitet je OCF vlasnički UUID, koji se automatski popunjava kada ga uređaj prijavi. LocalThings proverava ključ sa uređajem i beleži koji je uređaj odgovorio pre nego što ga doda.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Naš plan, ono što smo do sada otkrili, kao i mesto za ostavljanje povratnih informacija nalaze se u [issue #435]({issue_url}).",
+        "description": "Unesite unapred deljeni ključ vlasnika koji se čuva za {host}. Identitet je OCF vlasnički UUID, koji se automatski popunjava kada ga uređaj prijavi. LocalThings proverava ključ sa uređajem i beleži koji je uređaj odgovorio pre nego što ga doda.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.",
         "data": {
           "psk_identity": "Identitet (vlasnički UUID)",
           "psk_key": "Ključ"
@@ -2894,7 +2968,7 @@
       },
       "psk_peer": {
         "title": "Unapred deljeni ključ klijenta",
-        "description": "Unesite upareni kredencijal klijenta koji je instaliran na {host} uporedo sa Samsungovim vlasništvom, tačno onako kako je prijavio alat koji ga je instalirao. Ni identitet ni ključ se ne mogu pročitati sa uređaja. LocalThings proverava ključ sa uređajem i beleži koji je uređaj odgovorio pre nego što ga doda.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Naš plan, ono što smo do sada otkrili, kao i mesto za ostavljanje povratnih informacija nalaze se u [issue #435]({issue_url}).",
+        "description": "Unesite upareni kredencijal klijenta koji je instaliran na {host} uporedo sa Samsungovim vlasništvom, tačno onako kako je prijavio alat koji ga je instalirao. Ni identitet ni ključ se ne mogu pročitati sa uređaja. LocalThings proverava ključ sa uređajem i beleži koji je uređaj odgovorio pre nego što ga doda.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.",
         "data": {
           "psk_identity": "Identitet (peer UUID)",
           "psk_key": "Ključ"
@@ -2907,10 +2981,12 @@
         "title": "Promenite adresu uređaja",
         "description": "Unesite trenutnu IP adresu uređaja. Sve ostalo u vezi sa ovim uređajem ostaje nepromenjeno — njegovi entiteti, istorija i automatizacije se zadržavaju.",
         "data": {
-          "host": "IP adresa"
+          "host": "IP adresa",
+          "use_max_fragment_length": "Koristi max_fragment_length"
         },
         "data_description": {
-          "host": "Lokalna IP adresa vašeg Samsung uređaja (npr. 192.168.1.50)."
+          "host": "Lokalna IP adresa vašeg Samsung uređaja (npr. 192.168.1.50).",
+          "use_max_fragment_length": "Označeno: uvek koristi. Neoznačeno: prvo običan handshake, a max_fragment_length samo ako istekne."
         }
       },
       "confirm_unknown_type": {
@@ -2951,7 +3027,7 @@
       "handshake_timeout": "Uređaj je odgovorio na svom lokalnom API portu, ali nikada nije završio DTLS rukovanje, čak ni nakon ponovnog pokušaja. Pokušajte ponovo. Ako i dalje ne uspeva, ponovno pokretanje (restart) uređaja će očistiti veze koje još uvek drži; dnevnik (log) Home Assistant-a sadrži tačan uzrok neuspeha.",
       "cert_rejected": "Uređaj je odbio sertifikat. CA sertifikat i ključ najverovatnije nisu AC14K_M CA kojem ovaj uređaj veruje, ili nisu upareni. Dnevnik (log) Home Assistant-a beleži tačno upozorenje koje je uređaj poslao.",
       "psk_rejected": "Uređaj je odbio unapred deljeni ključ (PSK). Identitet ili ključ su pogrešni, ili pripadaju drugom uređaju ili vlasniku koji se u međuvremenu promenio. Dnevnik (log) Home Assistant-a beleži tačno upozorenje.",
-      "identity_unproven": "Ključ je proradio, ali uređaj nije prijavio svoj OCF ID uređaja preko šifrovane veze, tako da LocalThings ne može da potvrdi koji uređaj drži ključ i neće ga dodati. Pokušajte ponovo dok je uređaj budan (aktivan). Ako se ovo i dalje dešava, obavestite nas u [tiketu #435]({issue_url}) i priložite dnevnik (log) Home Assistant-a.",
+      "identity_unproven": "Ključ je proradio, ali uređaj nije prijavio svoj OCF ID uređaja preko šifrovane veze, tako da LocalThings ne može da potvrdi koji uređaj drži ključ i neće ga dodati. Pokušajte ponovo dok je uređaj budan (aktivan). Ako se ovo i dalje dešava, [otvorite tiket]({issues_url}) i priložite dnevnik (log) Home Assistant-a.",
       "invalid_psk_identity": "Unesite identitet kao UUID, na primer 12345678-1234-1234-1234-123456789abc.",
       "psk_identity_zero_byte": "Ovaj UUID sadrži nulti bajt koji instalirani transport ne može da pošalje. Zadržite pronađeni identitet nepromenjen.",
       "invalid_psk_key": "Unesite ključ kao 32 ili 64 heksadecimalna karaktera.",
@@ -2967,7 +3043,8 @@
       "invalid_token": "Uređaj je odbio taj token uređaja. Ostavite polje prazno da biste zatražili novi.",
       "callback_port_in_use": "Port 8889 je već u upotrebi na Home Assistant-u, obično zbog zahteva za tokenom koji još uvek čeka. Pokušajte ponovo za minut i po.",
       "callback_cert_rejected": "Uređaj je uzvratio poziv na portu 8889, ali je odbio samopotpisani sertifikat Home Assistant-a. Nalepite AC14K_M CA sertifikat i ključ kako bi LocalThings mogao da potpiše onaj koji uređaj prihvata; zahtev za tokenom će se tada ponovo pokrenuti.",
-      "callback_ca_rejected": "Uređaj je uzvratio poziv na portu 8889, ali je odbio i sertifikat potpisan od strane AC14K_M. Nalepite token koji ste pribavili na drugi način, i pogledajte dnevnik (log) Home Assistant-a za grešku pri rukovanju."
+      "callback_ca_rejected": "Uređaj je uzvratio poziv na portu 8889, ali je odbio i sertifikat potpisan od strane AC14K_M. Nalepite token koji ste pribavili na drugi način, i pogledajte dnevnik (log) Home Assistant-a za grešku pri rukovanju.",
+      "ca_refused": "{host} je takođe odbio sertifikat koji je potpisalo to sertifikaciono telo (CA). Prema njegovim bezbednosnim metapodacima koristi samo sertifikate, pa proverite da li ste nalepili AC14K_M CA i odgovarajući ključ. Dnevnik (log) Home Assistant-a beleži tačno upozorenje."
     },
     "abort": {
       "already_configured": "Uređaj je već konfigurisan",
@@ -3125,6 +3202,9 @@
     },
     "resource_href_required": {
       "message": "Href resursa je obavezan."
+    },
+    "write_href_query": {
+      "message": "Upis ne može da sadrži upit: {href} ga sadrži. Upišite na putanju bez njega."
     },
     "bubble_soak_unavailable_for_cycle": {
       "message": "Natapanje mehurićima (Bubble Soak) nije dostupno na izabranom ciklusu."

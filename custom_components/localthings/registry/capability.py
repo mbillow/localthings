@@ -39,3 +39,8 @@ class Capability:
     # href that lists several instances of a thing (/doors/vs/0's items).
     # Read once at discovery, like a pattern cap's href-derived prefix.
     expand_fn: Callable[[dict], Iterable[tuple[str, SamsungEntityDescription]]] | None = None
+    # Write-only hrefs that neither /oic/res nor a batch lists, which this
+    # resource's controls write to. Once per first discovery the coordinator
+    # GETs each one when this href was read; a 4.05 (exists, no GET) makes
+    # it known to has_href, for the entities' requires_href.
+    write_only_hrefs: tuple[str, ...] = ()

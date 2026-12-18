@@ -66,6 +66,19 @@ def test_registry_reproduces_golden_state_keys_for_tv_ue50tu7172():
     )
 
 
+def test_registry_reproduces_golden_state_keys_for_tv_kq77sc95a():
+    from tests.conftest import _load_device
+
+    resources = _load_device("tv_kq77sc95a")
+    golden = json.loads((GOLDEN / "tv_kq77sc95a.json").read_text())
+    state_keys = _new_state_keys("tv_kq77sc95a", resources, device_types=("oic.wk.d", "oic.d.tv"))
+    assert set(state_keys) == set(golden["state_keys"]), (
+        f"state_keys mismatch:\n"
+        f"  extra:   {sorted(set(state_keys) - set(golden['state_keys']))}\n"
+        f"  missing: {sorted(set(golden['state_keys']) - set(state_keys))}"
+    )
+
+
 def test_registry_reproduces_golden_state_keys_for_washer():
     from tests.conftest import _load_device
 
@@ -133,6 +146,20 @@ def test_registry_reproduces_golden_state_keys_for_dryer():
     resources = _load_device("dryer")
     golden = json.loads((GOLDEN / "dryer.json").read_text())
     state_keys = _new_state_keys("dryer", resources)
+    assert set(state_keys) == set(golden["state_keys"]), (
+        f"state_keys mismatch:\n"
+        f"  extra:   {sorted(set(state_keys) - set(golden['state_keys']))}\n"
+        f"  missing: {sorted(set(golden['state_keys']) - set(state_keys))}"
+    )
+
+
+def test_registry_reproduces_golden_state_keys_for_dishwasher_tp6x_8888():
+    """DW60M9970SS over 8888 (#1085), typed by its record's `deviceSubType`."""
+    from tests.conftest import _load_device
+
+    name = "dishwasher_tp6x_8888"
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    state_keys = _new_state_keys(name, _load_device(name))
     assert set(state_keys) == set(golden["state_keys"]), (
         f"state_keys mismatch:\n"
         f"  extra:   {sorted(set(state_keys) - set(golden['state_keys']))}\n"
@@ -2581,6 +2608,18 @@ def test_registry_reproduces_golden_state_keys_for_monitor_ls27c902p():
     assert set(state_keys) == set(golden["state_keys"])
 
 
+def test_registry_reproduces_golden_state_keys_for_projector_sp_lsp9tfax():
+    """The Premiere (#1054): a projector on the TV's /sec/tv/* tree."""
+    from tests.conftest import _load_device
+
+    name = "projector_sp_lsp9tfax"
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    state_keys = _new_state_keys(
+        name, _load_device(name), device_types=("oic.wk.d", "x.com.st.d.projector")
+    )
+    assert set(state_keys) == set(golden["state_keys"])
+
+
 def test_flexdry_upper_section_binds_its_connection_flag():
     """#906: the upper section's /connected/vs/0 left the coverage repair open."""
     from custom_components.localthings.registry.adapter import flatten
@@ -2629,6 +2668,23 @@ def test_registry_reproduces_golden_state_keys_for_aim_h04n_system_ac_kit():
     name = "airconditioner_aim_h04n_system_ac_kit"
     golden = json.loads((GOLDEN / f"{name}.json").read_text())
     state_keys = _new_subdevice_aware_state_keys(name, ("oic.wk.d", "oic.d.airconditioner"))
+    assert set(state_keys) == set(golden["state_keys"]), (
+        f"state_keys mismatch:\n"
+        f"  extra:   {sorted(set(state_keys) - set(golden['state_keys']))}\n"
+        f"  missing: {sorted(set(golden['state_keys']) - set(state_keys))}"
+    )
+
+
+def test_registry_reproduces_golden_state_keys_for_refrigerator_25k_ref_lcd_fhub():
+    """25K_REF_LCD_FHUB10.0 Family Hub (RS6HA8880S9/EG): read per-href over
+    OwnerPSK after /device/0 answers links only and drops if=oic.if.b."""
+    from tests.conftest import _load_device
+
+    name = "refrigerator_25k_ref_lcd_fhub"
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    state_keys = _new_state_keys(
+        name, _load_device(name), device_types=("oic.wk.d", "oic.d.refrigerator")
+    )
     assert set(state_keys) == set(golden["state_keys"]), (
         f"state_keys mismatch:\n"
         f"  extra:   {sorted(set(state_keys) - set(golden['state_keys']))}\n"
