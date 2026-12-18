@@ -11,7 +11,9 @@
 >   routes need the appliance removed from SmartThings and added again.
 >   Registration can fail or loop, the appliance can be unusable from
 >   SmartThings until it succeeds, and Routines, Scenes and history tied to it
->   can be lost. None of the routes below tested a restore.
+>   can be lost. Home Assistant's SmartThings integration may lose the old
+>   device and entities, so dashboards and automations that reference them may
+>   need updating. None of the routes below tested a restore.
 > - **External tools are not part of LocalThings.** The scripts, patched apps
 >   and repositories linked here belong to their authors. LocalThings doesn't
 >   review, maintain or vouch for them and can't guarantee their safety. A
@@ -123,14 +125,6 @@ On the washer the key completed a handshake and an authenticated
 local access for one appliance, not that every control works or that every
 SmartThings version stores credentials this way.
 
-It doesn't work on every iPhone. In December 2026 an encrypted Finder backup of
-an iPhone running the App Store version of SmartThings had no
-`AppDomain-com.samsung.oneconnect4ios` domain at all, while about 2,000 other
-apps' domains were present: the app's data was left out of the backup, so there
-was no `oic_svr_db_client.dat` to read. The files the app shares in Finder's
-*Files* tab are encrypted databases, not the credential store. If `Manifest.db`
-has no domain for the app, try another route.
-
 ### Patched Android app (Morphe)
 
 [smortthings](https://github.com/neoKushan/smortthings) is a Morphe patch for
@@ -154,14 +148,9 @@ The author verified it on one `HW-Q950A` soundbar. Reports in #435 add
 `HW-Q990C` and `HW-Q850A` soundbars, an `S95B` TV and a Family Hub. Cloud-only
 devices show no key.
 
-An EU LCD oven (`OV_QMD_EU_22K`, `LCD_A311D` board) and a Family Hub
-(`26K_REF_LCD_FHUB11.0`), both first paired from an iPhone, showed no key until
-each was removed and added again from the patched app. Both keys then worked as
-**Owner** on LocalThings 0.41.0, including the oven's two cavities.
-Re-registration changed the SmartThings devices, so Home Assistant's
-SmartThings integration dropped the old devices, which broke every automation
-using their entities. Expect a new OwnerPSK after any later re-registration,
-and reconfigure the LocalThings entry with it.
+An EU LCD oven (`OV_QMD_EU_22K`, `LCD_A311D`) and a Family Hub
+(`26K_REF_LCD_FHUB11.0`) both worked as **Owner** on LocalThings 0.41.0 after
+re-registering from the patched app.
 
 ### Rooted Android: native credential list
 
