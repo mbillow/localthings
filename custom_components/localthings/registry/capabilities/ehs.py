@@ -434,13 +434,28 @@ def _flow_unit(rep):
     return {"LPM": "L/min", "GPM": "gal/min"}.get(unit, unit)
 
 
-def _overview_numeric(key, field, device_class, unit_fn):
+def _overview_temp_unit(resources):
+    """The overview omits the temperature unit even on Fahrenheit systems."""
+    cycle = resources.get("/ehscycle/vs/0") or {}
+    unit = normalize_temp_unit(cycle.get("unit"), "")
+    if unit:
+        return unit
+    for zone in ("outside", "indoor", "dhw"):
+        rep = resources.get(f"/temperatures/{zone}/vs/0") or {}
+        unit = normalize_temp_unit(rep.get("x.com.samsung.da.unit"), "")
+        if unit:
+            return unit
+    return "°C"
+
+
+def _overview_numeric(key, field, device_class, unit_fn=None):
     return SensorDesc(
         key=key,
         field="x.com.samsung.da." + field,
         exists_fn=_overview_field(field),
         device_class=device_class,
         unit_fn=unit_fn,
+        resource_unit_fn=_overview_temp_unit if device_class == "temperature" else None,
         state_class="measurement",
         value_fn=_overview_number,
     )
@@ -460,10 +475,10 @@ EHS_OVERVIEW = Capability(
     href="/overview/vs/0",
     poll_tier="warm",
     entities=(
-        _overview_numeric("flow_temperature", "compwaterouttemp", "temperature", _temp_unit),
-        _overview_numeric("return_temperature", "compwaterintemp", "temperature", _temp_unit),
+        _overview_numeric("flow_temperature", "compwaterouttemp", "temperature"),
+        _overview_numeric("return_temperature", "compwaterintemp", "temperature"),
         _overview_numeric("flow_rate", "lpm", "volume_flow_rate", _flow_unit),
-        _overview_numeric("outdoor_temperature", "outsidetemp", "temperature", _temp_unit),
+        _overview_numeric("outdoor_temperature", "outsidetemp", "temperature"),
         _overview_numeric(
             "water_pressure",
             "waterpressure",

@@ -1,6 +1,1373 @@
 {
   "device0": [
     {
+      "href": "/oic/p",
+      "rep": {
+        "rt": [
+          "oic.wk.p"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.r"
+        ],
+        "st": "2026-12-14T12:34:35Z",
+        "mnsl": "",
+        "mnfv": "20260624.173701",
+        "mnhw": "",
+        "mnos": "Tizen",
+        "mnpv": "1.0",
+        "mndt": "",
+        "mnmo": "S905D3_SAC_EHS_24|10259642|60070100001813034a00010000002000",
+        "mnml": "",
+        "mnmn": "Samsung Electronics",
+        "pi": "00000000-0000-4000-8000-000000000001",
+        "vid": "DA-AC-EHS-01003"
+      }
+    },
+    {
+      "href": "/oic/d",
+      "rep": {
+        "rt": [
+          "oic.wk.d",
+          "oic.d.thermostat"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.r"
+        ],
+        "di": "00000000-0000-4000-8000-000000000001",
+        "mnmc": "MIM-E03FN",
+        "dmv": "res.1.1.0,sh.1.1.0",
+        "icv": "core.1.1.0",
+        "n": "**REDACTED**"
+      }
+    },
+    {
+      "href": "/oic/res",
+      "rep": [
+        {
+          "di": "00000000-0000-4000-8000-000000000001",
+          "links": [
+            {
+              "href": "/oic/sec/doxm",
+              "rt": [
+                "oic.r.doxm"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/oic/sec/pstat",
+              "rt": [
+                "oic.r.pstat"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/oic/d",
+              "rt": [
+                "oic.wk.d",
+                "oic.d.thermostat"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/oic/p",
+              "rt": [
+                "oic.wk.p"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/EasySetupResURI",
+              "rt": [
+                "oic.r.easysetup",
+                "oic.wk.col"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.ll",
+                "oic.if.b"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/WiFiConfResURI",
+              "rt": [
+                "oic.r.wificonf"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/CoapCloudConfResURI",
+              "rt": [
+                "oic.r.coapcloudconf"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/DevConfResURI",
+              "rt": [
+                "oic.r.devconf"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/accesspointlist",
+              "rt": [
+                "x.com.samsung.accesspointlist"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/provisioninginfo",
+              "rt": [
+                "x.com.samsung.provisioninginfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/sec/languagelist",
+              "rt": [
+                "x.com.samsung.languagelist"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/autoreconnect/ap",
+              "rt": [
+                "x.com.samsung.autoreconnect.ap"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/ownership/vs/0",
+              "rt": [
+                "x.com.samsung.ownershiptransfer",
+                "x.com.samsung.ownershiptransfer.aac"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/selfhealing/session",
+              "rt": [
+                "x.com.samsung.selfhealing.session"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/rm/state/vs/0",
+              "rt": [
+                "x.com.samsung.da.rm.state"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/rm/micomdata/vs/0",
+              "rt": [
+                "x.com.samsung.da.rm.micomdata"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/hass/state/vs/0",
+              "rt": [
+                "x.com.samsung.da.hass.state"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/hass/command/vs/0",
+              "rt": [
+                "x.com.samsung.da.hass.command"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/hassinformation/vs/0",
+              "rt": [
+                "hassinformation"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/da/softreset/vs/0",
+              "rt": [
+                "x.com.samsung.da.softreset"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/rm/wifi/vs/0",
+              "rt": [
+                "x.com.samsung.da.rm.wifi"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/rm/eventupdate/vs/0",
+              "rt": [
+                "eventupdate"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/hass/file/list/vs/0",
+              "rt": [
+                "x.com.samsung.hass.file.list"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/hass/file/transfer/vs/0",
+              "rt": [
+                "x.com.samsung.hass.file.transfer"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/connectionconfig/vs/0",
+              "rt": [
+                "x.com.samsung.da.connectionconfig"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/otninformation/vs/0",
+              "rt": [
+                "x.com.samsung.da.otninformation"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/timezone/vs/0",
+              "rt": [
+                "timezone"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/wirelessinfo/vs/0",
+              "rt": [
+                "x.com.samsung.da.wireless.info"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/logtrigger/vs/0",
+              "rt": [
+                "logtrigger"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/accessibility/vs/0",
+              "rt": [
+                "x.com.samsung.da.accessibility"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/file/information/vs/0",
+              "rt": [
+                "x.com.samsung.file.information"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/devicelog/connectioninfo",
+              "rt": [
+                "x.com.samsung.devicelog"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/devicelog/file",
+              "rt": [
+                "x.com.samsung.devicelog.file"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/calmconnection/command",
+              "rt": [
+                "x.com.samsung.calmconnection.command"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/oic/mnt",
+              "rt": [
+                "oic.wk.mnt"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/realtimenotiforclient/vs/0",
+              "rt": [
+                "x.com.samsung.da.realtimenotiforclient"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/device/0",
+              "rt": [
+                "x.com.samsung.devcol",
+                "oic.wk.col"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.ll",
+                "oic.if.lb",
+                "oic.if.b"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/power/vs/0",
+              "rt": [
+                "x.com.samsung.da.operation"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/power/dhw/vs/0",
+              "rt": [
+                "x.com.samsung.da.operation"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/power/zone2/vs/0",
+              "rt": [
+                "x.com.samsung.da.operation"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/temperatures/indoor/vs/0",
+              "rt": [
+                "x.com.samsung.da.temperatures"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/temperatures/zone2/indoor/vs/0",
+              "rt": [
+                "x.com.samsung.da.temperatures"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/temperatures/dhw/vs/0",
+              "rt": [
+                "x.com.samsung.da.temperatures"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/energy/consumption/vs/0",
+              "rt": [
+                "x.com.samsung.da.energyconsumption"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/mode/vs/0",
+              "rt": [
+                "x.com.samsung.da.mode"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/mode/dhw/vs/0",
+              "rt": [
+                "x.com.samsung.da.mode"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/availablecontrolsets/vs/0",
+              "rt": [
+                "x.com.samsung.da.availablecontrolsets"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/reserverulesets/vs/0",
+              "rt": [
+                "x.com.samsung.da.availablecontrolsets"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/configuration/vs/0",
+              "rt": [
+                "x.com.samsung.da.configuration"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/alarms/vs/0",
+              "rt": [
+                "x.com.samsung.da.alarms"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/information/vs/0",
+              "rt": [
+                "x.com.samsung.da.information"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/option/outgoing/vs/0",
+              "rt": [
+                "x.com.samsung.da.option.outgoing"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/option/quiet/vs/0",
+              "rt": [
+                "x.com.samsung.da.option.quiet"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/option/pvcontrol/vs/0",
+              "rt": [
+                "x.com.samsung.da.option.pvcontrol"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/option/dhwdisplay/vs/0",
+              "rt": [
+                "x.com.samsung.da.option.dhwdisplay"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/option/a2a/vs/0",
+              "rt": [
+                "x.com.samsung.da.option.a2a"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/drlc/vs/0",
+              "rt": [
+                "x.com.samsung.da.drlc"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/actions/zone1/vs/0",
+              "rt": [
+                "x.com.samsung.da.actions"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/actions/zone2/vs/0",
+              "rt": [
+                "x.com.samsung.da.actions"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/actions/dhw/vs/0",
+              "rt": [
+                "x.com.samsung.da.actions"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/ehsfsv/vs/0",
+              "rt": [
+                "ehsfsv"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/ehscycle/vs/0",
+              "rt": [
+                "ehscycle"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/kidslock/vs/0",
+              "rt": [
+                "kidslock"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/overview/vs/0",
+              "rt": [
+                "x.com.samsung.da.overview"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/option/emergencymode/vs/0",
+              "rt": [
+                "x.com.samsung.da.option.emergencymode"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/subscription/vs/0",
+              "rt": [
+                "subscription"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/option/muteonce/vs/0",
+              "rt": [
+                "x.com.samsung.da.option.muteonce"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/bixby/voiceid/registinformation/vs/0",
+              "rt": [
+                "x.com.samsung.da.bixby.voiceid.registinformation"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/bixbyuservalidate/vs/0",
+              "rt": [
+                "x.com.samsung.da.bixbyuservalidate"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 51684,
+                "x.org.iotivity.tls": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "href": "/power/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.operation"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.power": "On",
+        "causeSource.power": "SMTS_On"
+      }
+    },
+    {
+      "href": "/power/dhw/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.operation"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.power": "On",
+        "causeSource.power": "SMTS_On"
+      }
+    },
+    {
+      "href": "/temperatures/indoor/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.temperatures"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.current": 33.5,
+        "x.com.samsung.da.desired": 36.0,
+        "x.com.samsung.da.minimum": 25.0,
+        "x.com.samsung.da.maximum": 65.0,
+        "x.com.samsung.da.wateroutcurrent": 33.5,
+        "x.com.samsung.da.indoorcurrent": 20.0,
+        "x.com.samsung.da.increment": "0.5",
+        "x.com.samsung.da.unit": "Celsius",
+        "x.com.samsung.da.type": "Water",
+        "x.com.samsung.da.offset": 0.0,
+        "causeSource.desired": "SMTS_36,000000",
+        "x.com.samsung.da.waterlawgraph": [
+          "40,0",
+          "36,4",
+          "32,2",
+          "28,6",
+          "25,0"
+        ],
+        "x.com.samsung.da.outdoorgraph": [
+          "-14",
+          "-7",
+          "1",
+          "8",
+          "15"
+        ]
+      }
+    },
+    {
+      "href": "/temperatures/dhw/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.temperatures"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.current": 54.0,
+        "x.com.samsung.da.desired": 58.0,
+        "x.com.samsung.da.minimum": 40.0,
+        "x.com.samsung.da.maximum": 70.0,
+        "x.com.samsung.da.increment": "0.5",
+        "x.com.samsung.da.unit": "Celsius",
+        "x.com.samsung.da.type": "Water",
+        "x.com.samsung.da.offset": 0.0,
+        "causeSource.desired": "SMTS_58,000000"
+      }
+    },
+    {
+      "href": "/energy/consumption/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.energyconsumption"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.cumulativeConsumption": "280501900",
+        "x.com.samsung.da.instantaneousPower": "1234",
+        "x.com.samsung.da.instantaneousPowerUnit": "W",
+        "x.com.samsung.da.cumulativePower": "2805019",
+        "x.com.samsung.da.cumulativeUnit": "Wh",
+        "x.com.samsung.da.cumulativeSavedPower": "5681"
+      }
+    },
+    {
+      "href": "/mode/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.mode"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.supportedModes": [
+          "Auto",
+          "Cool",
+          "Heat"
+        ],
+        "x.com.samsung.da.modes": [
+          "Heat"
+        ],
+        "x.com.samsung.da.supportedOptions": [
+          "DurationOn",
+          "Thermostat_CoolHeat",
+          "ModePermit",
+          "KeyInputPermit"
+        ],
+        "x.com.samsung.da.options": [
+          "DurationOn_5400",
+          "Thermostat_CoolHeat_Off",
+          "ModePermit_NoLimit",
+          "KeyInputPermit_On"
+        ],
+        "causeSource.modes": "SMTS_Heat"
+      }
+    },
+    {
+      "href": "/mode/dhw/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.mode"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.supportedModes": [
+          "Eco",
+          "Std",
+          "Power",
+          "Force"
+        ],
+        "x.com.samsung.da.modes": [
+          "Std"
+        ],
+        "x.com.samsung.da.supportedOptions": [
+          "Thermostat_Dhw",
+          "KeyInputPermit"
+        ],
+        "x.com.samsung.da.options": [
+          "Thermostat_Dhw_Off",
+          "KeyInputPermit_On"
+        ],
+        "causeSource.modes": "SMTS_Std"
+      }
+    },
+    {
+      "href": "/availablecontrolsets/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.availablecontrolsets"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.sets": "0e0100fa028a0f019002bc0f0000ce32",
+        "x.com.samsung.da.id": "EHS",
+        "x.com.samsung.da.version": "1.0"
+      }
+    },
+    {
+      "href": "/reserverulesets/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.availablecontrolsets"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.sets": "0effffffff101919410f2846",
+        "x.com.samsung.da.id": "EHS",
+        "x.com.samsung.da.version": "1.0"
+      }
+    },
+    {
+      "href": "/configuration/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.configuration"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.region": "EU",
+        "x.com.samsung.da.currentTime": "2026-12-18T10:29:34"
+      }
+    },
+    {
+      "href": "/alarms/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.alarms"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.state": "Deleted",
+            "x.com.samsung.da.code": "ErrorCode_OFF",
+            "x.com.samsung.da.triggeredTime": "2026-12-18T10:29:51"
+          }
+        ]
+      }
+    },
+    {
       "href": "/information/vs/0",
       "rep": {
         "rt": [
@@ -9,7 +1376,401 @@
         "if": [
           "oic.if.a"
         ],
-        "x.com.samsung.da.modelNum": "S905D3_SAC_EHS_24"
+        "x.com.samsung.da.modelNum": "S905D3_SAC_EHS_24|10259642|60070110001813034a00010000002000",
+        "x.com.samsung.da.otnDUID": "**REDACTED**",
+        "x.com.samsung.da.description": "S905D3_SAC_EHS_24",
+        "x.com.samsung.da.serialNum": "**REDACTED**",
+        "x.com.samsung.da.diagProtocolType": "BLE_OCF",
+        "x.com.samsung.da.diagLogType": [
+          "errCode",
+          "dump"
+        ],
+        "x.com.samsung.da.diagDumpType": "file",
+        "x.com.samsung.da.diagEndPoint": "PIPER",
+        "x.com.samsung.da.diagMnid": "0AJT",
+        "x.com.samsung.da.diagSetupid": "AE1",
+        "x.com.samsung.da.diagMinVersion": "3.0",
+        "x.com.samsung.da.diagTsId": "DA10",
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.description": "Version",
+            "x.com.samsung.da.type": "Software",
+            "x.com.samsung.da.number": "02675D260624",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          },
+          {
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.description": "Version",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.number": "02596B25080400,FFFFFFFFFFFFFF",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          },
+          {
+            "x.com.samsung.da.id": "2",
+            "x.com.samsung.da.description": "Version",
+            "x.com.samsung.da.type": "Outdoor",
+            "x.com.samsung.da.number": "02572A25011300,02577A10000200",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/option/outgoing/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.option.outgoing"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.away": "Off",
+        "x.com.samsung.awayScheduleShow": "Show"
+      }
+    },
+    {
+      "href": "/option/quiet/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.option.quiet"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.quiet": "Off",
+        "x.com.samsung.da.quietBlock": "Enable",
+        "x.com.samsung.da.quietSchedule": "Off"
+      }
+    },
+    {
+      "href": "/option/pvcontrol/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.option.pvcontrol"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.pvcontrol": "On",
+        "x.com.samsung.da.pvsupport": "Disable"
+      }
+    },
+    {
+      "href": "/option/dhwdisplay/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.option.dhwdisplay"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.dhwdisplay": "Show"
+      }
+    },
+    {
+      "href": "/option/a2a/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.option.a2a"
+        ],
+        "if": [
+          "oic.if.a"
+        ]
+      }
+    },
+    {
+      "href": "/drlc/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.drlc"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.drlcLevel": "0",
+        "x.com.samsung.da.durationminutes": "0",
+        "x.com.samsung.da.start": "0",
+        "x.com.samsung.da.override": "Off",
+        "x.com.samsung.da.realSaving": "Off"
+      }
+    },
+    {
+      "href": "/actions/zone1/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.actions"
+        ],
+        "if": [
+          "oic.if.a"
+        ]
+      }
+    },
+    {
+      "href": "/actions/dhw/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.actions"
+        ],
+        "if": [
+          "oic.if.a"
+        ]
+      }
+    },
+    {
+      "href": "/ehsfsv/vs/0",
+      "rep": {
+        "rt": [
+          "ehsfsv"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "items": [
+          {
+            "setting": "03f3010a0100b400fa00fa0101"
+          },
+          {
+            "setting": "03f4010a01003200b400a00101"
+          },
+          {
+            "setting": "03fd010a010118012c012c0101"
+          },
+          {
+            "setting": "03fe010a0100b4011800b40101"
+          },
+          {
+            "setting": "0407010a01017202ee028a0101"
+          },
+          {
+            "setting": "0408010a010096017200fa0101"
+          },
+          {
+            "setting": "0411010a0100b4012c012c0101"
+          },
+          {
+            "setting": "0412010a0100a000b400a00101"
+          },
+          {
+            "setting": "041b010a0101f402bc02bc0101"
+          },
+          {
+            "setting": "041c010a01012c019001900101"
+          },
+          {
+            "setting": "042501050100000046001e0101"
+          },
+          {
+            "setting": "0426010501000a0046000a0101"
+          },
+          {
+            "setting": "04270105010000004600000101"
+          },
+          {
+            "setting": "0428010501000a0046000a0101"
+          },
+          {
+            "setting": "07db010a01ff380032ff740101"
+          },
+          {
+            "setting": "07dc010a01006400c800960101"
+          },
+          {
+            "setting": "07e5010a0100aa02ee01900101"
+          },
+          {
+            "setting": "07e6010a0100aa02ee00fa0101"
+          },
+          {
+            "setting": "07ef010a0100aa02ee015e0101"
+          },
+          {
+            "setting": "07f0010a0100aa02ee00dc0101"
+          },
+          {
+            "setting": "07f90101000001000200010101"
+          },
+          {
+            "setting": "08210101000001000200010101"
+          },
+          {
+            "setting": "082b0101000000000400000101"
+          },
+          {
+            "setting": "082c0101000000000400000101"
+          },
+          {
+            "setting": "082d0101000001000400030101"
+          },
+          {
+            "setting": "0bc30101000000000200020101"
+          },
+          {
+            "setting": "0bcd010a0101c202bc02bc0101"
+          },
+          {
+            "setting": "0bce010a010000006400140101"
+          },
+          {
+            "setting": "0bcf010a010032012c00320101"
+          },
+          {
+            "setting": "0bd70101000000000100010101"
+          },
+          {
+            "setting": "0bd80105030014005f002d0101"
+          },
+          {
+            "setting": "0bd9010a010000002800000101"
+          },
+          {
+            "setting": "0bf50101000000000200000101"
+          },
+          {
+            "setting": "0bff0101000000000100000101"
+          },
+          {
+            "setting": "0fab0101000000000100010101"
+          },
+          {
+            "setting": "0fac010a01ff6a00c8ff9c0101"
+          },
+          {
+            "setting": "0fb50101000000000100010101"
+          },
+          {
+            "setting": "0fb8010a01ff06015effce0101"
+          },
+          {
+            "setting": "0fb90132010064022600960101"
+          },
+          {
+            "setting": "0fc90101000000000200000101"
+          },
+          {
+            "setting": "0fca010a010032009600640101"
+          },
+          {
+            "setting": "0fcc0101000001000500020101"
+          },
+          {
+            "setting": "0fcd0101030001001e00010101"
+          },
+          {
+            "setting": "0fce01010000060018000c0101"
+          },
+          {
+            "setting": "0fd30101000000000300000101"
+          },
+          {
+            "setting": "0fd4010a010014005000320101"
+          },
+          {
+            "setting": "0fd60101000000000300000101"
+          },
+          {
+            "setting": "0fdd0101000000000100000101"
+          },
+          {
+            "setting": "0fde0101000000000200010101"
+          },
+          {
+            "setting": "0fdf0101000000000200010101"
+          },
+          {
+            "setting": "17860101030005001e00050101"
+          },
+          {
+            "setting": "178f0101000000000100010101"
+          },
+          {
+            "setting": "17990101000000000100000101"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/ehscycle/vs/0",
+      "rep": {
+        "rt": [
+          "ehscycle"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "indoor": [
+          {
+            "cycledata": "540556595b5600d8000000000000000000010000000255f70000006d58574b4b5b505555",
+            "datetime": "2026-12-18T09:26:21"
+          },
+          {
+            "cycledata": "540556595b5600dc000000000000000000010000000255f80000006d57574b4b5b505555",
+            "datetime": "2026-12-18T09:26:51"
+          },
+          {
+            "cycledata": "540556585b5600d8000000000000000000010000000255f80000006d57574b4b5b505555",
+            "datetime": "2026-12-18T09:27:21"
+          },
+          {
+            "cycledata": "540556585b5600d8000000000000000000010000000255f90000006d57574b4b5b505555",
+            "datetime": "2026-12-18T09:27:51"
+          },
+          {
+            "cycledata": "540556595b5600da000000000000000000010000000255f90000006d57574b4b5b505555",
+            "datetime": "2026-12-18T09:28:22"
+          },
+          {
+            "cycledata": "540556595b5600da000000000000000000010000000255fa0000006d57574b4b5b505555",
+            "datetime": "2026-12-18T09:28:52"
+          },
+          {
+            "cycledata": "540556585b5600da000000000000000000010000000255fa0000006d57574b4b5b505555",
+            "datetime": "2026-12-18T09:29:22"
+          }
+        ],
+        "outdoor": [
+          {
+            "cycledata": "001c001c62643636380200d6024e0002ffff0026006fa06500000000",
+            "datetime": "2026-12-18T09:26:21"
+          },
+          {
+            "cycledata": "0017001462643636380200d6024e0001ffff0026006fa06500000000",
+            "datetime": "2026-12-18T09:26:51"
+          },
+          {
+            "cycledata": "0014001461633636380200d3024e0001ffff0026006ba06400000000",
+            "datetime": "2026-12-18T09:27:21"
+          },
+          {
+            "cycledata": "0019001c61633737380200d3024e0001ffff0026006ba06400000000",
+            "datetime": "2026-12-18T09:27:51"
+          },
+          {
+            "cycledata": "001c001c61643636380200d4024e0002ffff0026006fa06300000000",
+            "datetime": "2026-12-18T09:28:22"
+          },
+          {
+            "cycledata": "0017001461643636380200d4024e0002ffff0026006fa06300000000",
+            "datetime": "2026-12-18T09:28:52"
+          },
+          {
+            "cycledata": "0014001460633636380200d1024e0001ffff0026006ba06300000000",
+            "datetime": "2026-12-18T09:29:22"
+          }
+        ],
+        "unit": "Celsius"
+      }
+    },
+    {
+      "href": "/kidslock/vs/0",
+      "rep": {
+        "rt": [
+          "kidslock"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.kidsLock": "Ready"
       }
     },
     {
@@ -37,37 +1798,251 @@
         "x.com.samsung.da.surpluspower": "0",
         "x.com.samsung.da.zone1heatingtype": "FCU",
         "x.com.samsung.da.zone2heatingtype": "FCU",
-        "x.com.samsung.da.compwaterintemp": "28,0",
-        "x.com.samsung.da.compwaterouttemp": "32,5",
-        "x.com.samsung.da.outsidetemp": "-1,2",
-        "x.com.samsung.da.waterpressure": "0,9",
+        "x.com.samsung.da.compwaterintemp": "31,5",
+        "x.com.samsung.da.compwaterouttemp": "33,5",
+        "x.com.samsung.da.outsidetemp": "1,6",
+        "x.com.samsung.da.waterpressure": "1,6",
         "x.com.samsung.da.outdoormode": "Heating",
         "x.com.samsung.da.pressureunit": "bar",
         "x.com.samsung.da.waterflowunit": "LPM"
       }
     },
     {
-      "href": "/ehscycle/vs/0",
+      "href": "/option/emergencymode/vs/0",
       "rep": {
         "rt": [
-          "ehscycle"
+          "x.com.samsung.da.option.emergencymode"
         ],
         "if": [
           "oic.if.a"
         ],
-        "indoor": [
+        "x.com.samsung.da.emergency": "Off",
+        "x.com.samsung.da.autoemergency": "Off"
+      }
+    },
+    {
+      "href": "/subscription/vs/0",
+      "rep": {
+        "rt": [
+          "subscription"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "subscriptionStatus": "unsubscribed",
+        "reason": "terminated"
+      }
+    },
+    {
+      "href": "/option/muteonce/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.option.muteonce"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "muteonce": "Off"
+      }
+    },
+    {
+      "href": "/connectionconfig/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.connectionconfig"
+        ],
+        "if": [
+          "oic.if.s"
+        ],
+        "autoReconnectionMinVersion": "1.0",
+        "autoReconnection": "true",
+        "autoReconnectionProtocolType": [
+          "helper_hotspot",
+          "ble_ocf"
+        ],
+        "supportedWiFiAuthType": [
+          "OPEN",
+          "WEP",
+          "WPA-PSK",
+          "WPA2-PSK",
+          "SAE"
+        ],
+        "supportedWiFiCryptoType": [
+          "WEP-64",
+          "WEP-128",
+          "TKIP",
+          "AES"
+        ],
+        "supportedWiFiFreq": [
+          "2.4G",
+          "5G"
+        ],
+        "calmConnectionCare": {
+          "version": "3.0",
+          "role": [
+            "things"
+          ],
+          "protocols": [
+            "l3_ocf",
+            "ble_ocf"
+          ]
+        }
+      }
+    },
+    {
+      "href": "/otninformation/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.otninformation"
+        ],
+        "if": [
+          "oic.if.s"
+        ],
+        "x.com.samsung.da.target": "",
+        "x.com.samsung.da.newVersionAvailable": "false",
+        "x.com.samsung.da.newVersionNo": "00000000",
+        "x.com.samsung.da.currentVersionInfo": "00000000",
+        "otnStatus": "None",
+        "flashingProgress": "00",
+        "otnTarget": "main",
+        "otnCompletedDate": "2026-09-02",
+        "otnList": [
           {
-            "cycledata": "50055357595300d40000000000000000000100000001d9400000005554544b4b64644f4f",
-            "datetime": "2026-01-01T00:00:00"
+            "type": "WIFI",
+            "versions": [
+              "26062400"
+            ],
+            "modelId": "AEH-WW-M64-26-EHSCMU",
+            "visVersion": "260624"
+          },
+          {
+            "type": "Micom",
+            "versions": [
+              "25080400",
+              "ffffffff"
+            ],
+            "modelId": "040010259642FFFFFFFF",
+            "visVersion": "250804"
+          },
+          {
+            "type": "Micom",
+            "versions": [
+              "25011300",
+              "10000200"
+            ],
+            "modelId": "04001025724110257741",
+            "visVersion": "250113"
           }
         ],
-        "outdoor": [
-          {
-            "cycledata": "002a002a676732323502010d024e0003ffff00200071a06900000100",
-            "datetime": "2026-01-01T00:00:00"
-          }
+        "scheduledTime": "None",
+        "totalCount": "0",
+        "successCount": "0",
+        "failCount": "0",
+        "swVersionInfo": {
+          "platform": "Tizen",
+          "oneUiVersion": "8.5 EHS",
+          "osVersion": "10.0"
+        }
+      }
+    },
+    {
+      "href": "/timezone/vs/0",
+      "rep": {
+        "rt": [
+          "timezone"
         ],
-        "unit": "Celsius"
+        "if": [
+          "oic.if.a"
+        ],
+        "timezoneid": "Europe/Vienna",
+        "offset": "+01:00",
+        "DST": "OFF"
+      }
+    },
+    {
+      "href": "/wirelessinfo/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.wireless.info"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "macaddressWiFi": "**REDACTED**",
+        "macaddressP2P": "**REDACTED**"
+      }
+    },
+    {
+      "href": "/logtrigger/vs/0",
+      "rep": {
+        "rt": [
+          "logtrigger"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "logRequestState": "idle",
+        "logState": "idle"
+      }
+    },
+    {
+      "href": "/accessibility/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.accessibility"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "grayscale": {
+          "value": "off",
+          "supportedValues": [
+            "on",
+            "off"
+          ]
+        },
+        "colorinversion": {
+          "value": "off",
+          "supportedValues": [
+            "on",
+            "off"
+          ]
+        },
+        "highcontrast": {
+          "value": "off",
+          "supportedValues": [
+            "on",
+            "off"
+          ]
+        },
+        "fontsize": {
+          "value": 1,
+          "supportedValues": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "relumino": {
+          "value": "off",
+          "supportedValues": [
+            "on",
+            "off"
+          ]
+        }
+      }
+    },
+    {
+      "href": "/bixbyuservalidate/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.bixbyuservalidate"
+        ],
+        "if": [
+          "oic.if.a"
+        ]
       }
     }
   ]

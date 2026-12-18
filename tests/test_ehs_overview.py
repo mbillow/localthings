@@ -28,11 +28,11 @@ def test_overview_discovery_and_values():
     assert all(b.capability.poll_tier == "warm" for b in bound)
     assert all(getattr(b.desc, "write_fn", None) is None for b in bound)
     assert flatten(bound, resources) == {
-        "flow_temperature": 32.5,
-        "return_temperature": 28.0,
+        "flow_temperature": 33.5,
+        "return_temperature": 31.5,
         "flow_rate": 21.0,
-        "outdoor_temperature": -1.2,
-        "water_pressure": 0.9,
+        "outdoor_temperature": 1.6,
+        "water_pressure": 1.6,
         "compressor": True,
         "water_pump": True,
         "backup_heater": False,
@@ -60,13 +60,10 @@ def test_overview_descriptors():
         {
             "x.com.samsung.da.pressureunit": "kPa",
             "x.com.samsung.da.waterflowunit": "GPM",
-            "x.com.samsung.da.unit": "Fahrenheit",
         }
     )
     assert unit("water_pressure") == "kPa"
     assert unit("flow_rate") == "gal/min"
-    for key in ("flow_temperature", "return_temperature", "outdoor_temperature"):
-        assert unit(key) == "°F"
     for key in ("dhw_flow", "zone1_flow"):
         assert binary[key].device_class is None
     for key in ("water_pump", "compressor", "booster_heater", "backup_heater"):
@@ -75,12 +72,27 @@ def test_overview_descriptors():
     assert "heating" in sensors["outdoor_operating_mode"].options
 
 
+def test_overview_temperature_units_from_siblings():
+    resources = _load_device("ehs_mim_e03fn")
+    assert "x.com.samsung.da.unit" not in resources[HREF]
+    entities = REGISTRY.capabilities[HREF][0].entities
+    sensors = {d.key: d for d in entities if isinstance(d, SensorDesc)}
+    for key in ("flow_temperature", "return_temperature", "outdoor_temperature"):
+        fn = sensors[key].resource_unit_fn
+        assert fn is not None
+        assert fn(resources) == "°C"
+        cycle = {"/ehscycle/vs/0": {"unit": "Fahrenheit"}}
+        assert fn({**resources, **cycle}) == "°F"
+        outside = {"/temperatures/outside/vs/0": {"x.com.samsung.da.unit": "Fahrenheit"}}
+        assert fn({HREF: resources[HREF], **outside}) == "°F"
+
+
 def test_partial_overview_prefers_each_live_reading_independently():
     resources = _load_device("ehs_mim_e03fn")
     resources["/temperatures/outside/vs/0"] = {"x.com.samsung.da.current": 12}
     resources["/controllerstatus/ehs/vs/0"] = {"x.com.samsung.da.ehs.boosterHeater": True}
     state = _state(resources)
-    assert state["outdoor_temperature"] == -1.2
+    assert state["outdoor_temperature"] == 1.6
     assert state["booster_heater"] is False
     assert "cycle_outdoor_temperature" not in state
     for field in ("outsidetemp", "compwaterintemp", "boosterheater"):
@@ -93,7 +105,7 @@ def test_partial_overview_prefers_each_live_reading_independently():
     assert "return_temperature" not in state
     assert "cycle_flow_temperature" not in state
     assert "cycle_flow_rate" not in state
-    assert state["flow_temperature"] == 32.5
+    assert state["flow_temperature"] == 33.5
     del resources["/temperatures/outside/vs/0"]
     assert "cycle_outdoor_temperature" in _state(resources)
 

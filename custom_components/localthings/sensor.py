@@ -79,6 +79,8 @@ class LocalThingsSensor(LocalThingsEntity, SensorEntity):
     @property
     def native_unit_of_measurement(self):
         desc = cast(SensorDesc, self._bound.desc)
+        if desc.resource_unit_fn is not None:
+            return desc.resource_unit_fn(self._resources)
         if desc.unit_fn is not None:
             return desc.unit_fn(self.coordinator.resource(self._bound.href))
         return self._attr_native_unit_of_measurement
