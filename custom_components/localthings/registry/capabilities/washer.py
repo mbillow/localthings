@@ -41,7 +41,12 @@ from .laundry import (
     option_write,
     washer_cycle_fallback,
 )
-from .operational import OPERATIONAL_STATE, _remaining_seconds, _state_is_active
+from .operational import (
+    OPERATIONAL_STATE,
+    _remaining_seconds,
+    _state_is_active,
+    with_delays_free_of_remote_control,
+)
 
 # Course_XX hex code labels (translations/en.json,
 # washer_cycle_table_02.state.<id>) come from several devices, cross-checked
@@ -958,10 +963,11 @@ _COMBO_PHASE_SENSORS = (
 # The shared operational state, plus what supportedProgress says about a
 # washer's own options. A dishwasher lists Prewash on every course, so these
 # stay out of the shared capability.
+_LAUNDRY_OPERATIONAL_STATE = with_delays_free_of_remote_control(OPERATIONAL_STATE)
 WASHER_OPERATIONAL_STATE = replace(
-    OPERATIONAL_STATE,
+    _LAUNDRY_OPERATIONAL_STATE,
     entities=(
-        *OPERATIONAL_STATE.entities,
+        *_LAUNDRY_OPERATIONAL_STATE.entities,
         *_COMBO_PHASE_SENSORS,
         BinarySensorDesc(
             key="pre_wash_selected",

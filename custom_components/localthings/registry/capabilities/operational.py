@@ -4,6 +4,7 @@ Shared by dryer/dishwasher/oven/washer families.
 """
 
 import math
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
 from ...catalog import translated_states
@@ -291,10 +292,6 @@ OPERATIONAL_STATE = Capability(
         NumberDesc(
             key="delay_start_hours",
             translation_key=_delay_translation_key,
-            # A WF50A8600 washer and DVE50A8800 dryer both held a delay written
-            # with Smart Control off; the start itself still needs it. A board
-            # that drops the write is caught by the read-back.
-            needs_remote_control=False,
             icon="mdi:timer-plus-outline",
             device_class="duration",
             unit="h",
@@ -311,8 +308,6 @@ OPERATIONAL_STATE = Capability(
         ),
         TimeDesc(
             key="delay_finish_at",
-            # Same as delay_start_hours above.
-            needs_remote_control=False,
             icon="mdi:clock-end",
             # Laundry only. Dishwashers delay the start, so on them a finish
             # picker would be asking for something the field cannot express.
@@ -347,3 +342,22 @@ OPERATIONAL_STATE = Capability(
         STOP_BUTTON,
     ),
 )
+
+
+def with_delays_free_of_remote_control(cap: Capability) -> Capability:
+    """Return a copy of cap whose delay writes don't need Remote Control.
+
+    For washers and dryers only: a WF50A8600 washer and a DVE50A8800 dryer
+    both held a delay written with Smart Control off. Start still needs it,
+    and a board that drops the write is caught by the read-back. Dishwashers
+    and air dressers keep the shared capability, untested without it.
+    """
+    return replace(
+        cap,
+        entities=tuple(
+            replace(e, needs_remote_control=False)
+            if e.key in ("delay_start_hours", "delay_finish_at")
+            else e
+            for e in cap.entities
+        ),
+    )

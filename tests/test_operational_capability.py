@@ -478,9 +478,24 @@ class TestDelayName:
 
 @pytest.mark.parametrize("key", ["delay_start_hours", "delay_finish_at"])
 def test_laundry_delay_writes_waive_remote_control(key):
-    """A WF50A8600 washer and DVE50A8800 dryer held a delay written with
-    Smart Control off; Start still needs it."""
-    desc = next(e for e in OPERATIONAL_STATE.entities if e.key == key)
-    assert desc.needs_remote_control is False
-    start = next(e for e in OPERATIONAL_STATE.entities if e.key == "start")
-    assert start.needs_remote_control is True
+    """Washers and dryers write a delay with Smart Control off (see
+    with_delays_free_of_remote_control); dishwashers and air dressers still need it."""
+    from custom_components.localthings.registry.by_type.air_dresser import REGISTRY as AIR_DRESSER
+    from custom_components.localthings.registry.by_type.dishwasher import REGISTRY as DISHWASHER
+    from custom_components.localthings.registry.by_type.dryer import REGISTRY as DRYER
+    from custom_components.localthings.registry.by_type.washer import REGISTRY as WASHER
+
+    def desc(registry, wanted):
+        return next(
+            e
+            for caps in registry.capabilities.values()
+            for cap in caps
+            for e in cap.entities
+            if e.key == wanted
+        )
+
+    for registry in (WASHER, DRYER):
+        assert desc(registry, key).needs_remote_control is False
+        assert desc(registry, "start").needs_remote_control is True
+    for registry in (DISHWASHER, AIR_DRESSER):
+        assert desc(registry, key).needs_remote_control is True
