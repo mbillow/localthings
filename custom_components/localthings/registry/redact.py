@@ -44,6 +44,9 @@ _SENSITIVE_SUBSTRINGS = (
     # SSIDs to street addresses. Eleven dumps in tests/fixtures reached this
     # repo carrying one before this rule existed.
     "ssid",
+    # Remote-management PINs (/mot/setting/vs/0's pincode, /rm/pincode/vs/0,
+    # and /rm/state/vs/0's rmPincode).
+    "pincode",
 )
 
 # Matched whole, not as substrings: these are bare one/two-letter keys too
@@ -82,6 +85,7 @@ _SENSITIVE_EXACT = frozenset(
         "x.com.samsung.provisioning.sessionid",
         "x.com.samsung.provisioning.laststatus",
         "x.com.samsung.devicelog.connectioninfo",
+        "x.com.samsung.devicelog.file.data",
     }
 )
 
