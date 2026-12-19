@@ -28,7 +28,7 @@ from .const import (
 )
 from .coordinator import LocalThingsCoordinator
 from .entity import LocalThingsEntity, async_add_bound_entities
-from .observe import MODE_OBSERVE, MODE_POLL
+from .observe import MODE_OBSERVE, MODE_PARTIAL, MODE_POLL
 from .registry.entities import SensorDesc
 from .registry.subdevices import MAIN
 
@@ -201,7 +201,8 @@ class LocalThingsSensor(LocalThingsEntity, SensorEntity):
 
 class LocalThingsConnectionModeSensor(CoordinatorEntity[LocalThingsCoordinator], SensorEntity):
     """Diagnostic sensor exposing whether this device is currently
-    receiving push notifications (observe mode) or being polled only.
+    receiving push notifications (observe mode), polled with a few pushed
+    states (partial), or polled only.
     Disabled by default — it's for troubleshooting, not everyday use."""
 
     _attr_has_entity_name = True
@@ -209,7 +210,7 @@ class LocalThingsConnectionModeSensor(CoordinatorEntity[LocalThingsCoordinator],
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_entity_registry_enabled_default = False
     _attr_device_class = SensorDeviceClass.ENUM
-    _attr_options = [MODE_OBSERVE, MODE_POLL]  # noqa: RUF012 -- HA `_attr_*` convention
+    _attr_options = [MODE_OBSERVE, MODE_PARTIAL, MODE_POLL]  # noqa: RUF012 -- HA `_attr_*` convention
 
     def __init__(self, coordinator: LocalThingsCoordinator) -> None:
         super().__init__(coordinator)

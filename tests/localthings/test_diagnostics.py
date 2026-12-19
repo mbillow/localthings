@@ -197,6 +197,7 @@ async def test_diagnostics_include_observe_mode_fields(
     assert diag["observe_mode"] == "poll"
     assert diag["observe_subscribed_hrefs"] == []
     assert diag["observe_fallback_hrefs"] == []
+    assert diag["observe_partial_hrefs"] == []
     assert "observe_last_mode_change" in diag
     assert diag["observe_href_freshness_s"] == {}
 
