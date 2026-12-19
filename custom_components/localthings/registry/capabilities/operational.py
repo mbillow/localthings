@@ -263,6 +263,7 @@ OPERATIONAL_STATE = Capability(
         ),
         SensorDesc(
             key="progress_percentage",
+            icon="mdi:progress-clock",
             unit="%",
             state_class="measurement",
             rep_fn=lambda rep: (

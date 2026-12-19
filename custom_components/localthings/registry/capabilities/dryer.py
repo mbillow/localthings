@@ -269,6 +269,7 @@ DRYER_DIAGNOSIS = Capability(
     entities=(
         SensorDesc(
             key="diagnosis",
+            icon="mdi:stethoscope",
             field="x.com.samsung.da.diagnosisStart",
             entity_category="diagnostic",
             device_class="enum",

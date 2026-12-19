@@ -1132,6 +1132,7 @@ JOB_BEGINNING_STATUS = Capability(
         # creates nothing; the entity appears if a board ever fills it.
         SensorDesc(
             key="job_beginning_status",
+            icon="mdi:play-circle-outline",
             field="x.com.samsung.da.currentStatus",
             entity_category="diagnostic",
             exists_fn=lambda rep, resources: "x.com.samsung.da.currentStatus" in rep,
