@@ -1,4 +1,4 @@
-"""A hood fan speed write holds its optimistic value for a short window only.
+"""A microwave vent fan speed write holds its optimistic value briefly.
 
 TP2X_DA-KS-MICROWAVE-01031 reads a fanSpeed write back at once and pushes no
 fanSpeed change, so a speed set on the panel soon after a Home Assistant
@@ -13,14 +13,22 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.localthings.coordinator import LocalThingsCoordinator
-from custom_components.localthings.registry.capabilities import range_hood
-from custom_components.localthings.registry.discovery import BoundEntity
+from custom_components.localthings.registry.by_type import microwave, range_hood
+from custom_components.localthings.registry.discovery import BoundEntity, discover
+from custom_components.localthings.registry.entities import FanDesc
 from tests.conftest import _load_device
 from tests.localthings.test_soundbar import ENTRY_DATA
 
 HREF = "/hood/fanspeed/vs/0"
-FAN = range_hood.HOOD_FAN.entities[0]
-SETTLE_S = FAN.write_settle_s or 0.0
+
+
+def _bound_fan(registry, device):
+    bound = discover(_load_device(device), registry.capabilities, registry.pattern_capabilities)
+    return next(b for b in bound if isinstance(b.desc, FanDesc))
+
+
+FAN = _bound_fan(microwave.REGISTRY, "microwave_me7500d")
+SETTLE_S = FAN.desc.write_settle_s or 0.0
 
 
 @pytest.fixture
@@ -42,17 +50,14 @@ def _remaining(coordinator, href):
 
 
 async def test_fan_speed_write_uses_the_short_window(coordinator) -> None:
-    bound = BoundEntity(href=HREF, capability=range_hood.HOOD_FAN, desc=FAN)
-
-    await coordinator.async_send_command(bound, ("speed", "4"))
+    await coordinator.async_send_command(FAN, ("speed", "4"))
 
     assert coordinator.resource(HREF)["x.com.samsung.da.hood.fanSpeed"] == "4"
     assert 0 < _remaining(coordinator, HREF) <= SETTLE_S
 
 
 async def test_panel_change_after_the_window_is_applied(coordinator, monkeypatch) -> None:
-    bound = BoundEntity(href=HREF, capability=range_hood.HOOD_FAN, desc=FAN)
-    await coordinator.async_send_command(bound, ("speed", "4"))
+    await coordinator.async_send_command(FAN, ("speed", "4"))
 
     later = time.monotonic() + SETTLE_S + 0.1
     monkeypatch.setattr("custom_components.localthings.observe.time.monotonic", lambda: later)
@@ -62,9 +67,14 @@ async def test_panel_change_after_the_window_is_applied(coordinator, monkeypatch
 
 
 async def test_without_an_override_the_family_window_holds(coordinator) -> None:
-    plain = replace(FAN, write_settle_s=None)
-    bound = BoundEntity(href=HREF, capability=range_hood.HOOD_FAN, desc=plain)
+    plain = replace(FAN.desc, write_settle_s=None)
+    bound = BoundEntity(href=HREF, capability=FAN.capability, desc=plain)
 
     await coordinator.async_send_command(bound, ("speed", "4"))
 
     assert _remaining(coordinator, HREF) > SETTLE_S
+
+
+def test_standalone_hood_keeps_the_default_window() -> None:
+    hood_fan = _bound_fan(range_hood.REGISTRY, "range_hood")
+    assert hood_fan.desc.write_settle_s is None
