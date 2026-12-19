@@ -37,6 +37,13 @@ class BoundEntity:
     subdevice: Subdevice = MAIN
 
 
+def bound_from(bound: BoundEntity, cap: Capability) -> bool:
+    """Whether `bound` came from `cap` or a copy of it. read_only_when and
+    exclude_when bind a dataclasses.replace copy, which `is` misses, but the
+    copy keeps `cap`'s descriptors."""
+    return bound.capability.href == cap.href and any(bound.desc is d for d in cap.entities)
+
+
 def _snake_to_title(s: str) -> str:
     """'CUBED_ICE'/'cubed_ice' -> 'Cubed Ice'. Shared with entity.py's
     _derive_name, which applies the same transform to an href-derived key."""

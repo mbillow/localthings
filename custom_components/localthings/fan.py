@@ -45,7 +45,7 @@ from .registry.capabilities.cooktop import (
     paired_hood_running,
 )
 from .registry.capabilities.range_hood import HOOD_FAN_OFF, HOOD_STATUS, hood_fan_speeds
-from .registry.discovery import BoundEntity
+from .registry.discovery import BoundEntity, bound_from
 from .registry.entities import FanDesc
 
 _LOGGER = logging.getLogger(__name__)
@@ -84,16 +84,15 @@ def fan_entity(coordinator: LocalThingsCoordinator, bound: BoundEntity) -> FanEn
     """The fan entity class for `bound`."""
     if cast(FanDesc, bound.desc).assumed_state:
         return LocalThingsAssumedHoodFan(coordinator, bound)
-    if bound.capability is LEGACY_HOOD_POWER:
+    if bound_from(bound, LEGACY_HOOD_POWER):
         return LocalThingsPairedHoodFan(coordinator, bound)
-    # By href, not identity: the microwave registry binds a copy of
-    # HOOD_STATUS (read_only_when, exclude_when), so `is` never matched there
-    # and the OT80H30's vent fan came up as a range hood fan with no speeds.
-    if bound.capability.href == HOOD_STATUS.href:
+    # The microwave registry binds a copy of HOOD_STATUS, so `is` sent the
+    # OT80H30's vent fan to the range hood fan, with no speeds.
+    if bound_from(bound, HOOD_STATUS):
         return LocalThingsHoodControlFan(coordinator, bound)
     if bound.href in (AIR_PURIFIER_FAN_HREF, AIR_PURIFIER_WIND_STRENGTH_HREF):
         return LocalThingsAirPurifierFan(coordinator, bound)
-    if bound.href == HREF_AIRFLOW or bound.capability is AIRFLOW_LEVEL_FAN:
+    if bound.href == HREF_AIRFLOW or bound_from(bound, AIRFLOW_LEVEL_FAN):
         return LocalThingsAirflowFan(coordinator, bound)
     return LocalThingsRangeHoodFan(coordinator, bound)
 
