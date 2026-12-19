@@ -1,6 +1,21 @@
 {
   "entity": {
     "binary_sensor": {
+      "compressor": {
+        "name": "Kompresor běží"
+      },
+      "water_pump": {
+        "name": "Vodní čerpadlo běží"
+      },
+      "backup_heater": {
+        "name": "Záložní ohřívač běží"
+      },
+      "dhw_flow": {
+        "name": "Průtok teplé užitkové vody"
+      },
+      "zone1_flow": {
+        "name": "Průtok vody v zóně 1"
+      },
       "auto_clean_running": {
         "name": "Automatické čištění probíhá"
       },
@@ -131,7 +146,7 @@
         "name": "Předpírka zvolena"
       },
       "delay_wash_set": {
-        "name": "Odložený start nastaven"
+        "name": "Odložené dokončení nastaveno"
       },
       "stick_ble_connected": {
         "name": "Tyč připojena přes BLE"
@@ -1635,6 +1650,24 @@
       }
     },
     "sensor": {
+      "flow_temperature": {
+        "name": "Teplota výstupní vody"
+      },
+      "return_temperature": {
+        "name": "Teplota vstupní vody"
+      },
+      "flow_rate": {
+        "name": "Průtok vody"
+      },
+      "water_pressure": {
+        "name": "Tlak vody"
+      },
+      "outdoor_operating_mode": {
+        "name": "Provozní režim venkovní jednotky",
+        "state": {
+          "heating": "Vytápění"
+        }
+      },
       "welcome_lighting_sense_level": {
         "name": "Úroveň snímání uvítacího osvětlení",
         "state": {
@@ -2995,14 +3028,14 @@
       },
       "legacy_token": {
         "title": "Token zařízení",
-        "description": "Tento spotřebič ({host}) používá starší lokální API Samsungu, které kromě certifikátu potřebuje i token zařízení.\n\nNechte pole prázdné a odešlete formulář, aby token vydal sám spotřebič: bude o něj požádán a pošle jej zpět do Home Assistant na port 8889. Nejprve na spotřebiči zapněte dálkové ovládání (Smart Control) se zavřenými dvířky, jinak se během několika minut odpojí od Wi-Fi a neodpoví. Může to trvat až minutu a půl.\n\nPokud spotřebič na port 8889 do Home Assistant nedosáhne, získejte token jinak a vložte jej sem.",
+        "description": "Tento spotřebič ({host}) používá starší lokální API Samsungu, které kromě certifikátu potřebuje i token zařízení.\n\nNechte pole prázdné a odešlete formulář pro vyžádání tokenu. Zatímco Home Assistant čeká, zapněte podle návodu k vašemu modelu funkci Remote Control, Smart Control nebo Smart Connect. Trvá to až minutu a půl.\n\nUjistěte se, že spotřebič dosáhne na Home Assistant na portu 8889. Pokud ne, získejte token jinak a vložte jej sem.",
         "data": {
           "device_token": "Token zařízení (prázdné = vyžádat si jej)"
         }
       },
       "reauth_confirm": {
         "title": "Token zařízení odmítnut",
-        "description": "{host} už nepřijímá svůj token zařízení. Nechte pole prázdné a odešlete, aby spotřebič vydal nový (dálkové ovládání zapnuté, dvířka zavřená a port 8889 na Home Assistant dosažitelný), nebo vložte token získaný jinak.",
+        "description": "{host} už nepřijímá svůj token zařízení. Nechte pole prázdné a odešlete formulář pro vyžádání nového. Zatímco Home Assistant čeká, zapněte podle návodu k vašemu modelu funkci Remote Control, Smart Control nebo Smart Connect. Ujistěte se, že spotřebič dosáhne na Home Assistant na portu 8889. Pokud ne, získejte token jinak a vložte jej sem.",
         "data": {
           "device_token": "Token zařízení (nechte prázdné a vyžádá se nový)"
         }
@@ -3039,7 +3072,7 @@
       "invalid_ca": "Certifikát CA nebo privátní klíč se nepodařilo načíst. Ověřte, že obsah PEM je správný a že klíč odpovídá certifikátu.",
       "unknown": "Neočekávaná chyba. Podrobnosti najdete v protokolech Home Assistant.",
       "wrong_device": "Na této adrese odpověděl spotřebič Samsung, ale není to tento — ohlásil jinou identitu. Zkontrolujte, že adresa patří tomuto spotřebiči. Chcete-li přidat ten druhý, použijte možnost Přidat zařízení.",
-      "token_not_received": "Nedorazil žádný token zařízení. Zkontrolujte, že je na spotřebiči zapnuté dálkové ovládání se zavřenými dvířky a že dosáhne na Home Assistant na port 8889 – nebo vložte token získaný jinak.",
+      "token_not_received": "Nedorazil žádný token zařízení. Nechte pole prázdné a zkuste to znovu. Zatímco Home Assistant čeká, zapněte podle návodu k vašemu modelu funkci Remote Control, Smart Control nebo Smart Connect. Ujistěte se, že spotřebič dosáhne na Home Assistant na portu 8889. Pokud ne, získejte token jinak a vložte jej sem.",
       "invalid_token": "Spotřebič tento token zařízení odmítl. Nechte pole prázdné a vyžádejte si nový.",
       "callback_port_in_use": "Port 8889 je v Home Assistant už obsazený, obvykle ještě čekající žádostí o token. Zkuste to znovu za minutu a půl.",
       "callback_cert_rejected": "Spotřebič se ozval zpět na portu 8889, ale odmítl certifikát Home Assistant podepsaný sám sebou. Vložte certifikát a klíč CA AC14K_M, aby LocalThings podepsal certifikát, který přijme; žádost o token se pak spustí znovu.",
@@ -3056,7 +3089,7 @@
       "reauth_unsupported": "Tento spotřebič tu nemá žádné přihlašovací údaje k obnovení. Pokud přestal odpovídat, odeberte ho a přidejte znovu."
     },
     "progress": {
-      "legacy_token": "Čeká se, až {host} pošle token zařízení do Home Assistant na port 8889. Trvá to až minutu a půl."
+      "legacy_token": "Čeká se, až {host} pošle token zařízení do Home Assistant na port 8889. Zatímco Home Assistant čeká, zapněte podle návodu k vašemu modelu funkci Remote Control, Smart Control nebo Smart Connect. Trvá to až minutu a půl."
     }
   },
   "options": {

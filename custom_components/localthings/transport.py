@@ -22,7 +22,11 @@ from uuid import UUID
 import cbor2
 from smartthings_local.errors import FragmentLimitTimeoutError
 from smartthings_local.protocol.auth import AuthenticationProvider
-from smartthings_local.protocol.dtls_session import ConnectCancellation, DtlsCoapSession
+from smartthings_local.protocol.dtls_session import (
+    ConnectCancellation,
+    DtlsCoapSession,
+    ObserveDelivery,
+)
 
 from .const import (
     CONF_DEVICE_TOKEN,
@@ -221,9 +225,10 @@ class DtlsTransport:
         cert_pem: str | None = None,
         key_pem: str | None = None,
         auth: AuthenticationProvider | None = None,
-        on_notification: Callable[[str, bytes], None] | None = None,
+        on_observe_delivery: Callable[[ObserveDelivery], None] | None = None,
         local_port: int | None = None,
         href_backoff: HrefBackoff | None = None,
+        handshake_timeout: float | None = None,
     ) -> None:
         """`auth` is what an entry's session uses (session.py picks it);
         `cert_pem`/`key_pem` are the config flow's probe, which has no entry
@@ -236,8 +241,10 @@ class DtlsTransport:
         self._cert_pem = cert_pem
         self._key_pem = key_pem
         self._auth = auth
-        self._on_notification = on_notification
+        self._on_observe_delivery = on_observe_delivery
         self._local_port = local_port
+        # None: the library's own handshake timeout.
+        self._handshake_timeout = handshake_timeout
         self._session: DtlsCoapSession | None = None
         self._connect_cancel = ConnectCancellation()
         # /device/<n> paths that answered links and then a batch: asked for
@@ -264,12 +271,15 @@ class DtlsTransport:
             if self._auth is not None
             else {"cert_pem": self._cert_pem, "key_pem": self._key_pem}
         )
-        if self._on_notification is not None:
-            kwargs["on_notification"] = self._on_notification
+        if self._on_observe_delivery is not None:
+            kwargs["on_observe_delivery"] = self._on_observe_delivery
         if self._local_port is not None:
             kwargs["local_port"] = self._local_port
         session = DtlsCoapSession(self._host, self._port, **kwargs)
-        session.connect(cancel=self._connect_cancel)
+        connect_kwargs: dict[str, Any] = {"cancel": self._connect_cancel}
+        if self._handshake_timeout is not None:
+            connect_kwargs["timeout"] = self._handshake_timeout
+        session.connect(**connect_kwargs)
         session.start_reader()
         self._session = session
         self.fragment_limit_hit = False
@@ -409,9 +419,10 @@ class DtlsTransport:
 def create_transport(
     data: Mapping[str, Any],
     *,
-    on_notification: Callable[[str, bytes], None] | None = None,
+    on_observe_delivery: Callable[[ObserveDelivery], None] | None = None,
     local_port: int | None = None,
     href_backoff: HrefBackoff | None = None,
+    handshake_timeout: float | None = None,
 ) -> Transport:
     """The transport an entry's appliance speaks.
 
@@ -436,7 +447,8 @@ def create_transport(
         host,
         port,
         auth=authentication_provider_from_entry(data),
-        on_notification=on_notification,
+        on_observe_delivery=on_observe_delivery,
         local_port=local_port,
         href_backoff=href_backoff,
+        handshake_timeout=handshake_timeout,
     )

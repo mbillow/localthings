@@ -30,6 +30,7 @@ from .registry.capabilities.av import (
 )
 from .registry.discovery import BoundEntity
 from .registry.identity import normalized_mac
+from .turn_on import TvTurnOn
 
 if TYPE_CHECKING:
     from .coordinator import LocalThingsCoordinator
@@ -79,6 +80,7 @@ class AVControl:
         self.command_lock = asyncio.Lock()
         self._latest_command: dict[tuple[EntityId, str], object] = {}
         self._wake_task: asyncio.Task | None = None
+        self.coming_on = TvTurnOn(coordinator)
         self._closed = False
         # The device registry's MAC, looked up once per registry change:
         # _wake_mac runs several times on every state write.
@@ -93,6 +95,10 @@ class AVControl:
         if self._wake_task is not None:
             self._wake_task.cancel()
             self._wake_task = None
+
+    def wake_running(self) -> bool:
+        """A Wake-on-LAN follow-up is looking for the TV."""
+        return self._wake_task is not None and not self._wake_task.done()
 
     def _wake_mac(self) -> str | None:
         """The MAC a TV's or projector's magic packet goes to, or None for
@@ -440,6 +446,7 @@ class AVControl:
         return on a new port (#435). A TV awake in network standby ignores the
         packet but takes a switch write (QE85QN95A)."""
         coordinator = self._coordinator
+        self.coming_on.expect_on()
         coordinator.cancel_connect()
         async with coordinator._session_lock:
             if coordinator._session is not None and not coordinator._standby_cycle:

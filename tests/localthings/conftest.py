@@ -257,7 +257,7 @@ class FakeObserveSession:
             raise ConnectionError("subscribe failed")
         self.subscribed.append(href)
         if self.notify_on_subscribe is not None and self.on_notification is not None:
-            self.on_notification(href, cbor2.dumps(self.notify_on_subscribe))
+            self.on_notification(href, cbor2.dumps(self.notify_on_subscribe), registration=True)
         return b"\x01"
 
     def refresh_observes(self, paths):

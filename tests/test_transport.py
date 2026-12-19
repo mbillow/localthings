@@ -12,6 +12,7 @@ from typing import cast
 
 import cbor2
 import pytest
+from smartthings_local.protocol.dtls_session import ObserveDelivery
 
 from custom_components.localthings.transport import DecodeError, DtlsTransport
 
@@ -44,8 +45,9 @@ class _FakeCoapSession:
         self.post_code = 0x44
         self.post_payload = b""
 
-    def connect(self, *, cancel=None):
+    def connect(self, *, cancel=None, **kwargs):
         self.cancel = cancel
+        self.connect_kwargs = kwargs
 
     def start_reader(self):
         self.reader_started = True
@@ -106,7 +108,41 @@ class TestLifetime:
         session = fake_of(bare)
 
         assert "local_port" not in session.kwargs
+        assert "on_observe_delivery" not in session.kwargs
+
+    def test_observe_deliveries_reach_the_consumer_whole(self, monkeypatch):
+        """on_notification would lose `registration`, which is what tells the
+        reply to a subscription from a change the appliance pushed."""
+        monkeypatch.setattr(
+            "custom_components.localthings.transport.DtlsCoapSession", _FakeCoapSession
+        )
+        deliveries: list[ObserveDelivery] = []
+        t = DtlsTransport(
+            "10.0.0.9",
+            49154,
+            cert_pem="CERT",
+            key_pem="KEY",
+            on_observe_delivery=deliveries.append,
+        )
+        t.connect()
+        session = fake_of(t)
+        reply = ObserveDelivery("/doors/vs/0", b"", registration=True)
+        session.kwargs["on_observe_delivery"](reply)
+
+        assert deliveries == [reply]
         assert "on_notification" not in session.kwargs
+        assert session.connect_kwargs == {}
+
+    def test_a_handshake_timeout_reaches_the_handshake(self, monkeypatch):
+        monkeypatch.setattr(
+            "custom_components.localthings.transport.DtlsCoapSession", _FakeCoapSession
+        )
+        quick = DtlsTransport(
+            "10.0.0.9", 49154, cert_pem="CERT", key_pem="KEY", handshake_timeout=5.0
+        )
+        quick.connect()
+
+        assert fake_of(quick).connect_kwargs == {"timeout": 5.0}
 
     def test_cancel_connect_reaches_the_handshake(self, transport):
         """The signal the handshake was given is the one cancel_connect sets."""
