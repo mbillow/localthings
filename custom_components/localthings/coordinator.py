@@ -2384,8 +2384,15 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if not hot and not warm:
             return
         step = self._SUBPOLL_STEP_S
+        started = time.monotonic()
         for i in range(1, 10):  # slots 1..9  (T+3 s … T+27 s)
-            await asyncio.sleep(step)
+            # Sleeping a whole step after each pass read a range's door every
+            # 4 to 6 s, since its passes take 1 to 3 s. A pass a whole slot
+            # late (a multi-split's ~14 s) still rests a step, or its reads
+            # would run back to back; so does a flat board, whose pass can
+            # hold the lock a volume step waits on.
+            late = time.monotonic() - (started + i * step)
+            await asyncio.sleep(step if self._flat or late >= step else max(0.0, -late))
             hrefs = list(hot) + (list(warm) if i % 2 == 0 else [])
             if not hrefs:
                 continue
