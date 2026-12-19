@@ -207,3 +207,11 @@ async def test_a_sub_poll_keeps_a_door_push_that_landed_mid_read(hass: HomeAssis
     assert coordinator.resource(FREEZER_HREF)["openState"] == "Close"
     coordinator._session = None
     await coordinator.async_close()
+
+
+async def test_a_close_before_the_recheck_hop_leaves_no_timer(hass: HomeAssistant):
+    coordinator = await _coordinator(hass, XOR_MODEL)
+    coordinator._observe.apply(FREEZER_HREF, _door(True), source="observe")
+    await coordinator.async_close()
+    await _flush(hass)
+    assert coordinator._freezer_door_recheck is None

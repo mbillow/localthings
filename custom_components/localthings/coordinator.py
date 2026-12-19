@@ -924,6 +924,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def _recheck_freezer_door(self) -> None:
         """Push again once the door pair has settled, as nothing else may
         arrive to re-read the decoded freezer door."""
+        if self._closed:
+            # The add_job hop can land after async_close cancelled the last one.
+            return
         if self._freezer_door_recheck is not None:
             self._freezer_door_recheck.cancel()
         # A hair past the window, so value() sees it as settled.
