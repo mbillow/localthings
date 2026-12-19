@@ -4518,10 +4518,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 if cache_before_send:
                     self._observe.restore_write_pending(write_href, previous_settle, armed_settle)
                 return False
+            confirm_body_fn = getattr(desc, "confirm_body_fn", None)
+            confirm_body = confirm_body_fn(body) if confirm_body_fn else body
             if (
                 remote_control_off
                 and not write_only
-                and not await self._took_effect(path_segs, body)
+                and not await self._took_effect(path_segs, confirm_body)
             ):
                 # Sent only because the descriptor waives Remote Control. Some
                 # boards answer 2.04 and drop a write with it off

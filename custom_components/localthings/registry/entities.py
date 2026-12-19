@@ -107,6 +107,9 @@ class SamsungEntityDescription:
     # Wire body -> the body to merge into the cache, for a write whose effect
     # the device reports in fields it never accepts. The wire body is unchanged.
     optimistic_fn: Callable[[dict], dict] | None = None
+    # Wire body -> the subset a Remote-Control-off confirmation must read back.
+    # For a write carrying best-effort fields beside the command's own effect.
+    confirm_body_fn: Callable[[dict], dict] | None = None
     # A write that must not be resent once it may have reached the device:
     # a lost reply can follow one that landed, and a relative seek or a skip
     # would then apply twice. A write that never left is still retried.

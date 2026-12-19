@@ -8,7 +8,7 @@ Control off. Unproven (first HA use is also the test): sound/fastPreheat/
 naturalSteam (same RMW pattern), setpoint via /temperatures/vs/0 items RMW,
 cook time via /operational/state/vs/0's operationTime/remainingTime, mode
 select via /mode/vs/0.modes (mid-cook acceptance unknown), stop via
-state='Ready'.
+state='Ready' with both timers zeroed.
 
 Cycle start (issue #473) is one Collection write carrying mode, setpoint
 and cook time -- see cook.py. While a board that declares a startable mode
@@ -31,7 +31,6 @@ from ..entities import (
 )
 from . import cook
 from .common import normalize_temp_unit
-from .operational import STOP_BUTTON
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -279,6 +278,16 @@ def is_lcd_ov_wall_16k(model):
     return isinstance(model, str) and model.split("|", 1)[0] == "LCD_OV_WALL_16K"
 
 
+def _oven_times_body(hms, resources):
+    body = {"x.com.samsung.da.operationTime": hms}
+    model = ((resources or {}).get("/information/vs/0") or {}).get("x.com.samsung.da.modelNum")
+    # The NV51K7770S answers a running timer edit that also sends
+    # remainingTime with 4.00; operationTime alone is accepted (#662).
+    if not is_lcd_ov_wall_16k(model):
+        body["x.com.samsung.da.remainingTime"] = hms
+    return body
+
+
 def _cook_time_write(p, rep, href=None, resources=None):
     """Write the requested cook duration from minutes."""
     try:
@@ -289,13 +298,20 @@ def _cook_time_write(p, rep, href=None, resources=None):
         return None
     h, m = divmod(minutes, 60)
     hms = f"{h:02d}:{m:02d}:00"
-    body = {"x.com.samsung.da.operationTime": hms}
-    model = ((resources or {}).get("/information/vs/0") or {}).get("x.com.samsung.da.modelNum")
-    # The NV51K7770S answers a running timer edit that also sends
-    # remainingTime with 4.00; operationTime alone is accepted (#662).
-    if not is_lcd_ov_wall_16k(model):
-        body["x.com.samsung.da.remainingTime"] = hms
-    return ["operational", "state", "vs", "0"], body
+    return ["operational", "state", "vs", "0"], _oven_times_body(hms, resources)
+
+
+def _oven_stop_write(p, rep, href=None, resources=None):
+    """Stop and clear the timers, as the panel does when cancelling a cook.
+
+    A Stop carrying only `state: Ready` left a panel-programmed cook's
+    `operationTime` readable after the cancel, so HA kept showing the old
+    duration.
+    """
+    return ["operational", "state", "vs", "0"], {
+        "x.com.samsung.da.state": p,
+        **_oven_times_body("00:00:00", resources),
+    }
 
 
 def _oven_mode_choices(resources):
@@ -415,6 +431,18 @@ START_COOKING_BUTTON = ButtonDesc(
     exists_fn=cook.can_start,
 )
 
+OVEN_STOP_BUTTON = ButtonDesc(
+    key="stop",
+    field="",
+    payload="Ready",
+    icon="mdi:stop",
+    needs_remote_control=False,
+    write_fn=_oven_stop_write,
+    # Stop's safety check with Remote Control off is that the oven reads
+    # Ready, even if a firmware ignores the timer-clearing fields.
+    confirm_body_fn=lambda body: {"x.com.samsung.da.state": body["x.com.samsung.da.state"]},
+)
+
 
 # ---------------------------------------------------------------------------
 # Capabilities
@@ -480,7 +508,7 @@ OVEN_OPERATIONAL_STATE = Capability(
             write_fn=_cook_time_write,
             cook_param=cook.PARAM_DURATION,
         ),
-        STOP_BUTTON,
+        OVEN_STOP_BUTTON,
         START_COOKING_BUTTON,
     ),
 )

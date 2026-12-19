@@ -29,6 +29,7 @@ from custom_components.localthings.registry.capabilities.operational import (
     OPERATIONAL_STATE,
     STOP_BUTTON,
 )
+from custom_components.localthings.registry.capabilities.oven import OVEN_STOP_BUTTON
 from custom_components.localthings.registry.identity import DeviceIdentity
 from custom_components.localthings.transport import Transport
 from tests.test_legacy_http_transport import _FakeConnection
@@ -559,7 +560,7 @@ async def test_the_lower_cavity_becomes_its_own_device(hass: HomeAssistant):
     assert state["subdevice1_divider"] is True
     assert {"subdevice1_oven_mode", "subdevice1_machine_state"} <= set(state)
     assert "subdevice1_cloud_connected" not in state
-    assert any(b.subdevice == lower and b.desc is STOP_BUTTON for b in coordinator.bound)
+    assert any(b.subdevice == lower and b.desc is OVEN_STOP_BUTTON for b in coordinator.bound)
 
 
 class _StopsOnStop(dict):
@@ -592,10 +593,10 @@ async def test_stop_reaches_the_lower_cavity_with_remote_control_off(hass: HomeA
     routes = _StopsOnStop(_remote_control_off(_routes(lower=_running(LOWER))))
     coordinator = await _discovered(hass, routes)
     lower = _lower(coordinator)
-    stop = next(b for b in coordinator.bound if b.subdevice == lower and b.desc is STOP_BUTTON)
+    stop = next(b for b in coordinator.bound if b.subdevice == lower and b.desc is OVEN_STOP_BUTTON)
     _FakeConnection.log.clear()
 
-    await coordinator.async_send_command(stop, STOP_BUTTON.payload)
+    await coordinator.async_send_command(stop, OVEN_STOP_BUTTON.payload)
 
     assert ("PUT", "/devices/1") in _requests()
 
@@ -607,10 +608,10 @@ async def test_a_stop_not_shown_with_remote_control_off_says_so(hass: HomeAssist
     routes = _remote_control_off(_routes(lower=_running(LOWER)))
     coordinator = await _discovered(hass, routes)
     lower = _lower(coordinator)
-    stop = next(b for b in coordinator.bound if b.subdevice == lower and b.desc is STOP_BUTTON)
+    stop = next(b for b in coordinator.bound if b.subdevice == lower and b.desc is OVEN_STOP_BUTTON)
 
     with pytest.raises(HomeAssistantError) as err:
-        await coordinator.async_send_command(stop, STOP_BUTTON.payload)
+        await coordinator.async_send_command(stop, OVEN_STOP_BUTTON.payload)
 
     assert err.value.translation_key == "command_not_confirmed"
     assert ("PUT", "/devices/1") in _requests()
@@ -641,10 +642,10 @@ async def test_a_refused_stop_reaches_the_user(hass: HomeAssistant):
     routes[("PUT", "/devices/1")] = (403, {"errorCode": "SHE-001"})
     coordinator = await _discovered(hass, routes)
     lower = _lower(coordinator)
-    stop = next(b for b in coordinator.bound if b.subdevice == lower and b.desc is STOP_BUTTON)
+    stop = next(b for b in coordinator.bound if b.subdevice == lower and b.desc is OVEN_STOP_BUTTON)
 
     with pytest.raises(HomeAssistantError) as err:
-        await coordinator.async_send_command(stop, STOP_BUTTON.payload)
+        await coordinator.async_send_command(stop, OVEN_STOP_BUTTON.payload)
 
     assert err.value.translation_key == "command_refused"
     placeholders = err.value.translation_placeholders or {}
@@ -654,11 +655,11 @@ async def test_a_refused_stop_reaches_the_user(hass: HomeAssistant):
 async def test_a_command_to_an_unlisted_sibling_is_refused_aloud(hass: HomeAssistant):
     coordinator = await _discovered(hass, _routes(divided=False))
     lower = _lower(coordinator)
-    stop = next(b for b in coordinator.bound if b.subdevice == lower and b.desc is STOP_BUTTON)
+    stop = next(b for b in coordinator.bound if b.subdevice == lower and b.desc is OVEN_STOP_BUTTON)
     _FakeConnection.log.clear()
 
     with pytest.raises(HomeAssistantError) as err:
-        await coordinator.async_send_command(stop, STOP_BUTTON.payload)
+        await coordinator.async_send_command(stop, OVEN_STOP_BUTTON.payload)
 
     assert err.value.translation_key == "command_refused"
     assert not any(method == "PUT" for method, _ in _requests())
