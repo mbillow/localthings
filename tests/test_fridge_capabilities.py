@@ -70,6 +70,37 @@ class TestTempSetpointGeneric:
         assert desc.unit_fn is not None
         assert desc.unit_fn({"temperature": -19.0, "units": "C"}) == "°C"
 
+    def test_fahrenheit_write_uses_native_degrees_and_preserves_items(self):
+        from tests.conftest import _load_device
+
+        resources = _load_device("refrigerator_tp2x_ref_20k")
+        desc = next(e for e in fridge.TEMP_SETPOINT.entities if isinstance(e, NumberDesc))
+        cooler = resources["/temperature/desired/cooler/0"]
+        assert desc.unit_fn is not None and desc.unit_fn(cooler) == "°F"
+        assert desc.write_fn is not None
+        write_fn = cast("Callable[..., tuple[list[str], dict] | None]", desc.write_fn)
+
+        result = write_fn(40, cooler, href="/temperature/desired/cooler/0", resources=resources)
+        assert result is not None
+        path, body = result
+
+        assert path == ["temperatures", "vs", "0"]
+        items = body["x.com.samsung.da.items"]
+        assert items[0] == resources["/temperatures/vs/0"]["x.com.samsung.da.items"][0]
+        assert items[1] == {
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.description": "Fridge",
+            "x.com.samsung.da.desired": "40",
+            "x.com.samsung.da.current": "37",
+            "x.com.samsung.da.maximum": "44",
+            "x.com.samsung.da.minimum": "34",
+            "x.com.samsung.da.unit": "Fahrenheit",
+        }
+        assert (
+            resources["/temperatures/vs/0"]["x.com.samsung.da.items"][1]["x.com.samsung.da.desired"]
+            == "37"
+        )
+
 
 class TestTemperaturesFallback:
     """Aggregate /temperatures/vs/0 -- per-item unit from
