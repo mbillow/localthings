@@ -217,6 +217,8 @@ COVERAGE: list[Capability] = [
     Capability(href="/devicelog/command"),
     Capability(href="/devicelog/connectioninfo"),
     Capability(href="/devicelog/dump"),
+    # SmartThings edge-client bookkeeping, also ignored on soundbars (#1102).
+    Capability(href="/edgeclient/info/vs/0"),
 ]
 
 # TV-to-phone message mailboxes. ssoservice's holds the Samsung account list

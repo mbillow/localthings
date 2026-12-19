@@ -52,6 +52,15 @@ def test_no_unbound_hrefs():
     assert unbound == []
 
 
+def test_edge_client_bookkeeping_is_covered():
+    # QN77S95F (#1102) lists it; it raised the incomplete-coverage repair.
+    reg, resources = _tv()
+    resources = {**resources, "/edgeclient/info/vs/0": {}}
+    unbound = []
+    discover(resources, reg.capabilities, reg.pattern_capabilities, log=unbound.append)
+    assert unbound == []
+
+
 def test_modes_show_names_not_ids():
     """The state is the mode id; the select shows the TV's localized name."""
     _, resources = _tv()
