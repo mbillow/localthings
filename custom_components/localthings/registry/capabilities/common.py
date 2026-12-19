@@ -285,8 +285,9 @@ def model_allows_power_on_off(resources: dict) -> bool:
     isModelSettingPowerOnOff is "false" on many laundry boards: /power/0 and
     /power/vs/0 still report state, but CoAP writes are ignored. Absent
     setinfo (non-laundry families), or one not fetched yet, keeps the
-    writable switch; so does a setinfo without the flag, except on the
-    boards in _BOARDS_WITHOUT_POWER_FLAG_READ_ONLY."""
+    writable switch unless the resource's own `if` declares it sensor-only
+    (see _power_resource_writable); so does a setinfo without the flag,
+    except on the boards in _BOARDS_WITHOUT_POWER_FLAG_READ_ONLY."""
     setinfo = resources.get(_SETINFO_HREF)
     if setinfo is None or is_stub_rep(setinfo):
         return True
@@ -306,12 +307,26 @@ def model_setting_without_sc(resources: dict) -> bool:
     return str(setinfo.get(_WITHOUT_SC_FIELD, "")).lower() == "true"
 
 
-def _power_switch_exists(rep, resources):
+_WRITABLE_POWER_INTERFACES = frozenset({"oic.if.a", "oic.if.rw"})
+
+
+def _power_resource_writable(rep, resources):
+    """Whether a power resource is writable.
+
+    Oven/range/microwave boards declare /power/vs/0 as baseline+s and answer
+    writes with 4.05, so an explicit interface list without an actuator or
+    read-write interface is read-only. Reps without `if` keep the existing
+    model-flag gate, including laundry's isModelSettingPowerOnOff.
+    """
+    interfaces = rep.get("if") if isinstance(rep, dict) else None
+    if isinstance(interfaces, list) and interfaces:
+        writable = any(isinstance(i, str) and i in _WRITABLE_POWER_INTERFACES for i in interfaces)
+        return writable and model_allows_power_on_off(resources)
     return model_allows_power_on_off(resources)
 
 
 def _power_sensor_exists(rep, resources):
-    return not model_allows_power_on_off(resources)
+    return not _power_resource_writable(rep, resources)
 
 
 def diagnosis_status(value):
@@ -381,13 +396,14 @@ POWER_GENERIC = Capability(
     href="/power/0",
     poll_tier="warm",
     entities=(
-        # Writable when firmware allows remote power; otherwise a read-only
-        # binary_sensor with the same key keeps HA state without a dead switch.
+        # Writable when the resource interface and firmware allow remote power;
+        # otherwise a read-only binary_sensor with the same key keeps HA state
+        # without a dead switch.
         SwitchDesc(
             key="power_switch",
             field="value",
             value_fn=lambda v: bool(v),
-            exists_fn=_power_switch_exists,
+            exists_fn=_power_resource_writable,
             write_fn=lambda p, rep, href=None: (["power", "0"], {"value": p == "On"}),
         ),
         BinarySensorDesc(
@@ -408,11 +424,13 @@ POWER_VS_FALLBACK = Capability(
     match_fn=lambda rep, resources: "/power/0" not in resources,
     poll_tier="warm",
     entities=(
+        # Sensor-only interfaces (ovens/ranges declare baseline+s) make this
+        # read-only; the model flag still covers laundry and old captures.
         SwitchDesc(
             key="power_switch",
             field="x.com.samsung.da.power",
             value_fn=lambda v: v == "On",
-            exists_fn=_power_switch_exists,
+            exists_fn=_power_resource_writable,
             write_fn=lambda p, rep, href=None: (
                 ["power", "vs", "0"],
                 {"x.com.samsung.da.power": "On" if p == "On" else "Off"},
