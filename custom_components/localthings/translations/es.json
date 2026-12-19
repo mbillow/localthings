@@ -638,7 +638,7 @@
         "name": "Prelavado seleccionado"
       },
       "delay_wash_set": {
-        "name": "Inicio diferido programado"
+        "name": "Fin diferido programado"
       },
       "auto_clean_running": {
         "name": "Limpieza automática en curso"

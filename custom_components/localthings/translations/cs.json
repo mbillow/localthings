@@ -131,7 +131,7 @@
         "name": "Předpírka zvolena"
       },
       "delay_wash_set": {
-        "name": "Odložený start nastaven"
+        "name": "Odložené dokončení nastaveno"
       },
       "stick_ble_connected": {
         "name": "Tyč připojena přes BLE"

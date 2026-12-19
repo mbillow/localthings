@@ -131,7 +131,7 @@
         "name": "Predpieranie zvolené"
       },
       "delay_wash_set": {
-        "name": "Odložený štart nastavený"
+        "name": "Odložené dokončenie nastavené"
       },
       "stick_ble_connected": {
         "name": "Tyčový vysávač pripojený cez BLE"

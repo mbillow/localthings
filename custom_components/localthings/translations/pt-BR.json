@@ -131,7 +131,7 @@
         "name": "Pré-lavagem selecionada"
       },
       "delay_wash_set": {
-        "name": "Início adiado configurado"
+        "name": "Término adiado configurado"
       },
       "stick_ble_connected": {
         "name": "Aspirador vertical conectado por BLE"
