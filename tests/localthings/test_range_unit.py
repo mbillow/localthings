@@ -1,7 +1,7 @@
 """NE6717A-/AA0 accepts a unit-only item in either direction while idle."""
 
 from copy import deepcopy
-from unittest.mock import Mock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
 from homeassistant.exceptions import ServiceValidationError
@@ -76,8 +76,10 @@ def test_discovery_and_validation():
 )
 @pytest.mark.parametrize("failure", [None, "busy", "timeout", "refused"])
 async def test_live_check_and_minimal_write(
-    hass, mock_entry, mock_coordinator_observe_session, initial, target, failure
+    hass, mock_entry, mock_coordinator_observe_session, monkeypatch, initial, target, failure
 ):
+    # Periodic cavity temperature reads share the same session as preflight.
+    monkeypatch.setattr(LocalThingsCoordinator, "_run_subpolls", AsyncMock())
     fake = mock_coordinator_observe_session
     resources = _load_device("range")
     resources.update(idle(initial))
