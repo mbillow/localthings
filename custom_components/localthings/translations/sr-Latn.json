@@ -891,6 +891,13 @@
           "high": "Jako"
         }
       },
+      "range_temperature_unit": {
+        "name": "Jedinica temperature",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
       "cooking_mode": {
         "name": "Režim kuvanja",
         "state": {
@@ -3218,6 +3225,9 @@
     }
   },
   "exceptions": {
+    "range_unit_unavailable": {
+      "message": "Pre promene jedinice uključite daljinsko upravljanje i sačekajte da rerna i ploča za kuvanje miruju."
+    },
     "remote_control_disabled": {
       "message": "Daljinsko upravljanje je isključeno na ovom uređaju. Proverite priručnik za aparat kako biste omogućili daljinsko upravljanje pre nego što Home Assistant bude mogao da ga kontroliše."
     },

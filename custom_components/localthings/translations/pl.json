@@ -891,6 +891,13 @@
           "high": "Wysoka"
         }
       },
+      "range_temperature_unit": {
+        "name": "Jednostka temperatury",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
       "cooking_mode": {
         "name": "Tryb pieczenia",
         "state": {
@@ -3218,6 +3225,9 @@
     }
   },
   "exceptions": {
+    "range_unit_unavailable": {
+      "message": "Przed zmianą jednostki włącz zdalne sterowanie i poczekaj, aż piekarnik i płyta grzewcza będą bezczynne."
+    },
     "remote_control_disabled": {
       "message": "Zdalne sterowanie jest wyłączone w tym urządzeniu. Sprawdź w instrukcji obsługi urządzenia, jak włączyć zdalne sterowanie, zanim Home Assistant będzie mógł nim sterować."
     },

@@ -891,6 +891,13 @@
           "high": "Alto"
         }
       },
+      "range_temperature_unit": {
+        "name": "Unidade de temperatura",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
       "cooking_mode": {
         "name": "Modo de cozimento",
         "state": {
@@ -3218,6 +3225,9 @@
     }
   },
   "exceptions": {
+    "range_unit_unavailable": {
+      "message": "Ative o controle remoto e aguarde até que o forno e o cooktop estejam inativos antes de alterar a unidade."
+    },
     "remote_control_disabled": {
       "message": "O controle remoto está desativado neste dispositivo. Consulte o manual do aparelho para saber como ativá-lo antes de controlar o aparelho pelo Home Assistant."
     },

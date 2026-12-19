@@ -891,6 +891,13 @@
           "high": "Hoch"
         }
       },
+      "range_temperature_unit": {
+        "name": "Temperatureinheit",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
       "cooking_mode": {
         "name": "Kochmodus",
         "state": {
@@ -3218,6 +3225,9 @@
     }
   },
   "exceptions": {
+    "range_unit_unavailable": {
+      "message": "Aktiviere die Fernsteuerung und warte, bis Backofen und Kochfeld inaktiv sind, bevor du die Temperatureinheit änderst."
+    },
     "remote_control_disabled": {
       "message": "Die Fernsteuerung ist bei diesem Gerät ausgeschaltet. Schauen Sie im Handbuch Ihres Geräts nach, wie Sie die Fernsteuerung aktivieren, bevor Home Assistant es steuern kann."
     },

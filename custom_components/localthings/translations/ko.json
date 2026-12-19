@@ -891,6 +891,13 @@
           "high": "높음"
         }
       },
+      "range_temperature_unit": {
+        "name": "온도 단위",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
       "cooking_mode": {
         "name": "조리 모드",
         "state": {
@@ -3218,6 +3225,9 @@
     }
   },
   "exceptions": {
+    "range_unit_unavailable": {
+      "message": "온도 단위를 변경하려면 원격 제어를 켜고 오븐과 쿡탑이 모두 대기 상태가 될 때까지 기다리세요."
+    },
     "remote_control_disabled": {
       "message": "이 기기의 스마트 컨트롤이 꺼져 있습니다. Home Assistant에서 기기를 제어하려면 가전제품 설명서에서 스마트 컨트롤을 활성화하는 방법을 확인하세요."
     },
