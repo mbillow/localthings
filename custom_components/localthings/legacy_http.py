@@ -394,13 +394,18 @@ _USAGE_QUERY = "SELECT MAX(power_usage) FROM power_usage_table"
 # bounded (the DW60M9970SS's year of hours is ~50 kB) and opened in SQLite's
 # defensive mode. The text cap leaves room for base64 and its line breaks.
 _USAGE_LOG_MAX_BYTES = 1 << 20
-_USAGE_LOG_MAX_TEXT = 2 * _USAGE_LOG_MAX_BYTES
+USAGE_LOG_MAX_TEXT = 2 * _USAGE_LOG_MAX_BYTES
+# Defensive mode doesn't bound CPU: a crafted file can make the table a view
+# over a recursive CTE that never ends, so the query must read a real table
+# and gets a step budget far above a year of rows.
+_USAGE_TABLE_QUERY = "SELECT type FROM sqlite_master WHERE name = 'power_usage_table'"
+_USAGE_QUERY_STEPS = 10_000_000
 
 
 def usage_db_cumulative_wh(payload: object) -> int | None:
     """The lifetime energy reading in an 8888 usage log, in Wh, or None for
     anything that isn't one: no entity beats a wrong number."""
-    if not isinstance(payload, str | bytes) or len(payload) > _USAGE_LOG_MAX_TEXT:
+    if not isinstance(payload, str | bytes) or len(payload) > USAGE_LOG_MAX_TEXT:
         return None
     try:
         raw = base64.b64decode(payload)
@@ -412,7 +417,10 @@ def usage_db_cumulative_wh(payload: object) -> int | None:
     try:
         db.setconfig(sqlite3.SQLITE_DBCONFIG_DEFENSIVE, True)
         db.deserialize(raw)
-        row = db.execute(_USAGE_QUERY).fetchone()
+        db.execute("PRAGMA trusted_schema = OFF")
+        db.set_progress_handler(lambda: 1, _USAGE_QUERY_STEPS)
+        table = db.execute(_USAGE_TABLE_QUERY).fetchone()
+        row = db.execute(_USAGE_QUERY).fetchone() if table == ("table",) else None
     except sqlite3.Error:
         return None
     finally:

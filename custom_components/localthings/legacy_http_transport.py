@@ -36,6 +36,7 @@ from .legacy_http import (
     CLOCK_ENDPOINT,
     CLOCK_HREF,
     SETTINGS_BEFORE_OPERATION,
+    USAGE_LOG_MAX_TEXT,
     Resource,
     StagedKey,
     add_staged,
@@ -406,7 +407,7 @@ class LegacyHttpTransport:
             return state.usage
         state.usage_read_at = now
         try:
-            status, body = self._request("GET", location, timeout=timeout)
+            status, body = self._request("GET", location, timeout=timeout, limit=USAGE_LOG_MAX_TEXT)
         except (OSError, http.client.HTTPException, AuthRejected) as err:
             # A 401 here is not the token failing: the record reads in this
             # same sweep have just used it, so it only means no reading.
@@ -814,7 +815,13 @@ class LegacyHttpTransport:
         raise NotImplementedError("the 8888 bridge has no OBSERVE")
 
     def _request(
-        self, method: str, path: str, *, body: dict | None = None, timeout: float
+        self,
+        method: str,
+        path: str,
+        *,
+        body: dict | None = None,
+        timeout: float,
+        limit: int | None = None,
     ) -> tuple[int, Any]:
         """One request/response. Raises for anything below HTTP itself, so
         the coordinator's existing "the device is not answering" handling
@@ -832,9 +839,13 @@ class LegacyHttpTransport:
         try:
             conn.request(method, path, body=payload, headers=headers)
             response = conn.getresponse()
-            raw = response.read()
+            raw = response.read() if limit is None else response.read(limit + 1)
         finally:
             conn.close()
+        if limit is not None and len(raw) > limit:
+            # Refused before parsing: the cap must bound memory, not only what
+            # the caller does with the body afterwards.
+            return response.status, None
         if response.status == 401:
             raise AuthRejected(f"{self._host} refused the device token")
         if not raw:

@@ -103,7 +103,7 @@ class TestDecoder:
         assert usage_db_cumulative_wh(base64.b64encode(raw).decode()) is None
 
     def test_text_over_the_cap_is_refused_before_decoding(self):
-        assert usage_db_cumulative_wh("A" * (legacy_http._USAGE_LOG_MAX_TEXT + 4)) is None
+        assert usage_db_cumulative_wh("A" * (legacy_http.USAGE_LOG_MAX_TEXT + 4)) is None
 
     @pytest.mark.parametrize(
         "payload",
@@ -129,6 +129,29 @@ class TestDecoder:
         db.close()
 
         assert usage_db_cumulative_wh(payload) is None
+
+    @pytest.mark.parametrize(
+        "view",
+        [
+            "SELECT 2026121614 AS date, 20444 AS power_usage, 0 AS running_time",
+            # Never ends: defensive mode doesn't bound CPU.
+            "WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n)"
+            " SELECT x AS date, x AS power_usage, 0 AS running_time FROM n",
+        ],
+    )
+    def test_a_view_in_place_of_the_table_is_no_reading(self, view):
+        db = sqlite3.connect(":memory:")
+        db.execute(f"CREATE VIEW power_usage_table AS {view}")
+        db.commit()
+        payload = base64.b64encode(db.serialize()).decode()
+        db.close()
+
+        assert usage_db_cumulative_wh(payload) is None
+
+    def test_a_query_over_its_step_budget_is_no_reading(self, monkeypatch):
+        monkeypatch.setattr(legacy_http, "_USAGE_QUERY_STEPS", 1)
+
+        assert usage_db_cumulative_wh(LOG) is None
 
 
 def _routes(record: dict, log: object = LOG) -> dict:
@@ -236,6 +259,12 @@ class TestTheSweep:
         _FakeConnection.routes["/files/usage.db"] = (200, "garbage")
 
         assert ENERGY not in _sweep(dishwasher)
+
+    def test_a_body_over_the_cap_is_refused_before_it_is_parsed(self, dishwasher, monkeypatch):
+        monkeypatch.setattr(legacy_http_transport, "USAGE_LOG_MAX_TEXT", 64)
+
+        assert ENERGY not in _sweep(dishwasher)
+        assert _usage_reads() == 1
 
     @pytest.mark.parametrize("device_type", ["Washer", "Dryer"])
     def test_an_unmeasured_type_never_reads_its_log(self, dishwasher, device_type):
