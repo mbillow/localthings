@@ -165,9 +165,10 @@ def hex_pairs(codes):
 
 # A TP2X_WM_COM_19K dryer reports the damp alert's setting and its status
 # under one prefix (MixedLoadBell_Disable beside MixedLoadBell_Nothing), where
-# other dryers give the status a MixedLoadBellNoti_ prefix of its own.
-MIXED_LOAD_BELL_SETTINGS = frozenset({"Enable", "Disable"})
-_SHARED_PREFIX_SETTINGS = {"MixedLoadBell": MIXED_LOAD_BELL_SETTINGS}
+# other dryers give the status a MixedLoadBellNoti_ prefix of its own. Reads
+# and merges keep the setting (these values) apart from the status.
+ENABLE_DISABLE = frozenset({"Enable", "Disable"})
+_SHARED_PREFIX_SETTINGS = {"MixedLoadBell": ENABLE_DISABLE}
 
 
 def option_value(options, prefix, values=None):
@@ -191,8 +192,8 @@ def option_value(options, prefix, values=None):
 
 
 def _option_slot(token):
-    """What a token replaces when merged: its prefix, split in two where one
-    prefix carries both a setting and a status (_SHARED_PREFIX_SETTINGS)."""
+    """What a token replaces when merged: its prefix, or for a shared prefix
+    (_SHARED_PREFIX_SETTINGS) its setting or its status."""
     prefix, value = token.rsplit("_", 1)
     settings = _SHARED_PREFIX_SETTINGS.get(prefix)
     return prefix if settings is None else (prefix, value in settings)

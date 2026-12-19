@@ -98,8 +98,7 @@ class TestMergeOptionsField:
         ]
 
     def test_keeps_a_shared_prefix_setting_and_status_apart(self):
-        """A TP2X_WM_COM_19K dryer reports MixedLoadBell_Disable beside
-        MixedLoadBell_Nothing; a status notify overwrote the setting too."""
+        """See common._SHARED_PREFIX_SETTINGS."""
         cached = ["MixedLoadBell_Enable", "MixedLoadBell_Nothing", "Course_01"]
         assert common.merge_options_field(cached, ["MixedLoadBell_Detected"]) == [
             "MixedLoadBell_Enable",

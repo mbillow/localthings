@@ -12,7 +12,7 @@ the /course/vs/0 cycle select -- lives in laundry.py.
 
 from ..capability import Capability
 from ..entities import BinarySensorDesc, ButtonDesc, SelectDesc, SensorDesc, SwitchDesc
-from .common import diagnosis_status, option_value
+from .common import ENABLE_DISABLE, diagnosis_status, option_value
 from .laundry import (
     LAUNDRY_OUT_TIME,
     OPTION_KIND_DRY,
@@ -174,9 +174,6 @@ DRYER_SETTINGS = Capability(
 # Damp Alert maps to MixedLoadBell; its Enable/Disable vocabulary requires a
 # dedicated writer. The per-course bitmap is not confirmed enough to safely
 # reject a write, so this control stays ungated.
-_ENABLE_DISABLE = frozenset({"Enable", "Disable"})
-
-
 def _enable_option_write(prefix):
     def write(p, rep, href=None):
         if p == "On":
@@ -194,16 +191,20 @@ def _enable_option_write(prefix):
     return write
 
 
+def _enabled(value):
+    """On for Enable, off for Disable, unknown when only a status is reported."""
+    return None if value is None else value == "Enable"
+
+
 def _enable_option_switch(key: str, icon: str, prefix: str) -> SwitchDesc:
     return SwitchDesc(
         key=key,
         icon=icon,
         entity_category="config",
         exists_fn=bool_option_exists(prefix),
-        # Read only Enable/Disable: a TP2X_WM_COM_19K dryer also reports the
-        # damp alert's status as MixedLoadBell_Nothing.
-        rep_fn=lambda rep: (
-            option_value(rep.get("x.com.samsung.da.options"), prefix, _ENABLE_DISABLE) == "Enable"
+        # Only the setting; see common._SHARED_PREFIX_SETTINGS.
+        rep_fn=lambda rep: _enabled(
+            option_value(rep.get("x.com.samsung.da.options"), prefix, ENABLE_DISABLE)
         ),
         write_fn=_enable_option_write(prefix),
     )
