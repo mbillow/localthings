@@ -6,6 +6,7 @@ from unittest.mock import Mock, patch
 import pytest
 from homeassistant.exceptions import ServiceValidationError
 
+from custom_components.localthings.const import DOMAIN
 from custom_components.localthings.coordinator import LocalThingsCoordinator
 from custom_components.localthings.registry.capabilities.range import RANGE_SETPOINT
 from custom_components.localthings.registry.entities import SelectDesc
@@ -73,9 +74,9 @@ def test_discovery_and_validation():
 @pytest.mark.parametrize(
     ("initial", "target"), [("Celsius", "Fahrenheit"), ("Fahrenheit", "Celsius")]
 )
-@pytest.mark.parametrize("busy", [False, True])
+@pytest.mark.parametrize("failure", [None, "busy", "timeout", "refused"])
 async def test_live_check_and_minimal_write(
-    hass, mock_entry, mock_coordinator_observe_session, initial, target, busy
+    hass, mock_entry, mock_coordinator_observe_session, initial, target, failure
 ):
     fake = mock_coordinator_observe_session
     resources = _load_device("range")
@@ -97,21 +98,45 @@ async def test_live_check_and_minimal_write(
         )
 
     current = idle(initial)
-    if busy:
+    if failure == "busy":
         current["/oven/vs/0"][PREFIX + "state"] = "Running"
-    fake.write = Mock(return_value=(0x44, None))
-    fake.read = Mock(
-        side_effect=lambda path, **kwargs: (0x45, current.get("/" + "/".join(path), {}))
-    )
+    coordinator = hass.data[DOMAIN][mock_entry.entry_id]
+    at_write = []
+
+    def write(*args, **kwargs):
+        at_write.append(deepcopy(coordinator.entity_rep(TEMP)))
+        return 0x44, None
+
+    fake.write = Mock(side_effect=write)
+    requests = []
+
+    def read(path, **kwargs):
+        href = "/" + "/".join(path)
+        requests.append(href)
+        if href == "/oven/vs/0":
+            if failure == "timeout":
+                raise TimeoutError
+            if failure == "refused":
+                return 0x84, None
+        return 0x45, current.get(href, {})
+
+    fake.pace = lambda: requests.append("pace")
+    fake.read = read
     assert DESC.rep_fn and DESC.rep_fn(resources[TEMP]) == initial
-    if busy:
+    if failure:
         with pytest.raises(ServiceValidationError) as err:
             await select()
         assert err.value.translation_key == "range_unit_unavailable"
         fake.write.assert_not_called()
+        assert not fake.closed
+        expected = list(DESC.validation_hrefs)
+        if failure in ("timeout", "refused"):
+            expected = expected[: expected.index("/oven/vs/0") + 1]
+        assert requests == [event for href in expected for event in ("pace", href)]
     else:
         await select()
         fake.write.assert_called_once()
+        assert at_write == [idle(initial)[TEMP]]
         assert fake.write.call_args.args[:2] == (
             ["temperatures", "vs", "0"],
             {PREFIX + "items": [{PREFIX + "id": "0", PREFIX + "unit": target}]},

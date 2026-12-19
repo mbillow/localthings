@@ -4358,7 +4358,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 translation_key="remote_control_disabled",
             )
         resources = self.canonical_resources(bound_entity.subdevice)
-        validate_fn = getattr(desc, "validate_fn", None)
+        validate_fn = desc.validate_fn
         if validate_fn is not None:
             error = validate_fn(payload, rep, resources)
             if error:
@@ -4431,7 +4431,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         cache_after_ack = prepare_payload is not None or bool(
             desc.cache_after_ack_fn and desc.cache_after_ack_fn(payload)
         )
-        cache_before_send = not write_only and not cache_after_ack
+        cache_write = not write_only and not desc.skip_optimistic
+        cache_before_send = cache_write and not cache_after_ack
         retry = not (desc.resend_unsafe_fn and desc.resend_unsafe_fn(payload))
         explicit_optimistic = optimistic_body
 
@@ -4503,17 +4504,23 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             body = result[1]
             return body
 
-        validation_hrefs = getattr(desc, "validation_hrefs", ())
-
         def _preflight(session: Transport) -> None:
             # A cook may have started since the last poll. Check live state
             # under the write lock on every attempt, including reconnects.
             fresh = {}
-            for canonical in validation_hrefs:
+            for canonical in desc.validation_hrefs:
                 actual = bound_entity.subdevice.to_actual(canonical)
-                code, data = session.read(_href_to_path_segs(actual), timeout=self._POST_TIMEOUT_S)
-                if _coap_accepted(code) and isinstance(data, dict):
-                    fresh[canonical] = data
+                try:
+                    session.pace()
+                    code, data = session.read(
+                        _href_to_path_segs(actual), timeout=self._POST_TIMEOUT_S
+                    )
+                except Exception as err:
+                    self._log.debug("Preflight read %s failed: %s", actual, err)
+                    break
+                if not _coap_accepted(code) or not isinstance(data, dict):
+                    break
+                fresh[canonical] = data
             if validate_fn is not None:
                 error = validate_fn(payload, fresh.get(bound_entity.capability.href, {}), fresh)
                 if error:
@@ -4529,7 +4536,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 prepare_body=_prepare_body if prepare_payload is not None else None,
                 confirm_on_refusal=desc.confirm_on_refusal and not write_only,
                 control_response=desc.control_response,
-                preflight=_preflight if validation_hrefs else None,
+                preflight=_preflight if desc.validation_hrefs else None,
             )
             if not sent:
                 if cache_before_send:
@@ -4559,7 +4566,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             if getattr(err, "translation_key", None) in _APPLIANCE_ANSWERED:
                 await self.async_request_refresh()
             raise
-        if cache_after_ack and not write_only:
+        if cache_after_ack and cache_write:
             self._observe.apply(write_href, _optimistic(body), source="optimistic")
             self._observe.mark_write_pending(write_href, settle_s=self._write_settle_s)
         # A key press changes nothing a poll would read back promptly, and

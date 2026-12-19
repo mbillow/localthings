@@ -111,7 +111,7 @@ RANGE_SETPOINT = replace(
             write_fn=_write_unit,
             # The idle reading changes with the unit. Wait for the full
             # representation instead of relabeling a cached Fahrenheit value.
-            command_fn=lambda _: True,
+            skip_optimistic=True,
             validation_hrefs=(
                 "/remotectrl/vs/0",
                 "/mode/vs/0",
