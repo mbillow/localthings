@@ -245,18 +245,36 @@ _POWER_ON_OFF_FIELD = "x.com.samsung.da.isModelSettingPowerOnOff"
 _WITHOUT_SC_FIELD = "x.com.samsung.da.isModelSettingWithoutSC"
 
 
+# Boards whose setinfo leaving the power flag out means no. Only one is
+# confirmed: a TP2X_WM_COM_19K dryer reporting no flag answered a /power/0
+# write with 4.00. Add a board here when it is seen doing the same.
+_BOARDS_WITHOUT_POWER_FLAG_READ_ONLY = ("TP2X_WM_COM_19K",)
+
+
+def _board_named(resources: dict, boards: tuple[str, ...]) -> bool:
+    """Whether /information/vs/0's modelNum or description names one of boards."""
+    info = resources.get("/information/vs/0") or {}
+    return any(
+        board in str(info.get(field, "")).upper()
+        for board in boards
+        for field in ("x.com.samsung.da.modelNum", "x.com.samsung.da.description")
+    )
+
+
 def model_allows_power_on_off(resources: dict) -> bool:
     """True unless firmware declares remote power on/off unsupported.
     isModelSettingPowerOnOff is "false" on many laundry boards: /power/0 and
     /power/vs/0 still report state, but CoAP writes are ignored. Absent
     setinfo (non-laundry families), or one not fetched yet, keeps the
-    writable switch."""
+    writable switch; so does a setinfo without the flag, except on the
+    boards in _BOARDS_WITHOUT_POWER_FLAG_READ_ONLY."""
     setinfo = resources.get(_SETINFO_HREF)
     if setinfo is None or is_stub_rep(setinfo):
         return True
-    # A setinfo without the flag means no: a TP2X_WM_COM_19K dryer reporting
-    # none answered a /power/0 write with 4.00.
-    return str(setinfo.get(_POWER_ON_OFF_FIELD)).lower() == "true"
+    flag = setinfo.get(_POWER_ON_OFF_FIELD)
+    if flag is None:
+        return not _board_named(resources, _BOARDS_WITHOUT_POWER_FLAG_READ_ONLY)
+    return str(flag).lower() != "false"
 
 
 def model_setting_without_sc(resources: dict) -> bool:
