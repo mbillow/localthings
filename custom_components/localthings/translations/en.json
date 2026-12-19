@@ -1,6 +1,21 @@
 {
   "entity": {
     "binary_sensor": {
+      "compressor": {
+        "name": "Compressor running"
+      },
+      "water_pump": {
+        "name": "Water pump running"
+      },
+      "backup_heater": {
+        "name": "Backup heater running"
+      },
+      "dhw_flow": {
+        "name": "DHW water flow"
+      },
+      "zone1_flow": {
+        "name": "Zone 1 water flow"
+      },
       "auto_clean_running": {
         "name": "Auto clean running"
       },
@@ -131,7 +146,7 @@
         "name": "Pre-wash selected"
       },
       "delay_wash_set": {
-        "name": "Delayed start set"
+        "name": "Delay end set"
       },
       "stick_ble_connected": {
         "name": "Stick BLE connected"
@@ -1635,6 +1650,24 @@
       }
     },
     "sensor": {
+      "flow_temperature": {
+        "name": "Water outlet temperature"
+      },
+      "return_temperature": {
+        "name": "Water inlet temperature"
+      },
+      "flow_rate": {
+        "name": "Water flow rate"
+      },
+      "water_pressure": {
+        "name": "Water pressure"
+      },
+      "outdoor_operating_mode": {
+        "name": "Outdoor operating mode",
+        "state": {
+          "heating": "Heating"
+        }
+      },
       "welcome_lighting_sense_level": {
         "name": "Welcome lighting sense level",
         "state": {
@@ -2995,14 +3028,14 @@
       },
       "legacy_token": {
         "title": "Device token",
-        "description": "This appliance ({host}) uses Samsung's older local API, which needs a device token as well as the certificate.\n\nLeave this empty and submit to have the appliance issue one: it will be asked for a token and will send it back to Home Assistant on port 8889. Switch Remote Control (Smart Control) on at the appliance first, with the door closed, or it drops off Wi-Fi within minutes and never answers. This takes up to a minute and a half.\n\nIf the appliance cannot reach Home Assistant on port 8889, obtain a token another way and paste it here instead.",
+        "description": "This appliance ({host}) uses Samsung's older local API, which needs a device token as well as the certificate.\n\nLeave this empty and submit to request a token. While Home Assistant waits, switch on Remote Control, Smart Control or Smart Connect, whichever your model has, as its manual describes. This takes up to a minute and a half.\n\nMake sure the appliance can reach Home Assistant on port 8889. If it cannot, obtain a token another way and paste it here instead.",
         "data": {
           "device_token": "Device token (leave empty to request one)"
         }
       },
       "reauth_confirm": {
         "title": "Device token rejected",
-        "description": "{host} no longer accepts its device token. Leave this empty and submit to have the appliance issue a new one (Remote Control on, door closed, and port 8889 reachable on Home Assistant), or paste a token you obtained another way.",
+        "description": "{host} no longer accepts its device token. Leave this empty and submit to request a new one. While Home Assistant waits, switch on Remote Control, Smart Control or Smart Connect, whichever your model has, as its manual describes. Make sure the appliance can reach Home Assistant on port 8889. If it cannot, obtain a token another way and paste it here instead.",
         "data": {
           "device_token": "Device token (leave empty to request one)"
         }
@@ -3039,7 +3072,7 @@
       "invalid_ca": "The CA certificate or private key could not be loaded. Verify the PEM contents are correct and the key matches the certificate.",
       "unknown": "Unexpected error. Check the Home Assistant logs for details.",
       "wrong_device": "A Samsung appliance answered at that address, but it isn't this one — it reported a different identity. Check the address belongs to this appliance. To add the other one, use Add device instead.",
-      "token_not_received": "No device token arrived. Check that Remote Control is on at the appliance with the door closed, and that it can reach Home Assistant on port 8889 - or paste a token you obtained another way.",
+      "token_not_received": "No device token arrived. Leave the field empty to try again. While Home Assistant waits, switch on Remote Control, Smart Control or Smart Connect, whichever your model has, as its manual describes. Make sure the appliance can reach Home Assistant on port 8889. If it cannot, obtain a token another way and paste it here instead.",
       "invalid_token": "The appliance rejected that device token. Leave the field empty to request a new one.",
       "callback_port_in_use": "Port 8889 is already in use on Home Assistant, usually by a token request still waiting. Try again in a minute and a half.",
       "callback_cert_rejected": "The appliance called back on port 8889 but refused Home Assistant's self-signed certificate. Paste the AC14K_M CA certificate and key so LocalThings can sign one it accepts; the token request then runs again.",
@@ -3056,7 +3089,7 @@
       "reauth_unsupported": "This appliance has no credential to renew here. If it stopped answering, remove and re-add it."
     },
     "progress": {
-      "legacy_token": "Waiting for {host} to send a device token to Home Assistant on port 8889. This takes up to a minute and a half."
+      "legacy_token": "Waiting for {host} to send a device token to Home Assistant on port 8889. While Home Assistant waits, switch on Remote Control, Smart Control or Smart Connect, whichever your model has, as its manual describes. This takes up to a minute and a half."
     }
   },
   "options": {

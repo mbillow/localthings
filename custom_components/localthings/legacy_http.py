@@ -15,7 +15,10 @@ elsewhere costs an override row rather than a table of its own.
 
 from __future__ import annotations
 
+import base64
+import binascii
 import re
+import sqlite3
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from functools import cache
@@ -374,6 +377,60 @@ def _split_joined(value: Any) -> Any:
             if part != "" and part not in out:
                 out.append(part)
     return out
+
+
+# What the bridge answers for `EnergyConsumption.saveLocation`: a SQLite file,
+# base64-encoded. Its `power_usage` is a lifetime counter in tenths of a kWh,
+# one row per hour of use (`date` YYYYMMDDHH): on the DW60M9970SS (#1085) the
+# record's own `EnergyKW_396` is that counter's growth over the year the file
+# keeps, divided by ten, and a wash adds about 1.2 kWh.
+#
+# The largest reading, not the newest row: an appliance kept off the internet
+# can have a wrong clock, which would put a stale row last by `date`. For a
+# lifetime counter the two agree whenever the clock is right.
+_SQLITE_MAGIC = b"SQLite format 3\x00"
+_USAGE_QUERY = "SELECT MAX(power_usage) FROM power_usage_table"
+# The file comes over TLS 1.0 that nothing verifies, so it is untrusted input:
+# bounded (the DW60M9970SS's year of hours is ~50 kB) and opened in SQLite's
+# defensive mode. The text cap leaves room for base64 and its line breaks.
+_USAGE_LOG_MAX_BYTES = 1 << 20
+USAGE_LOG_MAX_TEXT = 2 * _USAGE_LOG_MAX_BYTES
+# Defensive mode doesn't bound CPU: a crafted file can make the table a view
+# over a recursive CTE that never ends, so the query must read a real table
+# and gets a step budget far above a year of rows.
+_USAGE_TABLE_QUERY = "SELECT type FROM sqlite_master WHERE name = 'power_usage_table'"
+_USAGE_QUERY_STEPS = 10_000_000
+
+
+def usage_db_cumulative_wh(payload: object) -> int | None:
+    """The lifetime energy reading in an 8888 usage log, in Wh, or None for
+    anything that isn't one: no entity beats a wrong number."""
+    if not isinstance(payload, str | bytes) or len(payload) > USAGE_LOG_MAX_TEXT:
+        return None
+    try:
+        raw = base64.b64decode(payload)
+    except (binascii.Error, ValueError):
+        return None
+    if len(raw) > _USAGE_LOG_MAX_BYTES or not raw.startswith(_SQLITE_MAGIC):
+        return None
+    db = sqlite3.connect(":memory:")
+    try:
+        db.setconfig(sqlite3.SQLITE_DBCONFIG_DEFENSIVE, True)
+        db.deserialize(raw)
+        db.execute("PRAGMA trusted_schema = OFF")
+        db.set_progress_handler(lambda: 1, _USAGE_QUERY_STEPS)
+        table = db.execute(_USAGE_TABLE_QUERY).fetchone()
+        row = db.execute(_USAGE_QUERY).fetchone() if table == ("table",) else None
+    except sqlite3.Error:
+        return None
+    finally:
+        db.close()
+    value = row[0] if row else None
+    # 0 is what a counter that never ran reads as, and a total_increasing
+    # sensor would book the next real reading as the whole lifetime again.
+    if isinstance(value, bool) or not isinstance(value, int | float) or value <= 0:
+        return None
+    return int(value) * 100
 
 
 def unwrap(*responses: Mapping[str, Any]) -> dict[str, Any]:

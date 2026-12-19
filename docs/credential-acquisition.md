@@ -11,7 +11,9 @@
 >   routes need the appliance removed from SmartThings and added again.
 >   Registration can fail or loop, the appliance can be unusable from
 >   SmartThings until it succeeds, and Routines, Scenes and history tied to it
->   can be lost. None of the routes below tested a restore.
+>   can be lost. Home Assistant's SmartThings integration may lose the old
+>   device and entities, so dashboards and automations that reference them may
+>   need updating. None of the routes below tested a restore.
 > - **External tools are not part of LocalThings.** The scripts, patched apps
 >   and repositories linked here belong to their authors. LocalThings doesn't
 >   review, maintain or vouch for them and can't guarantee their safety. A
@@ -92,7 +94,7 @@ appliance from SmartThings and adding it again.
 | Route | Phone | Root | Re-registration | Reported on | Tooling |
 | --- | --- | --- | --- | --- | --- |
 | [Local iPhone backup](#local-iphone-backup) | iPhone | No | No | `WD11BB944DGBGU` washer, ViewFinity S9 monitor, The Frame 2021 TV, `RS80F64KEFEO` refrigerator | Steps on this page |
-| [Patched Android app (Morphe)](#patched-android-app-morphe) | Android | No | Sometimes | `HW-Q950A`, `HW-Q990C`, `HW-Q850A` soundbars, `S95B` TV, a Family Hub | [smortthings](https://github.com/neoKushan/smortthings), external |
+| [Patched Android app (Morphe)](#patched-android-app-morphe) | Android | No | Sometimes | `HW-Q950A`, `HW-Q990C`, `HW-Q850A` soundbars, `S95B` TV, Family Hubs, an EU LCD oven | [smortthings](https://github.com/neoKushan/smortthings), external |
 | [Rooted Android: native credential list](#rooted-android-native-credential-list) | Android | Yes | Not reported | `AF18DX936WFN` air conditioner | Described in [#435](https://github.com/mbillow/localthings/issues/435#issuecomment-6159673363) |
 | [Rooted Android: oven scripts](#rooted-android-oven-scripts) | Android 17 | Yes | See its procedure | A Samsung LCD oven | [Owner's scripts](https://github.com/KRZ303/locathings-oven-psk-retrieval), external |
 | [Rooted Android with Frida](#rooted-android-with-frida) | Galaxy S10 | Yes | Yes | `AWM-KR-M64-24-WD86` washer/dryer | Private helpers, not published |
@@ -147,7 +149,13 @@ sends nothing off the phone and makes no `/oic/sec/*` write; LocalThings hasn't
 audited that.
 
 1. Install Morphe Manager, add the smortthings repository as a patch source,
-   and apply the patch to SmartThings `1.8.52.23`.
+   and apply the patch to SmartThings `1.8.52.23`. On a Samsung phone also:
+   - Enable Morphe's advanced settings, which reveal the opt-in patches below
+     (both off by default).
+   - Add **Allow install on Samsung phones** — Samsung system apps otherwise
+     make the install fail with `INSTALL_FAILED_DUPLICATE_PERMISSION`.
+   - Add **Use web login on Samsung phones** — the on-device Samsung Account
+     otherwise rejects the re-signed app at login.
 2. Open the device's **Edit** screen. If it shows no key, the appliance wasn't
    onboarded locally from this phone. The author's workaround is removing the
    appliance and adding it again from the same phone, in a new Location if
@@ -158,6 +166,10 @@ audited that.
 The author verified it on one `HW-Q950A` soundbar. Reports in #435 add
 `HW-Q990C` and `HW-Q850A` soundbars, an `S95B` TV and a Family Hub. Cloud-only
 devices show no key.
+
+An EU LCD oven (`OV_QMD_EU_22K`, `LCD_A311D`) and a Family Hub
+(`26K_REF_LCD_FHUB11.0`) both worked as **Owner** on LocalThings 0.41.0 after
+re-registering from the patched app.
 
 ### Rooted Android: native credential list
 

@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 import cbor2
 from smartthings_local.ocf.observe_refresh import ObserveRefreshTask
 from smartthings_local.ocf.state_cache import StateCache
+from smartthings_local.protocol.dtls_session import ObserveDelivery
 
 from .registry.batch import is_stub_rep
 from .registry.capabilities.common import merge_options_field
@@ -136,6 +137,9 @@ class ObserveManager:
         self._cache_lock = threading.Lock()
         self.subscribed_hrefs: set[str] = set()
         self._notified: set[str] = set()
+        # Whether the appliance has pushed a change since the last subscribe
+        # burst, not only replied to it. Guarded by _notify_cond.
+        self._pushes = False
         # Per subscribed href, how many sweeps in a row found it stale; see
         # log_sweep_discrepancies. Guarded by _notify_cond like fallback_hrefs.
         self._stale_sweeps: dict[str, int] = {}
@@ -146,7 +150,8 @@ class ObserveManager:
         self._notify_cond = threading.Condition()
         # Idle while polling, except after downgrade_to_poll (every href
         # that was subscribed). While in observe mode this is the set of
-        # subscribed hrefs that have not yet notified (issue #92), plus any
+        # subscribed hrefs that have not yet notified (issue #92), or all of
+        # them until the appliance pushes a first change, plus any
         # the sweep keeps finding stale (issue #507) -- they stay on the
         # hot/warm sub-poll cadence. on_notification discards an href once
         # it pushes, so a late notify self-corrects.
@@ -311,9 +316,19 @@ class ObserveManager:
             self._on_applied(href, merged, source)
         return changed
 
-    def on_notification(self, href: str, payload: bytes) -> None:
-        """Wired as DtlsCoapSession.on_notification. Runs on the DTLS
-        reader thread — must not touch asyncio."""
+    def on_delivery(self, delivery: ObserveDelivery) -> None:
+        """Wired as DtlsCoapSession.on_observe_delivery."""
+        self.on_notification(delivery.href, delivery.payload, registration=delivery.registration)
+
+    def on_notification(self, href: str, payload: bytes, *, registration: bool = False) -> None:
+        """Runs on the DTLS reader thread — must not touch asyncio.
+
+        `registration` marks the reply to the subscription itself. It counts
+        toward entering observe mode, but doesn't show that the appliance
+        pushes: a range with no internet access answered every subscription
+        and then pushed nothing. So replies take hrefs off fallback only once
+        some href has pushed a change.
+        """
         try:
             rep = cbor2.loads(payload)
         except Exception as e:
@@ -337,13 +352,24 @@ class ObserveManager:
             return
         with self._notify_cond:
             self._notified.add(href)
-            # Snapshot in enter_observe_mode is at the 80% quorum, not the
-            # full grace period -- a late first push (blockwise refetch)
-            # must drop the href so we don't keep GET-polling a live one.
-            self.fallback_hrefs.discard(href)
-            self._stale_sweeps.pop(href, None)
+            if not registration and not self._pushes:
+                self._pushes = True
+                # The replies so far count from now on, except where the sweep
+                # has already shown that push misses changes.
+                self.fallback_hrefs = {
+                    h
+                    for h in self.fallback_hrefs
+                    if h not in self._notified
+                    or self._stale_sweeps.get(h, 0) >= STALE_SWEEPS_TO_FALLBACK
+                }
+            if self._pushes:
+                # Snapshot in enter_observe_mode is at the 80% quorum, not the
+                # full grace period -- a late first push (blockwise refetch)
+                # must drop the href so we don't keep GET-polling a live one.
+                self.fallback_hrefs.discard(href)
+                self._stale_sweeps.pop(href, None)
             self._notify_cond.notify_all()
-        self.log.debug("observe notify: %s", href)
+        self.log.debug("observe %s: %s", "subscribed" if registration else "notify", href)
         self.apply(href, rep, source="observe")
 
     def _resource_type_mismatch(self, href: str, rep: dict) -> bool:
@@ -383,6 +409,7 @@ class ObserveManager:
         """
         with self._notify_cond:
             self._notified.clear()
+            self._pushes = False
             self._attempting = set(hrefs)
         subscribed: set[str] = set()
         for href in hrefs:
@@ -440,7 +467,7 @@ class ObserveManager:
         # Same lock as on_notification's discard so a notify in this window
         # cannot land on a set object that is about to be replaced.
         with self._notify_cond:
-            self.fallback_hrefs = set(subscribed) - self._notified
+            self.fallback_hrefs = set(subscribed) - (self._notified if self._pushes else set())
             self._stale_sweeps.clear()
             self._attempting = set()
         self._set_mode(MODE_OBSERVE)

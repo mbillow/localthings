@@ -1,6 +1,7 @@
 """Unit tests for operational state capabilities."""
 
 from datetime import UTC, datetime, time, timedelta
+from typing import ClassVar
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -474,3 +475,50 @@ class TestDelayName:
 
     def test_no_reading_yet_keeps_the_old_name(self):
         assert self._key({}) == "delay_start_hours"
+
+
+class TestDelaywashFinish:
+    """#1128: a DA_WM_TP1_21_COMMON keeps the programme length in
+    remainingTime during Delaywash, while delayEndTime counts to the end."""
+
+    REP: ClassVar[dict[str, str]] = {
+        "x.com.samsung.da.state": "Run",
+        "x.com.samsung.da.progress": "Delaywash",
+        "x.com.samsung.da.remainingTime": "03:09:00",
+        "x.com.samsung.da.delayEndTime": "11:41:00",
+    }
+
+    def _desc(self, key):
+        return next(e for e in OPERATIONAL_STATE.entities if e.key == key)
+
+    def test_completion_minutes_count_to_the_delayed_finish(self):
+        assert self._desc("completion_minutes").rep_fn(self.REP) == 11 * 60 + 41
+
+    def test_finish_time_is_the_delayed_finish(self):
+        before = datetime.now(UTC)
+        finish = self._desc("finish_time").rep_fn(self.REP)
+        assert finish is not None
+        assert timedelta(hours=11, minutes=40) <= finish - before <= timedelta(hours=11, minutes=42)
+
+    def test_finish_anchor_follows_the_delay(self):
+        from custom_components.localthings.finish import FinishAnchors
+
+        anchors = FinishAnchors()
+        now = datetime(2026, 12, 18, 16, 34, tzinfo=UTC)
+        anchors.observe("/operational/state/vs/0", self.REP, "poll", now)
+        field = anchors.field("/operational/state/vs/0")
+        assert field is not None
+        assert field["finish"] == now + timedelta(hours=11, minutes=41)
+
+    def test_once_the_cycle_runs_remaining_time_counts(self):
+        rep = {
+            **self.REP,
+            "x.com.samsung.da.progress": "Wash",
+            "x.com.samsung.da.remainingTime": "00:59:00",
+            "x.com.samsung.da.delayEndTime": "00:00:00",
+        }
+        assert self._desc("completion_minutes").rep_fn(rep) == 59
+
+    def test_a_delay_of_zero_keeps_remaining_time(self):
+        rep = {**self.REP, "x.com.samsung.da.delayEndTime": "00:00:00"}
+        assert self._desc("completion_minutes").rep_fn(rep) == 3 * 60 + 9

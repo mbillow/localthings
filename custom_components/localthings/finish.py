@@ -22,6 +22,8 @@ from datetime import UTC, datetime, timedelta
 
 REMAINING = "x.com.samsung.da.remainingTime"
 STATE = "x.com.samsung.da.state"
+PROGRESS = "x.com.samsung.da.progress"
+DELAY_END = "x.com.samsung.da.delayEndTime"
 
 # Synthetic, read-time only, like cloudcourse.FIELD: never cached, written to
 # the device, or part of a diagnostics dump.
@@ -51,6 +53,22 @@ def remaining_seconds(raw) -> int | None:
         return None
     h, m, s = parts
     return h * 3600 + m * 60 + s
+
+
+def remaining_raw(rep: dict):
+    """The raw time left until the cycle finishes.
+
+    `remainingTime`, except while a laundry delay counts down: there
+    `delayEndTime` runs to the end (docs/investigations/laundry-delay-end.md).
+    Most boards report the two as the same value during `Delaywash`, but a
+    DA_WM_TP1_21_COMMON keeps the programme's length in `remainingTime`
+    (#1128), which put the finish hours early.
+    """
+    if str(rep.get(PROGRESS) or "").lower() == "delaywash" and remaining_seconds(
+        rep.get(DELAY_END)
+    ):
+        return rep.get(DELAY_END)
+    return rep.get(REMAINING)
 
 
 def _has_seconds(total_s: int) -> bool:
@@ -83,7 +101,7 @@ class FinishAnchors:
         """Learn from one applied rep; True if the finish changed."""
         if REMAINING not in rep:
             return False
-        raw = rep.get(REMAINING)
+        raw = remaining_raw(rep)
         state = str(rep.get(STATE) or "").lower()
         total_s = remaining_seconds(raw)
         with self._lock:
@@ -150,7 +168,7 @@ def finish_at(rep: dict, now: datetime | None = None) -> datetime | None:
     if isinstance(anchor, dict) and isinstance(anchor.get("finish"), datetime):
         finish, seconds = anchor["finish"], bool(anchor.get("seconds"))
     else:
-        total_s = remaining_seconds(rep.get(REMAINING))
+        total_s = remaining_seconds(remaining_raw(rep))
         if not total_s:
             return None
         finish = (now or datetime.now(UTC)) + timedelta(seconds=total_s)
