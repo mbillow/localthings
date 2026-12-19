@@ -88,8 +88,8 @@ class _FakeConnection:
             def __init__(self):
                 self.status = status
 
-            def read(self):
-                return raw
+            def read(self, amt=None):
+                return raw if amt is None else raw[:amt]
 
         return _Response()
 

@@ -8,8 +8,8 @@ from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
 from ...catalog import translated_states
+from ...finish import remaining_raw, running_finish
 from ...finish import remaining_seconds as _remaining_seconds
-from ...finish import running_finish
 from ..capability import Capability
 from ..entities import BinarySensorDesc, ButtonDesc, NumberDesc, SensorDesc, TimeDesc
 
@@ -180,8 +180,9 @@ def _finish_time(rep):
 
 
 def _completion_minutes(rep):
-    """Parse remaining time into minutes directly from device payload."""
-    raw = rep.get("x.com.samsung.da.remainingTime") or rep.get("remainingTime")
+    """Parse remaining time into minutes directly from device payload.
+    During a laundry delay that is the time to the delayed finish (#1128)."""
+    raw = remaining_raw(rep) or rep.get("remainingTime")
     total_s = _remaining_seconds(raw)
     if total_s is None:
         return None
@@ -264,6 +265,7 @@ OPERATIONAL_STATE = Capability(
         ),
         SensorDesc(
             key="progress_percentage",
+            icon="mdi:progress-clock",
             unit="%",
             state_class="measurement",
             rep_fn=lambda rep: (

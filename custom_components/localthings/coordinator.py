@@ -1526,9 +1526,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._announce_task is not None and not self._announce_task.done():
             return
         self._log.debug("device announced itself; looking now")
+        self.av.coming_on.expect_on()
         self.cancel_connect()
         self._announce_task = self.hass.async_create_background_task(
-            self._async_look_now(), name="localthings_announced"
+            self.av.coming_on.async_announced_look(), name="localthings_announced"
         )
 
     async def _async_look_now(self) -> None:
@@ -1660,9 +1661,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # (issue #435).
         sess = create_transport(
             {**self._entry.data, CONF_PORT: port},
-            on_notification=self._observe.on_notification,
+            on_observe_delivery=self._observe.on_delivery,
             local_port=local_port,
             href_backoff=self._href_backoff,
+            handshake_timeout=self.av.coming_on.handshake_timeout(),
         )
         self._connecting = sess
         try:
@@ -2089,9 +2091,14 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
         else:
             # A board back from off (failed cycles) is read in full at once:
-            # its settings may have changed while it was dark.
+            # its settings may have changed while it was dark. A board with an
+            # awake href (the TV) shows on from that read first, and the full
+            # read is the next cycle's.
+            back = bool(self._failed_cycles)
             self._flat_poll = (
-                0 if self._failed_cycles else (self._flat_poll + 1) % self._FLAT_FULL_EVERY_N_POLLS
+                0
+                if back or self.av.coming_on.full_read_due
+                else (self._flat_poll + 1) % self._FLAT_FULL_EVERY_N_POLLS
             )
             results = {}
             if awake is not None:
@@ -2106,6 +2113,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     with contextlib.suppress(Exception):
                         self._observe.apply(awake, results[awake], source="poll")
                     raise BoardInStandby(f"{awake} reads off")
+                if back:
+                    self.av.coming_on.defer_full_read()
+                    return results
             if self._flat_poll != 0:
                 # One liveness GET. No answer fails the cycle, so a device
                 # switched off by its own remote reads as unreachable on the
@@ -2128,6 +2138,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
             if hrefs and results and self._read_per_href_lock:
                 # The awake read answered: the rest follows per href.
+                self.av.coming_on.full_read_done()
                 return _Polled(results, hrefs)
             if hrefs:
                 if results:
@@ -2147,6 +2158,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     self._mfl_retry_hrefs = self._mfl_still_to_retry(sess, results)
             elif not results:
                 return {}
+            self.av.coming_on.full_read_done()
         if not results:
             raise DeviceSilent("flat poll: no resource answered")
         return results
@@ -2368,9 +2380,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         In observe-primary mode this is a no-op for hrefs the device is
         actually pushing, unless `force` is set (sweep disagreed with the
-        cache -- see log_sweep_discrepancies). Hrefs that were subscribed
-        but stayed silent through the grace period (issue #92) stay on
-        the hot/warm cadence via `fallback_hrefs`.
+        cache -- see log_sweep_discrepancies). Hrefs that push isn't known
+        to cover (issue #92) stay on the hot/warm cadence via
+        `fallback_hrefs`.
         """
         if self._observe.mode == MODE_OBSERVE and not force:
             silent = self._observe.fallback_hrefs
@@ -2384,8 +2396,15 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if not hot and not warm:
             return
         step = self._SUBPOLL_STEP_S
+        started = time.monotonic()
         for i in range(1, 10):  # slots 1..9  (T+3 s … T+27 s)
-            await asyncio.sleep(step)
+            # Sleeping a whole step after each pass read a range's door every
+            # 4 to 6 s, since its passes take 1 to 3 s. A pass a whole slot
+            # late (a multi-split's ~14 s) still rests a step, or its reads
+            # would run back to back; so does a flat board, whose pass can
+            # hold the lock a volume step waits on.
+            late = time.monotonic() - (started + i * step)
+            await asyncio.sleep(step if self._flat or late >= step else max(0.0, -late))
             hrefs = list(hot) + (list(warm) if i % 2 == 0 else [])
             if not hrefs:
                 continue
@@ -3905,6 +3924,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._log.info("device answered again after %d failed cycles", self._failed_cycles)
             self._failed_cycles = 0
             self.update_interval = timedelta(seconds=SUMMARY_INTERVAL_S)
+        self.av.coming_on.pace_polls()
 
     def _device_unreachable(self, what: str, e: Exception) -> dict[str, Any]:
         """End a cycle that got no data, either degraded or as a failure.

@@ -1,6 +1,21 @@
 {
   "entity": {
     "binary_sensor": {
+      "compressor": {
+        "name": "Kompresor radi"
+      },
+      "water_pump": {
+        "name": "Pumpa za vodu radi"
+      },
+      "backup_heater": {
+        "name": "Rezervni grejač radi"
+      },
+      "dhw_flow": {
+        "name": "Protok sanitarne tople vode"
+      },
+      "zone1_flow": {
+        "name": "Protok vode u zoni 1"
+      },
       "auto_clean_running": {
         "name": "Automatsko čišćenje u toku"
       },
@@ -131,7 +146,7 @@
         "name": "Pretpranje izabrano"
       },
       "delay_wash_set": {
-        "name": "Odložen start podešen"
+        "name": "Odložen završetak podešen"
       },
       "stick_ble_connected": {
         "name": "BLE modul povezan"
@@ -1635,6 +1650,24 @@
       }
     },
     "sensor": {
+      "flow_temperature": {
+        "name": "Temperatura izlazne vode"
+      },
+      "return_temperature": {
+        "name": "Temperatura ulazne vode"
+      },
+      "flow_rate": {
+        "name": "Protok vode"
+      },
+      "water_pressure": {
+        "name": "Pritisak vode"
+      },
+      "outdoor_operating_mode": {
+        "name": "Režim rada spoljne jedinice",
+        "state": {
+          "heating": "Grejanje"
+        }
+      },
       "welcome_lighting_sense_level": {
         "name": "Nivo osetljivosti svetla dobrodošlice",
         "state": {
@@ -2995,14 +3028,14 @@
       },
       "legacy_token": {
         "title": "Token uređaja",
-        "description": "Ovaj uređaj ({host}) koristi Samsungov stariji lokalni API, koji zahteva token uređaja kao i sertifikat.\n\nOstavite ovo prazno i potvrdite da bi uređaj izdao token: od uređaja će se tražiti token i on će ga poslati nazad u Home Assistant na port 8889. Najpre uključite daljinsko upravljanje (Smart Control) na uređaju sa zatvorenim vratima, inače će se prekinuti Wi-Fi veza u roku od nekoliko minuta i uređaj nikada neće odgovoriti. Ovo traje do minut i po.\n\nAko uređaj ne može da pristupi Home Assistant-u na portu 8889, pribavite token na drugi način i umesto toga ga nalepite ovde.",
+        "description": "Ovaj uređaj ({host}) koristi Samsungov stariji lokalni API, koji zahteva token uređaja kao i sertifikat.\n\nOstavite ovo prazno i potvrdite da biste zatražili token. Dok Home Assistant čeka, uključite Remote Control, Smart Control ili Smart Connect prema uputstvu za vaš model. Ovo traje do minut i po.\n\nProverite da li uređaj može da pristupi Home Assistant-u na portu 8889. Ako ne može, pribavite token na drugi način i umesto toga ga nalepite ovde.",
         "data": {
           "device_token": "Token uređaja (ostavite prazno da biste zatražili novi)"
         }
       },
       "reauth_confirm": {
         "title": "Token uređaja je odbijen",
-        "description": "{host} više ne prihvata svoj token uređaja. Ostavite ovo prazno i potvrdite da bi uređaj izdao novi (daljinsko upravljanje uključeno, vrata zatvorena i port 8889 dostupan na Home Assistant-u), ili nalepite token koji ste pribavili na drugi način.",
+        "description": "{host} više ne prihvata svoj token uređaja. Ostavite ovo prazno i potvrdite da biste zatražili novi. Dok Home Assistant čeka, uključite Remote Control, Smart Control ili Smart Connect prema uputstvu za vaš model. Proverite da li uređaj može da pristupi Home Assistant-u na portu 8889. Ako ne može, pribavite token na drugi način i umesto toga ga nalepite ovde.",
         "data": {
           "device_token": "Token uređaja (ostavite prazno da biste zatražili novi)"
         }
@@ -3039,7 +3072,7 @@
       "invalid_ca": "CA sertifikat ili privatni ključ se ne mogu učitati. Proverite da li je PEM sadržaj ispravan i da li ključ odgovara sertifikatu.",
       "unknown": "Neočekivana greška. Pogledajte dnevnike (logs) Home Assistant-a za više detalja.",
       "wrong_device": "Samsung uređaj je odgovorio na toj adresi, ali to nije ovaj — prijavio je drugačiji identitet. Proverite da li adresa pripada ovom uređaju. Da biste dodali onaj drugi, umesto toga koristite \"Dodaj uređaj\".",
-      "token_not_received": "Token uređaja nije stigao. Proverite da li je na uređaju uključeno daljinsko upravljanje (Remote Control) sa zatvorenim vratima, i da li uređaj može da pristupi Home Assistant-u na portu 8889 - ili nalepite token koji ste pribavili na drugi način.",
+      "token_not_received": "Token uređaja nije stigao. Ostavite polje prazno da pokušate ponovo. Dok Home Assistant čeka, uključite Remote Control, Smart Control ili Smart Connect prema uputstvu za vaš model. Proverite da li uređaj može da pristupi Home Assistant-u na portu 8889. Ako ne može, pribavite token na drugi način i umesto toga ga nalepite ovde.",
       "invalid_token": "Uređaj je odbio taj token uređaja. Ostavite polje prazno da biste zatražili novi.",
       "callback_port_in_use": "Port 8889 je već u upotrebi na Home Assistant-u, obično zbog zahteva za tokenom koji još uvek čeka. Pokušajte ponovo za minut i po.",
       "callback_cert_rejected": "Uređaj je uzvratio poziv na portu 8889, ali je odbio samopotpisani sertifikat Home Assistant-a. Nalepite AC14K_M CA sertifikat i ključ kako bi LocalThings mogao da potpiše onaj koji uređaj prihvata; zahtev za tokenom će se tada ponovo pokrenuti.",
@@ -3056,7 +3089,7 @@
       "reauth_unsupported": "Ovaj uređaj nema kredencijal koji se ovde može obnoviti. Ako je prestao da odgovara, uklonite ga i ponovo ga dodajte."
     },
     "progress": {
-      "legacy_token": "Čeka se da {host} pošalje token uređaja u Home Assistant na port 8889. Ovo traje do minut i po."
+      "legacy_token": "Čeka se da {host} pošalje token uređaja u Home Assistant na port 8889. Dok Home Assistant čeka, uključite Remote Control, Smart Control ili Smart Connect prema uputstvu za vaš model. Ovo traje do minut i po."
     }
   },
   "options": {

@@ -1,6 +1,21 @@
 {
   "entity": {
     "binary_sensor": {
+      "compressor": {
+        "name": "Compressor em funcionamento"
+      },
+      "water_pump": {
+        "name": "Bomba de água em funcionamento"
+      },
+      "backup_heater": {
+        "name": "Aquecedor auxiliar em funcionamento"
+      },
+      "dhw_flow": {
+        "name": "Fluxo de água quente sanitária"
+      },
+      "zone1_flow": {
+        "name": "Fluxo de água da zona 1"
+      },
       "auto_clean_running": {
         "name": "Autolimpeza em andamento"
       },
@@ -131,7 +146,7 @@
         "name": "Pré-lavagem selecionada"
       },
       "delay_wash_set": {
-        "name": "Início adiado configurado"
+        "name": "Término adiado configurado"
       },
       "stick_ble_connected": {
         "name": "Aspirador vertical conectado por BLE"
@@ -1635,6 +1650,24 @@
       }
     },
     "sensor": {
+      "flow_temperature": {
+        "name": "Temperatura de saída da água"
+      },
+      "return_temperature": {
+        "name": "Temperatura de entrada da água"
+      },
+      "flow_rate": {
+        "name": "Vazão de água"
+      },
+      "water_pressure": {
+        "name": "Pressão da água"
+      },
+      "outdoor_operating_mode": {
+        "name": "Modo de operação da unidade externa",
+        "state": {
+          "heating": "Aquecimento"
+        }
+      },
       "welcome_lighting_sense_level": {
         "name": "Sensibilidade da iluminação de boas-vindas",
         "state": {
@@ -2995,14 +3028,14 @@
       },
       "legacy_token": {
         "title": "Token do dispositivo",
-        "description": "Este aparelho ({host}) usa a API local antiga da Samsung, que exige um token de dispositivo além do certificado.\n\nDeixe o campo vazio e envie para solicitar um token ao aparelho: ele receberá a solicitação e enviará o token ao Home Assistant pela porta 8889. Primeiro, ative o controle remoto (Smart Control) no aparelho com a porta fechada; caso contrário, ele se desconecta do Wi-Fi em poucos minutos e não responde. Isso leva até um minuto e meio.\n\nSe o aparelho não conseguir acessar o Home Assistant pela porta 8889, obtenha um token de outra forma e cole-o aqui.",
+        "description": "Este aparelho ({host}) usa a API local antiga da Samsung, que exige um token de dispositivo além do certificado.\n\nDeixe o campo vazio e envie para solicitar um token. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Isso leva até um minuto e meio.\n\nCertifique-se de que o aparelho consegue acessar o Home Assistant pela porta 8889. Se não conseguir, obtenha um token de outra forma e cole-o aqui.",
         "data": {
           "device_token": "Token do dispositivo (deixe vazio para solicitar um)"
         }
       },
       "reauth_confirm": {
         "title": "Token do dispositivo rejeitado",
-        "description": "{host} não aceita mais seu token de dispositivo. Deixe o campo vazio e envie para solicitar um novo token ao aparelho (controle remoto ativado, porta fechada e porta 8889 acessível no Home Assistant), ou cole um token obtido de outra forma.",
+        "description": "{host} não aceita mais seu token de dispositivo. Deixe o campo vazio e envie para solicitar um novo. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Certifique-se de que o aparelho consegue acessar o Home Assistant pela porta 8889. Se não conseguir, obtenha um token de outra forma e cole-o aqui.",
         "data": {
           "device_token": "Token do dispositivo (deixe vazio para solicitar um)"
         }
@@ -3039,7 +3072,7 @@
       "invalid_ca": "Não foi possível carregar o certificado ou a chave privada da autoridade certificadora. Verifique se o conteúdo PEM está correto e se a chave corresponde ao certificado.",
       "unknown": "Erro inesperado. Consulte os logs do Home Assistant para obter detalhes.",
       "wrong_device": "Um aparelho Samsung respondeu nesse endereço, mas não é este — ele informou uma identidade diferente. Verifique se o endereço pertence a este aparelho. Para adicionar o outro, use Adicionar dispositivo.",
-      "token_not_received": "Nenhum token de dispositivo foi recebido. Verifique se o controle remoto está ativado no aparelho com a porta fechada e se ele consegue acessar o Home Assistant pela porta 8889 — ou cole um token obtido de outra forma.",
+      "token_not_received": "Nenhum token de dispositivo foi recebido. Deixe o campo vazio para tentar novamente. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Certifique-se de que o aparelho consegue acessar o Home Assistant pela porta 8889. Se não conseguir, obtenha um token de outra forma e cole-o aqui.",
       "invalid_token": "O aparelho rejeitou esse token de dispositivo. Deixe o campo vazio para solicitar um novo.",
       "callback_port_in_use": "A porta 8889 já está em uso no Home Assistant, geralmente por uma solicitação de token ainda aguardando resposta. Tente novamente em um minuto e meio.",
       "callback_cert_rejected": "O aparelho retornou a conexão pela porta 8889, mas recusou o certificado autoassinado do Home Assistant. Cole o certificado e a chave da autoridade certificadora AC14K_M para que o LocalThings assine um certificado aceito pelo aparelho; a solicitação de token será executada novamente.",
@@ -3056,7 +3089,7 @@
       "reauth_unsupported": "Este aparelho não tem uma credencial para renovar aqui. Se ele parou de responder, remova-o e adicione-o novamente."
     },
     "progress": {
-      "legacy_token": "Aguardando {host} enviar um token de dispositivo ao Home Assistant pela porta 8889. Isso leva até um minuto e meio."
+      "legacy_token": "Aguardando {host} enviar um token de dispositivo ao Home Assistant pela porta 8889. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Isso leva até um minuto e meio."
     }
   },
   "options": {

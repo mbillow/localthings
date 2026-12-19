@@ -1,6 +1,21 @@
 {
   "entity": {
     "binary_sensor": {
+      "compressor": {
+        "name": "Verdichter läuft"
+      },
+      "water_pump": {
+        "name": "Wasserpumpe läuft"
+      },
+      "backup_heater": {
+        "name": "Zusatzheizung läuft"
+      },
+      "dhw_flow": {
+        "name": "Warmwasser-Durchfluss"
+      },
+      "zone1_flow": {
+        "name": "Durchfluss Zone 1"
+      },
       "auto_clean_running": {
         "name": "Automatische Reinigung läuft"
       },
@@ -125,7 +140,7 @@
         "name": "Vorwäsche gewählt"
       },
       "delay_wash_set": {
-        "name": "Startverzögerung eingestellt"
+        "name": "Endzeitvorwahl eingestellt"
       },
       "pouring": {
         "name": "Ausgabe läuft"
@@ -1635,6 +1650,24 @@
       }
     },
     "sensor": {
+      "flow_temperature": {
+        "name": "Wasseraustrittstemperatur"
+      },
+      "return_temperature": {
+        "name": "Wassereintrittstemperatur"
+      },
+      "flow_rate": {
+        "name": "Volumenstrom"
+      },
+      "water_pressure": {
+        "name": "Wasserdruck"
+      },
+      "outdoor_operating_mode": {
+        "name": "Betriebsmodus der Außeneinheit",
+        "state": {
+          "heating": "Heizen"
+        }
+      },
       "welcome_lighting_sense_level": {
         "name": "Erfassungsstufe der Begrüßungsbeleuchtung",
         "state": {
@@ -2995,14 +3028,14 @@
       },
       "legacy_token": {
         "title": "Gerätetoken",
-        "description": "Dieses Gerät ({host}) nutzt Samsungs ältere lokale API, die neben dem Zertifikat auch einen Gerätetoken benötigt.\n\nLassen Sie das Feld leer und senden Sie ab, damit das Gerät selbst einen ausstellt: Es wird danach gefragt und schickt ihn an Home Assistant auf Port 8889 zurück. Schalten Sie zuvor am Gerät die Fernsteuerung (Smart Control) bei geschlossener Tür ein, sonst verlässt es binnen Minuten das WLAN und antwortet nicht mehr. Das dauert bis zu anderthalb Minuten.\n\nErreicht das Gerät Home Assistant auf Port 8889 nicht, besorgen Sie den Token anders und fügen Sie ihn hier ein.",
+        "description": "Dieses Gerät ({host}) nutzt Samsungs ältere lokale API, die neben dem Zertifikat auch ein Gerätetoken benötigt.\n\nLassen Sie das Feld leer und senden Sie ab, um ein Token anzufordern. Schalten Sie, während Home Assistant wartet, je nach Modell Remote Control, Smart Control oder Smart Connect ein. Folgen Sie dazu der Anleitung Ihres Geräts. Das dauert bis zu anderthalb Minuten.\n\nStellen Sie sicher, dass das Gerät Home Assistant auf Port 8889 erreichen kann. Falls nicht, besorgen Sie das Token auf anderem Weg und fügen Sie es hier ein.",
         "data": {
           "device_token": "Gerätetoken (leer lassen, um einen anzufordern)"
         }
       },
       "reauth_confirm": {
         "title": "Gerätetoken abgelehnt",
-        "description": "{host} akzeptiert sein Gerätetoken nicht mehr. Lassen Sie das Feld leer und senden Sie ab, damit das Gerät ein neues ausstellt (Fernsteuerung an, Tür geschlossen, Port 8889 auf Home Assistant erreichbar), oder fügen Sie ein anderweitig beschafftes Token ein.",
+        "description": "{host} akzeptiert sein Gerätetoken nicht mehr. Lassen Sie das Feld leer und senden Sie ab, um ein neues anzufordern. Schalten Sie, während Home Assistant wartet, je nach Modell Remote Control, Smart Control oder Smart Connect ein. Folgen Sie dazu der Anleitung Ihres Geräts. Stellen Sie sicher, dass das Gerät Home Assistant auf Port 8889 erreichen kann. Falls nicht, besorgen Sie das Token auf anderem Weg und fügen Sie es hier ein.",
         "data": {
           "device_token": "Gerätetoken (leer lassen, um eines anzufordern)"
         }
@@ -3039,7 +3072,7 @@
       "invalid_ca": "Das CA-Zertifikat oder der Privatschlüssel konnte nicht geladen werden. Prüfen Sie, ob der PEM-Inhalt korrekt ist und der Schlüssel zum Zertifikat passt.",
       "unknown": "Unerwarteter Fehler. Weitere Informationen in den Logs.",
       "wrong_device": "Unter dieser Adresse hat ein Samsung-Gerät geantwortet, aber nicht dieses — es hat eine andere Identität gemeldet. Prüfen Sie, ob die Adresse zu diesem Gerät gehört. Um das andere hinzuzufügen, verwenden Sie „Gerät hinzufügen“.",
-      "token_not_received": "Es ist kein Gerätetoken eingetroffen. Prüfen Sie, ob am Gerät die Fernsteuerung bei geschlossener Tür eingeschaltet ist und ob es Home Assistant auf Port 8889 erreicht – oder fügen Sie einen anders besorgten Token ein.",
+      "token_not_received": "Es ist kein Gerätetoken eingetroffen. Lassen Sie das Feld leer. Schalten Sie, während Home Assistant wartet, je nach Modell Remote Control, Smart Control oder Smart Connect ein. Folgen Sie dazu der Anleitung Ihres Geräts. Stellen Sie sicher, dass das Gerät Home Assistant auf Port 8889 erreichen kann. Falls nicht, besorgen Sie das Token auf anderem Weg und fügen Sie es hier ein.",
       "invalid_token": "Das Gerät hat dieses Gerätetoken abgelehnt. Lassen Sie das Feld leer, um ein neues anzufordern.",
       "callback_port_in_use": "Port 8889 ist auf Home Assistant bereits belegt, meist durch eine noch wartende Token-Anfrage. Versuchen Sie es in anderthalb Minuten erneut.",
       "callback_cert_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber das selbstsignierte Zertifikat von Home Assistant abgelehnt. Fügen Sie das AC14K_M-CA-Zertifikat und den Schlüssel ein, damit LocalThings ein akzeptiertes Zertifikat signieren kann; die Token-Anfrage wird dann erneut ausgeführt.",
@@ -3056,7 +3089,7 @@
       "reauth_unsupported": "Für dieses Gerät gibt es hier keine Zugangsdaten zu erneuern. Wenn es nicht mehr antwortet, entfernen Sie es und fügen Sie es erneut hinzu."
     },
     "progress": {
-      "legacy_token": "Warte darauf, dass {host} ein Gerätetoken an Home Assistant auf Port 8889 sendet. Das dauert bis zu anderthalb Minuten."
+      "legacy_token": "Warte darauf, dass {host} ein Gerätetoken an Home Assistant auf Port 8889 sendet. Schalten Sie, während Home Assistant wartet, je nach Modell Remote Control, Smart Control oder Smart Connect ein. Folgen Sie dazu der Anleitung Ihres Geräts. Das dauert bis zu anderthalb Minuten."
     }
   },
   "options": {

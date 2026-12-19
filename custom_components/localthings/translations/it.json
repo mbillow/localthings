@@ -1,6 +1,21 @@
 {
   "entity": {
     "binary_sensor": {
+      "compressor": {
+        "name": "Compressore in funzione"
+      },
+      "water_pump": {
+        "name": "Pompa dell'acqua in funzione"
+      },
+      "backup_heater": {
+        "name": "Riscaldatore ausiliario in funzione"
+      },
+      "dhw_flow": {
+        "name": "Flusso di acqua calda sanitaria"
+      },
+      "zone1_flow": {
+        "name": "Flusso d'acqua zona 1"
+      },
       "auto_clean_running": {
         "name": "Pulizia automatica in corso"
       },
@@ -131,7 +146,7 @@
         "name": "Prelavaggio selezionato"
       },
       "delay_wash_set": {
-        "name": "Partenza ritardata impostata"
+        "name": "Fine differita impostata"
       },
       "stick_ble_connected": {
         "name": "Scopa elettrica connessa via BLE"
@@ -1635,6 +1650,24 @@
       }
     },
     "sensor": {
+      "flow_temperature": {
+        "name": "Temperatura di uscita dell'acqua"
+      },
+      "return_temperature": {
+        "name": "Temperatura di ingresso dell'acqua"
+      },
+      "flow_rate": {
+        "name": "Portata dell'acqua"
+      },
+      "water_pressure": {
+        "name": "Pressione dell'acqua"
+      },
+      "outdoor_operating_mode": {
+        "name": "Modalità di funzionamento dell'unità esterna",
+        "state": {
+          "heating": "Riscaldamento"
+        }
+      },
       "welcome_lighting_sense_level": {
         "name": "Livello di rilevamento dell'illuminazione di benvenuto",
         "state": {
@@ -2995,14 +3028,14 @@
       },
       "legacy_token": {
         "title": "Token del dispositivo",
-        "description": "Questo elettrodomestico ({host}) usa la vecchia API locale di Samsung, che oltre al certificato richiede un token del dispositivo.\n\nLascia il campo vuoto e invia per farlo emettere all'elettrodomestico stesso: gli verrà chiesto un token e lo rispedirà a Home Assistant sulla porta 8889. Attiva prima il controllo remoto (Smart Control) sull'elettrodomestico, con lo sportello chiuso, altrimenti si scollega dal Wi-Fi in pochi minuti e non risponde più. Può richiedere fino a un minuto e mezzo.\n\nSe l'elettrodomestico non raggiunge Home Assistant sulla porta 8889, procurati un token in altro modo e incollalo qui.",
+        "description": "Questo elettrodomestico ({host}) usa la vecchia API locale di Samsung, che oltre al certificato richiede un token del dispositivo.\n\nLascia il campo vuoto e invia per richiedere un token. Mentre Home Assistant attende, attiva Remote Control, Smart Control o Smart Connect in base al modello, seguendo le istruzioni del manuale. Richiede fino a un minuto e mezzo.\n\nAssicurati che l'elettrodomestico riesca a raggiungere Home Assistant sulla porta 8889. In caso contrario, procurati un token in altro modo e incollalo qui.",
         "data": {
           "device_token": "Token del dispositivo (vuoto per richiederlo)"
         }
       },
       "reauth_confirm": {
         "title": "Token del dispositivo rifiutato",
-        "description": "{host} non accetta più il suo token del dispositivo. Lascia vuoto il campo e invia per far emettere un nuovo token all'apparecchio (controllo remoto attivo, sportello chiuso e porta 8889 raggiungibile su Home Assistant), oppure incolla un token ottenuto in altro modo.",
+        "description": "{host} non accetta più il suo token del dispositivo. Lascia vuoto il campo e invia per richiederne uno nuovo. Mentre Home Assistant attende, attiva Remote Control, Smart Control o Smart Connect in base al modello, seguendo le istruzioni del manuale. Assicurati che l'elettrodomestico riesca a raggiungere Home Assistant sulla porta 8889. In caso contrario, procurati un token in altro modo e incollalo qui.",
         "data": {
           "device_token": "Token del dispositivo (lascia vuoto per richiederne uno)"
         }
@@ -3039,7 +3072,7 @@
       "invalid_ca": "Impossibile caricare il certificato CA o la chiave privata. Verificare che il contenuto del file PEM sia corretto e che la chiave corrisponda al certificato.",
       "unknown": "Errore imprevisto. Controlla i registri di Home Assistant per i dettagli.",
       "wrong_device": "A quell'indirizzo ha risposto un elettrodomestico Samsung, ma non è questo: ha dichiarato un'identità diversa. Verifica che l'indirizzo appartenga a questo dispositivo. Per aggiungere l'altro, usa Aggiungi dispositivo.",
-      "token_not_received": "Non è arrivato alcun token del dispositivo. Verifica che il controllo remoto sia attivo sull'elettrodomestico con lo sportello chiuso e che riesca a raggiungere Home Assistant sulla porta 8889, oppure incolla un token ottenuto in altro modo.",
+      "token_not_received": "Non è arrivato alcun token del dispositivo. Lascia il campo vuoto per riprovare. Mentre Home Assistant attende, attiva Remote Control, Smart Control o Smart Connect in base al modello, seguendo le istruzioni del manuale. Assicurati che l'elettrodomestico riesca a raggiungere Home Assistant sulla porta 8889. In caso contrario, procurati un token in altro modo e incollalo qui.",
       "invalid_token": "L'apparecchio ha rifiutato quel token. Lascia vuoto il campo per richiederne uno nuovo.",
       "callback_port_in_use": "La porta 8889 è già in uso su Home Assistant, di solito da una richiesta di token ancora in attesa. Riprova tra un minuto e mezzo.",
       "callback_cert_rejected": "L'elettrodomestico ha risposto sulla porta 8889 ma ha rifiutato il certificato autofirmato di Home Assistant. Incolla il certificato e la chiave della CA AC14K_M perché LocalThings ne firmi uno accettato; poi la richiesta del token verrà ripetuta.",
@@ -3056,7 +3089,7 @@
       "reauth_unsupported": "Questo apparecchio non ha credenziali da rinnovare qui. Se ha smesso di rispondere, rimuovilo e aggiungilo di nuovo."
     },
     "progress": {
-      "legacy_token": "In attesa che {host} invii un token del dispositivo a Home Assistant sulla porta 8889. Richiede fino a un minuto e mezzo."
+      "legacy_token": "In attesa che {host} invii un token del dispositivo a Home Assistant sulla porta 8889. Mentre Home Assistant attende, attiva Remote Control, Smart Control o Smart Connect in base al modello, seguendo le istruzioni del manuale. Richiede fino a un minuto e mezzo."
     }
   },
   "options": {

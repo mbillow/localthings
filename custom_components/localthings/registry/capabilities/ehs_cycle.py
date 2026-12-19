@@ -34,6 +34,7 @@ from datetime import UTC, datetime, timedelta
 from ..capability import Capability
 from ..entities import SensorDesc
 from .common import normalize_temp_unit, parse_iso_utc
+from .ehs import has_overview
 
 _INDOOR_LENGTHS = (31, 36)
 _MAX_FLOW_LPM = 100
@@ -141,10 +142,19 @@ EHS_CYCLE = Capability(
     href="/ehscycle/vs/0",
     poll_tier="warm",
     entities=(
-        _temperature("cycle_flow_temperature", _indoor(_temp(3))),
-        _temperature("cycle_return_temperature", _indoor(_temp(2))),
+        _temperature(
+            "cycle_flow_temperature",
+            _indoor(_temp(3)),
+            exists_fn=lambda rep, resources: not has_overview(resources, "compwaterouttemp"),
+        ),
+        _temperature(
+            "cycle_return_temperature",
+            _indoor(_temp(2)),
+            exists_fn=lambda rep, resources: not has_overview(resources, "compwaterintemp"),
+        ),
         SensorDesc(
             key="cycle_flow_rate",
+            exists_fn=lambda rep, resources: not has_overview(resources, "lpm"),
             rep_fn=_indoor(_flow_rate),
             unit="L/min",
             device_class="volume_flow_rate",
@@ -169,7 +179,10 @@ EHS_CYCLE = Capability(
             "cycle_outdoor_temperature",
             _outdoor(_temp(8)),
             translation_key="outdoor_temperature",
-            exists_fn=lambda rep, resources: "/temperatures/outside/vs/0" not in resources,
+            exists_fn=lambda rep, resources: (
+                "/temperatures/outside/vs/0" not in resources
+                and not has_overview(resources, "outsidetemp")
+            ),
         ),
         SensorDesc(
             key="compressor_target_frequency",
