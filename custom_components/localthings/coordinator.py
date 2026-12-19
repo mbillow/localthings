@@ -4503,6 +4503,22 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             body = result[1]
             return body
 
+        validation_hrefs = getattr(desc, "validation_hrefs", ())
+
+        def _preflight(session: Transport) -> None:
+            # A cook may have started since the last poll. Check live state
+            # under the write lock on every attempt, including reconnects.
+            fresh = {}
+            for canonical in validation_hrefs:
+                actual = bound_entity.subdevice.to_actual(canonical)
+                code, data = session.read(_href_to_path_segs(actual), timeout=self._POST_TIMEOUT_S)
+                if _coap_accepted(code) and isinstance(data, dict):
+                    fresh[canonical] = data
+            if validate_fn is not None:
+                error = validate_fn(payload, fresh.get(bound_entity.capability.href, {}), fresh)
+                if error:
+                    raise ServiceValidationError(translation_domain=DOMAIN, translation_key=error)
+
         try:
             sent = await self._async_put(
                 path_segs,
@@ -4513,6 +4529,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 prepare_body=_prepare_body if prepare_payload is not None else None,
                 confirm_on_refusal=desc.confirm_on_refusal and not write_only,
                 control_response=desc.control_response,
+                preflight=_preflight if validation_hrefs else None,
             )
             if not sent:
                 if cache_before_send:
@@ -4583,6 +4600,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         prepare_body: Callable[[], dict | None] | None = None,
         confirm_on_refusal: bool = False,
         control_response: bool = False,
+        preflight: Callable[[Transport], None] | None = None,
     ) -> bool:
         """PUT `body`, reconnecting and retrying once on a dead session.
         Raises HomeAssistantError if the retry fails too.
@@ -4604,6 +4622,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             sess = self._session
             if sess is None:
                 raise RuntimeError("no session")
+            if preflight is not None:
+                try:
+                    preflight(sess)
+                except ServiceValidationError as err:
+                    raise _PrepareFailed(err) from err
             sent = True
             code, response = sess.write(path_segs, body, timeout=self._POST_TIMEOUT_S)
             self._log.info("PUT %s → code %#04x", write_href, code)

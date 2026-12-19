@@ -171,6 +171,7 @@ class BinarySensorDesc(SamsungEntityDescription):
 @dataclass(frozen=True, kw_only=True)
 class SelectDesc(SamsungEntityDescription):
     affects_playback: bool = False
+    validation_hrefs: tuple[str, ...] = ()
     options: Any = ()  # tuple[str,...] | Callable[[dict[str, dict]], list[str]]
     # callable form receives the coordinator's full href->rep resource
     # snapshot (not just this entity's own href) and returns raw device

@@ -33,11 +33,96 @@ from ..entities import BinarySensorDesc, ButtonDesc, SelectDesc, SensorDesc, Swi
 from .common import normalize_temp_unit, option_value
 from .microwave import MICROWAVE_SETTINGS, MICROWAVE_STATUS
 from .oven import _IDLE_FLOOR as OVEN_IDLE_FLOOR
+from .oven import OVEN_SETPOINT
 from .oven import _setpoint as oven_setpoint_value
 
 # Observed as high as 4; user-reported hardware with 5 burners exists.
 # Kept a little above both since exists_fn gates unused slots out.
 MAX_BURNERS = 6
+
+
+_UNITS = ("Celsius", "Fahrenheit")
+_ITEMS = "x.com.samsung.da.items"
+_UNIT = "x.com.samsung.da.unit"
+_ID = "x.com.samsung.da.id"
+
+
+def _unit_item(rep):
+    items = rep.get(_ITEMS)
+    if not isinstance(items, list) or len(items) != 1:
+        return {}
+    item = items[0]
+    return item if isinstance(item, dict) and item.get(_ID) == "0" else {}
+
+
+def _supports_unit(rep, resources):
+    # NE6717A-/AA0 accepted both directions. Other ranges report the same
+    # field without necessarily accepting a change to it.
+    mode = resources.get("/mode/vs/0") or {}
+    options = mode.get("x.com.samsung.da.options")
+    return (
+        isinstance(options, list)
+        and "DeviceType_NE6717A-/AA0" in options
+        and _unit_item(rep).get(_UNIT) in _UNITS
+    )
+
+
+def _validate_unit(value, rep, resources):
+    mode = resources.get("/mode/vs/0") or {}
+    oven = resources.get("/oven/vs/0") or {}
+    operation = resources.get("/operational/state/vs/0") or {}
+    top = resources.get("/cooktopmonitoring/vs/0") or {}
+    remote = resources.get("/remotectrl/vs/0") or {}
+    if (
+        value in _UNITS
+        and _supports_unit(rep, resources)
+        and remote.get("x.com.samsung.da.remoteControlEnabled") == "true"
+        and _unit_item(rep).get("x.com.samsung.da.desired") == "0"
+        and mode.get("x.com.samsung.da.modes") == ["NoOperation"]
+        and oven.get("x.com.samsung.da.state") == "Ready"
+        and operation.get("x.com.samsung.da.state") == "Ready"
+        and operation.get("x.com.samsung.da.remainingTime") == "00:00:00"
+        and top.get("x.com.samsung.da.cooktopRunningState") == "Ready"
+        and top.get("x.com.samsung.da.warmingCenterState") == "Off"
+        and _burner_mask(top) == 0
+    ):
+        return None
+    return "range_unit_unavailable"
+
+
+def _write_unit(value, rep, href=None):
+    if value not in _UNITS or _unit_item(rep).get(_UNIT) not in _UNITS:
+        return None
+    return ["temperatures", "vs", "0"], {_ITEMS: [{_ID: "0", _UNIT: value}]}
+
+
+RANGE_SETPOINT = replace(
+    OVEN_SETPOINT,
+    entities=(
+        *OVEN_SETPOINT.entities,
+        SelectDesc(
+            key="range_temperature_unit",
+            entity_category="config",
+            icon="mdi:thermometer",
+            options=_UNITS,
+            rep_fn=lambda rep: _unit_item(rep).get(_UNIT),
+            exists_fn=_supports_unit,
+            validate_fn=_validate_unit,
+            write_fn=_write_unit,
+            # The idle reading changes with the unit. Wait for the full
+            # representation instead of relabeling a cached Fahrenheit value.
+            command_fn=lambda _: True,
+            validation_hrefs=(
+                "/remotectrl/vs/0",
+                "/mode/vs/0",
+                "/temperatures/vs/0",
+                "/oven/vs/0",
+                "/operational/state/vs/0",
+                "/cooktopmonitoring/vs/0",
+            ),
+        ),
+    ),
+)
 
 
 def _clock_sync_payload(now: datetime) -> str:
