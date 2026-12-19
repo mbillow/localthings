@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from typing import Any
+from typing import Any, cast
 
 import cbor2
 import pytest
@@ -183,4 +183,27 @@ async def test_a_poll_keeps_a_door_push_that_landed_mid_sweep(hass: HomeAssistan
         await coordinator._async_update_data()
 
     assert coordinator.resource(FREEZER_HREF)["openState"] == "Close"
+    await coordinator.async_close()
+
+
+async def test_a_sub_poll_keeps_a_door_push_that_landed_mid_read(hass: HomeAssistant):
+    """The hot sub-poll reads first and applies after, like the sweep."""
+    from unittest.mock import patch
+
+    coordinator = await _coordinator(hass, PLAIN_MODEL)
+    coordinator._observe.apply(FREEZER_HREF, _door(True), source="observe")
+    coordinator._session = cast(Any, object())
+
+    def _read(*_args, **_kwargs):
+        coordinator._observe.on_notification(FREEZER_HREF, cbor2.dumps(_door(False)))
+        yield FREEZER_HREF, _door(True)
+
+    with (
+        patch("custom_components.localthings.coordinator.iter_resources", _read),
+        patch("custom_components.localthings.coordinator._fragment_lost", return_value=False),
+    ):
+        coordinator._poll_hrefs_blocking([FREEZER_HREF])
+
+    assert coordinator.resource(FREEZER_HREF)["openState"] == "Close"
+    coordinator._session = None
     await coordinator.async_close()

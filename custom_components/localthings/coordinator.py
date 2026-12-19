@@ -1305,6 +1305,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         Returns None when the read fails; the caller is a retry loop and a
         single missed read is not worth surfacing.
         """
+        read_since = time.monotonic()
         try:
             code, rep, _body = await self.async_raw_read(cloudcourse.COURSE_HREF)
         except Exception:
@@ -1313,7 +1314,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return None
         if not _coap_accepted(code) or not rep:
             return None
-        self._observe.apply(cloudcourse.COURSE_HREF, rep, source="poll")
+        self._observe.apply(cloudcourse.COURSE_HREF, rep, source="poll", read_since=read_since)
         return cloudcourse.loaded_slot(rep)
 
     def apply_cloud_courses(self, names: dict[str, str], download_course: object = _KEEP) -> None:
@@ -2135,6 +2136,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
             results = {}
             if awake is not None:
+                read_since = time.monotonic()
                 results = dict(
                     iter_resources(sess, [awake], timeout=self._FLAT_TIMEOUT_S, logger=self._log)
                 )
@@ -2144,7 +2146,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     )
                 if reads_off(results[awake]):
                     with contextlib.suppress(Exception):
-                        self._observe.apply(awake, results[awake], source="poll")
+                        self._observe.apply(
+                            awake, results[awake], source="poll", read_since=read_since
+                        )
                     raise BoardInStandby(f"{awake} reads off")
                 if back:
                     self.av.coming_on.defer_full_read()
@@ -2298,6 +2302,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return (stop is not None and stop.is_set()) or self._session is not session
 
         results = {}
+        # A push during the pass is newer than what it read (issue #1091).
+        read_since = time.monotonic()
         try:
             reps = list(
                 iter_resources(
@@ -2315,7 +2321,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         for href, rep in reps:
             try:
                 if apply:
-                    self._observe.apply(href, rep, source="poll")
+                    self._observe.apply(href, rep, source="poll", read_since=read_since)
             except Exception as e:  # one bad rep mustn't end the pass
                 self._log.debug("sub-poll %s: %s", href, e)
                 continue
@@ -4052,7 +4058,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         async with self._poll_lock():
             # Before the read: a push after this is newer than what the
             # sweep returns for that href (issue #1091).
-            swept_since = time.monotonic()
+            read_since = time.monotonic()
             # _standby_cycle keeps the last cycle's outcome until this one ends:
             # a key sent during the poll is judged by it (av._known_off).
             try:
@@ -4113,7 +4119,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     self._log.info("poll failed, reconnecting: %s", e)
                 await self.hass.async_add_executor_job(self._close_session)
                 await asyncio.sleep(self._RECONNECT_PAUSE_S)
-                swept_since = time.monotonic()
+                read_since = time.monotonic()
                 try:
                     resources = await self.hass.async_add_executor_job(self._poll_once)
                 except BoardInStandby as e2:
@@ -4245,9 +4251,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # authoritative state regardless. It only triggers extra
             # hot/warm subpolls this cycle so a channel gone silent without
             # a reconnect still gets fresher-than-30s data.
-            sweep_mismatch = self._observe.log_sweep_discrepancies(resources, swept_since)
+            sweep_mismatch = self._observe.log_sweep_discrepancies(resources, read_since)
         for href, rep in resources.items():
-            self._observe.apply(href, rep, source=source, swept_since=swept_since)
+            self._observe.apply(href, rep, source=source, read_since=read_since)
 
         if not first_cycle:
             await self._recover_dormant()
@@ -5020,9 +5026,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if readback:
             try:
                 sess.pace()
+                read_since = time.monotonic()
                 rcode, rep = sess.read(path_segs, timeout=10.0)
                 if rcode == 0x45 and isinstance(rep, dict):
-                    self._observe.apply(href, rep, source="poll")
+                    self._observe.apply(href, rep, source="poll", read_since=read_since)
                     new_rep = rep
                 elif rcode == 0x45 and isinstance(rep, list):
                     # Reported, never applied. A prefixed subdevice's
@@ -5088,6 +5095,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 "max_payload_bytes": self._LARGE_READ_MAX_BYTES,
                 "max_blocks": self._LARGE_READ_MAX_BLOCKS,
             }
+        read_since = time.monotonic()
         try:
             code, body = sess.read(path_segs, timeout=timeout, query=query, **caps)
         except DecodeError as e:
@@ -5097,7 +5105,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             code, body = e.code, e.payload
         if code == 0x45 and isinstance(body, dict):
             if not query:
-                self._observe.apply(href, body, source="poll")
+                self._observe.apply(href, body, source="poll", read_since=read_since)
             rep = body
         return code, rep, body
 
