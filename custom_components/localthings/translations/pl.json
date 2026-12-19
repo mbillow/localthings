@@ -1879,7 +1879,7 @@
         }
       },
       "dust": {
-        "name": "Pył"
+        "name": "Pył zawieszony PM10"
       },
       "energy_kwh": {
         "name": "Energia"
@@ -1912,7 +1912,7 @@
         "name": "Zużycie filtra"
       },
       "fine_dust": {
-        "name": "Pył zawieszony PM10"
+        "name": "Pył zawieszony PM2.5"
       },
       "finish_time": {
         "name": "Szacowane zakończenie"
@@ -2094,7 +2094,7 @@
         "name": "Czas trwania sterylizacji"
       },
       "super_fine_dust": {
-        "name": "Pył zawieszony PM2.5"
+        "name": "Pył zawieszony PM1"
       },
       "warming_center_state": {
         "name": "Stan strefy podgrzewania"
