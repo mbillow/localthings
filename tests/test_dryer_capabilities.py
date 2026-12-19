@@ -227,6 +227,17 @@ class TestDampAlert:
     def test_write_needs_a_populated_options_array(self):
         assert self._desc().write_fn("On", {}) is None
 
+    def test_reads_the_setting_beside_a_shared_prefix_status(self):
+        """See common._SHARED_PREFIX_SETTINGS."""
+        rep = {"x.com.samsung.da.options": ["MixedLoadBell_Nothing", "MixedLoadBell_Enable"]}
+        assert self._desc().rep_fn(rep) is True
+        rep = {"x.com.samsung.da.options": ["MixedLoadBell_Detected", "MixedLoadBell_Disable"]}
+        assert self._desc().rep_fn(rep) is False
+
+    def test_only_a_status_reads_unknown(self):
+        rep = {"x.com.samsung.da.options": ["MixedLoadBell_Nothing", "Course_01"]}
+        assert self._desc().rep_fn(rep) is None
+
 
 class TestWrinklePreventActive:
     """Wrinkle-prevent running indicator over /course/vs/0's options[] array."""
