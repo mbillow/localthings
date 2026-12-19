@@ -429,9 +429,16 @@ def _overview_field(field):
     return lambda rep, resources: "x.com.samsung.da." + field in rep
 
 
+# The MIM-E03FN reports LPM and bar. A missing or unknown unit falls back to
+# those, since Home Assistant rejects a flow or pressure sensor without one.
 def _flow_unit(rep):
-    unit = rep.get("x.com.samsung.da.waterflowunit", "")
-    return {"LPM": "L/min", "GPM": "gal/min"}.get(unit, unit)
+    unit = str(rep.get("x.com.samsung.da.waterflowunit", "")).upper()
+    return {"GPM": "gal/min"}.get(unit, "L/min")
+
+
+def _pressure_unit(rep):
+    unit = str(rep.get("x.com.samsung.da.pressureunit", "")).lower()
+    return {"psi": "psi", "kpa": "kPa", "mpa": "MPa"}.get(unit, "bar")
 
 
 def _overview_temp_unit(resources):
@@ -483,7 +490,7 @@ EHS_OVERVIEW = Capability(
             "water_pressure",
             "waterpressure",
             "pressure",
-            lambda rep: rep.get("x.com.samsung.da.pressureunit"),
+            _pressure_unit,
         ),
         _overview_binary("compressor", "comp"),
         _overview_binary("water_pump", "waterpump"),

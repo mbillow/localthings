@@ -64,6 +64,10 @@ def test_overview_descriptors():
     )
     assert unit("water_pressure") == "kPa"
     assert unit("flow_rate") == "gal/min"
+    for field in ("x.com.samsung.da.pressureunit", "x.com.samsung.da.waterflowunit"):
+        del rep[field]
+    assert unit("water_pressure") == "bar"
+    assert unit("flow_rate") == "L/min"
     for key in ("dhw_flow", "zone1_flow"):
         assert binary[key].device_class is None
     for key in ("water_pump", "compressor", "booster_heater", "backup_heater"):
