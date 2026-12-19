@@ -37,6 +37,8 @@ MODE_POLL = "poll"
 
 DEFAULT_SETTLE_S = 4.0
 GRACE_PERIOD_S = 15.0
+# Push time of an href that has never pushed.
+_NEVER = float("-inf")
 
 _OPTIONS_FIELD = "x.com.samsung.da.options"
 
@@ -135,6 +137,10 @@ class ObserveManager:
         self._settle_until: dict[str, float] = {}
         self._settle_lock = threading.Lock()
         self._cache_lock = threading.Lock()
+        # When each href last took an observe update, so a sweep that read
+        # it before then can't apply its older value over it (issue #1091).
+        # Guarded by _cache_lock.
+        self._pushed_at: dict[str, float] = {}
         self.subscribed_hrefs: set[str] = set()
         self._notified: set[str] = set()
         # Whether the appliance has pushed a change since the last subscribe
@@ -233,8 +239,13 @@ class ObserveManager:
                 return False
             return True
 
-    def apply(self, href: str, rep: dict, source: str) -> bool:
+    def apply(self, href: str, rep: dict, source: str, *, swept_since: float | None = None) -> bool:
         """Gate a StateCache.apply_rep call through the write-settle guard.
+
+        `swept_since` is when the sweep carrying `rep` started reading. A
+        notify for `href` since then is newer than the sweep's value, which
+        is dropped: a door closed mid-sweep otherwise read open again until
+        the next sweep (issue #1091).
 
         Merges the incoming rep onto whatever's already cached for this
         href rather than handing it to StateCache.apply_rep verbatim --
@@ -289,6 +300,11 @@ class ObserveManager:
             self.log.debug("dropping %s update for %s (settling)", source, href)
             return False
         with self._cache_lock:
+            if swept_since is not None and self._pushed_at.get(href, _NEVER) >= swept_since:
+                self.log.debug("dropping %s update for %s (pushed during the sweep)", source, href)
+                return False
+            if source == "observe":
+                self._pushed_at[href] = time.monotonic()
             prior = self.cache.get(href) or {}
             # A stub ({"href"} only, as a /device/0 sweep sends on some
             # fridges) carries no alarm state, so it mustn't wipe the items a
@@ -514,7 +530,13 @@ class ObserveManager:
             self.last_mode_change_ts = time.monotonic()
             self.last_mode_change_wall = time.time()
 
-    def log_sweep_discrepancies(self, sweep_resources: dict[str, dict]) -> bool:
+    def pushed_since(self, href: str, since: float) -> bool:
+        with self._cache_lock:
+            return self._pushed_at.get(href, _NEVER) >= since
+
+    def log_sweep_discrepancies(
+        self, sweep_resources: dict[str, dict], swept_since: float | None = None
+    ) -> bool:
         """Log any subscribed href where the safety-net sweep disagrees
         with the cache, on fields present in both reps (see `_rep_diff`
         for why only shared fields count). Returns True if any
@@ -555,6 +577,9 @@ class ObserveManager:
         found = False
         for href in self.subscribed_hrefs:
             if href not in sweep_resources or self._is_settling(href):
+                continue
+            if swept_since is not None and self.pushed_since(href, swept_since):
+                # The push is newer than what the sweep read; see apply().
                 continue
             cached = self.cache.get(href)
             if cached is None:

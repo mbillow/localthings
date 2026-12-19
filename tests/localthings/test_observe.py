@@ -940,3 +940,42 @@ def test_on_notification_applies_rep_when_rt_matches_or_is_absent():
 
     mgr.on_notification("/mode/vs/0", cbor2.dumps({"x.com.samsung.da.modes": ["Dry"]}))
     assert (mgr.cache.get("/mode/vs/0") or {}).get("x.com.samsung.da.modes") == ["Dry"]
+
+
+def test_a_sweep_never_applies_over_a_push_that_landed_during_it(caplog):
+    """#1091: a freezer door closed while the sweep was reading it, and the
+    sweep's older Open overwrote the pushed Close until the next sweep."""
+    mgr = _manager()
+    href = "/door/freezer/0"
+    _observing(mgr, [href])
+    try:
+        mgr.apply(href, {"openState": "Open"}, source="observe")
+
+        swept_since = time.monotonic()
+        mgr.on_notification(href, cbor2.dumps({"openState": "Close"}))
+        sweep = {href: {"openState": "Open"}}
+        with caplog.at_level("DEBUG"):
+            assert mgr.log_sweep_discrepancies(sweep, swept_since) is False
+            assert mgr.apply(href, sweep[href], source="sweep", swept_since=swept_since) is False
+
+        assert (mgr.cache.get(href) or {})["openState"] == "Close"
+        assert "observe missed a change" not in caplog.text
+    finally:
+        mgr.close()
+
+
+def test_a_sweep_started_after_the_last_push_still_applies():
+    mgr = _manager()
+    href = "/door/freezer/0"
+    _observing(mgr, [href])
+    try:
+        mgr.on_notification(href, cbor2.dumps({"openState": "Close"}))
+
+        swept_since = time.monotonic()
+        sweep = {href: {"openState": "Open"}}
+        assert mgr.log_sweep_discrepancies(sweep, swept_since) is True
+        mgr.apply(href, sweep[href], source="sweep", swept_since=swept_since)
+
+        assert (mgr.cache.get(href) or {})["openState"] == "Open"
+    finally:
+        mgr.close()
