@@ -151,3 +151,11 @@ def test_overview_running(value, expected):
 
 def test_overview_not_discovered_without_resource():
     assert not discover({}, REGISTRY.capabilities, REGISTRY.pattern_capabilities)
+
+
+def test_mim_e03fn_binds_or_ignores_every_href():
+    # #1118: the six option hrefs raised the incomplete-coverage repair.
+    resources = _load_device("ehs_mim_e03fn")
+    unbound = []
+    discover(resources, REGISTRY.capabilities, REGISTRY.pattern_capabilities, log=unbound.append)
+    assert unbound == []
