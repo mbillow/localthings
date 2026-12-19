@@ -660,6 +660,26 @@
           "01": "Prelavaggio"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Ciclo",
+        "state": {
+          "83": "Normale",
+          "0e": "AI Wash",
+          "07": "Autopulizia",
+          "06": "Biberon",
+          "0a": "Ammollo a vapore",
+          "0b": "Risciacquo e asciugatura",
+          "03": "Solo asciugatura",
+          "8e": "Plastica",
+          "80": "Delicato",
+          "04": "Express cestello superiore",
+          "14": "Rapido",
+          "05": "Risciacquo freddo",
+          "a7": "Intensiva",
+          "13": "Bicchieri e tazze",
+          "0f": "Notte"
+        }
+      },
       "dispense_type": {
         "name": "Tipo erogazione"
       },
@@ -782,7 +802,9 @@
           "2e": "Eco Normale",
           "42": "Rinfresca",
           "44": "Asciugatura rapida",
-          "47": "Asciugatura cura animali"
+          "47": "Asciugatura cura animali",
+          "0d": "Asciugatura su griglia",
+          "48": "Cura ambiente+"
         }
       },
       "dryer_dry_level": {

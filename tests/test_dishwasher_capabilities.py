@@ -34,6 +34,15 @@ class TestCycleOptions:
 
         assert key == "dishwasher_cycle_dw8700b"
 
+    def test_the_dw8000f_takes_its_own_labels(self):
+        """Its owner reads 07 as Self clean in SmartThings, where the
+        shared labels read Pre blast."""
+        desc = self._cycle()
+
+        key = desc.translation_key(self._described("ADW-WW-RTL-24-AILITE_DW8000F/DD91-00003A_0003"))
+
+        assert key == "dishwasher_cycle_dw8000f"
+
     def test_a_model_without_its_own_labels_keeps_the_shared_ones(self):
         desc = self._cycle()
 

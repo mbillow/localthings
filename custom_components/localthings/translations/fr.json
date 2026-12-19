@@ -660,6 +660,26 @@
           "01": "Prélavage"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Programme",
+        "state": {
+          "83": "Normale",
+          "0e": "Lavage IA",
+          "07": "Nettoyage automatique",
+          "06": "Biberon",
+          "0a": "Bain de vapeur",
+          "0b": "Rinçage et séchage",
+          "03": "Séchage uniquement",
+          "8e": "Plastique",
+          "80": "Délicat",
+          "04": "Nettoyage express en panier supérieur",
+          "14": "Rapide",
+          "05": "Rinçage à froid",
+          "a7": "Intense",
+          "13": "Contenants à boisson",
+          "0f": "Nuit"
+        }
+      },
       "dispense_type": {
         "name": "Type de distribution"
       },
@@ -782,7 +802,9 @@
           "2e": "Éco normal",
           "42": "Rafraîchissement",
           "44": "Séchage rapide",
-          "47": "Séchage spécial animaux"
+          "47": "Séchage spécial animaux",
+          "0d": "Grille de séchage",
+          "48": "Entretien de la pièce+"
         }
       },
       "dryer_dry_level": {

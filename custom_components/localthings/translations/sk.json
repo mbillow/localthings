@@ -660,6 +660,26 @@
           "01": "Predumytie"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Cyklus",
+        "state": {
+          "83": "Normálny",
+          "0e": "AI umývanie",
+          "07": "Samočistenie",
+          "06": "Dojčenská fľaša",
+          "0a": "Namáčanie v pare",
+          "0b": "Plákanie a sušenie",
+          "03": "Iba sušenie",
+          "8e": "Plast",
+          "80": "Jemný",
+          "04": "Expresný horný kôš",
+          "14": "Rýchle",
+          "05": "Studené plákanie",
+          "a7": "Intenzívne",
+          "13": "Nádoby na pitie",
+          "0f": "Nočný"
+        }
+      },
       "dispense_type": {
         "name": "Typ dávkovania"
       },
@@ -782,7 +802,9 @@
           "2e": "Eko Normálny",
           "42": "Osvieženie",
           "44": "Rýchle sušenie",
-          "47": "Sušenie pre domáce zvieratá"
+          "47": "Sušenie pre domáce zvieratá",
+          "0d": "Sušenie na rošte",
+          "48": "Starostlivosť o miestnosť+"
         }
       },
       "dryer_dry_level": {

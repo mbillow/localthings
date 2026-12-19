@@ -660,6 +660,26 @@
           "01": "Pretpranje"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Ciklus",
+        "state": {
+          "83": "Normalno",
+          "0e": "AI Pranje",
+          "07": "Samočišćenje",
+          "06": "Bebi flašica",
+          "0a": "Natapanje parom",
+          "0b": "Ispiranje i sušenje",
+          "03": "Samo sušenje",
+          "8e": "Plastika",
+          "80": "Osetljivo",
+          "04": "Ekspres gornja korpa",
+          "14": "Brzo",
+          "05": "Hladno ispiranje",
+          "a7": "Intenzivno",
+          "13": "Posuđe za piće",
+          "0f": "Noćno"
+        }
+      },
       "dispense_type": {
         "name": "Tip doziranja"
       },
@@ -782,7 +802,9 @@
           "2e": "Eko normalno",
           "42": "Osvežavanje",
           "44": "Brzo sušenje",
-          "47": "Sušenje za kućne ljubimce"
+          "47": "Sušenje za kućne ljubimce",
+          "0d": "Sušenje na rešetki",
+          "48": "Nega prostorije+"
         }
       },
       "dryer_dry_level": {

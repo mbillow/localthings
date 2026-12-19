@@ -660,6 +660,26 @@
           "01": "Pré-lavagem"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Ciclo",
+        "state": {
+          "83": "Normal",
+          "0e": "Lavagem com IA",
+          "07": "Autolimpeza",
+          "06": "Mamadeira",
+          "0a": "Molho a vapor",
+          "0b": "Enxágue e secagem",
+          "03": "Somente secagem",
+          "8e": "Plástico",
+          "80": "Delicado",
+          "04": "Expresso cesto superior",
+          "14": "Rápido",
+          "05": "Enxágue frio",
+          "a7": "Intensiva",
+          "13": "Copos e xícaras",
+          "0f": "Noturno"
+        }
+      },
       "dispense_type": {
         "name": "Tipo de água a servir"
       },
@@ -782,7 +802,9 @@
           "2e": "Normal econômico",
           "42": "Refrescar",
           "44": "Secagem rápida",
-          "47": "Secagem roupas de pets"
+          "47": "Secagem roupas de pets",
+          "0d": "Secagem em rack",
+          "48": "Cuidado do ambiente+"
         }
       },
       "dryer_dry_level": {
