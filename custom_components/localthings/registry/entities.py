@@ -138,6 +138,8 @@ class SensorDesc(SamsungEntityDescription):
     device_class: str | None = None
     state_class: str | None = None
     unit: str | None = None
+    # For readings whose unit is reported on a sibling resource.
+    resource_unit_fn: Callable[[dict[str, dict]], str] | None = None
     unit_fn: Callable[[dict], str] | None = None  # overrides `unit` from the live rep, when set
     # Required by HA when device_class == 'enum'. The callable form receives
     # the coordinator's canonical href->rep snapshot and returns final sensor

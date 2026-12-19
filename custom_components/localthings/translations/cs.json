@@ -1,6 +1,21 @@
 {
   "entity": {
     "binary_sensor": {
+      "compressor": {
+        "name": "Kompresor běží"
+      },
+      "water_pump": {
+        "name": "Vodní čerpadlo běží"
+      },
+      "backup_heater": {
+        "name": "Záložní ohřívač běží"
+      },
+      "dhw_flow": {
+        "name": "Průtok teplé užitkové vody"
+      },
+      "zone1_flow": {
+        "name": "Průtok vody v zóně 1"
+      },
       "auto_clean_running": {
         "name": "Automatické čištění probíhá"
       },
@@ -1635,6 +1650,24 @@
       }
     },
     "sensor": {
+      "flow_temperature": {
+        "name": "Teplota výstupní vody"
+      },
+      "return_temperature": {
+        "name": "Teplota vstupní vody"
+      },
+      "flow_rate": {
+        "name": "Průtok vody"
+      },
+      "water_pressure": {
+        "name": "Tlak vody"
+      },
+      "outdoor_operating_mode": {
+        "name": "Provozní režim venkovní jednotky",
+        "state": {
+          "heating": "Vytápění"
+        }
+      },
       "welcome_lighting_sense_level": {
         "name": "Úroveň snímání uvítacího osvětlení",
         "state": {

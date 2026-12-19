@@ -92,6 +92,14 @@ def test_registry_reproduces_golden_state_keys_for_washer():
     )
 
 
+def test_registry_reproduces_golden_state_keys_for_ehs_mim_e03fn():
+    from tests.conftest import _load_device
+
+    name = "ehs_mim_e03fn"
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    assert _new_state_keys(name, _load_device(name)) == golden["state_keys"]
+
+
 def test_registry_reproduces_golden_state_keys_for_ehs():
     from tests.conftest import _load_device
 

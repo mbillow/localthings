@@ -64,12 +64,15 @@ def test_every_sensordesc_device_class_is_valid_for_ha():
 
 
 def test_every_declared_unit_is_valid_for_its_device_class():
-    """Descriptors carrying a `unit_fn` are exempt: those resolve their unit
-    from the live rep (a device reporting Celsius vs Fahrenheit), so there
-    is no static value to check here."""
+    """Descriptors with unit_fn or resource_unit_fn resolve their units
+    dynamically from live device resources and have no static unit to check."""
     bad = []
     for reg_name, desc in _sensor_descs():
-        if desc.device_class is None or desc.unit_fn is not None:
+        if (
+            desc.device_class is None
+            or desc.unit_fn is not None
+            or desc.resource_unit_fn is not None
+        ):
             continue
         units = DEVICE_CLASS_UNITS.get(SensorDeviceClass(desc.device_class))
         if units is not None and desc.unit not in units:

@@ -21,6 +21,7 @@ Verified against a real TP1X_DA_AC_EHS_01001_0000 diagnostics dump
 """
 
 from dataclasses import replace
+from math import isfinite
 
 from ..capability import Capability
 from ..entities import (
@@ -347,6 +348,7 @@ OUTDOOR_TEMPERATURE = Capability(
     entities=(
         SensorDesc(
             key="outdoor_temperature",
+            exists_fn=lambda rep, resources: not has_overview(resources, "outsidetemp"),
             field="x.com.samsung.da.current",
             device_class="temperature",
             state_class="measurement",
@@ -386,6 +388,7 @@ CONTROLLER_STATUS = Capability(
     entities=(
         BinarySensorDesc(
             key="booster_heater",
+            exists_fn=lambda rep, resources: not has_overview(resources, "boosterheater"),
             field="x.com.samsung.da.ehs.boosterHeater",
             device_class="running",
             value_fn=lambda v: v is True or v == "true",
@@ -399,6 +402,107 @@ CONTROLLER_STATUS = Capability(
         ),
     ),
 )
+
+
+# MIM-E03FN reports live decimal strings (including decimal commas) here,
+# unlike the integer-quantized EHS cycle temperatures.
+def _overview_number(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, str):
+        value = value.strip().replace(",", ".")
+    number = _num(value)
+    return number if number is not None and isfinite(number) else None
+
+
+def _overview_running(value):
+    if isinstance(value, str):
+        return {"on": True, "off": False}.get(value.strip().lower())
+    return value if isinstance(value, bool) else None
+
+
+def has_overview(resources, field):
+    return "x.com.samsung.da." + field in (resources.get("/overview/vs/0") or {})
+
+
+def _overview_field(field):
+    return lambda rep, resources: "x.com.samsung.da." + field in rep
+
+
+def _flow_unit(rep):
+    unit = rep.get("x.com.samsung.da.waterflowunit", "")
+    return {"LPM": "L/min", "GPM": "gal/min"}.get(unit, unit)
+
+
+def _overview_temp_unit(resources):
+    """The overview omits the temperature unit even on Fahrenheit systems."""
+    cycle = resources.get("/ehscycle/vs/0") or {}
+    unit = normalize_temp_unit(cycle.get("unit"), "")
+    if unit:
+        return unit
+    for zone in ("outside", "indoor", "dhw"):
+        rep = resources.get(f"/temperatures/{zone}/vs/0") or {}
+        unit = normalize_temp_unit(rep.get("x.com.samsung.da.unit"), "")
+        if unit:
+            return unit
+    return "°C"
+
+
+def _overview_numeric(key, field, device_class, unit_fn=None):
+    return SensorDesc(
+        key=key,
+        field="x.com.samsung.da." + field,
+        exists_fn=_overview_field(field),
+        device_class=device_class,
+        unit_fn=unit_fn,
+        resource_unit_fn=_overview_temp_unit if device_class == "temperature" else None,
+        state_class="measurement",
+        value_fn=_overview_number,
+    )
+
+
+def _overview_binary(key, field, device_class="running"):
+    return BinarySensorDesc(
+        key=key,
+        field="x.com.samsung.da." + field,
+        exists_fn=_overview_field(field),
+        device_class=device_class,
+        value_fn=_overview_running,
+    )
+
+
+EHS_OVERVIEW = Capability(
+    href="/overview/vs/0",
+    poll_tier="warm",
+    entities=(
+        _overview_numeric("flow_temperature", "compwaterouttemp", "temperature"),
+        _overview_numeric("return_temperature", "compwaterintemp", "temperature"),
+        _overview_numeric("flow_rate", "lpm", "volume_flow_rate", _flow_unit),
+        _overview_numeric("outdoor_temperature", "outsidetemp", "temperature"),
+        _overview_numeric(
+            "water_pressure",
+            "waterpressure",
+            "pressure",
+            lambda rep: rep.get("x.com.samsung.da.pressureunit"),
+        ),
+        _overview_binary("compressor", "comp"),
+        _overview_binary("water_pump", "waterpump"),
+        _overview_binary("backup_heater", "heater"),
+        _overview_binary("booster_heater", "boosterheater"),
+        _overview_binary("dhw_flow", "waterflowdhw", None),
+        _overview_binary("zone1_flow", "waterflowzone1", None),
+        SensorDesc(
+            key="outdoor_operating_mode",
+            field="x.com.samsung.da.outdoormode",
+            exists_fn=_overview_field("outdoormode"),
+            device_class="enum",
+            options=("heating",),
+            value_fn=lambda v: v.strip().lower() if isinstance(v, str) else None,
+            icon="mdi:heat-pump",
+        ),
+    ),
+)
+
 
 # EHS-scoped coverage: opaque vendor plumbing or resources with no
 # confirmed write contract on this dump. Not in the global ignored.IGNORED

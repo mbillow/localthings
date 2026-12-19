@@ -1,6 +1,21 @@
 {
   "entity": {
     "binary_sensor": {
+      "compressor": {
+        "name": "압축기 작동 중"
+      },
+      "water_pump": {
+        "name": "순환 펌프 작동 중"
+      },
+      "backup_heater": {
+        "name": "보조 히터 작동 중"
+      },
+      "dhw_flow": {
+        "name": "급탕 유량"
+      },
+      "zone1_flow": {
+        "name": "구역 1 물 흐름"
+      },
       "auto_clean_running": {
         "name": "자동 청소 작동 중"
       },
@@ -1635,6 +1650,24 @@
       }
     },
     "sensor": {
+      "flow_temperature": {
+        "name": "출수 온도"
+      },
+      "return_temperature": {
+        "name": "입수 온도"
+      },
+      "flow_rate": {
+        "name": "물 유량"
+      },
+      "water_pressure": {
+        "name": "수압"
+      },
+      "outdoor_operating_mode": {
+        "name": "실외기 운전 모드",
+        "state": {
+          "heating": "난방"
+        }
+      },
       "welcome_lighting_sense_level": {
         "name": "웰컴 조명 감지 단계",
         "state": {
