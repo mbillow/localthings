@@ -226,6 +226,38 @@ class TestPowerFallback:
         assert switch.exists_fn(resources["/power/0"], resources) is True
         assert sensor.exists_fn(resources["/power/0"], resources) is False
 
+    @pytest.mark.parametrize(
+        ("info", "writable"),
+        [
+            # A TP2X_WM_COM_19K dryer's setinfo carries no power flag, and the
+            # dryer refuses a /power/0 write with 4.00.
+            ({"x.com.samsung.da.modelNum": "TP2X_WM_COM_19K|0|0"}, False),
+            ({"x.com.samsung.da.description": "TP2X_WM_COM_19K"}, False),
+            # Other boards without the flag keep the switch they have today.
+            ({"x.com.samsung.da.modelNum": "DA_WM_TP2_20_COMMON|0|0"}, True),
+            ({}, True),
+        ],
+    )
+    def test_setinfo_without_the_flag_is_read_only_only_on_that_board(self, info, writable):
+        switch = next(e for e in common.POWER_GENERIC.entities if isinstance(e, SwitchDesc))
+        sensor = next(e for e in common.POWER_GENERIC.entities if isinstance(e, BinarySensorDesc))
+        resources = {
+            "/power/0": {"value": False},
+            "/information/vs/0": info,
+            "/wm/setinfo/vs/0": {
+                "x.com.samsung.da.isModelSettingWithoutSC": "true",
+                "x.com.samsung.da.aiCourse": "false",
+            },
+        }
+        assert switch.exists_fn is not None
+        assert sensor.exists_fn is not None
+        assert switch.exists_fn(resources["/power/0"], resources) is writable
+        assert sensor.exists_fn(resources["/power/0"], resources) is not writable
+
+    def test_setinfo_not_fetched_yet_decides_nothing(self):
+        resources = {"/power/0": {"value": True}, "/wm/setinfo/vs/0": {"href": "/wm/setinfo/vs/0"}}
+        assert common.model_allows_power_on_off(resources) is True
+
     def test_polled_warm_so_power_state_reflects_quickly(self):
         """issue #56 follow-up: neither href had a poll_tier, so power state
         only ever refreshed on the once-per-30s summary poll instead of the
