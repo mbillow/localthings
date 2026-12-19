@@ -526,6 +526,14 @@ _EHS_IGNORED = [
     "/actions/dhw/vs/0",  # DHW schedule/timer program -- unmodeled for now
     "/frequencyratio/vs/0",  # compressor frequency ratio with no unit or scale (#682)
     "/subdevice/vs/0",  # the Wi-Fi kit's registration record for this heat pump (#682)
+    # Listed by the MIM-E03FN but not read in its dump (#1118). Each needs a
+    # captured payload and a verified write before it gets an entity.
+    "/accessibility/vs/0",
+    "/option/a2a/vs/0",
+    "/option/emergencymode/vs/0",
+    "/option/pvcontrol/vs/0",
+    "/option/quiet/vs/0",
+    "/subscription/vs/0",
 ]
 
 COVERAGE = [Capability(href=h) for h in _EHS_IGNORED]
