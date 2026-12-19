@@ -381,6 +381,15 @@ def _legacy_cumulative_power_kwh(v):
         n = float(v)
     except (TypeError, ValueError):
         return None
+    # The firmware stores the counter in a signed 32-bit int, so past
+    # 2**31-1 centiwatt-hours (~21,475 kWh) it wraps negative (#1109: raw
+    # -1306387296 is 2988580000, matching the SmartThings app). Read it back as
+    # unsigned. -1 is the "no meter" sentinel (#569) and stays unknown, as do
+    # fractions, which no counter produces. Past 2**32 the counter rolls over
+    # to a small positive value, which total_increasing books as a meter reset,
+    # so the statistics keep adding up.
+    if n.is_integer() and -(2**31) <= n < -1:
+        n += 2**32
     # 0 or less reads as unknown, same as common.lifetime_wh_to_kwh.
     return round(n / 100000.0, 2) if n > 0 else None
 
