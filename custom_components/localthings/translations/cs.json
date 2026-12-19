@@ -240,6 +240,15 @@
       },
       "energy_saving_active": {
         "name": "Úspora energie aktivní"
+      },
+      "voice_guide": {
+        "name": "Hlasový průvodce"
+      },
+      "grayscale_display": {
+        "name": "Odstíny šedi"
+      },
+      "color_inversion": {
+        "name": "Inverze barev"
       }
     },
     "button": {
@@ -2501,6 +2510,12 @@
       },
       "uv_sterilization_type": {
         "name": "Typ UV sterilizace"
+      },
+      "family_board_image_count": {
+        "name": "Obrázky Family Board"
+      },
+      "family_board_updated": {
+        "name": "Aktualizace Family Board"
       }
     },
     "switch": {

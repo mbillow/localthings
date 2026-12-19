@@ -240,6 +240,15 @@
       },
       "energy_saving_active": {
         "name": "Уштеда енергије активна"
+      },
+      "voice_guide": {
+        "name": "Гласовни водич"
+      },
+      "grayscale_display": {
+        "name": "Приказ у сивим тоновима"
+      },
+      "color_inversion": {
+        "name": "Инверзија боја"
       }
     },
     "button": {
@@ -2501,6 +2510,12 @@
       },
       "uv_sterilization_type": {
         "name": "Тип УВ стерилизације"
+      },
+      "family_board_image_count": {
+        "name": "Слике Family Board"
+      },
+      "family_board_updated": {
+        "name": "Ажурирање Family Board"
       }
     },
     "switch": {

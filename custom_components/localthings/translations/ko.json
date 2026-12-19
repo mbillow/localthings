@@ -240,6 +240,15 @@
       },
       "energy_saving_active": {
         "name": "에너지 절약 작동 중"
+      },
+      "voice_guide": {
+        "name": "음성 가이드"
+      },
+      "grayscale_display": {
+        "name": "흑백 화면"
+      },
+      "color_inversion": {
+        "name": "색상 반전"
       }
     },
     "button": {
@@ -2501,6 +2510,12 @@
       },
       "uv_sterilization_type": {
         "name": "UV 살균 유형"
+      },
+      "family_board_image_count": {
+        "name": "패밀리 보드 이미지 수"
+      },
+      "family_board_updated": {
+        "name": "패밀리 보드 업데이트"
       }
     },
     "switch": {

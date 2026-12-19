@@ -240,6 +240,15 @@
       },
       "energy_saving_active": {
         "name": "Oszczędzanie energii aktywne"
+      },
+      "voice_guide": {
+        "name": "Przewodnik głosowy"
+      },
+      "grayscale_display": {
+        "name": "Wyświetlacz w skali szarości"
+      },
+      "color_inversion": {
+        "name": "Inwersja kolorów"
       }
     },
     "button": {
@@ -2501,6 +2510,12 @@
       },
       "uv_sterilization_type": {
         "name": "Typ sterylizacji UV"
+      },
+      "family_board_image_count": {
+        "name": "Obrazy Family Board"
+      },
+      "family_board_updated": {
+        "name": "Aktualizacja Family Board"
       }
     },
     "switch": {
