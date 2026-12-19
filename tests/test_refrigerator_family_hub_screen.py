@@ -68,3 +68,142 @@ def test_family_hub_11_resources_bind_without_entities():
     bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=unbound.append)
     assert not set(_FHUB11) & set(unbound)
     assert not any(b.href in _FHUB11 for b in bound)
+
+
+# Live-verified per-href /oic/res resources on 25K_REF_LCD_FHUB10.0 (#1092, #1137).
+_FHUB10_PER_HREF = {
+    "/WiFiConfResURI": {
+        "rt": ["oic.r.wificonf"],
+        "if": ["oic.if.baseline"],
+        "swmt": [1, 2, 3],
+        "swa": [0, 1, 2, 3, 5],
+        "swf": 2,
+        "tnn": "wifi",
+        "swb": ["2.4G", "5G"],
+    },
+    "/calmconnection/command": {
+        "rt": ["x.com.samsung.calmconnection.command"],
+        "if": ["oic.if.a"],
+    },
+    "/capability/bixby/main/0": {
+        "rt": ["x.com.st.bixby"],
+        "if": ["oic.if.baseline", "oic.if.a"],
+    },
+    "/capability/bixbyCommand/main/0": {
+        "rt": ["x.com.st.bixbycommand"],
+        "if": ["oic.if.baseline", "oic.if.a"],
+    },
+    "/contents/renderer/vs/0": {
+        "rt": [
+            "x.com.samsung.contents.renderer",
+            "x.com.samsung.contents.renderer.image",
+            "x.com.samsung.contents.renderer.memo",
+        ],
+        "if": ["oic.if.a"],
+        "x.com.samsung.mimetype": ["image/*", "video/*"],
+        "x.com.samsung.transport": ["http", "https"],
+    },
+    "/devicelog/connectioninfo": {
+        "rt": ["x.com.samsung.devicelog"],
+        "if": ["oic.if.a"],
+        "x.com.samsung.devicelog.version": "1.0",
+        "x.com.samsung.devicelog.connectioninfo": "**REDACTED**",
+    },
+    "/devicelog/file": {
+        "rt": ["x.com.samsung.devicelog.file"],
+        "if": ["oic.if.a"],
+        "x.com.samsung.devicelog.file.extension": "zip",
+        "x.com.samsung.devicelog.file.data": "**REDACTED**",
+    },
+    "/hass/command/vs/0": {
+        "rt": ["x.com.samsung.da.hass.command"],
+        "if": ["oic.if.a"],
+    },
+    "/hass/state/vs/0": {
+        "rt": ["x.com.samsung.da.hass.state"],
+        "if": ["oic.if.a"],
+        "x.com.samsung.da.hassState": "00000000",
+        "x.com.samsung.da.hassencryptversion": "1.0|00000000",
+    },
+    "/mot/setting/vs/0": {
+        "rt": ["x.com.samsung.da.mot.setting"],
+        "if": ["oic.if.a"],
+        "x.com.samsung.da.pincode": "**REDACTED**",
+    },
+    "/noise/diagnosis/vs/0": {
+        "rt": ["noise.diagnosis"],
+        "if": ["oic.if.a"],
+        "currentStatus": "idle",
+    },
+    "/rm/eventupdate/vs/0": {
+        "rt": ["eventupdate"],
+        "if": ["oic.if.a"],
+    },
+    "/rm/micomdata/vs/0": {
+        "rt": ["x.com.samsung.da.rm.micomdata"],
+        "if": ["oic.if.a"],
+    },
+    "/rm/screen/vs/0": {
+        "rt": ["x.com.samsung.da.rm.screen"],
+        "if": ["oic.if.a"],
+        "x.com.samsung.da.rm.image": {
+            "x.com.samsung.width": 540,
+            "x.com.samsung.height": 960,
+        },
+        "x.com.samsung.da.rm.capture": {"x.com.samsung.status": "disable"},
+        "x.com.samsung.da.rm.touch": {
+            "x.com.samsung.support": [
+                "click",
+                "swipe",
+                "voicewakeup",
+                "menu",
+                "home",
+                "back",
+                "quickpanel",
+                "engineer_mode",
+            ]
+        },
+    },
+    "/rm/state/vs/0": {
+        "rt": ["x.com.samsung.da.rm.state"],
+        "if": ["oic.if.a"],
+        "x.com.samsung.da.rmState": "disable",
+    },
+    "/rm/wifi/vs/0": {
+        "rt": ["x.com.samsung.da.rm.wifi"],
+        "if": ["oic.if.s"],
+        "x.com.samsung.rm.rssi": -62,
+    },
+    "/sec/mde": {
+        "rt": ["x.com.samsung.mde"],
+        "if": ["oic.if.baseline", "oic.if.a"],
+        "x.com.samsung.mde.devicetypeinfo": {"type": 9, "icon": 2},
+    },
+    "/sec/mde/mirroring": {
+        "rt": ["x.com.samsung.mde.mirroring"],
+        "if": ["oic.if.baseline", "oic.if.a"],
+    },
+    "/selfhealing/session": {
+        "rt": ["x.com.samsung.selfhealing.session"],
+        "if": ["oic.if.baseline", "oic.if.a"],
+        "x.com.samsung.selfhealing.session.expirytime": 0,
+    },
+}
+
+
+def test_family_hub_per_href_resources_bind_unpolled_without_entities():
+    resources = {**_load_device("refrigerator_25k_ref_lcd_fhub"), **_FHUB10_PER_HREF}
+    reg = resolve(resources, device_types=("oic.wk.d", "oic.d.refrigerator"))
+    assert reg is not None and reg.name == "refrigerator"
+    unbound: list[str] = []
+    tiers: dict[str, str] = {}
+    bound = discover(
+        resources,
+        reg.capabilities,
+        reg.pattern_capabilities,
+        log=unbound.append,
+        tier_log=tiers.__setitem__,
+    )
+    assert not set(_FHUB10_PER_HREF) & set(unbound)
+    assert not any(b.href in _FHUB10_PER_HREF for b in bound)
+    assert all(tiers[href] == "never" for href in _FHUB10_PER_HREF)

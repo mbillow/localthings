@@ -26,10 +26,11 @@ FLAT_TIMEOUT_S = 2.5
 FLAT_ENUMERATION_BUDGET_S = 60.0
 
 # Never read: the onboarding resources (tokens, a paired phone, nearby
-# networks), /oic/sec/* (refused, no entities), identity (read_identity has
-# it), /device/<n> Collections (owned by the subdevice code) and a TV's
-# appdata mailboxes (an account list and a remote token, #815).
-_SKIP_EXACT = frozenset({"/oic/d", "/oic/p", "/oic/res", *ONBOARDING_HREFS})
+# networks), /devicelog/file (raw multi-KB diagnostic ZIP, 10.7 KB measured on
+# 25K_REF_LCD_FHUB10.0), /oic/sec/* (refused, no entities), identity
+# (read_identity has it), /device/<n> Collections (owned by the subdevice code)
+# and a TV's appdata mailboxes (an account list and a remote token, #815).
+_SKIP_EXACT = frozenset({"/oic/d", "/oic/p", "/oic/res", "/devicelog/file", *ONBOARDING_HREFS})
 _SKIP_PREFIXES = ("/oic/sec/", "/device/", APPDATA_PREFIX)
 
 

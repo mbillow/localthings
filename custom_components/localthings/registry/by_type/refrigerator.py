@@ -1,8 +1,8 @@
 """Refrigerator device registry."""
 
-from ..capabilities import common, dishwasher, fridge, ignored, water_purifier
+from ..capabilities import av, common, dishwasher, fridge, ignored, water_purifier
 from ..capability import Capability
-from ._base import DeviceRegistry, _build
+from ._base import DeviceRegistry, _build, unpolled
 
 # The Family Hub screen's own resources (issue #823's 25K_REF_LCD_FHUB10.0),
 # none of them refrigeration state.
@@ -21,6 +21,32 @@ _FAMILY_HUB_SCREEN = (
     Capability(href="/contents/familypost/vs/0"),
     # A single "changed" flag for the AI food list.
     Capability(href="/foodlist/ai/vs/0"),
+)
+
+# Per-href /oic/res resources read on a Family Hub (25K_REF_LCD_FHUB10.0,
+# issues #1092 and #1137), beyond av.TIZEN_PLUMBING. Wrapped in unpolled() so
+# flat discovery covers them once without re-reading them on every sweep.
+_FAMILY_HUB_PER_HREF = (
+    # Wi-Fi only on fridges, so skip av.NETWORK's ethernet/wifi sensor.
+    Capability(href="/WiFiConfResURI"),
+    # Never read live (registry/flat.py skips the raw ZIP); bound for captures.
+    Capability(href="/devicelog/file"),
+    # Remote-management PIN, state, Wi-Fi RSSI, screen-capture metadata
+    # (540x960 capture status and touch list; identical awake and off, #1092),
+    # and empty event/micom hooks.
+    Capability(href="/mot/setting/vs/0"),
+    Capability(href="/rm/eventupdate/vs/0"),
+    Capability(href="/rm/micomdata/vs/0"),
+    Capability(href="/rm/screen/vs/0"),
+    Capability(href="/rm/state/vs/0"),
+    Capability(href="/rm/wifi/vs/0"),
+    # Static renderer capabilities (image/video MIME types and http/https
+    # transports, no state, #1092), encrypted HASS state with an empty command
+    # hook, and idle noise-diagnosis service.
+    Capability(href="/contents/renderer/vs/0"),
+    Capability(href="/hass/command/vs/0"),
+    Capability(href="/hass/state/vs/0"),
+    Capability(href="/noise/diagnosis/vs/0"),
 )
 
 # An air conditioner's resources that an RB38C674CSA's TP1X_REF_21K firmware
@@ -56,6 +82,7 @@ REGISTRY = DeviceRegistry(
         [
             *ignored.IGNORED,
             *_FAMILY_HUB_SCREEN,
+            *unpolled(av.TIZEN_PLUMBING, _FAMILY_HUB_PER_HREF),
             *_AC_TEMPLATE,
             *_OVEN_TEMPLATE,
             # A kimchi fridge's list of racks it can scan barcodes into

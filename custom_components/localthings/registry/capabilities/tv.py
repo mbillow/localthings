@@ -203,9 +203,6 @@ COVERAGE: list[Capability] = [
     Capability(href="/sec/tv/tvonwithmobile/enable"),
     Capability(href="/sec/tv/plugin/first_launch"),
     Capability(href="/sec/tv/networkinfo"),
-    Capability(href="/calmconnection/command"),
-    Capability(href="/capability/bixby/main/0"),
-    Capability(href="/capability/bixbyCommand/main/0"),
     Capability(href="/capability/sec.diagnosticsInformation/main/0"),
     Capability(href="/capability/sec.wifiConfiguration/main/0"),
     # Find-node location reporting.
@@ -215,7 +212,6 @@ COVERAGE: list[Capability] = [
     Capability(href="/sec/tv/logTrigger"),
     Capability(href="/sec/tv/logcapture"),
     Capability(href="/devicelog/command"),
-    Capability(href="/devicelog/connectioninfo"),
     Capability(href="/devicelog/dump"),
     # SmartThings edge-client bookkeeping, also ignored on soundbars (#1102).
     Capability(href="/edgeclient/info/vs/0"),
