@@ -27,6 +27,7 @@ from .laundry import (
     drum_clean_last_cleaned,
     option_write,
 )
+from .operational import OPERATIONAL_STATE, with_delays_free_of_remote_control
 
 
 def _wrinkle_write(p, rep, href=None):
@@ -293,3 +294,8 @@ DRYER_DIAGNOSIS = Capability(
         ),
     ),
 )
+
+
+# The shared operational state, with the delays a dryer writes without Smart
+# Control (see with_delays_free_of_remote_control).
+DRYER_OPERATIONAL_STATE = with_delays_free_of_remote_control(OPERATIONAL_STATE)
