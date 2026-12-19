@@ -88,6 +88,8 @@ HOOD_FAN = Capability(
             # Not a cooking function: TP2X_DA-KS-MICROWAVE-0101X takes speed writes with
             # Remote Control off, and the coordinator's readback reports a board that doesn't.
             needs_remote_control=False,
+            # TP2X_DA-KS-MICROWAVE-01031 reads a speed write back at once (#1040).
+            write_settle_s=6.0,
         ),
         BinarySensorDesc(
             key="automatic_operation",
