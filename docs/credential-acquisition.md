@@ -92,7 +92,7 @@ appliance from SmartThings and adding it again.
 | Route | Phone | Root | Re-registration | Reported on | Tooling |
 | --- | --- | --- | --- | --- | --- |
 | [Local iPhone backup](#local-iphone-backup) | iPhone | No | No | `WD11BB944DGBGU` washer, ViewFinity S9 monitor, The Frame 2021 TV, `RS80F64KEFEO` refrigerator | Steps on this page |
-| [Patched Android app (Morphe)](#patched-android-app-morphe) | Android | No | Sometimes | `HW-Q950A`, `HW-Q990C`, `HW-Q850A` soundbars, `S95B` TV, a Family Hub | [smortthings](https://github.com/neoKushan/smortthings), external |
+| [Patched Android app (Morphe)](#patched-android-app-morphe) | Android | No | Sometimes | `HW-Q950A`, `HW-Q990C`, `HW-Q850A`, `HW-S801B` soundbars, `S95B` TV, a Family Hub | [smortthings](https://github.com/neoKushan/smortthings), external |
 | [Rooted Android: native credential list](#rooted-android-native-credential-list) | Android | Yes | Not reported | `AF18DX936WFN` air conditioner | Described in [#435](https://github.com/mbillow/localthings/issues/435#issuecomment-6159673363) |
 | [Rooted Android: oven scripts](#rooted-android-oven-scripts) | Android 17 | Yes | See its procedure | A Samsung LCD oven | [Owner's scripts](https://github.com/KRZ303/locathings-oven-psk-retrieval), external |
 | [Rooted Android with Frida](#rooted-android-with-frida) | Galaxy S10 | Yes | Yes | `AWM-KR-M64-24-WD86` washer/dryer | Private helpers, not published |
@@ -156,7 +156,8 @@ audited that.
    owner UUID). Then [verify it](#verifying-a-credential).
 
 The author verified it on one `HW-Q950A` soundbar. Reports in #435 add
-`HW-Q990C` and `HW-Q850A` soundbars, an `S95B` TV and a Family Hub. Cloud-only
+`HW-Q990C` and `HW-Q850A` soundbars, an `S95B` TV and a Family Hub. An
+`HW-S801B` soundbar has since been confirmed the same way. Cloud-only
 devices show no key.
 
 ### Rooted Android: native credential list
