@@ -534,6 +534,9 @@ _EHS_IGNORED = [
     "/option/pvcontrol/vs/0",
     "/option/quiet/vs/0",
     "/subscription/vs/0",
+    # Seven 130-byte binary telemetry records about five minutes apart, hex
+    # encoded (#1105). Not decoded yet.
+    "/rm/micomdata/vs/0",
 ]
 
 COVERAGE = [Capability(href=h) for h in _EHS_IGNORED]
