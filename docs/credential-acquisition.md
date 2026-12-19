@@ -149,7 +149,13 @@ sends nothing off the phone and makes no `/oic/sec/*` write; LocalThings hasn't
 audited that.
 
 1. Install Morphe Manager, add the smortthings repository as a patch source,
-   and apply the patch to SmartThings `1.8.52.23`.
+   and apply the patch to SmartThings `1.8.52.23`. On a Samsung phone also:
+   - Enable Morphe's advanced settings, which reveal the opt-in patches below
+     (both off by default).
+   - Add **Allow install on Samsung phones** — Samsung system apps otherwise
+     make the install fail with `INSTALL_FAILED_DUPLICATE_PERMISSION`.
+   - Add **Use web login on Samsung phones** — the on-device Samsung Account
+     otherwise rejects the re-signed app at login.
 2. Open the device's **Edit** screen. If it shows no key, the appliance wasn't
    onboarded locally from this phone. The author's workaround is removing the
    appliance and adding it again from the same phone, in a new Location if
