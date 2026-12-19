@@ -29,9 +29,22 @@ NQ7000B): the write contract is the one verified on a TP1X_DA-KS range
 (issue #404), and the TP6X_OV combo's 8888 bridge takes it too (#674).
 """
 
+import dataclasses
+
 from ..capabilities import common, dishwasher, ignored, microwave, oven, range_hood
 from ..capabilities import range as range_caps
+from ..entities import FanDesc
 from ._base import DeviceRegistry, _build, exclude_when, read_only_when
+
+# TP2X_DA-KS-MICROWAVE-01031 reads a fan speed write back at once (#1040). A
+# standalone hood is unmeasured, so it keeps the default window.
+VENT_FAN = dataclasses.replace(
+    range_hood.HOOD_FAN,
+    entities=tuple(
+        dataclasses.replace(desc, write_settle_s=6.0) if isinstance(desc, FanDesc) else desc
+        for desc in range_hood.HOOD_FAN.entities
+    ),
+)
 
 REGISTRY = DeviceRegistry(
     name="microwave",
@@ -53,7 +66,7 @@ REGISTRY = DeviceRegistry(
                 oven.OVEN_DOOR,
                 oven.OVEN_CONNECTED,
                 oven.OVEN_RECIPE_COOK,
-                range_hood.HOOD_FAN,
+                VENT_FAN,
                 microwave.MICROWAVE_STATUS,
                 microwave.MICROWAVE_SPEC,
                 microwave.MICROWAVE_SETTINGS,

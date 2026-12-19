@@ -121,6 +121,9 @@ class SamsungEntityDescription:
     # The device can refuse a command inside a 2.04 and say so in the body,
     # {"controlResponse": {"result": false}} (AV boards).
     control_response: bool = False
+    # Overrides the family's write-settle window, for a resource the board
+    # reads back at once; None keeps the family's.
+    write_settle_s: float | None = None
 
     def __post_init__(self) -> None:
         # Excluded is the normal state of a dynamic entity, so neither
