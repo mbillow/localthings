@@ -7,6 +7,7 @@ import time
 
 import cbor2
 from smartthings_local.ocf.state_cache import StateCache
+from smartthings_local.protocol.dtls_session import ObserveDelivery
 
 from custom_components.localthings.observe import (
     MODE_POLL,
@@ -351,6 +352,112 @@ def test_on_notification_drops_href_from_fallback():
         assert mgr.fallback_hrefs == {"/c/vs/0"}
         mgr.on_notification("/c/vs/0", cbor2.dumps({"x": 1}))
         assert mgr.fallback_hrefs == set()
+    finally:
+        mgr.close()
+
+
+class _AnsweringSession(_FakeSession):
+    """Answers every subscription with the current rep, as a server must
+    (RFC 7641), and pushes nothing by itself. `unanswered` hrefs stay silent."""
+
+    def __init__(self, mgr: ObserveManager, unanswered: set[str] | None = None) -> None:
+        super().__init__()
+        self._mgr = mgr
+        self._unanswered = unanswered or set()
+
+    def subscribe(self, path_segs):
+        token = super().subscribe(path_segs)
+        href = "/" + "/".join(path_segs)
+        if href not in self._unanswered:
+            self.deliver(href, {"x": 0}, registration=True)
+        return token
+
+    def deliver(self, href: str, rep: dict, *, registration: bool = False) -> None:
+        self._mgr.on_delivery(ObserveDelivery(href, cbor2.dumps(rep), registration=registration))
+
+
+def test_an_appliance_that_only_answers_keeps_every_href_on_fallback():
+    """A range with no internet access answers every subscription, then pushes
+    nothing. Reading the replies as pushes left its door to the 30 s sweep,
+    which missed openings of 5 to 10 s."""
+    mgr = _manager()
+    session = _AnsweringSession(mgr)
+    hrefs = ["/doors/vs/0", "/power/vs/0"]
+    try:
+        assert mgr.try_enter_observe_mode(session, hrefs, grace_period_s=0) is True
+        assert mgr.mode == "observe"
+        assert mgr.cache.get("/doors/vs/0") == {"x": 0}
+        assert mgr.fallback_hrefs == set(hrefs)
+
+        # The 6-hourly refresh registers again, which is no push either.
+        session.deliver("/doors/vs/0", {"x": 0}, registration=True)
+        assert mgr.fallback_hrefs == set(hrefs)
+    finally:
+        mgr.close()
+
+
+def test_one_pushed_change_takes_every_answered_href_off_fallback():
+    """One push shows that the appliance pushes, so an href that rarely
+    changes isn't sub-polled for the whole session."""
+    mgr = _manager()
+    session = _AnsweringSession(mgr, unanswered={"/late/vs/0"})
+    hrefs = ["/doors/vs/0", "/power/vs/0", "/late/vs/0"]
+    try:
+        mgr.try_enter_observe_mode(session, hrefs, grace_period_s=0, success_fraction=0.5)
+        session.deliver("/doors/vs/0", {"x": 1})
+        assert mgr.fallback_hrefs == {"/late/vs/0"}
+
+        # From here a reply is trusted as it arrives.
+        session.deliver("/late/vs/0", {"x": 0}, registration=True)
+        assert mgr.fallback_hrefs == set()
+    finally:
+        mgr.close()
+
+
+def test_a_change_pushed_before_observe_mode_begins_counts():
+    mgr = _manager()
+    session = _AnsweringSession(mgr)
+    hrefs = ["/doors/vs/0", "/power/vs/0"]
+    try:
+        subscribed = mgr.subscribe_hrefs(session, hrefs)
+        session.deliver("/doors/vs/0", {"x": 1})
+        mgr.enter_observe_mode(session, subscribed)
+        assert mgr.fallback_hrefs == set()
+    finally:
+        mgr.close()
+
+
+def test_first_push_leaves_an_href_the_sweep_keeps_finding_stale_on_fallback():
+    mgr = _manager()
+    session = _AnsweringSession(mgr)
+    hrefs = ["/doors/vs/0", "/power/vs/0", "/temperatures/vs/0"]
+    try:
+        mgr.try_enter_observe_mode(session, hrefs, grace_period_s=0)
+        for _ in range(2):
+            mgr.log_sweep_discrepancies({"/temperatures/vs/0": {"x": 9}})
+        session.deliver("/doors/vs/0", {"x": 1})
+        assert mgr.fallback_hrefs == {"/temperatures/vs/0"}
+
+        session.deliver("/temperatures/vs/0", {"x": 9})
+        assert mgr.fallback_hrefs == set()
+    finally:
+        mgr.close()
+
+
+def test_a_push_on_the_last_subscription_is_no_evidence_for_the_next():
+    """A reconnect subscribes afresh, and the appliance may have lost its
+    internet access in between."""
+    mgr = _manager()
+    session = _AnsweringSession(mgr)
+    hrefs = ["/doors/vs/0", "/power/vs/0"]
+    try:
+        mgr.try_enter_observe_mode(session, hrefs, grace_period_s=0)
+        session.deliver("/doors/vs/0", {"x": 1})
+        assert mgr.fallback_hrefs == set()
+
+        mgr.downgrade_to_poll()
+        mgr.try_enter_observe_mode(session, hrefs, grace_period_s=0)
+        assert mgr.fallback_hrefs == set(hrefs)
     finally:
         mgr.close()
 
