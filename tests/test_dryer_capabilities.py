@@ -125,8 +125,8 @@ def test_awm_m64_dryer_reads_its_course_table_from_st_washercourse():
     codes = {code.lower() for code in desc.options(resources)}
     assert len(codes) == 20
     named = translated_states("select", "dryer_cycle_table_03")
-    # No capture or device names these three codes yet; drop them from here once one does.
-    unnamed = {"52", "31", "0d"}
+    # No capture or device names these two codes yet; drop them from here once one does.
+    unnamed = {"52", "31"}
     assert codes - unnamed <= named
     assert unnamed.isdisjoint(named)
 
