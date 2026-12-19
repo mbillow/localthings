@@ -2995,14 +2995,14 @@
       },
       "legacy_token": {
         "title": "Jeton d'appareil",
-        "description": "Cet appareil ({host}) utilise l'ancienne API locale de Samsung, qui nécessite un jeton d'appareil en plus du certificat.\n\nLaissez ce champ vide et validez pour que l'appareil en émette un : un jeton lui sera demandé et il le renverra à Home Assistant sur le port 8889. Activez d'abord le contrôle à distance (Smart Control) sur l'appareil, porte fermée, sinon il se déconnecte du Wi-Fi en quelques minutes et ne répond jamais. Cela prend jusqu'à une minute et demie.\n\nSi l'appareil ne peut pas joindre Home Assistant sur le port 8889, obtenez un jeton par un autre moyen et collez-le ici.",
+        "description": "Cet appareil ({host}) utilise l'ancienne API locale de Samsung, qui nécessite un jeton d'appareil en plus du certificat.\n\nLaissez ce champ vide et validez pour demander un jeton. Pendant que Home Assistant attend, activez Remote Control, Smart Control ou Smart Connect selon votre modèle, en suivant les instructions du manuel. Cela prend jusqu'à une minute et demie.\n\nAssurez-vous que l'appareil peut joindre Home Assistant sur le port 8889. S'il ne le peut pas, obtenez un jeton par un autre moyen et collez-le ici.",
         "data": {
           "device_token": "Jeton d'appareil (laisser vide pour en demander un)"
         }
       },
       "reauth_confirm": {
         "title": "Jeton d'appareil refusé",
-        "description": "{host} n'accepte plus son jeton d'appareil. Laissez ce champ vide et validez pour que l'appareil en émette un nouveau (contrôle à distance activé, porte fermée et port 8889 joignable sur Home Assistant), ou collez un jeton obtenu par un autre moyen.",
+        "description": "{host} n'accepte plus son jeton d'appareil. Laissez ce champ vide et validez pour en demander un nouveau. Pendant que Home Assistant attend, activez Remote Control, Smart Control ou Smart Connect selon votre modèle, en suivant les instructions du manuel. Assurez-vous que l'appareil peut joindre Home Assistant sur le port 8889. S'il ne le peut pas, obtenez un jeton par un autre moyen et collez-le ici.",
         "data": {
           "device_token": "Jeton d'appareil (laisser vide pour en demander un)"
         }
@@ -3039,7 +3039,7 @@
       "invalid_ca": "Le certificat CA ou la clé privée n'a pas pu être chargé. Vérifiez que le contenu PEM est correct et que la clé correspond au certificat.",
       "unknown": "Erreur inattendue. Consultez les journaux de Home Assistant pour plus de détails.",
       "wrong_device": "Un appareil Samsung a répondu à cette adresse, mais ce n'est pas celui-ci — il a indiqué une identité différente. Vérifiez que l'adresse appartient bien à cet appareil. Pour ajouter l'autre, utilisez plutôt Ajouter un appareil.",
-      "token_not_received": "Aucun jeton d'appareil n'a été reçu. Vérifiez que le contrôle à distance est activé sur l'appareil, porte fermée, et qu'il peut joindre Home Assistant sur le port 8889 - ou collez un jeton obtenu par un autre moyen.",
+      "token_not_received": "Aucun jeton d'appareil n'a été reçu. Laissez le champ vide pour réessayer. Pendant que Home Assistant attend, activez Remote Control, Smart Control ou Smart Connect selon votre modèle, en suivant les instructions du manuel. Assurez-vous que l'appareil peut joindre Home Assistant sur le port 8889. S'il ne le peut pas, obtenez un jeton par un autre moyen et collez-le ici.",
       "invalid_token": "L'appareil a rejeté ce jeton d'appareil. Laissez le champ vide pour en demander un nouveau.",
       "callback_port_in_use": "Le port 8889 est déjà utilisé sur Home Assistant, généralement par une demande de jeton encore en attente. Réessayez dans une minute et demie.",
       "callback_cert_rejected": "L'appareil a rappelé sur le port 8889 mais a refusé le certificat auto-signé de Home Assistant. Collez le certificat CA AC14K_M et sa clé pour que LocalThings puisse en signer un qu'il accepte ; la demande de jeton sera alors relancée.",
@@ -3056,7 +3056,7 @@
       "reauth_unsupported": "Cet appareil n'a aucun identifiant à renouveler ici. S'il ne répond plus, supprimez-le puis ajoutez-le à nouveau."
     },
     "progress": {
-      "legacy_token": "En attente de l'envoi d'un jeton d'appareil par {host} à Home Assistant sur le port 8889. Cela prend jusqu'à une minute et demie."
+      "legacy_token": "En attente de l'envoi d'un jeton d'appareil par {host} à Home Assistant sur le port 8889. Pendant que Home Assistant attend, activez Remote Control, Smart Control ou Smart Connect selon votre modèle, en suivant les instructions du manuel. Cela prend jusqu'à une minute et demie."
     }
   },
   "options": {

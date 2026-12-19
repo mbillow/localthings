@@ -2995,14 +2995,14 @@
       },
       "legacy_token": {
         "title": "Token zariadenia",
-        "description": "Tento spotrebič ({host}) používa staršie lokálne API Samsung, ktoré okrem certifikátu vyžaduje aj token zariadenia.\n\nNechajte pole prázdne a odošlite, aby ho spotrebič vydal: požiada sa o token a spotrebič ho pošle späť do Home Assistant na port 8889. Najprv na spotrebiči zapnite diaľkové ovládanie (Smart Control) so zatvorenými dvierkami, inak sa do niekoľkých minút odpojí od Wi-Fi a nikdy neodpovie. Trvá to až minútu a pol.\n\nAk sa spotrebič nedostane k Home Assistant na port 8889, získajte token iným spôsobom a vložte ho sem.",
+        "description": "Tento spotrebič ({host}) používa staršie lokálne API Samsung, ktoré okrem certifikátu vyžaduje aj token zariadenia.\n\nNechajte pole prázdne a odošlite formulár na vyžiadanie tokenu. Kým Home Assistant čaká, zapnite podľa návodu k svojmu modelu funkciu Remote Control, Smart Control alebo Smart Connect. Trvá to až minútu a pol.\n\nUistite sa, že sa spotrebič dostane k Home Assistant na port 8889. Ak nie, získajte token iným spôsobom a vložte ho sem.",
         "data": {
           "device_token": "Token zariadenia (nechajte prázdne a požiada sa o nový)"
         }
       },
       "reauth_confirm": {
         "title": "Token zariadenia odmietnutý",
-        "description": "{host} už neprijíma svoj token zariadenia. Nechajte pole prázdne a odošlite, aby spotrebič vydal nový (diaľkové ovládanie zapnuté, dvierka zatvorené a port 8889 na Home Assistant dosiahnuteľný), alebo vložte token získaný inak.",
+        "description": "{host} už neprijíma svoj token zariadenia. Nechajte pole prázdne a odošlite formulár na vyžiadanie nového. Kým Home Assistant čaká, zapnite podľa návodu k svojmu modelu funkciu Remote Control, Smart Control alebo Smart Connect. Uistite sa, že sa spotrebič dostane k Home Assistant na port 8889. Ak nie, získajte token iným spôsobom a vložte ho sem.",
         "data": {
           "device_token": "Token zariadenia (nechajte prázdne a požiada sa o nový)"
         }
@@ -3039,7 +3039,7 @@
       "invalid_ca": "Certifikát CA alebo súkromný kľúč sa nepodarilo načítať. Overte, či je obsah PEM správny a či kľúč zodpovedá certifikátu.",
       "unknown": "Neočakávaná chyba. Podrobnosti nájdete v protokoloch Home Assistant.",
       "wrong_device": "Na tejto adrese odpovedal spotrebič Samsung, ale nie je to tento spotrebič – nahlásil inú identitu. Skontrolujte, či adresa patrí tomuto spotrebiču. Ak chcete pridať ten druhý, použite možnosť Pridať zariadenie.",
-      "token_not_received": "Nedorazil žiadny token zariadenia. Skontrolujte, či je na spotrebiči zapnuté diaľkové ovládanie so zatvorenými dvierkami a či sa spotrebič dostane k Home Assistant na port 8889 – alebo vložte token, ktorý ste získali inak.",
+      "token_not_received": "Nedorazil žiadny token zariadenia. Nechajte pole prázdne a skúste to znova. Kým Home Assistant čaká, zapnite podľa návodu k svojmu modelu funkciu Remote Control, Smart Control alebo Smart Connect. Uistite sa, že sa spotrebič dostane k Home Assistant na port 8889. Ak nie, získajte token iným spôsobom a vložte ho sem.",
       "invalid_token": "Spotrebič tento token zariadenia odmietol. Nechajte pole prázdne a požiadajte o nový.",
       "callback_port_in_use": "Port 8889 je v Home Assistant už obsadený, zvyčajne ešte čakajúcou žiadosťou o token. Skúste to znova o minútu a pol.",
       "callback_cert_rejected": "Spotrebič sa ozval späť na porte 8889, ale odmietol certifikát Home Assistant podpísaný sám sebou. Vložte certifikát a kľúč CA AC14K_M, aby LocalThings podpísal certifikát, ktorý prijme; žiadosť o token sa potom spustí znova.",
@@ -3056,7 +3056,7 @@
       "reauth_unsupported": "Tento spotrebič tu nemá žiadne prihlasovacie údaje na obnovenie. Ak prestal odpovedať, odstráňte ho a pridajte znova."
     },
     "progress": {
-      "legacy_token": "Čaká sa, kým {host} pošle token zariadenia do Home Assistant na port 8889. Trvá to až minútu a pol."
+      "legacy_token": "Čaká sa, kým {host} pošle token zariadenia do Home Assistant na port 8889. Kým Home Assistant čaká, zapnite podľa návodu k svojmu modelu funkciu Remote Control, Smart Control alebo Smart Connect. Trvá to až minútu a pol."
     }
   },
   "options": {
