@@ -151,18 +151,28 @@ ONBOARDING_HREFS = (
     "/sec/provisioninginfo",
 )
 
+# Tizen OCF plumbing shared by flat AV boards (TVs, monitors, soundbars) and
+# per-href Family Hub refrigerators (#1137).
+TIZEN_PLUMBING: tuple[Capability, ...] = (
+    Capability(href="/calmconnection/command"),
+    Capability(href="/capability/bixby/main/0"),
+    Capability(href="/capability/bixbyCommand/main/0"),
+    Capability(href="/devicelog/connectioninfo"),
+    # Samsung device-to-device/mirroring negotiation.
+    Capability(href="/sec/mde"),
+    Capability(href="/sec/mde/mirroring"),
+    # Cloud-session self-healing timer.
+    Capability(href="/selfhealing/session"),
+)
+
 # Plumbing that nothing will automate.
 IGNORED: list[Capability] = [
     *(Capability(href=href) for href in ONBOARDING_HREFS),
     Capability(href="/sec/languagelist"),
-    # Samsung device-to-device/mirroring negotiation.
-    Capability(href="/sec/mde"),
-    Capability(href="/sec/mde/mirroring"),
+    *TIZEN_PLUMBING,
     # Samsung Content Panel (art-store style frame content) support flags.
     Capability(href="/sec/contentPanel/support"),
     Capability(href="/sec/contentPanel/info"),
-    # Cloud-session self-healing timer.
-    Capability(href="/selfhealing/session"),
     # An action, not state: the media player plays notifications through it.
     Capability(href=HREF_AUDIO_NOTIFICATION),
 ]
