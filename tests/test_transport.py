@@ -37,6 +37,7 @@ class _FakeCoapSession:
         self.paced = 0
         self.posts: list[tuple[list[str], bytes]] = []
         self.subscribed: list[list[str]] = []
+        self.negotiated_fragment_length: int | None = None
         self.subscribe_queries: list[tuple] = []
         self.unsubscribed: list[list[str]] = []
         self.refreshed: list = []
@@ -428,7 +429,17 @@ class TestWrite:
 
 class TestObserve:
     def test_this_transport_supports_push(self, transport):
-        assert DtlsTransport.supports_observe is True
+        assert transport.supports_observe is True
+
+    def test_no_push_under_a_negotiated_fragment_length(self, transport):
+        """Issue #1154: a subscribe sends no Block2 primer, so a first
+        notification larger than the fragment killed the session."""
+        fake_of(transport).negotiated_fragment_length = 1024
+
+        assert transport.supports_observe is False
+        with pytest.raises(NotImplementedError):
+            transport.subscribe(["course", "vs", "0"])
+        assert fake_of(transport).subscribed == []
 
     def test_subscribe_and_refresh_forward_to_the_session(self, transport):
         """observe.py hands a transport straight to ObserveRefreshTask,
