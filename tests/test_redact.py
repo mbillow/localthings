@@ -361,3 +361,30 @@ def test_tv_location_and_address_fields_are_redacted():
         "x.com.samsung.tv.year": 2024,
     }
     assert redacted["/sec/tv/iotHub"]["hubInfo"] == {"hubEUI": REDACTED, "hubVersion": "6.62.13"}
+
+
+def test_redacts_remote_management_pincodes_and_devicelog_archive():
+    """/mot/setting/vs/0's pincode, /rm/state/vs/0's rmPincode, and
+    /devicelog/file's raw diagnostic ZIP must never leave HA unredacted."""
+    redacted = redact_resources(
+        {
+            "/mot/setting/vs/0": {"x.com.samsung.da.pincode": "12345678"},
+            "/rm/state/vs/0": {
+                "x.com.samsung.da.rmState": "disable",
+                "x.com.samsung.da.rmPincode": "87654321",
+            },
+            "/devicelog/file": {
+                "x.com.samsung.devicelog.file.extension": "zip",
+                "x.com.samsung.devicelog.file.data": b"PK\x03\x04dummy",
+            },
+        }
+    )
+    assert redacted["/mot/setting/vs/0"] == {"x.com.samsung.da.pincode": REDACTED}
+    assert redacted["/rm/state/vs/0"] == {
+        "x.com.samsung.da.rmState": "disable",
+        "x.com.samsung.da.rmPincode": REDACTED,
+    }
+    assert redacted["/devicelog/file"] == {
+        "x.com.samsung.devicelog.file.extension": "zip",
+        "x.com.samsung.devicelog.file.data": REDACTED,
+    }
