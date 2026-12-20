@@ -107,9 +107,6 @@ class SamsungEntityDescription:
     # Wire body -> the body to merge into the cache, for a write whose effect
     # the device reports in fields it never accepts. The wire body is unchanged.
     optimistic_fn: Callable[[dict], dict] | None = None
-    # Wire body -> the subset a Remote-Control-off confirmation must read back.
-    # For a write carrying best-effort fields beside the command's own effect.
-    confirm_body_fn: Callable[[dict], dict] | None = None
     # A write that must not be resent once it may have reached the device:
     # a lost reply can follow one that landed, and a relative seek or a skip
     # would then apply twice. A write that never left is still retried.
@@ -210,6 +207,10 @@ class ButtonDesc(SamsungEntityDescription):
     # Home Assistant's current local time so registry modules stay HA-free.
     payload_fn: ButtonPayloadFn = None
     write_fn: WriteFn = None
+    # Best-effort secondary write after the primary command succeeds:
+    # (payload, rep, resources) -> (path_segs, body) or None. Its failure is
+    # logged but never fails the primary command.
+    follow_up_fn: Callable[[Any, dict, dict], tuple[list[str], dict] | None] | None = None
     # The command field is accepted on POST but never appears in a readable
     # representation. Skip the coordinator's optimistic cache merge for it.
     write_only: bool = False

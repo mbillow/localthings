@@ -4518,12 +4518,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 if cache_before_send:
                     self._observe.restore_write_pending(write_href, previous_settle, armed_settle)
                 return False
-            confirm_body_fn = getattr(desc, "confirm_body_fn", None)
-            confirm_body = confirm_body_fn(body) if confirm_body_fn else body
             if (
                 remote_control_off
                 and not write_only
-                and not await self._took_effect(path_segs, confirm_body)
+                and not await self._took_effect(path_segs, body)
             ):
                 # Sent only because the descriptor waives Remote Control. Some
                 # boards answer 2.04 and drop a write with it off
@@ -4547,11 +4545,53 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if cache_after_ack and not write_only:
             self._observe.apply(write_href, _optimistic(body), source="optimistic")
             self._observe.mark_write_pending(write_href, settle_s=self._write_settle_s)
+        follow_up_fn = getattr(desc, "follow_up_fn", None)
+        if follow_up_fn is not None and not self._is_legacy_http():
+            await self._async_follow_up_write(bound_entity, payload, write_href, follow_up_fn)
         # A key press changes nothing a poll would read back promptly, and
         # awaiting one per key stalls a send_command burst behind it.
         if refresh and not isinstance(desc, RemoteDesc):
             await self.async_request_refresh()
         return True
+
+    def _is_legacy_http(self) -> bool:
+        return (
+            self._entry.data.get(CONF_TRANSPORT) == TRANSPORT_LEGACY_HTTP
+            or getattr(self._session, "supports_observe", True) is False
+        )
+
+    async def _async_follow_up_write(
+        self,
+        bound_entity: BoundEntity,
+        payload: Any,
+        write_href: str,
+        follow_up_fn: Callable[[Any, dict, dict], tuple[list[str], dict] | None],
+    ) -> None:
+        """Best-effort secondary write after a primary command succeeded.
+
+        Its failure is only logged: the primary command (an oven Stop) has
+        already succeeded and must not be reported as failed because a
+        follow-up cleanup write was refused or timed out.
+        """
+        resources = self.canonical_resources(bound_entity.subdevice)
+        try:
+            result = follow_up_fn(payload, self.entity_rep(write_href), resources)
+        except Exception as err:
+            self._log.warning("follow-up write_fn failed for %s: %s", write_href, err)
+            return
+        if result is None:
+            return
+        path_segs, body = result
+        follow_href = bound_entity.subdevice.to_actual("/" + "/".join(path_segs))
+        follow_segs = [s for s in follow_href.strip("/").split("/") if s]
+        try:
+            sent = await self._async_put(follow_segs, body, follow_href)
+        except Exception as err:
+            self._log.warning("best-effort follow-up write to %s failed: %s", follow_href, err)
+            return
+        if sent:
+            self._observe.apply(follow_href, body, source="optimistic")
+            self._observe.mark_write_pending(follow_href, settle_s=self._write_settle_s)
 
     async def _took_effect(
         self, path_segs: list[str], body: dict | list, *, strict: bool = False

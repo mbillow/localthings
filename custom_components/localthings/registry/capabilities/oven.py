@@ -8,7 +8,7 @@ Control off. Unproven (first HA use is also the test): sound/fastPreheat/
 naturalSteam (same RMW pattern), setpoint via /temperatures/vs/0 items RMW,
 cook time via /operational/state/vs/0's operationTime/remainingTime, mode
 select via /mode/vs/0.modes (mid-cook acceptance unknown), stop via
-state='Ready' with both timers zeroed.
+state='Ready', followed on OCF boards by a best-effort timer clear.
 
 Cycle start (issue #473) is one Collection write carrying mode, setpoint
 and cook time -- see cook.py. While a board that declares a startable mode
@@ -301,17 +301,23 @@ def _cook_time_write(p, rep, href=None, resources=None):
     return ["operational", "state", "vs", "0"], _oven_times_body(hms, resources)
 
 
-def _oven_stop_write(p, rep, href=None, resources=None):
-    """Stop and clear the timers, as the panel does when cancelling a cook.
+def _oven_stop_write(p, rep, href=None):
+    """Stop with the single-resource write proven on every oven-family board."""
+    return ["operational", "state", "vs", "0"], {"x.com.samsung.da.state": p}
 
-    A Stop carrying only `state: Ready` left a panel-programmed cook's
-    `operationTime` readable after the cancel, so HA kept showing the old
-    duration.
+
+def _oven_clear_timers_follow_up(p, rep, resources=None):
+    """Best-effort second write clearing stale cook timers after Stop.
+
+    Skipped when both timers already read zero, so an already-idle oven gets
+    no extra write. The Stop itself stays `state: Ready` so a firmware that
+    refuses these timer fields cannot prevent the oven from stopping.
     """
-    return ["operational", "state", "vs", "0"], {
-        "x.com.samsung.da.state": p,
-        **_oven_times_body("00:00:00", resources),
-    }
+    rep = rep or {}
+    timers = ("x.com.samsung.da.operationTime", "x.com.samsung.da.remainingTime")
+    if not any(rep.get(field) not in (None, "", "00:00:00") for field in timers):
+        return None
+    return ["operational", "state", "vs", "0"], _oven_times_body("00:00:00", resources)
 
 
 def _oven_mode_choices(resources):
@@ -438,9 +444,7 @@ OVEN_STOP_BUTTON = ButtonDesc(
     icon="mdi:stop",
     needs_remote_control=False,
     write_fn=_oven_stop_write,
-    # Stop's safety check with Remote Control off is that the oven reads
-    # Ready, even if a firmware ignores the timer-clearing fields.
-    confirm_body_fn=lambda body: {"x.com.samsung.da.state": body["x.com.samsung.da.state"]},
+    follow_up_fn=_oven_clear_timers_follow_up,
 )
 
 

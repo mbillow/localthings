@@ -48,11 +48,13 @@ t+4s    /operational/state/vs/0   state = "Run", opTime = "00:01:00"
         /temperatures/vs/0        desired = "30", current = "28"
 ```
 
-Stopping is a single-resource write on `/operational/state/vs/0`:
-`state: "Ready"`, plus `operationTime` and `remainingTime` at `00:00:00`
-so a cancelled programmed cook's stale duration clears too. The
-`LCD_OV_WALL_16K` omits `remainingTime`, as its timer edits do (#662).
-That is why stop has always worked while start has not.
+Stopping is an ordinary single-resource write of `state: "Ready"` on
+`/operational/state/vs/0`, which is why stop has always worked while
+start has not. After a confirmed oven Stop, LocalThings follows with a
+separate best-effort write zeroing `operationTime`/`remainingTime` so a
+cancelled programmed cook's stale duration clears without risking the
+Stop write; the `LCD_OV_WALL_16K` omits `remainingTime`, as its timer
+edits do (#662). The legacy 8888 path does not send that follow-up.
 
 Reproduced 2026-09-26 on #473's NE63A6111SS range with Bake, 350F and
 `00:10:00`: 30 s later the operational state read `Run`, `/oven/vs/0`
