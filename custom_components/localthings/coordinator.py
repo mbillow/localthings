@@ -37,7 +37,7 @@ from smartthings_local.errors import (
 )
 from smartthings_local.ocf.state_cache import StateCache
 
-from . import cloudcourse, finish, probing, tvapps
+from . import cloudcourse, finish, freezerdoor, probing, tvapps
 from .av import AVControl
 from .cleanup import async_notify_removed, async_reconcile_entities
 from .cloudcourse import CloudCourses
@@ -727,6 +727,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._cloud = CloudCourses(entry.data.get(CONF_CLOUD_COURSES))
         # When each running cycle's remainingTime arrived (issue #772).
         self._finish = finish.FinishAnchors()
+        # The freezer door on models that report it XOR the fridge door
+        # (issue #1091); see freezerdoor.py.
+        self._freezer_door = freezerdoor.FreezerDoor()
+        self._freezer_door_recheck: asyncio.TimerHandle | None = None
         # Apps a TV has been seen running, launchable by name; see tvapps.py.
         self._apps = tvapps.KnownApps(entry.data.get(CONF_KNOWN_APPS))
         # An oven cavity's mode/setpoint/cook time chosen while idle, held
@@ -896,6 +900,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         for href in tuple(self._observed_sensing):
             if rep := snapshot.get(href):
                 snapshot[href] = {**rep, range_hood.SENSING_OBSERVED: True}
+        if (rep := snapshot.get(freezerdoor.FREEZER_HREF)) and self._freezer_door_xor():
+            snapshot[freezerdoor.FREEZER_HREF] = self._with_freezer_door(rep)
         launch_rep = snapshot.get(tvapps.LAUNCH_HREF)
         if launch_rep is not None:
             snapshot[tvapps.LAUNCH_HREF] = self._with_known_apps(launch_rep)
@@ -907,6 +913,26 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return snapshot
         snapshot[cloudcourse.COURSE_HREF] = {**rep, cloudcourse.FIELD: view}
         return snapshot
+
+    def _freezer_door_xor(self) -> bool:
+        return freezerdoor.xor_encoded(self.resource(freezerdoor.INFO_HREF))
+
+    def _with_freezer_door(self, rep: dict) -> dict:
+        return {**rep, freezerdoor.FIELD: self._freezer_door.value(self._freezer_door.clock())}
+
+    @callback
+    def _recheck_freezer_door(self) -> None:
+        """Push again once the door pair has settled, as nothing else may
+        arrive to re-read the decoded freezer door."""
+        if self._closed:
+            # The add_job hop can land after async_close cancelled the last one.
+            return
+        if self._freezer_door_recheck is not None:
+            self._freezer_door_recheck.cancel()
+        # A hair past the window, so value() sees it as settled.
+        self._freezer_door_recheck = self.hass.loop.call_later(
+            freezerdoor.SETTLE_S + 0.1, self._schedule_push
+        )
 
     def _with_known_apps(self, launch_rep: dict) -> dict:
         """/sec/tv/launchapp's rep with the known apps merged in (tvapps.FIELD)."""
@@ -932,6 +958,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             rep = {**rep, finish.FIELD: field}
         if href in self._observed_sensing and rep:
             rep = {**rep, range_hood.SENSING_OBSERVED: True}
+        if href == freezerdoor.FREEZER_HREF and rep and self._freezer_door_xor():
+            rep = self._with_freezer_door(rep)
         if href == tvapps.LAUNCH_HREF and rep:
             rep = self._with_known_apps(rep)
         if href != cloudcourse.COURSE_HREF or not rep:
@@ -1124,6 +1152,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # The cache-change push may already have run without it.
             self._schedule_push()
         if (
+            self._freezer_door.observe(href, rep, self._freezer_door.clock())
+            and self._freezer_door_xor()
+        ):
+            self.hass.add_job(self._recheck_freezer_door)
+        if (
             href.endswith("/airlevelcheck/vs/0")
             and rep.get("x.com.samsung.da.autoExeState") == "Sensing"
         ):
@@ -1275,6 +1308,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         Returns None when the read fails; the caller is a retry loop and a
         single missed read is not worth surfacing.
         """
+        read_since = time.monotonic()
         try:
             code, rep, _body = await self.async_raw_read(cloudcourse.COURSE_HREF)
         except Exception:
@@ -1283,7 +1317,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return None
         if not _coap_accepted(code) or not rep:
             return None
-        self._observe.apply(cloudcourse.COURSE_HREF, rep, source="poll")
+        self._observe.apply(cloudcourse.COURSE_HREF, rep, source="poll", read_since=read_since)
         return cloudcourse.loaded_slot(rep)
 
     def apply_cloud_courses(self, names: dict[str, str], download_course: object = _KEEP) -> None:
@@ -1757,6 +1791,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._announce_task is not None:
             self._announce_task.cancel()
             self._announce_task = None
+        if self._freezer_door_recheck is not None:
+            self._freezer_door_recheck.cancel()
+            self._freezer_door_recheck = None
         self.cancel_connect()
         self.av.close()
         await self.playback.async_close()
@@ -2102,6 +2139,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
             results = {}
             if awake is not None:
+                read_since = time.monotonic()
                 results = dict(
                     iter_resources(sess, [awake], timeout=self._FLAT_TIMEOUT_S, logger=self._log)
                 )
@@ -2111,7 +2149,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     )
                 if reads_off(results[awake]):
                     with contextlib.suppress(Exception):
-                        self._observe.apply(awake, results[awake], source="poll")
+                        self._observe.apply(
+                            awake, results[awake], source="poll", read_since=read_since
+                        )
                     raise BoardInStandby(f"{awake} reads off")
                 if back:
                     self.av.coming_on.defer_full_read()
@@ -2265,6 +2305,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return (stop is not None and stop.is_set()) or self._session is not session
 
         results = {}
+        # A push during the pass is newer than what it read (issue #1091).
+        read_since = time.monotonic()
         try:
             reps = list(
                 iter_resources(
@@ -2282,7 +2324,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         for href, rep in reps:
             try:
                 if apply:
-                    self._observe.apply(href, rep, source="poll")
+                    self._observe.apply(href, rep, source="poll", read_since=read_since)
             except Exception as e:  # one bad rep mustn't end the pass
                 self._log.debug("sub-poll %s: %s", href, e)
                 continue
@@ -4017,6 +4059,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._note_other_hosts()
 
         async with self._poll_lock():
+            # Before the read: a push after this is newer than what the
+            # sweep returns for that href (issue #1091).
+            read_since = time.monotonic()
             # _standby_cycle keeps the last cycle's outcome until this one ends:
             # a key sent during the poll is judged by it (av._known_off).
             try:
@@ -4077,6 +4122,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     self._log.info("poll failed, reconnecting: %s", e)
                 await self.hass.async_add_executor_job(self._close_session)
                 await asyncio.sleep(self._RECONNECT_PAUSE_S)
+                read_since = time.monotonic()
                 try:
                     resources = await self.hass.async_add_executor_job(self._poll_once)
                 except BoardInStandby as e2:
@@ -4208,9 +4254,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # authoritative state regardless. It only triggers extra
             # hot/warm subpolls this cycle so a channel gone silent without
             # a reconnect still gets fresher-than-30s data.
-            sweep_mismatch = self._observe.log_sweep_discrepancies(resources)
+            sweep_mismatch = self._observe.log_sweep_discrepancies(resources, read_since)
         for href, rep in resources.items():
-            self._observe.apply(href, rep, source=source)
+            self._observe.apply(href, rep, source=source, read_since=read_since)
 
         if not first_cycle:
             await self._recover_dormant()
@@ -5012,9 +5058,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if readback:
             try:
                 sess.pace()
+                read_since = time.monotonic()
                 rcode, rep = sess.read(path_segs, timeout=10.0)
                 if rcode == 0x45 and isinstance(rep, dict):
-                    self._observe.apply(href, rep, source="poll")
+                    self._observe.apply(href, rep, source="poll", read_since=read_since)
                     new_rep = rep
                 elif rcode == 0x45 and isinstance(rep, list):
                     # Reported, never applied. A prefixed subdevice's
@@ -5080,6 +5127,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 "max_payload_bytes": self._LARGE_READ_MAX_BYTES,
                 "max_blocks": self._LARGE_READ_MAX_BLOCKS,
             }
+        read_since = time.monotonic()
         try:
             code, body = sess.read(path_segs, timeout=timeout, query=query, **caps)
         except DecodeError as e:
@@ -5089,7 +5137,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             code, body = e.code, e.payload
         if code == 0x45 and isinstance(body, dict):
             if not query:
-                self._observe.apply(href, body, source="poll")
+                self._observe.apply(href, body, source="poll", read_since=read_since)
             rep = body
         return code, rep, body
 

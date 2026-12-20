@@ -267,9 +267,9 @@ async def test_the_full_read_lands_as_the_sweep(hass: HomeAssistant) -> None:
     applied = []
     apply = coordinator._observe.apply
 
-    def _spy(href, rep, source):
+    def _spy(href, rep, source, **kwargs):
         applied.append((href, source))
-        return apply(href, rep, source)
+        return apply(href, rep, source, **kwargs)
 
     with patch.object(coordinator._observe, "apply", _spy):
         await _full_poll(coordinator)
