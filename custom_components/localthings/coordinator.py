@@ -3808,6 +3808,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             sess = self._session
             if sess is None:
                 return
+            if not sess.supports_observe:
+                # Known only once connected: a negotiated fragment length.
+                self._observe.abandon_observe_attempt()
+                return
             subscribed = await self.hass.async_add_executor_job(
                 self._observe.subscribe_hrefs, sess, hrefs
             )
