@@ -134,6 +134,33 @@ def test_cbor_tags_keep_their_tag_number_and_payload():
     _json_round_trip(safe)
 
 
+def test_a_cyclic_cbor_tag_terminates_without_marking_shared_siblings():
+    cbor2 = pytest.importorskip("cbor2")
+    # Tag 28 (shareable) -> Tag 42 -> Tag 29 (sharedref 0): a self-referential CBORTag.
+    tag = cbor2.loads(b"\xd8\x1c\xd8\x2a\xd8\x1d\x00")
+    safe = json_safe(tag)
+    assert safe == {TYPE_KEY: "tag", "tag": 42, "value": {TYPE_KEY: "cycle"}}
+    _json_round_trip(safe)
+
+    shared = cbor2.CBORTag(42, "ok")
+    siblings = json_safe([shared, shared])
+    assert siblings == [
+        {TYPE_KEY: "tag", "tag": 42, "value": "ok"},
+        {TYPE_KEY: "tag", "tag": 42, "value": "ok"},
+    ]
+    _json_round_trip(siblings)
+
+
+def test_negative_max_inline_bytes_inlines_no_bytes():
+    blob = b"abcdef"
+    marker = json_safe(blob, max_inline_bytes=-1)
+    assert marker["len"] == len(blob)
+    assert marker["sha256"] == hashlib.sha256(blob).hexdigest()
+    assert marker["truncated"] is True
+    assert base64.b64decode(marker["base64"]) == b""
+    _json_round_trip(marker)
+
+
 def test_from_json_safe_leaves_ordinary_data_alone():
     rep = {"a": [1, "two", {"three": None}]}
     assert from_json_safe(rep) == rep

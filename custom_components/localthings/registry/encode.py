@@ -40,7 +40,7 @@ MAX_INLINE_BYTES = 64 * 1024
 
 
 def _bytes_marker(raw: bytes, max_inline: int) -> dict[str, Any]:
-    head = raw[:max_inline]
+    head = raw[: max(0, max_inline)]
     marker: dict[str, Any] = {
         TYPE_KEY: "bytes",
         "len": len(raw),
@@ -103,7 +103,14 @@ def _walk(value: Any, max_inline: int, seen: set[int]) -> Any:
 
     tag = getattr(value, "tag", None)
     if tag is not None and hasattr(value, "value"):  # cbor2.CBORTag
-        return {TYPE_KEY: "tag", "tag": tag, "value": _walk(value.value, max_inline, seen)}
+        if id(value) in seen:
+            return {TYPE_KEY: "cycle"}
+        seen = seen | {id(value)}
+        return {
+            TYPE_KEY: "tag",
+            "tag": _walk(tag, max_inline, seen),
+            "value": _walk(value.value, max_inline, seen),
+        }
 
     # Deliberately last, and deliberately not a raise: an export path
     # losing one field is recoverable, an export path raising loses the
