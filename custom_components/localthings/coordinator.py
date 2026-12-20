@@ -4424,6 +4424,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         write_only = getattr(desc, "write_only", False) or bool(
             desc.command_fn and desc.command_fn(payload)
         )
+        settle_s = getattr(desc, "write_settle_s", None)
+        if settle_s is None:
+            settle_s = self._write_settle_s
         previous_settle = self._observe.settle_deadline(write_href)
         armed_settle = 0.0
         # A prepared payload is only known once sent, so its cache update
@@ -4471,9 +4474,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         if cache_before_send:
             self._observe.apply(write_href, _optimistic(body), source="optimistic")
-            armed_settle = self._observe.mark_write_pending(
-                write_href, settle_s=self._write_settle_s
-            )
+            armed_settle = self._observe.mark_write_pending(write_href, settle_s=settle_s)
 
         def _rearm() -> None:
             nonlocal armed_settle
@@ -4483,9 +4484,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # revert-then-reapply symptom settle_s exists to prevent (issue
             # #9). Re-arm it fresh now that the write actually landed.
             if cache_before_send:
-                armed_settle = self._observe.mark_write_pending(
-                    write_href, settle_s=self._write_settle_s
-                )
+                armed_settle = self._observe.mark_write_pending(write_href, settle_s=settle_s)
 
         def _prepare_body() -> dict | None:
             nonlocal body
@@ -4544,7 +4543,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             raise
         if cache_after_ack and not write_only:
             self._observe.apply(write_href, _optimistic(body), source="optimistic")
-            self._observe.mark_write_pending(write_href, settle_s=self._write_settle_s)
+            self._observe.mark_write_pending(write_href, settle_s=settle_s)
         # A key press changes nothing a poll would read back promptly, and
         # awaiting one per key stalls a send_command burst behind it.
         if refresh and not isinstance(desc, RemoteDesc):
