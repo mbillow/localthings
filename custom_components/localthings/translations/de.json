@@ -2796,6 +2796,9 @@
       "auto_power_down": {
         "name": "Automatisches Ausschalten"
       },
+      "sound_grouping": {
+        "name": "Klanggruppierung"
+      },
       "auto_update": {
         "name": "Automatische Aktualisierung"
       },
