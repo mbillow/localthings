@@ -593,3 +593,26 @@ class TestLargeReadCaps:
             max_blocks=4096,
         )
         assert calls == [(120.0, {"max_payload_bytes": 1 << 22, "max_blocks": 4096})]
+
+    @pytest.mark.parametrize("path", _COLLECTION_PATHS)
+    def test_a_large_read_forwards_caps_to_batch_fallback_and_cached_batch(
+        self, transport, monkeypatch, path
+    ):
+        calls = []
+        batch = [{"href": "/power/vs/0", "rep": {"x.com.samsung.da.power": "On"}}]
+
+        def get(path_segs, query=(), timeout=None, **caps):
+            calls.append((tuple(query), caps))
+            return 0x45, cbor2.dumps(batch if query else {"links": []})
+
+        monkeypatch.setattr(fake_of(transport), "get", get)
+        expected_caps = {"max_payload_bytes": 1 << 22, "max_blocks": 4096}
+
+        code, body = transport.read(path, timeout=120.0, **expected_caps)
+        assert (code, body) == (0x45, batch)
+        assert calls == [((), expected_caps), (("if=oic.if.b",), expected_caps)]
+
+        calls.clear()
+        code, body = transport.read(path, timeout=120.0, **expected_caps)
+        assert (code, body) == (0x45, batch)
+        assert calls == [(("if=oic.if.b",), expected_caps)]

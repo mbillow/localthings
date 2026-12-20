@@ -364,12 +364,6 @@ class DtlsTransport:
         max_blocks: int | None,
     ) -> tuple[int, Any]:
         path = list(path_segs)
-        # LCD_R18 collections (#597) and the R18_BIXBY wall unit's
-        # UUID-prefixed collection return links unless asked for the batch.
-        seed = not query and _is_device_collection(path)
-        if seed and tuple(path) in self._batch_paths:
-            return _decode_read(*session.get(path, query=list(_BATCH_QUERY), timeout=timeout))
-        deadline = time.monotonic() + timeout
         caps = {
             name: value
             for name, value in (
@@ -378,6 +372,14 @@ class DtlsTransport:
             )
             if value is not None
         }
+        # LCD_R18 collections (#597) and the R18_BIXBY wall unit's
+        # UUID-prefixed collection return links unless asked for the batch.
+        seed = not query and _is_device_collection(path)
+        if seed and tuple(path) in self._batch_paths:
+            return _decode_read(
+                *session.get(path, query=list(_BATCH_QUERY), timeout=timeout, **caps)
+            )
+        deadline = time.monotonic() + timeout
         code, body = _decode_read(*session.get(path, query=tuple(query), timeout=timeout, **caps))
         if seed and code == 0x45 and isinstance(body, dict) and isinstance(body.get("links"), list):
             session.pace()
@@ -385,7 +387,7 @@ class DtlsTransport:
             if remaining <= 0:
                 raise TimeoutError("device batch read exhausted its timeout")
             code, body = _decode_read(
-                *session.get(path, query=list(_BATCH_QUERY), timeout=remaining)
+                *session.get(path, query=list(_BATCH_QUERY), timeout=remaining, **caps)
             )
             if code == 0x45 and isinstance(body, list):
                 self._batch_paths.add(tuple(path))
