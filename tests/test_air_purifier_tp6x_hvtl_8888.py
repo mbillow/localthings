@@ -46,6 +46,9 @@ def test_routes_to_the_air_purifier_and_binds_every_resource():
     assert state["filter_progress"] == 16
     assert (state["humidity"], state["target_humidity"]) == (35, 60)
     assert state["humidifier"] is False
+    # speedLevel is its fan control, as on the TP6X_VTL_16K.
+    assert "airflow_fan" in state
+    assert "fan_speed_level" not in state
 
 
 def test_only_light_is_still_reported_unmapped():
@@ -75,3 +78,17 @@ def test_a_coap_purifiers_empty_humidity_href_stays_ignored():
     rep: dict = {}
     assert air_purifier.HUMIDITY.match_fn is not None
     assert not air_purifier.HUMIDITY.match_fn(rep, {})
+
+
+def test_a_humidity_reading_without_a_target_gets_no_target_number():
+    rep = {"x.com.samsung.da.humidity": "40"}
+    target = next(d for d in air_purifier.HUMIDITY.entities if d.key == "target_humidity")
+    assert target.exists_fn is not None
+    assert not target.exists_fn(rep, {})
+    assert target.exists_fn({**rep, "x.com.samsung.da.desiredHumidity": "60"}, {})
+
+
+def test_the_fan_write_goes_to_wind_speed_level():
+    assert _write(air_purifier.AIRFLOW_LEVEL_FAN, "airflow_fan", ("speed", 2)) == {
+        "Device": {"Wind": {"speedLevel": 2}}
+    }

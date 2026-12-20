@@ -23,6 +23,7 @@ round (collided Low/Medium on one, stuck at 0 on the other).
 """
 
 import re
+from dataclasses import replace
 
 from ..batch import is_stub_rep
 from ..capability import Capability
@@ -260,12 +261,20 @@ AIRFLOW_GENERIC = Capability(
 _SPEED_LEVEL = "x.com.samsung.da.speedLevel"
 
 
+# The 8888 purifier boards whose speedLevel is the fan control. The
+# TP6X_HVTL_17K (#1178) is assumed to take it like the TP6X_VTL_16K, over
+# the same bridge and wrapper; that write is unconfirmed on it.
+_SPEED_LEVEL_BOARDS = frozenset({"VTL", "HVTL"})
+
+
 def is_tp6x_vtl(resources) -> bool:
-    """The 8888 TP6X_VTL_16K purifier (#608), by the same whole-token match
-    on modelNum or description that routes it."""
+    """The 8888 TP6X_VTL_16K purifier (#608) or its humidifying TP6X_HVTL_17K
+    sibling (#1178), by a whole-token match on modelNum or description."""
     info = resources.get("/information/vs/0") or {}
     return any(
-        "VTL" in re.split(r"[^A-Z0-9]+", str(info.get(field, "")).upper())
+        not _SPEED_LEVEL_BOARDS.isdisjoint(
+            re.split(r"[^A-Z0-9]+", str(info.get(field, "")).upper())
+        )
         for field in ("x.com.samsung.da.modelNum", "x.com.samsung.da.description")
     )
 
@@ -931,14 +940,22 @@ def _has_humidity(rep, resources):
     return "x.com.samsung.da.humidity" in rep
 
 
+def _has_desired_humidity(rep, resources):
+    return "x.com.samsung.da.desiredHumidity" in rep
+
+
 # The TP6X_HVTL_17K's humidity over 8888 (#1178), which legacy_http lands
 # where the CoAP dehumidifiers keep theirs, so it reads with their entities.
-# The target's write is unconfirmed on this purifier.
+# The target appears only where a target is reported, and its write is
+# unconfirmed on this purifier.
 HUMIDITY = Capability(
     href="/humidity/vs/0",
     poll_tier="warm",
     match_fn=_has_humidity,
-    entities=dehumidifier.HUMIDITY.entities,
+    entities=tuple(
+        replace(desc, exists_fn=_has_desired_humidity) if desc.key == "target_humidity" else desc
+        for desc in dehumidifier.HUMIDITY.entities
+    ),
 )
 
 
