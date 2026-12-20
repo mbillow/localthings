@@ -1106,6 +1106,38 @@ async def test_read_resource_still_answers_an_admin_user(
     assert response["resources"]["/mode/vs/0"] == {"x.field": "cached"}
 
 
+@pytest.mark.parametrize("user_kind", ["admin", "owner"])
+@pytest.mark.parametrize(
+    ("service", "data"),
+    [
+        (SERVICE_READ_RESOURCE, {}),
+        (SERVICE_WRITE_RESOURCE, {"writes": [{"href": "/mode/vs/0", "payload": {"x": 1}}]}),
+        (SERVICE_OBSERVE_RESOURCE, {"href": "/mode/vs/0", "duration": 1}),
+    ],
+)
+async def test_raw_actions_refuse_an_inactive_admin_user(
+    hass, coordinator, device_id, hass_admin_user, hass_owner_user, user_kind, service, data
+):
+    fake = _FakeSession()
+    coordinator._session = fake
+    user = {"admin": hass_admin_user, "owner": hass_owner_user}[user_kind]
+    user.is_active = False
+
+    with pytest.raises(Unauthorized):
+        await hass.services.async_call(
+            DOMAIN,
+            service,
+            data,
+            target={"device_id": device_id},
+            blocking=True,
+            return_response=True,
+            context=Context(user_id=user.id),
+        )
+
+    assert fake.get_calls == []
+    assert fake.post_calls == []
+
+
 # ----------------------------------------------------------------------
 # Options-flow debug panel, rewired onto write_resource (issue #300)
 # ----------------------------------------------------------------------
