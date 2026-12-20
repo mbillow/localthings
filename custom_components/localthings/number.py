@@ -14,6 +14,7 @@ from .const import DOMAIN
 from .coordinator import LocalThingsCoordinator
 from .entity import LocalThingsEntity, async_add_bound_entities
 from .registry.capabilities.cooktop import LEGACY_HOOD_MODE, paired_hood_running
+from .registry.discovery import BoundEntity, bound_from
 from .registry.entities import NumberDesc
 
 
@@ -28,12 +29,15 @@ async def async_setup_entry(
         coordinator,
         async_add_entities,
         lambda b: isinstance(b.desc, NumberDesc),
-        lambda b: (
-            LocalThingsPairedHoodTimer(coordinator, b)
-            if b.capability is LEGACY_HOOD_MODE
-            else LocalThingsNumber(coordinator, b)
-        ),
+        lambda b: number_entity(coordinator, b),
     )
+
+
+def number_entity(coordinator: LocalThingsCoordinator, bound: BoundEntity) -> NumberEntity:
+    """The number entity class for `bound`."""
+    if bound_from(bound, LEGACY_HOOD_MODE):
+        return LocalThingsPairedHoodTimer(coordinator, bound)
+    return LocalThingsNumber(coordinator, bound)
 
 
 class LocalThingsNumber(LocalThingsEntity, NumberEntity):
