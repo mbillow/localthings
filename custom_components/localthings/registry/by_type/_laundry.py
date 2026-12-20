@@ -29,3 +29,12 @@ AWM_M64_IGNORED = (
     # /subdevices/vs/0, not state.
     Capability(href="/subdevice/vs/0"),
 )
+
+# Remote-management plumbing on a DA_WM_TP2_20_COMMON washer (#1165), the
+# same hrefs a Family Hub serves (by_type/refrigerator.py): an empty micom
+# hook, the remote-management state with its PIN, and the Wi-Fi RSSI.
+REMOTE_MANAGEMENT_IGNORED = (
+    Capability(href="/rm/micomdata/vs/0"),
+    Capability(href="/rm/state/vs/0"),
+    Capability(href="/rm/wifi/vs/0"),
+)
