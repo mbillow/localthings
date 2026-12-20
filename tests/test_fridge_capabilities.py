@@ -85,20 +85,49 @@ class TestTempSetpointGeneric:
         path, body = result
 
         assert path == ["temperatures", "vs", "0"]
-        items = body["x.com.samsung.da.items"]
-        assert items[0] == resources["/temperatures/vs/0"]["x.com.samsung.da.items"][0]
-        assert items[1] == {
-            "x.com.samsung.da.id": "1",
-            "x.com.samsung.da.description": "Fridge",
-            "x.com.samsung.da.desired": "40",
-            "x.com.samsung.da.current": "37",
-            "x.com.samsung.da.maximum": "44",
-            "x.com.samsung.da.minimum": "34",
-            "x.com.samsung.da.unit": "Fahrenheit",
+        assert body == {
+            "x.com.samsung.da.items": [
+                {
+                    "x.com.samsung.da.id": "1",
+                    "x.com.samsung.da.description": "Fridge",
+                    "x.com.samsung.da.desired": "40",
+                    "x.com.samsung.da.current": "37",
+                    "x.com.samsung.da.maximum": "44",
+                    "x.com.samsung.da.minimum": "34",
+                    "x.com.samsung.da.unit": "Fahrenheit",
+                }
+            ]
         }
         assert (
             resources["/temperatures/vs/0"]["x.com.samsung.da.items"][1]["x.com.samsung.da.desired"]
             == "37"
+        )
+
+    def test_missing_cached_item_falls_back_to_partial_item(self):
+        from tests.conftest import _load_device
+
+        resources = dict(_load_device("refrigerator_25k_ref_lcd_fhub"))
+        vendor_rep = resources["/temperatures/vs/0"]
+        resources["/temperatures/vs/0"] = {
+            "x.com.samsung.da.items": [vendor_rep["x.com.samsung.da.items"][0]]
+        }
+        desc = next(e for e in fridge.TEMP_SETPOINT.entities if isinstance(e, NumberDesc))
+        assert desc.write_fn is not None
+        write_fn = cast("Callable[..., tuple[list[str], dict] | None]", desc.write_fn)
+
+        result = write_fn(
+            4,
+            resources["/temperature/desired/cooler/0"],
+            href="/temperature/desired/cooler/0",
+            resources=resources,
+        )
+        assert result == (
+            ["temperatures", "vs", "0"],
+            {
+                "x.com.samsung.da.items": [
+                    {"x.com.samsung.da.id": "1", "x.com.samsung.da.desired": "4"}
+                ]
+            },
         )
 
 
@@ -156,6 +185,37 @@ class TestTemperaturesFallback:
         )
         assert desc.unit_fn is not None
         assert desc.unit_fn({"x.com.samsung.da.items": []}) == "°F"
+
+    def test_setpoint_write_uses_complete_matching_item_from_rep(self):
+        from tests.conftest import _load_device
+
+        rep = _load_device("refrigerator_dongle_0281_8888")["/temperatures/vs/0"]
+        desc = next(
+            e
+            for e in fridge.TEMPERATURES_FALLBACK.entities
+            if e.key == "fridge_setpoint" and isinstance(e, NumberDesc)
+        )
+        assert desc.write_fn is not None
+        write_fn = cast("Callable[..., tuple[list[str], dict] | None]", desc.write_fn)
+
+        result = write_fn(6, rep)
+        assert result == (
+            ["temperatures", "vs", "0"],
+            {
+                "x.com.samsung.da.items": [
+                    {
+                        "x.com.samsung.da.id": "1",
+                        "x.com.samsung.da.description": "Fridge",
+                        "x.com.samsung.da.name": "Fridge",
+                        "x.com.samsung.da.current": 5.0,
+                        "x.com.samsung.da.desired": "6",
+                        "x.com.samsung.da.minimum": 1,
+                        "x.com.samsung.da.maximum": 7,
+                        "x.com.samsung.da.unit": "Celsius",
+                    }
+                ]
+            },
+        )
 
 
 class TestDefrostBlockStatus:

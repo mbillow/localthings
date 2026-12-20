@@ -71,8 +71,9 @@ def _setpoint_write():
     return desc.write_fn
 
 
-def test_setpoint_write_sends_full_vendor_items_rmw():
-    """Issue #1113: a one-item partial write gets 4.00 on this Family Hub."""
+def test_setpoint_write_sends_complete_matching_item():
+    """Issue #1113: a one-item partial write gets 4.00 on this Family Hub;
+    one complete matching item is accepted and omits the other compartment."""
     _, resources = _fridge()
     result = _setpoint_write()(
         4,
@@ -86,21 +87,13 @@ def test_setpoint_write_sends_full_vendor_items_rmw():
     assert body == {
         "x.com.samsung.da.items": [
             {
-                "x.com.samsung.da.id": "0",
-                "x.com.samsung.da.current": "-19",
-                "x.com.samsung.da.desired": "-19",
-                "x.com.samsung.da.minimum": "-23",
-                "x.com.samsung.da.maximum": "-15",
-                "x.com.samsung.da.unit": "Celsius",
-            },
-            {
                 "x.com.samsung.da.id": "1",
                 "x.com.samsung.da.current": "3",
                 "x.com.samsung.da.desired": "4",
                 "x.com.samsung.da.minimum": "1",
                 "x.com.samsung.da.maximum": "7",
                 "x.com.samsung.da.unit": "Celsius",
-            },
+            }
         ]
     }
     assert (
@@ -119,6 +112,15 @@ def test_setpoint_write_updates_freezer_item_and_rounds():
     )
     assert result is not None
     _, body = result
-    items = body["x.com.samsung.da.items"]
-    assert items[0]["x.com.samsung.da.desired"] == "-18"
-    assert items[1]["x.com.samsung.da.desired"] == "3"
+    assert body == {
+        "x.com.samsung.da.items": [
+            {
+                "x.com.samsung.da.id": "0",
+                "x.com.samsung.da.current": "-19",
+                "x.com.samsung.da.desired": "-18",
+                "x.com.samsung.da.minimum": "-23",
+                "x.com.samsung.da.maximum": "-15",
+                "x.com.samsung.da.unit": "Celsius",
+            }
+        ]
+    }
