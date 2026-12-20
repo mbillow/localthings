@@ -95,6 +95,12 @@ class SamsungEntityDescription:
     # False for a write the appliance takes with Remote Control off; the
     # coordinator then leaves the refusal, if any, to the appliance.
     needs_remote_control: bool = True
+    validate_fn: ValidateFn = None
+    # Revalidate under the session lock. The validator must reject incomplete
+    # snapshots when a required read fails.
+    validation_hrefs: tuple[str, ...] = ()
+    # Only a fresh reading can supply the other fields affected by this write.
+    skip_optimistic: bool = False
     # Some boards apply a write but answer 4.00; require a fresh matching GET
     # before accepting it, including a refusal of a value already set (a no-op).
     # Raw writes retain the device's response.
@@ -121,6 +127,9 @@ class SamsungEntityDescription:
     # The device can refuse a command inside a 2.04 and say so in the body,
     # {"controlResponse": {"result": false}} (AV boards).
     control_response: bool = False
+    # Overrides the family's write-settle window, for a resource the board
+    # reads back at once; None keeps the family's.
+    write_settle_s: float | None = None
 
     def __post_init__(self) -> None:
         # Excluded is the normal state of a dynamic entity, so neither
@@ -129,6 +138,8 @@ class SamsungEntityDescription:
             self.prune_when_excluded or self.supersedes or self.replaces_siblings
         ):
             raise ValueError(f"{self.key}: registry removal can't apply to dynamic_presence")
+        if self.validation_hrefs and self.validate_fn is None:
+            raise ValueError(f"{self.key}: validation_hrefs needs validate_fn")
         if self.prune_when_excluded and self.exists_fn is None:
             raise ValueError(f"{self.key}: prune_when_excluded needs an exists_fn")
 
@@ -181,14 +192,12 @@ class SelectDesc(SamsungEntityDescription):
     # identically to the current state and every option.
     display_fn: DisplayFn = None
     write_fn: WriteFn = None
-    validate_fn: ValidateFn = None
 
 
 @dataclass(frozen=True, kw_only=True)
 class SwitchDesc(SamsungEntityDescription):
     device_class: str | None = None
     write_fn: WriteFn = None
-    validate_fn: ValidateFn = None
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -234,7 +243,6 @@ class NumberDesc(SamsungEntityDescription):
     # (rep, resources) -> (min, max, step), or None to fall through to the
     # per-rep overrides above -- for bounds that live on a sibling href.
     bounds_fn: Callable[[dict, dict], tuple[float, float, float] | None] | None = None
-    validate_fn: ValidateFn = None
     range_field: str | None = None  # resource field containing [min, max] list
     write_fn: WriteFn = None
 
@@ -338,7 +346,6 @@ class MediaPlayerDesc(SamsungEntityDescription):
     # every command, as the soundbars do.
     supported_commands_fn: Callable[[dict], frozenset[str]] | None = None
     write_fn: MediaWriteFn = None
-    validate_fn: ValidateFn = None
 
 
 @dataclass(frozen=True, kw_only=True)

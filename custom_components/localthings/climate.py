@@ -276,6 +276,17 @@ def _temps_vs_item(rep: dict) -> dict:
     return {}
 
 
+def _same_unit(ocf_units, vendor_unit) -> bool:
+    """Whether the OCF resource's `units` ('C'/'F') names the vendor item's
+    `unit` ('Celsius'/'Fahrenheit')."""
+    return (
+        isinstance(ocf_units, str)
+        and isinstance(vendor_unit, str)
+        and bool(ocf_units)
+        and vendor_unit[:1].upper() == ocf_units[:1].upper()
+    )
+
+
 class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
     """Composite climate entity for a Samsung air conditioner."""
 
@@ -644,13 +655,21 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         at accessory creation, so an offline load answering with HA's generic
         7-35 defaults leaves a slider that writes values the unit rejects.
         """
-        r = (self._rep(TEMP_DESIRED_HREF) or self._capability_rep(TEMP_DESIRED_HREF)).get("range")
-        if isinstance(r, (list, tuple)) and len(r) == 2:
-            return r
+        ocf = self._rep(TEMP_DESIRED_HREF) or self._capability_rep(TEMP_DESIRED_HREF)
+        r = ocf.get("range")
         item = self._temps_vs() or self._capability_temps_vs()
         lo = _num(item.get("x.com.samsung.da.minimum"))
         hi = _num(item.get("x.com.samsung.da.maximum"))
-        return [lo, hi] if (lo is not None and hi is not None) else None
+        vendor = [lo, hi] if (lo is not None and hi is not None) else None
+        if not (isinstance(r, (list, tuple)) and len(r) == 2):
+            return vendor
+        # Neither range is enforced on its own: a SAC_NEOFORTE on a MIM-H05UN
+        # reports [60, 86] °F on the OCF resource but 46-86 on the vendor one,
+        # and takes 50 through either (#1147), while other boards report the
+        # OCF range wider. Offer both, when they're in the same unit.
+        if vendor is not None and _same_unit(ocf.get("units"), item.get("x.com.samsung.da.unit")):
+            return [min(float(r[0]), lo), max(float(r[1]), hi)]
+        return r
 
     @property
     def min_temp(self) -> float:

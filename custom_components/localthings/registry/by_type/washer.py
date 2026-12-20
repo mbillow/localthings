@@ -2,7 +2,7 @@
 
 from ..capabilities import common, dishwasher, ignored, laundry, washer
 from ._base import DeviceRegistry, _build
-from ._laundry import AWM_M64_IGNORED, AWM_M64_SOUND
+from ._laundry import AWM_M64_IGNORED, AWM_M64_SOUND, REMOTE_MANAGEMENT_IGNORED
 
 REGISTRY = DeviceRegistry(
     name="washer",
@@ -14,6 +14,7 @@ REGISTRY = DeviceRegistry(
             laundry.SOUND_MODE,
             *AWM_M64_SOUND,
             *AWM_M64_IGNORED,
+            *REMOTE_MANAGEMENT_IGNORED,
             washer.WASHER_SETTINGS,
             washer.WASHER_COURSE,
             washer.DRLC,

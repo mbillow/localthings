@@ -461,6 +461,8 @@ AV_SOUND_SETTING = Capability(
 
 # isSupport is ignored, as for REAR_FAMILY: the current value being one of
 # the advertised options is the evidence (HW-Q990H; the S61B reports none).
+_PARTY_MODE = "x.com.samsung.networkaudio.partyMode"
+
 REAR_SPEAKER_POSITION = Capability(
     href="/sec/networkaudio/surroundspeaker",
     poll_tier="warm",
@@ -472,6 +474,16 @@ REAR_SPEAKER_POSITION = Capability(
             entity_category="config",
             exists_fn=_has_rear_position,
             write_fn=_write("x.com.samsung.networkaudio.currentRearPosition", str),
+        ),
+        # Sound Grouping: the bar and its wireless rears play at full volume
+        # as one group. 0 off, 1 on; read and written on an HW-Q990D (#1166).
+        SwitchDesc(
+            key="sound_grouping",
+            field=_PARTY_MODE,
+            entity_category="config",
+            exists_fn=lambda rep, resources: isinstance(rep.get(_PARTY_MODE), int),
+            value_fn=lambda v: v == 1,
+            write_fn=_write(_PARTY_MODE, _int_on),
         ),
     ),
 )
@@ -922,11 +934,9 @@ COVERAGE: list[Capability] = [
     Capability(href="/sec/networkaudio/volumeUpDown"),
     # Cloud, voice-assistant and log plumbing on the HW-Q935GF (#853), the
     # same set the TVs carry (capabilities/tv.py).
-    Capability(href="/calmconnection/command"),
     Capability(href="/capability/sec.calmConnectionCare/main/0"),
     Capability(href="/capability/sec.diagnosticsInformation/main/0"),
     Capability(href="/capability/sec.wifiConfiguration/main/0"),
-    Capability(href="/devicelog/connectioninfo"),
     Capability(href="/devicelog/dump"),
     Capability(href="/edgeclient/info/vs/0"),
     Capability(href="/sec/networkaudio/av/logTrigger"),

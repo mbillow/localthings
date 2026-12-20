@@ -891,6 +891,13 @@
           "high": "Élevée"
         }
       },
+      "range_temperature_unit": {
+        "name": "Unité de température",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
       "cooking_mode": {
         "name": "Mode de cuisson",
         "state": {
@@ -2516,6 +2523,9 @@
       "air_purify": {
         "name": "Purification de l'air"
       },
+      "humidifier": {
+        "name": "Humidificateur"
+      },
       "auto_clean": {
         "name": "Nettoyage automatique"
       },
@@ -2788,6 +2798,9 @@
       },
       "auto_power_down": {
         "name": "Arrêt automatique"
+      },
+      "sound_grouping": {
+        "name": "Regroupement du son"
       },
       "auto_update": {
         "name": "Mise à jour automatique"
@@ -3218,6 +3231,9 @@
     }
   },
   "exceptions": {
+    "range_unit_unavailable": {
+      "message": "Activez la commande à distance et attendez que le four et la table de cuisson soient au repos avant de changer l’unité."
+    },
     "remote_control_disabled": {
       "message": "Le contrôle à distance est désactivé sur cet appareil. Consultez le manuel de votre appareil pour savoir comment activer le contrôle à distance afin que Home Assistant puisse le piloter."
     },

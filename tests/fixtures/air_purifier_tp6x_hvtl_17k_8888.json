@@ -1,0 +1,125 @@
+{
+  "note": "TP6X_HVTL_17K humidifier air purifier (AX40M6580DMD) over 8888 (issue #1178): the `transport.bodies` block of a LocalThings 0.42.0 diagnostics download, powered on, verbatim except the alarms' triggeredTime. Carries no serial or uuid.",
+  "device_type": "Air_Purifier",
+  "bodies": {
+    "Alarms": [
+      {
+        "alarmType": "Device",
+        "code": "ErrorCode_OFF",
+        "id": "0"
+      },
+      {
+        "alarmType": "Device",
+        "code": "FilterAlarm_OFF",
+        "id": "1"
+      },
+      {
+        "alarmType": "Device",
+        "code": "WaterSupplement_OFF",
+        "id": "2"
+      },
+      {
+        "alarmType": "Device",
+        "code": "WaterReplacing_OFF",
+        "id": "3"
+      }
+    ],
+    "Consumables": [
+      {
+        "id": "0",
+        "name": "FilterProgress",
+        "state": "16"
+      }
+    ],
+    "Diagnosis": {
+      "diagnosisStart": "Ready"
+    },
+    "Humidity": {
+      "current": 35.0,
+      "desired": 60.0,
+      "unit": "Percentage"
+    },
+    "Light": {
+      "dimmingLevel": 1,
+      "maxDimmingLevel": 1
+    },
+    "Mode": {
+      "options": [
+        "Comode_Off",
+        "Blooming_6",
+        "Humidi_Off",
+        "Sterilize_Off",
+        "SterilizeClean_Off",
+        "Volume_Mute",
+        "Spi_On",
+        "OptionCode_26426",
+        "FilterCleanAlarm_0",
+        "SterilizeProgress_0",
+        "SterilizeRun_Off",
+        "SterilizeCleanRun_Off"
+      ]
+    },
+    "Operation": {
+      "power": "On"
+    },
+    "Sensors": [
+      {
+        "id": "0",
+        "type": "Dust",
+        "values": [
+          17.0,
+          1.0
+        ]
+      },
+      {
+        "id": "1",
+        "type": "FineDust",
+        "values": [
+          9.0,
+          1.0
+        ]
+      },
+      {
+        "id": "2",
+        "type": "Odor",
+        "values": [
+          1.0
+        ]
+      },
+      {
+        "id": "3",
+        "type": "CleanLevel",
+        "values": [
+          2.0
+        ]
+      }
+    ],
+    "Wind": {
+      "direction": "Off",
+      "speedLevel": 0
+    },
+    "Configuration": {
+      "region": "000"
+    },
+    "Information": {
+      "Versions": [
+        {
+          "id": "0",
+          "newVersionAvailable": false,
+          "number": "01827A200408",
+          "type": "Software"
+        },
+        {
+          "id": "1",
+          "newVersionAvailable": false,
+          "number": "17013101,17013102",
+          "type": "Firmware"
+        }
+      ],
+      "description": "TP6X_HVTL_17K",
+      "deviceSubType": "Humidifier_Air_Purifier",
+      "manufacturer": "Samsung Electronics",
+      "modelID": "TP6X_HVTL_17K|10181441|70003328001111f10103000000000000"
+    }
+  }
+}

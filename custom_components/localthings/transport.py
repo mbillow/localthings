@@ -157,7 +157,8 @@ class Transport(Protocol):
     it would throw away the only account the device gives of its own refusal.
     """
 
-    supports_observe: bool
+    @property
+    def supports_observe(self) -> bool: ...
 
     def connect(self) -> None: ...
 
@@ -214,8 +215,6 @@ class DtlsTransport:
     and the CBOR codec, and forwards everything else. Blocking throughout,
     exactly as the session it wraps is -- callers run it in an executor.
     """
-
-    supports_observe = True
 
     def __init__(
         self,
@@ -288,6 +287,14 @@ class DtlsTransport:
     def negotiated_fragment_length(self) -> int | None:
         """The fragment length in force on this session, or None."""
         return self._session.negotiated_fragment_length if self._session is not None else None
+
+    @property
+    def supports_observe(self) -> bool:
+        """OBSERVE only without a negotiated fragment length. A subscribe
+        sends no Block2 primer the way a read does, so a first notification
+        larger than the fragment never arrives, and on a DA_WM_TP1_21_COMMON
+        washer the session died with it (#1154)."""
+        return self.negotiated_fragment_length is None
 
     def cancel_connect(self) -> None:
         """End a handshake in progress at once; it raises SessionClosedError.
@@ -364,12 +371,6 @@ class DtlsTransport:
         max_blocks: int | None,
     ) -> tuple[int, Any]:
         path = list(path_segs)
-        # LCD_R18 collections (#597) and the R18_BIXBY wall unit's
-        # UUID-prefixed collection return links unless asked for the batch.
-        seed = not query and _is_device_collection(path)
-        if seed and tuple(path) in self._batch_paths:
-            return _decode_read(*session.get(path, query=list(_BATCH_QUERY), timeout=timeout))
-        deadline = time.monotonic() + timeout
         caps = {
             name: value
             for name, value in (
@@ -378,6 +379,14 @@ class DtlsTransport:
             )
             if value is not None
         }
+        # LCD_R18 collections (#597) and the R18_BIXBY wall unit's
+        # UUID-prefixed collection return links unless asked for the batch.
+        seed = not query and _is_device_collection(path)
+        if seed and tuple(path) in self._batch_paths:
+            return _decode_read(
+                *session.get(path, query=list(_BATCH_QUERY), timeout=timeout, **caps)
+            )
+        deadline = time.monotonic() + timeout
         code, body = _decode_read(*session.get(path, query=tuple(query), timeout=timeout, **caps))
         if seed and code == 0x45 and isinstance(body, dict) and isinstance(body.get("links"), list):
             session.pace()
@@ -385,7 +394,7 @@ class DtlsTransport:
             if remaining <= 0:
                 raise TimeoutError("device batch read exhausted its timeout")
             code, body = _decode_read(
-                *session.get(path, query=list(_BATCH_QUERY), timeout=remaining)
+                *session.get(path, query=list(_BATCH_QUERY), timeout=remaining, **caps)
             )
             if code == 0x45 and isinstance(body, list):
                 self._batch_paths.add(tuple(path))
@@ -403,6 +412,10 @@ class DtlsTransport:
             return code, payload
 
     def subscribe(self, path_segs: Sequence[str], *, query: Sequence[str] = ()) -> Any:
+        # Also guards the paths that open a session after checking
+        # supports_observe, and the observe_resource action.
+        if not self.supports_observe:
+            raise NotImplementedError("no OBSERVE under a negotiated fragment length")
         return self._live().subscribe(list(path_segs), query=tuple(query))
 
     def unsubscribe(self, path_segs: Sequence[str]) -> Any:

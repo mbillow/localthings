@@ -891,6 +891,13 @@
           "high": "Hoch"
         }
       },
+      "range_temperature_unit": {
+        "name": "Temperatureinheit",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
       "cooking_mode": {
         "name": "Kochmodus",
         "state": {
@@ -2516,6 +2523,9 @@
       "air_purify": {
         "name": "Luftreinigung"
       },
+      "humidifier": {
+        "name": "Luftbefeuchter"
+      },
       "auto_clean": {
         "name": "Automatische Reinigung"
       },
@@ -2788,6 +2798,9 @@
       },
       "auto_power_down": {
         "name": "Automatisches Ausschalten"
+      },
+      "sound_grouping": {
+        "name": "Klanggruppierung"
       },
       "auto_update": {
         "name": "Automatische Aktualisierung"
@@ -3218,6 +3231,9 @@
     }
   },
   "exceptions": {
+    "range_unit_unavailable": {
+      "message": "Aktiviere die Fernsteuerung und warte, bis Backofen und Kochfeld inaktiv sind, bevor du die Temperatureinheit änderst."
+    },
     "remote_control_disabled": {
       "message": "Die Fernsteuerung ist bei diesem Gerät ausgeschaltet. Schauen Sie im Handbuch Ihres Geräts nach, wie Sie die Fernsteuerung aktivieren, bevor Home Assistant es steuern kann."
     },

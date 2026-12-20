@@ -19,7 +19,7 @@ REGISTRY = DeviceRegistry(
             *common.UNIVERSAL,
             *common.POWER,
             oven.OVEN_CAVITY,
-            oven.OVEN_SETPOINT,
+            range_caps.RANGE_SETPOINT,
             oven.OVEN_TEMP_CURRENT_OCF,
             oven.OVEN_TEMP_DESIRED_OCF,
             oven.OVEN_PROBE_CURRENT_OCF,

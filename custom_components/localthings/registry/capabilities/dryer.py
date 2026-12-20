@@ -12,7 +12,7 @@ the /course/vs/0 cycle select -- lives in laundry.py.
 
 from ..capability import Capability
 from ..entities import BinarySensorDesc, ButtonDesc, SelectDesc, SensorDesc, SwitchDesc
-from .common import diagnosis_status, option_value
+from .common import ENABLE_DISABLE, diagnosis_status, option_value
 from .laundry import (
     LAUNDRY_OUT_TIME,
     OPTION_KIND_DRY,
@@ -27,6 +27,7 @@ from .laundry import (
     drum_clean_last_cleaned,
     option_write,
 )
+from .operational import OPERATIONAL_STATE, with_delays_free_of_remote_control
 
 
 def _wrinkle_write(p, rep, href=None):
@@ -191,13 +192,21 @@ def _enable_option_write(prefix):
     return write
 
 
+def _enabled(value):
+    """On for Enable, off for Disable, unknown when only a status is reported."""
+    return None if value is None else value == "Enable"
+
+
 def _enable_option_switch(key: str, icon: str, prefix: str) -> SwitchDesc:
     return SwitchDesc(
         key=key,
         icon=icon,
         entity_category="config",
         exists_fn=bool_option_exists(prefix),
-        rep_fn=lambda rep: option_value(rep.get("x.com.samsung.da.options"), prefix) == "Enable",
+        # Only the setting; see common._SHARED_PREFIX_SETTINGS.
+        rep_fn=lambda rep: _enabled(
+            option_value(rep.get("x.com.samsung.da.options"), prefix, ENABLE_DISABLE)
+        ),
         write_fn=_enable_option_write(prefix),
     )
 
@@ -293,3 +302,8 @@ DRYER_DIAGNOSIS = Capability(
         ),
     ),
 )
+
+
+# The shared operational state, with the delays a dryer writes without Smart
+# Control (see with_delays_free_of_remote_control).
+DRYER_OPERATIONAL_STATE = with_delays_free_of_remote_control(OPERATIONAL_STATE)

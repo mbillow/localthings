@@ -891,6 +891,13 @@
           "high": "Vysoký"
         }
       },
+      "range_temperature_unit": {
+        "name": "Jednotka teploty",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
       "cooking_mode": {
         "name": "Režim vaření",
         "state": {
@@ -2516,6 +2523,9 @@
       "air_purify": {
         "name": "Čištění vzduchu"
       },
+      "humidifier": {
+        "name": "Zvlhčovač"
+      },
       "auto_clean": {
         "name": "Automatické čištění"
       },
@@ -2788,6 +2798,9 @@
       },
       "auto_power_down": {
         "name": "Automatické vypnutí"
+      },
+      "sound_grouping": {
+        "name": "Seskupení zvuku"
       },
       "auto_update": {
         "name": "Automatická aktualizace"
@@ -3218,6 +3231,9 @@
     }
   },
   "exceptions": {
+    "range_unit_unavailable": {
+      "message": "Před změnou jednotky zapněte dálkové ovládání a počkejte, až budou trouba a varná deska nečinné."
+    },
     "remote_control_disabled": {
       "message": "Dálkové ovládání je na tomto zařízení vypnuté. V návodu ke spotřebiči zjistěte, jak zapnout dálkové ovládání, než jej bude moci Home Assistant ovládat."
     },

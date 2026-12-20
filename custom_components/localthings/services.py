@@ -484,7 +484,7 @@ def _admin_only(
             user = await hass.auth.async_get_user(call.context.user_id)
             if user is None:
                 raise UnknownUser(context=call.context)
-            if not user.is_admin:
+            if not user.is_active or not user.is_admin:
                 raise Unauthorized(context=call.context)
         return await handler(call)
 

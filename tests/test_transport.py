@@ -37,6 +37,7 @@ class _FakeCoapSession:
         self.paced = 0
         self.posts: list[tuple[list[str], bytes]] = []
         self.subscribed: list[list[str]] = []
+        self.negotiated_fragment_length: int | None = None
         self.subscribe_queries: list[tuple] = []
         self.unsubscribed: list[list[str]] = []
         self.refreshed: list = []
@@ -428,7 +429,17 @@ class TestWrite:
 
 class TestObserve:
     def test_this_transport_supports_push(self, transport):
-        assert DtlsTransport.supports_observe is True
+        assert transport.supports_observe is True
+
+    def test_no_push_under_a_negotiated_fragment_length(self, transport):
+        """Issue #1154: a subscribe sends no Block2 primer, so a first
+        notification larger than the fragment killed the session."""
+        fake_of(transport).negotiated_fragment_length = 1024
+
+        assert transport.supports_observe is False
+        with pytest.raises(NotImplementedError):
+            transport.subscribe(["course", "vs", "0"])
+        assert fake_of(transport).subscribed == []
 
     def test_subscribe_and_refresh_forward_to_the_session(self, transport):
         """observe.py hands a transport straight to ObserveRefreshTask,
@@ -593,3 +604,26 @@ class TestLargeReadCaps:
             max_blocks=4096,
         )
         assert calls == [(120.0, {"max_payload_bytes": 1 << 22, "max_blocks": 4096})]
+
+    @pytest.mark.parametrize("path", _COLLECTION_PATHS)
+    def test_a_large_read_forwards_caps_to_batch_fallback_and_cached_batch(
+        self, transport, monkeypatch, path
+    ):
+        calls = []
+        batch = [{"href": "/power/vs/0", "rep": {"x.com.samsung.da.power": "On"}}]
+
+        def get(path_segs, query=(), timeout=None, **caps):
+            calls.append((tuple(query), caps))
+            return 0x45, cbor2.dumps(batch if query else {"links": []})
+
+        monkeypatch.setattr(fake_of(transport), "get", get)
+        expected_caps = {"max_payload_bytes": 1 << 22, "max_blocks": 4096}
+
+        code, body = transport.read(path, timeout=120.0, **expected_caps)
+        assert (code, body) == (0x45, batch)
+        assert calls == [((), expected_caps), (("if=oic.if.b",), expected_caps)]
+
+        calls.clear()
+        code, body = transport.read(path, timeout=120.0, **expected_caps)
+        assert (code, body) == (0x45, batch)
+        assert calls == [(("if=oic.if.b",), expected_caps)]

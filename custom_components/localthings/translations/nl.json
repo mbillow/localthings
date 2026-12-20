@@ -891,6 +891,13 @@
           "high": "Hoog"
         }
       },
+      "range_temperature_unit": {
+        "name": "Temperatuureenheid",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
       "cooking_mode": {
         "name": "Bereidingsmodus",
         "state": {
@@ -2516,6 +2523,9 @@
       "air_purify": {
         "name": "Luchtzuivering"
       },
+      "humidifier": {
+        "name": "Luchtbevochtiger"
+      },
       "auto_clean": {
         "name": "Automatisch reinigen"
       },
@@ -2788,6 +2798,9 @@
       },
       "auto_power_down": {
         "name": "Automatisch uitschakelen"
+      },
+      "sound_grouping": {
+        "name": "Geluidsgroepering"
       },
       "auto_update": {
         "name": "Automatisch updaten"
@@ -3218,6 +3231,9 @@
     }
   },
   "exceptions": {
+    "range_unit_unavailable": {
+      "message": "Schakel de afstandsbediening in en wacht tot de oven en kookplaat niet meer in gebruik zijn voordat je de eenheid wijzigt."
+    },
     "remote_control_disabled": {
       "message": "Afstandsbediening is uitgeschakeld op dit apparaat. Raadpleeg de handleiding van je apparaat om afstandsbediening in te schakelen voordat Home Assistant het kan bedienen."
     },

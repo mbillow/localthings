@@ -126,6 +126,12 @@ def test_flat_hrefs_keeps_only_pollable_resources() -> None:
     assert flat_hrefs(_LINKS) == _GETTABLE
 
 
+def test_flat_hrefs_skips_devicelog_file() -> None:
+    """/devicelog/file returns a multi-KB diagnostic ZIP and is never read."""
+    links = [*_LINKS, {"href": "/devicelog/file"}]
+    assert flat_hrefs(links) == _GETTABLE
+
+
 def test_flat_hrefs_unwraps_a_di_grouped_answer() -> None:
     """The HW-S61B itself answers /oic/res as one {'di', 'links'} entry
     rather than a bare link array."""

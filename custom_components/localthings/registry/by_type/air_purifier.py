@@ -60,6 +60,7 @@ REGISTRY = DeviceRegistry(
             air_purifier.AIRFLOW_VS_FALLBACK,
             air_purifier.AIRFLOW_LEVEL_FAN,
             air_purifier.MODE,
+            air_purifier.HUMIDITY,
             air_purifier.FAN,
             air_purifier.WIND_STRENGTH_FAN,
             air_purifier.DISPLAY,

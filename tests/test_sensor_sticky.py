@@ -175,7 +175,7 @@ def test_never_finished_stays_idle():
     assert sensor.native_value == "idle"
 
 
-def test_a_new_cycle_starting_overrides_the_hold():
+def test_a_new_cycle_starting_overrides_the_hold(clock):
     """Starting a second cycle must show its own real progress
     immediately, not the held Finish from the previous one."""
     sensor, coordinator = _sensor(_PROGRESS_DESC)
@@ -186,8 +186,24 @@ def test_a_new_cycle_starting_overrides_the_hold():
     _replace(coordinator, state="Ready")
     assert sensor.native_value == "finish"  # still held
 
+    clock.sleep(sensor_module._STICKY_BYPASS_SETTLE_S)
     _replace(coordinator, state="Run", progress="Wash")
     assert sensor.native_value == "wash"
+
+
+def test_the_last_stage_reported_again_right_after_finish_keeps_the_hold(clock):
+    """Issue #1160: a dryer read Finish, then Cooling with state still Run
+    for 3 s, then Finish again. Releasing on that Cooling announced Finish
+    twice; the hold must ride it out and read Finish throughout."""
+    sensor, coordinator = _sensor(_PROGRESS_DESC)
+    seen = []
+
+    for progress in ("Cooling", "Finish", "Cooling", "Finish"):
+        _replace(coordinator, state="Run", progress=progress, progressPercentage="99")
+        seen.append(sensor.native_value)
+        clock.sleep(3)
+
+    assert seen == ["cooling", "finish", "finish", "finish"]
 
 
 def test_a_running_stage_after_finish_does_not_break_the_hold(clock):
@@ -309,7 +325,9 @@ def test_a_finish_after_the_window_closes_does_not_re_arm_it(clock):
     _replace(coordinator, state="Ready", progress="Finish")
     assert sensor.native_value == "idle"
 
-    # A real cycle in between is what makes it available again.
+    # A real cycle in between is what makes it available again, and one
+    # can't start until the settle period after the last Finish (#1160).
+    clock.sleep(sensor_module._STICKY_BYPASS_SETTLE_S)
     _replace(coordinator, state="Run", progress="Drying")
     assert sensor.native_value == "drying"
     _replace(coordinator, state="Run", progress="Finish")

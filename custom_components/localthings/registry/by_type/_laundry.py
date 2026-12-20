@@ -24,4 +24,17 @@ AWM_M64_IGNORED = (
     # Reports no fields on the AWM-EU-M64-24-WD80 washer (#952), so no
     # sibling ids to follow; registry/subdevices.py reads it where it lists some.
     Capability(href="/subdevices/vs/0"),
+    # The other half's pointer back to this one (masterdeviceId) on a One Body
+    # washer-dryer (AWM-KR-M64-25-ONEB, #1152): the pairing, already known from
+    # /subdevices/vs/0, not state.
+    Capability(href="/subdevice/vs/0"),
+)
+
+# Remote-management plumbing on a DA_WM_TP2_20_COMMON washer (#1165), the
+# same hrefs a Family Hub serves (by_type/refrigerator.py): an empty micom
+# hook, the remote-management state with its PIN, and the Wi-Fi RSSI.
+REMOTE_MANAGEMENT_IGNORED = (
+    Capability(href="/rm/micomdata/vs/0"),
+    Capability(href="/rm/state/vs/0"),
+    Capability(href="/rm/wifi/vs/0"),
 )

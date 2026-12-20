@@ -304,6 +304,9 @@
     }
   },
   "exceptions": {
+    "range_unit_unavailable": {
+      "message": "Activa el control remoto y espera a que el horno y la placa estén inactivos antes de cambiar la unidad."
+    },
     "remote_control_disabled": {
       "message": "El control remoto está desactivado en este dispositivo. Consulta el manual de tu electrodoméstico para saber cómo activar el control remoto antes de que Home Assistant pueda controlarlo."
     },
@@ -1399,6 +1402,13 @@
         "state": {
           "low": "Bajo",
           "high": "Alto"
+        }
+      },
+      "range_temperature_unit": {
+        "name": "Unidad de temperatura",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
         }
       },
       "cooking_mode": {
@@ -3026,6 +3036,9 @@
       "air_purify": {
         "name": "Purificación de aire"
       },
+      "humidifier": {
+        "name": "Humidificador"
+      },
       "auto_clean": {
         "name": "Limpieza automática"
       },
@@ -3298,6 +3311,9 @@
       },
       "auto_power_down": {
         "name": "Apagado automático"
+      },
+      "sound_grouping": {
+        "name": "Agrupación de sonido"
       },
       "auto_update": {
         "name": "Actualización automática"

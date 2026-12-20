@@ -51,3 +51,17 @@ def test_tv_remote_hidden_when_the_current_value_is_not_advertised():
     assert exists is not None
     assert exists(resources[tv_remote.href], resources)
     assert not exists({"currentRemote": "TV_REMOTE_OFF", "supportedRemote": []}, resources)
+
+
+def test_sound_grouping_reads_and_writes_party_mode():
+    """Issue #1166: partyMode is Sound Grouping, 0 off and 1 on."""
+    bound, resources, _ = _bound()
+    assert flatten(bound, resources)["sound_grouping"] is False
+    (grouping,) = [b for b in bound if b.desc.key == "sound_grouping"]
+    write = grouping.desc.write_fn
+    assert write is not None
+    assert write("On", {}, grouping.href) == (
+        ["sec", "networkaudio", "surroundspeaker"],
+        {"x.com.samsung.networkaudio.partyMode": 1},
+    )
+    assert write("Off", {}, grouping.href)[1] == {"x.com.samsung.networkaudio.partyMode": 0}

@@ -891,6 +891,13 @@
           "high": "Alta"
         }
       },
+      "range_temperature_unit": {
+        "name": "Unità di temperatura",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
       "cooking_mode": {
         "name": "Modalità di cottura",
         "state": {
@@ -2516,6 +2523,9 @@
       "air_purify": {
         "name": "Purificazione aria"
       },
+      "humidifier": {
+        "name": "Umidificatore"
+      },
       "auto_clean": {
         "name": "Pulizia automatica"
       },
@@ -2788,6 +2798,9 @@
       },
       "auto_power_down": {
         "name": "Spegnimento automatico"
+      },
+      "sound_grouping": {
+        "name": "Raggruppamento audio"
       },
       "auto_update": {
         "name": "Aggiornamento automatico"
@@ -3218,6 +3231,9 @@
     }
   },
   "exceptions": {
+    "range_unit_unavailable": {
+      "message": "Attiva il controllo remoto e attendi che il forno e il piano cottura siano inattivi prima di cambiare unità."
+    },
     "remote_control_disabled": {
       "message": "Smart Control è disattivato su questo dispositivo. Verificare sul manuale utente come abilitarlo prima che Home Assistant possa controllarlo."
     },
