@@ -3309,6 +3309,9 @@
       "auto_power_down": {
         "name": "Apagado automático"
       },
+      "sound_grouping": {
+        "name": "Agrupación de sonido"
+      },
       "auto_update": {
         "name": "Actualización automática"
       },
