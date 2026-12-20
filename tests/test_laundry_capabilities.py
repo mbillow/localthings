@@ -899,3 +899,24 @@ def test_job_beginning_status_needs_its_field():
     assert desc.exists_fn is not None
     assert not desc.exists_fn({}, {})
     assert desc.exists_fn({"x.com.samsung.da.currentStatus": "None"}, {})
+
+
+def test_remote_management_plumbing_is_covered_on_washers_and_dryers():
+    """Issue #1165: a DA_WM_TP2_20_COMMON washer serves /rm/micomdata,
+    /rm/state and /rm/wifi, none of them appliance state."""
+    from custom_components.localthings.registry.by_type import resolve
+    from custom_components.localthings.registry.discovery import discover
+    from tests.conftest import _load_device
+
+    rm = {
+        "/rm/micomdata/vs/0": {},
+        "/rm/state/vs/0": {"x.com.samsung.da.rmState": "disable"},
+        "/rm/wifi/vs/0": {"x.com.samsung.rm.rssi": [-56]},
+    }
+    for device_type in ("oic.d.washer", "oic.d.dryer"):
+        resources = {**_load_device("washer_dryer_awm_m64"), **rm}
+        reg = resolve(resources, device_types=("oic.wk.d", device_type))
+        assert reg is not None
+        gaps: list[str] = []
+        discover(resources, reg.capabilities, reg.pattern_capabilities, log=gaps.append)
+        assert not set(rm) & set(gaps)

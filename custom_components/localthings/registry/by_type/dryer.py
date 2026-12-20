@@ -16,7 +16,7 @@ from ..capabilities import common, cooktop, dryer, ignored, laundry
 from ..capability import Capability
 from ..entities import BinarySensorDesc, ButtonDesc, SelectDesc, SensorDesc, SwitchDesc
 from ._base import DeviceRegistry, _build
-from ._laundry import AWM_M64_IGNORED, AWM_M64_SOUND
+from ._laundry import AWM_M64_IGNORED, AWM_M64_SOUND, REMOTE_MANAGEMENT_IGNORED
 
 # A dryer reports /water/consumption/vs/0 with no fields.
 _IGNORED_HERE = (Capability(href="/water/consumption/vs/0"),)
@@ -33,6 +33,7 @@ REGISTRY = DeviceRegistry(
             laundry.SOUND_MODE,
             *AWM_M64_SOUND,
             *AWM_M64_IGNORED,
+            *REMOTE_MANAGEMENT_IGNORED,
             *_IGNORED_HERE,
             laundry.BUZZER_SOUND,
             laundry.JOB_BEGINNING_STATUS,
