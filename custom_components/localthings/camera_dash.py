@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import collections
 import contextlib
+import html
 import logging
 import re
 import secrets
@@ -132,6 +133,8 @@ def _longest_segment_s(mpd: str) -> float:
     for block in re.finditer(r"<SegmentTemplate\b([^>]*)>(.*?)</SegmentTemplate>", mpd, re.S):
         scale = re.search(r'timescale="(\d+)"', block.group(1))
         timescale = int(scale.group(1)) if scale else 1
+        if timescale <= 0:
+            continue
         for d in re.findall(r'<S\b[^>]*\bd="(\d+)"', block.group(2)):
             longest = max(longest, int(d) / timescale)
     return longest
@@ -164,7 +167,10 @@ def serve_manifest(mpd: str, time_url: str) -> str:
     else:
         mpd = re.sub(r"(<MPD\b)", rf"\1 {delay}", mpd, count=1)
     mpd = re.sub(r"\s*<UTCTiming\b[^>]*/>", "", mpd)
-    timing = f'<UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-xsdate:2014" value="{time_url}"/>'
+    escaped_time_url = html.escape(time_url, quote=True)
+    timing = (
+        f'<UTCTiming schemeIdUri="urn:mpeg:dash:utc:http-xsdate:2014" value="{escaped_time_url}"/>'
+    )
     return mpd.replace("</MPD>", f"\t{timing}\n</MPD>", 1)
 
 

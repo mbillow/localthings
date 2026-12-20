@@ -220,6 +220,26 @@ def test_the_playlist_gets_the_sessions_clock() -> None:
     assert served.rstrip().endswith("</MPD>")
 
 
+def test_zero_timescale_segment_template_does_not_crash() -> None:
+    mpd = _MPD.replace('timescale="1000"', 'timescale="0"')
+
+    served = camera_dash.serve_manifest(mpd, "http://ha/t/time")
+
+    assert 'suggestedPresentationDelay="PT3S"' in served
+
+
+def test_clock_url_is_xml_attribute_escaped() -> None:
+    import xml.etree.ElementTree as ET
+
+    time_url = 'http://ha:8123/api/localthings/camera_dash/t/time?a=1&b="quoted"<x>'
+
+    served = camera_dash.serve_manifest(_MPD, time_url)
+
+    root = ET.fromstring(served)
+    timing = next(elem for elem in root if elem.tag.endswith("UTCTiming"))
+    assert timing.attrib["value"] == time_url
+
+
 async def test_the_tv_gets_playlist_segments_and_clock_without_login(
     hass: HomeAssistant, hass_client_no_auth
 ) -> None:
