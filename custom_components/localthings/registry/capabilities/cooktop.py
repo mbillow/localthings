@@ -468,7 +468,7 @@ def _hood_timer_optimistic(body):
 
 def _hood_slot_in_use(rep, resources):
     # The empty slot's own exclusion, so the cooktop registry needn't wrap
-    # these and the platforms can recognize them by identity.
+    # these.
     return is_legacy_hood_slot(resources) and not is_empty_legacy_hood_slot(resources)
 
 

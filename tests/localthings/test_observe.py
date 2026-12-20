@@ -940,3 +940,93 @@ def test_on_notification_applies_rep_when_rt_matches_or_is_absent():
 
     mgr.on_notification("/mode/vs/0", cbor2.dumps({"x.com.samsung.da.modes": ["Dry"]}))
     assert (mgr.cache.get("/mode/vs/0") or {}).get("x.com.samsung.da.modes") == ["Dry"]
+
+
+def test_a_sweep_never_applies_over_a_push_that_landed_during_it(caplog):
+    """#1091: a freezer door closed while the sweep was reading it, and the
+    sweep's older Open overwrote the pushed Close until the next sweep."""
+    mgr = _manager()
+    href = "/door/freezer/0"
+    _observing(mgr, [href])
+    try:
+        mgr.apply(href, {"openState": "Open"}, source="observe")
+
+        read_since = time.monotonic()
+        mgr.on_notification(href, cbor2.dumps({"openState": "Close"}))
+        sweep = {href: {"openState": "Open"}}
+        with caplog.at_level("DEBUG"):
+            assert mgr.log_sweep_discrepancies(sweep, read_since) is False
+            assert mgr.apply(href, sweep[href], source="sweep", read_since=read_since) is False
+
+        assert (mgr.cache.get(href) or {})["openState"] == "Close"
+        assert "observe missed a change" not in caplog.text
+    finally:
+        mgr.close()
+
+
+def test_a_sweep_started_after_the_last_push_still_applies():
+    mgr = _manager()
+    href = "/door/freezer/0"
+    _observing(mgr, [href])
+    try:
+        mgr.on_notification(href, cbor2.dumps({"openState": "Close"}))
+
+        read_since = time.monotonic()
+        sweep = {href: {"openState": "Open"}}
+        assert mgr.log_sweep_discrepancies(sweep, read_since) is True
+        mgr.apply(href, sweep[href], source="sweep", read_since=read_since)
+
+        assert (mgr.cache.get(href) or {})["openState"] == "Open"
+    finally:
+        mgr.close()
+
+
+def test_a_partial_push_during_a_sweep_keeps_only_the_fields_it_carried():
+    """A push can carry one field (#579's options[]): the sweep's other
+    fields still apply, and still count when they disagree."""
+    mgr = _manager()
+    href = "/course/vs/0"
+    _observing(mgr, [href])
+    try:
+        mgr.apply(href, {"options": ["A_1"], "course": "Cotton"}, source="observe")
+
+        read_since = time.monotonic()
+        mgr.on_notification(href, cbor2.dumps({"options": ["A_2"]}))
+        sweep = {href: {"options": ["A_1"], "course": "Wool"}}
+        assert mgr.log_sweep_discrepancies(sweep, read_since) is True
+        mgr.apply(href, sweep[href], source="sweep", read_since=read_since)
+
+        cached = mgr.cache.get(href) or {}
+        assert cached["options"] == ["A_2"]
+        assert cached["course"] == "Wool"
+    finally:
+        mgr.close()
+
+
+def test_a_sweep_of_only_metadata_besides_the_pushed_field_is_dropped():
+    mgr = _manager()
+    href = "/door/freezer/0"
+    try:
+        read_since = time.monotonic()
+        mgr.apply(href, {"openState": "Close"}, source="observe")
+        rep = {"rt": ["oic.r.door"], "if": ["oic.if.s"], "openState": "Open"}
+        assert mgr.apply(href, rep, source="sweep", read_since=read_since) is False
+        assert mgr.cache.get(href) == {"openState": "Close"}
+    finally:
+        mgr.close()
+
+
+def test_an_alarms_push_during_a_sweep_drops_the_whole_swept_snapshot():
+    """/alarms/vs/0 is replaced whole, so applying part of the sweep's
+    snapshot would clear alarms the push still reports."""
+    mgr = _manager()
+    href = "/alarms/vs/0"
+    try:
+        read_since = time.monotonic()
+        pushed = {"items": [{"code": "E1"}], "x.com.samsung.da.count": 1}
+        mgr.apply(href, pushed, source="observe")
+        swept = {"items": [], "other": 1}
+        assert mgr.apply(href, swept, source="sweep", read_since=read_since) is False
+        assert mgr.cache.get(href) == pushed
+    finally:
+        mgr.close()
