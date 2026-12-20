@@ -83,7 +83,7 @@
         "name": "Достапно е ажурирање на фирмверот"
       },
       "instance_open": {
-        "name": "{instance_name} е отворен"
+        "name": "{instance_name} отворено"
       },
       "paired_hood_connected": {
         "name": "Поврзана е аспираторската хауба"
@@ -386,7 +386,7 @@
         "name": "Добар сон"
       },
       "instance_setpoint": {
-        "name": "Зададена вредност за {instance_name}"
+        "name": "{instance_name} зададена вредност"
       },
       "oven_setpoint": {
         "name": "Зададена вредност"
@@ -854,7 +854,7 @@
         "name": "Температура на топлата вода"
       },
       "ice_type": {
-        "name": "Вид на {instance_name}",
+        "name": "{instance_name} тип",
         "state": {
           "off": "Исклучено",
           "whiskey_iceball_3": "3 топчиња/ден",
@@ -941,7 +941,7 @@
         "name": "Режим на работа"
       },
       "kimchi_zone_mode": {
-        "name": "Режим на чување на {instance_name}",
+        "name": "{instance_name} режим на чување",
         "state": {
           "off": "Исклучено",
           "kimchi_storage_normal": "Кимчи",
@@ -1894,13 +1894,13 @@
         "name": "Температура на фрижидерот"
       },
       "kimchi_ripening_status": {
-        "name": "Состојба на зреење на {instance_name}"
+        "name": "{instance_name} статус на зреење"
       },
       "kimchi_ripening_remaining": {
-        "name": "Преостанато време на зреење на {instance_name}"
+        "name": "{instance_name} преостанато време за зреење"
       },
       "kimchi_rack_count": {
-        "name": "Број на полици во {instance_name}"
+        "name": "{instance_name} број на полици"
       },
       "hood_filter_capacity": {
         "name": "Капацитет на филтерот"
@@ -1912,7 +1912,7 @@
         "name": "Користење на филтерот"
       },
       "instance_temperature": {
-        "name": "Температура на {instance_name}"
+        "name": "{instance_name} температура"
       },
       "job_beginning_status": {
         "name": "Состојба на започнување на задачата",
@@ -2098,7 +2098,7 @@
         }
       },
       "ice_making_status": {
-        "name": "Состојба на правење {instance_name}",
+        "name": "{instance_name} статус на правење",
         "state": {
           "icestatus_stop": "Во мирување",
           "icestatus_run": "Правење мраз"
@@ -2595,7 +2595,7 @@
         "name": "Прецизно ладење со AI"
       },
       "instance_enabled": {
-        "name": "Овозможен {instance_name}"
+        "name": "{instance_name} овозможено"
       },
       "intensive": {
         "name": "Интензивно"
