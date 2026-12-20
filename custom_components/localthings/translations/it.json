@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Azzera il filtro dell'acqua"
       },
+      "freeze_wash_start": {
+        "name": "Avvia Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Azzera il contatore del filtro"
       },
@@ -3227,6 +3230,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Attiva il controllo remoto e attendi che il forno e il piano cottura siano inattivi prima di cambiare unità."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Spegni il climatizzatore prima di avviare Freeze Wash."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Attendi l'aggiornamento dello stato di accensione del climatizzatore e riprova."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Impossibile confermare lo stato di accensione del climatizzatore. Verifica la connessione e riprova."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Attendi la fine di Freeze Wash prima di avviarlo nuovamente."
     },
     "remote_control_disabled": {
       "message": "Smart Control è disattivato su questo dispositivo. Verificare sul manuale utente come abilitarlo prima che Home Assistant possa controllarlo."

@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Redefinir filtro de água"
       },
+      "freeze_wash_start": {
+        "name": "Iniciar Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Redefinir tempo do filtro"
       },
@@ -3227,6 +3230,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Ative o controle remoto e aguarde até que o forno e o cooktop estejam inativos antes de alterar a unidade."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Desligue o ar-condicionado antes de iniciar o Freeze Wash."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Aguarde a atualização do estado do ar-condicionado e tente novamente."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Não foi possível confirmar o estado do ar-condicionado. Verifique a conexão e tente novamente."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Aguarde até que o Freeze Wash esteja inativo antes de iniciá-lo novamente."
     },
     "remote_control_disabled": {
       "message": "O controle remoto está desativado neste dispositivo. Consulte o manual do aparelho para saber como ativá-lo antes de controlar o aparelho pelo Home Assistant."

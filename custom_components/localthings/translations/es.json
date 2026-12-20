@@ -307,6 +307,18 @@
     "range_unit_unavailable": {
       "message": "Activa el control remoto y espera a que el horno y la placa estén inactivos antes de cambiar la unidad."
     },
+    "freeze_wash_requires_off": {
+      "message": "Apaga el aire acondicionado antes de iniciar Freeze Wash."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Espera a que se actualice el estado de encendido del aire acondicionado y vuelve a intentarlo."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "No se puede confirmar el estado de encendido del aire acondicionado. Comprueba la conexión y vuelve a intentarlo."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Espera a que Freeze Wash esté inactivo antes de volver a iniciarlo."
+    },
     "remote_control_disabled": {
       "message": "El control remoto está desactivado en este dispositivo. Consulta el manual de tu electrodoméstico para saber cómo activar el control remoto antes de que Home Assistant pueda controlarlo."
     },
@@ -782,6 +794,9 @@
       },
       "filter_reset": {
         "name": "Restablecer el filtro de agua"
+      },
+      "freeze_wash_start": {
+        "name": "Iniciar Freeze Wash"
       },
       "filter_time_reset": {
         "name": "Restablecer el contador del filtro"

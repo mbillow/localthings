@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Reset water filter"
       },
+      "freeze_wash_start": {
+        "name": "Start Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Reset filter time"
       },
@@ -3227,6 +3230,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Enable remote control and wait until the oven and cooktop are idle before changing the temperature unit."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Turn the air conditioner off before starting Freeze Wash."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Wait for the air conditioner's power status to update, then try again."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Unable to confirm the air conditioner's power status. Check its connection and try again."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Wait until Freeze Wash is inactive before starting it again."
     },
     "remote_control_disabled": {
       "message": "Remote control is turned off on this device. Check your appliance's manual for how to enable remote control before Home Assistant can control it."

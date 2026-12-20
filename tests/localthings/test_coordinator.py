@@ -2292,6 +2292,45 @@ async def test_send_command_select_validate_fn_rejects_idle_oven_mode(
     assert coordinator._held_cooks[bound.subdevice].values["mode"] == "Bake"
 
 
+async def test_send_command_button_validate_fn_rejects_write(
+    hass: HomeAssistant, mock_entry, mock_coordinator_observe_session
+) -> None:
+    """A rejected button command must not reach the appliance."""
+    from custom_components.localthings.registry.discovery import BoundEntity
+    from custom_components.localthings.registry.entities import ButtonDesc
+
+    fake = mock_coordinator_observe_session
+    await hass.config_entries.async_setup(mock_entry.entry_id)
+    await hass.async_block_till_done()
+    coordinator: LocalThingsCoordinator = hass.data[DOMAIN][mock_entry.entry_id]
+
+    def _write_fn(payload, rep, href=None):
+        return (["test", "vs", "0"], {"value": payload})
+
+    desc = ButtonDesc(
+        key="test",
+        payload="On",
+        write_fn=_write_fn,
+        validate_fn=lambda payload, rep, resources: "freeze_wash_requires_off",
+        needs_remote_control=False,
+    )
+    bound = BoundEntity(
+        href="/test/vs/0",
+        capability=coordinator.bound[0].capability,
+        desc=desc,
+    )
+
+    with (
+        patch.object(fake, "write") as write,
+        pytest.raises(ServiceValidationError) as exc_info,
+    ):
+        await coordinator.async_send_command(bound, desc.payload)
+
+    assert exc_info.value.translation_domain == DOMAIN
+    assert exc_info.value.translation_key == "freeze_wash_requires_off"
+    write.assert_not_called()
+
+
 async def test_send_command_bypasses_remote_control_when_option_enabled(
     hass: HomeAssistant, mock_coordinator_observe_session
 ) -> None:

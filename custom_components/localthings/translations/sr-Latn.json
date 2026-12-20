@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Resetuj filter za vodu"
       },
+      "freeze_wash_start": {
+        "name": "Pokreni Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Resetuj vreme filtera"
       },
@@ -3227,6 +3230,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Pre promene jedinice uključite daljinsko upravljanje i sačekajte da rerna i ploča za kuvanje miruju."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Isključite klima-uređaj pre pokretanja Freeze Wash."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Sačekajte da se ažurira stanje napajanja klima-uređaja i pokušajte ponovo."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Nije moguće potvrditi stanje napajanja klima-uređaja. Proverite vezu i pokušajte ponovo."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Sačekajte da se Freeze Wash završi pre ponovnog pokretanja."
     },
     "remote_control_disabled": {
       "message": "Daljinsko upravljanje je isključeno na ovom uređaju. Proverite priručnik za aparat kako biste omogućili daljinsko upravljanje pre nego što Home Assistant bude mogao da ga kontroliše."

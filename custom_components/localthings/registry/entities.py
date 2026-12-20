@@ -216,6 +216,7 @@ class ButtonDesc(SamsungEntityDescription):
     # Home Assistant's current local time so registry modules stay HA-free.
     payload_fn: ButtonPayloadFn = None
     write_fn: WriteFn = None
+    validate_fn: ValidateFn = None
     # The command field is accepted on POST but never appears in a readable
     # representation. Skip the coordinator's optimistic cache merge for it.
     write_only: bool = False
