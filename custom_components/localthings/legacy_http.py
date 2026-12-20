@@ -133,6 +133,16 @@ RESOURCES: tuple[Resource, ...] = (
         rename={"values": "value"},
     ),
     Resource(endpoint="consumables", wrapper="Consumables", href="/consumable/vs/0", as_items=True),
+    # The TP6X_HVTL_17K humidifying purifier's humidity (#1178), in the CoAP
+    # dehumidifiers' field names. The endpoint follows the other wrappers'
+    # lowercase spelling; neither it nor a write is confirmed on hardware yet.
+    Resource(
+        endpoint="humidity",
+        wrapper="Humidity",
+        href="/humidity/vs/0",
+        rename={"current": "humidity", "desired": "desiredHumidity"},
+        numeric=frozenset({"desired"}),
+    ),
 )
 
 # A washer's or dryer's Mode is its cycle (`Course_XX`), which CoAP laundry

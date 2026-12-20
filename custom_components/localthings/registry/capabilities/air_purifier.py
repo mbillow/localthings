@@ -35,6 +35,7 @@ from ..entities import (
     SwitchDesc,
     TimeDesc,
 )
+from . import dehumidifier
 from .air_sensing import (
     periodic_sensing_write,
     skip_status_write,
@@ -347,6 +348,20 @@ MODE = Capability(
             rep_fn=bool_option_value("Light"),
             exists_fn=bool_option_exists("Light"),
             write_fn=_light_write,
+        ),
+        # A guess (#1178): the TP6X_HVTL_17K reports Humidi_Off beside the
+        # other flags, read here as its humidifier's on/off and written the
+        # same single-token way as Light. Neither the reading nor the write
+        # is confirmed on hardware yet.
+        SwitchDesc(
+            key="humidifier",
+            icon="mdi:air-humidifier",
+            rep_fn=bool_option_value("Humidi"),
+            exists_fn=bool_option_exists("Humidi"),
+            write_fn=lambda payload, rep, href=None: (
+                ["mode", "vs", "0"],
+                {"x.com.samsung.da.options": option_write("Humidi", payload)},
+            ),
         ),
         # Read-only -- confirmed NOT the fan-speed selector (see module
         # docstring), actual purpose still unconfirmed.
@@ -912,6 +927,21 @@ BOOSTER_OSCILLATION = Capability(
 )
 
 
+def _has_humidity(rep, resources):
+    return "x.com.samsung.da.humidity" in rep
+
+
+# The TP6X_HVTL_17K's humidity over 8888 (#1178), which legacy_http lands
+# where the CoAP dehumidifiers keep theirs, so it reads with their entities.
+# The target's write is unconfirmed on this purifier.
+HUMIDITY = Capability(
+    href="/humidity/vs/0",
+    poll_tier="warm",
+    match_fn=_has_humidity,
+    entities=dehumidifier.HUMIDITY.entities,
+)
+
+
 # /humidity/0 and /humidity/vs/0 are empty on both dumps -- covered here
 # (not globally) since they collide with fridge/AC schemas elsewhere, same
 # reasoning as airconditioner.py's _AC_IGNORED. The next six hrefs (issue
@@ -920,7 +950,9 @@ BOOSTER_OSCILLATION = Capability(
 # follow-up DRY cleanup).
 COVERAGE = [
     Capability(href="/humidity/0"),
-    Capability(href="/humidity/vs/0"),
+    Capability(
+        href="/humidity/vs/0", match_fn=lambda rep, resources: not _has_humidity(rep, resources)
+    ),
     Capability(href="/availablecontrolsets/vs/0"),  # opaque hex-encoded control-set bitmap
     Capability(href="/da/softreset/vs/0"),  # soft-reset trigger plumbing
     Capability(href="/keepnormalstate/vs/0"),  # internal keep-normal flag

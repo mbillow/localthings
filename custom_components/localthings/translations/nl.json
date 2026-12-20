@@ -2523,6 +2523,9 @@
       "air_purify": {
         "name": "Luchtzuivering"
       },
+      "humidifier": {
+        "name": "Luchtbevochtiger"
+      },
       "auto_clean": {
         "name": "Automatisch reinigen"
       },

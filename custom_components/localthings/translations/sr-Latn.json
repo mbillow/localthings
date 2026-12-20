@@ -2523,6 +2523,9 @@
       "air_purify": {
         "name": "Prečišćavanje vazduha"
       },
+      "humidifier": {
+        "name": "Ovlaživač vazduha"
+      },
       "auto_clean": {
         "name": "Automatsko čišćenje"
       },

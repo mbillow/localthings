@@ -2523,6 +2523,9 @@
       "air_purify": {
         "name": "Очистка воздуха"
       },
+      "humidifier": {
+        "name": "Увлажнитель"
+      },
       "auto_clean": {
         "name": "Автоочистка"
       },
