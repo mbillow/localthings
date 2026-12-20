@@ -1134,7 +1134,7 @@ def test_non_legacy_board_energy_kwh_still_uses_plain_wh_scale():
     every other AC board generation -- same value as plain wh_to_kwh."""
     reg, resources = _ac()
     state = flatten(discover(resources, reg.capabilities, reg.pattern_capabilities), resources)
-    assert state["energy_kwh"] == round(1686632 / 1000.0, 2)
+    assert state["energy_kwh"] == round(1686632 / 1000.0, 3)
 
 
 # ---------------------------------------------------------------------------

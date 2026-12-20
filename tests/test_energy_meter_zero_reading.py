@@ -44,7 +44,7 @@ def _energy(energy_rep):
 
 
 def test_the_working_reading_publishes_the_lifetime_total():
-    assert _energy(WORKING) == 345.09
+    assert _energy(WORKING) == 345.088
 
 
 def test_the_transient_zero_publishes_unknown_not_a_reset():

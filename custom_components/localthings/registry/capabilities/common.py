@@ -51,9 +51,12 @@ def clamp_power(v):
     return 0.0 if (n is not None and n < 0) else n
 
 
+# Three decimals keep every Wh the appliance reports. A Derivative helper on
+# this sensor is the only power reading for an AC without instantaneousPower
+# (#607), and two decimals quantized it to 10 Wh.
 def wh_to_kwh(v):
     n = _num(v)
-    return round(n / 1000.0, 2) if n is not None else None
+    return round(n / 1000.0, 3) if n is not None else None
 
 
 def lifetime_wh_to_kwh(v):
@@ -63,7 +66,7 @@ def lifetime_wh_to_kwh(v):
     a meter reset, counting the whole lifetime total again on recovery. A
     negative reading is the same: issue #569's meterless RAC reports "-1"."""
     n = _num(v)
-    return round(n / 1000.0, 2) if n is not None and n > 0 else None
+    return round(n / 1000.0, 3) if n is not None and n > 0 else None
 
 
 def parse_iso_utc(raw):

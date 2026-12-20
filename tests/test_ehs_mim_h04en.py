@@ -80,7 +80,7 @@ def test_the_heat_pump_materializes_behind_the_kit():
 def test_the_heat_pumps_new_readings():
     state = _heat_pump_state()
     assert state["outdoor_temperature"] == 7.9
-    assert state["heat_generated_kwh"] == 23294.29
+    assert state["heat_generated_kwh"] == 23294.287
     assert state["booster_heater"] is False
     assert state["three_way_valve"] == "Room"
 
@@ -101,7 +101,7 @@ def test_power_in_kw_is_labelled_kw():
 def test_one_counter_is_one_energy_sensor():
     """cumulativeConsumption repeats cumulativePower on this board."""
     state = _heat_pump_state()
-    assert state["energy_kwh"] == 16.84
+    assert state["energy_kwh"] == 16.839
     assert "power_energy_kwh" not in state
 
 
