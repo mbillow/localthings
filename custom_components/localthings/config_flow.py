@@ -261,6 +261,11 @@ class HandshakeFailed(CannotConnect):
 
     error_key = "handshake_failed"
 
+    def __init__(self, message: str, *, alert: str | None = None) -> None:
+        super().__init__(message)
+        # The alert it sent, when one was resolved.
+        self.alert = alert
+
 
 class CloudUnreachable(CannotConnect):
     """Samsung's cloud gateway, which mints the UUID, was unreachable."""
@@ -651,7 +656,9 @@ def _classify_handshake_failure(
     if cert_alerts:
         return CertRejected(f"{host} rejected our certificate (alert {cert_alerts[0]})")
     if alert_names:
-        return HandshakeFailed(f"{host} refused the DTLS handshake (alert {alert_names[0]})")
+        return HandshakeFailed(
+            f"{host} refused the DTLS handshake (alert {alert_names[0]})", alert=alert_names[0]
+        )
     if scan.confirmed:
         return HandshakeTimeout(
             f"DTLS server confirmed on {host}:{scan.confirmed} but the handshake never completed"
@@ -1467,6 +1474,15 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 self._plaintext_port = None
                 return await self.async_step_credential_timeout()
             except (CannotConnect, InvalidCA) as exc:
+                if isinstance(exc, HandshakeFailed) and exc.alert == "handshake_failure":
+                    # No cipher suite in common with a certificate offer, as a
+                    # PSK-only TV answered from another subnet (#1151): the
+                    # same choice a refused certificate gets, not a dead end.
+                    _LOGGER.warning(
+                        "Probe of %s: %s; offering the credential step", self._host, exc
+                    )
+                    self._plaintext_port = exc.plaintext_port
+                    return await self.async_step_credential()
                 # Every probe failure carries the message that fits it (see
                 # CannotConnect); the log line is where the specifics live.
                 _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)

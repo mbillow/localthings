@@ -2277,3 +2277,32 @@ async def test_setup_source_port_matches_the_coordinator_for_a_reconfigured_entr
     assert flow._setup_source_port("10.0.1.99", entry) == DTLS_LOCAL_PORT_BASE + 99
     assert flow._setup_source_port("10.0.1.99") == local_source_port("10.0.1.99", ["10.0.0.99"])
     assert flow._setup_source_port("10.0.0.99") is None
+
+
+@pytest.mark.parametrize(
+    ("alert", "credential_offered"), [("handshake_failure", True), ("protocol_version", False)]
+)
+async def test_a_handshake_failure_to_the_certificate_offers_the_credential_step(
+    hass: HomeAssistant, monkeypatch, fake_dtls, alert, credential_offered
+) -> None:
+    """Issue #1151: a PSK-only TV answered the certificate offer with
+    handshake_failure, no cipher suite in common, and setup stopped on an
+    error instead of offering the pre-shared key. Other refusals still do."""
+    from custom_components.localthings import config_flow
+
+    def _refuse(*args, **kwargs):
+        raise config_flow.HandshakeFailed(f"{MOCK_HOST} refused ({alert})", alert=alert)
+
+    monkeypatch.setattr(config_flow, "_probe_and_validate", _refuse)
+
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_HOST: MOCK_HOST}
+    )
+
+    if credential_offered:
+        assert result["type"] == FlowResultType.MENU
+        assert result["step_id"] == "credential"
+    else:
+        assert result["type"] == FlowResultType.FORM
+        assert result["errors"] == {"base": "handshake_failed"}
