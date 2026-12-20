@@ -2523,6 +2523,9 @@
       "air_purify": {
         "name": "Purification de l'air"
       },
+      "humidifier": {
+        "name": "Humidificateur"
+      },
       "auto_clean": {
         "name": "Nettoyage automatique"
       },

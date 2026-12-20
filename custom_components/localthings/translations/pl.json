@@ -2523,6 +2523,9 @@
       "air_purify": {
         "name": "Oczyszczanie powietrza"
       },
+      "humidifier": {
+        "name": "Nawilżacz"
+      },
       "auto_clean": {
         "name": "Automatyczne czyszczenie"
       },

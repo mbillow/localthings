@@ -2523,6 +2523,9 @@
       "air_purify": {
         "name": "공기 청정"
       },
+      "humidifier": {
+        "name": "가습기"
+      },
       "auto_clean": {
         "name": "자동 청소"
       },

@@ -3036,6 +3036,9 @@
       "air_purify": {
         "name": "Purificación de aire"
       },
+      "humidifier": {
+        "name": "Humidificador"
+      },
       "auto_clean": {
         "name": "Limpieza automática"
       },
