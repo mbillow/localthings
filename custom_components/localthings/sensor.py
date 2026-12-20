@@ -36,6 +36,8 @@ from .registry.subdevices import MAIN
 # absorbs a seconds board's arrival jitter near the end (#772).
 _DEADBAND_FRACTION = 0.05
 _DEADBAND_FLOOR = timedelta(seconds=2)
+# How long after a sticky hold arms its bypass is ignored (see _settling).
+_STICKY_BYPASS_SETTLE_S = 60.0
 
 
 async def async_setup_entry(
@@ -75,6 +77,7 @@ class LocalThingsSensor(LocalThingsEntity, SensorEntity):
         self._sticky_value = None
         self._sticky_until: float | None = None
         self._sticky_spent = False
+        self._sticky_armed_at: float | None = None
 
     @property
     def native_unit_of_measurement(self):
@@ -163,13 +166,28 @@ class LocalThingsSensor(LocalThingsEntity, SensorEntity):
                 )
                 self._sticky_until = now + desc.sticky_seconds
                 self._sticky_spent = True
-        elif desc.sticky_bypass_fn is not None and desc.sticky_bypass_fn(rep):
+                self._sticky_armed_at = now
+        elif (
+            desc.sticky_bypass_fn is not None
+            and desc.sticky_bypass_fn(rep)
+            and not self._settling(now)
+        ):
             self._sticky_until = None
             self._sticky_spent = False
+            self._sticky_armed_at = None
             return raw
 
         holding = self._sticky_until is not None and now < self._sticky_until
         return self._sticky_value if holding else raw
+
+    def _settling(self, now: float) -> bool:
+        """Whether the hold was armed too recently for a bypass to be a new
+        cycle. #1160's dryer read Finish, then its last running stage
+        (Cooling, state still Run) for 3 s, then Finish again: a bypass
+        honoured then released the hold and announced Finish twice. Nobody
+        unloads, reloads and starts an appliance within this window."""
+        armed = self._sticky_armed_at
+        return armed is not None and now - armed < _STICKY_BYPASS_SETTLE_S
 
     def _apply_hysteresis(self, raw):
         """Hold the last value this entity actually reported until a new one
