@@ -522,3 +522,28 @@ class TestDelaywashFinish:
     def test_a_delay_of_zero_keeps_remaining_time(self):
         rep = {**self.REP, "x.com.samsung.da.delayEndTime": "00:00:00"}
         assert self._desc("completion_minutes").rep_fn(rep) == 3 * 60 + 9
+
+
+@pytest.mark.parametrize("key", ["delay_start_hours", "delay_finish_at"])
+def test_laundry_delay_writes_waive_remote_control(key):
+    """Washers and dryers write a delay with Smart Control off (see
+    with_delays_free_of_remote_control); dishwashers and air dressers still need it."""
+    from custom_components.localthings.registry.by_type.air_dresser import REGISTRY as AIR_DRESSER
+    from custom_components.localthings.registry.by_type.dishwasher import REGISTRY as DISHWASHER
+    from custom_components.localthings.registry.by_type.dryer import REGISTRY as DRYER
+    from custom_components.localthings.registry.by_type.washer import REGISTRY as WASHER
+
+    def desc(registry, wanted):
+        return next(
+            e
+            for caps in registry.capabilities.values()
+            for cap in caps
+            for e in cap.entities
+            if e.key == wanted
+        )
+
+    for registry in (WASHER, DRYER):
+        assert desc(registry, key).needs_remote_control is False
+        assert desc(registry, "start").needs_remote_control is True
+    for registry in (DISHWASHER, AIR_DRESSER):
+        assert desc(registry, key).needs_remote_control is True

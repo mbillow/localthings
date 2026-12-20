@@ -12,7 +12,7 @@ bespoke variant.
 
 from dataclasses import replace
 
-from ..capabilities import common, cooktop, dryer, ignored, laundry, operational
+from ..capabilities import common, cooktop, dryer, ignored, laundry
 from ..capability import Capability
 from ..entities import BinarySensorDesc, ButtonDesc, SelectDesc, SensorDesc, SwitchDesc
 from ._base import DeviceRegistry, _build
@@ -28,7 +28,7 @@ REGISTRY = DeviceRegistry(
             *ignored.IGNORED,
             *common.UNIVERSAL,
             *common.POWER,
-            operational.OPERATIONAL_STATE,
+            dryer.DRYER_OPERATIONAL_STATE,
             laundry.DOOR_LED,
             laundry.SOUND_MODE,
             *AWM_M64_SOUND,
