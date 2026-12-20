@@ -990,3 +990,64 @@ def test_ocf_responders_is_empty_for_an_unresolvable_host(monkeypatch) -> None:
     monkeypatch.setattr(socket, "getaddrinfo", _fail)
 
     assert probing._ocf_responders("nowhere.lan") == ()
+
+
+def test_moved_secure_port_falls_back_to_probe_when_plaintext_discovery_raises(
+    monkeypatch,
+) -> None:
+    from custom_components.localthings import probing
+
+    def _fail(_host):
+        raise ImportError("No module named 'smartthings_local.protocol.ocf_discovery'")
+
+    monkeypatch.setattr(probing, "_discover_advertised_ports", _fail)
+    _patch_scan(monkeypatch, 48729)
+    assert _real_moved_secure_port("10.0.0.1", 40294, probe_scan=True) == 48729
+
+
+def test_moved_secure_port_keeps_advertised_port_when_plaintext_identity_raises(
+    monkeypatch,
+) -> None:
+    from custom_components.localthings import probing
+
+    def _fail(_host, _port):
+        raise OSError("network unreachable")
+
+    monkeypatch.setattr(probing, "_discover_advertised_ports", lambda host: ((41000,), 5683))
+    monkeypatch.setattr(probing, "_read_plaintext_identity", _fail)
+    assert _real_moved_secure_port("10.0.0.1", 59999, _AC_DI) == 41000
+
+
+def test_moved_secure_port_drops_typeless_stack_ports_when_multicast_raises(
+    monkeypatch,
+) -> None:
+    from custom_components.localthings import probing
+
+    def _fail(_host):
+        raise ImportError("No module named 'smartthings_local.protocol.ocf_multicast'")
+
+    _patch_stacks(monkeypatch, {5683: _identity(("oic.wk.d",))})
+    monkeypatch.setattr(probing, "_ocf_responders", _fail)
+    assert _real_moved_secure_port("10.0.0.1", 59999, _AC_DI) is None
+    _patch_scan(monkeypatch, 48729)
+    assert _real_moved_secure_port("10.0.0.1", 59999, _AC_DI, probe_scan=True) == 48729
+
+
+def test_read_plaintext_identity_coerces_non_string_fields(monkeypatch) -> None:
+    from custom_components.localthings import probing
+
+    bodies = {
+        "/oic/d": {"rt": ["oic.wk.d", "oic.d.washer"], "di": 123, "n": None},
+        "/oic/p": {"mnmo": None, "vid": 42, "mnfv": ["1.0"]},
+    }
+    monkeypatch.setattr(
+        "smartthings_local.protocol.ocf_discovery.read_plaintext_ocf_resource",
+        lambda host, href, **kwargs: _FakeRead(bodies.get(href)),
+    )
+    identity = probing._read_plaintext_identity("10.0.0.254", 5683)
+    assert identity is not None
+    assert identity.device_id is None
+    assert identity.model == ""
+    assert identity.vendor_id == ""
+    assert identity.firmware == ""
+    assert identity.name == ""

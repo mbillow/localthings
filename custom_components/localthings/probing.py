@@ -549,13 +549,33 @@ def moved_secure_port(
     not the device's: the responder whose `di` is the entry's `device_id`
     is found over multicast instead.
     """
-    advertised, plaintext_port = _discover_advertised_ports(host)
+    try:
+        advertised, plaintext_port = _discover_advertised_ports(host)
+    except Exception as exc:
+        _LOGGER.debug(
+            "Plaintext CoAP discovery during port rediscovery on %s failed: %s", host, exc
+        )
+        advertised, plaintext_port = (), None
     if device_id and plaintext_port is not None:
-        identity = _read_plaintext_identity(host, plaintext_port)
+        try:
+            identity = _read_plaintext_identity(host, plaintext_port)
+        except Exception as exc:
+            _LOGGER.debug(
+                "Plaintext identity read during port rediscovery on %s failed: %s", host, exc
+            )
+            identity = None
         if identity is not None and declares_no_appliance(identity.device_types):
-            from smartthings_local.protocol.ocf_multicast import secure_ports_for_di
+            try:
+                from smartthings_local.protocol.ocf_multicast import secure_ports_for_di
 
-            advertised = secure_ports_for_di(_ocf_responders(host), device_id)
+                advertised = secure_ports_for_di(_ocf_responders(host), device_id)
+            except Exception as exc:
+                _LOGGER.debug(
+                    "Multicast responder lookup during port rediscovery on %s failed: %s",
+                    host,
+                    exc,
+                )
+                advertised = ()
     skip = (current, MULTICAST_SECURE_PORT)
     moved = next((port for port in advertised if port not in skip), None)
     if moved is not None:
@@ -603,12 +623,18 @@ def _read_plaintext_identity(host: str, port: int) -> PlaintextIdentity | None:
 
     if not device and not platform:
         return None
+
+    def _str(mapping: dict, key: str) -> str:
+        value = mapping.get(key)
+        return value if isinstance(value, str) else ""
+
+    raw_di = device.get("di")
     return PlaintextIdentity(
-        device_id=device.get("di"),
-        model=platform.get("mnmo", ""),
-        vendor_id=platform.get("vid", ""),
-        firmware=platform.get("mnfv", ""),
-        name=device.get("n", ""),
+        device_id=raw_di if isinstance(raw_di, str) else None,
+        model=_str(platform, "mnmo"),
+        vendor_id=_str(platform, "vid"),
+        firmware=_str(platform, "mnfv"),
+        name=_str(device, "n"),
         device_types=device_types_of(device),
     )
 
