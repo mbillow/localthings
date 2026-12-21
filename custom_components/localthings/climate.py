@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from typing import TYPE_CHECKING
 
 from homeassistant.components.climate import (
     PRESET_NONE,
@@ -635,7 +636,7 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         return vs if vs is not None else ocf
 
     # Older cores need aliases; newer cores must not see deprecated members.
-    if not hasattr(ClimateEntity, "native_temperature_unit"):
+    if not TYPE_CHECKING and not hasattr(ClimateEntity, "native_temperature_unit"):
         temperature_unit = native_temperature_unit
         current_temperature = native_current_temperature
         target_temperature = native_target_temperature

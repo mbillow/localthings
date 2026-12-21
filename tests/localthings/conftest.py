@@ -12,7 +12,7 @@ import cbor2
 import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings import config_flow
 from custom_components.localthings.const import (
@@ -46,7 +46,7 @@ def hass_config_dir() -> str:
 def auto_enable_custom_integrations(enable_custom_integrations):
     """Automatically enable custom integrations for all localthings tests.
 
-    pytest-homeassistant-custom-component caches an empty custom-component
+    pytest-homeassistant caches an empty custom-component
     dict during HA startup. This autouse fixture calls the upstream
     enable_custom_integrations fixture which pops that cache entry, forcing
     a re-discovery that finds custom_components/localthings.

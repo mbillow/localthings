@@ -17,7 +17,7 @@ from aiohttp import web
 from homeassistant.components.media_player import MediaPlayerEntityFeature, MediaType
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.network import NoURLAvailableError
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings import audio_notify
 from custom_components.localthings import media_player as mp

@@ -12,7 +12,7 @@ from typing import Any, cast
 
 import pytest
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 from smartthings_local.errors import FragmentLimitTimeoutError
 from smartthings_local.protocol.auth import CertificateAuth, FragmentingCertificateAuth
 

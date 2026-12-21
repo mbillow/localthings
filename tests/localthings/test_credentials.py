@@ -349,7 +349,7 @@ def test_an_unusable_host_fails_before_any_socket_is_opened(host) -> None:
 
 
 def _coordinator(hass, entry_data: dict):
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.localthings.const import DOMAIN
     from custom_components.localthings.coordinator import LocalThingsCoordinator

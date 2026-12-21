@@ -18,7 +18,7 @@ import pytest
 from homeassistant.const import CONCENTRATION_MICROGRAMS_PER_CUBIC_METER
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings import async_migrate_entry
 from custom_components.localthings.const import CONF_DEVICE_TYPE, DOMAIN

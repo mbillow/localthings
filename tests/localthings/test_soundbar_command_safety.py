@@ -8,7 +8,7 @@ import pytest
 from homeassistant.components.media_player import MediaPlayerEntityFeature, MediaPlayerState
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import dt as dt_util
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings.coordinator import LocalThingsCoordinator
 from custom_components.localthings.media_player import LocalThingsMediaPlayer
