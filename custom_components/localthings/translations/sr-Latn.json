@@ -856,6 +856,18 @@
           "cv_ttype_kimchi_cold": "Kimči, jako"
         }
       },
+      "rinse_aid_dose": {
+        "name": "Doza sredstva za ispiranje",
+        "state": {
+          "0": "Isključeno",
+          "1": "Veoma niska",
+          "2": "Niska",
+          "3": "Srednje niska",
+          "4": "Srednja",
+          "5": "Visoka",
+          "6": "Veoma visoka"
+        }
+      },
       "heated_dry": {
         "name": "Pametno sušenje",
         "state": {

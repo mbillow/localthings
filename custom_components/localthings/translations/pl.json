@@ -856,6 +856,18 @@
           "cv_ttype_kimchi_cold": "Kimchi, mocne"
         }
       },
+      "rinse_aid_dose": {
+        "name": "Dawka nabłyszczacza",
+        "state": {
+          "0": "Wył.",
+          "1": "Bardzo niska",
+          "2": "Niska",
+          "3": "Średnio niska",
+          "4": "Średnia",
+          "5": "Wysoka",
+          "6": "Bardzo wysoka"
+        }
+      },
       "heated_dry": {
         "name": "Smart Dry",
         "state": {

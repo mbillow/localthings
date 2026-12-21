@@ -856,6 +856,18 @@
           "cv_ttype_kimchi_cold": "Kimchi, stark"
         }
       },
+      "rinse_aid_dose": {
+        "name": "Klarspülerdosierung",
+        "state": {
+          "0": "Aus",
+          "1": "Sehr niedrig",
+          "2": "Niedrig",
+          "3": "Mittel-niedrig",
+          "4": "Mittel",
+          "5": "Hoch",
+          "6": "Sehr hoch"
+        }
+      },
       "heated_dry": {
         "name": "Smart-Trocknen",
         "state": {

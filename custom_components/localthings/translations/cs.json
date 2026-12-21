@@ -856,6 +856,18 @@
           "cv_ttype_kimchi_cold": "Kimči, silné"
         }
       },
+      "rinse_aid_dose": {
+        "name": "Dávka leštidla",
+        "state": {
+          "0": "Vypnuto",
+          "1": "Velmi nízká",
+          "2": "Nízká",
+          "3": "Středně nízká",
+          "4": "Střední",
+          "5": "Vysoká",
+          "6": "Velmi vysoká"
+        }
+      },
       "heated_dry": {
         "name": "Chytré sušení",
         "state": {

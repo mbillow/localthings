@@ -207,16 +207,43 @@ class TestDishwasherSettings:
             {"x.com.samsung.da.zoneBooster": "OFF_OFF"},
         )
 
+    def test_rinse_aid_dose_reads_and_writes_the_reported_levels(self):
+        """A DW90F89P0USRAA reads 4 of 0 to 6, which the app shows as the fifth
+        of its seven doses."""
+        desc = self._desc("rinse_aid_dose")
+        assert desc.field == "x.com.samsung.da.rinseLevel"
+        assert desc.options_field == "x.com.samsung.da.supportedRinseLevel"
+        assert desc.write_fn("5", {}) == (
+            ["dishwasher", "vs", "0"],
+            {"x.com.samsung.da.rinseLevel": "5"},
+        )
+
     @pytest.mark.parametrize(
         "key",
-        ["sanitize", "speed_booster", "hi_temp_wash", "heated_dry", "wash_zone", "zone_booster"],
+        [
+            "sanitize",
+            "speed_booster",
+            "hi_temp_wash",
+            "heated_dry",
+            "rinse_aid_dose",
+            "wash_zone",
+            "zone_booster",
+        ],
     )
     def test_absent_field_binds_nothing(self, key):
         assert self._desc(key).exists_fn({}, {}) is False
 
     @pytest.mark.parametrize(
         "key",
-        ["sanitize", "speed_booster", "hi_temp_wash", "heated_dry", "wash_zone", "zone_booster"],
+        [
+            "sanitize",
+            "speed_booster",
+            "hi_temp_wash",
+            "heated_dry",
+            "rinse_aid_dose",
+            "wash_zone",
+            "zone_booster",
+        ],
     )
     def test_not_yet_fetched_stub_still_binds(self, key):
         assert self._desc(key).exists_fn({"href": "/dishwasher/vs/0"}, {}) is True

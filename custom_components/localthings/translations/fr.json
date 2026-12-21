@@ -856,6 +856,18 @@
           "cv_ttype_kimchi_cold": "Kimchi, fort"
         }
       },
+      "rinse_aid_dose": {
+        "name": "Dose par rinçage",
+        "state": {
+          "0": "Arrêt",
+          "1": "Très faible",
+          "2": "Faible",
+          "3": "Moyen/faible",
+          "4": "Moyen",
+          "5": "Élevée",
+          "6": "Très élevée"
+        }
+      },
       "heated_dry": {
         "name": "Séchage intelligent",
         "state": {

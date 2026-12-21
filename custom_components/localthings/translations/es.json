@@ -1369,6 +1369,18 @@
           "cv_ttype_kimchi_cold": "Kimchi, fuerte"
         }
       },
+      "rinse_aid_dose": {
+        "name": "Dosis de abrillantador",
+        "state": {
+          "0": "Desactivado",
+          "1": "Muy baja",
+          "2": "Baja",
+          "3": "Media baja",
+          "4": "Media",
+          "5": "Alta",
+          "6": "Muy alta"
+        }
+      },
       "heated_dry": {
         "name": "Secado inteligente",
         "state": {
