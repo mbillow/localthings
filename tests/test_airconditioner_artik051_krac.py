@@ -383,6 +383,28 @@ def test_auto_clean_cycle_stop_needs_stop_in_supported_status():
     )
 
 
+def test_auto_clean_start_writes_status_start():
+    """Writing status Start to /option/autoclean/vs/0 ran a full cycle on a
+    switched-off TP1X_LNX-AC-RAC-01001 and left settingStatus On."""
+    desc = _desc(_load_device("airconditioner_lnx_rac_heatpump"), "auto_clean_start")
+    assert desc is not None
+    assert desc.write_fn(desc.payload, {}) == (
+        ["option", "autoclean", "vs", "0"],
+        {"x.com.samsung.da.status": "Start"},
+    )
+
+
+def test_auto_clean_start_needs_start_in_supported_status():
+    resources = _load_device("airconditioner_lnx_rac_heatpump")
+    autoclean = dict(resources["/option/autoclean/vs/0"])
+    autoclean["x.com.samsung.da.supportedStatus"] = ["Stop"]
+    assert _desc({**resources, "/option/autoclean/vs/0": autoclean}, "auto_clean_start") is None
+
+
+def test_legacy_boards_get_no_start_button():
+    assert _desc(_load_device(FIXTURE), "auto_clean_start") is None
+
+
 def test_legacy_boards_get_only_the_token_stop():
     """No board on record carries both, so no appliance shows two stop buttons."""
     assert _desc(_load_device(FIXTURE), "auto_clean_cycle_stop") is None

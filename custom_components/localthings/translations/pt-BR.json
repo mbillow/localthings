@@ -249,6 +249,9 @@
       "diagnosis_start": {
         "name": "Iniciar diagnóstico"
       },
+      "auto_clean_start": {
+        "name": "Iniciar autolimpeza"
+      },
       "auto_clean_stop": {
         "name": "Parar autolimpeza"
       },

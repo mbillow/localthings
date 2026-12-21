@@ -1023,6 +1023,11 @@ AIR_PURIFY = Capability(
     ),
 )
 
+
+def _auto_clean_status_write(p, rep, href=None):
+    return ["option", "autoclean", "vs", "0"], {"x.com.samsung.da.status": p}
+
+
 AUTO_CLEAN = Capability(
     href="/option/autoclean/vs/0",
     poll_tier="cold",
@@ -1057,6 +1062,20 @@ AUTO_CLEAN = Capability(
             entity_category="diagnostic",
             value_fn=common.int_or_none,
         ),
+        # Runs a cycle on demand without touching settingStatus. The unit has
+        # to be switched off first: a TP1X_LNX-AC-RAC-01001 ran the cycle to
+        # the end when off, and answered 2.04 but ran nothing while heating.
+        ButtonDesc(
+            key="auto_clean_start",
+            field="",
+            payload="Start",
+            icon="mdi:spray-bottle",
+            entity_category="config",
+            exists_fn=lambda rep, resources: (
+                "Start" in (rep.get("x.com.samsung.da.supportedStatus") or ())
+            ),
+            write_fn=_auto_clean_status_write,
+        ),
         # Ends a running cycle without touching settingStatus; confirmed on an
         # AR70F09C1AWNEU (TP1X_DA-AC-RAC-01001), which also carries the
         # StopAutoClean_ token but isn't a legacy board (#598).
@@ -1070,10 +1089,7 @@ AUTO_CLEAN = Capability(
             exists_fn=lambda rep, resources: (
                 "Stop" in (rep.get("x.com.samsung.da.supportedStatus") or ())
             ),
-            write_fn=lambda p, rep, href=None: (
-                ["option", "autoclean", "vs", "0"],
-                {"x.com.samsung.da.status": p},
-            ),
+            write_fn=_auto_clean_status_write,
         ),
     ),
 )

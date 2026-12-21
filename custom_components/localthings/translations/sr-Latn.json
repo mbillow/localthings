@@ -249,6 +249,9 @@
       "diagnosis_start": {
         "name": "Pokreni dijagnostiku"
       },
+      "auto_clean_start": {
+        "name": "Pokreni automatsko čišćenje"
+      },
       "auto_clean_stop": {
         "name": "Zaustavi automatsko čišćenje"
       },

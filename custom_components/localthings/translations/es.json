@@ -762,6 +762,9 @@
       "diagnosis_start": {
         "name": "Iniciar autodiagnóstico"
       },
+      "auto_clean_start": {
+        "name": "Iniciar la autolimpieza"
+      },
       "auto_clean_stop": {
         "name": "Detener la autolimpieza"
       },

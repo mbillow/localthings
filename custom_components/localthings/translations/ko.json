@@ -249,6 +249,9 @@
       "diagnosis_start": {
         "name": "진단 시작"
       },
+      "auto_clean_start": {
+        "name": "자동 청소 시작"
+      },
       "auto_clean_stop": {
         "name": "자동 청소 정지"
       },

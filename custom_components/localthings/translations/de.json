@@ -249,6 +249,9 @@
       "diagnosis_start": {
         "name": "Diagnose starten"
       },
+      "auto_clean_start": {
+        "name": "Automatische Reinigung starten"
+      },
       "auto_clean_stop": {
         "name": "Automatische Reinigung stoppen"
       },
