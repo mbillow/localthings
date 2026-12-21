@@ -3,7 +3,7 @@
 One remote entity per TV, sending keys to /sec/tv/remotecontrol. Commands are
 firmware key names ('KEY_CHUP') or the aliases in _ALIASES; any other
 KEY_* passes through. Turning it on or off uses the media player's power write,
-and so does a power key sent while the TV is off.
+and so does a power key sent while the TV is off, or while it is on.
 """
 
 from __future__ import annotations
@@ -29,6 +29,8 @@ from .registry.entities import MediaPlayerDesc, RemoteDesc
 _COMMAND_RE = re.compile(r"^KEY_[A-Z0-9_]+$")
 # Keys that turn a TV on: sent to a TV that is off, they run remote.turn_on.
 _POWER_ON_KEYS = frozenset({"KEY_POWER", "KEY_POWERON"})
+# Keys that turn a TV off: sent to a TV that is on, they run remote.turn_off.
+_POWER_OFF_KEYS = frozenset({"KEY_POWER", "KEY_POWEROFF"})
 _CONTENT_KEYS = frozenset(
     {
         "KEY_POWER",
@@ -161,6 +163,11 @@ class LocalThingsRemote(LocalThingsEntity, RemoteEntity):
             keys = keys[1:]
             if not keys:
                 return
+        elif keys[0] in _POWER_OFF_KEYS:
+            # As a key, KEY_POWER only toggles, and The Frame stays on (Art
+            # Mode). The TV takes no keys after it.
+            await self.async_turn_off()
+            return
         await self.coordinator.av.async_check_keys()
         first = True
         for _ in range(num_repeats):
