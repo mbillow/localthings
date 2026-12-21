@@ -481,7 +481,7 @@ def _admin_only(
     """Refuse a non-admin user, as HA's async_register_admin_service does.
 
     Not that helper itself: it only takes supports_response from HA 2025.6,
-    and hacs.json still allows 2025.1. A call with no user, such as the
+    and hacs.json still allows 2025.2. A call with no user, such as the
     options-flow debug panel's, passes.
     """
 

@@ -153,7 +153,7 @@ def link_to_parent(parent: dr.DeviceEntry) -> dict[str, Any]:
 
     HA 2026.9 replaced `via_device` (an identifier) with `via_device_id` (a
     device id) and errors on the old one; cores back to this integration's
-    2025.1 floor accept only `via_device`. Both store the same link.
+    2025.2 floor accept only `via_device`. Both store the same link.
     """
     if "via_device_id" in signature(dr.DeviceRegistry.async_get_or_create).parameters:
         return {"via_device_id": parent.id}
