@@ -153,6 +153,7 @@ class LocalThingsRemote(LocalThingsEntity, RemoteEntity):
         # VAL_PRESSED/VAL_RELEASED); otherwise a single tap.
         hold_secs = float(kwargs.get("hold_secs", 0.0) or 0.0)
         keys = [self._resolve_key(c) for c in command]
+        self.coordinator.note_key()
         if keys[0] in _POWER_ON_KEYS and await self.coordinator.av.async_known_off():
             # A power key to a TV that is off turns it on, as remote.turn_on
             # does; KEY_POWER would only toggle it, and the TV takes no keys
@@ -175,6 +176,7 @@ class LocalThingsRemote(LocalThingsEntity, RemoteEntity):
                         await self.coordinator.async_send_command(self._bound, (key, KEY_RELEASE))
                 else:
                     await self._send_key(key)
+                self.coordinator.note_key()
                 first = False
 
     async def _send_key(self, key: str, status: str | None = None) -> None:
