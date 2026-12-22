@@ -13,6 +13,7 @@ the /course/vs/0 cycle select -- lives in laundry.py.
 from ..capability import Capability
 from ..entities import BinarySensorDesc, ButtonDesc, SelectDesc, SensorDesc, SwitchDesc
 from .common import ENABLE_DISABLE, diagnosis_status, option_value
+from .dishwasher import consumer_model
 from .laundry import (
     LAUNDRY_OUT_TIME,
     OPTION_KIND_DRY,
@@ -223,6 +224,10 @@ DRYER_COURSE = Capability(
             # AWM-M64 dryers (DV90F09F4SU2) report only AutoLinkCycle_<code>
             # on /st/dryercourse and put the course table on /st/washercourse.
             table_href=("/st/dryercourse/vs/0", "/st/washercourse/vs/0"),
+            # DV8000CK (DV22DB8790BE) labels 0d Rack Dry / 48 Room Care+
+            # were confirmed on that model only; other Table_03 dryers
+            # (e.g. AWM-M64 combos without a rack) keep the shared catalog.
+            variant_fn=consumer_model,
             # Verbatim: an unknown code renders as-is instead of falling
             # into select._display's cosmetic camel-split (`3E` → `3 E`).
             display_fn=lambda value, resources: value,
