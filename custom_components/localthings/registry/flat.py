@@ -13,7 +13,7 @@ from collections.abc import Callable, Iterator
 from typing import TYPE_CHECKING
 
 from .capabilities.av import ONBOARDING_HREFS
-from .capabilities.tv import APPDATA_PREFIX
+from .capabilities.tv import APPDATA_PREFIX, HREF_DEVICE_INFO, HREF_SWITCH
 from .subdevices import _iter_oic_res_hrefs
 
 if TYPE_CHECKING:
@@ -99,22 +99,63 @@ def read_all(
 _CONNECTION_INFO_HREF = "/devicelog/connectioninfo"
 
 
-def tv_service_offline(transport, *, logger: logging.Logger) -> bool:
-    """Whether a Tizen board says its SmartThings service is offline. Blocking.
-
-    That service backs every /sec/tv/* resource: with it off a QE43Q60C
-    answered them all 4.00 and a Smart Monitor M5 none, both while showing a
-    picture, so neither was in standby (#1186).
-    """
+def _online_status(transport, *, logger: logging.Logger) -> str | None:
+    """A Tizen board's own word on its SmartThings service: "" when it answers
+    without saying, None when it doesn't answer. Blocking."""
     for _, rep in iter_resources(
         transport, [_CONNECTION_INFO_HREF], timeout=FLAT_TIMEOUT_S, logger=logger
     ):
         try:
             info = json.loads(rep["x.com.samsung.devicelog.connectioninfo"])
         except (KeyError, TypeError, ValueError):
-            return False
-        return isinstance(info, dict) and info.get("online_status") == "offline"
-    return False
+            return ""
+        return str(info.get("online_status") or "") if isinstance(info, dict) else ""
+    return None
+
+
+def _tv_answers(transport, links, awake: str | None, *, logger: logging.Logger) -> bool:
+    """Whether one resource the service backs answers, sparing a board that
+    lets each read time out the full enumeration. Blocking.
+
+    True when the board advertises none of them, leaving it to the full read.
+    """
+    advertised = [h for h in (awake, HREF_DEVICE_INFO, HREF_SWITCH) if h in flat_hrefs(links)]
+    return not advertised or any(
+        iter_resources(transport, advertised[:1], timeout=FLAT_TIMEOUT_S, logger=logger)
+    )
+
+
+def tv_service_offline(transport, links, awake: str | None, *, logger: logging.Logger) -> bool:
+    """Whether a Tizen board says its SmartThings service is offline, and
+    shares nothing. Blocking.
+
+    That service backs every /sec/tv/* resource: with it off a QE43Q60C
+    answered them all 4.00 and a Smart Monitor M5 none, both while showing a
+    picture, so neither was in standby (#1186).
+    """
+    return _online_status(transport, logger=logger) == "offline" and not _tv_answers(
+        transport, links, awake, logger=logger
+    )
+
+
+def tv_service_started(
+    transport,
+    links,
+    awake: str | None,
+    *,
+    logger: logging.Logger,
+    reconnect: Callable[[], object],
+) -> bool:
+    """One look at whether the service just turned on is answering. Blocking.
+
+    `reconnect` is for a board that goes quiet: whether turning the service
+    on ends the session isn't known, and a dead one never answers again.
+    """
+    status = _online_status(transport, logger=logger)
+    if status is None:
+        reconnect()
+        return False
+    return status != "offline" and _tv_answers(transport, links, awake, logger=logger)
 
 
 _TV_COMMAND_HREF = "/calmconnection/command"

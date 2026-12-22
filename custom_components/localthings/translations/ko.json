@@ -3133,7 +3133,7 @@
       },
       "tv_service_offline": {
         "title": "TV의 SmartThings 서비스가 꺼져 있음",
-        "description": "{host}에 연결되었지만 TV가 자체 SmartThings 서비스가 오프라인이라고 보고하며 LocalThings에 아무 정보도 제공하지 않습니다.\n\n이 서비스는 TV 소프트웨어의 일부입니다. TV를 SmartThings 앱에 연결하고, 로컬 네트워크에서 LocalThings의 요청에도 응답합니다. 서비스가 오프라인이면 TV 화면이 나오고 정상적으로 작동하더라도 모든 요청을 무시할 수 있습니다.\n\nLocalThings는 이 서비스를 켜는 명령을 TV로 보낼 수 있습니다. 이 문제가 확인된 두 모델(Q60C TV와 Smart Monitor M5)에서는 15초 안에 해결되었습니다.\n\n선택하기 전에 알아 두세요. TV가 Samsung의 SmartThings 클라우드에도 다시 연결되며, LocalThings로는 이 서비스를 다시 끌 수 없습니다. 원하지 않으면 TV를 그대로 두고 이 창을 닫으세요.\n\nTV가 켜져 있는지 확인하세요. 최대 1분 정도 걸릴 수 있습니다.",
+        "description": "TV가 꺼져 있거나 대기 상태이면 TV를 켜고 먼저 \"TV를 변경하지 않고 다시 확인\"을(를) 선택하세요.\n\n{host}에 연결되었지만 TV가 자체 SmartThings 서비스가 오프라인이라고 보고하며 LocalThings에 아무 정보도 제공하지 않습니다.\n\n이 서비스는 TV 소프트웨어의 일부입니다. TV를 SmartThings 앱에 연결하고, 로컬 네트워크에서 LocalThings의 요청에도 응답합니다. 서비스가 오프라인이면 TV 화면이 나오고 정상적으로 작동하더라도 모든 요청을 무시할 수 있습니다.\n\nLocalThings는 이 서비스를 켜는 명령을 TV로 보낼 수 있습니다. 이 문제가 확인된 두 모델(Q60C TV와 Smart Monitor M5)에서는 15초 안에 해결되었습니다.\n\n선택하기 전에 알아 두세요. TV가 Samsung의 SmartThings 클라우드에도 다시 연결되며, LocalThings로는 이 서비스를 다시 끌 수 없습니다. 원하지 않으면 TV를 그대로 두고 이 창을 닫으세요.\n\n몇 분 정도 걸릴 수 있습니다.",
         "menu_options": {
           "tv_service_enable": "서비스를 켜고 계속",
           "tv_service_retry": "TV를 변경하지 않고 다시 확인"

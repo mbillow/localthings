@@ -43,12 +43,17 @@ from .test_psk_flow import (
     appliance,  # noqa: F401 -- fixture
 )
 
+OTHER_ID = "0d9c8b7a-1f2e-4d3c-9b8a-7f6e5d4c3b2a"
 COMMAND = "/calmconnection/command"
 STATUS = "/devicelog/connectioninfo"
 TV_RESOURCES = {
     "/sec/tv/switch/binary": {"value": True},
     "/sec/tv/deviceinfo": {"x.com.samsung.tv.wifimac": "AA:BB:CC:DD:EE:02"},
 }
+
+
+# Enough unanswered hrefs that a read missing deviceinfo is under half.
+SILENT = ("/sec/tv/a", "/sec/tv/b", "/sec/tv/c")
 
 
 class OfflineTv(PskAppliance):
@@ -60,14 +65,28 @@ class OfflineTv(PskAppliance):
     starts_after: ClassVar[int | None] = 2
     answer: ClassVar[int | None] = 0x44
     sent: ClassVar[list[tuple]] = []
+    device_id: ClassVar[str | None] = DEVICE_ID
+    # Sessions opened before the service started stop answering.
+    drops_session: ClassVar[bool] = False
+    connects: ClassVar[int] = 0
+    # Full reads that find only the switch answering.
+    half_started: ClassVar[int] = 0
+    dead = False
+
+    def connect(self):
+        super().connect()
+        type(self).connects += 1
+        self.dead = False
 
     def read(self, path, timeout=15.0, query=()):
         cls = type(self)
         href = "/" + "/".join(path)
+        if self.dead:
+            raise TimeoutError("session gone")
         if href == "/oic/d":
-            return 0x45, {"di": DEVICE_ID, "rt": ["oic.wk.d", "oic.d.tv"]}
+            return 0x45, {"di": cls.device_id, "rt": ["oic.wk.d", "oic.d.tv"]}
         if href == "/oic/res":
-            return 0x45, [{"href": h} for h in (*TV_RESOURCES, COMMAND, STATUS)]
+            return 0x45, [{"href": h} for h in (*TV_RESOURCES, *SILENT, COMMAND, STATUS)]
         if href == COMMAND:
             return 0x45, {"x.com.samsung.calmconnection.supportcommands": cls.commands}
         if href == STATUS:
@@ -76,12 +95,16 @@ class OfflineTv(PskAppliance):
                 cls.online = cls.starts_after <= 0
             status = {"online_status": "online" if cls.online else "offline"}
             return 0x45, {"x.com.samsung.devicelog.connectioninfo": json.dumps(status)}
+        if href == "/sec/tv/deviceinfo" and cls.online and cls.half_started:
+            cls.half_started -= 1
+            raise TimeoutError("still starting")
         if href in TV_RESOURCES:
             return (0x45, TV_RESOURCES[href]) if cls.online else (0x80, None)
         return 0x84, None
 
     def write(self, path_segs, body, timeout):
         type(self).sent.append((list(path_segs), body))
+        self.dead = self.drops_session
         if self.answer is None:
             raise TimeoutError("no answer")
         return self.answer, {"result": "success"}
@@ -95,6 +118,10 @@ def tv(appliance, monkeypatch):  # noqa: F811
         ("starts_after", 2),
         ("answer", 0x44),
         ("sent", []),
+        ("device_id", DEVICE_ID),
+        ("drops_session", False),
+        ("connects", 0),
+        ("half_started", 0),
     ):
         setattr(OfflineTv, name, value)
     monkeypatch.setattr(config_flow, "DtlsTransport", OfflineTv)
@@ -176,6 +203,61 @@ async def test_a_service_that_stays_off_is_reported(
     assert len(tv.sent) == 1
 
 
+async def test_a_session_lost_to_the_service_starting_is_reopened(hass: HomeAssistant, tv) -> None:
+    tv.drops_session = True
+    menu = await _submit_psk(hass)
+    before = tv.connects
+
+    result = await _choose(hass, menu, "tv_service_enable")
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert tv.connects == before + 2
+
+
+async def test_a_full_read_that_outlasts_the_wait_gets_a_second_try(
+    hass: HomeAssistant, tv, monkeypatch
+) -> None:
+    clock = [1000.0]
+    monkeypatch.setattr(config_flow.time, "monotonic", lambda: clock[0])
+    tv.half_started = 1
+    real = tv.read
+
+    def slow(self, path, timeout=15.0, query=()):
+        try:
+            return real(self, path, timeout, query)
+        except TimeoutError:
+            clock[0] += 60.0
+            raise
+
+    monkeypatch.setattr(tv, "read", slow)
+
+    result = await _choose(hass, await _submit_psk(hass), "tv_service_enable")
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+
+
+async def test_the_agreement_is_for_the_tv_that_was_shown(hass: HomeAssistant, tv) -> None:
+    """Another TV at the address by the time the user agrees is asked about anew."""
+    menu = await _submit_psk(hass)
+    tv.device_id = OTHER_ID
+
+    result = await _choose(hass, menu, "tv_service_enable")
+
+    assert result["step_id"] == "tv_service_offline"
+    assert tv.sent == []
+
+
+async def test_no_offer_for_a_tv_already_added(hass: HomeAssistant, tv) -> None:
+    MockConfigEntry(domain=DOMAIN, version=4, unique_id=f"localthings_{DEVICE_ID}").add_to_hass(
+        hass
+    )
+
+    result = await _submit_psk(hass)
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+
+
 async def test_no_offer_when_the_tv_lists_no_such_command(hass: HomeAssistant, tv) -> None:
     tv.commands = ["restartThing"]
 
@@ -185,7 +267,7 @@ async def test_no_offer_when_the_tv_lists_no_such_command(hass: HomeAssistant, t
     assert result["errors"] == {"base": "tv_service_offline"}
 
 
-async def test_reconfigure_offers_it_too(hass: HomeAssistant, tv) -> None:
+async def _reconfigure(hass: HomeAssistant):
     entry = MockConfigEntry(
         domain=DOMAIN,
         version=4,
@@ -206,6 +288,21 @@ async def test_reconfigure_offers_it_too(hass: HomeAssistant, tv) -> None:
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {CONF_HOST: MOCK_HOST}
     )
+    return entry, result
+
+
+async def test_reconfigure_never_offers_it_for_another_tv(hass: HomeAssistant, tv) -> None:
+    tv.device_id = OTHER_ID
+
+    _entry, result = await _reconfigure(hass)
+
+    assert result["step_id"] == "reconfigure"
+    assert result["errors"] == {"base": "wrong_device"}
+    assert tv.sent == []
+
+
+async def test_reconfigure_offers_it_too(hass: HomeAssistant, tv) -> None:
+    entry, result = await _reconfigure(hass)
     assert result["step_id"] == "tv_service_offline"
 
     result = await _choose(hass, result, "tv_service_enable")
