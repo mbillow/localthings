@@ -17,6 +17,8 @@ the start button sends it; mid-cook they write straight through, which the
 board keeps.
 """
 
+from dataclasses import replace
+
 from ...finish import running_finish
 from ..batch import is_stub_rep
 from ..capability import Capability
@@ -31,6 +33,7 @@ from ..entities import (
 )
 from . import cook
 from .common import normalize_temp_unit
+from .operational import STOP_BUTTON
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -301,11 +304,6 @@ def _cook_time_write(p, rep, href=None, resources=None):
     return ["operational", "state", "vs", "0"], _oven_times_body(hms, resources)
 
 
-def _oven_stop_write(p, rep, href=None):
-    """Stop with the single-resource write proven on every oven-family board."""
-    return ["operational", "state", "vs", "0"], {"x.com.samsung.da.state": p}
-
-
 def _oven_clear_timers_follow_up(p, rep, resources=None):
     """Best-effort second write clearing stale cook timers after Stop.
 
@@ -446,15 +444,7 @@ START_COOKING_BUTTON = ButtonDesc(
     exists_fn=cook.can_start,
 )
 
-OVEN_STOP_BUTTON = ButtonDesc(
-    key="stop",
-    field="",
-    payload="Ready",
-    icon="mdi:stop",
-    needs_remote_control=False,
-    write_fn=_oven_stop_write,
-    follow_up_fn=_oven_clear_timers_follow_up,
-)
+OVEN_STOP_BUTTON = replace(STOP_BUTTON, follow_up_fn=_oven_clear_timers_follow_up)
 
 
 # ---------------------------------------------------------------------------

@@ -8,14 +8,16 @@ from unittest.mock import AsyncMock
 import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings.const import (
     CONF_HOST,
     CONF_LEAF_CERT_PEM,
     CONF_LEAF_KEY_PEM,
     CONF_PORT,
+    CONF_TRANSPORT,
     DOMAIN,
+    TRANSPORT_LEGACY_HTTP,
 )
 from custom_components.localthings.coordinator import LocalThingsCoordinator
 from custom_components.localthings.registry.adapter import flatten
@@ -73,11 +75,8 @@ def _scheduled_rep():
 
 def test_oven_stop_writes_only_ready():
     assert oven.OVEN_STOP_BUTTON.write_fn is not None
+    assert oven.OVEN_STOP_BUTTON.write_fn is STOP_BUTTON.write_fn
     assert oven.OVEN_STOP_BUTTON.write_fn("Ready", {}) == (
-        OPERATION_SEGS,
-        {PREFIX + "state": "Ready"},
-    )
-    assert oven._oven_stop_write("Ready", {}) == (
         OPERATION_SEGS,
         {PREFIX + "state": "Ready"},
     )
@@ -213,6 +212,10 @@ def _puts():
 
 async def test_legacy_8888_stop_sends_only_ready_without_timer_follow_up(hass: HomeAssistant):
     coordinator = await _discovered(hass, _normal_routes())
+    hass.config_entries.async_update_entry(
+        coordinator._entry,
+        data={**coordinator._entry.data, CONF_TRANSPORT: TRANSPORT_LEGACY_HTTP},
+    )
     stop = next(
         b for b in coordinator.bound if b.subdevice == MAIN and b.desc is oven.OVEN_STOP_BUTTON
     )
@@ -232,6 +235,10 @@ async def test_legacy_8888_idle_guard_skips_stop_and_does_not_send_timer_clear(
     hass: HomeAssistant,
 ):
     coordinator = await _discovered(hass, _normal_routes(operation_state="Ready"))
+    hass.config_entries.async_update_entry(
+        coordinator._entry,
+        data={**coordinator._entry.data, CONF_TRANSPORT: TRANSPORT_LEGACY_HTTP},
+    )
     stop = next(
         b for b in coordinator.bound if b.subdevice == MAIN and b.desc is oven.OVEN_STOP_BUTTON
     )

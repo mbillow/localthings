@@ -4683,10 +4683,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return True
 
     def _is_legacy_http(self) -> bool:
-        return (
-            self._entry.data.get(CONF_TRANSPORT) == TRANSPORT_LEGACY_HTTP
-            or getattr(self._session, "supports_observe", True) is False
-        )
+        return self._entry.data.get(CONF_TRANSPORT) == TRANSPORT_LEGACY_HTTP
 
     async def _async_follow_up_write(
         self,
