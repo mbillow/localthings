@@ -272,6 +272,74 @@ class TestPowerFallback:
         resources = {"/power/0": {"value": True}, "/wm/setinfo/vs/0": {"href": "/wm/setinfo/vs/0"}}
         assert common.model_allows_power_on_off(resources) is True
 
+    @pytest.mark.parametrize(
+        ("capability", "rep"),
+        [
+            (common.POWER_GENERIC, {"value": True, "if": ["oic.if.s"]}),
+            (
+                common.POWER_VS_FALLBACK,
+                {
+                    "x.com.samsung.da.power": "On",
+                    "if": ["oic.if.baseline", "oic.if.s"],
+                },
+            ),
+        ],
+    )
+    def test_sensor_only_interface_exposes_read_only_sensor(self, capability, rep):
+        switch = next(e for e in capability.entities if isinstance(e, SwitchDesc))
+        sensor = next(e for e in capability.entities if isinstance(e, BinarySensorDesc))
+        assert switch.exists_fn is not None
+        assert sensor.exists_fn is not None
+        assert switch.exists_fn(rep, {}) is False
+        assert sensor.exists_fn(rep, {}) is True
+
+    @pytest.mark.parametrize(
+        "interfaces",
+        [
+            ["oic.if.a"],
+            ["oic.if.rw"],
+            ["oic.if.baseline", "oic.if.a"],
+            ["oic.if.rw", "oic.if.baseline"],
+        ],
+    )
+    def test_actuator_or_rw_interface_keeps_writable_switch(self, interfaces):
+        for capability, field, value in (
+            (common.POWER_GENERIC, "value", True),
+            (common.POWER_VS_FALLBACK, "x.com.samsung.da.power", "On"),
+        ):
+            rep = {field: value, "if": interfaces}
+            switch = next(e for e in capability.entities if isinstance(e, SwitchDesc))
+            sensor = next(e for e in capability.entities if isinstance(e, BinarySensorDesc))
+            assert switch.exists_fn is not None
+            assert sensor.exists_fn is not None
+            assert switch.exists_fn(rep, {}) is True
+            assert sensor.exists_fn(rep, {}) is False
+
+    def test_model_flag_still_wins_over_writable_interface(self):
+        switch = next(e for e in common.POWER_VS_FALLBACK.entities if isinstance(e, SwitchDesc))
+        sensor = next(
+            e for e in common.POWER_VS_FALLBACK.entities if isinstance(e, BinarySensorDesc)
+        )
+        resources = {"/wm/setinfo/vs/0": {"x.com.samsung.da.isModelSettingPowerOnOff": "false"}}
+        rep = {"x.com.samsung.da.power": "On", "if": ["oic.if.a"]}
+        assert switch.exists_fn is not None
+        assert sensor.exists_fn is not None
+        assert switch.exists_fn(rep, resources) is False
+        assert sensor.exists_fn(rep, resources) is True
+
+    def test_board_without_power_flag_still_wins_over_writable_interface(self):
+        switch = next(e for e in common.POWER_GENERIC.entities if isinstance(e, SwitchDesc))
+        sensor = next(e for e in common.POWER_GENERIC.entities if isinstance(e, BinarySensorDesc))
+        resources = {
+            "/information/vs/0": {"x.com.samsung.da.modelNum": "TP2X_WM_COM_19K|0|0"},
+            "/wm/setinfo/vs/0": {"x.com.samsung.da.isModelSettingWithoutSC": "true"},
+        }
+        rep = {"value": True, "if": ["oic.if.a"]}
+        assert switch.exists_fn is not None
+        assert sensor.exists_fn is not None
+        assert switch.exists_fn(rep, resources) is False
+        assert sensor.exists_fn(rep, resources) is True
+
     def test_polled_warm_so_power_state_reflects_quickly(self):
         """issue #56 follow-up: neither href had a poll_tier, so power state
         only ever refreshed on the once-per-30s summary poll instead of the
