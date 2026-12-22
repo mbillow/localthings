@@ -47,7 +47,7 @@
         "name": "Staubbeutel voll"
       },
       "cooktop_power": {
-        "name": "Kochfeld-Leistung"
+        "name": "Kochfeld eingeschaltet"
       },
       "cooktop_safety_shutoff_enabled": {
         "name": "Automatische Abschaltung bei heißer Oberfläche aktiviert"
