@@ -3355,13 +3355,13 @@
     "range_unit_unavailable": {
       "message": "Включите дистанционное управление и дождитесь, пока духовка и варочная панель не будут использоваться."
     },
-    "freeze_wash_requires_off": {
-      "message": "Выключите кондиционер перед запуском Freeze Wash."
+    "cleaning_requires_off": {
+      "message": "Выключите кондиционер перед запуском цикла очистки."
     },
-    "freeze_wash_power_updating": {
+    "cleaning_power_updating": {
       "message": "Дождитесь обновления состояния питания кондиционера и повторите попытку."
     },
-    "freeze_wash_power_unknown": {
+    "cleaning_power_unknown": {
       "message": "Не удалось подтвердить состояние питания кондиционера. Проверьте подключение и повторите попытку."
     },
     "freeze_wash_not_idle": {

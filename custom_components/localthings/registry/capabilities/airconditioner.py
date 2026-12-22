@@ -565,11 +565,8 @@ def _preset_options(code, rep):
     return option_write("Comode", code)
 
 
-def _validate_freeze_wash_start(payload, rep, resources):
-    """Require an idle cleaning cycle and a powered-off AC."""
-    if _option_token(rep, "SmartCoolClean") != "Off":
-        return "freeze_wash_not_idle"
-
+def _power_off_refusal(resources):
+    """Why a cleaning cycle can't start now, or None with the AC switched off."""
     power = (resources.get(HREF_POWER) or {}).get("value")
     vendor_power = (resources.get(HREF_POWER_VS) or {}).get("x.com.samsung.da.power")
 
@@ -578,15 +575,22 @@ def _validate_freeze_wash_start(payload, rep, resources):
 
     # The two resources can update at different times after a power command.
     if is_on and is_off:
-        return "freeze_wash_power_updating"
+        return "cleaning_power_updating"
 
     if is_on:
-        return "freeze_wash_requires_off"
+        return "cleaning_requires_off"
 
     if not is_off:
-        return "freeze_wash_power_unknown"
+        return "cleaning_power_unknown"
 
     return None
+
+
+def _validate_freeze_wash_start(payload, rep, resources):
+    """Require an idle cleaning cycle and a powered-off AC."""
+    if _option_token(rep, "SmartCoolClean") != "Off":
+        return "freeze_wash_not_idle"
+    return _power_off_refusal(resources)
 
 
 def _odor_controller_active(rep):
@@ -1097,9 +1101,9 @@ AUTO_CLEAN = Capability(
             entity_category="diagnostic",
             value_fn=common.int_or_none,
         ),
-        # Runs a cycle on demand without touching settingStatus. The unit has
-        # to be switched off first: a TP1X_LNX-AC-RAC-01001 ran the cycle to
-        # the end when off, and answered 2.04 but ran nothing while heating.
+        # Runs a cycle on demand without touching settingStatus. Refused while
+        # the unit is on: a TP1X_LNX-AC-RAC-01001 ran the cycle to the end when
+        # off, and answered 2.04 but ran nothing while heating.
         ButtonDesc(
             key="auto_clean_start",
             field="",
@@ -1109,6 +1113,7 @@ AUTO_CLEAN = Capability(
             exists_fn=lambda rep, resources: (
                 "Start" in (rep.get("x.com.samsung.da.supportedStatus") or ())
             ),
+            validate_fn=lambda payload, rep, resources: _power_off_refusal(resources),
             write_fn=_auto_clean_status_write,
         ),
         # Ends a running cycle without touching settingStatus; confirmed on an
@@ -1127,6 +1132,13 @@ AUTO_CLEAN = Capability(
             write_fn=_auto_clean_status_write,
         ),
     ),
+)
+
+# For the dehumidifier, which shares the resource: Start was only tried on air
+# conditioners.
+AUTO_CLEAN_WITHOUT_START = replace(
+    AUTO_CLEAN,
+    entities=tuple(e for e in AUTO_CLEAN.entities if e.key != "auto_clean_start"),
 )
 
 AIR_FILTER = Capability(

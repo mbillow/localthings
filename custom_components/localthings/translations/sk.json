@@ -3355,13 +3355,13 @@
     "range_unit_unavailable": {
       "message": "Pred zmenou jednotky zapnite diaľkové ovládanie a počkajte, kým budú rúra a varná doska nečinné."
     },
-    "freeze_wash_requires_off": {
-      "message": "Pred spustením Freeze Wash vypnite klimatizáciu."
+    "cleaning_requires_off": {
+      "message": "Pred spustením čistiaceho cyklu vypnite klimatizáciu."
     },
-    "freeze_wash_power_updating": {
+    "cleaning_power_updating": {
       "message": "Počkajte na aktualizáciu stavu napájania klimatizácie a skúste to znova."
     },
-    "freeze_wash_power_unknown": {
+    "cleaning_power_unknown": {
       "message": "Nie je možné potvrdiť stav napájania klimatizácie. Skontrolujte pripojenie a skúste to znova."
     },
     "freeze_wash_not_idle": {

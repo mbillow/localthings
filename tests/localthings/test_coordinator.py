@@ -2318,7 +2318,7 @@ async def test_send_command_button_validate_fn_rejects_write(
         key="test",
         payload="On",
         write_fn=_write_fn,
-        validate_fn=lambda payload, rep, resources: "freeze_wash_requires_off",
+        validate_fn=lambda payload, rep, resources: "cleaning_requires_off",
         needs_remote_control=False,
     )
     bound = BoundEntity(
@@ -2334,7 +2334,7 @@ async def test_send_command_button_validate_fn_rejects_write(
         await coordinator.async_send_command(bound, desc.payload)
 
     assert exc_info.value.translation_domain == DOMAIN
-    assert exc_info.value.translation_key == "freeze_wash_requires_off"
+    assert exc_info.value.translation_key == "cleaning_requires_off"
     write.assert_not_called()
 
 

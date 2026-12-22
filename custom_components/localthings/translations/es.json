@@ -317,13 +317,13 @@
     "range_unit_unavailable": {
       "message": "Activa el control remoto y espera a que el horno y la placa estén inactivos antes de cambiar la unidad."
     },
-    "freeze_wash_requires_off": {
-      "message": "Apaga el aire acondicionado antes de iniciar Freeze Wash."
+    "cleaning_requires_off": {
+      "message": "Apaga el aire acondicionado antes de iniciar un ciclo de limpieza."
     },
-    "freeze_wash_power_updating": {
+    "cleaning_power_updating": {
       "message": "Espera a que se actualice el estado de encendido del aire acondicionado y vuelve a intentarlo."
     },
-    "freeze_wash_power_unknown": {
+    "cleaning_power_unknown": {
       "message": "No se puede confirmar el estado de encendido del aire acondicionado. Comprueba la conexión y vuelve a intentarlo."
     },
     "freeze_wash_not_idle": {

@@ -3355,13 +3355,13 @@
     "range_unit_unavailable": {
       "message": "Ative o controle remoto e aguarde até que o forno e o cooktop estejam inativos antes de alterar a unidade."
     },
-    "freeze_wash_requires_off": {
-      "message": "Desligue o ar-condicionado antes de iniciar o Freeze Wash."
+    "cleaning_requires_off": {
+      "message": "Desligue o ar-condicionado antes de iniciar um ciclo de limpeza."
     },
-    "freeze_wash_power_updating": {
+    "cleaning_power_updating": {
       "message": "Aguarde a atualização do estado do ar-condicionado e tente novamente."
     },
-    "freeze_wash_power_unknown": {
+    "cleaning_power_unknown": {
       "message": "Não foi possível confirmar o estado do ar-condicionado. Verifique a conexão e tente novamente."
     },
     "freeze_wash_not_idle": {
