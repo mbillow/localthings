@@ -1536,6 +1536,14 @@
           "aiindirect": "AI indirect"
         }
       },
+      "motion_detect_wind": {
+        "name": "Modus luchtstroomvermijding",
+        "state": {
+          "off": "Uit",
+          "direct": "Direct",
+          "indirect": "Indirect"
+        }
+      },
       "wash_zone": {
         "name": "Wasgebied",
         "state": {
@@ -3123,6 +3131,14 @@
           "psk_key": "32 of 64 hexadecimale tekens."
         }
       },
+      "tv_service_offline": {
+        "title": "De SmartThings-dienst van de tv staat uit",
+        "description": "Als de tv uit of in stand-by staat, zet hem dan aan en kies eerst \"Opnieuw controleren zonder de tv te wijzigen\".\n\nDe verbinding met {host} werkt, maar de tv meldt dat zijn eigen SmartThings-dienst offline is en deelt niets met LocalThings.\n\nDie dienst is onderdeel van de software van de tv. Hij verbindt de tv met de SmartThings-app en beantwoordt ook LocalThings op je lokale netwerk. Zolang hij offline is, kan de tv beeld tonen en normaal werken en toch elk verzoek negeren.\n\nLocalThings kan de tv een opdracht sturen om de dienst in te schakelen. Bij de twee modellen waarbij we dit probleem hebben gezien, een Q60C-tv en een Smart Monitor M5, was het daarmee binnen 15 seconden opgelost.\n\nWeet voordat je kiest dat de tv dan ook weer verbinding maakt met de SmartThings-cloud van Samsung en dat LocalThings de dienst niet weer kan uitschakelen. Wil je dat liever niet, laat de tv dan zoals hij is en sluit dit venster.\n\nDit kan een paar minuten duren.",
+        "menu_options": {
+          "tv_service_enable": "Dienst inschakelen en doorgaan",
+          "tv_service_retry": "Opnieuw controleren zonder de tv te wijzigen"
+        }
+      },
       "reconfigure": {
         "title": "Apparaatadres wijzigen",
         "description": "Voer het huidige IP-adres van het apparaat in. De rest blijft ongewijzigd — de entiteiten, geschiedenis en automatiseringen blijven behouden.",
@@ -3181,6 +3197,8 @@
       "cloud_unreachable": "Kon de cloudgateway van Samsung niet bereiken om de UUID op te halen die nodig is om het certificaat van dit apparaat aan te maken. Controleer de internettoegang van Home Assistant en probeer het opnieuw.",
       "unexpected_response": "Verbinding met het apparaat is gelukt, maar het gaf geen bruikbare apparaatbeschrijving terug. Mogelijk is het geen apparaat dat deze integratie ondersteunt. Het Home Assistant-logboek bevat wat het stuurde.",
       "tv_in_standby": "De tv staat in stand-by. Zet hem aan en probeer het opnieuw.",
+      "tv_service_offline": "Er is verbinding met de tv, maar de eigen SmartThings-dienst van de tv is offline en zonder die dienst deelt de tv niets op het lokale netwerk. Controleer in de SmartThings-app of de tv verbonden is en probeer het opnieuw.",
+      "tv_service_not_enabled": "De SmartThings-dienst van de tv is niet gestart, dus de tv deelt nog steeds niets met LocalThings. Zet de tv uit en weer aan, controleer in de SmartThings-app of hij verbonden is en probeer het opnieuw. In het logboek van Home Assistant staat wat de tv antwoordde.",
       "cannot_connect": "Kan geen verbinding maken met het apparaat. Controleer of het IP-adres klopt en of het apparaat aanstaat en met je netwerk is verbonden.",
       "invalid_ca": "Het CA-certificaat of de privésleutel kon niet worden geladen. Controleer of de PEM-inhoud juist is en of de sleutel bij het certificaat hoort.",
       "unknown": "Onverwachte fout. Raadpleeg de Home Assistant-logboeken voor meer informatie.",

@@ -1,0 +1,20 @@
+{
+  "state_keys": [
+    "air_filter_status",
+    "air_filter_usage",
+    "air_filter_usage_hours",
+    "alarm_code",
+    "auto_clean",
+    "auto_clean_progress",
+    "auto_clean_running",
+    "climate",
+    "current_temperature_c",
+    "energy_kwh",
+    "motion_detect_wind",
+    "outdoor_temperature",
+    "power_energy_kwh",
+    "power_watts",
+    "remote_control",
+    "windfree"
+  ]
+}

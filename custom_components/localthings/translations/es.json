@@ -96,6 +96,14 @@
           "psk_key": "32 o 64 caracteres hexadecimales."
         }
       },
+      "tv_service_offline": {
+        "title": "El servicio SmartThings del televisor está desactivado",
+        "description": "Si el televisor está apagado o en espera, enciéndalo y elija primero «Comprobar de nuevo sin cambiar el televisor».\n\nLa conexión con {host} funciona, pero el televisor indica que su propio servicio SmartThings está sin conexión y no comparte nada con LocalThings.\n\nEse servicio forma parte del software del televisor. Conecta el televisor con la aplicación SmartThings y también responde a LocalThings en la red local. Mientras está sin conexión, el televisor puede mostrar imagen y funcionar con normalidad y aun así ignorar todas las solicitudes.\n\nLocalThings puede enviar al televisor un comando para activar el servicio. En los dos modelos en los que hemos visto este problema, un televisor Q60C y un Smart Monitor M5, eso lo solucionó en 15 segundos.\n\nAntes de elegir, tenga en cuenta que el televisor también volverá a conectarse a la nube SmartThings de Samsung y que LocalThings no puede volver a desactivar el servicio. Si prefiere no hacerlo, deje el televisor como está y cierre esta ventana.\n\nEsto puede tardar un par de minutos.",
+        "menu_options": {
+          "tv_service_enable": "Activar el servicio y continuar",
+          "tv_service_retry": "Comprobar de nuevo sin cambiar el televisor"
+        }
+      },
       "reconfigure": {
         "title": "Cambiar la dirección del electrodoméstico",
         "description": "Introduce la dirección IP actual del electrodoméstico. Todo lo demás se mantiene igual: sus entidades, su historial y sus automatizaciones se conservan.",
@@ -154,6 +162,8 @@
       "cloud_unreachable": "No se pudo contactar con la pasarela en la nube de Samsung para obtener el UUID necesario para emitir el certificado de este dispositivo. Comprueba el acceso a internet de Home Assistant e inténtalo de nuevo.",
       "unexpected_response": "La conexión con el dispositivo se estableció correctamente, pero no devolvió una descripción de dispositivo utilizable. Puede que no sea un electrodoméstico compatible con esta integración. El registro de Home Assistant recoge lo que envió.",
       "tv_in_standby": "El televisor está en espera. Enciéndalo y vuelva a intentarlo.",
+      "tv_service_offline": "Se ha conectado con el televisor, pero su propio servicio SmartThings está sin conexión y sin él el televisor no comparte nada en la red local. Compruebe en la aplicación SmartThings que el televisor está conectado y vuelva a intentarlo.",
+      "tv_service_not_enabled": "El servicio SmartThings del televisor no se ha iniciado, por lo que el televisor sigue sin compartir nada con LocalThings. Apague y vuelva a encender el televisor, compruebe en la aplicación SmartThings que está conectado y vuelva a intentarlo. El registro de Home Assistant recoge lo que respondió el televisor.",
       "cannot_connect": "No se puede conectar con el dispositivo. Comprueba que la dirección IP es correcta y que el electrodoméstico está encendido y conectado a tu red.",
       "invalid_ca": "No se ha podido cargar el certificado CA o la clave privada. Comprueba que el contenido PEM sea correcto y que la clave coincida con el certificado.",
       "unknown": "Error inesperado. Consulta los registros de Home Assistant para más detalles.",
@@ -2059,6 +2069,14 @@
           "windfree": "Wind-Free",
           "aidirect": "IA directo",
           "aiindirect": "IA indirecto"
+        }
+      },
+      "motion_detect_wind": {
+        "name": "Modo de viento por detección de movimiento",
+        "state": {
+          "off": "Apagado",
+          "direct": "Directo",
+          "indirect": "Indirecto"
         }
       },
       "wash_zone": {

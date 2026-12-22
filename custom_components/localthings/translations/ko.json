@@ -1536,6 +1536,14 @@
           "aiindirect": "AI 간접풍"
         }
       },
+      "motion_detect_wind": {
+        "name": "모션 감지 바람 모드",
+        "state": {
+          "off": "끄기",
+          "direct": "직접풍",
+          "indirect": "간접풍"
+        }
+      },
       "wash_zone": {
         "name": "세척 구역",
         "state": {
@@ -3123,6 +3131,14 @@
           "psk_key": "16진수 32자 또는 64자."
         }
       },
+      "tv_service_offline": {
+        "title": "TV의 SmartThings 서비스가 꺼져 있음",
+        "description": "TV가 꺼져 있거나 대기 상태이면 TV를 켜고 먼저 \"TV를 변경하지 않고 다시 확인\"을(를) 선택하세요.\n\n{host}에 연결되었지만 TV가 자체 SmartThings 서비스가 오프라인이라고 보고하며 LocalThings에 아무 정보도 제공하지 않습니다.\n\n이 서비스는 TV 소프트웨어의 일부입니다. TV를 SmartThings 앱에 연결하고, 로컬 네트워크에서 LocalThings의 요청에도 응답합니다. 서비스가 오프라인이면 TV 화면이 나오고 정상적으로 작동하더라도 모든 요청을 무시할 수 있습니다.\n\nLocalThings는 이 서비스를 켜는 명령을 TV로 보낼 수 있습니다. 이 문제가 확인된 두 모델(Q60C TV와 Smart Monitor M5)에서는 15초 안에 해결되었습니다.\n\n선택하기 전에 알아 두세요. TV가 Samsung의 SmartThings 클라우드에도 다시 연결되며, LocalThings로는 이 서비스를 다시 끌 수 없습니다. 원하지 않으면 TV를 그대로 두고 이 창을 닫으세요.\n\n몇 분 정도 걸릴 수 있습니다.",
+        "menu_options": {
+          "tv_service_enable": "서비스를 켜고 계속",
+          "tv_service_retry": "TV를 변경하지 않고 다시 확인"
+        }
+      },
       "reconfigure": {
         "title": "가전제품 주소 변경",
         "description": "가전제품의 현재 IP 주소를 입력하세요. 이 기기의 나머지 설정은 그대로 유지되며 엔티티, 기록, 자동화도 보존됩니다.",
@@ -3181,6 +3197,8 @@
       "cloud_unreachable": "이 기기의 인증서 발급에 필요한 UUID를 가져오기 위해 삼성 클라우드 게이트웨이에 연결할 수 없습니다. Home Assistant의 인터넷 연결을 확인한 후 다시 시도하세요.",
       "unexpected_response": "기기에 연결했지만 사용할 수 있는 기기 설명을 반환하지 않았습니다. 이 통합 구성요소에서 지원하는 가전제품이 아닐 수 있습니다. 기기가 보낸 내용은 Home Assistant 로그에 기록됩니다.",
       "tv_in_standby": "TV가 대기 모드입니다. TV를 켠 후 다시 시도하세요.",
+      "tv_service_offline": "TV에 연결했지만 TV 자체의 SmartThings 서비스가 오프라인이며, 이 서비스가 없으면 TV는 로컬 네트워크에 아무 정보도 제공하지 않습니다. SmartThings 앱에서 TV가 연결되어 있는지 확인한 후 다시 시도하세요.",
+      "tv_service_not_enabled": "TV의 SmartThings 서비스가 시작되지 않아 TV가 여전히 LocalThings에 아무 정보도 제공하지 않습니다. TV를 껐다가 다시 켜고 SmartThings 앱에서 연결되어 있는지 확인한 후 다시 시도하세요. TV의 응답은 Home Assistant 로그에 기록됩니다.",
       "cannot_connect": "기기에 연결할 수 없습니다. IP 주소가 올바른지, 그리고 가전제품이 켜져 있고 네트워크에 연결되어 있는지 확인하세요.",
       "invalid_ca": "CA 인증서 또는 개인 키를 불러올 수 없습니다. PEM 내용이 올바르고 키가 인증서와 일치하는지 확인하세요.",
       "unknown": "예기치 않은 오류가 발생했습니다. 자세한 내용은 Home Assistant 로그에서 확인하세요.",

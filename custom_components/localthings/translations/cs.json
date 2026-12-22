@@ -1536,6 +1536,14 @@
           "aiindirect": "AI nepřímé"
         }
       },
+      "motion_detect_wind": {
+        "name": "Režim vzduchu při detekci pohybu",
+        "state": {
+          "off": "Vypnuto",
+          "direct": "Přímý",
+          "indirect": "Nepřímý"
+        }
+      },
       "wash_zone": {
         "name": "Zóna mytí",
         "state": {
@@ -3123,6 +3131,14 @@
           "psk_key": "32 nebo 64 šestnáctkových znaků."
         }
       },
+      "tv_service_offline": {
+        "title": "Služba SmartThings televizoru je vypnutá",
+        "description": "Pokud je televizor vypnutý nebo v pohotovostním režimu, zapněte ho a nejprve zvolte „Zkontrolovat znovu beze změny televizoru“.\n\nPřipojení k {host} funguje, ale televizor hlásí, že jeho vlastní služba SmartThings je offline, a s LocalThings nic nesdílí.\n\nTato služba je součástí softwaru televizoru. Propojuje televizor s aplikací SmartThings a odpovídá také LocalThings v místní síti. Dokud je offline, může televizor zobrazovat obraz a normálně fungovat, a přesto ignorovat každý požadavek.\n\nLocalThings může televizoru poslat příkaz k zapnutí této služby. U dvou modelů, u kterých jsme tento problém viděli (televizor Q60C a Smart Monitor M5), to pomohlo do 15 sekund.\n\nNež se rozhodnete, vezměte v úvahu, že se televizor znovu připojí také ke cloudu SmartThings společnosti Samsung a že LocalThings nedokáže službu opět vypnout. Pokud to nechcete, ponechte televizor beze změny a zavřete toto okno.\n\nMůže to trvat několik minut.",
+        "menu_options": {
+          "tv_service_enable": "Zapnout službu a pokračovat",
+          "tv_service_retry": "Zkontrolovat znovu beze změny televizoru"
+        }
+      },
       "reconfigure": {
         "title": "Změnit adresu spotřebiče",
         "description": "Zadejte aktuální IP adresu spotřebiče. Vše ostatní u tohoto zařízení zůstane beze změny — jeho entity, historie i automatizace budou zachovány.",
@@ -3181,6 +3197,8 @@
       "cloud_unreachable": "Nepodařilo se spojit s cloudovou bránou Samsung a získat UUID potřebné k vystavení certifikátu tohoto zařízení. Zkontrolujte přístup Home Assistanta k internetu a zkuste to znovu.",
       "unexpected_response": "Připojení k zařízení proběhlo úspěšně, ale nevrátilo použitelný popis zařízení. Nemusí jít o spotřebič, který tato integrace podporuje. Co zařízení odeslalo, najdete v logu Home Assistanta.",
       "tv_in_standby": "Televizor je v pohotovostním režimu. Zapněte ho a zkuste to znovu.",
+      "tv_service_offline": "Připojení k televizoru proběhlo, ale jeho vlastní služba SmartThings je offline a bez ní televizor v místní síti nic nesdílí. Zkontrolujte v aplikaci SmartThings, zda je televizor připojený, a zkuste to znovu.",
+      "tv_service_not_enabled": "Služba SmartThings televizoru se nespustila, takže televizor s LocalThings stále nic nesdílí. Vypněte a znovu zapněte televizor, zkontrolujte v aplikaci SmartThings, zda je připojený, a zkuste to znovu. Odpověď televizoru je v protokolu Home Assistantu.",
       "cannot_connect": "K zařízení se nelze připojit. Zkontrolujte, zda je IP adresa správná a zda je spotřebič zapnutý a připojený k vaší síti.",
       "invalid_ca": "Certifikát CA nebo privátní klíč se nepodařilo načíst. Ověřte, že obsah PEM je správný a že klíč odpovídá certifikátu.",
       "unknown": "Neočekávaná chyba. Podrobnosti najdete v protokolech Home Assistant.",

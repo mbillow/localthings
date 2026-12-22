@@ -6,6 +6,7 @@ test_flat_detection.py covers the read mode stored in the entry.
 
 from __future__ import annotations
 
+import json
 import logging
 from typing import Any, ClassVar, cast
 from unittest.mock import patch
@@ -16,6 +17,7 @@ from homeassistant.core import HomeAssistant
 
 from custom_components.localthings.config_flow import (
     DeviceInStandby,
+    TvServiceOffline,
     UnexpectedResponse,
     _read_device,
 )
@@ -926,6 +928,29 @@ def test_setup_probe_of_a_tv_whose_switch_reads_off_is_unusable() -> None:
     with pytest.raises(DeviceInStandby):
         _read_device(board, "10.0.0.99", 49154)
     assert "/sec/tv/audio" not in board.reads
+
+
+@pytest.mark.parametrize(
+    ("status", "error"),
+    [("offline", TvServiceOffline), ("online", UnexpectedResponse), (None, UnexpectedResponse)],
+)
+@pytest.mark.parametrize("family", ["oic.d.tv", "x.com.st.d.monitor"])
+def test_setup_names_a_tv_whose_smartthings_service_is_off(family, status, error) -> None:
+    """Every /sec/tv/* read fails while the TV is on; only connectioninfo
+    says why (#1186)."""
+
+    class _TvBoard(FakeFlatSession):
+        _OIC_D: ClassVar[dict] = {**FakeFlatSession._OIC_D, "rt": ["oic.wk.d", family]}
+
+    info = "" if status is None else json.dumps({"online_status": status})
+    board = _TvBoard(
+        resources={
+            "/devicelog/connectioninfo": {"x.com.samsung.devicelog.connectioninfo": info},
+        },
+        links=[*_TV_LINKS, {"href": "/devicelog/connectioninfo"}],
+    )
+    with pytest.raises(error):
+        _read_device(board, "10.0.0.99", 49154)
 
 
 def test_advertised_hrefs_follow_a_new_oic_res_answer(hass: HomeAssistant, mock_entry) -> None:

@@ -1536,6 +1536,14 @@
           "aiindirect": "IA indirect"
         }
       },
+      "motion_detect_wind": {
+        "name": "Mode du flux d'air selon les mouvements",
+        "state": {
+          "off": "Désactivé",
+          "direct": "Direct",
+          "indirect": "Indirect"
+        }
+      },
       "wash_zone": {
         "name": "Zone de lavage",
         "state": {
@@ -3123,6 +3131,14 @@
           "psk_key": "32 ou 64 caractères hexadécimaux."
         }
       },
+      "tv_service_offline": {
+        "title": "Le service SmartThings du téléviseur est désactivé",
+        "description": "Si le téléviseur est éteint ou en veille, allumez-le et choisissez d'abord « Vérifier à nouveau sans modifier le téléviseur ».\n\nLa connexion à {host} fonctionne, mais le téléviseur signale que son propre service SmartThings est hors ligne et ne partage rien avec LocalThings.\n\nCe service fait partie du logiciel du téléviseur. Il relie le téléviseur à l'application SmartThings et répond aussi à LocalThings sur votre réseau local. Tant qu'il est hors ligne, le téléviseur peut afficher une image et fonctionner normalement tout en ignorant chaque requête.\n\nLocalThings peut envoyer au téléviseur une commande qui active ce service. Sur les deux modèles où nous avons vu ce problème, un téléviseur Q60C et un Smart Monitor M5, cela l'a résolu en 15 secondes.\n\nAvant de choisir, sachez que le téléviseur se reconnectera aussi au cloud SmartThings de Samsung et que LocalThings ne peut pas désactiver le service ensuite. Si vous ne le souhaitez pas, laissez le téléviseur tel quel et fermez cette fenêtre.\n\nL'opération peut prendre quelques minutes.",
+        "menu_options": {
+          "tv_service_enable": "Activer le service et continuer",
+          "tv_service_retry": "Vérifier à nouveau sans modifier le téléviseur"
+        }
+      },
       "reconfigure": {
         "title": "Modifier l'adresse de l'appareil",
         "description": "Saisissez l'adresse IP actuelle de l'appareil. Tout le reste de cet appareil reste inchangé — ses entités, son historique et ses automatisations sont conservés.",
@@ -3181,6 +3197,8 @@
       "cloud_unreachable": "Impossible de joindre la passerelle cloud de Samsung pour récupérer l'UUID nécessaire à la création du certificat de cet appareil. Vérifiez l'accès à Internet de Home Assistant et réessayez.",
       "unexpected_response": "La connexion à l'appareil a réussi, mais il n'a pas renvoyé de description d'appareil exploitable. Il ne s'agit peut-être pas d'un appareil pris en charge par cette intégration. Le journal de Home Assistant indique ce qu'il a envoyé.",
       "tv_in_standby": "Le téléviseur est en veille. Allumez-le, puis réessayez.",
+      "tv_service_offline": "La connexion au téléviseur a réussi, mais son propre service SmartThings est hors ligne et, sans lui, le téléviseur ne partage rien sur le réseau local. Vérifiez dans l'application SmartThings que le téléviseur est connecté, puis réessayez.",
+      "tv_service_not_enabled": "Le service SmartThings du téléviseur n'a pas démarré ; le téléviseur ne partage donc toujours rien avec LocalThings. Éteignez puis rallumez le téléviseur, vérifiez dans l'application SmartThings qu'il est connecté, puis réessayez. Le journal de Home Assistant contient la réponse du téléviseur.",
       "cannot_connect": "Impossible de se connecter à l'appareil. Vérifiez que l'adresse IP est correcte et que l'appareil est allumé et connecté à votre réseau.",
       "invalid_ca": "Le certificat CA ou la clé privée n'a pas pu être chargé. Vérifiez que le contenu PEM est correct et que la clé correspond au certificat.",
       "unknown": "Erreur inattendue. Consultez les journaux de Home Assistant pour plus de détails.",

@@ -7,12 +7,13 @@ both read them through here, so they agree on which hrefs to GET.
 
 from __future__ import annotations
 
+import json
 import time
 from collections.abc import Callable, Iterator
 from typing import TYPE_CHECKING
 
 from .capabilities.av import ONBOARDING_HREFS
-from .capabilities.tv import APPDATA_PREFIX
+from .capabilities.tv import APPDATA_PREFIX, HREF_DEVICE_INFO, HREF_SWITCH
 from .subdevices import _iter_oic_res_hrefs
 
 if TYPE_CHECKING:
@@ -75,7 +76,7 @@ def read_all(
     if awake in hrefs:
         resources = dict(iter_resources(transport, [awake], timeout=FLAT_TIMEOUT_S, logger=logger))
         if awake not in resources:
-            logger.debug("%s didn't answer; the board is in standby", awake)
+            logger.debug("%s gave no state; taking the board to be in standby", awake)
             return {}
         if reads_off(resources[awake]):
             raise BoardInStandby(f"{awake} reads off")
@@ -93,6 +94,102 @@ def read_all(
         logger.debug("only %d of %d resources answered; not ready", len(resources), len(hrefs))
         return {}
     return resources
+
+
+_CONNECTION_INFO_HREF = "/devicelog/connectioninfo"
+
+
+def _online_status(transport, *, logger: logging.Logger) -> str | None:
+    """A Tizen board's own word on its SmartThings service: "" when it answers
+    without saying, None when it doesn't answer. Blocking."""
+    for _, rep in iter_resources(
+        transport, [_CONNECTION_INFO_HREF], timeout=FLAT_TIMEOUT_S, logger=logger
+    ):
+        try:
+            info = json.loads(rep["x.com.samsung.devicelog.connectioninfo"])
+        except (KeyError, TypeError, ValueError):
+            return ""
+        return str(info.get("online_status") or "") if isinstance(info, dict) else ""
+    return None
+
+
+def _tv_answers(transport, links, awake: str | None, *, logger: logging.Logger) -> bool:
+    """Whether one resource the service backs answers, sparing a board that
+    lets each read time out the full enumeration. Blocking.
+
+    True when the board advertises none of them, leaving it to the full read.
+    """
+    advertised = [h for h in (awake, HREF_DEVICE_INFO, HREF_SWITCH) if h in flat_hrefs(links)]
+    return not advertised or any(
+        iter_resources(transport, advertised[:1], timeout=FLAT_TIMEOUT_S, logger=logger)
+    )
+
+
+def tv_service_offline(transport, links, awake: str | None, *, logger: logging.Logger) -> bool:
+    """Whether a Tizen board says its SmartThings service is offline, and
+    shares nothing. Blocking.
+
+    That service backs every /sec/tv/* resource: with it off a QE43Q60C
+    answered them all 4.00 and a Smart Monitor M5 none, both while showing a
+    picture, so neither was in standby (#1186).
+    """
+    return _online_status(transport, logger=logger) == "offline" and not _tv_answers(
+        transport, links, awake, logger=logger
+    )
+
+
+def tv_service_started(
+    transport,
+    links,
+    awake: str | None,
+    *,
+    logger: logging.Logger,
+    reconnect: Callable[[], object],
+) -> bool:
+    """One look at whether the service just turned on is answering. Blocking.
+
+    `reconnect` is for a board that goes quiet: whether turning the service
+    on ends the session isn't known, and a dead one never answers again.
+    """
+    status = _online_status(transport, logger=logger)
+    if status is None:
+        reconnect()
+        return False
+    return status != "offline" and _tv_answers(transport, links, awake, logger=logger)
+
+
+_TV_COMMAND_HREF = "/calmconnection/command"
+_ENABLE_THING = "enableThing"
+
+
+def tv_service_can_be_enabled(transport, *, logger: logging.Logger) -> bool:
+    """Whether the board lists the command enable_tv_service sends. Blocking."""
+    for _, rep in iter_resources(
+        transport, [_TV_COMMAND_HREF], timeout=FLAT_TIMEOUT_S, logger=logger
+    ):
+        return _ENABLE_THING in (rep.get("x.com.samsung.calmconnection.supportcommands") or ())
+    return False
+
+
+def enable_tv_service(transport, *, logger: logging.Logger) -> bool:
+    """Ask a Tizen board to turn its SmartThings service on. Blocking.
+
+    False when it refused. A QE43Q60C and a Smart Monitor M5 answered 2.04,
+    and the service was online 15 s later (#1186). The board lists no command
+    to turn it off again, so this is only sent once the user has agreed.
+    """
+    try:
+        code, answer = transport.write(
+            _TV_COMMAND_HREF.strip("/").split("/"),
+            {"x.com.samsung.calmconnection.command": _ENABLE_THING},
+            timeout=FLAT_TIMEOUT_S,
+        )
+    except TimeoutError as e:
+        # It may have been acted on all the same; the caller's reads tell.
+        logger.debug("%s gave no answer: %s", _ENABLE_THING, e)
+        return True
+    logger.debug("%s: answered %d.%02d %r", _ENABLE_THING, code >> 5, code & 0x1F, answer)
+    return code >> 5 == 2
 
 
 def iter_resources(
@@ -127,6 +224,8 @@ def iter_resources(
             code, rep = transport.read(href.strip("/").split("/"), timeout=min(timeout, remaining))
             if code == 0x45 and isinstance(rep, dict):
                 yield href, _without_secrets(rep)
+            else:
+                logger.debug("flat read %s: answered %d.%02d", href, code >> 5, code & 0x1F)
         except Exception as e:
             logger.debug("flat read %s: %s", href, e)
 

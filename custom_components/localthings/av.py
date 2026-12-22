@@ -124,10 +124,20 @@ class AVControl:
         return self._registry_mac[0]
 
     def _wake_macs(self) -> list[str]:
-        """_wake_mac, then the board's own Ethernet and Wi-Fi MACs."""
+        """_wake_mac, then the board's own Ethernet and Wi-Fi MACs.
+
+        A restart with the TV off leaves no live deviceinfo, so the discovery
+        snapshot's stands in: the stored MAC alone can be the unused Wi-Fi one
+        of a wired TV (#1202).
+        """
         if (mac := self._wake_mac()) is None:
             return []
-        info = self._coordinator.resource(tv_caps.HREF_DEVICE_INFO)
+        href = tv_caps.HREF_DEVICE_INFO
+        info = (
+            self._coordinator.resource(href)
+            or self._coordinator.discovery_resources.get(href)
+            or {}
+        )
         board = (normalized_mac(info.get(field)) for field in _BOARD_MAC_FIELDS)
         return list(dict.fromkeys([normalized_mac(mac) or mac, *filter(None, board)]))
 

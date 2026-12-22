@@ -344,10 +344,13 @@ def async_notify_removed(hass: HomeAssistant, entry: ConfigEntry, removed: list[
 
 
 @callback
-def async_delete_removed_issues(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Drop this entry's removal Repairs when the entry itself is deleted."""
+def async_delete_entry_issues(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Drop this entry's Repairs when the entry itself is deleted.
+
+    Every issue id carries the entry id. A coverage gap left behind would
+    keep naming an appliance that was since added again and is covered (#1194).
+    """
     hass.data.get(_PENDING, {}).pop(entry.entry_id, None)
-    prefix = f"{REMOVED_ISSUE}_{entry.entry_id}_"
     for domain, issue_id in list(ir.async_get(hass).issues):
-        if domain == DOMAIN and issue_id.startswith(prefix):
+        if domain == DOMAIN and entry.entry_id in issue_id:
             ir.async_delete_issue(hass, DOMAIN, issue_id)

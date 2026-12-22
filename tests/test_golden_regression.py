@@ -456,6 +456,19 @@ def test_registry_reproduces_golden_state_keys_for_airconditioner_ailp_fac():
     )
 
 
+def test_registry_reproduces_golden_state_keys_for_airconditioner_mim_h04en_mini4way():
+    """SAC_GLOBAL_MINI4WAY indoor unit behind a MIM-H04EN kit (#1201), typed
+    by its kit's /oic/d."""
+    from tests.conftest import _load_device
+
+    name = "airconditioner_mim_h04en_mini4way"
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    state_keys = _new_state_keys(
+        name, _load_device(name), device_types=("oic.wk.d", "oic.d.airconditioner")
+    )
+    assert state_keys == golden["state_keys"]
+
+
 def test_registry_reproduces_golden_state_keys_for_airconditioner_tp1x_sac_fourway():
     """TP1X_DA-AC-SAC-01001 4-way cassette (issue #704), typed by /oic/d;
     its /fourwayflaps/vs/0 vanes bind as one select per side."""
@@ -1650,6 +1663,14 @@ def _new_subdevice_aware_state_keys(name, device_types=()):
     )
     state = flatten(bound, full_resources)
     return sorted(state.keys())
+
+
+def test_registry_reproduces_golden_state_keys_for_oven_nv9900j_8888():
+    """NV9900J over 8888 (#1189), typed by its record's `type`: the whole oven
+    plus its two zones as subdevices."""
+    name = "oven_nv9900j_8888"
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    assert _new_subdevice_aware_state_keys(name) == golden["state_keys"]
 
 
 def test_registry_reproduces_golden_state_keys_for_airconditioner_artik051_dongle_fac_18k():

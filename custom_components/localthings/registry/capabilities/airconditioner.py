@@ -1423,6 +1423,27 @@ MOTION_DETECT_WIND = Capability(
     ),
 )
 
+# The MIM-H04EN system-AC form of the same feature (issue #1201,
+# SAC_GLOBAL_MINI4WAY): one mode with Off in its own supportedModes, instead of
+# a status and a mode. The write mirrors the read's shape and is unconfirmed.
+MOTION_DETECT_WIND_SAC = Capability(
+    href="/option/motiondetectwind/vs/0",
+    poll_tier="cold",
+    entities=(
+        SelectDesc(
+            key="motion_detect_wind",
+            field="x.com.samsung.da.modes",
+            options_field="x.com.samsung.da.supportedModes",
+            icon="mdi:motion-sensor",
+            entity_category="config",
+            write_fn=lambda p, rep, href=None: (
+                ["option", "motiondetectwind", "vs", "0"],
+                {"x.com.samsung.da.modes": p},
+            ),
+        ),
+    ),
+)
+
 # AI motion wind (issue #554, TP1X_DA-AC-RAC-01011 AR80H12CAAWNSK): the app's
 # airflow-style picker. The write mirrors the resource's own `mode` field and
 # is not yet confirmed live. The app says AiDirect/AiIndirect need Auto mode,
