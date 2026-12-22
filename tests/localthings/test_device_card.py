@@ -7,7 +7,7 @@ them: a key left out keeps what the device registry already has.
 from __future__ import annotations
 
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings.const import (
     CONF_DEVICE_KEY,
@@ -17,6 +17,7 @@ from custom_components.localthings.const import (
     DOMAIN,
 )
 from custom_components.localthings.coordinator import LocalThingsCoordinator
+from custom_components.localthings.devices import device_info_get
 from custom_components.localthings.registry.identity import (
     DeviceIdentity,
     display_serial,
@@ -71,8 +72,8 @@ async def test_a_poll_puts_the_serial_and_firmware_on_the_card(hass: HomeAssista
 
     coordinator._run_discovery(_dishwasher("0A1B2C3D4E5F"))
 
-    assert coordinator.device_info["serial_number"] == "0A1B2C3D4E5F"
-    assert coordinator.device_info["sw_version"] == FIRMWARE
+    assert device_info_get(coordinator.device_info, "serial_number") == "0A1B2C3D4E5F"
+    assert device_info_get(coordinator.device_info, "sw_version") == FIRMWARE
 
 
 async def test_what_the_device_did_not_report_is_left_to_the_registry(
@@ -84,8 +85,8 @@ async def test_what_the_device_did_not_report_is_left_to_the_registry(
 
     coordinator._run_discovery(_dishwasher("FFFFFFFFFFFF"), from_snapshot=True)
 
-    assert "serial_number" not in coordinator.device_info
-    assert "sw_version" not in coordinator.device_info
+    assert device_info_get(coordinator.device_info, "serial_number") is None
+    assert device_info_get(coordinator.device_info, "sw_version") is None
 
 
 async def test_an_appliance_the_entry_did_not_adopt_adds_nothing(hass: HomeAssistant) -> None:
@@ -96,8 +97,8 @@ async def test_an_appliance_the_entry_did_not_adopt_adds_nothing(hass: HomeAssis
     coordinator._run_discovery(_dishwasher("0A1B2C3D4E5F"))
 
     assert coordinator.device_key == "unit-a"  # refused, not re-keyed
-    assert "serial_number" not in coordinator.device_info
-    assert "sw_version" not in coordinator.device_info
+    assert device_info_get(coordinator.device_info, "serial_number") is None
+    assert device_info_get(coordinator.device_info, "sw_version") is None
 
 
 async def test_a_subdevice_card_shows_only_a_real_serial(hass: HomeAssistant) -> None:
@@ -109,12 +110,12 @@ async def test_a_subdevice_card_shows_only_a_real_serial(hass: HomeAssistant) ->
     coordinator._observe.apply(
         "/information/vs/1", {"x.com.samsung.da.serialNum": "0A1B2C3D4E60"}, source="poll"
     )
-    assert coordinator.device_info_for(sub)["serial_number"] == "0A1B2C3D4E60"
+    assert device_info_get(coordinator.device_info_for(sub), "serial_number") == "0A1B2C3D4E60"
 
     coordinator._observe.apply(
         "/information/vs/1", {"x.com.samsung.da.serialNum": "Nothing(SVC)"}, source="poll"
     )
-    assert "serial_number" not in coordinator.device_info_for(sub)
+    assert device_info_get(coordinator.device_info_for(sub), "serial_number") is None
 
 
 def test_display_serial_shows_only_a_real_reported_serial() -> None:

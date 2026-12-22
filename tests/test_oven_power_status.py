@@ -1,10 +1,10 @@
-"""Read-only Power on the measured NV51K7770S and its registry transition."""
+"""Read-only Power on ovens and its registry transition."""
 
 from copy import deepcopy
 
 import pytest
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings.binary_sensor import LocalThingsBinarySensor
 from custom_components.localthings.cleanup import async_reconcile_entities
@@ -137,6 +137,52 @@ async def test_other_oven_boards_keep_the_existing_switch(hass, model):
     assert power[0].desc in common.POWER_VS_FALLBACK.entities
 
 
+def test_nv7000bs_sensor_only_power_interface_is_read_only():
+    from tests.conftest import _load_device
+
+    resources = _load_device("oven_nv7000bs_dual_cook")
+    assert resources["/power/vs/0"]["if"] == ["oic.if.baseline", "oic.if.s"]
+    bound = discover(resources, oven_registry.REGISTRY.capabilities)
+    power = [
+        b
+        for b in bound
+        if b.desc.key == "power_switch"
+        and (b.desc.exists_fn is None or b.desc.exists_fn(resources[b.href], resources))
+    ]
+    assert len(power) == 1
+    assert isinstance(power[0].desc, BinarySensorDesc)
+    assert flatten(bound, resources)["power_switch"] is True
+
+
+def test_oven_power_with_writable_interface_keeps_switch_and_payload():
+    from tests.conftest import _load_device
+
+    resources = _load_device("oven_nv7000bs_dual_cook")
+    resources["/power/vs/0"] = {
+        **resources["/power/vs/0"],
+        "if": ["oic.if.baseline", "oic.if.a"],
+    }
+    bound = discover(resources, oven_registry.REGISTRY.capabilities)
+    power = [
+        b
+        for b in bound
+        if b.desc.key == "power_switch"
+        and (b.desc.exists_fn is None or b.desc.exists_fn(resources[b.href], resources))
+    ]
+    assert len(power) == 1
+    assert isinstance(power[0].desc, SwitchDesc)
+    write_fn = power[0].desc.write_fn
+    assert write_fn is not None
+    assert write_fn("On", resources["/power/vs/0"]) == (
+        ["power", "vs", "0"],
+        {PREFIX + "power": "On"},
+    )
+    assert write_fn("Off", resources["/power/vs/0"]) == (
+        ["power", "vs", "0"],
+        {PREFIX + "power": "Off"},
+    )
+
+
 async def test_native_power_precedence_and_shared_laundry_rules_are_unchanged(hass):
     coordinator = await _discovered(hass)
     resources = deepcopy(coordinator.canonical_resources(MAIN))
@@ -262,29 +308,46 @@ async def test_offline_snapshot_restores_status_without_using_stale_values(hass)
     ]
 
 
+async def test_sensor_only_interface_replaces_existing_switch_row(hass):
+    from tests.test_subdevice_discovery import _coordinator, _discover
+
+    coordinator = _coordinator(hass)
+    await _discover(coordinator, "oven_nv7000bs_dual_cook")
+    power = _power(coordinator)
+    assert len(power) == 1 and isinstance(power[0].desc, BinarySensorDesc)
+    registry = er.async_get(hass)
+    uid = LocalThingsEntity(coordinator, power[0]).unique_id
+    assert uid is not None
+    old = registry.async_get_or_create("switch", DOMAIN, uid, config_entry=coordinator._entry)
+    async_reconcile_entities(hass, coordinator._entry, coordinator)
+    assert registry.async_get(old.entity_id) is None
+
+
 @pytest.mark.parametrize(
     "name",
     ["microwave_nw9300md", "range_tp1x_da_ks_range_0101x", "oven_tp2x_ks_walloven"],
 )
-async def test_previously_affected_appliances_keep_power_switches(hass, name):
+async def test_cooking_appliances_with_sensor_only_power_interface_are_read_only(hass, name):
     from tests.test_subdevice_discovery import _coordinator, _discover
 
     coordinator = _coordinator(hass)
     await _discover(coordinator, name)
     power = _power(coordinator)
     assert power
-    registry = er.async_get(hass)
-    controls = []
-    for bound in power:
-        assert isinstance(bound.desc, SwitchDesc)
-        old = registry.async_get_or_create(
-            "switch",
-            DOMAIN,
-            f"{DOMAIN}_{coordinator.device_key}_{_key(bound)}",
-            config_entry=coordinator._entry,
-        )
-        controls.append(old.entity_id)
-    async_reconcile_entities(hass, coordinator._entry, coordinator)
-    assert all(registry.async_get(entity_id) is not None for entity_id in controls)
+    assert all(isinstance(bound.desc, BinarySensorDesc) for bound in power)
     state = flatten(coordinator.bound, coordinator.last_resources)
     assert "sound" in state
+
+
+@pytest.mark.parametrize("name", ["dryer_dv90f53aesac", "washer_wf90f53adsa5"])
+async def test_writable_power_interface_keeps_existing_switches(hass, name):
+    from tests.test_subdevice_discovery import _coordinator, _discover
+
+    coordinator = _coordinator(hass)
+    await _discover(coordinator, name)
+    power = _power(coordinator)
+    assert power
+    for bound in power:
+        assert isinstance(bound.desc, SwitchDesc)
+        assert bound.href == "/power/vs/0"
+        assert bound.desc.write_fn is not None

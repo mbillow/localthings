@@ -8,7 +8,7 @@ hood with write-only controls rather than as a second cooktop.
 from typing import ClassVar, cast
 
 from homeassistant.core import HomeAssistant, State
-from pytest_homeassistant_custom_component.common import mock_restore_cache
+from pytest_homeassistant.common import mock_restore_cache
 
 from custom_components.localthings.coordinator import LocalThingsCoordinator
 from custom_components.localthings.fan import LocalThingsAssumedHoodFan

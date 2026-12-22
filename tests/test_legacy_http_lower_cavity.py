@@ -17,6 +17,7 @@ import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 
+from custom_components.localthings.devices import device_info_get
 from custom_components.localthings.legacy_http_transport import (
     LegacyHttpTransport,
     _with_record_description,
@@ -555,7 +556,7 @@ async def test_the_lower_cavity_becomes_its_own_device(hass: HomeAssistant):
     coordinator = await _discovered(hass)
     lower = _lower(coordinator)
 
-    assert coordinator.device_info_for(lower)["name"].endswith("Lower oven")
+    assert device_info_get(coordinator.device_info_for(lower), "name").endswith("Lower oven")
     state = flatten(coordinator.bound, coordinator._cache.snapshot())
     assert state["subdevice1_divider"] is True
     assert {"subdevice1_oven_mode", "subdevice1_machine_state"} <= set(state)

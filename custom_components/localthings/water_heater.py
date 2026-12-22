@@ -30,6 +30,7 @@ entity is named through the catalog via `translation_key='dhw'`
 from __future__ import annotations
 
 import logging
+from typing import TYPE_CHECKING
 
 from homeassistant.components.water_heater import (
     STATE_ECO,
@@ -179,7 +180,7 @@ class LocalThingsWaterHeater(LocalThingsEntity, WaterHeaterEntity):
         return _num(self._rep(TEMPERATURE_HREF).get("x.com.samsung.da.desired"))
 
     # Older cores need aliases; newer cores must not see deprecated members.
-    if not hasattr(WaterHeaterEntity, "native_temperature_unit"):
+    if not TYPE_CHECKING and not hasattr(WaterHeaterEntity, "native_temperature_unit"):
         temperature_unit = native_temperature_unit
         current_temperature = native_current_temperature
         target_temperature = native_target_temperature

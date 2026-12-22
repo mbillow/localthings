@@ -13,7 +13,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.util.unit_system import METRIC_SYSTEM, US_CUSTOMARY_SYSTEM
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings.button import LocalThingsButton
 from custom_components.localthings.const import (
@@ -25,6 +25,7 @@ from custom_components.localthings.const import (
     SERVICE_START_COOKING,
 )
 from custom_components.localthings.coordinator import LocalThingsCoordinator
+from custom_components.localthings.devices import device_info_get
 from custom_components.localthings.registry.by_type import resolve
 from custom_components.localthings.registry.discovery import discover
 from custom_components.localthings.registry.subdevices import MAIN
@@ -216,7 +217,7 @@ async def test_running_start_does_not_silently_accept_held_settings(coordinator)
 def device_id(hass: HomeAssistant, coordinator: LocalThingsCoordinator) -> str:
     device = dr.async_get(hass).async_get_or_create(
         config_entry_id=coordinator._entry.entry_id,
-        identifiers=coordinator.device_info["identifiers"],
+        identifiers=device_info_get(coordinator.device_info, "identifiers"),
     )
     return device.id
 

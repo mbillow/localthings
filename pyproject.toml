@@ -5,7 +5,9 @@ requires-python = ">=3.13"
 asyncio_mode = "auto"
 # With -n, hand idle workers queued tests rather than fixed batches: the
 # per-fixture parametrizations vary from 0.1 s to 3 s apiece.
-addopts = "--dist worksteal"
+# pytest-homeassistant needs its httpx alias installed before respx imports it.
+addopts = "--dist worksteal -p no:respx"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
 target-version = "py313"

@@ -82,7 +82,7 @@ async def test_an_entity_built_from_one_alternative_is_rebuilt_from_the_other(
     includes the other, the entity is rebuilt from it."""
     from typing import Any, cast
 
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.localthings.const import DOMAIN
     from custom_components.localthings.entity import async_add_bound_entities

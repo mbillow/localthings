@@ -250,6 +250,16 @@ def _burner_entities(i):
     )
 
 
+def _locks_at_the_panel_only(resources):
+    """An NSI6DG9900SR (LCD_S905D3_RANGE_NE91_US_24K) left every childLock
+    and kidsLock write unanswered, locked or not, while its sound writes
+    answered at once. Locking it at the panel moves /kidslock/vs/0 with
+    childLock, so common's child lock sensor still reports it."""
+    information = resources.get("/information/vs/0") or {}
+    board = str(information.get("x.com.samsung.da.modelNum", "")).split("|", 1)[0]
+    return board.startswith("LCD_S905D3_RANGE_")
+
+
 def _child_lock_write(p, rep, href=None):
     if p not in ("On", "Off"):
         return None
@@ -282,6 +292,7 @@ COOKTOP_STATUS = Capability(
             field="childLock",
             entity_category="config",
             icon="mdi:lock",
+            exists_fn=lambda rep, resources: not _locks_at_the_panel_only(resources),
             value_fn=lambda v: str(v).lower() == "on",
             write_fn=_child_lock_write,
         ),

@@ -277,6 +277,11 @@ def test_a_tv_reports_the_mac_of_its_active_uplink():
     assert resolve_mac(wired) == "aa:bb:cc:dd:ee:03"
     wifi = {"/sec/tv/deviceinfo": deviceinfo, "/WiFiConfResURI": {"tnn": "home sweet home"}}
     assert resolve_mac(wifi) == "aa:bb:cc:dd:ee:02"
+    # A wired TV whose wificonf doesn't say so (#1202).
+    link = {**wifi, "/sec/tv/networkinfo": {"connectionType": "eth_connected"}}
+    assert resolve_mac(link) == "aa:bb:cc:dd:ee:03"
+    link["/sec/tv/networkinfo"] = {"connectionType": "wifi_connected"}
+    assert resolve_mac(link) == "aa:bb:cc:dd:ee:02"
     # No wificonf: wireless first.
     assert resolve_mac({"/sec/tv/deviceinfo": deviceinfo}) == "aa:bb:cc:dd:ee:02"
     # An unflashed wired MAC is skipped, not a dead end (even when wired).

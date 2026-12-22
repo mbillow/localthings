@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Redefinir filtro de água"
       },
+      "freeze_wash_start": {
+        "name": "Iniciar Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Redefinir tempo do filtro"
       },
@@ -660,6 +663,26 @@
           "01": "Pré-lavagem"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Ciclo",
+        "state": {
+          "83": "Normal",
+          "0e": "Lavagem com IA",
+          "07": "Autolimpeza",
+          "06": "Mamadeira",
+          "0a": "Molho a vapor",
+          "0b": "Enxágue e secagem",
+          "03": "Somente secagem",
+          "8e": "Plástico",
+          "80": "Delicado",
+          "04": "Expresso cesto superior",
+          "14": "Rápido",
+          "05": "Enxágue frio",
+          "a7": "Intensiva",
+          "13": "Copos e xícaras",
+          "0f": "Noturno"
+        }
+      },
       "dispense_type": {
         "name": "Tipo de água a servir"
       },
@@ -854,6 +877,18 @@
           "cv_ttype_kimchi_warm": "Kimchi, suave",
           "cv_ttype_kimchi_normal": "Kimchi",
           "cv_ttype_kimchi_cold": "Kimchi, forte"
+        }
+      },
+      "rinse_aid_dose": {
+        "name": "Dose de abrilhantador",
+        "state": {
+          "0": "Desligado",
+          "1": "Muito baixa",
+          "2": "Baixa",
+          "3": "Média baixa",
+          "4": "Média",
+          "5": "Alta",
+          "6": "Muito alta"
         }
       },
       "heated_dry": {
@@ -1501,6 +1536,14 @@
           "aiindirect": "Indireto com IA"
         }
       },
+      "motion_detect_wind": {
+        "name": "Modo de fluxo com detecção de movimento",
+        "state": {
+          "off": "Desligado",
+          "direct": "Direto",
+          "indirect": "Indireto"
+        }
+      },
       "wash_zone": {
         "name": "Zona de lavagem",
         "state": {
@@ -1654,6 +1697,71 @@
       },
       "erv_fan_speed": {
         "name": "Velocidade do ventilador"
+      },
+      "dryer_cycle_table_03_dv8000ck": {
+        "name": "Ciclo",
+        "state": {
+          "01": "Normal",
+          "06": "Secagem por tempo",
+          "16": "Algodão",
+          "17": "Super-rápido",
+          "18": "Sintéticos",
+          "19": "Delicados",
+          "20": "Secagem para passar",
+          "21": "Higienização",
+          "22": "Secagem silenciosa",
+          "23": "Secagem rápida 35 min",
+          "24": "Ar frio",
+          "25": "Ar quente",
+          "26": "Air Wash",
+          "27": "Secagem por tempo",
+          "29": "Secagem com IA",
+          "2a": "Higienização+",
+          "1a": "Lã",
+          "1b": "Roupas de cama",
+          "1c": "Camisas",
+          "43": "Camisas",
+          "1d": "Toalhas",
+          "1e": "Atividades ao ar livre",
+          "1f": "Carga mista",
+          "2b": "Secagem do tambor",
+          "4c": "Refrescar com ar",
+          "51": "Algodão econômico",
+          "53": "Secagem com IA+",
+          "4e": "Autossecagem",
+          "02": "Secagem com IA",
+          "03": "Super-rápido",
+          "05": "Roupas de cama",
+          "07": "Delicados",
+          "09": "Camisas",
+          "0b": "Roupas acolchoadas",
+          "0c": "Roupas impermeáveis de atividades ao ar livre",
+          "0e": "Toalhas",
+          "0f": "Lã",
+          "11": "Ar frio",
+          "28": "Higienização interna com ar quente",
+          "37": "Blusas",
+          "38": "Secagem para passar",
+          "39": "Desumidificar ambiente",
+          "3a": "Higienização",
+          "3b": "Roupas de cama/Remover pó",
+          "3c": "Roupas esportivas",
+          "3d": "Jeans",
+          "2f": "Secagem intensiva",
+          "30": "Roupas esportivas",
+          "32": "Antirrugas",
+          "33": "Higienização a vapor+",
+          "34": "Refrescar com vapor",
+          "35": "Remover amassados",
+          "36": "Arejar sem aquecer",
+          "3e": "Carga pequena",
+          "2e": "Normal econômico",
+          "42": "Refrescar",
+          "44": "Secagem rápida",
+          "47": "Secagem roupas de pets",
+          "0d": "Secagem em rack",
+          "48": "Cuidado do ambiente+"
+        }
       }
     },
     "sensor": {
@@ -3023,6 +3131,14 @@
           "psk_key": "32 ou 64 caracteres hexadecimais."
         }
       },
+      "tv_service_offline": {
+        "title": "O serviço SmartThings da TV está desativado",
+        "description": "Se a TV estiver desligada ou em espera, ligue-a e escolha primeiro \"Verificar novamente sem alterar a TV\".\n\nA conexão com {host} funciona, mas a TV informa que o próprio serviço SmartThings está offline e não compartilha nada com o LocalThings.\n\nEsse serviço faz parte do software da TV. Ele conecta a TV ao aplicativo SmartThings e também responde ao LocalThings na rede local. Enquanto está offline, a TV pode exibir imagem e funcionar normalmente e ainda assim ignorar todas as solicitações.\n\nO LocalThings pode enviar à TV um comando para ativar o serviço. Nos dois modelos em que vimos esse problema, uma TV Q60C e um Smart Monitor M5, isso resolveu em até 15 segundos.\n\nAntes de escolher, saiba que a TV também voltará a se conectar à nuvem SmartThings da Samsung e que o LocalThings não consegue desativar o serviço depois. Se preferir não fazer isso, deixe a TV como está e feche esta janela.\n\nIsso pode levar alguns minutos.",
+        "menu_options": {
+          "tv_service_enable": "Ativar o serviço e continuar",
+          "tv_service_retry": "Verificar novamente sem alterar a TV"
+        }
+      },
       "reconfigure": {
         "title": "Alterar endereço do aparelho",
         "description": "Insira o endereço IP atual do aparelho. Todo o restante permanece como está — as entidades, o histórico e as automações são preservados.",
@@ -3081,6 +3197,8 @@
       "cloud_unreachable": "Não foi possível acessar o gateway de nuvem da Samsung para obter o UUID necessário à emissão do certificado deste dispositivo. Verifique o acesso do Home Assistant à internet e tente novamente.",
       "unexpected_response": "A conexão com o dispositivo foi estabelecida, mas ele não retornou uma descrição de dispositivo utilizável. Talvez não seja um aparelho compatível com esta integração. O log do Home Assistant registra o que ele enviou.",
       "tv_in_standby": "A TV está em modo de espera. Ligue-a e tente novamente.",
+      "tv_service_offline": "A conexão com a TV funcionou, mas o serviço SmartThings da própria TV está offline e, sem ele, a TV não compartilha nada na rede local. Verifique no aplicativo SmartThings se a TV está conectada e tente novamente.",
+      "tv_service_not_enabled": "O serviço SmartThings da TV não foi iniciado, então a TV continua sem compartilhar nada com o LocalThings. Desligue e ligue a TV, verifique no aplicativo SmartThings se ela está conectada e tente novamente. O log do Home Assistant registra o que a TV respondeu.",
       "cannot_connect": "Não foi possível conectar ao dispositivo. Verifique se o endereço IP está correto e se o aparelho está ligado e conectado à sua rede.",
       "invalid_ca": "Não foi possível carregar o certificado ou a chave privada da autoridade certificadora. Verifique se o conteúdo PEM está correto e se a chave corresponde ao certificado.",
       "unknown": "Erro inesperado. Consulte os logs do Home Assistant para obter detalhes.",
@@ -3233,6 +3351,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Ative o controle remoto e aguarde até que o forno e o cooktop estejam inativos antes de alterar a unidade."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Desligue o ar-condicionado antes de iniciar o Freeze Wash."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Aguarde a atualização do estado do ar-condicionado e tente novamente."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Não foi possível confirmar o estado do ar-condicionado. Verifique a conexão e tente novamente."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Aguarde até que o Freeze Wash esteja inativo antes de iniciá-lo novamente."
     },
     "remote_control_disabled": {
       "message": "O controle remoto está desativado neste dispositivo. Consulte o manual do aparelho para saber como ativá-lo antes de controlar o aparelho pelo Home Assistant."

@@ -19,11 +19,11 @@ from homeassistant.components.media_player import MediaPlayerEntityFeature
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import device_registry as dr
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings import wol
 from custom_components.localthings.const import CONF_MAC, DOMAIN
-from custom_components.localthings.coordinator import DeviceSilent
+from custom_components.localthings.coordinator import DeviceSilent, snapshot_store
 from custom_components.localthings.registry.batch import parse_device0_batch
 from custom_components.localthings.registry.entities import MediaPlayerDesc
 from custom_components.localthings.registry.flat import BoardInStandby
@@ -1041,6 +1041,35 @@ async def test_the_board_s_wired_and_wifi_macs_are_woken_too(
         return info if href == "/sec/tv/deviceinfo" else resource(href)
 
     with patch.object(coordinator, "resource", _resource):
+        await coordinator.av.async_power_on(_media_bound(coordinator))
+
+    assert packets == [([TV_MAC, WIRED_MAC], ["255.255.255.255"])]
+
+
+async def test_after_a_restart_with_the_tv_off_the_snapshot_macs_are_woken(
+    hass: HomeAssistant, packets, no_follow, hass_storage
+) -> None:
+    """The entry holds a wired TV's Wi-Fi MAC and nothing live names the
+    other one, so it comes from the discovery snapshot (#1202)."""
+    entry = _tv_entry(hass, **{CONF_MAC: TV_MAC})
+    await _setup_tv(hass, entry)
+    await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+    stored = hass_storage[snapshot_store(hass, entry).key]["data"]["resources"]
+    stored["/sec/tv/deviceinfo"] = {
+        "x.com.samsung.tv.wifimac": TV_MAC,
+        "x.com.samsung.tv.ethmac": WIRED_MAC,
+    }
+
+    with patch(
+        "custom_components.localthings.coordinator.create_transport",
+        side_effect=OSError("off"),
+    ):
+        await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+        coordinator = hass.data[DOMAIN][entry.entry_id]
+        assert not coordinator.resource("/sec/tv/deviceinfo")
+
         await coordinator.av.async_power_on(_media_bound(coordinator))
 
     assert packets == [([TV_MAC, WIRED_MAC], ["255.255.255.255"])]

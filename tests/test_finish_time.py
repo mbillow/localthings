@@ -404,7 +404,7 @@ def test_near_the_end_a_seconds_board_keeps_a_two_second_floor(monkeypatch):
 async def test_the_coordinator_merges_the_finish_and_pushes_it(hass):
     """Arrival-timed finish reaches the entity snapshot, and a change
     schedules its own push: the cache-change push can run first."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.localthings.const import DOMAIN
     from tests.test_subdevice_discovery import ENTRY_DATA

@@ -263,7 +263,7 @@ def test_probe_reads_the_device_once_whatever_its_family(monkeypatch) -> None:
 
 
 def _legacy_entry(hass: HomeAssistant, **extra):
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.localthings.const import CONF_DEVICE_KEY, CONF_LEAF_KEY_PEM, CONF_SERIAL
 

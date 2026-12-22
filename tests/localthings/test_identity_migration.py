@@ -19,9 +19,10 @@ from contextlib import contextmanager
 from unittest.mock import patch
 
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings.const import (
     CONF_DEVICE_KEY,
@@ -305,6 +306,7 @@ async def test_every_user_customization_on_the_row_survives(
     device, existing = _seed_registry(
         hass, entry, MOCK_SERIAL, suggested_object_id="kitchen_purifier_connection"
     )
+    assert ar.async_get(hass).async_create("Kitchen").id == "kitchen"
     dr.async_get(hass).async_update_device(device.id, area_id="kitchen")
     ent_reg.async_update_entity(
         existing.entity_id,

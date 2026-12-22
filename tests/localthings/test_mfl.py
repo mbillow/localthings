@@ -12,7 +12,7 @@ from typing import Any, cast
 
 import pytest
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 from smartthings_local.errors import FragmentLimitTimeoutError
 from smartthings_local.protocol.auth import CertificateAuth, FragmentingCertificateAuth
 
@@ -245,7 +245,7 @@ def handshakes(monkeypatch):
     calls: list[bool] = []
     outcomes: dict[bool, Any] = {}
 
-    def fake(host, scan, cert_pem, key_pem, local_port=None, *, psk=None, mfl=False):
+    def fake(host, scan, cert_pem, key_pem, local_port=None, *, psk=None, mfl=False, **_):
         calls.append(mfl)
         outcome = outcomes[mfl]
         if isinstance(outcome, Exception):
@@ -477,7 +477,7 @@ async def test_the_setup_checkbox_reaches_the_probe_and_the_entry(hass: HomeAssi
         )
 
     assert flow["type"] is FlowResultType.CREATE_ENTRY
-    assert probe.call_args.args[-1] is True
+    assert probe.call_args.args[5] is True
     data = flow["result"].data
     assert data[CONF_DTLS_ENGINE] == DTLS_ENGINE_MFL
     assert data[CONF_READ_MODE] == READ_MODE_MFL_PER_HREF
@@ -519,7 +519,7 @@ async def test_unticking_in_reconfigure_goes_back_to_a_plain_handshake(
 
     assert flow["type"] is FlowResultType.ABORT
     assert flow["reason"] == "reconfigure_successful"
-    assert probe.call_args.args[-1] is False
+    assert probe.call_args.args[5] is False
     for key in (CONF_DTLS_ENGINE, CONF_READ_MODE, CONF_MFL_HREFS):
         assert key not in entry.data
 
@@ -657,7 +657,9 @@ def test_a_reused_leaf_rejected_on_the_fallback_is_reminted(handshakes, monkeypa
     monkeypatch.setattr(config_flow, "_mint_preferred", lambda *_: ("NEW", "KEY"))
     real = config_flow._handshake_and_read
 
-    def fresh_leaf_works(host, scan, cert_pem, key_pem, local_port=None, *, psk=None, mfl=False):
+    def fresh_leaf_works(
+        host, scan, cert_pem, key_pem, local_port=None, *, psk=None, mfl=False, **_
+    ):
         if cert_pem == "NEW":
             outcomes[True] = None
         return real(host, scan, cert_pem, key_pem, local_port, psk=psk, mfl=mfl)

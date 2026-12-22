@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Zresetuj filtr wody"
       },
+      "freeze_wash_start": {
+        "name": "Uruchom Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Zresetuj czas pracy filtra"
       },
@@ -660,6 +663,26 @@
           "01": "Płukanie wstępne"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Cykl",
+        "state": {
+          "83": "Normalny",
+          "0e": "AI Wash",
+          "07": "Samoczyszczenie",
+          "06": "Butelka dla dziecka",
+          "0a": "Namaczanie parowe",
+          "0b": "Płukanie i suszenie",
+          "03": "Tylko suszenie",
+          "8e": "Tworzywa sztuczne",
+          "80": "Delikatne",
+          "04": "Ekspresowy górny kosz",
+          "14": "Szybki",
+          "05": "Płukanie na zimno",
+          "a7": "Intensywna",
+          "13": "Naczynia do picia",
+          "0f": "Nocny"
+        }
+      },
       "dispense_type": {
         "name": "Rodzaj nalewania"
       },
@@ -854,6 +877,18 @@
           "cv_ttype_kimchi_warm": "Kimchi, łagodne",
           "cv_ttype_kimchi_normal": "Kimchi",
           "cv_ttype_kimchi_cold": "Kimchi, mocne"
+        }
+      },
+      "rinse_aid_dose": {
+        "name": "Dawka nabłyszczacza",
+        "state": {
+          "0": "Wył.",
+          "1": "Bardzo niska",
+          "2": "Niska",
+          "3": "Średnio niska",
+          "4": "Średnia",
+          "5": "Wysoka",
+          "6": "Bardzo wysoka"
         }
       },
       "heated_dry": {
@@ -1501,6 +1536,14 @@
           "aiindirect": "AI pośredni"
         }
       },
+      "motion_detect_wind": {
+        "name": "Tryb nawiewu z wykrywaniem ruchu",
+        "state": {
+          "off": "Wyłączony",
+          "direct": "Bezpośredni",
+          "indirect": "Pośredni"
+        }
+      },
       "wash_zone": {
         "name": "Strefa mycia",
         "state": {
@@ -1654,6 +1697,71 @@
       },
       "erv_fan_speed": {
         "name": "Prędkość wentylatora"
+      },
+      "dryer_cycle_table_03_dv8000ck": {
+        "name": "Cykl",
+        "state": {
+          "01": "Normalny",
+          "06": "Czas suszenia",
+          "16": "Bawełna",
+          "17": "Super szybki",
+          "18": "Syntetyki",
+          "19": "Delikatne",
+          "20": "Do prasowania",
+          "21": "Higiena",
+          "22": "Ciche suszenie",
+          "23": "Suszenie 35'",
+          "24": "Zimne powietrze",
+          "25": "Ciepłe powietrze",
+          "26": "Air Wash",
+          "27": "Czas suszenia",
+          "29": "Suszenie AI",
+          "2a": "Higiena+",
+          "1a": "Wełna",
+          "1b": "Pościel",
+          "1c": "Koszule",
+          "43": "Koszule",
+          "1d": "Ręczniki",
+          "1e": "Odzież wierzchnia",
+          "1f": "Pranie mieszane",
+          "2b": "Osuszanie bębna",
+          "4c": "Odświeżanie",
+          "51": "Eko Bawełna",
+          "53": "Suszenie AI+",
+          "4e": "Autosuszenie",
+          "02": "Suszenie AI",
+          "03": "Super szybki",
+          "05": "Pościel",
+          "07": "Delikatne",
+          "09": "Koszule",
+          "0b": "Pielęgnacja odzieży puchowej",
+          "0c": "Pielęgnacja odzieży wodoodpornej",
+          "0e": "Ręczniki",
+          "0f": "Wełna",
+          "11": "Zimne powietrze",
+          "28": "Dezynfekcja wnętrza gorącym powietrzem",
+          "37": "Bluzki",
+          "38": "Do prasowania",
+          "39": "Osuszanie pomieszczenia",
+          "3a": "Higiena",
+          "3b": "Pościel/odkurzanie",
+          "3c": "Odzież sportowa",
+          "3d": "Jeansy",
+          "2f": "Intensywne",
+          "30": "Odzież sportowa",
+          "32": "Tkaniny niemnące",
+          "33": "Dezynfekcja parą+",
+          "34": "Odświeżanie parą",
+          "35": "Bez zagnieceń",
+          "36": "Napowietrzanie",
+          "3e": "Mały wsad",
+          "2e": "Eko Normalny",
+          "42": "Odświeżanie",
+          "44": "Szybkie suszenie",
+          "47": "Suszenie dla zwierząt",
+          "0d": "Suszenie na półce",
+          "48": "Pielęgnacja pomieszczenia+"
+        }
       }
     },
     "sensor": {
@@ -3023,6 +3131,14 @@
           "psk_key": "32 lub 64 znaki szesnastkowe."
         }
       },
+      "tv_service_offline": {
+        "title": "Usługa SmartThings telewizora jest wyłączona",
+        "description": "Jeśli telewizor jest wyłączony lub w trybie czuwania, włącz go i najpierw wybierz „Sprawdź ponownie bez zmian w telewizorze”.\n\nPołączenie z {host} działa, ale telewizor zgłasza, że jego własna usługa SmartThings jest offline, i niczego nie udostępnia LocalThings.\n\nTa usługa jest częścią oprogramowania telewizora. Łączy telewizor z aplikacją SmartThings, a także odpowiada LocalThings w sieci lokalnej. Gdy jest offline, telewizor może wyświetlać obraz i działać normalnie, a mimo to ignorować każde żądanie.\n\nLocalThings może wysłać do telewizora polecenie włączenia tej usługi. Na dwóch modelach, na których widzieliśmy ten problem (telewizor Q60C i Smart Monitor M5), rozwiązało to go w ciągu 15 sekund.\n\nZanim wybierzesz, pamiętaj, że telewizor połączy się też ponownie z chmurą SmartThings firmy Samsung, a LocalThings nie może wyłączyć tej usługi z powrotem. Jeśli tego nie chcesz, zostaw telewizor bez zmian i zamknij to okno.\n\nMoże to potrwać kilka minut.",
+        "menu_options": {
+          "tv_service_enable": "Włącz usługę i kontynuuj",
+          "tv_service_retry": "Sprawdź ponownie bez zmian w telewizorze"
+        }
+      },
       "reconfigure": {
         "title": "Zmień adres urządzenia",
         "description": "Podaj aktualny adres IP urządzenia. Wszystko inne pozostanie bez zmian — encje, historia i automatyzacje zostaną zachowane.",
@@ -3081,6 +3197,8 @@
       "cloud_unreachable": "Nie udało się połączyć z bramą chmurową Samsunga, aby pobrać UUID potrzebny do wystawienia certyfikatu tego urządzenia. Sprawdź dostęp Home Assistant do internetu i spróbuj ponownie.",
       "unexpected_response": "Połączenie z urządzeniem powiodło się, ale nie zwróciło ono użytecznego opisu urządzenia. Może to nie być urządzenie obsługiwane przez tę integrację. To, co zostało wysłane, znajdziesz w dzienniku Home Assistant.",
       "tv_in_standby": "Telewizor jest w trybie czuwania. Włącz go i spróbuj ponownie.",
+      "tv_service_offline": "Połączono z telewizorem, ale jego własna usługa SmartThings jest offline, a bez niej telewizor niczego nie udostępnia w sieci lokalnej. Sprawdź w aplikacji SmartThings, czy telewizor jest połączony, i spróbuj ponownie.",
+      "tv_service_not_enabled": "Usługa SmartThings telewizora nie uruchomiła się, więc telewizor nadal niczego nie udostępnia LocalThings. Wyłącz i ponownie włącz telewizor, sprawdź w aplikacji SmartThings, czy jest połączony, i spróbuj ponownie. Odpowiedź telewizora jest zapisana w dzienniku Home Assistant.",
       "cannot_connect": "Nie można połączyć się z urządzeniem. Sprawdź, czy adres IP jest poprawny oraz czy urządzenie jest włączone i podłączone do sieci.",
       "invalid_ca": "Nie udało się wczytać certyfikatu CA lub klucza prywatnego. Sprawdź, czy zawartość PEM jest poprawna i czy klucz pasuje do certyfikatu.",
       "unknown": "Nieoczekiwany błąd. Szczegóły znajdziesz w dziennikach Home Assistant.",
@@ -3233,6 +3351,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Przed zmianą jednostki włącz zdalne sterowanie i poczekaj, aż piekarnik i płyta grzewcza będą bezczynne."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Wyłącz klimatyzator przed uruchomieniem Freeze Wash."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Poczekaj na aktualizację stanu zasilania klimatyzatora i spróbuj ponownie."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Nie można potwierdzić stanu zasilania klimatyzatora. Sprawdź połączenie i spróbuj ponownie."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Poczekaj na zakończenie Freeze Wash przed ponownym uruchomieniem."
     },
     "remote_control_disabled": {
       "message": "Zdalne sterowanie jest wyłączone w tym urządzeniu. Sprawdź w instrukcji obsługi urządzenia, jak włączyć zdalne sterowanie, zanim Home Assistant będzie mógł nim sterować."

@@ -131,6 +131,28 @@ def test_awm_m64_dryer_reads_its_course_table_from_st_washercourse():
     assert unnamed.isdisjoint(named)
 
 
+def test_dv8000ck_dryer_uses_model_variant_catalog():
+    """0d Rack Dry / 48 Room Care+ were confirmed on a DV22DB8790BE
+    (DV8000CK) only, so they live in a model variant of Table_03 rather
+    than the shared catalog other Table_03 dryers read."""
+    from custom_components.localthings.catalog import translated_states
+
+    desc = next(
+        e for e in dryer.DRYER_COURSE.entities if e.key == "cycle" and isinstance(e, SelectDesc)
+    )
+    resources = {
+        "/st/dryercourse/vs/0": {"x.com.samsung.da.st.courseTable": "Table_03"},
+        "/information/vs/0": {
+            "x.com.samsung.da.description": "DA_WM_TP1_21_COMMON_DV8000CK/DD00-0000000_0001"
+        },
+    }
+    assert desc.translation_key(resources) == "dryer_cycle_table_03_dv8000ck"
+    variant = translated_states("select", "dryer_cycle_table_03_dv8000ck")
+    assert {"0d", "48"} <= variant
+    shared = translated_states("select", "dryer_cycle_table_03")
+    assert not {"0d", "48"} & shared
+
+
 def test_st_dryercourse_table_wins_over_st_washercourse():
     desc = next(
         e for e in dryer.DRYER_COURSE.entities if e.key == "cycle" and isinstance(e, SelectDesc)

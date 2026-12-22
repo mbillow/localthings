@@ -1134,7 +1134,7 @@ def test_non_legacy_board_energy_kwh_still_uses_plain_wh_scale():
     every other AC board generation -- same value as plain wh_to_kwh."""
     reg, resources = _ac()
     state = flatten(discover(resources, reg.capabilities, reg.pattern_capabilities), resources)
-    assert state["energy_kwh"] == round(1686632 / 1000.0, 2)
+    assert state["energy_kwh"] == round(1686632 / 1000.0, 3)
 
 
 # ---------------------------------------------------------------------------
@@ -1225,9 +1225,91 @@ def test_odor_controller_absent_when_no_smartcoolclean_token():
     assert "odor_controller_progress" not in state
 
 
+def test_freeze_wash_start_writes_the_confirmed_token():
+    reg, resources = _resolve("airconditioner_ara_ww_tp1_22")
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
+    button = next(b for b in bound if b.desc.key == "freeze_wash_start")
+
+    desc = button.desc
+    assert isinstance(desc, airconditioner.ButtonDesc)
+    assert desc.validate_fn is airconditioner._validate_freeze_wash_start
+    assert desc.exists_fn is not None
+    assert desc.exists_fn(resources[button.href], resources)
+    assert desc.write_fn is not None
+    assert desc.write_fn(desc.payload, resources[button.href]) == (
+        ["mode", "vs", "0"],
+        {"x.com.samsung.da.options": ["SmartCoolClean_On"]},
+    )
+
+
+def test_freeze_wash_start_absent_without_smartcoolclean():
+    reg, resources = _ac()
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
+    assert not any(
+        b.desc.key == "freeze_wash_start"
+        and (b.desc.exists_fn is None or b.desc.exists_fn(resources.get(b.href) or {}, resources))
+        for b in bound
+    )
+
+
+def test_freeze_wash_start_requires_power_off():
+    validate = airconditioner._validate_freeze_wash_start
+    rep = {"x.com.samsung.da.options": ["SmartCoolClean_Off", "Autoclean_On"]}
+
+    assert validate("On", rep, {"/power/0": {"value": False}}) is None
+    assert validate("On", rep, {"/power/vs/0": {"x.com.samsung.da.power": "Off"}}) is None
+
+    assert validate("On", rep, {"/power/0": {"value": True}}) == "freeze_wash_requires_off"
+
+    assert (
+        validate("On", rep, {"/power/vs/0": {"x.com.samsung.da.power": "On"}})
+        == "freeze_wash_requires_off"
+    )
+
+    assert (
+        validate(
+            "On",
+            rep,
+            {
+                "/power/0": {"value": False},
+                "/power/vs/0": {"x.com.samsung.da.power": "On"},
+            },
+        )
+        == "freeze_wash_power_updating"
+    )
+
+    assert validate("On", rep, {}) == "freeze_wash_power_unknown"
+
+
+def test_freeze_wash_start_power_status_disagreement():
+    validate = airconditioner._validate_freeze_wash_start
+    rep = {"x.com.samsung.da.options": ["SmartCoolClean_Off"]}
+
+    resources = {
+        "/power/0": {"value": True},
+        "/power/vs/0": {"x.com.samsung.da.power": "Off"},
+    }
+    assert validate("On", rep, resources) == "freeze_wash_power_updating"
+
+    resources["/power/0"]["value"] = False
+    assert validate("On", rep, resources) is None
+
+    resources["/power/0"]["value"] = True
+    resources["/power/vs/0"]["x.com.samsung.da.power"] = "On"
+    assert validate("On", rep, resources) == "freeze_wash_requires_off"
+
+
+def test_freeze_wash_start_requires_idle_cleaning():
+    validate = airconditioner._validate_freeze_wash_start
+    resources = {"/power/0": {"value": False}}
+
+    rep = {"x.com.samsung.da.options": ["SmartCoolClean_On"]}
+    assert validate("On", rep, resources) == "freeze_wash_not_idle"
+    assert validate("On", {}, resources) == "freeze_wash_not_idle"
+
+
 def test_odor_controller_is_read_only():
-    """No command capability is confirmed for SmartCoolClean -- exposed
-    read-only, same 'don't guess' precedent as CURRENT_LIMIT/ANOMALY_LOAD."""
+    """Activity and progress remain read-only; starting uses a separate button."""
     active = next(e for e in airconditioner.CLIMATE.entities if e.key == "odor_controller_active")
     progress = next(
         e for e in airconditioner.CLIMATE.entities if e.key == "odor_controller_progress"

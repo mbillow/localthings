@@ -21,9 +21,8 @@ import hashlib
 import re
 from collections.abc import Callable, Coroutine
 from pathlib import Path, PurePosixPath
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 
-import voluptuous as vol
 from homeassistant.auth.permissions.const import POLICY_CONTROL
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
@@ -53,6 +52,13 @@ from .registry.capabilities import tv as tv_caps
 from .registry.capabilities.tv import SEARCH_SITES
 from .registry.encode import json_safe
 from .registry.subdevices import MAIN, Subdevice
+
+# Newer cores type their schemas as probatio and serve it under the
+# voluptuous name; older cores have only voluptuous.
+if TYPE_CHECKING:
+    import probatio as vol
+else:
+    import voluptuous as vol
 
 ATTR_HREF = "href"
 ATTR_PAYLOAD = "payload"
@@ -475,7 +481,7 @@ def _admin_only(
     """Refuse a non-admin user, as HA's async_register_admin_service does.
 
     Not that helper itself: it only takes supports_response from HA 2025.6,
-    and hacs.json still allows 2025.1. A call with no user, such as the
+    and hacs.json still allows 2025.2. A call with no user, such as the
     options-flow debug panel's, passes.
     """
 

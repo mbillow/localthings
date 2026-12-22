@@ -216,6 +216,7 @@ class ButtonDesc(SamsungEntityDescription):
     # Home Assistant's current local time so registry modules stay HA-free.
     payload_fn: ButtonPayloadFn = None
     write_fn: WriteFn = None
+    validate_fn: ValidateFn = None
     # Best-effort secondary write after the primary command succeeds:
     # (payload, rep, resources) -> (path_segs, body) or None. Its failure is
     # logged but never fails the primary command.

@@ -372,16 +372,25 @@ def _oven_mode_write(p, rep, href=None, resources=None):
     return ["mode", "vs", "0"], {"x.com.samsung.da.modes": [p]}
 
 
+def _option_is_on(prefix):
+    """value_fn for an on/off token; the NV9900J spells it lowercase (#1189)."""
+    return lambda opts: (_option_value(opts, prefix) or "").lower() == "on"
+
+
 def _option_switch_write(prefix):
     """Factory for a single-token on/off options-array write -- lamp, sound,
     fast_preheat, natural_steam, energy_saving, and cooktop_on_alert were all
-    a byte-for-byte copy of this same shape, one per prefix."""
+    a byte-for-byte copy of this same shape, one per prefix. The value keeps
+    the case the board reports it in."""
 
     def write(p, rep, href=None):
         if p not in ("On", "Off"):
             return None
-        if not rep.get("x.com.samsung.da.options"):
+        options = rep.get("x.com.samsung.da.options")
+        if not options:
             return None
+        if (_option_value(options, prefix) or "").islower():
+            p = p.lower()
         return ["mode", "vs", "0"], {
             "x.com.samsung.da.options": _option_write(prefix, p),
         }
@@ -985,7 +994,7 @@ OVEN_MODE = Capability(
             field="x.com.samsung.da.options",
             icon="mdi:fire",
             exists_fn=_has_option("fastpreheat"),
-            value_fn=lambda opts: _option_value(opts, "fastpreheat") == "On",
+            value_fn=_option_is_on("fastpreheat"),
             write_fn=_option_switch_write("fastpreheat"),
         ),
         SwitchDesc(

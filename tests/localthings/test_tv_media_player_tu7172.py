@@ -15,7 +15,7 @@ from unittest.mock import patch
 import pytest
 from homeassistant.components.media_player import MediaPlayerDeviceClass, MediaPlayerState
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings.const import (
     DOMAIN,
@@ -292,11 +292,11 @@ async def test_remote_power_reuses_the_deterministic_write(
     [
         (["home"], 1, ["KEY_HOME"]),
         (["home"], 2, ["KEY_HOME", 2.0, "KEY_HOME"]),
-        (["home", "right", "ok"], 1, ["KEY_HOME", 2.0, "KEY_RIGHT", 2.0, "KEY_ENTER"]),
+        (["home", "right", "ok"], 1, ["KEY_HOME", 2.0, "KEY_RIGHT", 2.0, "KEY_OK"]),
         (
             ["home", "ok"],
             2,
-            ["KEY_HOME", 2.0, "KEY_ENTER", 2.0, "KEY_HOME", 2.0, "KEY_ENTER"],
+            ["KEY_HOME", 2.0, "KEY_OK", 2.0, "KEY_HOME", 2.0, "KEY_OK"],
         ),
     ],
 )
