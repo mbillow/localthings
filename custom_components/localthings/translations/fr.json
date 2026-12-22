@@ -1536,6 +1536,14 @@
           "aiindirect": "IA indirect"
         }
       },
+      "motion_detect_wind": {
+        "name": "Mode du flux d'air selon les mouvements",
+        "state": {
+          "off": "Désactivé",
+          "direct": "Direct",
+          "indirect": "Indirect"
+        }
+      },
       "wash_zone": {
         "name": "Zone de lavage",
         "state": {

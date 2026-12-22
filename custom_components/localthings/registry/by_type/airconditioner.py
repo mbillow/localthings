@@ -53,6 +53,7 @@ REGISTRY = DeviceRegistry(
             airconditioner.ANOMALY_LOAD,
             airconditioner.ABSENCE_POWER_SAVING,
             airconditioner.MOTION_DETECT_WIND,
+            airconditioner.MOTION_DETECT_WIND_SAC,
             airconditioner.CURRENT_TEMPERATURE,
             airconditioner.CURRENT_TEMPERATURE_VS,
             airconditioner.CURRENT_TEMPERATURE_INDOOR_VS,

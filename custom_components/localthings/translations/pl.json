@@ -1536,6 +1536,14 @@
           "aiindirect": "AI pośredni"
         }
       },
+      "motion_detect_wind": {
+        "name": "Tryb nawiewu z wykrywaniem ruchu",
+        "state": {
+          "off": "Wyłączony",
+          "direct": "Bezpośredni",
+          "indirect": "Pośredni"
+        }
+      },
       "wash_zone": {
         "name": "Strefa mycia",
         "state": {

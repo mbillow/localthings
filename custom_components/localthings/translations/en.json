@@ -1547,6 +1547,14 @@
           "aiindirect": "AI indirect"
         }
       },
+      "motion_detect_wind": {
+        "name": "Motion-detect wind mode",
+        "state": {
+          "off": "Off",
+          "direct": "Direct",
+          "indirect": "Indirect"
+        }
+      },
       "wash_zone": {
         "name": "Wash zone",
         "state": {

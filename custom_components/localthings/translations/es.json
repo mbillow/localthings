@@ -2061,6 +2061,14 @@
           "aiindirect": "IA indirecto"
         }
       },
+      "motion_detect_wind": {
+        "name": "Modo de viento por detección de movimiento",
+        "state": {
+          "off": "Apagado",
+          "direct": "Directo",
+          "indirect": "Indirecto"
+        }
+      },
       "wash_zone": {
         "name": "Zona de lavado",
         "state": {

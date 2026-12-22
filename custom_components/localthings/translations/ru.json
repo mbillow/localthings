@@ -1547,6 +1547,14 @@
           "aiindirect": "AI непрямой"
         }
       },
+      "motion_detect_wind": {
+        "name": "Режим потока с обнаружением движения",
+        "state": {
+          "off": "Выкл.",
+          "direct": "Прямой",
+          "indirect": "Непрямой"
+        }
+      },
       "wash_zone": {
         "name": "Зона мойки",
         "state": {

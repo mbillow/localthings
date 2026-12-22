@@ -1536,6 +1536,14 @@
           "aiindirect": "KI indirekt"
         }
       },
+      "motion_detect_wind": {
+        "name": "Bewegungserkennung-Windmodus",
+        "state": {
+          "off": "Aus",
+          "direct": "Direkt",
+          "indirect": "Indirekt"
+        }
+      },
       "wash_zone": {
         "name": "Spülzone",
         "state": {

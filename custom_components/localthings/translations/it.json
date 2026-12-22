@@ -1536,6 +1536,14 @@
           "aiindirect": "AI indiretto"
         }
       },
+      "motion_detect_wind": {
+        "name": "Modalità flusso d'aria a rilevamento movimento",
+        "state": {
+          "off": "Spento",
+          "direct": "Diretto",
+          "indirect": "Indiretto"
+        }
+      },
       "wash_zone": {
         "name": "Zona di lavaggio",
         "state": {

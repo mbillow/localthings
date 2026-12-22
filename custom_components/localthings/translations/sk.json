@@ -1536,6 +1536,14 @@
           "aiindirect": "AI nepriame"
         }
       },
+      "motion_detect_wind": {
+        "name": "Režim prúdenia pri detekcii pohybu",
+        "state": {
+          "off": "Vypnuté",
+          "direct": "Priamy",
+          "indirect": "Nepriamy"
+        }
+      },
       "wash_zone": {
         "name": "Zóna umývania",
         "state": {

@@ -1536,6 +1536,14 @@
           "aiindirect": "AI 간접풍"
         }
       },
+      "motion_detect_wind": {
+        "name": "모션 감지 바람 모드",
+        "state": {
+          "off": "끄기",
+          "direct": "직접풍",
+          "indirect": "간접풍"
+        }
+      },
       "wash_zone": {
         "name": "세척 구역",
         "state": {

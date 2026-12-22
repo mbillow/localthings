@@ -1547,6 +1547,14 @@
           "aiindirect": "AI indirektno"
         }
       },
+      "motion_detect_wind": {
+        "name": "Režim strujanja vazduha pri detekciji pokreta",
+        "state": {
+          "off": "Isključeno",
+          "direct": "Direktno",
+          "indirect": "Indirektno"
+        }
+      },
       "wash_zone": {
         "name": "Zona pranja",
         "state": {

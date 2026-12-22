@@ -1536,6 +1536,14 @@
           "aiindirect": "AI indirect"
         }
       },
+      "motion_detect_wind": {
+        "name": "Modus luchtstroomvermijding",
+        "state": {
+          "off": "Uit",
+          "direct": "Direct",
+          "indirect": "Indirect"
+        }
+      },
       "wash_zone": {
         "name": "Wasgebied",
         "state": {

@@ -1536,6 +1536,14 @@
           "aiindirect": "AI nepřímé"
         }
       },
+      "motion_detect_wind": {
+        "name": "Režim vzduchu při detekci pohybu",
+        "state": {
+          "off": "Vypnuto",
+          "direct": "Přímý",
+          "indirect": "Nepřímý"
+        }
+      },
       "wash_zone": {
         "name": "Zóna mytí",
         "state": {
