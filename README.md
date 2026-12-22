@@ -148,6 +148,10 @@ Some installations run several indoor units from one outdoor unit, all at one IP
 
 ---
 
+## Troubleshooting
+
+If an appliance won't set up, stops responding or shows something wrong, start with the [troubleshooting guide](docs/troubleshooting.md). It lists each setup error with its likely causes, and explains how to collect a debug log. If it doesn't solve the problem, open a [support request](https://github.com/mbillow/localthings/issues/new?template=support-request.yml).
+
 ## Reporting a capability gap
 
 If LocalThings doesn't recognize an appliance, or the appliance reports something LocalThings doesn't handle yet, a notice appears under **Settings > System > Repairs**. It points you to **Download diagnostics** on the device. LocalThings removes personal and network details from that download before you save it. It removes the account email, tokens, MAC addresses, serial numbers, the Wi-Fi network name and password, the device's name, the name of a paired phone and the device's on/off history. It keeps the appliance's OCF device ID (`di` in `/oic/d` and `/oic/res`, `pi` in `/oic/p`, and `identity.ocf_device_id`), because LocalThings names every entity after it and the maintainers need it to match a report to the entities. On at least some appliances it is also the appliance's SmartThings device ID. The ID alone gives no access to the appliance or to your SmartThings account. You can attach the file to a [device-support issue](https://github.com/mbillow/localthings/issues/new?template=device-support.yml), and that is the fastest way to get an appliance supported.

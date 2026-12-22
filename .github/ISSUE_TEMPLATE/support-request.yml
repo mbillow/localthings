@@ -1,0 +1,108 @@
+name: Support request
+description: Get help with an appliance that won't set up, stopped responding or isn't behaving as expected
+labels: ["troubleshooting"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please work through the [troubleshooting guide](https://github.com/mbillow/localthings/blob/main/docs/troubleshooting.md) first. It covers most setup errors and may save you the wait for a reply.
+
+        If your appliance works but a control, sensor or cycle name is missing, use the [device support form](https://github.com/mbillow/localthings/issues/new?template=device-support.yml) instead.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you start
+      options:
+        - label: I followed the troubleshooting guide for my error or symptom.
+          required: true
+        - label: I'm on the latest LocalThings release and restarted Home Assistant after updating.
+          required: true
+        - label: I searched open and closed issues for my model and error.
+          required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What do you need help with?
+      options:
+        - Setup fails
+        - It worked before, but now it's unavailable or stopped updating
+        - It's connected, but a command fails or a value is wrong
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Appliance type and model
+      description: Use the full model number from the label on the appliance.
+      placeholder: Washer, WW90T534DAE/S3
+    validations:
+      required: true
+  - type: dropdown
+    id: smartthings_type
+    attributes:
+      label: SmartThings type
+      description: Sign in at [my.smartthings.com/advanced](https://my.smartthings.com/advanced), select the appliance and read **Type**. LocalThings can't support an appliance whose type is MQTT.
+      options:
+        - OCF
+        - MQTT
+        - Something else (say what below)
+        - I can't check (say why below)
+    validations:
+      required: true
+  - type: input
+    id: localthings_version
+    attributes:
+      label: LocalThings version
+      description: Give the number, not "latest".
+      placeholder: 0.42.0
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version and installation type
+      description: Both are under **Settings > About**.
+      placeholder: 2026.12.2, Home Assistant OS
+    validations:
+      required: true
+  - type: dropdown
+    id: network
+    attributes:
+      label: How does Home Assistant reach the appliance?
+      options:
+        - Same subnet, no firewall in between
+        - Different subnet or VLAN, or a firewall in between
+        - Docker with a bridge network
+        - VPN or something else (say what below)
+        - I don't know
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: |
+        Include:
+        - The exact error message, copied as text
+        - What you did just before it, and what you've tried since
+        - If it used to work, when it stopped and what changed around then, such as a LocalThings, Home Assistant or appliance firmware update
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Debug log
+      description: |
+        Drag and drop the log file here. The guide explains [how to get one](https://github.com/mbillow/localthings/blob/main/docs/troubleshooting.md#debug-log), even if setup never finished. If you can't get one, say why.
+
+        Read it before you post it. Never post a pre-shared key, device token, private key or phone backup.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics file
+      description: If the appliance is already in Home Assistant, open its device page, select **Download diagnostics** from the menu, then drag and drop the file here.
+    validations:
+      required: false
