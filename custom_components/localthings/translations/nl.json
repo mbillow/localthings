@@ -879,6 +879,18 @@
           "cv_ttype_kimchi_cold": "Kimchi, sterk"
         }
       },
+      "rinse_aid_dose": {
+        "name": "Dosering glansspoelmiddel",
+        "state": {
+          "0": "Uit",
+          "1": "Zeer laag",
+          "2": "Laag",
+          "3": "Middel-laag",
+          "4": "Middel",
+          "5": "Hoog",
+          "6": "Zeer hoog"
+        }
+      },
       "heated_dry": {
         "name": "Smart Dry",
         "state": {

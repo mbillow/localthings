@@ -879,6 +879,18 @@
           "cv_ttype_kimchi_cold": "Kimchi, forte"
         }
       },
+      "rinse_aid_dose": {
+        "name": "Dose di brillantante",
+        "state": {
+          "0": "Spento",
+          "1": "Molto bassa",
+          "2": "Bassa",
+          "3": "Medio-bassa",
+          "4": "Media",
+          "5": "Alta",
+          "6": "Molto alta"
+        }
+      },
       "heated_dry": {
         "name": "Smart Dry",
         "state": {

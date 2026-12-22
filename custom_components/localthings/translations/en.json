@@ -879,6 +879,18 @@
           "cv_ttype_kimchi_cold": "Kimchi, strong"
         }
       },
+      "rinse_aid_dose": {
+        "name": "Rinse aid dose",
+        "state": {
+          "0": "Off",
+          "1": "Very low",
+          "2": "Low",
+          "3": "Medium low",
+          "4": "Medium",
+          "5": "High",
+          "6": "Very high"
+        }
+      },
       "heated_dry": {
         "name": "Smart Dry",
         "state": {
