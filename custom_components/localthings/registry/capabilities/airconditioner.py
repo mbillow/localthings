@@ -415,9 +415,27 @@ ENERGY_METER_LEGACY = replace(
 # Non-legacy counterpart, needed so both caps can share this href without
 # tripping the "multiple caps need a discriminator" build check. Also claims a
 # legacy-by-airflow board that declares its Wh unit (issue #789).
+# Average power from the stamped counter, for boards with no instantaneousPower.
+# AC only: a TP1X_DA-AC-RAC-01001 steps it every 40-50 s; other families are unmeasured.
+_AVERAGE_POWER = SensorDesc(
+    key="power_average_watts",
+    field="x.com.samsung.da.cumulativePower",
+    device_class="power",
+    state_class="measurement",
+    unit="W",
+    average_power=True,
+    exists_fn=lambda rep, resources: (
+        "x.com.samsung.da.cumulativePower" in rep
+        and "x.com.samsung.da.cumulativeDate" in rep
+        and _declares_plain_wh(rep)
+        and "x.com.samsung.da.instantaneousPower" not in rep
+    ),
+)
+
 ENERGY_METER_GENERIC = replace(
     common.ENERGY_METER,
     match_fn=lambda rep, resources: not is_legacy_board(resources) or _declares_plain_wh(rep),
+    entities=(*common.ENERGY_METER.entities, _AVERAGE_POWER),
 )
 
 # The usage file's energy field is plain Wh on every AC measured, not the

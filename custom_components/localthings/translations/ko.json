@@ -2141,6 +2141,9 @@
       "power_energy_kwh": {
         "name": "소비 에너지"
       },
+      "power_average_watts": {
+        "name": "평균 전력"
+      },
       "power_watts": {
         "name": "소비 전력"
       },

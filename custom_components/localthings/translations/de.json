@@ -2135,6 +2135,9 @@
       "power_energy_kwh": {
         "name": "Energieverbrauch"
       },
+      "power_average_watts": {
+        "name": "Durchschnittsleistung"
+      },
       "power_watts": {
         "name": "Leistung"
       },

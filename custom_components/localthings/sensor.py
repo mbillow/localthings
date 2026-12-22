@@ -14,7 +14,7 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -29,6 +29,7 @@ from .const import (
 from .coordinator import LocalThingsCoordinator
 from .entity import LocalThingsEntity, async_add_bound_entities
 from .observe import MODE_OBSERVE, MODE_POLL
+from .power_average import AveragePower
 from .registry.entities import SensorDesc
 from .registry.subdevices import MAIN
 
@@ -51,7 +52,11 @@ async def async_setup_entry(
         coordinator,
         async_add_entities,
         lambda b: isinstance(b.desc, SensorDesc),
-        lambda b: LocalThingsSensor(coordinator, b),
+        lambda b: (
+            LocalThingsAveragePowerSensor(coordinator, b)
+            if cast(SensorDesc, b.desc).average_power
+            else LocalThingsSensor(coordinator, b)
+        ),
         extra=(
             LocalThingsConnectionModeSensor(coordinator),
             LocalThingsLastResponseSensor(coordinator),
@@ -215,6 +220,35 @@ class LocalThingsSensor(LocalThingsEntity, SensorEntity):
                 return self._hysteresis_value
         self._hysteresis_value = raw
         return raw
+
+
+class LocalThingsAveragePowerSensor(LocalThingsSensor):
+    """Watts derived from the energy counter (see power_average.py)."""
+
+    def __init__(self, coordinator: LocalThingsCoordinator, bound) -> None:
+        super().__init__(coordinator, bound)
+        self._average = AveragePower()
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        self._take_reading()
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        self._take_reading()
+        super()._handle_coordinator_update()
+
+    def _take_reading(self) -> None:
+        rep = self.coordinator.resource(self._bound.href) or {}
+        self._average.update(
+            rep.get("x.com.samsung.da.cumulativePower"),
+            rep.get("x.com.samsung.da.cumulativeDate"),
+            time.monotonic(),
+        )
+
+    @property
+    def native_value(self) -> int | None:
+        return self._average.watts
 
 
 class LocalThingsConnectionModeSensor(CoordinatorEntity[LocalThingsCoordinator], SensorEntity):

@@ -22,6 +22,7 @@
     "odor_controller_progress",
     "overload_protection_active",
     "overload_protection_mode",
+    "power_average_watts",
     "selfcheck_error",
     "selfcheck_result",
     "selfcheck_status",

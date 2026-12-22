@@ -2141,6 +2141,9 @@
       "power_energy_kwh": {
         "name": "Pobór energii"
       },
+      "power_average_watts": {
+        "name": "Moc średnia"
+      },
       "power_watts": {
         "name": "Zasilanie"
       },

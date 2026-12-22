@@ -2141,6 +2141,9 @@
       "power_energy_kwh": {
         "name": "Утрошена електрична енергија"
       },
+      "power_average_watts": {
+        "name": "Просечна снага"
+      },
       "power_watts": {
         "name": "Тренутна снага"
       },

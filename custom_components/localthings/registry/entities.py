@@ -172,6 +172,8 @@ class SensorDesc(SamsungEntityDescription):
     sticky_value_fn: Callable[[dict], Any] | None = None
     sticky_bypass_fn: Callable[[dict], bool] | None = None
     sticky_seconds: float = 300.0
+    # The value is computed from successive readings (power_average.py), not read.
+    average_power: bool = False
 
 
 @dataclass(frozen=True, kw_only=True)

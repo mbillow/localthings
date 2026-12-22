@@ -2673,6 +2673,9 @@
       "power_energy_kwh": {
         "name": "Energía consumida"
       },
+      "power_average_watts": {
+        "name": "Potencia media"
+      },
       "power_watts": {
         "name": "Potencia"
       },

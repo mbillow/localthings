@@ -38,6 +38,7 @@
     "overload_protection_mode",
     "periodic_air_sensing",
     "periodic_sensing_skip_status",
+    "power_average_watts",
     "selfcheck_error",
     "selfcheck_result",
     "selfcheck_status",

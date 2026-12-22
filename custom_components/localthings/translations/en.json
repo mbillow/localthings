@@ -2141,6 +2141,9 @@
       "power_energy_kwh": {
         "name": "Power energy"
       },
+      "power_average_watts": {
+        "name": "Average power"
+      },
       "power_watts": {
         "name": "Power"
       },

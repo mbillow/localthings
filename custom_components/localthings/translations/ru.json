@@ -2141,6 +2141,9 @@
       "power_energy_kwh": {
         "name": "Потребляемая энергия"
       },
+      "power_average_watts": {
+        "name": "Средняя мощность"
+      },
       "power_watts": {
         "name": "Мощность"
       },

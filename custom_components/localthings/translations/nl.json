@@ -2141,6 +2141,9 @@
       "power_energy_kwh": {
         "name": "Energieverbruik"
       },
+      "power_average_watts": {
+        "name": "Gemiddeld vermogen"
+      },
       "power_watts": {
         "name": "Vermogen"
       },

@@ -2141,6 +2141,9 @@
       "power_energy_kwh": {
         "name": "Spotřeba energie"
       },
+      "power_average_watts": {
+        "name": "Průměrný výkon"
+      },
       "power_watts": {
         "name": "Výkon"
       },
