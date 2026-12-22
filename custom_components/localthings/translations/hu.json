@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Vízszűrő visszaállítása"
       },
+      "freeze_wash_start": {
+        "name": "Freeze Wash indítása"
+      },
       "filter_time_reset": {
         "name": "Szűrőidő visszaállítása"
       },
@@ -660,6 +663,26 @@
           "01": "Előmosogatás"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Program",
+        "state": {
+          "83": "Normál",
+          "0e": "AI mosogatás",
+          "07": "Öntisztítás",
+          "06": "Cumisüvegek",
+          "0a": "Áztatás gőzzel",
+          "0b": "Öblítés és szárítás",
+          "03": "Csak szárítás",
+          "8e": "Műanyag",
+          "80": "Kényes",
+          "04": "Expressz a felső kosárban",
+          "14": "Gyors",
+          "05": "Hideg öblítés",
+          "a7": "Intenzív",
+          "13": "Poharak",
+          "0f": "Éjszakai"
+        }
+      },
       "dispense_type": {
         "name": "Adagolás típusa"
       },
@@ -854,6 +877,18 @@
           "cv_ttype_kimchi_warm": "Kimchi, gyenge",
           "cv_ttype_kimchi_normal": "Kimchi",
           "cv_ttype_kimchi_cold": "Kimchi, erős"
+        }
+      },
+      "rinse_aid_dose": {
+        "name": "Öblítőszer adagja",
+        "state": {
+          "0": "Ki",
+          "1": "Nagyon alacsony",
+          "2": "Alacsony",
+          "3": "Közepesen alacsony",
+          "4": "Közepes",
+          "5": "Magas",
+          "6": "Nagyon magas"
         }
       },
       "heated_dry": {
@@ -1512,6 +1547,14 @@
           "aiindirect": "AI közvetett"
         }
       },
+      "motion_detect_wind": {
+        "name": "Mozgásérzékelő légáram módja",
+        "state": {
+          "off": "Ki",
+          "direct": "Közvetlen",
+          "indirect": "Közvetett"
+        }
+      },
       "wash_zone": {
         "name": "Mosogatási zóna",
         "state": {
@@ -1654,6 +1697,71 @@
       },
       "erv_fan_speed": {
         "name": "Ventilátorsebesség"
+      },
+      "dryer_cycle_table_03_dv8000ck": {
+        "name": "Program",
+        "state": {
+          "01": "Normál",
+          "06": "Szárítási idő",
+          "16": "Pamut",
+          "17": "Szupergyors",
+          "18": "Műszálas",
+          "19": "Kímélő",
+          "20": "Vasalószáraz",
+          "21": "Higiénikus kezelés",
+          "22": "Csendes szárítás",
+          "23": "35 perces gyorsszárítás",
+          "24": "Hűvös levegő",
+          "25": "Meleg levegő",
+          "26": "Átszellőztetés",
+          "27": "Szárítási idő",
+          "29": "AI szárítás",
+          "2a": "Higiénikus kezelés+",
+          "1a": "Gyapjú",
+          "1b": "Ágynemű",
+          "1c": "Ingek",
+          "43": "Ingek",
+          "1d": "Törölközők",
+          "1e": "Kültéri",
+          "1f": "Vegyes töltet",
+          "2b": "Dob önszárítása",
+          "4c": "Levegős felfrissítés",
+          "51": "Eco pamut",
+          "53": "AI szárítás+",
+          "4e": "Önszárítás",
+          "02": "AI szárítás",
+          "03": "Szupergyors",
+          "05": "Ágynemű",
+          "07": "Kímélő",
+          "09": "Ingek",
+          "0b": "Bélelt ruházat ápolása",
+          "0c": "Kültéri víztaszító ruházat ápolása",
+          "0e": "Törölközők",
+          "0f": "Gyapjú",
+          "11": "Hűvös levegő",
+          "28": "Belső fertőtlenítés forró levegővel",
+          "37": "Blúzok",
+          "38": "Vasalószáraz",
+          "39": "Helyiség párátlanítása",
+          "3a": "Higiénikus kezelés",
+          "3b": "Ágynemű/portalanítás",
+          "3c": "Technikai ruházat",
+          "3d": "Farmer",
+          "2f": "Vastag anyagok",
+          "30": "Technikai ruházat",
+          "32": "Könnyen kezelhető",
+          "33": "Gőzfertőtlenítés+",
+          "34": "Gőzös felfrissítés",
+          "35": "Gyűrődéseltávolítás",
+          "36": "Levegős bolyhosítás",
+          "3e": "Kis töltet",
+          "2e": "Eco normál",
+          "42": "Felfrissítés",
+          "44": "Gyors szárítás",
+          "47": "Kisállatos szárítás",
+          "0d": "Állványos szárítás",
+          "48": "Helyiségápolás+"
+        }
       }
     },
     "sensor": {
@@ -3023,6 +3131,14 @@
           "psk_key": "32 vagy 64 hexadecimális karakter."
         }
       },
+      "tv_service_offline": {
+        "title": "A tévé SmartThings-szolgáltatása ki van kapcsolva",
+        "description": "Ha a tévé ki van kapcsolva vagy készenlétben van, kapcsolja be, és először válassza „A tévé módosítása nélküli újbóli ellenőrzés” lehetőséget.\n\nA(z) {host} kapcsolat működik, de a tévé azt jelenti, hogy a saját SmartThings-szolgáltatása offline, és semmit sem oszt meg a LocalThingsszel.\n\nEz a szolgáltatás a tévé szoftverének része. Ez köti össze a tévét a SmartThings alkalmazással, és ez válaszol a LocalThingsnek is a helyi hálózaton. Amíg offline, a tévé megjeleníthet képet és normálisan működhet, miközben minden kérést figyelmen kívül hagy.\n\nA LocalThings küldhet a tévének egy parancsot a szolgáltatás bekapcsolására. A két modellen, amelyen eddig ezt a hibát láttuk (egy Q60C tévén és egy Smart Monitor M5-ön), ez 15 másodpercen belül megoldotta a problémát.\n\nMielőtt döntene, tudnia kell, hogy a tévé a Samsung SmartThings felhőjéhez is újra csatlakozik, és a LocalThings a szolgáltatást nem tudja újra kikapcsolni. Ha ezt nem szeretné, hagyja a tévét úgy, ahogy van, és zárja be ezt az ablakot.\n\nEz néhány percig is eltarthat.",
+        "menu_options": {
+          "tv_service_enable": "A szolgáltatás bekapcsolása és folytatás",
+          "tv_service_retry": "A tévé módosítása nélküli újbóli ellenőrzés"
+        }
+      },
       "reconfigure": {
         "title": "Készülék címének módosítása",
         "description": "Adja meg a készülék jelenlegi IP-címét. Az eszközzel kapcsolatos minden más változatlan marad: az entitások, az előzmények és az automatizmusok megmaradnak.",
@@ -3081,6 +3197,8 @@
       "cloud_unreachable": "Nem sikerült elérni a Samsung felhőátjáróját az eszköz tanúsítványának elkészítéséhez szükséges UUID lekéréséhez. Ellenőrizze a Home Assistant internetkapcsolatát, és próbálja újra.",
       "unexpected_response": "A kapcsolódás sikerült, de az eszköz nem küldött használható eszközleírást. Lehet, hogy ezt a készüléket az integráció nem támogatja. A kapott választ a Home Assistant naplója tartalmazza.",
       "tv_in_standby": "A tévé készenlétben van. Kapcsolja be, majd próbálja újra.",
+      "tv_service_offline": "A kapcsolat a tévével létrejött, de a saját SmartThings-szolgáltatása offline, és enélkül a tévé semmit sem oszt meg a helyi hálózaton. Ellenőrizze a SmartThings alkalmazásban, hogy a tévé csatlakozik-e, majd próbálja újra.",
+      "tv_service_not_enabled": "A tévé SmartThings-szolgáltatása nem indult el, így a tévé továbbra sem oszt meg semmit a LocalThingsszel. Kapcsolja ki, majd be a tévét, ellenőrizze a SmartThings alkalmazásban, hogy csatlakozik-e, majd próbálja újra. A Home Assistant naplójában látható, mit válaszolt a tévé.",
       "cannot_connect": "Nem lehet csatlakozni az eszközhöz. Ellenőrizze, hogy helyes-e az IP-cím, be van-e kapcsolva a készülék, és csatlakozik-e a hálózathoz.",
       "invalid_ca": "Nem sikerült betölteni a CA-tanúsítványt vagy a privát kulcsot. Ellenőrizze, hogy helyes-e a PEM-tartalom, és a kulcs a tanúsítványhoz tartozik-e.",
       "unknown": "Váratlan hiba. A részleteket a Home Assistant naplójában találja.",
@@ -3233,6 +3351,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "A hőmérséklet mértékegységének módosítása előtt engedélyezze a távvezérlést, és várja meg, amíg a sütő és a főzőlap is tétlen."
+    },
+    "freeze_wash_requires_off": {
+      "message": "A Freeze Wash indítása előtt kapcsolja ki a légkondicionálót."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Várja meg, amíg a légkondicionáló bekapcsolási állapota frissül, majd próbálja újra."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Nem sikerült megállapítani a légkondicionáló bekapcsolási állapotát. Ellenőrizze a kapcsolatát, majd próbálja újra."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Várja meg, amíg a Freeze Wash befejeződik, mielőtt újra elindítaná."
     },
     "remote_control_disabled": {
       "message": "Ezen az eszközön ki van kapcsolva a távvezérlés. A készülék használati útmutatójában megtalálja, hogyan engedélyezheti a távvezérlést, hogy a Home Assistant vezérelhesse."
