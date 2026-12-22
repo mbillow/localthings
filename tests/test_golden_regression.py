@@ -2671,11 +2671,12 @@ def test_registry_reproduces_golden_state_keys_for_monitor_ls27c902p():
     assert set(state_keys) == set(golden["state_keys"])
 
 
-def test_registry_reproduces_golden_state_keys_for_projector_sp_lsp9tfax():
-    """The Premiere (#1054): a projector on the TV's /sec/tv/* tree."""
+@pytest.mark.parametrize("name", ["projector_sp_lsp9tfax", "projector_sp_lff3cla"])
+def test_registry_reproduces_golden_state_keys_for_projector(name):
+    """The Premiere (#1054) and The Freestyle 2nd Gen: projectors on the TV's
+    /sec/tv/* tree."""
     from tests.conftest import _load_device
 
-    name = "projector_sp_lsp9tfax"
     golden = json.loads((GOLDEN / f"{name}.json").read_text())
     state_keys = _new_state_keys(
         name, _load_device(name), device_types=("oic.wk.d", "x.com.st.d.projector")
