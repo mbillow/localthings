@@ -8,6 +8,7 @@ from homeassistant.helpers import device_registry as dr
 
 from custom_components.localthings import async_remove_config_entry_device
 from custom_components.localthings.const import DOMAIN
+from custom_components.localthings.devices import device_info_get
 from custom_components.localthings.registry.subdevices import MAIN, Subdevice
 from tests.conftest import _load_device
 from tests.test_subdevice_discovery import _coordinator, _discover_with
@@ -51,7 +52,7 @@ async def test_empty_hood_is_skipped_and_existing_device_can_be_deleted(hass):
     )
     master = registry.async_get_or_create(
         config_entry_id=entry.entry_id,
-        identifiers=coordinator.device_info["identifiers"],
+        identifiers=device_info_get(coordinator.device_info, "identifiers"),
     )
     assert await async_remove_config_entry_device(hass, entry, stale) is True
     assert await async_remove_config_entry_device(hass, entry, master) is False

@@ -9,7 +9,7 @@ device-wide on EHS, so changing one zone's HVAC mode changes every zone's.
 
 from __future__ import annotations
 
-from typing import NoReturn, cast
+from typing import TYPE_CHECKING, NoReturn, cast
 
 from homeassistant.components.climate import ClimateEntity, ClimateEntityFeature, HVACMode
 from homeassistant.const import UnitOfTemperature
@@ -109,7 +109,7 @@ class LocalThingsZoneClimate(LocalThingsEntity, ClimateEntity):
         return self._temperature("x.com.samsung.da.desired")
 
     # Older cores need aliases; newer cores must not see deprecated members.
-    if not hasattr(ClimateEntity, "native_temperature_unit"):
+    if not TYPE_CHECKING and not hasattr(ClimateEntity, "native_temperature_unit"):
         temperature_unit = native_temperature_unit
         current_temperature = native_current_temperature
         target_temperature = native_target_temperature

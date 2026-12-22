@@ -18,7 +18,7 @@ import pytest
 from homeassistant.const import CONCENTRATION_MICROGRAMS_PER_CUBIC_METER
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings import async_migrate_entry
 from custom_components.localthings.const import CONF_DEVICE_TYPE, DOMAIN
@@ -132,7 +132,7 @@ async def test_defers_rather_than_consuming_the_migration_without_the_recorder(
 
 async def test_omits_unit_class_on_an_older_home_assistant(hass: HomeAssistant) -> None:
     """`new_unit_class` only exists from HA 2025.11, and hacs.json still
-    declares 2025.1 as the minimum. Passing it to the older signature is a
+    declares 2025.2 as the minimum. Passing it to the older signature is a
     TypeError out of async_migrate_entry, which fails the whole entry -- so
     the kwarg is feature-detected rather than assumed.
 

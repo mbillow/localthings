@@ -37,6 +37,7 @@ from custom_components.localthings.coordinator import (
     LocalThingsCoordinator,
     _local_source_port,
 )
+from custom_components.localthings.devices import device_info_get
 from custom_components.localthings.observe import MODE_OBSERVE, MODE_POLL
 from custom_components.localthings.registry.capabilities.common import (
     remote_control_enabled,
@@ -75,7 +76,9 @@ async def test_device_info_populated(
 
     coordinator: LocalThingsCoordinator = hass.data[DOMAIN][mock_entry.entry_id]
     assert coordinator.device_info is not None
-    assert any(DOMAIN in str(i) for i in coordinator.device_info.get("identifiers", set()))
+    assert any(
+        DOMAIN in str(i) for i in device_info_get(coordinator.device_info, "identifiers", set())
+    )
 
 
 async def test_summary_interval(hass: HomeAssistant, mock_entry, mock_coordinator_session) -> None:
@@ -169,7 +172,7 @@ def test_an_unresolved_read_warns_only_for_an_untyped_entry(
     """#882: a DONGLE_0260 fridge typed at setup logged "unknown device type"
     on every start, from a read that named nothing. Only an entry never typed
     is worth the warning that asks for a report."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         domain=DOMAIN,
@@ -192,7 +195,7 @@ def test_run_discovery_routes_an_unmapped_legacy_family_like_any_device(
 ) -> None:
     """The bridge reads every 8888 appliance through one shared table, so a
     family nobody has mapped routes on what it reports, as a DTLS board does."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         domain=DOMAIN,
@@ -282,21 +285,25 @@ def test_identity_is_resolved_before_any_poll(hass: HomeAssistant, mock_entry) -
     coordinator = LocalThingsCoordinator(hass, mock_entry)
 
     assert coordinator.device_key == MOCK_DEVICE_KEY
-    assert coordinator.device_info["identifiers"] == {(DOMAIN, MOCK_DEVICE_KEY)}
-    assert coordinator.device_info["model"] == MOCK_MODEL
-    assert coordinator.device_info["name"] == f"Samsung Refrigerator ({MOCK_MODEL})"
-    assert mock_entry.data[CONF_HOST] not in str(coordinator.device_info["identifiers"])
+    assert device_info_get(coordinator.device_info, "identifiers") == {(DOMAIN, MOCK_DEVICE_KEY)}
+    assert device_info_get(coordinator.device_info, "model") == MOCK_MODEL
+    assert (
+        device_info_get(coordinator.device_info, "name") == f"Samsung Refrigerator ({MOCK_MODEL})"
+    )
+    assert mock_entry.data[CONF_HOST] not in str(
+        device_info_get(coordinator.device_info, "identifiers")
+    )
 
 
 def test_identity_survives_a_first_poll_that_never_happens(hass: HomeAssistant, mock_entry) -> None:
     """A device that is slow or unreachable at startup no longer changes what
     its entities are called -- there is no placeholder left to correct."""
     coordinator = LocalThingsCoordinator(hass, mock_entry)
-    before = coordinator.device_info["identifiers"]
+    before = device_info_get(coordinator.device_info, "identifiers")
 
     coordinator._run_discovery(_load_fridge())
 
-    assert coordinator.device_info["identifiers"] == before
+    assert device_info_get(coordinator.device_info, "identifiers") == before
 
 
 def test_discovery_keeps_the_registered_identity(hass: HomeAssistant, mock_entry) -> None:
@@ -2299,7 +2306,7 @@ async def test_send_command_bypasses_remote_control_when_option_enabled(
     remote control off, so a user who's confirmed that for their device can
     opt it out of the block entirely via the options flow
     (CONF_BYPASS_REMOTE_CONTROL, entry.options -- not entry.data)."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.localthings.registry.discovery import BoundEntity
     from custom_components.localthings.registry.entities import NumberDesc
@@ -2496,7 +2503,7 @@ async def test_the_newer_of_two_entries_dials_from_its_own_port(
     from datetime import timedelta
 
     from homeassistant.const import CONF_HOST
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.localthings.const import DOMAIN
 

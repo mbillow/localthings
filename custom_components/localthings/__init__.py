@@ -39,7 +39,7 @@ _LOGGER = logging.getLogger(__name__)
 # UnitOfDensity is the non-deprecated home for this value from whichever HA
 # release introduces it; CONCENTRATION_MICROGRAMS_PER_CUBIC_METER logs a
 # removal warning (2027.8) on those releases every time it's accessed.
-# hacs.json's floor (2025.1.0) predates UnitOfDensity existing at all, so
+# hacs.json's floor (2025.2.0) predates UnitOfDensity existing at all, so
 # this is a runtime getattr rather than a static import ty could only ever
 # resolve against one HA generation -- see _relabel_particulate_statistics'
 # own new_unit_class feature-detection below for the same pattern. The
@@ -177,7 +177,7 @@ def _relabel_particulate_statistics(hass: HomeAssistant, entry: ConfigEntry) -> 
 
     kwargs: dict[str, Any] = {"new_unit_of_measurement": PARTICULATE_UNIT}
     # `new_unit_class` only exists from HA 2025.11; hacs.json still supports
-    # 2025.1, where passing it is a TypeError -- which would propagate out of
+    # 2025.2, where passing it is a TypeError -- which would propagate out of
     # async_migrate_entry and fail the whole entry. Where it is supported it
     # must be named, since omitting it is deprecated from HA 2026.11. µg/m³
     # has a converter, so the value is 'concentration' rather than None.

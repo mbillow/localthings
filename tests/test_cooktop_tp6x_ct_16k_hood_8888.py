@@ -12,6 +12,7 @@ import pytest
 from homeassistant.exceptions import ServiceValidationError
 
 from custom_components.localthings.coordinator import LocalThingsCoordinator
+from custom_components.localthings.devices import device_info_get
 from custom_components.localthings.fan import LocalThingsPairedHoodFan
 from custom_components.localthings.legacy_http import table_for, to_resources
 from custom_components.localthings.legacy_http_transport import (
@@ -417,8 +418,11 @@ async def test_the_hood_device_is_named_by_its_own_record(bare_coordinator, monk
 
     info = bare_coordinator.device_info_for(HOOD)
 
-    assert info["name"] == f"{bare_coordinator.device_info['name']} Hood"
-    assert info["model"] == "NK9300KM"
+    assert (
+        device_info_get(info, "name")
+        == f"{device_info_get(bare_coordinator.device_info, 'name')} Hood"
+    )
+    assert device_info_get(info, "model") == "NK9300KM"
 
 
 # GET /devices and /devices/1 on the reporter's cooktop both carry the record

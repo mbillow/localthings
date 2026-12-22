@@ -16,7 +16,7 @@ The `Dockerfile` starts from the official `home-assistant/home-assistant:stable`
 ## Tests and checks
 
 ```sh
-python3.13 -m venv .venv
+python3.14 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/ruff format --check custom_components tests
 .venv/bin/ruff check custom_components tests
@@ -24,9 +24,9 @@ python3.13 -m venv .venv
 .venv/bin/pytest tests/ -q -n auto
 ```
 
-`-n auto` runs the suite on every core through pytest-xdist, which `pytest-homeassistant-custom-component` already installs. Leave it off when running a single file: each worker pays a few seconds of Home Assistant import before its first test. Tests mustn't wait on real time; patch the delay or the clock, as `tests/test_sensor_sticky.py` does.
+`-n auto` runs the suite on every core through pytest-xdist, which `pytest-homeassistant` already installs. Leave it off when running a single file: each worker pays a few seconds of Home Assistant import before its first test. Tests mustn't wait on real time; patch the delay or the clock, as `tests/test_sensor_sticky.py` does.
 
-CI runs these four checks on Python 3.14. Use Python 3.13 or newer locally. On 3.12 or older, pip finds no compatible `pytest-homeassistant-custom-component` and the install fails. `requirements-dev.txt` installs Home Assistant, pytest, ruff and ty at matching versions, and pins `smartthings-local` the same way `manifest.json` does, so the tests run against the published protocol library.
+CI runs these four checks on Python 3.14. Use Python 3.14.2 or newer locally. On anything older, pip finds no compatible `pytest-homeassistant` and the install fails. `requirements-dev.txt` installs Home Assistant, pytest, ruff and ty at matching versions, and pins `smartthings-local` the same way `manifest.json` does, so the tests run against the published protocol library.
 
 The suite covers registry composition, discovery, entity descriptors, the coordinator and config flow, and golden-file regression against captured device dumps in `tests/fixtures/`.
 
