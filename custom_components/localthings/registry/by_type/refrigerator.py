@@ -7,13 +7,10 @@ from ._base import DeviceRegistry, _build, unpolled
 # The Family Hub screen's own resources (issue #823's 25K_REF_LCD_FHUB10.0),
 # none of them refrigeration state.
 _FAMILY_HUB_SCREEN = (
-    # Display accessibility (voice guide, grayscale, color inversion, font
-    # size) in the nested {value, supportedValues} shape the washer panel
-    # reports too, with no write contract seen on either.
-    Capability(href="/accessibility/vs/0"),
-    # The photo frame's content list: file ids, MIME types and expiry
-    # times of the images the screen shows.
-    Capability(href="/udo/contents/provider/vs/0"),
+    # Display accessibility and the photo frame content list, read-only:
+    # see fridge.FAMILY_HUB_ACCESSIBILITY for the rejected writes.
+    fridge.FAMILY_HUB_ACCESSIBILITY,
+    fridge.FAMILY_HUB_UDO_CONTENTS,
     # Speaker volume (26K_REF_LCD_FHUB11.0, #960 and #961),
     # a bare level with no range.
     Capability(href="/audio/vs/0"),
