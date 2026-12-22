@@ -3131,6 +3131,14 @@
           "psk_key": "32 or 64 hexadecimal characters."
         }
       },
+      "tv_service_offline": {
+        "title": "The TV's SmartThings service is off",
+        "description": "The connection to {host} works, but the TV reports that its own SmartThings service is offline and shares nothing with LocalThings.\n\nThat service is part of the TV's software. It connects the TV to the SmartThings app, and it also answers LocalThings on your local network. While it's offline, the TV can show a picture and work normally and still ignore every request.\n\nLocalThings can send the TV a command to turn the service on. On the two models we've seen with this problem, a Q60C TV and a Smart Monitor M5, that fixed it within 15 seconds.\n\nBefore you choose, know that the TV will also reconnect to Samsung's SmartThings cloud, and that LocalThings can't turn the service off again. If you'd rather not, leave the TV as it is and close this window.\n\nMake sure the TV is on. This can take up to a minute.",
+        "menu_options": {
+          "tv_service_enable": "Turn the service on and continue",
+          "tv_service_retry": "Check again without changing the TV"
+        }
+      },
       "reconfigure": {
         "title": "Change appliance address",
         "description": "Enter the appliance's current IP address. Everything else about this device stays as it is — its entities, history and automations are kept.",
@@ -3190,6 +3198,7 @@
       "unexpected_response": "Connected to the device successfully, but it didn't return a usable device description. It may not be an appliance this integration supports. The Home Assistant log records what it sent.",
       "tv_in_standby": "The TV is in standby. Turn it on, then try again.",
       "tv_service_offline": "Connected to the TV, but its own SmartThings service is offline, and without it the TV shares nothing on the local network. Check in the SmartThings app that the TV is connected, then try again.",
+      "tv_service_not_enabled": "The TV's SmartThings service didn't start, so the TV still shares nothing with LocalThings. Turn the TV off and on again, check in the SmartThings app that it's connected, then try again. The Home Assistant log records what the TV answered.",
       "cannot_connect": "Cannot connect to the device. Check that the IP address is correct and the appliance is switched on and connected to your network.",
       "invalid_ca": "The CA certificate or private key could not be loaded. Verify the PEM contents are correct and the key matches the certificate.",
       "unknown": "Unexpected error. Check the Home Assistant logs for details.",

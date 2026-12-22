@@ -48,6 +48,16 @@ access token or TV remote token is not an OCF credential.
 4. Let setup authenticate the device and read its resources. Never delete its
    SmartThings registration to repair LocalThings; that can reset its networking.
 
+If setup says the TV's SmartThings service is offline, the credential worked but
+the TV's own SmartThings client isn't running. That client serves every
+`/sec/tv/*` resource, so without it a TV showing a picture answers those reads
+with 4.00 (QE43Q60C) or not at all (Smart Monitor M5)
+([#1186](https://github.com/mbillow/localthings/issues/1186)). Setup finds this
+in `online_status` of `/devicelog/connectioninfo` and, if the TV lists the
+command, offers to send `enableThing` to `/calmconnection/command`. Both of those
+boards were online 15 s later. It is only sent if you choose it: it also
+reconnects the TV to Samsung's cloud, and the TV lists no command to undo it.
+
 Picture-mode labels and writable IDs come from the TV, not a model-specific
 list. A temporarily absent list can appear later without re-adding the device.
 A CoAP success carrying `controlResponse.result=false` is still a refusal.

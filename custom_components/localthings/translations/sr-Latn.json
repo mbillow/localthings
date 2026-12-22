@@ -3131,6 +3131,14 @@
           "psk_key": "32 ili 64 heksadecimalna karaktera."
         }
       },
+      "tv_service_offline": {
+        "title": "SmartThings usluga televizora je isključena",
+        "description": "Veza sa {host} radi, ali televizor javlja da je njegova sopstvena SmartThings usluga van mreže i ništa ne deli sa LocalThings.\n\nTa usluga je deo softvera televizora. Ona povezuje televizor sa aplikacijom SmartThings, a odgovara i LocalThings-u u lokalnoj mreži. Dok je van mreže, televizor može da prikazuje sliku i normalno radi, a da ipak ignoriše svaki zahtev.\n\nLocalThings može televizoru da pošalje komandu koja uključuje tu uslugu. Na dva modela na kojima smo videli ovaj problem (televizor Q60C i Smart Monitor M5) to ga je rešilo u roku od 15 sekundi.\n\nPre nego što izaberete, imajte u vidu da će se televizor ponovo povezati i sa Samsung-ovim SmartThings oblakom i da LocalThings ne može ponovo da isključi uslugu. Ako to ne želite, ostavite televizor kakav jeste i zatvorite ovaj prozor.\n\nProverite da li je televizor uključen. Ovo može da potraje do jednog minuta.",
+        "menu_options": {
+          "tv_service_enable": "Uključi uslugu i nastavi",
+          "tv_service_retry": "Proveri ponovo bez promena na televizoru"
+        }
+      },
       "reconfigure": {
         "title": "Promenite adresu uređaja",
         "description": "Unesite trenutnu IP adresu uređaja. Sve ostalo u vezi sa ovim uređajem ostaje nepromenjeno — njegovi entiteti, istorija i automatizacije se zadržavaju.",
@@ -3190,6 +3198,7 @@
       "unexpected_response": "Povezivanje sa uređajem je uspešno, ali on nije vratio upotrebljiv opis uređaja. Možda to nije uređaj koji ova integracija podržava. Dnevnik (log) Home Assistant-a beleži šta je uređaj poslao.",
       "tv_in_standby": "Televizor je u stanju pripravnosti. Uključite ga, pa pokušajte ponovo.",
       "tv_service_offline": "Veza sa televizorom je uspostavljena, ali je njegova sopstvena SmartThings usluga van mreže, a bez nje televizor ništa ne deli u lokalnoj mreži. Proverite u aplikaciji SmartThings da li je televizor povezan, pa pokušajte ponovo.",
+      "tv_service_not_enabled": "SmartThings usluga televizora se nije pokrenula, pa televizor i dalje ništa ne deli sa LocalThings. Isključite i ponovo uključite televizor, proverite u aplikaciji SmartThings da li je povezan, pa pokušajte ponovo. Odgovor televizora je zabeležen u Home Assistant evidenciji.",
       "cannot_connect": "Nije moguće povezivanje sa uređajem. Proverite da li je IP adresa tačna i da li je uređaj uključen i povezan na vašu mrežu.",
       "invalid_ca": "CA sertifikat ili privatni ključ se ne mogu učitati. Proverite da li je PEM sadržaj ispravan i da li ključ odgovara sertifikatu.",
       "unknown": "Neočekivana greška. Pogledajte dnevnike (logs) Home Assistant-a za više detalja.",

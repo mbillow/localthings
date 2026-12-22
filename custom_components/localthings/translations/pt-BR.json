@@ -3131,6 +3131,14 @@
           "psk_key": "32 ou 64 caracteres hexadecimais."
         }
       },
+      "tv_service_offline": {
+        "title": "O serviço SmartThings da TV está desativado",
+        "description": "A conexão com {host} funciona, mas a TV informa que o próprio serviço SmartThings está offline e não compartilha nada com o LocalThings.\n\nEsse serviço faz parte do software da TV. Ele conecta a TV ao aplicativo SmartThings e também responde ao LocalThings na rede local. Enquanto está offline, a TV pode exibir imagem e funcionar normalmente e ainda assim ignorar todas as solicitações.\n\nO LocalThings pode enviar à TV um comando para ativar o serviço. Nos dois modelos em que vimos esse problema, uma TV Q60C e um Smart Monitor M5, isso resolveu em até 15 segundos.\n\nAntes de escolher, saiba que a TV também voltará a se conectar à nuvem SmartThings da Samsung e que o LocalThings não consegue desativar o serviço depois. Se preferir não fazer isso, deixe a TV como está e feche esta janela.\n\nVerifique se a TV está ligada. Isso pode levar até um minuto.",
+        "menu_options": {
+          "tv_service_enable": "Ativar o serviço e continuar",
+          "tv_service_retry": "Verificar novamente sem alterar a TV"
+        }
+      },
       "reconfigure": {
         "title": "Alterar endereço do aparelho",
         "description": "Insira o endereço IP atual do aparelho. Todo o restante permanece como está — as entidades, o histórico e as automações são preservados.",
@@ -3190,6 +3198,7 @@
       "unexpected_response": "A conexão com o dispositivo foi estabelecida, mas ele não retornou uma descrição de dispositivo utilizável. Talvez não seja um aparelho compatível com esta integração. O log do Home Assistant registra o que ele enviou.",
       "tv_in_standby": "A TV está em modo de espera. Ligue-a e tente novamente.",
       "tv_service_offline": "A conexão com a TV funcionou, mas o serviço SmartThings da própria TV está offline e, sem ele, a TV não compartilha nada na rede local. Verifique no aplicativo SmartThings se a TV está conectada e tente novamente.",
+      "tv_service_not_enabled": "O serviço SmartThings da TV não foi iniciado, então a TV continua sem compartilhar nada com o LocalThings. Desligue e ligue a TV, verifique no aplicativo SmartThings se ela está conectada e tente novamente. O log do Home Assistant registra o que a TV respondeu.",
       "cannot_connect": "Não foi possível conectar ao dispositivo. Verifique se o endereço IP está correto e se o aparelho está ligado e conectado à sua rede.",
       "invalid_ca": "Não foi possível carregar o certificado ou a chave privada da autoridade certificadora. Verifique se o conteúdo PEM está correto e se a chave corresponde ao certificado.",
       "unknown": "Erro inesperado. Consulte os logs do Home Assistant para obter detalhes.",

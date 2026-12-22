@@ -117,6 +117,40 @@ def tv_service_offline(transport, *, logger: logging.Logger) -> bool:
     return False
 
 
+_TV_COMMAND_HREF = "/calmconnection/command"
+_ENABLE_THING = "enableThing"
+
+
+def tv_service_can_be_enabled(transport, *, logger: logging.Logger) -> bool:
+    """Whether the board lists the command enable_tv_service sends. Blocking."""
+    for _, rep in iter_resources(
+        transport, [_TV_COMMAND_HREF], timeout=FLAT_TIMEOUT_S, logger=logger
+    ):
+        return _ENABLE_THING in (rep.get("x.com.samsung.calmconnection.supportcommands") or ())
+    return False
+
+
+def enable_tv_service(transport, *, logger: logging.Logger) -> bool:
+    """Ask a Tizen board to turn its SmartThings service on. Blocking.
+
+    False when it refused. A QE43Q60C and a Smart Monitor M5 answered 2.04,
+    and the service was online 15 s later (#1186). The board lists no command
+    to turn it off again, so this is only sent once the user has agreed.
+    """
+    try:
+        code, answer = transport.write(
+            _TV_COMMAND_HREF.strip("/").split("/"),
+            {"x.com.samsung.calmconnection.command": _ENABLE_THING},
+            timeout=FLAT_TIMEOUT_S,
+        )
+    except TimeoutError as e:
+        # It may have been acted on all the same; the caller's reads tell.
+        logger.debug("%s gave no answer: %s", _ENABLE_THING, e)
+        return True
+    logger.debug("%s: answered %d.%02d %r", _ENABLE_THING, code >> 5, code & 0x1F, answer)
+    return code >> 5 == 2
+
+
 def iter_resources(
     transport,
     hrefs: list[str],

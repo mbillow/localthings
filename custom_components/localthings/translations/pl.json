@@ -3131,6 +3131,14 @@
           "psk_key": "32 lub 64 znaki szesnastkowe."
         }
       },
+      "tv_service_offline": {
+        "title": "Usługa SmartThings telewizora jest wyłączona",
+        "description": "Połączenie z {host} działa, ale telewizor zgłasza, że jego własna usługa SmartThings jest offline, i niczego nie udostępnia LocalThings.\n\nTa usługa jest częścią oprogramowania telewizora. Łączy telewizor z aplikacją SmartThings, a także odpowiada LocalThings w sieci lokalnej. Gdy jest offline, telewizor może wyświetlać obraz i działać normalnie, a mimo to ignorować każde żądanie.\n\nLocalThings może wysłać do telewizora polecenie włączenia tej usługi. Na dwóch modelach, na których widzieliśmy ten problem (telewizor Q60C i Smart Monitor M5), rozwiązało to go w ciągu 15 sekund.\n\nZanim wybierzesz, pamiętaj, że telewizor połączy się też ponownie z chmurą SmartThings firmy Samsung, a LocalThings nie może wyłączyć tej usługi z powrotem. Jeśli tego nie chcesz, zostaw telewizor bez zmian i zamknij to okno.\n\nUpewnij się, że telewizor jest włączony. Może to potrwać do minuty.",
+        "menu_options": {
+          "tv_service_enable": "Włącz usługę i kontynuuj",
+          "tv_service_retry": "Sprawdź ponownie bez zmian w telewizorze"
+        }
+      },
       "reconfigure": {
         "title": "Zmień adres urządzenia",
         "description": "Podaj aktualny adres IP urządzenia. Wszystko inne pozostanie bez zmian — encje, historia i automatyzacje zostaną zachowane.",
@@ -3190,6 +3198,7 @@
       "unexpected_response": "Połączenie z urządzeniem powiodło się, ale nie zwróciło ono użytecznego opisu urządzenia. Może to nie być urządzenie obsługiwane przez tę integrację. To, co zostało wysłane, znajdziesz w dzienniku Home Assistant.",
       "tv_in_standby": "Telewizor jest w trybie czuwania. Włącz go i spróbuj ponownie.",
       "tv_service_offline": "Połączono z telewizorem, ale jego własna usługa SmartThings jest offline, a bez niej telewizor niczego nie udostępnia w sieci lokalnej. Sprawdź w aplikacji SmartThings, czy telewizor jest połączony, i spróbuj ponownie.",
+      "tv_service_not_enabled": "Usługa SmartThings telewizora nie uruchomiła się, więc telewizor nadal niczego nie udostępnia LocalThings. Wyłącz i ponownie włącz telewizor, sprawdź w aplikacji SmartThings, czy jest połączony, i spróbuj ponownie. Odpowiedź telewizora jest zapisana w dzienniku Home Assistant.",
       "cannot_connect": "Nie można połączyć się z urządzeniem. Sprawdź, czy adres IP jest poprawny oraz czy urządzenie jest włączone i podłączone do sieci.",
       "invalid_ca": "Nie udało się wczytać certyfikatu CA lub klucza prywatnego. Sprawdź, czy zawartość PEM jest poprawna i czy klucz pasuje do certyfikatu.",
       "unknown": "Nieoczekiwany błąd. Szczegóły znajdziesz w dziennikach Home Assistant.",

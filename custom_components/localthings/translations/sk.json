@@ -3131,6 +3131,14 @@
           "psk_key": "32 alebo 64 šestnástkových znakov."
         }
       },
+      "tv_service_offline": {
+        "title": "Služba SmartThings televízora je vypnutá",
+        "description": "Pripojenie k {host} funguje, ale televízor hlási, že jeho vlastná služba SmartThings je offline, a s LocalThings nič nezdieľa.\n\nTáto služba je súčasťou softvéru televízora. Prepája televízor s aplikáciou SmartThings a odpovedá aj LocalThings v lokálnej sieti. Kým je offline, televízor môže zobrazovať obraz a normálne fungovať, a napriek tomu ignorovať každú požiadavku.\n\nLocalThings môže televízoru poslať príkaz na zapnutie tejto služby. Pri dvoch modeloch, pri ktorých sme tento problém videli (televízor Q60C a Smart Monitor M5), to pomohlo do 15 sekúnd.\n\nSkôr než sa rozhodnete, vezmite do úvahy, že televízor sa znova pripojí aj ku cloudu SmartThings spoločnosti Samsung a že LocalThings nedokáže službu opäť vypnúť. Ak to nechcete, nechajte televízor bez zmeny a zatvorte toto okno.\n\nUistite sa, že je televízor zapnutý. Môže to trvať až minútu.",
+        "menu_options": {
+          "tv_service_enable": "Zapnúť službu a pokračovať",
+          "tv_service_retry": "Skontrolovať znova bez zmeny televízora"
+        }
+      },
       "reconfigure": {
         "title": "Zmeniť adresu spotrebiča",
         "description": "Zadajte aktuálnu IP adresu spotrebiča. Všetko ostatné zostane zachované – jeho entity, história aj automatizácie.",
@@ -3190,6 +3198,7 @@
       "unexpected_response": "Pripojenie k zariadeniu bolo úspešné, ale zariadenie nevrátilo použiteľný opis. Nemusí ísť o spotrebič podporovaný touto integráciou. Údaje odoslané zariadením nájdete v protokole Home Assistant.",
       "tv_in_standby": "Televízor je v pohotovostnom režime. Zapnite ho a skúste to znova.",
       "tv_service_offline": "Pripojenie k televízoru prebehlo, ale jeho vlastná služba SmartThings je offline a bez nej televízor v lokálnej sieti nič nezdieľa. Skontrolujte v aplikácii SmartThings, či je televízor pripojený, a skúste to znova.",
+      "tv_service_not_enabled": "Služba SmartThings televízora sa nespustila, takže televízor s LocalThings stále nič nezdieľa. Vypnite a znova zapnite televízor, skontrolujte v aplikácii SmartThings, či je pripojený, a skúste to znova. Odpoveď televízora je v protokole Home Assistanta.",
       "cannot_connect": "K zariadeniu sa nedá pripojiť. Skontrolujte, či je IP adresa správna a či je spotrebič zapnutý a pripojený k vašej sieti.",
       "invalid_ca": "Certifikát CA alebo súkromný kľúč sa nepodarilo načítať. Overte, či je obsah PEM správny a či kľúč zodpovedá certifikátu.",
       "unknown": "Neočakávaná chyba. Podrobnosti nájdete v protokoloch Home Assistant.",
