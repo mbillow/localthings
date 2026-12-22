@@ -19,7 +19,7 @@ from homeassistant.helpers.typing import ConfigType
 
 from . import audio_notify, camera_dash
 from .announce import async_watch_alive
-from .cleanup import async_delete_removed_issues, async_notify_removed, async_reconcile_entities
+from .cleanup import async_delete_entry_issues, async_notify_removed, async_reconcile_entities
 from .const import CONF_DEVICE_TYPE, CONF_HOST, CONF_PORT, CONF_SERIAL, DOMAIN, PLATFORMS
 from .coordinator import (
     LocalThingsCoordinator,
@@ -427,8 +427,8 @@ async def async_remove_config_entry_device(
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Delete the discovery snapshot (issue #295) and remembered modeSpecs
-    (#600) this entry accumulated.
+    """Delete the discovery snapshot (issue #295), remembered modeSpecs (#600)
+    and Repairs this entry accumulated.
 
     Nothing else would: the store is keyed on entry_id, so re-adding the same
     appliance mints a new one and the old file would linger in .storage
@@ -437,7 +437,7 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     await snapshot_store(hass, entry).async_remove()
     await mode_spec_store(hass, entry).async_remove()
     await last_state_store(hass, entry).async_remove()
-    async_delete_removed_issues(hass, entry)
+    async_delete_entry_issues(hass, entry)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
