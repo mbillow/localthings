@@ -113,7 +113,15 @@ An occasional handshake warning in the log is normal if the entities keep updati
 - **The energy total doesn't increase.** Some washers and dryers stop counting while they can't reach SmartThings ([#668](https://github.com/mbillow/localthings/issues/668)).
 - **A duplicate or empty device.** Open **Configure > Subdevices** on the entry and untick the one that isn't real.
 - **A cycle shows a code instead of a name, or the wrong name.** Open a [device-support issue](https://github.com/mbillow/localthings/issues/new?template=device-support.yml) with a diagnostics download. List each code with the name that the appliance or SmartThings shows.
+- **"Downloaded cycles not set up" notice.** See [Downloaded cycles](#downloaded-cycles).
 - **"Incomplete capability coverage" notice.** Update LocalThings and restart Home Assistant first. If the notice is still there, open a [device-support issue](https://github.com/mbillow/localthings/issues/new?template=device-support.yml) with a new diagnostics download.
+
+### Downloaded cycles
+
+Some washers and dryers can run extra cycles downloaded in the SmartThings app. The appliance doesn't report their names, so LocalThings can't offer one until it has seen the cycle loaded and you've named it.
+
+- **To use them:** open **Configure > Download cycles** on the entry and choose **Guided setup**. When it asks, open the appliance in the SmartThings app and tap **Download cycles**, not **Cycle**.
+- **If you don't use them:** open **Configure > Device settings** and turn off **Offer downloaded cycles**. The notice goes away.
 
 ## Collecting logs and diagnostics
 

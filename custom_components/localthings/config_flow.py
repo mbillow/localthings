@@ -92,7 +92,9 @@ from .const import (
     READ_MODE_MFL_PER_HREF,
     READ_MODE_PER_HREF,
     SERVICE_WRITE_RESOURCE,
+    SMARTTHINGS_ADVANCED_URL,
     TRANSPORT_LEGACY_HTTP,
+    TROUBLESHOOTING_URL,
 )
 from .credentials import (
     DeviceBinding,
@@ -146,6 +148,13 @@ _CLOUD_WAIT_TIMEOUT_S = 180.0
 _CLOUD_PROBE_INTERVAL_S = 3.0
 
 _LOGGER = logging.getLogger(__name__)
+
+# Every form that can show a probe error has to pass these: hassfest rejects a
+# literal URL in a translation, and a missing one replaces the whole message.
+_ERROR_LINKS = {
+    "smartthings_url": SMARTTHINGS_ADVANCED_URL,
+    "troubleshooting_url": TROUBLESHOOTING_URL,
+}
 
 # Families whose resources come from a Tizen TV's SmartThings service.
 _TIZEN_FAMILIES = frozenset({"tv", "monitor", "projector"})
@@ -1669,6 +1678,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             data_schema=self.add_suggested_values_to_schema(schema, user_input),
             errors=errors,
             description_placeholders={
+                **_ERROR_LINKS,
                 "model": "unknown",
                 "port": "unknown",
                 **self._error_placeholders,
@@ -1788,6 +1798,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=errors,
             description_placeholders={
                 "host": self._host,
+                **_ERROR_LINKS,
                 "model": "unknown",
                 "port": "unknown",
                 **self._error_placeholders,
@@ -1949,7 +1960,12 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return ["psk_owner", "psk_peer", "fallback_ca"]
 
     def _psk_placeholders(self) -> dict[str, str]:
-        return {"host": self._host, "guide_url": CREDENTIAL_GUIDE_URL, "issues_url": ISSUES_URL}
+        return {
+            "host": self._host,
+            "guide_url": CREDENTIAL_GUIDE_URL,
+            "issues_url": ISSUES_URL,
+            **_ERROR_LINKS,
+        }
 
     async def async_step_psk_owner(
         self, user_input: dict[str, Any] | None = None
@@ -2211,7 +2227,10 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             step_id=self._legacy_step,
             data_schema=vol.Schema({vol.Optional(CONF_DEVICE_TOKEN, default=""): _TEXT}),
             errors=errors or {},
-            description_placeholders={"host": self._host},
+            description_placeholders={
+                "host": self._host,
+                **_ERROR_LINKS,
+            },
         )
 
     async def async_step_confirm_unknown_type(
@@ -2454,6 +2473,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             description_placeholders={
                 # identity_unproven links the issue tracker.
                 "issues_url": ISSUES_URL,
+                **_ERROR_LINKS,
                 "model": "unknown",
                 "port": "unknown",
                 **self._error_placeholders,
