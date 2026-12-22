@@ -587,8 +587,13 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         authoritative channel, signalled by /temperature/current/0 being
         present. Those boards honor reads/writes on /temperature/desired/0
         and ignore the vendor /temperatures/vs/0; boards without the pair
-        are the reverse. Confirmed on live units of both kinds."""
-        return bool(self._rep(TEMP_CURRENT_HREF))
+        are the reverse. Confirmed on live units of both kinds.
+
+        A lone current reading isn't the pair: a TP1X_DA-AC-RAC-01011 answers
+        a /temperature/desired/0 write with 4.04 (#1187)."""
+        return bool(self._rep(TEMP_CURRENT_HREF)) and self.coordinator.has_href(
+            self._bound.subdevice.to_actual(TEMP_DESIRED_HREF)
+        )
 
     def _temps_vs(self) -> dict:
         """Vendor temperature item: /temperatures/vs/0's items[0], or a

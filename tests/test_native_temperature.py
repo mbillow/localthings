@@ -37,6 +37,9 @@ class _Coordinator:
     def resource(self, href):
         return self.last_resources.get(href, {})
 
+    def has_href(self, href):
+        return href in self.last_resources
+
     def capability_canonical(self, subdevice):
         return self.canonical_resources(subdevice)
 
