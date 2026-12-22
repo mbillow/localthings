@@ -19,6 +19,7 @@
     "mute_once",
     "north_flap",
     "outdoor_temperature",
+    "power_average_watts",
     "selfcheck_error",
     "selfcheck_result",
     "selfcheck_status",
