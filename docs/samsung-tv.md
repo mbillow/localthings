@@ -20,7 +20,10 @@ its own entities:
   is off (in standby, unreachable, or two polls failed) a key fails at once with
   "The TV is off", unless a turn-on is under way, which it waits for, up to 30
   s. A `KEY_POWER` or `KEY_POWERON` sent first while the TV is off turns it on
-  as `remote.turn_on` does, and the keys after it wait for that), **notify** (an
+  as `remote.turn_on` does, and the keys after it wait for that. OK is
+  `KEY_OK`: `KEY_ENTER` and the `ok` and `enter` aliases go out as `KEY_OK`,
+  because a QN50LS03A and a QN65LS03B (The Frame 2021 and 2022) ignore
+  `KEY_ENTER` and select with `KEY_OK`), **notify** (an
   on-screen pop-up), an **Open app** select and a **screen off** button.
 - The `search`, `open_settings`, `set_sleep_timer` and `forget_known_apps`
   actions.

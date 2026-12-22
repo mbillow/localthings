@@ -64,8 +64,8 @@ _ALIASES: dict[str, str] = {
     "down": "KEY_DOWN",
     "left": "KEY_LEFT",
     "right": "KEY_RIGHT",
-    "ok": "KEY_ENTER",
-    "enter": "KEY_ENTER",
+    "ok": "KEY_OK",
+    "enter": "KEY_OK",
     "back": "KEY_RETURN",
     "return": "KEY_RETURN",
     "menu": "KEY_MENU",
@@ -81,6 +81,11 @@ _ALIASES: dict[str, str] = {
 }
 for _i in range(10):
     _ALIASES[str(_i)] = f"KEY_{_i}"
+
+# The Frame 2021 and 2022 (QN50LS03A, QN65LS03B) take KEY_ENTER on
+# /sec/tv/remotecontrol and do nothing; KEY_OK selects. Remote cards send
+# KEY_ENTER for OK.
+_RENAMED = {"KEY_ENTER": "KEY_OK"}
 
 
 async def async_setup_entry(
@@ -139,7 +144,7 @@ class LocalThingsRemote(LocalThingsEntity, RemoteEntity):
         if alias is not None:
             return alias
         if _COMMAND_RE.fullmatch(norm):
-            return norm
+            return _RENAMED.get(norm, norm)
         raise ServiceValidationError(
             translation_domain=DOMAIN,
             translation_key="unknown_remote_command",
