@@ -43,8 +43,27 @@ temperature it is aiming for.
 
 The unit reports no `offset` field on any resource. The 01001 TP1X board
 reports one on `/temperatures/indoor/vs/0` (`tests/fixtures/ehs_device.json`).
-Places not yet tried: the kit's OCF `/temperature/desired/0` and the
-`/ehsfsv/vs/0` installer settings.
+Not yet tried: the kit's OCF `/temperature/desired/0`. The `/ehsfsv/vs/0`
+installer settings, which hold the water-law curve, take no local write (next
+section).
+
+## `/ehsfsv/vs/0` acknowledges writes and drops them
+
+Another SAC_EHS_SPLIT on the same kit software (issue #1199, LocalThings
+0.42.0, 2026-12-21). Every probe was on FSV 2032, which belongs to water law 2
+and is unused on that install, trying to move it from 35.0 to 36.0.
+
+| Payload | Code | changed | held |
+|---|---|---|---|
+| Full `items` list, unchanged | 2.04 | | true |
+| `{"items": [{"setting": "07F0010A0100AA028A01680101"}]}` | 2.04 | false | false, still 35.0 after about 1 min |
+| Full `items` list with only 2032 changed | 2.04 | false | false |
+| `{"items": [{"id": "2032", "value": 36}]}`, the cloud's `setValue` names | 2.04 | false | false |
+
+The response body only echoes the payload, and a partial `items` list left the
+other 19 records alone. SmartThings' `samsungce.ehsFsvSettings.setValue` did
+change these settings, so the cloud reaches the unit some other way. The FSV
+entities stay read-only sensors.
 
 ## Mode switch timing
 

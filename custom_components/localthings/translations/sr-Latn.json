@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Resetuj filter za vodu"
       },
+      "freeze_wash_start": {
+        "name": "Pokreni Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Resetuj vreme filtera"
       },
@@ -660,6 +663,26 @@
           "01": "Pretpranje"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Ciklus",
+        "state": {
+          "83": "Normalno",
+          "0e": "AI Pranje",
+          "07": "Samočišćenje",
+          "06": "Bebi flašica",
+          "0a": "Natapanje parom",
+          "0b": "Ispiranje i sušenje",
+          "03": "Samo sušenje",
+          "8e": "Plastika",
+          "80": "Osetljivo",
+          "04": "Ekspres gornja korpa",
+          "14": "Brzo",
+          "05": "Hladno ispiranje",
+          "a7": "Intenzivno",
+          "13": "Posuđe za piće",
+          "0f": "Noćno"
+        }
+      },
       "dispense_type": {
         "name": "Tip doziranja"
       },
@@ -854,6 +877,18 @@
           "cv_ttype_kimchi_warm": "Kimči, slabo",
           "cv_ttype_kimchi_normal": "Kimči",
           "cv_ttype_kimchi_cold": "Kimči, jako"
+        }
+      },
+      "rinse_aid_dose": {
+        "name": "Doza sredstva za ispiranje",
+        "state": {
+          "0": "Isključeno",
+          "1": "Veoma niska",
+          "2": "Niska",
+          "3": "Srednje niska",
+          "4": "Srednja",
+          "5": "Visoka",
+          "6": "Veoma visoka"
         }
       },
       "heated_dry": {
@@ -1512,6 +1547,14 @@
           "aiindirect": "AI indirektno"
         }
       },
+      "motion_detect_wind": {
+        "name": "Režim strujanja vazduha pri detekciji pokreta",
+        "state": {
+          "off": "Isključeno",
+          "direct": "Direktno",
+          "indirect": "Indirektno"
+        }
+      },
       "wash_zone": {
         "name": "Zona pranja",
         "state": {
@@ -1654,6 +1697,71 @@
       },
       "erv_fan_speed": {
         "name": "Brzina ventilatora"
+      },
+      "dryer_cycle_table_03_dv8000ck": {
+        "name": "Ciklus",
+        "state": {
+          "01": "Normalno",
+          "06": "Vremensko sušenje",
+          "16": "Pamuk",
+          "17": "Super brzina",
+          "18": "Sintetika",
+          "19": "Osetljivo",
+          "20": "Suvo za peglanje",
+          "21": "Higijenska nega",
+          "22": "Tiho sušenje",
+          "23": "Brzo sušenje 35'",
+          "24": "Hladan vazduh",
+          "25": "Topao vazduh",
+          "26": "Osvežavanje vazduhom",
+          "27": "Vremensko sušenje",
+          "29": "AI Sušenje",
+          "2a": "Higijenska nega+",
+          "1a": "Vuna",
+          "1b": "Posteljina",
+          "1c": "Košulje",
+          "43": "Košulje",
+          "1d": "Peškiri",
+          "1e": "Odeća za spoljne aktivnosti",
+          "1f": "Mešovito",
+          "2b": "Sušenje bubnja",
+          "4c": "Osvežavanje vazduhom",
+          "51": "Eko pamuk",
+          "53": "AI Sušenje+",
+          "4e": "Samosušenje",
+          "02": "AI Sušenje",
+          "03": "Super brzina",
+          "05": "Posteljina",
+          "07": "Osetljivo",
+          "09": "Košulje",
+          "0b": "Nega punjenih jakni",
+          "0c": "Nega vodoodbojne odeće",
+          "0e": "Peškiri",
+          "0f": "Vuna",
+          "11": "Hladan vazduh",
+          "28": "Sanitizacija unutrašnjosti toplim vazduhom",
+          "37": "Bluze",
+          "38": "Suvo za peglanje",
+          "39": "Odvlaživanje prostorije",
+          "3a": "Higijenska nega",
+          "3b": "Posteljina/Uklanjanje prašine",
+          "3c": "Sportska odeća",
+          "3d": "Džins",
+          "2f": "Intenzivno",
+          "30": "Sportska odeća",
+          "32": "Lako održavanje",
+          "33": "Sanitizacija parom+",
+          "34": "Osvežavanje parom",
+          "35": "Uklanjanje nabora",
+          "36": "Provetravanje hladnim vazduhom",
+          "3e": "Mala količina veša",
+          "2e": "Eko normalno",
+          "42": "Osvežavanje",
+          "44": "Brzo sušenje",
+          "47": "Sušenje za kućne ljubimce",
+          "0d": "Sušenje na rešetki",
+          "48": "Nega prostorije+"
+        }
       }
     },
     "sensor": {
@@ -3023,6 +3131,14 @@
           "psk_key": "32 ili 64 heksadecimalna karaktera."
         }
       },
+      "tv_service_offline": {
+        "title": "SmartThings usluga televizora je isključena",
+        "description": "Ako je televizor isključen ili u režimu pripravnosti, uključite ga i prvo izaberite „Proveri ponovo bez promena na televizoru“.\n\nVeza sa {host} radi, ali televizor javlja da je njegova sopstvena SmartThings usluga van mreže i ništa ne deli sa LocalThings.\n\nTa usluga je deo softvera televizora. Ona povezuje televizor sa aplikacijom SmartThings, a odgovara i LocalThings-u u lokalnoj mreži. Dok je van mreže, televizor može da prikazuje sliku i normalno radi, a da ipak ignoriše svaki zahtev.\n\nLocalThings može televizoru da pošalje komandu koja uključuje tu uslugu. Na dva modela na kojima smo videli ovaj problem (televizor Q60C i Smart Monitor M5) to ga je rešilo u roku od 15 sekundi.\n\nPre nego što izaberete, imajte u vidu da će se televizor ponovo povezati i sa Samsung-ovim SmartThings oblakom i da LocalThings ne može ponovo da isključi uslugu. Ako to ne želite, ostavite televizor kakav jeste i zatvorite ovaj prozor.\n\nOvo može da potraje nekoliko minuta.",
+        "menu_options": {
+          "tv_service_enable": "Uključi uslugu i nastavi",
+          "tv_service_retry": "Proveri ponovo bez promena na televizoru"
+        }
+      },
       "reconfigure": {
         "title": "Promenite adresu uređaja",
         "description": "Unesite trenutnu IP adresu uređaja. Sve ostalo u vezi sa ovim uređajem ostaje nepromenjeno — njegovi entiteti, istorija i automatizacije se zadržavaju.",
@@ -3081,6 +3197,8 @@
       "cloud_unreachable": "Nije moguće pristupiti Samsungovom cloud mrežnom prolazu (gateway) radi preuzimanja UUID-a potrebnog za izradu sertifikata ovog uređaja. Proverite pristup internetu za Home Assistant i pokušajte ponovo.",
       "unexpected_response": "Povezivanje sa uređajem je uspešno, ali on nije vratio upotrebljiv opis uređaja. Možda to nije uređaj koji ova integracija podržava. Dnevnik (log) Home Assistant-a beleži šta je uređaj poslao.",
       "tv_in_standby": "Televizor je u stanju pripravnosti. Uključite ga, pa pokušajte ponovo.",
+      "tv_service_offline": "Veza sa televizorom je uspostavljena, ali je njegova sopstvena SmartThings usluga van mreže, a bez nje televizor ništa ne deli u lokalnoj mreži. Proverite u aplikaciji SmartThings da li je televizor povezan, pa pokušajte ponovo.",
+      "tv_service_not_enabled": "SmartThings usluga televizora se nije pokrenula, pa televizor i dalje ništa ne deli sa LocalThings. Isključite i ponovo uključite televizor, proverite u aplikaciji SmartThings da li je povezan, pa pokušajte ponovo. Odgovor televizora je zabeležen u Home Assistant evidenciji.",
       "cannot_connect": "Nije moguće povezivanje sa uređajem. Proverite da li je IP adresa tačna i da li je uređaj uključen i povezan na vašu mrežu.",
       "invalid_ca": "CA sertifikat ili privatni ključ se ne mogu učitati. Proverite da li je PEM sadržaj ispravan i da li ključ odgovara sertifikatu.",
       "unknown": "Neočekivana greška. Pogledajte dnevnike (logs) Home Assistant-a za više detalja.",
@@ -3233,6 +3351,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Pre promene jedinice uključite daljinsko upravljanje i sačekajte da rerna i ploča za kuvanje miruju."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Isključite klima-uređaj pre pokretanja Freeze Wash."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Sačekajte da se ažurira stanje napajanja klima-uređaja i pokušajte ponovo."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Nije moguće potvrditi stanje napajanja klima-uređaja. Proverite vezu i pokušajte ponovo."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Sačekajte da se Freeze Wash završi pre ponovnog pokretanja."
     },
     "remote_control_disabled": {
       "message": "Daljinsko upravljanje je isključeno na ovom uređaju. Proverite priručnik za aparat kako biste omogućili daljinsko upravljanje pre nego što Home Assistant bude mogao da ga kontroliše."

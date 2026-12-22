@@ -523,6 +523,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     # Class-level so tests can shrink these via patch.object() without
     # touching the production defaults.
     _SUBPOLL_STEP_S: float = SUMMARY_INTERVAL_S / 10  # 3.0 s
+    # A TV's sub-polls hold off this long after a key: its per-href reads kept
+    # the lock busy most of the time, so each key of a burst queued behind one.
+    _KEY_QUIET_S: float = 6.0
     _OBSERVE_GRACE_PERIOD_S: float = GRACE_PERIOD_S
     _RECONNECT_PAUSE_S: float = 5.0
     # Between plaintext lookups of a moved secure port, doubling from the
@@ -847,6 +850,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # Set per family at discovery (registry/by_type).
         self._subscribe_tiers: tuple[str, ...] = ("hot", "warm")
         self._read_per_href_lock = False
+        self._keys_quiet_until = 0.0
         self._write_settle_s: float = self._POST_TIMEOUT_S + self._POLL_TIMEOUT_S
 
     # ------------------------------------------------------------------
@@ -2477,6 +2481,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # hold the lock a volume step waits on.
             late = time.monotonic() - (started + i * step)
             await asyncio.sleep(step if self._flat or late >= step else max(0.0, -late))
+            if self._keys_quiet():
+                continue
             hrefs = list(hot) + (list(warm) if i % 2 == 0 else [])
             if not hrefs:
                 continue
@@ -2498,7 +2504,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 else {}
             )
             if self._flat and self._read_per_href_lock:
-                await self._async_read_per_href(hrefs, limits)
+                await self._async_read_per_href(hrefs, limits, yield_to_keys=True)
                 continue
             if self._flat:
                 await self._async_subpoll_batch(hrefs, limits)
@@ -2510,16 +2516,26 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 await self._async_subpoll_batch([href], limits)
 
     async def _async_read_per_href(
-        self, hrefs: list[str], limits: dict, *, apply: bool = True
+        self,
+        hrefs: list[str],
+        limits: dict,
+        *,
+        apply: bool = True,
+        yield_to_keys: bool = False,
     ) -> dict[str, dict]:
         """Flat reads, one lock hold per href: a key or write waits for
         one read (~0.3 s) rather than the pass (up to 2.8 s). The budget counts
-        the reads, not the waits for the lock between them."""
+        the reads, not the waits for the lock between them. With
+        `yield_to_keys`, a sub-poll stops before its next href once a key goes
+        out (note_key)."""
         results: dict[str, dict] = {}
         left = limits["budget"]
         for index, href in enumerate(hrefs):
             if left <= 0:
                 self._log.debug("flat read budget spent; skipping %d hrefs", len(hrefs) - index)
+                break
+            if yield_to_keys and self._keys_quiet():
+                self._log.debug("keys going out; sub-poll leaves %d hrefs", len(hrefs) - index)
                 break
             read, held = await self._async_subpoll_batch(
                 [href], {**limits, "budget": left}, apply=apply
@@ -4079,6 +4095,13 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             or self._failed_cycles >= 2
         )
 
+    def note_key(self) -> None:
+        """A key is going out: sub-polls hold off for _KEY_QUIET_S."""
+        self._keys_quiet_until = time.monotonic() + self._KEY_QUIET_S
+
+    def _keys_quiet(self) -> bool:
+        return time.monotonic() < self._keys_quiet_until
+
     async def async_wait_for_poll(self) -> None:
         """Return once the poll holding the session lock, if one is, is done."""
         if self._polling:
@@ -4389,7 +4412,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         optimistic_body overrides the cache update when the command payload
         differs from readable state; it is never sent to the device.
 
-        A description-level validate_fn (SwitchDesc, SelectDesc, NumberDesc) rejects
+        A description-level validate_fn rejects
         a write with a user-facing message ahead of write_fn's silent
         no-op. The remote-control check runs first, unconditionally, unless
         the user opted out via CONF_BYPASS_REMOTE_CONTROL (issue #54: some

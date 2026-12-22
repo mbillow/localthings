@@ -18,7 +18,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC
 from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings import config_flow as cf
 from custom_components.localthings.const import (
@@ -34,6 +34,7 @@ from custom_components.localthings.const import (
     DOMAIN,
 )
 from custom_components.localthings.coordinator import LocalThingsCoordinator
+from custom_components.localthings.devices import device_info_get
 from custom_components.localthings.registry.identity import (
     WIRELESS_INFO_HREF,
     DeviceIdentity,
@@ -617,7 +618,9 @@ async def test_a_poll_records_the_mac_and_publishes_the_connection(
     await hass.async_block_till_done()
 
     assert entry.data[CONF_MAC] == MAC
-    assert coordinator.device_info["connections"] == {(CONNECTION_NETWORK_MAC, MAC)}
+    assert device_info_get(coordinator.device_info, "connections") == {
+        (CONNECTION_NETWORK_MAC, MAC)
+    }
 
 
 async def test_an_entry_seeds_its_connection_before_the_first_poll(
@@ -627,13 +630,15 @@ async def test_an_entry_seeds_its_connection_before_the_first_poll(
     already on the entry has to reach the registry without waiting."""
     coordinator = _coordinator(hass, _entry(hass, **{CONF_MAC: MAC}))
 
-    assert coordinator.device_info["connections"] == {(CONNECTION_NETWORK_MAC, MAC)}
+    assert device_info_get(coordinator.device_info, "connections") == {
+        (CONNECTION_NETWORK_MAC, MAC)
+    }
 
 
 async def test_an_entry_with_no_mac_publishes_no_connection(hass: HomeAssistant):
     coordinator = _coordinator(hass, _entry(hass))
 
-    assert coordinator.device_info["connections"] == set()
+    assert device_info_get(coordinator.device_info, "connections") == set()
 
 
 async def test_an_uncorroborated_appliance_contributes_no_mac(
@@ -661,7 +666,7 @@ async def test_an_uncorroborated_appliance_contributes_no_mac(
 
     assert "keeping the registered identity" in caplog.text
     assert CONF_MAC not in entry.data
-    assert coordinator.device_info["connections"] == set()
+    assert device_info_get(coordinator.device_info, "connections") == set()
 
 
 async def test_an_offline_snapshot_load_still_learns_the_mac(
@@ -697,7 +702,9 @@ async def test_a_board_that_reports_no_mac_keeps_the_one_it_had(
     await hass.async_block_till_done()
 
     assert entry.data[CONF_MAC] == MAC
-    assert coordinator.device_info["connections"] == {(CONNECTION_NETWORK_MAC, MAC)}
+    assert device_info_get(coordinator.device_info, "connections") == {
+        (CONNECTION_NETWORK_MAC, MAC)
+    }
 
 
 def test_the_manifest_asks_only_for_devices_home_assistant_already_knows():

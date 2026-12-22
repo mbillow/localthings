@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Resetovat vodní filtr"
       },
+      "freeze_wash_start": {
+        "name": "Spustit Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Vynulovat počítadlo filtru"
       },
@@ -660,6 +663,26 @@
           "01": "Předmytí"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Cyklus",
+        "state": {
+          "83": "Normální",
+          "0e": "AI mytí",
+          "07": "Samočištění",
+          "06": "Kojenecká láhev",
+          "0a": "Namáčení v páře",
+          "0b": "Máchání a sušení",
+          "03": "Pouze sušení",
+          "8e": "Plast",
+          "80": "Jemné",
+          "04": "Express horní koš",
+          "14": "Rychlé",
+          "05": "Studené máchání",
+          "a7": "Intenzivní",
+          "13": "Nádobí na pití",
+          "0f": "Noční"
+        }
+      },
       "dispense_type": {
         "name": "Typ dávkování"
       },
@@ -854,6 +877,18 @@
           "cv_ttype_kimchi_warm": "Kimči, slabé",
           "cv_ttype_kimchi_normal": "Kimči",
           "cv_ttype_kimchi_cold": "Kimči, silné"
+        }
+      },
+      "rinse_aid_dose": {
+        "name": "Dávka leštidla",
+        "state": {
+          "0": "Vypnuto",
+          "1": "Velmi nízká",
+          "2": "Nízká",
+          "3": "Středně nízká",
+          "4": "Střední",
+          "5": "Vysoká",
+          "6": "Velmi vysoká"
         }
       },
       "heated_dry": {
@@ -1501,6 +1536,14 @@
           "aiindirect": "AI nepřímé"
         }
       },
+      "motion_detect_wind": {
+        "name": "Režim vzduchu při detekci pohybu",
+        "state": {
+          "off": "Vypnuto",
+          "direct": "Přímý",
+          "indirect": "Nepřímý"
+        }
+      },
       "wash_zone": {
         "name": "Zóna mytí",
         "state": {
@@ -1654,6 +1697,71 @@
       },
       "erv_fan_speed": {
         "name": "Otáčky ventilátoru"
+      },
+      "dryer_cycle_table_03_dv8000ck": {
+        "name": "Cyklus",
+        "state": {
+          "01": "Normální",
+          "06": "Časové sušení",
+          "16": "Bavlna",
+          "17": "Super Speed",
+          "18": "Syntetika",
+          "19": "Jemné prádlo",
+          "20": "Žehlení",
+          "21": "Hygienické sušení",
+          "22": "Tiché sušení",
+          "23": "Rychlé sušení 35",
+          "24": "Studený vzduch",
+          "25": "Teplý vzduch",
+          "27": "Časové sušení",
+          "29": "AI sušení",
+          "1a": "Vlna",
+          "1b": "Ložní prádlo",
+          "1c": "Košile",
+          "43": "Košile",
+          "1d": "Ručníky",
+          "1e": "Outdoor",
+          "1f": "Smíšená náplň",
+          "2b": "Sušení bubnu",
+          "4c": "Osvěžení vzduchem",
+          "51": "Eko bavlna",
+          "53": "AI sušení+",
+          "4e": "Automatické sušení",
+          "26": "Provětrání",
+          "2a": "Hygienické sušení+",
+          "02": "AI sušení",
+          "03": "Super Speed",
+          "05": "Ložní prádlo",
+          "07": "Jemné prádlo",
+          "09": "Košile",
+          "0b": "Péče o prošívané bundy",
+          "0c": "Outdoor impregnace",
+          "0e": "Ručníky",
+          "0f": "Vlna",
+          "11": "Studený vzduch",
+          "28": "Vnitřní dezinfekce horkým vzduchem",
+          "37": "Halenky",
+          "38": "Žehlení",
+          "39": "Odvlhčování místnosti",
+          "3a": "Hygienické sušení",
+          "3b": "Ložní prádlo/Odstranění prachu",
+          "3c": "Sportovní oblečení",
+          "3d": "Džíny",
+          "2f": "Intenzivní",
+          "30": "Sportovní oblečení",
+          "32": "Nežehlivé prádlo",
+          "33": "Parní dezinfekce+",
+          "34": "Osvěžení párou",
+          "35": "Proti pomačkání",
+          "36": "Provětrání",
+          "3e": "Malá náplň",
+          "2e": "Eco normální",
+          "42": "Osvěžení",
+          "44": "Rychlé sušení",
+          "47": "Sušení pro domácí mazlíčky",
+          "0d": "Sušení na roštu",
+          "48": "Péče o místnost+"
+        }
       }
     },
     "sensor": {
@@ -3023,6 +3131,14 @@
           "psk_key": "32 nebo 64 šestnáctkových znaků."
         }
       },
+      "tv_service_offline": {
+        "title": "Služba SmartThings televizoru je vypnutá",
+        "description": "Pokud je televizor vypnutý nebo v pohotovostním režimu, zapněte ho a nejprve zvolte „Zkontrolovat znovu beze změny televizoru“.\n\nPřipojení k {host} funguje, ale televizor hlásí, že jeho vlastní služba SmartThings je offline, a s LocalThings nic nesdílí.\n\nTato služba je součástí softwaru televizoru. Propojuje televizor s aplikací SmartThings a odpovídá také LocalThings v místní síti. Dokud je offline, může televizor zobrazovat obraz a normálně fungovat, a přesto ignorovat každý požadavek.\n\nLocalThings může televizoru poslat příkaz k zapnutí této služby. U dvou modelů, u kterých jsme tento problém viděli (televizor Q60C a Smart Monitor M5), to pomohlo do 15 sekund.\n\nNež se rozhodnete, vezměte v úvahu, že se televizor znovu připojí také ke cloudu SmartThings společnosti Samsung a že LocalThings nedokáže službu opět vypnout. Pokud to nechcete, ponechte televizor beze změny a zavřete toto okno.\n\nMůže to trvat několik minut.",
+        "menu_options": {
+          "tv_service_enable": "Zapnout službu a pokračovat",
+          "tv_service_retry": "Zkontrolovat znovu beze změny televizoru"
+        }
+      },
       "reconfigure": {
         "title": "Změnit adresu spotřebiče",
         "description": "Zadejte aktuální IP adresu spotřebiče. Vše ostatní u tohoto zařízení zůstane beze změny — jeho entity, historie i automatizace budou zachovány.",
@@ -3081,6 +3197,8 @@
       "cloud_unreachable": "Nepodařilo se spojit s cloudovou bránou Samsung a získat UUID potřebné k vystavení certifikátu tohoto zařízení. Zkontrolujte přístup Home Assistanta k internetu a zkuste to znovu.",
       "unexpected_response": "Připojení k zařízení proběhlo úspěšně, ale nevrátilo použitelný popis zařízení. Nemusí jít o spotřebič, který tato integrace podporuje. Co zařízení odeslalo, najdete v logu Home Assistanta.",
       "tv_in_standby": "Televizor je v pohotovostním režimu. Zapněte ho a zkuste to znovu.",
+      "tv_service_offline": "Připojení k televizoru proběhlo, ale jeho vlastní služba SmartThings je offline a bez ní televizor v místní síti nic nesdílí. Zkontrolujte v aplikaci SmartThings, zda je televizor připojený, a zkuste to znovu.",
+      "tv_service_not_enabled": "Služba SmartThings televizoru se nespustila, takže televizor s LocalThings stále nic nesdílí. Vypněte a znovu zapněte televizor, zkontrolujte v aplikaci SmartThings, zda je připojený, a zkuste to znovu. Odpověď televizoru je v protokolu Home Assistantu.",
       "cannot_connect": "K zařízení se nelze připojit. Zkontrolujte, zda je IP adresa správná a zda je spotřebič zapnutý a připojený k vaší síti.",
       "invalid_ca": "Certifikát CA nebo privátní klíč se nepodařilo načíst. Ověřte, že obsah PEM je správný a že klíč odpovídá certifikátu.",
       "unknown": "Neočekávaná chyba. Podrobnosti najdete v protokolech Home Assistant.",
@@ -3233,6 +3351,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Před změnou jednotky zapněte dálkové ovládání a počkejte, až budou trouba a varná deska nečinné."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Před spuštěním Freeze Wash vypněte klimatizaci."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Počkejte na aktualizaci stavu napájení klimatizace a zkuste to znovu."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Nelze potvrdit stav napájení klimatizace. Zkontrolujte připojení a zkuste to znovu."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Před dalším spuštěním počkejte na dokončení Freeze Wash."
     },
     "remote_control_disabled": {
       "message": "Dálkové ovládání je na tomto zařízení vypnuté. V návodu ke spotřebiči zjistěte, jak zapnout dálkové ovládání, než jej bude moci Home Assistant ovládat."

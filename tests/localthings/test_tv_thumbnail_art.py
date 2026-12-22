@@ -92,7 +92,7 @@ async def test_each_tv_entity_serves_its_own_art(hass: HomeAssistant) -> None:
     the entity, not on a coordinator keyed by a URL."""
     from unittest.mock import patch
 
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.localthings.registry.identity import DeviceIdentity
     from tests.localthings.test_tv_media_player_tu7172 import (

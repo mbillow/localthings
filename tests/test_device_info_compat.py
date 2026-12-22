@@ -19,7 +19,7 @@ class _DataclassInfo:
 
 
 def test_typeddict_info_reads_writes_and_copies():
-    info = DeviceInfo(name="Washer")
+    info = cast("DeviceInfo", {"name": "Washer"})
     assert devices.device_info_get(info, "name") == "Washer"
     assert devices.device_info_get(info, "identifiers", set()) == set()
     devices.device_info_set(info, "sw_version", "1.0")

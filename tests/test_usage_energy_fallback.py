@@ -77,8 +77,8 @@ def test_the_meter_wins_when_it_reports_cumulative_power():
             TRANSFER: _transfer_rep(),
         }
     )
-    # wh_to_kwh rounds to 2dp; the file's own resolution is 0.1 kWh.
-    assert state["energy_kwh"] == 1141.14
+    # wh_to_kwh keeps every Wh; the file's own resolution is 0.1 kWh.
+    assert state["energy_kwh"] == 1141.141
 
 
 def test_a_zero_meter_reading_still_wins():
@@ -171,7 +171,7 @@ def test_runtime_is_published_alongside_no_meter_of_its_own():
     )
     assert state["usage_runtime_hours"] == 6270.0
     # The meter still owns energy here, as it should.
-    assert state["energy_kwh"] == 5118.59
+    assert state["energy_kwh"] == 5118.585
 
 
 def test_no_runtime_entity_on_a_board_whose_third_field_is_a_month_label():
@@ -242,4 +242,4 @@ def test_an_ac_meter_still_wins_over_the_file():
             TRANSFER: _transfer_rep(_cac_like()),
         }
     )
-    assert state["energy_kwh"] == 694.96
+    assert state["energy_kwh"] == 694.957

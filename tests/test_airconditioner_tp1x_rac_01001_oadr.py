@@ -38,7 +38,7 @@ def test_lifetime_energy_without_a_positive_reading_is_unknown(raw):
 
 
 def test_positive_lifetime_energy_still_converts():
-    assert common.lifetime_wh_to_kwh("345088") == 345.09
+    assert common.lifetime_wh_to_kwh("345088") == 345.088
     assert airconditioner._legacy_cumulative_power_kwh("117430000") == 1174.3
 
 

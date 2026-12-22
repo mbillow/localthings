@@ -60,4 +60,4 @@ def test_key_fridge_readings():
     assert state["filter_usage"] == "100"
     assert state["filter_status"] == "replace"
     assert state["ai_energy_level"] == "1"
-    assert state["energy_this_month_kwh"] == 11.06
+    assert state["energy_this_month_kwh"] == 11.062

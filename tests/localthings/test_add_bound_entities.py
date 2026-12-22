@@ -6,7 +6,7 @@ from dataclasses import replace
 from typing import Any, cast
 
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings.const import DOMAIN
 from custom_components.localthings.entity import async_add_bound_entities

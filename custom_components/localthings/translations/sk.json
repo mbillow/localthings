@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Resetovať vodný filter"
       },
+      "freeze_wash_start": {
+        "name": "Spustiť Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Vynulovať počítadlo filtra"
       },
@@ -660,6 +663,26 @@
           "01": "Predumytie"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Cyklus",
+        "state": {
+          "83": "Normálny",
+          "0e": "AI umývanie",
+          "07": "Samočistenie",
+          "06": "Dojčenská fľaša",
+          "0a": "Namáčanie v pare",
+          "0b": "Plákanie a sušenie",
+          "03": "Iba sušenie",
+          "8e": "Plast",
+          "80": "Jemný",
+          "04": "Expresný horný kôš",
+          "14": "Rýchle",
+          "05": "Studené plákanie",
+          "a7": "Intenzívne",
+          "13": "Nádoby na pitie",
+          "0f": "Nočný"
+        }
+      },
       "dispense_type": {
         "name": "Typ dávkovania"
       },
@@ -854,6 +877,18 @@
           "cv_ttype_kimchi_warm": "Kimči, slabé",
           "cv_ttype_kimchi_normal": "Kimči",
           "cv_ttype_kimchi_cold": "Kimči, silné"
+        }
+      },
+      "rinse_aid_dose": {
+        "name": "Dávka leštidla",
+        "state": {
+          "0": "Vypnuté",
+          "1": "Veľmi nízka",
+          "2": "Nízka",
+          "3": "Stredne nízka",
+          "4": "Stredná",
+          "5": "Vysoká",
+          "6": "Veľmi vysoká"
         }
       },
       "heated_dry": {
@@ -1501,6 +1536,14 @@
           "aiindirect": "AI nepriame"
         }
       },
+      "motion_detect_wind": {
+        "name": "Režim prúdenia pri detekcii pohybu",
+        "state": {
+          "off": "Vypnuté",
+          "direct": "Priamy",
+          "indirect": "Nepriamy"
+        }
+      },
       "wash_zone": {
         "name": "Zóna umývania",
         "state": {
@@ -1654,6 +1697,71 @@
       },
       "erv_fan_speed": {
         "name": "Rýchlosť ventilátora"
+      },
+      "dryer_cycle_table_03_dv8000ck": {
+        "name": "Cyklus",
+        "state": {
+          "01": "Normálny",
+          "06": "Časové sušenie",
+          "16": "Bavlna",
+          "17": "Super Speed",
+          "18": "Syntetika",
+          "19": "Jemná bielizeň",
+          "20": "Na žehlenie",
+          "21": "Hygienické sušenie",
+          "22": "Tiché sušenie",
+          "23": "Rýchle sušenie 35",
+          "24": "Studený vzduch",
+          "25": "Teplý vzduch",
+          "26": "Prevetranie",
+          "27": "Časové sušenie",
+          "29": "AI sušenie",
+          "2a": "Hygienické sušenie+",
+          "1a": "Vlna",
+          "1b": "Posteľná bielizeň",
+          "1c": "Košele",
+          "43": "Košele",
+          "1d": "Uteráky",
+          "1e": "Outdoor",
+          "1f": "Zmiešaná náplň",
+          "2b": "Sušenie bubna",
+          "4c": "Osvieženie vzduchom",
+          "51": "Eko bavlna",
+          "53": "AI sušenie+",
+          "4e": "Automatické sušenie",
+          "02": "AI sušenie",
+          "03": "Super Speed",
+          "05": "Posteľná bielizeň",
+          "07": "Jemná bielizeň",
+          "09": "Košele",
+          "0b": "Starostlivosť o prešívané bundy",
+          "0c": "Obnova vodoodpudivosti outdoorového oblečenia",
+          "0e": "Uteráky",
+          "0f": "Vlna",
+          "11": "Studený vzduch",
+          "28": "Dezinfekcia vnútorného priestoru horúcim vzduchom",
+          "37": "Blúzky",
+          "38": "Na žehlenie",
+          "39": "Odvlhčovanie miestnosti",
+          "3a": "Hygienické sušenie",
+          "3b": "Posteľná bielizeň/odstránenie prachu",
+          "3c": "Športové oblečenie",
+          "3d": "Džínsy",
+          "2f": "Intenzívny",
+          "30": "Športové oblečenie",
+          "32": "Nekrčivá bielizeň",
+          "33": "Parná dezinfekcia+",
+          "34": "Osvieženie parou",
+          "35": "Proti pokrčeniu",
+          "36": "Prevetranie",
+          "3e": "Malá náplň",
+          "2e": "Eko Normálny",
+          "42": "Osvieženie",
+          "44": "Rýchle sušenie",
+          "47": "Sušenie pre domáce zvieratá",
+          "0d": "Sušenie na rošte",
+          "48": "Starostlivosť o miestnosť+"
+        }
       }
     },
     "sensor": {
@@ -3023,6 +3131,14 @@
           "psk_key": "32 alebo 64 šestnástkových znakov."
         }
       },
+      "tv_service_offline": {
+        "title": "Služba SmartThings televízora je vypnutá",
+        "description": "Ak je televízor vypnutý alebo v pohotovostnom režime, zapnite ho a najprv zvoľte „Skontrolovať znova bez zmeny televízora“.\n\nPripojenie k {host} funguje, ale televízor hlási, že jeho vlastná služba SmartThings je offline, a s LocalThings nič nezdieľa.\n\nTáto služba je súčasťou softvéru televízora. Prepája televízor s aplikáciou SmartThings a odpovedá aj LocalThings v lokálnej sieti. Kým je offline, televízor môže zobrazovať obraz a normálne fungovať, a napriek tomu ignorovať každú požiadavku.\n\nLocalThings môže televízoru poslať príkaz na zapnutie tejto služby. Pri dvoch modeloch, pri ktorých sme tento problém videli (televízor Q60C a Smart Monitor M5), to pomohlo do 15 sekúnd.\n\nSkôr než sa rozhodnete, vezmite do úvahy, že televízor sa znova pripojí aj ku cloudu SmartThings spoločnosti Samsung a že LocalThings nedokáže službu opäť vypnúť. Ak to nechcete, nechajte televízor bez zmeny a zatvorte toto okno.\n\nMôže to trvať niekoľko minút.",
+        "menu_options": {
+          "tv_service_enable": "Zapnúť službu a pokračovať",
+          "tv_service_retry": "Skontrolovať znova bez zmeny televízora"
+        }
+      },
       "reconfigure": {
         "title": "Zmeniť adresu spotrebiča",
         "description": "Zadajte aktuálnu IP adresu spotrebiča. Všetko ostatné zostane zachované – jeho entity, história aj automatizácie.",
@@ -3081,6 +3197,8 @@
       "cloud_unreachable": "Nepodarilo sa spojiť s cloudovou bránou Samsung a získať UUID potrebné na vytvorenie certifikátu tohto zariadenia. Skontrolujte prístup Home Assistant na internet a skúste to znova.",
       "unexpected_response": "Pripojenie k zariadeniu bolo úspešné, ale zariadenie nevrátilo použiteľný opis. Nemusí ísť o spotrebič podporovaný touto integráciou. Údaje odoslané zariadením nájdete v protokole Home Assistant.",
       "tv_in_standby": "Televízor je v pohotovostnom režime. Zapnite ho a skúste to znova.",
+      "tv_service_offline": "Pripojenie k televízoru prebehlo, ale jeho vlastná služba SmartThings je offline a bez nej televízor v lokálnej sieti nič nezdieľa. Skontrolujte v aplikácii SmartThings, či je televízor pripojený, a skúste to znova.",
+      "tv_service_not_enabled": "Služba SmartThings televízora sa nespustila, takže televízor s LocalThings stále nič nezdieľa. Vypnite a znova zapnite televízor, skontrolujte v aplikácii SmartThings, či je pripojený, a skúste to znova. Odpoveď televízora je v protokole Home Assistanta.",
       "cannot_connect": "K zariadeniu sa nedá pripojiť. Skontrolujte, či je IP adresa správna a či je spotrebič zapnutý a pripojený k vašej sieti.",
       "invalid_ca": "Certifikát CA alebo súkromný kľúč sa nepodarilo načítať. Overte, či je obsah PEM správny a či kľúč zodpovedá certifikátu.",
       "unknown": "Neočakávaná chyba. Podrobnosti nájdete v protokoloch Home Assistant.",
@@ -3233,6 +3351,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Pred zmenou jednotky zapnite diaľkové ovládanie a počkajte, kým budú rúra a varná doska nečinné."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Pred spustením Freeze Wash vypnite klimatizáciu."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Počkajte na aktualizáciu stavu napájania klimatizácie a skúste to znova."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Nie je možné potvrdiť stav napájania klimatizácie. Skontrolujte pripojenie a skúste to znova."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Pred ďalším spustením počkajte na dokončenie Freeze Wash."
     },
     "remote_control_disabled": {
       "message": "Diaľkové ovládanie je na tomto zariadení vypnuté. V návode k spotrebiču zistite, ako ho zapnúť, aby mohol Home Assistant zariadenie ovládať."

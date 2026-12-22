@@ -28,7 +28,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.update_coordinator import UpdateFailed
 from homeassistant.util import dt as dt_util
-from pytest_homeassistant_custom_component.common import async_fire_time_changed
+from pytest_homeassistant.common import async_fire_time_changed
 from smartthings_local.errors import SessionTimeoutError
 
 from custom_components.localthings.const import DOMAIN, SUMMARY_INTERVAL_S
@@ -201,6 +201,33 @@ async def test_snapshot_removed_when_entry_removed(
     await hass.async_block_till_done(wait_background_tasks=True)
 
     assert hass_storage.get(_store_key(mock_entry), {}).get("data") is None
+
+
+async def test_repairs_removed_when_entry_removed(
+    hass: HomeAssistant, mock_entry, mock_coordinator_session
+) -> None:
+    """A re-added appliance gets a new entry id, so nothing else would clear
+    the old entry's Repairs (#1194); another entry's stay."""
+    await hass.config_entries.async_setup(mock_entry.entry_id)
+    await hass.async_block_till_done()
+    own = [f"device_gap_{mock_entry.entry_id}", f"cloud_courses_{mock_entry.entry_id}"]
+    for issue_id in (*own, "device_gap_another_entry"):
+        ir.async_create_issue(
+            hass,
+            DOMAIN,
+            issue_id,
+            is_fixable=False,
+            severity=ir.IssueSeverity.WARNING,
+            translation_key="device_gap",
+            translation_placeholders={"device_name": "Test"},
+        )
+
+    await hass.config_entries.async_remove(mock_entry.entry_id)
+    await hass.async_block_till_done()
+
+    registry = ir.async_get(hass)
+    assert all(registry.async_get_issue(DOMAIN, issue_id) is None for issue_id in own)
+    assert registry.async_get_issue(DOMAIN, "device_gap_another_entry") is not None
 
 
 # ---------------------------------------------------------------------------

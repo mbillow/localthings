@@ -47,7 +47,7 @@
         "name": "Staubbeutel voll"
       },
       "cooktop_power": {
-        "name": "Kochfeld-Leistung"
+        "name": "Kochfeld eingeschaltet"
       },
       "cooktop_safety_shutoff_enabled": {
         "name": "Automatische Abschaltung bei heißer Oberfläche aktiviert"
@@ -269,6 +269,9 @@
       },
       "filter_reset": {
         "name": "Wasserfilter zurücksetzen"
+      },
+      "freeze_wash_start": {
+        "name": "Freeze Wash starten"
       },
       "filter_time_reset": {
         "name": "Filterzeit zurücksetzen"
@@ -660,6 +663,26 @@
           "01": "Vorspülen"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Programm",
+        "state": {
+          "83": "Normal",
+          "0e": "KI-Waschen",
+          "07": "Selbstreinigung",
+          "06": "Babyflasche",
+          "0a": "Dampfspülen",
+          "0b": "Abspülen und trocknen",
+          "03": "Nur trocknen",
+          "8e": "Plastik",
+          "80": "Feinwäsche",
+          "04": "Expressreinigung oben",
+          "14": "Schnell",
+          "05": "Kaltspülung",
+          "a7": "Intensiv",
+          "13": "Trinkflaschen",
+          "0f": "Nacht"
+        }
+      },
       "dispense_type": {
         "name": "Ausgabetyp"
       },
@@ -854,6 +877,18 @@
           "cv_ttype_kimchi_warm": "Kimchi, schwach",
           "cv_ttype_kimchi_normal": "Kimchi",
           "cv_ttype_kimchi_cold": "Kimchi, stark"
+        }
+      },
+      "rinse_aid_dose": {
+        "name": "Klarspülerdosierung",
+        "state": {
+          "0": "Aus",
+          "1": "Sehr niedrig",
+          "2": "Niedrig",
+          "3": "Mittel-niedrig",
+          "4": "Mittel",
+          "5": "Hoch",
+          "6": "Sehr hoch"
         }
       },
       "heated_dry": {
@@ -1501,6 +1536,14 @@
           "aiindirect": "KI indirekt"
         }
       },
+      "motion_detect_wind": {
+        "name": "Bewegungserkennung-Windmodus",
+        "state": {
+          "off": "Aus",
+          "direct": "Direkt",
+          "indirect": "Indirekt"
+        }
+      },
       "wash_zone": {
         "name": "Spülzone",
         "state": {
@@ -1654,6 +1697,71 @@
       },
       "erv_fan_speed": {
         "name": "Lüfterstufe"
+      },
+      "dryer_cycle_table_03_dv8000ck": {
+        "name": "Programm",
+        "state": {
+          "01": "Normal",
+          "06": "Zeittrocknen",
+          "16": "Baumwolle",
+          "18": "Synthetik",
+          "19": "Feinwäsche",
+          "20": "Bügeltrocken",
+          "21": "Hygienepflege",
+          "22": "Leise Trocknen",
+          "23": "Schnelltrocknen 35'",
+          "24": "Kaltluft",
+          "25": "Warmluft",
+          "27": "Zeittrocknen",
+          "29": "KI-Trocknen",
+          "1a": "Wolle",
+          "1b": "Bettwäsche",
+          "1c": "Hemden",
+          "43": "Hemden",
+          "1d": "Handtücher",
+          "1e": "Outdoor",
+          "1f": "Mischwäsche",
+          "2b": "Selbst-Trommeltrocknung",
+          "4c": "Luftauffrischung",
+          "51": "Eco Baumwolle",
+          "53": "KI-Trocknen+",
+          "4e": "Selbsttrocknung",
+          "17": "Super Speed",
+          "26": "Frischluft",
+          "2a": "Hygienepflege+",
+          "02": "KI-Trocknen",
+          "03": "Super Speed",
+          "05": "Bettwäsche",
+          "07": "Feinwäsche",
+          "09": "Hemden",
+          "0b": "Paddingpflege",
+          "0c": "Outdoor-Imprägnierpflege",
+          "0e": "Handtücher",
+          "0f": "Wolle",
+          "11": "Kaltluft",
+          "28": "Innenraum-Heißluftdesinfektion",
+          "37": "Blusen",
+          "38": "Bügeltrocken",
+          "39": "Raumentfeuchtung",
+          "3a": "Hygienepflege",
+          "3b": "Bettwäsche/Entstauben",
+          "3c": "Sportkleidung",
+          "3d": "Jeansstoff",
+          "2f": "Intensiv",
+          "30": "Sportkleidung",
+          "32": "Pflegeleicht",
+          "33": "Dampf-Hygiene+",
+          "34": "Dampfauffrischung",
+          "35": "Knitterschutz",
+          "36": "Lüften",
+          "3e": "Kleine Beladung",
+          "2e": "Eco Normal",
+          "42": "Auffrischen",
+          "44": "Schnelltrocknen",
+          "47": "Tierpflege Trocknen",
+          "0d": "Schranktrocknen",
+          "48": "Raumpflege+"
+        }
       }
     },
     "sensor": {
@@ -3023,6 +3131,14 @@
           "psk_key": "32 oder 64 Hexadezimalzeichen."
         }
       },
+      "tv_service_offline": {
+        "title": "Der SmartThings-Dienst des Fernsehers ist aus",
+        "description": "Wenn der Fernseher aus oder im Standby ist, schalten Sie ihn ein und wählen Sie zuerst „Erneut prüfen, ohne den Fernseher zu ändern“.\n\nDie Verbindung zu {host} funktioniert, aber der Fernseher meldet, dass sein eigener SmartThings-Dienst offline ist, und gibt nichts an LocalThings weiter.\n\nDieser Dienst gehört zur Software des Fernsehers. Er verbindet den Fernseher mit der SmartThings-App und antwortet auch LocalThings im lokalen Netzwerk. Solange er offline ist, kann der Fernseher ein Bild zeigen und normal funktionieren und trotzdem jede Anfrage ignorieren.\n\nLocalThings kann dem Fernseher einen Befehl senden, der den Dienst einschaltet. Bei den zwei Modellen, bei denen wir dieses Problem gesehen haben, einem Q60C-Fernseher und einem Smart Monitor M5, war es damit innerhalb von 15 Sekunden behoben.\n\nBeachten Sie vor der Auswahl: Der Fernseher verbindet sich dann auch wieder mit der SmartThings-Cloud von Samsung, und LocalThings kann den Dienst nicht wieder ausschalten. Wenn Sie das nicht möchten, lassen Sie den Fernseher, wie er ist, und schließen Sie dieses Fenster.\n\nDas kann ein paar Minuten dauern.",
+        "menu_options": {
+          "tv_service_enable": "Dienst einschalten und fortfahren",
+          "tv_service_retry": "Erneut prüfen, ohne den Fernseher zu ändern"
+        }
+      },
       "reconfigure": {
         "title": "Geräteadresse ändern",
         "description": "Geben Sie die aktuelle IP-Adresse des Geräts ein. Alles andere bleibt unverändert — Entitäten, Verlauf und Automationen bleiben erhalten.",
@@ -3081,6 +3197,8 @@
       "cloud_unreachable": "Das Cloud-Gateway von Samsung konnte nicht erreicht werden, um die für die Zertifikatserstellung dieses Geräts benötigte UUID abzurufen. Prüfen Sie den Internetzugang von Home Assistant und versuchen Sie es erneut.",
       "unexpected_response": "Die Verbindung zum Gerät war erfolgreich, es hat jedoch keine verwendbare Gerätebeschreibung zurückgegeben. Möglicherweise wird dieses Gerät von der Integration nicht unterstützt. Weitere Informationen in den Logs.",
       "tv_in_standby": "Der Fernseher ist im Standby. Schalten Sie ihn ein und versuchen Sie es erneut.",
+      "tv_service_offline": "Die Verbindung zum Fernseher steht, aber sein eigener SmartThings-Dienst ist offline, und ohne ihn gibt der Fernseher im lokalen Netzwerk nichts preis. Prüfen Sie in der SmartThings-App, ob der Fernseher verbunden ist, und versuchen Sie es erneut.",
+      "tv_service_not_enabled": "Der SmartThings-Dienst des Fernsehers ist nicht gestartet, daher gibt der Fernseher weiterhin nichts an LocalThings weiter. Schalten Sie den Fernseher aus und wieder ein, prüfen Sie in der SmartThings-App, ob er verbunden ist, und versuchen Sie es erneut. Das Home Assistant-Protokoll enthält die Antwort des Fernsehers.",
       "cannot_connect": "Verbindung zum Gerät nicht möglich. Prüfen Sie, ob die IP-Adresse korrekt ist und das Gerät eingeschaltet und mit Ihrem Netzwerk verbunden ist.",
       "invalid_ca": "Das CA-Zertifikat oder der Privatschlüssel konnte nicht geladen werden. Prüfen Sie, ob der PEM-Inhalt korrekt ist und der Schlüssel zum Zertifikat passt.",
       "unknown": "Unerwarteter Fehler. Weitere Informationen in den Logs.",
@@ -3233,6 +3351,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Aktiviere die Fernsteuerung und warte, bis Backofen und Kochfeld inaktiv sind, bevor du die Temperatureinheit änderst."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Schalten Sie die Klimaanlage aus, bevor Sie Freeze Wash starten."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Warte, bis der Betriebszustand der Klimaanlage aktualisiert wurde, und versuche es erneut."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Der Betriebszustand der Klimaanlage konnte nicht bestätigt werden. Prüfe die Verbindung und versuche es erneut."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Warten Sie, bis Freeze Wash beendet ist, bevor Sie es erneut starten."
     },
     "remote_control_disabled": {
       "message": "Die Fernsteuerung ist bei diesem Gerät ausgeschaltet. Schauen Sie im Handbuch Ihres Geräts nach, wie Sie die Fernsteuerung aktivieren, bevor Home Assistant es steuern kann."

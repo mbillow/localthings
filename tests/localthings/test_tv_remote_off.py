@@ -351,14 +351,37 @@ async def test_a_power_key_during_a_turn_on_does_not_toggle_it_back(hass: HomeAs
     assert _keys(session) == []
 
 
-async def test_a_power_key_to_a_tv_that_is_on_goes_out(hass: HomeAssistant) -> None:
+@pytest.mark.parametrize("key", ["KEY_POWER", "KEY_POWEROFF", "power"])
+async def test_a_power_key_to_a_tv_that_is_on_turns_it_off(hass: HomeAssistant, key: str) -> None:
     coordinator, session = await _setup(hass)
 
     with patch.object(coordinator.av, "async_turn_on") as turn_on:
-        await _press(hass, "KEY_POWER")
+        await _press(hass, key, "KEY_VOLUP")
 
     turn_on.assert_not_awaited()
-    assert _keys(session) == ["KEY_POWER"]
+    assert (["sec", "tv", "switch", "binary"], {"value": False}) in session.writes
+    assert _keys(session) == []
+
+
+async def test_a_power_off_key_to_a_tv_that_is_off_writes_nothing(hass: HomeAssistant) -> None:
+    coordinator, session = await _setup(hass)
+    await _standby(coordinator, session)
+    writes = len(session.writes)
+
+    async with asyncio.timeout(1):
+        await _press(hass, "KEY_POWEROFF")
+
+    assert session.writes[writes:] == []
+
+
+async def test_a_power_on_key_to_a_tv_that_is_on_goes_out(hass: HomeAssistant) -> None:
+    coordinator, session = await _setup(hass)
+
+    with patch.object(coordinator.av, "async_turn_on") as turn_on:
+        await _press(hass, "KEY_POWERON")
+
+    turn_on.assert_not_awaited()
+    assert _keys(session) == ["KEY_POWERON"]
 
 
 async def test_a_power_key_after_another_key_is_not_a_turn_on(hass: HomeAssistant) -> None:

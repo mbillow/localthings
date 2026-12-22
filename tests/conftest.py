@@ -1,6 +1,5 @@
 import json
 from pathlib import Path
-from typing import Any, cast
 
 import pytest
 
@@ -80,10 +79,11 @@ def linked_parent(hass, info) -> tuple[str, str] | None:
     """
     from homeassistant.helpers import device_registry as dr
 
-    raw = cast("dict[str, Any]", info)
-    if (parent := raw.get("via_device")) is not None:
+    from custom_components.localthings.devices import device_info_get
+
+    if (parent := device_info_get(info, "via_device")) is not None:
         return parent
-    if (device_id := raw.get("via_device_id")) is None:
+    if (device_id := device_info_get(info, "via_device_id")) is None:
         return None
     row = dr.async_get(hass).async_get(device_id)
     return next(iter(row.identifiers)) if row is not None else None

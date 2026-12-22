@@ -137,7 +137,7 @@ async def test_last_response_is_restored_after_a_restart(
 
     from homeassistant.components.sensor import SensorExtraStoredData
     from homeassistant.core import State
-    from pytest_homeassistant_custom_component.common import mock_restore_cache_with_extra_data
+    from pytest_homeassistant.common import mock_restore_cache_with_extra_data
 
     from custom_components.localthings.sensor import LocalThingsLastResponseSensor
 
