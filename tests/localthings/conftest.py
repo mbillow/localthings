@@ -12,7 +12,7 @@ import cbor2
 import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings import config_flow
 from custom_components.localthings.const import (
@@ -46,7 +46,7 @@ def hass_config_dir() -> str:
 def auto_enable_custom_integrations(enable_custom_integrations):
     """Automatically enable custom integrations for all localthings tests.
 
-    pytest-homeassistant-custom-component caches an empty custom-component
+    pytest-homeassistant caches an empty custom-component
     dict during HA startup. This autouse fixture calls the upstream
     enable_custom_integrations fixture which pops that cache entry, forcing
     a re-discovery that finds custom_components/localthings.
@@ -153,7 +153,7 @@ def link_to_parent(parent: dr.DeviceEntry) -> dict[str, Any]:
 
     HA 2026.9 replaced `via_device` (an identifier) with `via_device_id` (a
     device id) and errors on the old one; cores back to this integration's
-    2025.1 floor accept only `via_device`. Both store the same link.
+    2025.2 floor accept only `via_device`. Both store the same link.
     """
     if "via_device_id" in signature(dr.DeviceRegistry.async_get_or_create).parameters:
         return {"via_device_id": parent.id}

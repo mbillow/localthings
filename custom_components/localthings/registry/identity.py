@@ -263,15 +263,15 @@ def resolve_mac(resources: dict[str, dict]) -> str | None:
     against: Home Assistant hands discovery an (ip, hostname, mac) triple,
     and neither of the other two identifies a unit -- three of issue #469's
     air conditioners share one hostname. AV boards report theirs in their
-    deviceinfo resources instead; a TV's wired MAC comes first only when
-    /WiFiConfResURI says it's on Ethernet, as the unused interface's MAC
+    deviceinfo resources instead; a TV's wired MAC comes first only when the
+    TV says it's on Ethernet (_tv_is_wired), as the unused interface's MAC
     never shows up in DHCP.
 
     Roughly half the dumps in tests/fixtures carry the resource at all, so
     None is an ordinary answer here, not a fault.
     """
     tv_macs = ("x.com.samsung.tv.wifimac", "x.com.samsung.tv.ethmac")
-    if str((resources.get("/WiFiConfResURI") or {}).get("tnn") or "").lower() == "ethernet":
+    if _tv_is_wired(resources):
         tv_macs = tv_macs[::-1]
     for href, key in (
         (WIRELESS_INFO_HREF, "macaddressWiFi"),
@@ -281,6 +281,14 @@ def resolve_mac(resources: dict[str, dict]) -> str | None:
         if (found := normalized_mac((resources.get(href) or {}).get(key))) is not None:
             return found
     return None
+
+
+def _tv_is_wired(resources: dict[str, dict]) -> bool:
+    """Whether a TV reports Ethernet as its uplink. Not every wired TV names
+    it in /WiFiConfResURI (#1202), so /sec/tv/networkinfo is asked too."""
+    network = str((resources.get("/WiFiConfResURI") or {}).get("tnn") or "").lower()
+    link = str((resources.get("/sec/tv/networkinfo") or {}).get("connectionType") or "").lower()
+    return network == "ethernet" or link.startswith("eth")
 
 
 def normalized_mac(raw) -> str | None:

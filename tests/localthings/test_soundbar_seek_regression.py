@@ -10,7 +10,7 @@ from homeassistant.components.media_player import MediaPlayerState
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import dt as dt_util
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings.const import DOMAIN
 from custom_components.localthings.coordinator import LocalThingsCoordinator
@@ -195,7 +195,7 @@ async def test_seek_does_not_aim_from_a_stopped_feed(
     from unittest.mock import AsyncMock
 
     from homeassistant.util import dt as dt_util
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     from custom_components.localthings.coordinator import LocalThingsCoordinator
     from custom_components.localthings.media_player import LocalThingsMediaPlayer

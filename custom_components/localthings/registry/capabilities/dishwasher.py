@@ -97,6 +97,18 @@ DISHWASHER_SETTINGS = Capability(
             exists_fn=_has("x.com.samsung.da.heatedDry"),
             write_fn=_setting_write("x.com.samsung.da.heatedDry"),
         ),
+        # How much rinse aid each rinse takes, 0 for none. On a DW90F89P0USRAA
+        # the app lists seven doses and shows the fifth for a reading of 4;
+        # writing 5 moved it to the sixth, with Smart Control off.
+        SelectDesc(
+            key="rinse_aid_dose",
+            field="x.com.samsung.da.rinseLevel",
+            icon="mdi:water-opacity",
+            entity_category="config",
+            options_field="x.com.samsung.da.supportedRinseLevel",
+            exists_fn=_has("x.com.samsung.da.rinseLevel"),
+            write_fn=_setting_write("x.com.samsung.da.rinseLevel"),
+        ),
         # Which racks wash, as UPPER_LOWER: the DW60BG750 (#538) offers OFF_ON
         # and ON_ON. The reporter confirmed OFF_ON is the panel's lower-rack-only
         # zone wash.

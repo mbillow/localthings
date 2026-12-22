@@ -174,11 +174,11 @@ def test_energy_meter_stays_legacy_without_a_declared_unit():
 
 
 def test_wh_scale_corrects_the_hundredfold_underread():
-    """The declared-Wh meter divides by 1000 (1,771,403 Wh -> 1771.4 kWh); the
+    """The declared-Wh meter divides by 1000 (1,771,403 Wh -> 1771.403 kWh); the
     centiwatt-hour meter would read ~100x low (17.71 kWh)."""
     generic = next(e for e in ENERGY_METER_GENERIC.entities if e.key == "energy_kwh")
     legacy = next(e for e in ENERGY_METER_LEGACY.entities if e.key == "energy_kwh")
-    assert generic.value_fn("1771403.0") == 1771.4
+    assert generic.value_fn("1771403.0") == 1771.403
     assert legacy.value_fn("1771403.0") == 17.71
 
 

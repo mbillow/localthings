@@ -853,6 +853,15 @@ def cycle_select(*, translation_key, icon, table_href=None, display_fn=None, var
             if not isinstance(table, str) or not table:
                 return "cycle"
             candidate = f"{translation_key}_{table.lower()}"
+            # A model variant of the same table (dryer DV8000CK) wins where
+            # one exists: its labels were confirmed on that model only and
+            # must not leak onto other models sharing the table.
+            if variant_fn is not None:
+                variant = variant_fn(resources)
+                if isinstance(variant, str) and variant:
+                    model_candidate = f"{candidate}_{variant.lower()}"
+                    if has_entity_translation("select", model_candidate):
+                        return model_candidate
             return candidate if has_entity_translation("select", candidate) else "cycle"
 
     elif variant_fn is not None:

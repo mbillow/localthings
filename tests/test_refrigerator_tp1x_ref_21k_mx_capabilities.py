@@ -25,8 +25,8 @@ def test_mx_refrigerator_readings():
     assert state["cooler_temperature"] == 2
     assert state["freezer_temperature"] == -18
     assert state["power_watts"] == 154
-    assert state["energy_kwh"] == 1277.65
-    assert state["power_energy_kwh"] == 6.27
+    assert state["energy_kwh"] == 1277.647
+    assert state["power_energy_kwh"] == 6.267
     assert state["icemaker_one_enabled"] is False
     assert state["icemaker_two_enabled"] is False
     assert state["autofill"] is True

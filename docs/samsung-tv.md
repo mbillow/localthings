@@ -20,7 +20,10 @@ its own entities:
   is off (in standby, unreachable, or two polls failed) a key fails at once with
   "The TV is off", unless a turn-on is under way, which it waits for, up to 30
   s. A `KEY_POWER` or `KEY_POWERON` sent first while the TV is off turns it on
-  as `remote.turn_on` does, and the keys after it wait for that), **notify** (an
+  as `remote.turn_on` does, and the keys after it wait for that. OK is
+  `KEY_OK`: `KEY_ENTER` and the `ok` and `enter` aliases go out as `KEY_OK`,
+  because a QN50LS03A and a QN65LS03B (The Frame 2021 and 2022) ignore
+  `KEY_ENTER` and select with `KEY_OK`), **notify** (an
   on-screen pop-up), an **Open app** select and a **screen off** button.
 - The `search`, `open_settings`, `set_sleep_timer` and `forget_known_apps`
   actions.
@@ -45,6 +48,16 @@ access token or TV remote token is not an OCF credential.
 4. Let setup authenticate the device and read its resources. Never delete its
    SmartThings registration to repair LocalThings; that can reset its networking.
 
+If setup says the TV's SmartThings service is offline, the credential worked but
+the TV's own SmartThings client isn't running. That client serves every
+`/sec/tv/*` resource, so without it a TV showing a picture answers those reads
+with 4.00 (QE43Q60C) or not at all (Smart Monitor M5)
+([#1186](https://github.com/mbillow/localthings/issues/1186)). Setup finds this
+in `online_status` of `/devicelog/connectioninfo` and, if the TV lists the
+command, offers to send `enableThing` to `/calmconnection/command`. Both of those
+boards were online 15 s later. It is only sent if you choose it: it also
+reconnects the TV to Samsung's cloud, and the TV lists no command to undo it.
+
 Picture-mode labels and writable IDs come from the TV, not a model-specific
 list. A temporarily absent list can appear later without re-adding the device.
 A CoAP success carrying `controlResponse.result=false` is still a refusal.
@@ -60,7 +73,12 @@ finding concerned sound mode, not picture mode.
   power switch off (measured on a QE85QN95A: 15 to 18 s every 5 minutes).
   That answer reads as off, so those wakes don't bring its other entities
   back with stale values. Any TV whose switch answers off is shown off; Art
-  Mode on The Frame and Ambient Mode have not been measured.
+  Mode is below, and Ambient Mode has not been measured.
+- A `KEY_POWER` or `KEY_POWEROFF` sent first to a TV that is on turns it off
+  as `remote.turn_off` does, and the keys after it are not sent. As a key,
+  `KEY_POWER` only toggles: a QN50LS03A (The Frame 2021), tapped or held 3 s,
+  and a QN65LS03B (The Frame 2022), tapped, stayed on. The QN65LS03B went to
+  Art Mode, where it reads on, with "Art Mode" as the media title.
 - After a Wake-on-LAN turn-on, LocalThings cancels a connection attempt still
   waiting on the TV that was off and looks for the TV again. The measured TV
   was on the network 1 to 2 s after the packet.
@@ -155,6 +173,13 @@ directly rather than infer an external speaker toggle from the TV.
 [Local-extension investigation notes](investigations/qn90a-local-controls.md)
 record the QN90A hardware findings; [casting latency](investigations/tv-casting-latency.md)
 records the renderer and Gallery measurements from a UE50TU7172.
+
+For 6 s after a key, a TV's sub-polls (the hot and warm reads between polls)
+hold off, and one under way stops before its next resource, so the keys of a
+swipe or a volume burst don't each wait behind a read; the poll every 30 s
+still runs. A volume step went from 0.12-0.74 s to 0.12-0.24 s on a QN50LS03A
+and from 0.63-1.87 s to 0.51-1.16 s on a QN65LS03B, which itself takes about
+0.55 s to answer a key.
 
 TV writes settle for six seconds, as on the soundbar. Native mode writes returning an explicit refusal are accepted as an already-current
 no-op only after the coordinator confirms the exact value with a fresh device GET.

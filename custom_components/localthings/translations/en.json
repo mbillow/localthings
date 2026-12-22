@@ -273,6 +273,9 @@
       "filter_reset": {
         "name": "Reset water filter"
       },
+      "freeze_wash_start": {
+        "name": "Start Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Reset filter time"
       },
@@ -663,6 +666,26 @@
           "01": "Pre-wash"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Cycle",
+        "state": {
+          "83": "Normal",
+          "0e": "AI Wash",
+          "07": "Self clean",
+          "06": "Baby bottle",
+          "0a": "Steam soak",
+          "0b": "Rinse dry",
+          "03": "Dry only",
+          "8e": "Plastic",
+          "80": "Delicate",
+          "04": "Upper express",
+          "14": "Quick",
+          "05": "Cold rinse",
+          "a7": "Intensive",
+          "13": "Drinkware",
+          "0f": "Night"
+        }
+      },
       "dispense_type": {
         "name": "Dispense type"
       },
@@ -857,6 +880,18 @@
           "cv_ttype_kimchi_warm": "Kimchi, weak",
           "cv_ttype_kimchi_normal": "Kimchi",
           "cv_ttype_kimchi_cold": "Kimchi, strong"
+        }
+      },
+      "rinse_aid_dose": {
+        "name": "Rinse aid dose",
+        "state": {
+          "0": "Off",
+          "1": "Very low",
+          "2": "Low",
+          "3": "Medium low",
+          "4": "Medium",
+          "5": "High",
+          "6": "Very high"
         }
       },
       "heated_dry": {
@@ -1515,6 +1550,14 @@
           "aiindirect": "AI indirect"
         }
       },
+      "motion_detect_wind": {
+        "name": "Motion-detect wind mode",
+        "state": {
+          "off": "Off",
+          "direct": "Direct",
+          "indirect": "Indirect"
+        }
+      },
       "wash_zone": {
         "name": "Wash zone",
         "state": {
@@ -1657,6 +1700,71 @@
       },
       "erv_fan_speed": {
         "name": "Fan speed"
+      },
+      "dryer_cycle_table_03_dv8000ck": {
+        "name": "Cycle",
+        "state": {
+          "01": "Normal",
+          "06": "Time dry",
+          "16": "Cotton",
+          "17": "Super Speed",
+          "18": "Synthetics",
+          "19": "Delicates",
+          "20": "Iron dry",
+          "21": "Hygiene Care",
+          "22": "Silent Dry",
+          "23": "Quick Dry 35'",
+          "24": "Cool air",
+          "25": "Warm air",
+          "26": "Air wash",
+          "27": "Time dry",
+          "29": "AI Dry",
+          "2a": "Hygiene Care+",
+          "1a": "Wool",
+          "1b": "Bedding",
+          "1c": "Shirts",
+          "43": "Shirts",
+          "1d": "Towels",
+          "1e": "Outdoor",
+          "1f": "Mixed load",
+          "2b": "Self Tub Dry",
+          "4c": "Air Refresh",
+          "51": "Eco Cotton",
+          "53": "AI Dry+",
+          "4e": "Self Dry",
+          "02": "AI Dry",
+          "03": "Super Speed",
+          "05": "Bedding",
+          "07": "Delicates",
+          "09": "Shirts",
+          "0b": "Padding Care",
+          "0c": "Outdoor Water-Repellent Care",
+          "0e": "Towels",
+          "0f": "Wool",
+          "11": "Cool air",
+          "28": "Interior Hot Air Sanitize",
+          "37": "Blouses",
+          "38": "Iron dry",
+          "39": "Room Dehumidify",
+          "3a": "Hygiene Care",
+          "3b": "Bedding/Dust Off",
+          "3c": "Activewear",
+          "3d": "Denim",
+          "2f": "Heavy Duty",
+          "30": "Activewear",
+          "32": "Perm Press",
+          "33": "Steam Sanitize+",
+          "34": "Steam Refresh",
+          "35": "Wrinkle Away",
+          "36": "Air Fluff",
+          "3e": "Small Load",
+          "2e": "Eco Normal",
+          "42": "Refresh",
+          "44": "Quick Dry",
+          "47": "Pet Care Dry",
+          "0d": "Rack Dry",
+          "48": "Room Care+"
+        }
       }
     },
     "sensor": {
@@ -3026,6 +3134,14 @@
           "psk_key": "32 or 64 hexadecimal characters."
         }
       },
+      "tv_service_offline": {
+        "title": "The TV's SmartThings service is off",
+        "description": "If the TV is off or in standby, turn it on and choose \"Check again without changing the TV\" first.\n\nThe connection to {host} works, but the TV reports that its own SmartThings service is offline and shares nothing with LocalThings.\n\nThat service is part of the TV's software. It connects the TV to the SmartThings app, and it also answers LocalThings on your local network. While it's offline, the TV can show a picture and work normally and still ignore every request.\n\nLocalThings can send the TV a command to turn the service on. On the two models we've seen with this problem, a Q60C TV and a Smart Monitor M5, that fixed it within 15 seconds.\n\nBefore you choose, know that the TV will also reconnect to Samsung's SmartThings cloud, and that LocalThings can't turn the service off again. If you'd rather not, leave the TV as it is and close this window.\n\nThis can take a couple of minutes.",
+        "menu_options": {
+          "tv_service_enable": "Turn the service on and continue",
+          "tv_service_retry": "Check again without changing the TV"
+        }
+      },
       "reconfigure": {
         "title": "Change appliance address",
         "description": "Enter the appliance's current IP address. Everything else about this device stays as it is — its entities, history and automations are kept.",
@@ -3084,6 +3200,8 @@
       "cloud_unreachable": "Couldn't reach Samsung's cloud gateway to fetch the UUID needed to mint this device's certificate. Check Home Assistant's internet access and try again.",
       "unexpected_response": "Connected to the device successfully, but it didn't return a usable device description. It may not be an appliance this integration supports. The Home Assistant log records what it sent.",
       "tv_in_standby": "The TV is in standby. Turn it on, then try again.",
+      "tv_service_offline": "Connected to the TV, but its own SmartThings service is offline, and without it the TV shares nothing on the local network. Check in the SmartThings app that the TV is connected, then try again.",
+      "tv_service_not_enabled": "The TV's SmartThings service didn't start, so the TV still shares nothing with LocalThings. Turn the TV off and on again, check in the SmartThings app that it's connected, then try again. The Home Assistant log records what the TV answered.",
       "cannot_connect": "Cannot connect to the device. Check that the IP address is correct and the appliance is switched on and connected to your network.",
       "invalid_ca": "The CA certificate or private key could not be loaded. Verify the PEM contents are correct and the key matches the certificate.",
       "unknown": "Unexpected error. Check the Home Assistant logs for details.",
@@ -3236,6 +3354,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Enable remote control and wait until the oven and cooktop are idle before changing the temperature unit."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Turn the air conditioner off before starting Freeze Wash."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Wait for the air conditioner's power status to update, then try again."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Unable to confirm the air conditioner's power status. Check its connection and try again."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Wait until Freeze Wash is inactive before starting it again."
     },
     "remote_control_disabled": {
       "message": "Remote control is turned off on this device. Check your appliance's manual for how to enable remote control before Home Assistant can control it."

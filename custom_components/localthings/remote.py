@@ -3,7 +3,7 @@
 One remote entity per TV, sending keys to /sec/tv/remotecontrol. Commands are
 firmware key names ('KEY_CHUP') or the aliases in _ALIASES; any other
 KEY_* passes through. Turning it on or off uses the media player's power write,
-and so does a power key sent while the TV is off.
+and so does a power key sent while the TV is off, or while it is on.
 """
 
 from __future__ import annotations
@@ -29,6 +29,8 @@ from .registry.entities import MediaPlayerDesc, RemoteDesc
 _COMMAND_RE = re.compile(r"^KEY_[A-Z0-9_]+$")
 # Keys that turn a TV on: sent to a TV that is off, they run remote.turn_on.
 _POWER_ON_KEYS = frozenset({"KEY_POWER", "KEY_POWERON"})
+# Keys that turn a TV off: sent to a TV that is on, they run remote.turn_off.
+_POWER_OFF_KEYS = frozenset({"KEY_POWER", "KEY_POWEROFF"})
 _CONTENT_KEYS = frozenset(
     {
         "KEY_POWER",
@@ -64,8 +66,8 @@ _ALIASES: dict[str, str] = {
     "down": "KEY_DOWN",
     "left": "KEY_LEFT",
     "right": "KEY_RIGHT",
-    "ok": "KEY_ENTER",
-    "enter": "KEY_ENTER",
+    "ok": "KEY_OK",
+    "enter": "KEY_OK",
     "back": "KEY_RETURN",
     "return": "KEY_RETURN",
     "menu": "KEY_MENU",
@@ -81,6 +83,11 @@ _ALIASES: dict[str, str] = {
 }
 for _i in range(10):
     _ALIASES[str(_i)] = f"KEY_{_i}"
+
+# The Frame 2021 and 2022 (QN50LS03A, QN65LS03B) take KEY_ENTER on
+# /sec/tv/remotecontrol and do nothing; KEY_OK selects. Remote cards send
+# KEY_ENTER for OK.
+_RENAMED = {"KEY_ENTER": "KEY_OK"}
 
 
 async def async_setup_entry(
@@ -139,7 +146,7 @@ class LocalThingsRemote(LocalThingsEntity, RemoteEntity):
         if alias is not None:
             return alias
         if _COMMAND_RE.fullmatch(norm):
-            return norm
+            return _RENAMED.get(norm, norm)
         raise ServiceValidationError(
             translation_domain=DOMAIN,
             translation_key="unknown_remote_command",
@@ -153,6 +160,7 @@ class LocalThingsRemote(LocalThingsEntity, RemoteEntity):
         # VAL_PRESSED/VAL_RELEASED); otherwise a single tap.
         hold_secs = float(kwargs.get("hold_secs", 0.0) or 0.0)
         keys = [self._resolve_key(c) for c in command]
+        self.coordinator.note_key()
         if keys[0] in _POWER_ON_KEYS and await self.coordinator.av.async_known_off():
             # A power key to a TV that is off turns it on, as remote.turn_on
             # does; KEY_POWER would only toggle it, and the TV takes no keys
@@ -161,6 +169,11 @@ class LocalThingsRemote(LocalThingsEntity, RemoteEntity):
             keys = keys[1:]
             if not keys:
                 return
+        elif keys[0] in _POWER_OFF_KEYS:
+            # As a key, KEY_POWER only toggles, and The Frame stays on (Art
+            # Mode). The TV takes no keys after it.
+            await self.async_turn_off()
+            return
         await self.coordinator.av.async_check_keys()
         first = True
         for _ in range(num_repeats):
@@ -175,6 +188,7 @@ class LocalThingsRemote(LocalThingsEntity, RemoteEntity):
                         await self.coordinator.async_send_command(self._bound, (key, KEY_RELEASE))
                 else:
                     await self._send_key(key)
+                self.coordinator.note_key()
                 first = False
 
     async def _send_key(self, key: str, status: str | None = None) -> None:

@@ -96,6 +96,14 @@
           "psk_key": "32 o 64 caracteres hexadecimales."
         }
       },
+      "tv_service_offline": {
+        "title": "El servicio SmartThings del televisor está desactivado",
+        "description": "Si el televisor está apagado o en espera, enciéndalo y elija primero «Comprobar de nuevo sin cambiar el televisor».\n\nLa conexión con {host} funciona, pero el televisor indica que su propio servicio SmartThings está sin conexión y no comparte nada con LocalThings.\n\nEse servicio forma parte del software del televisor. Conecta el televisor con la aplicación SmartThings y también responde a LocalThings en la red local. Mientras está sin conexión, el televisor puede mostrar imagen y funcionar con normalidad y aun así ignorar todas las solicitudes.\n\nLocalThings puede enviar al televisor un comando para activar el servicio. En los dos modelos en los que hemos visto este problema, un televisor Q60C y un Smart Monitor M5, eso lo solucionó en 15 segundos.\n\nAntes de elegir, tenga en cuenta que el televisor también volverá a conectarse a la nube SmartThings de Samsung y que LocalThings no puede volver a desactivar el servicio. Si prefiere no hacerlo, deje el televisor como está y cierre esta ventana.\n\nEsto puede tardar un par de minutos.",
+        "menu_options": {
+          "tv_service_enable": "Activar el servicio y continuar",
+          "tv_service_retry": "Comprobar de nuevo sin cambiar el televisor"
+        }
+      },
       "reconfigure": {
         "title": "Cambiar la dirección del electrodoméstico",
         "description": "Introduce la dirección IP actual del electrodoméstico. Todo lo demás se mantiene igual: sus entidades, su historial y sus automatizaciones se conservan.",
@@ -154,6 +162,8 @@
       "cloud_unreachable": "No se pudo contactar con la pasarela en la nube de Samsung para obtener el UUID necesario para emitir el certificado de este dispositivo. Comprueba el acceso a internet de Home Assistant e inténtalo de nuevo.",
       "unexpected_response": "La conexión con el dispositivo se estableció correctamente, pero no devolvió una descripción de dispositivo utilizable. Puede que no sea un electrodoméstico compatible con esta integración. El registro de Home Assistant recoge lo que envió.",
       "tv_in_standby": "El televisor está en espera. Enciéndalo y vuelva a intentarlo.",
+      "tv_service_offline": "Se ha conectado con el televisor, pero su propio servicio SmartThings está sin conexión y sin él el televisor no comparte nada en la red local. Compruebe en la aplicación SmartThings que el televisor está conectado y vuelva a intentarlo.",
+      "tv_service_not_enabled": "El servicio SmartThings del televisor no se ha iniciado, por lo que el televisor sigue sin compartir nada con LocalThings. Apague y vuelva a encender el televisor, compruebe en la aplicación SmartThings que está conectado y vuelva a intentarlo. El registro de Home Assistant recoge lo que respondió el televisor.",
       "cannot_connect": "No se puede conectar con el dispositivo. Comprueba que la dirección IP es correcta y que el electrodoméstico está encendido y conectado a tu red.",
       "invalid_ca": "No se ha podido cargar el certificado CA o la clave privada. Comprueba que el contenido PEM sea correcto y que la clave coincida con el certificado.",
       "unknown": "Error inesperado. Consulta los registros de Home Assistant para más detalles.",
@@ -306,6 +316,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Activa el control remoto y espera a que el horno y la placa estén inactivos antes de cambiar la unidad."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Apaga el aire acondicionado antes de iniciar Freeze Wash."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Espera a que se actualice el estado de encendido del aire acondicionado y vuelve a intentarlo."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "No se puede confirmar el estado de encendido del aire acondicionado. Comprueba la conexión y vuelve a intentarlo."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Espera a que Freeze Wash esté inactivo antes de volver a iniciarlo."
     },
     "remote_control_disabled": {
       "message": "El control remoto está desactivado en este dispositivo. Consulta el manual de tu electrodoméstico para saber cómo activar el control remoto antes de que Home Assistant pueda controlarlo."
@@ -786,6 +808,9 @@
       "filter_reset": {
         "name": "Restablecer el filtro de agua"
       },
+      "freeze_wash_start": {
+        "name": "Iniciar Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Restablecer el contador del filtro"
       },
@@ -1176,6 +1201,26 @@
           "01": "Prelavado"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Ciclo",
+        "state": {
+          "83": "Normal",
+          "0e": "Lavado IA",
+          "07": "Autolimpieza",
+          "06": "Biberones",
+          "0a": "En remojo con vapor",
+          "0b": "Enjuague en seco",
+          "03": "Solo secado",
+          "8e": "Plástico",
+          "80": "Delicado",
+          "04": "Limpieza rápida rejilla superior",
+          "14": "Rápido",
+          "05": "Enjuague en frío",
+          "a7": "Intensivo",
+          "13": "Vasos y copas",
+          "0f": "Nocturno"
+        }
+      },
       "dispense_type": {
         "name": "Tipo de dosificación"
       },
@@ -1370,6 +1415,18 @@
           "cv_ttype_kimchi_warm": "Kimchi, suave",
           "cv_ttype_kimchi_normal": "Kimchi",
           "cv_ttype_kimchi_cold": "Kimchi, fuerte"
+        }
+      },
+      "rinse_aid_dose": {
+        "name": "Dosis de abrillantador",
+        "state": {
+          "0": "Desactivado",
+          "1": "Muy baja",
+          "2": "Baja",
+          "3": "Media baja",
+          "4": "Media",
+          "5": "Alta",
+          "6": "Muy alta"
         }
       },
       "heated_dry": {
@@ -2017,6 +2074,14 @@
           "aiindirect": "IA indirecto"
         }
       },
+      "motion_detect_wind": {
+        "name": "Modo de viento por detección de movimiento",
+        "state": {
+          "off": "Apagado",
+          "direct": "Directo",
+          "indirect": "Indirecto"
+        }
+      },
       "wash_zone": {
         "name": "Zona de lavado",
         "state": {
@@ -2170,6 +2235,71 @@
       },
       "erv_fan_speed": {
         "name": "Velocidad del ventilador"
+      },
+      "dryer_cycle_table_03_dv8000ck": {
+        "name": "Ciclo",
+        "state": {
+          "01": "Normal",
+          "06": "Secado por tiempo",
+          "16": "Algodón",
+          "17": "Súper velocidad",
+          "18": "Sintéticos",
+          "19": "Delicados",
+          "20": "Planchado fácil",
+          "21": "Cuidado higiénico",
+          "22": "Secado silencioso",
+          "23": "Secado rápido 35'",
+          "24": "Aire frío",
+          "25": "Aire tibio",
+          "27": "Secado por tiempo",
+          "29": "Secado IA",
+          "1a": "Lana",
+          "1b": "Ropa de cama",
+          "1c": "Camisas",
+          "43": "Camisas",
+          "1d": "Toallas",
+          "1e": "Impermeable",
+          "1f": "Mezcla",
+          "2b": "Secado de tambor",
+          "4c": "Renovación de aire",
+          "51": "Eco algodón",
+          "53": "Secado IA+",
+          "4e": "Autosecado",
+          "26": "Aireación",
+          "2a": "Cuidado higiénico+",
+          "02": "Secado IA",
+          "03": "Súper velocidad",
+          "05": "Ropa de cama",
+          "07": "Delicados",
+          "09": "Camisas",
+          "0b": "Cuidado de acolchados",
+          "0c": "Cuidado hidrófugo para exterior",
+          "0e": "Toallas",
+          "0f": "Lana",
+          "11": "Aire frío",
+          "28": "Desinfección interior con aire caliente",
+          "37": "Blusas",
+          "38": "Planchado fácil",
+          "39": "Deshumidificación de habitación",
+          "3a": "Cuidado higiénico",
+          "3b": "Ropa de cama/Antipolvo",
+          "3c": "Ropa deportiva",
+          "3d": "Denim",
+          "2f": "Servicio intensivo",
+          "30": "Ropa deportiva",
+          "32": "Planchado fácil",
+          "33": "Desinfección por vapor+",
+          "34": "Renovación con vapor",
+          "35": "Antiarrugas",
+          "36": "Aireación",
+          "3e": "Carga pequeña",
+          "2e": "Eco normal",
+          "42": "Renovar",
+          "44": "Secado rápido",
+          "47": "Secado cuidado de mascotas",
+          "0d": "Secado Rack",
+          "48": "Cuidado de sala+"
+        }
       }
     },
     "sensor": {

@@ -116,4 +116,4 @@ def test_non_legacy_board_uses_the_generic_energy_scale():
     reg = _reg(resources)
     bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
     state = flatten(bound, resources)
-    assert state["energy_kwh"] == round(84044 / 1000.0, 2)
+    assert state["energy_kwh"] == round(84044 / 1000.0, 3)

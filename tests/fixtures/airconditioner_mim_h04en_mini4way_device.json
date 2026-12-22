@@ -1,0 +1,357 @@
+{
+  "seeds_note": "The indoor unit (SAC_GLOBAL_MINI4WAY, AC071RNNDKG) behind a MIM-H04EN Wi-Fi kit, from issue #1201's redacted 0.42.0 diagnostics: the subdevice's canonical view, every rep verbatim except its owner-set name and /file/transfer/vs/0, which LocalThings probes for outside the batch.",
+  "device0": [
+    {
+      "rt": [
+        "x.com.samsung.devcol",
+        "oic.wk.col"
+      ],
+      "if": [
+        "oic.if.baseline",
+        "oic.if.ll",
+        "oic.if.b"
+      ]
+    },
+    {
+      "href": "/configuration/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.configuration"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.region": "",
+        "x.com.samsung.da.countryCode": "PL",
+        "x.com.samsung.da.airconOptionList": [
+          "ENERGY_2.0"
+        ]
+      }
+    },
+    {
+      "href": "/information/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.information"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.modelNum": "SAC_GLOBAL_MINI4WAY|241010|610234000018008F0400810000000000",
+        "x.com.samsung.da.description": "4WAY",
+        "x.com.samsung.da.serialNum": "**REDACTED**",
+        "x.com.samsung.da.versionId": "Samsung Electronics",
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.number": "DB91-02102A 2026-03-20",
+            "x.com.samsung.da.type": "Software",
+            "x.com.samsung.da.newVersionAvailable": "false",
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.description": "Version"
+          },
+          {
+            "x.com.samsung.da.number": "DB91-02100A 2020-07-10",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.newVersionAvailable": "false",
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.description": "Version"
+          },
+          {
+            "x.com.samsung.da.number": "DB91-02573A 2024-10-10",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.newVersionAvailable": "false",
+            "x.com.samsung.da.id": "2",
+            "x.com.samsung.da.description": "AC071RNNDKGEU"
+          },
+          {
+            "x.com.samsung.da.number": "DB91-02087A 2022-02-18",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.newVersionAvailable": "false",
+            "x.com.samsung.da.id": "3",
+            "x.com.samsung.da.description": "CAC INVERTER"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/subdevice/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.subdevice"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.registerState": "Registered",
+        "x.com.samsung.da.connectState": "Connected",
+        "x.com.samsung.da.deviceId": "**REDACTED**",
+        "x.com.samsung.da.masterUuid": "**REDACTED**",
+        "x.com.samsung.da.name": "**REDACTED**",
+        "x.com.samsung.da.description": "4WAY",
+        "x.com.samsung.da.aiVersion": "SAC_19K"
+      }
+    },
+    {
+      "href": "/power/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.operation"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.power": "Off",
+        "x.com.samsung.da.displaycondition": "Enable"
+      }
+    },
+    {
+      "href": "/temperatures/indoor/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.temperatures"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.current": 29.1,
+        "x.com.samsung.da.desired": 26.0,
+        "x.com.samsung.da.minimum": 16.0,
+        "x.com.samsung.da.maximum": 30.0,
+        "x.com.samsung.da.increment": 0.5,
+        "x.com.samsung.da.unit": "Celsius",
+        "x.com.samsung.da.type": "Air",
+        "x.com.samsung.da.displaycondition.text": "Enable",
+        "x.com.samsung.da.displaycondition.button": "Enable"
+      }
+    },
+    {
+      "href": "/airflow/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.wind"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.speedLevel": "0",
+        "x.com.samsung.da.direction": "Up_And_Low",
+        "x.com.samsung.da.supportedDirections": [
+          "Up_And_Low",
+          "Fix"
+        ],
+        "x.com.samsung.da.supportedSpeedLevels": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "x.com.samsung.da.displaycondition.speedLevel": "Disable",
+        "x.com.samsung.da.displaycondition.direction": "Disable"
+      }
+    },
+    {
+      "href": "/mode/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.mode"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.supportedModes": [
+          "Auto",
+          "Cool",
+          "Dry",
+          "Wind",
+          "Heat"
+        ],
+        "x.com.samsung.da.modes": [
+          "Heat"
+        ],
+        "x.com.samsung.da.supportedOptions": [
+          "Mds",
+          "MdsOption",
+          "WelcomeCooling",
+          "WelcomeHeating"
+        ],
+        "x.com.samsung.da.options": [
+          "Mds_Off",
+          "MdsOption_IndirectDisable",
+          "Defrost_Off",
+          "Control_Enable",
+          "DurationOn_0"
+        ]
+      }
+    },
+    {
+      "href": "/alarms/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.alarms"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.code": "DA_SAC_E_E000",
+            "x.com.samsung.da.state": "Created",
+            "x.com.samsung.da.triggeredTime": "2026-12-21 15:40:50"
+          },
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.state": "Created",
+            "x.com.samsung.da.code": "FilterAlarm_Off",
+            "x.com.samsung.da.triggeredTime": "2026-12-21 15:40:50"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/modeoption/windfree/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.modeoption.windfree"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.windfree": "Off",
+        "x.com.samsung.da.displaycondition": "Disable"
+      }
+    },
+    {
+      "href": "/modeoption/windlong/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.modeoption.windlong"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.windlong": "Off",
+        "x.com.samsung.da.displaycondition": "Disable"
+      }
+    },
+    {
+      "href": "/option/motiondetectwind/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.motionDetectWind"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.supportedModes": [
+          "Off",
+          "Direct",
+          "Indirect"
+        ],
+        "x.com.samsung.da.modes": "Off"
+      }
+    },
+    {
+      "href": "/option/autoclean/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.option.autoclean"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.settingStatus": "On",
+        "x.com.samsung.da.supportedSettingStatus": [
+          "On",
+          "Off"
+        ],
+        "x.com.samsung.da.displaycondition": "Enable"
+      }
+    },
+    {
+      "href": "/temperatures/outside/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.temperatures"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.current": 8.8,
+        "x.com.samsung.da.desired": 24.0,
+        "x.com.samsung.da.minimum": 18.0,
+        "x.com.samsung.da.maximum": 30.0,
+        "x.com.samsung.da.increment": 0.5,
+        "x.com.samsung.da.unit": "Celsius",
+        "x.com.samsung.da.type": "Air",
+        "x.com.samsung.da.displaycondition.text": "Hide",
+        "x.com.samsung.da.displaycondition.button": "Hide"
+      }
+    },
+    {
+      "href": "/da/softreset/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.softreset"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.softreset": "false"
+      }
+    },
+    {
+      "href": "/energy/consumption/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.energyconsumption"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.cumulativeConsumption": "0.0",
+        "x.com.samsung.da.instantaneousPower": "0.000000",
+        "x.com.samsung.da.instantaneousPowerUnit": "KW",
+        "x.com.samsung.da.cumulativePower": "0.0",
+        "x.com.samsung.da.cumulativeUnit": "Wh",
+        "x.com.samsung.da.capacity": "65535_6800",
+        "x.com.samsung.da.saveLocation": "/opt/usr/home/owner/apps_rw/com.samsung.sac-service/data/powerusage/append_1132001"
+      }
+    },
+    {
+      "href": "/filter/airdustfilter/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.filter.airdust"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.filterUsage": 47,
+        "x.com.samsung.da.filterUsageResolution": 1,
+        "x.com.samsung.da.filterStatus": "normal",
+        "x.com.samsung.da.filterResetType": [
+          "washable"
+        ],
+        "x.com.samsung.da.filterCapacity": "1000",
+        "x.com.samsung.da.filterCapacityUnit": "Hour",
+        "x.com.samsung.da.displaycondition": "Enable",
+        "x.com.samsung.da.filterResetable": "true"
+      }
+    },
+    {
+      "href": "/remotectrl/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.configuration"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.remoteControlEnabled": "true"
+      }
+    }
+  ]
+}

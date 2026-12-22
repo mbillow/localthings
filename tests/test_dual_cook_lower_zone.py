@@ -15,6 +15,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 
 from custom_components.localthings.coordinator import mode_spec_store
+from custom_components.localthings.devices import device_info_get
 from custom_components.localthings.diagnostics import async_get_config_entry_diagnostics
 from custom_components.localthings.registry.by_type import resolve
 from custom_components.localthings.registry.capabilities import cook, oven
@@ -257,7 +258,7 @@ async def test_the_lower_zone_gets_its_entities(bare_coordinator) -> None:  # no
     _load(bare_coordinator, _resources())
 
     assert bare_coordinator.subdevices == [LOWER]
-    assert "Lower oven" in bare_coordinator.device_info_for(LOWER)["name"]
+    assert "Lower oven" in device_info_get(bare_coordinator.device_info_for(LOWER), "name")
     for key in ("start_cooking", "divider"):
         bound = _bound(bare_coordinator, key, LOWER)
         view = bare_coordinator.discovery_canonical(LOWER)

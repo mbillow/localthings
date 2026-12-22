@@ -273,6 +273,9 @@
       "filter_reset": {
         "name": "Waterfilter resetten"
       },
+      "freeze_wash_start": {
+        "name": "Freeze Wash starten"
+      },
       "filter_time_reset": {
         "name": "Filterteller op nul zetten"
       },
@@ -663,6 +666,26 @@
           "01": "Voorspoelen"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Programma",
+        "state": {
+          "83": "Normaal",
+          "0e": "AI Wash",
+          "07": "Zelfreiniging",
+          "06": "Babyfles",
+          "0a": "Weken met stoom",
+          "0b": "Spoelen en drogen",
+          "03": "Alleen drogen",
+          "8e": "Kunststof",
+          "80": "Delicaat",
+          "04": "Express bovenkorf",
+          "14": "Snel",
+          "05": "Koud spoelen",
+          "a7": "Intensief",
+          "13": "Drinkgerei",
+          "0f": "Nacht"
+        }
+      },
       "dispense_type": {
         "name": "Type dispenser"
       },
@@ -857,6 +880,18 @@
           "cv_ttype_kimchi_warm": "Kimchi, zwak",
           "cv_ttype_kimchi_normal": "Kimchi",
           "cv_ttype_kimchi_cold": "Kimchi, sterk"
+        }
+      },
+      "rinse_aid_dose": {
+        "name": "Dosering glansspoelmiddel",
+        "state": {
+          "0": "Uit",
+          "1": "Zeer laag",
+          "2": "Laag",
+          "3": "Middel-laag",
+          "4": "Middel",
+          "5": "Hoog",
+          "6": "Zeer hoog"
         }
       },
       "heated_dry": {
@@ -1504,6 +1539,14 @@
           "aiindirect": "AI indirect"
         }
       },
+      "motion_detect_wind": {
+        "name": "Modus luchtstroomvermijding",
+        "state": {
+          "off": "Uit",
+          "direct": "Direct",
+          "indirect": "Indirect"
+        }
+      },
       "wash_zone": {
         "name": "Wasgebied",
         "state": {
@@ -1657,6 +1700,71 @@
       },
       "erv_fan_speed": {
         "name": "Ventilatorsnelheid"
+      },
+      "dryer_cycle_table_03_dv8000ck": {
+        "name": "Programma",
+        "state": {
+          "01": "Normaal",
+          "06": "Tijdprogramma",
+          "16": "Katoen",
+          "17": "Super Speed",
+          "18": "Synthetisch",
+          "19": "Fijne was",
+          "20": "Strijkdroog",
+          "21": "Hygiënisch drogen",
+          "22": "Stil drogen",
+          "23": "Snel drogen 35'",
+          "24": "Koude lucht",
+          "25": "Warme lucht",
+          "27": "Tijdprogramma",
+          "29": "AI drogen",
+          "1a": "Wol",
+          "1b": "Beddengoed",
+          "1c": "Overhemden",
+          "43": "Overhemden",
+          "1d": "Handdoeken",
+          "1e": "Outdoor",
+          "1f": "Gemengde was",
+          "2b": "Zelf trommel drogen",
+          "4c": "Opfrissen",
+          "51": "Eco katoen",
+          "53": "AI drogen+",
+          "4e": "Zelf drogen",
+          "26": "Luchtverfrissing",
+          "2a": "Hygiënische verzorging+",
+          "02": "AI drogen",
+          "03": "Super Speed",
+          "05": "Beddengoed",
+          "07": "Fijne was",
+          "09": "Overhemden",
+          "0b": "Paddingverzorging",
+          "0c": "Waterafstotende outdoorverzorging",
+          "0e": "Handdoeken",
+          "0f": "Wol",
+          "11": "Koude lucht",
+          "28": "Interne desinfectie met hete lucht",
+          "37": "Blouses",
+          "38": "Strijkdroog",
+          "39": "Ruimte ontvochtigen",
+          "3a": "Hygiënisch drogen",
+          "3b": "Beddengoed/Stof verwijderen",
+          "3c": "Sportkleding",
+          "3d": "Spijkergoed",
+          "2f": "Intensief",
+          "30": "Sportkleding",
+          "32": "Strijkvrij",
+          "33": "Stoomhygiëne+",
+          "34": "Opfrissen met stoom",
+          "35": "Kreukvrij",
+          "36": "Luchtdrogen",
+          "3e": "Kleine lading",
+          "2e": "Eco Normaal",
+          "42": "Opfrissen",
+          "44": "Snel drogen",
+          "47": "Huisdierverzorging drogen",
+          "0d": "Drogen op rek",
+          "48": "Ruimteverzorging+"
+        }
       }
     },
     "sensor": {
@@ -3026,6 +3134,14 @@
           "psk_key": "32 of 64 hexadecimale tekens."
         }
       },
+      "tv_service_offline": {
+        "title": "De SmartThings-dienst van de tv staat uit",
+        "description": "Als de tv uit of in stand-by staat, zet hem dan aan en kies eerst \"Opnieuw controleren zonder de tv te wijzigen\".\n\nDe verbinding met {host} werkt, maar de tv meldt dat zijn eigen SmartThings-dienst offline is en deelt niets met LocalThings.\n\nDie dienst is onderdeel van de software van de tv. Hij verbindt de tv met de SmartThings-app en beantwoordt ook LocalThings op je lokale netwerk. Zolang hij offline is, kan de tv beeld tonen en normaal werken en toch elk verzoek negeren.\n\nLocalThings kan de tv een opdracht sturen om de dienst in te schakelen. Bij de twee modellen waarbij we dit probleem hebben gezien, een Q60C-tv en een Smart Monitor M5, was het daarmee binnen 15 seconden opgelost.\n\nWeet voordat je kiest dat de tv dan ook weer verbinding maakt met de SmartThings-cloud van Samsung en dat LocalThings de dienst niet weer kan uitschakelen. Wil je dat liever niet, laat de tv dan zoals hij is en sluit dit venster.\n\nDit kan een paar minuten duren.",
+        "menu_options": {
+          "tv_service_enable": "Dienst inschakelen en doorgaan",
+          "tv_service_retry": "Opnieuw controleren zonder de tv te wijzigen"
+        }
+      },
       "reconfigure": {
         "title": "Apparaatadres wijzigen",
         "description": "Voer het huidige IP-adres van het apparaat in. De rest blijft ongewijzigd — de entiteiten, geschiedenis en automatiseringen blijven behouden.",
@@ -3084,6 +3200,8 @@
       "cloud_unreachable": "Kon de cloudgateway van Samsung niet bereiken om de UUID op te halen die nodig is om het certificaat van dit apparaat aan te maken. Controleer de internettoegang van Home Assistant en probeer het opnieuw.",
       "unexpected_response": "Verbinding met het apparaat is gelukt, maar het gaf geen bruikbare apparaatbeschrijving terug. Mogelijk is het geen apparaat dat deze integratie ondersteunt. Het Home Assistant-logboek bevat wat het stuurde.",
       "tv_in_standby": "De tv staat in stand-by. Zet hem aan en probeer het opnieuw.",
+      "tv_service_offline": "Er is verbinding met de tv, maar de eigen SmartThings-dienst van de tv is offline en zonder die dienst deelt de tv niets op het lokale netwerk. Controleer in de SmartThings-app of de tv verbonden is en probeer het opnieuw.",
+      "tv_service_not_enabled": "De SmartThings-dienst van de tv is niet gestart, dus de tv deelt nog steeds niets met LocalThings. Zet de tv uit en weer aan, controleer in de SmartThings-app of hij verbonden is en probeer het opnieuw. In het logboek van Home Assistant staat wat de tv antwoordde.",
       "cannot_connect": "Kan geen verbinding maken met het apparaat. Controleer of het IP-adres klopt en of het apparaat aanstaat en met je netwerk is verbonden.",
       "invalid_ca": "Het CA-certificaat of de privésleutel kon niet worden geladen. Controleer of de PEM-inhoud juist is en of de sleutel bij het certificaat hoort.",
       "unknown": "Onverwachte fout. Raadpleeg de Home Assistant-logboeken voor meer informatie.",
@@ -3236,6 +3354,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Schakel de afstandsbediening in en wacht tot de oven en kookplaat niet meer in gebruik zijn voordat je de eenheid wijzigt."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Schakel de airconditioner uit voordat je Freeze Wash start."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Wacht totdat de aan-uitstatus van de airconditioner is bijgewerkt en probeer het opnieuw."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "De aan-uitstatus van de airconditioner kan niet worden bevestigd. Controleer de verbinding en probeer het opnieuw."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Wacht tot Freeze Wash is beëindigd voordat je het opnieuw start."
     },
     "remote_control_disabled": {
       "message": "Afstandsbediening is uitgeschakeld op dit apparaat. Raadpleeg de handleiding van je apparaat om afstandsbediening in te schakelen voordat Home Assistant het kan bedienen."

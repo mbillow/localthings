@@ -273,6 +273,9 @@
       "filter_reset": {
         "name": "Réinitialiser le filtre à eau"
       },
+      "freeze_wash_start": {
+        "name": "Démarrer Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Réinitialiser la durée du filtre"
       },
@@ -663,6 +666,26 @@
           "01": "Prélavage"
         }
       },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Programme",
+        "state": {
+          "83": "Normale",
+          "0e": "Lavage IA",
+          "07": "Nettoyage automatique",
+          "06": "Biberon",
+          "0a": "Bain de vapeur",
+          "0b": "Rinçage et séchage",
+          "03": "Séchage uniquement",
+          "8e": "Plastique",
+          "80": "Délicat",
+          "04": "Nettoyage express en panier supérieur",
+          "14": "Rapide",
+          "05": "Rinçage à froid",
+          "a7": "Intense",
+          "13": "Contenants à boisson",
+          "0f": "Nuit"
+        }
+      },
       "dispense_type": {
         "name": "Type de distribution"
       },
@@ -857,6 +880,18 @@
           "cv_ttype_kimchi_warm": "Kimchi, faible",
           "cv_ttype_kimchi_normal": "Kimchi",
           "cv_ttype_kimchi_cold": "Kimchi, fort"
+        }
+      },
+      "rinse_aid_dose": {
+        "name": "Dose par rinçage",
+        "state": {
+          "0": "Arrêt",
+          "1": "Très faible",
+          "2": "Faible",
+          "3": "Moyen/faible",
+          "4": "Moyen",
+          "5": "Élevée",
+          "6": "Très élevée"
         }
       },
       "heated_dry": {
@@ -1504,6 +1539,14 @@
           "aiindirect": "IA indirect"
         }
       },
+      "motion_detect_wind": {
+        "name": "Mode du flux d'air selon les mouvements",
+        "state": {
+          "off": "Désactivé",
+          "direct": "Direct",
+          "indirect": "Indirect"
+        }
+      },
       "wash_zone": {
         "name": "Zone de lavage",
         "state": {
@@ -1657,6 +1700,71 @@
       },
       "erv_fan_speed": {
         "name": "Vitesse du ventilateur"
+      },
+      "dryer_cycle_table_03_dv8000ck": {
+        "name": "Programme",
+        "state": {
+          "01": "Normal",
+          "06": "Séchage minuté",
+          "16": "Coton",
+          "17": "Super rapide",
+          "18": "Synthétiques",
+          "19": "Délicat",
+          "20": "Prêt à repasser",
+          "21": "Soin hygiène",
+          "22": "Séchage silencieux",
+          "23": "Séchage rapide 35'",
+          "24": "Air froid",
+          "25": "Air chaud",
+          "26": "Lavage à l'air",
+          "27": "Séchage minuté",
+          "29": "Séchage IA",
+          "2a": "Soin hygiène+",
+          "1a": "Laine",
+          "1b": "Draps",
+          "1c": "Chemises",
+          "43": "Chemises",
+          "1d": "Serviettes",
+          "1e": "Vêtements d'extérieur",
+          "1f": "Charge mixte",
+          "2b": "Séchage du tambour",
+          "4c": "Rafraîchissement à l'air",
+          "51": "Coton Éco",
+          "53": "Séchage IA+",
+          "4e": "Autoséchage",
+          "02": "Séchage IA",
+          "03": "Super rapide",
+          "05": "Draps",
+          "07": "Délicat",
+          "09": "Chemises",
+          "0b": "Soin doudounes",
+          "0c": "Vêtements d'extérieur imperméables",
+          "0e": "Serviettes",
+          "0f": "Laine",
+          "11": "Air froid",
+          "28": "Désinfection intérieure à l'air chaud",
+          "37": "Chemisiers",
+          "38": "Prêt à repasser",
+          "39": "Déshumidification de la pièce",
+          "3a": "Soin hygiène",
+          "3b": "Draps/Dépoussiérage",
+          "3c": "Vêtements de sport",
+          "3d": "Jean",
+          "2f": "Intensif",
+          "30": "Vêtements de sport",
+          "32": "Repassage facile",
+          "33": "Désinfection vapeur+",
+          "34": "Rafraîchissement vapeur",
+          "35": "Anti-froissage",
+          "36": "Aération",
+          "3e": "Petite charge",
+          "2e": "Éco normal",
+          "42": "Rafraîchissement",
+          "44": "Séchage rapide",
+          "47": "Séchage spécial animaux",
+          "0d": "Grille de séchage",
+          "48": "Entretien de la pièce+"
+        }
       }
     },
     "sensor": {
@@ -3026,6 +3134,14 @@
           "psk_key": "32 ou 64 caractères hexadécimaux."
         }
       },
+      "tv_service_offline": {
+        "title": "Le service SmartThings du téléviseur est désactivé",
+        "description": "Si le téléviseur est éteint ou en veille, allumez-le et choisissez d'abord « Vérifier à nouveau sans modifier le téléviseur ».\n\nLa connexion à {host} fonctionne, mais le téléviseur signale que son propre service SmartThings est hors ligne et ne partage rien avec LocalThings.\n\nCe service fait partie du logiciel du téléviseur. Il relie le téléviseur à l'application SmartThings et répond aussi à LocalThings sur votre réseau local. Tant qu'il est hors ligne, le téléviseur peut afficher une image et fonctionner normalement tout en ignorant chaque requête.\n\nLocalThings peut envoyer au téléviseur une commande qui active ce service. Sur les deux modèles où nous avons vu ce problème, un téléviseur Q60C et un Smart Monitor M5, cela l'a résolu en 15 secondes.\n\nAvant de choisir, sachez que le téléviseur se reconnectera aussi au cloud SmartThings de Samsung et que LocalThings ne peut pas désactiver le service ensuite. Si vous ne le souhaitez pas, laissez le téléviseur tel quel et fermez cette fenêtre.\n\nL'opération peut prendre quelques minutes.",
+        "menu_options": {
+          "tv_service_enable": "Activer le service et continuer",
+          "tv_service_retry": "Vérifier à nouveau sans modifier le téléviseur"
+        }
+      },
       "reconfigure": {
         "title": "Modifier l'adresse de l'appareil",
         "description": "Saisissez l'adresse IP actuelle de l'appareil. Tout le reste de cet appareil reste inchangé — ses entités, son historique et ses automatisations sont conservés.",
@@ -3084,6 +3200,8 @@
       "cloud_unreachable": "Impossible de joindre la passerelle cloud de Samsung pour récupérer l'UUID nécessaire à la création du certificat de cet appareil. Vérifiez l'accès à Internet de Home Assistant et réessayez.",
       "unexpected_response": "La connexion à l'appareil a réussi, mais il n'a pas renvoyé de description d'appareil exploitable. Il ne s'agit peut-être pas d'un appareil pris en charge par cette intégration. Le journal de Home Assistant indique ce qu'il a envoyé.",
       "tv_in_standby": "Le téléviseur est en veille. Allumez-le, puis réessayez.",
+      "tv_service_offline": "La connexion au téléviseur a réussi, mais son propre service SmartThings est hors ligne et, sans lui, le téléviseur ne partage rien sur le réseau local. Vérifiez dans l'application SmartThings que le téléviseur est connecté, puis réessayez.",
+      "tv_service_not_enabled": "Le service SmartThings du téléviseur n'a pas démarré ; le téléviseur ne partage donc toujours rien avec LocalThings. Éteignez puis rallumez le téléviseur, vérifiez dans l'application SmartThings qu'il est connecté, puis réessayez. Le journal de Home Assistant contient la réponse du téléviseur.",
       "cannot_connect": "Impossible de se connecter à l'appareil. Vérifiez que l'adresse IP est correcte et que l'appareil est allumé et connecté à votre réseau.",
       "invalid_ca": "Le certificat CA ou la clé privée n'a pas pu être chargé. Vérifiez que le contenu PEM est correct et que la clé correspond au certificat.",
       "unknown": "Erreur inattendue. Consultez les journaux de Home Assistant pour plus de détails.",
@@ -3236,6 +3354,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Activez la commande à distance et attendez que le four et la table de cuisson soient au repos avant de changer l’unité."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Éteignez le climatiseur avant de démarrer Freeze Wash."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Attendez que l'état de marche du climatiseur soit actualisé, puis réessayez."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Impossible de confirmer l'état de marche du climatiseur. Vérifiez sa connexion, puis réessayez."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Attendez la fin de Freeze Wash avant de le redémarrer."
     },
     "remote_control_disabled": {
       "message": "Le contrôle à distance est désactivé sur cet appareil. Consultez le manuel de votre appareil pour savoir comment activer le contrôle à distance afin que Home Assistant puisse le piloter."

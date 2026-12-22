@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from typing import TYPE_CHECKING
 
 from homeassistant.components.climate import (
     PRESET_NONE,
@@ -586,8 +587,12 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         authoritative channel, signalled by /temperature/current/0 being
         present. Those boards honor reads/writes on /temperature/desired/0
         and ignore the vendor /temperatures/vs/0; boards without the pair
-        are the reverse. Confirmed on live units of both kinds."""
-        return bool(self._rep(TEMP_CURRENT_HREF))
+        are the reverse. Confirmed on live units of both kinds.
+
+        A lone current reading isn't the pair: a TP1X_DA-AC-RAC-01011 answers
+        a /temperature/desired/0 write with 4.04 (#1187). A desired href that
+        is only advertised, never answered, doesn't count either."""
+        return bool(self._rep(TEMP_CURRENT_HREF)) and bool(self._rep(TEMP_DESIRED_HREF))
 
     def _temps_vs(self) -> dict:
         """Vendor temperature item: /temperatures/vs/0's items[0], or a
@@ -635,7 +640,7 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         return vs if vs is not None else ocf
 
     # Older cores need aliases; newer cores must not see deprecated members.
-    if not hasattr(ClimateEntity, "native_temperature_unit"):
+    if not TYPE_CHECKING and not hasattr(ClimateEntity, "native_temperature_unit"):
         temperature_unit = native_temperature_unit
         current_temperature = native_current_temperature
         target_temperature = native_target_temperature

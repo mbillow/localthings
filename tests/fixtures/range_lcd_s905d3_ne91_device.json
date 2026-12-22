@@ -1,0 +1,1902 @@
+{
+  "capture_note": "NSI6DG9900SR induction range (LCD_S905D3_RANGE_NE91_US_24K, reports DeviceType_NE9100D-/AA0); Home Assistant diagnostics download from LocalThings 0.42.0, 2026-12-21. All 32 resources from data.resources with values unchanged: 30 in device0 and the two file reads under probes. device0 is a synthetic wrapper, not a real Collection response. identity is the download's data.identity block, with the OCF device ID redacted.",
+  "device_types": [
+    "oic.wk.d",
+    "oic.d.range"
+  ],
+  "identity": {
+    "ocf_device_id": "**REDACTED**",
+    "manufacturer": "Samsung Electronics",
+    "model": "LCD_S905D3_RANGE_NE91_US_24K|40472141|5001011e041823912a00000000000000",
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.range"
+    ],
+    "resources": {
+      "/oic/p": {
+        "rt": [
+          "oic.wk.p"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.r"
+        ],
+        "st": "2026-12-18T20:55:03Z",
+        "mnsl": "",
+        "mnfv": "20250304.160931",
+        "mnhw": "",
+        "mnos": "Tizen",
+        "mnpv": "1.0",
+        "mndt": "",
+        "mnmo": "LCD_S905D3_RANGE_NE91_US_24K|40472141|5001011e041823912a00000000000000",
+        "mnml": "",
+        "mnmn": "Samsung Electronics",
+        "pi": "**REDACTED**",
+        "vid": "DA-KS-RANGE-01021"
+      },
+      "/oic/d": {
+        "rt": [
+          "oic.wk.d",
+          "oic.d.range"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.r"
+        ],
+        "di": "**REDACTED**",
+        "dmv": "res.1.1.0,sh.1.1.0",
+        "icv": "core.1.1.0",
+        "n": "**REDACTED**"
+      },
+      "/oic/res": [
+        {
+          "di": "**REDACTED**",
+          "links": [
+            {
+              "href": "/oic/sec/doxm",
+              "rt": [
+                "oic.r.doxm"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/oic/sec/pstat",
+              "rt": [
+                "oic.r.pstat"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/oic/d",
+              "rt": [
+                "oic.wk.d",
+                "oic.d.range"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/oic/p",
+              "rt": [
+                "oic.wk.p"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/EasySetupResURI",
+              "rt": [
+                "oic.r.easysetup",
+                "oic.wk.col"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.ll",
+                "oic.if.b"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/WiFiConfResURI",
+              "rt": [
+                "oic.r.wificonf"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/CoapCloudConfResURI",
+              "rt": [
+                "oic.r.coapcloudconf"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/DevConfResURI",
+              "rt": [
+                "oic.r.devconf"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/accesspointlist",
+              "rt": [
+                "x.com.samsung.accesspointlist"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/provisioninginfo",
+              "rt": [
+                "x.com.samsung.provisioninginfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/sec/languagelist",
+              "rt": [
+                "x.com.samsung.languagelist"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/autoreconnect/ap",
+              "rt": [
+                "x.com.samsung.autoreconnect.ap"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/selfhealing/session",
+              "rt": [
+                "x.com.samsung.selfhealing.session"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/capability/bixby/main/0",
+              "rt": [
+                "x.com.st.bixby"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/capability/bixbyCommand/main/0",
+              "rt": [
+                "x.com.st.bixbycommand"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/connectionconfig/vs/0",
+              "rt": [
+                "x.com.samsung.da.connectionconfig"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/otninformation/vs/0",
+              "rt": [
+                "x.com.samsung.da.otninformation"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/settings/sound/output/vs/0",
+              "rt": [
+                "x.com.samsung.da.settings.sound.output"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/settings/sound/mode/vs/0",
+              "rt": [
+                "x.com.samsung.da.settings.sound.mode"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/settings/sound/volume/vs/0",
+              "rt": [
+                "x.com.samsung.da.settings.sound.volume"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/settings/sound/tone/vs/0",
+              "rt": [
+                "x.com.samsung.da.settings.sound.tone"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/settings/sound/voice/vs/0",
+              "rt": [
+                "x.com.samsung.da.settings.sound.voice"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/timezone/vs/0",
+              "rt": [
+                "timezone"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/wirelessinfo/vs/0",
+              "rt": [
+                "x.com.samsung.da.wireless.info"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/logtrigger/vs/0",
+              "rt": [
+                "logtrigger"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/rm/state/vs/0",
+              "rt": [
+                "x.com.samsung.da.rm.state"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/rm/micomdata/vs/0",
+              "rt": [
+                "x.com.samsung.da.rm.micomdata"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/hass/state/vs/0",
+              "rt": [
+                "x.com.samsung.da.hass.state"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/hass/command/vs/0",
+              "rt": [
+                "x.com.samsung.da.hass.command"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/da/softreset/vs/0",
+              "rt": [
+                "x.com.samsung.da.softreset"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/rm/wifi/vs/0",
+              "rt": [
+                "x.com.samsung.da.rm.wifi"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/rm/eventupdate/vs/0",
+              "rt": [
+                "eventupdate"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/file/information/vs/0",
+              "rt": [
+                "x.com.samsung.file.information"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/file/list/vs/0",
+              "rt": [
+                "x.com.samsung.file.list"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/file/transfer/vs/0",
+              "rt": [
+                "x.com.samsung.file.transfer"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/devicelog/connectioninfo",
+              "rt": [
+                "x.com.samsung.devicelog"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/devicelog/file",
+              "rt": [
+                "x.com.samsung.devicelog.file"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/calmconnection/command",
+              "rt": [
+                "x.com.samsung.calmconnection.command"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/setting/vs/0",
+              "rt": [
+                "x.com.samsung.da.setting"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/configuration/vs/0",
+              "rt": [
+                "x.com.samsung.da.configuration"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/udo/contents/provider/vs/0",
+              "rt": [
+                "x.com.samsung.udo.contents.provider"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/devices",
+              "rt": [
+                "x.com.samsung.devcol",
+                "oic.wk.col"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.ll",
+                "oic.if.lb",
+                "oic.if.b"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/power/vs/0",
+              "rt": [
+                "x.com.samsung.da.operation"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/temperatures/vs/0",
+              "rt": [
+                "x.com.samsung.da.temperatures"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/mode/vs/0",
+              "rt": [
+                "x.com.samsung.da.mode"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/diagnosis/vs/0",
+              "rt": [
+                "x.com.samsung.da.diagnosis"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/alarms/vs/0",
+              "rt": [
+                "x.com.samsung.da.alarms"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/doors/vs/0",
+              "rt": [
+                "x.com.samsung.da.doors"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/oven/vs/0",
+              "rt": [
+                "x.com.samsung.da.oven"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/remotectrl/vs/0",
+              "rt": [
+                "x.com.samsung.da.configuration"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/operational/state/vs/0",
+              "rt": [
+                "x.com.samsung.da.operation"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/information/vs/0",
+              "rt": [
+                "x.com.samsung.da.information"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/kidslock/vs/0",
+              "rt": [
+                "x.com.samsung.da.operation"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/connected/vs/0",
+              "rt": [
+                "x.com.samsung.da.connected"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/camera/streaming/vs/0",
+              "rt": [
+                "streaming"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/oven/spec/vs/0",
+              "rt": [
+                "ovenSpec"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/cooktop/spec/vs/0",
+              "rt": [
+                "cooktopSpec"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/cooktop/status/vs/0",
+              "rt": [
+                "cooktopStatus"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/cooktop/control/vs/0",
+              "rt": [
+                "cooktopControl"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/cooktop/recipe/status/vs/0",
+              "rt": [
+                "cooktopRecipeStatus"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/cooktop/recipe/control/vs/0",
+              "rt": [
+                "cooktopRecipeControl"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/device/0",
+              "rt": [
+                "x.com.samsung.devcol",
+                "oic.wk.col"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.ll",
+                "oic.if.lb",
+                "oic.if.b"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/webrtc/vs/0",
+              "rt": [
+                "x.com.samsung.da.webrtc"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/bixby/voiceid/registinformation/vs/0",
+              "rt": [
+                "x.com.samsung.da.bixby.voiceid.registinformation"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/bixbyuservalidate/vs/0",
+              "rt": [
+                "x.com.samsung.da.bixbyuservalidate"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 34920,
+                "x.org.iotivity.tls": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "device0": [
+    {
+      "href": "/alarms/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.alarms"
+        ],
+        "if": [
+          "oic.if.a"
+        ]
+      }
+    },
+    {
+      "href": "/bixbyuservalidate/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.bixbyuservalidate"
+        ],
+        "if": [
+          "oic.if.a"
+        ]
+      }
+    },
+    {
+      "href": "/camera/streaming/vs/0",
+      "rep": {
+        "rt": [
+          "streaming"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "isStreamingAvailable": true,
+        "onBoardingAVP": "Cancel",
+        "isOnBoardingAVP": "Registered"
+      }
+    },
+    {
+      "href": "/connected/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.connected"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.connected": "On"
+      }
+    },
+    {
+      "href": "/connectionconfig/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.connectionconfig"
+        ],
+        "if": [
+          "oic.if.s"
+        ],
+        "autoReconnectionMinVersion": "1.0",
+        "autoReconnection": "true",
+        "autoReconnectionProtocolType": [
+          "helper_hotspot",
+          "ble_ocf"
+        ],
+        "supportedWiFiAuthType": [
+          "OPEN",
+          "WEP",
+          "WPA-PSK",
+          "WPA2-PSK",
+          "SAE"
+        ],
+        "supportedWiFiCryptoType": [
+          "WEP-64",
+          "WEP-128",
+          "TKIP",
+          "AES"
+        ],
+        "supportedWiFiFreq": [
+          "2.4G",
+          "5G"
+        ],
+        "calmConnectionCare": {
+          "version": "1.0",
+          "role": [
+            "things"
+          ]
+        }
+      }
+    },
+    {
+      "href": "/cooktop/control/vs/0",
+      "rep": {
+        "rt": [
+          "cooktopControl"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "childLock": "off"
+      }
+    },
+    {
+      "href": "/cooktop/recipe/status/vs/0",
+      "rep": {
+        "rt": [
+          "cooktopRecipeStatus"
+        ],
+        "if": [
+          "oic.if.s"
+        ],
+        "operationBurnerNumber": -1426651616,
+        "stageInfo": {
+          "numberOfStages": 0
+        },
+        "textData": {
+          "menu": ""
+        }
+      }
+    },
+    {
+      "href": "/cooktop/spec/vs/0",
+      "rep": {
+        "rt": [
+          "cooktopSpec"
+        ],
+        "if": [
+          "oic.if.r"
+        ],
+        "supportedFeatureList": [
+          ""
+        ],
+        "numberOfBurners": 4,
+        "supportedBurnerList": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "supportedPowerLevelList": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "boost",
+          "0",
+          "simmer"
+        ],
+        "supportedRecipeProtocolVersion": 0
+      }
+    },
+    {
+      "href": "/cooktop/status/vs/0",
+      "rep": {
+        "rt": [
+          "cooktopStatus"
+        ],
+        "if": [
+          "oic.if.s"
+        ],
+        "power": "off",
+        "childLock": "off",
+        "operationState": "ready",
+        "additionalStateList": [
+          ""
+        ],
+        "multiStageInfo": {
+          "numberOfStages": 0
+        },
+        "burnerList": [
+          {
+            "burnerNumber": 0,
+            "operationState": "ready",
+            "mode": "normal",
+            "powerLevel": "0",
+            "hotSurfaceState": "normal",
+            "panDetection": true,
+            "timer": {
+              "operationState": "ready",
+              "cookingTime": 0,
+              "remainingTime": 0
+            }
+          },
+          {
+            "burnerNumber": 1,
+            "operationState": "ready",
+            "mode": "normal",
+            "powerLevel": "0",
+            "hotSurfaceState": "normal",
+            "panDetection": true,
+            "timer": {
+              "operationState": "ready",
+              "cookingTime": 0,
+              "remainingTime": 0
+            }
+          },
+          {
+            "burnerNumber": 2,
+            "operationState": "ready",
+            "mode": "normal",
+            "powerLevel": "0",
+            "hotSurfaceState": "normal",
+            "panDetection": true,
+            "timer": {
+              "operationState": "ready",
+              "cookingTime": 0,
+              "remainingTime": 0
+            }
+          },
+          {
+            "burnerNumber": 3,
+            "operationState": "ready",
+            "mode": "normal",
+            "powerLevel": "0",
+            "hotSurfaceState": "normal",
+            "panDetection": true,
+            "timer": {
+              "operationState": "ready",
+              "cookingTime": 0,
+              "remainingTime": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "href": "/diagnosis/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.diagnosis"
+        ],
+        "if": [
+          "oic.if.a"
+        ]
+      }
+    },
+    {
+      "href": "/doors/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.doors"
+        ],
+        "if": [
+          "oic.if.s"
+        ],
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.openState": "Close",
+            "x.com.samsung.da.lock": "Unlock"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/information/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.information"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.modelNum": "LCD_S905D3_RANGE_NE91_US_24K|40472141|5001011e041823912a00000000000000",
+        "x.com.samsung.da.otnDUID": "**REDACTED**",
+        "x.com.samsung.da.description": "",
+        "x.com.samsung.da.serialNum": "**REDACTED**",
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.description": "Version",
+            "x.com.samsung.da.type": "Software",
+            "x.com.samsung.da.number": "20250304.160931",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          },
+          {
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.description": "Version",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.number": "24011500,23121600",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          },
+          {
+            "x.com.samsung.da.id": "2",
+            "x.com.samsung.da.description": "Version",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.number": "25031700,FFFFFFFF",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          },
+          {
+            "x.com.samsung.da.id": "3",
+            "x.com.samsung.da.description": "Version",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.number": "24080800,FFFFFFFF",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          },
+          {
+            "x.com.samsung.da.id": "4",
+            "x.com.samsung.da.description": "Version",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.number": "25022600,FFFFFFFF",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          }
+        ],
+        "x.com.samsung.da.diagProtocolType": "BLE_OCF",
+        "x.com.samsung.da.diagLogType": [
+          "errCode",
+          "dump"
+        ],
+        "x.com.samsung.da.diagDumpType": "file",
+        "x.com.samsung.da.diagEndPoint": "PIPER",
+        "x.com.samsung.da.diagMnid": "0AJT",
+        "x.com.samsung.da.diagSetupid": "KRL",
+        "x.com.samsung.da.diagMinVersion": "3.0",
+        "x.com.samsung.da.diagTsId": "DA10"
+      }
+    },
+    {
+      "href": "/kidslock/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.operation"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.kidsLock": "Ready"
+      }
+    },
+    {
+      "href": "/logtrigger/vs/0",
+      "rep": {
+        "rt": [
+          "logtrigger"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "logRequestState": "idle",
+        "logState": "idle"
+      }
+    },
+    {
+      "href": "/mode/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.mode"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.supportedModes": [
+          "Bake",
+          "Broil",
+          "ConvectionBake",
+          "ConvectionRoast",
+          "ConvectionVegetable",
+          "AirFryer",
+          "AirSousvide",
+          "KeepWarm",
+          "BreadProof",
+          "Dehydrate",
+          "Turkey",
+          "SpareRib",
+          "PizzaNaan",
+          "Seafood",
+          "Brownie",
+          "SelfClean",
+          "SteamClean",
+          "HOMECARE_WIZARD_V2"
+        ],
+        "x.com.samsung.da.modes": [
+          "NoOperation"
+        ],
+        "x.com.samsung.da.defaultMode": "Bake",
+        "x.com.samsung.da.modeSpec": "[{\"mode\":\"Bake\",\"version\":\"0101\",\"default\":\"Default\",\"control\":\"Start&Setting\",\"cavity\":\"Single\",\"tempMinC\":\"80\",\"tempMaxC\":\"285\",\"tempDefaultC\":\"175\",\"tempListLengthC\":\"0\",\"tempMinF\":\"175\",\"tempMaxF\":\"550\",\"tempDefaultF\":\"350\",\"tempListLengthF\":\"0\",\"timeMin\":\"00:01:00\",\"timeMax\":\"09:59:00\",\"timeDefault\":\"01:00:00\",\"probeMinC\":\"40\",\"probeMaxC\":\"90\",\"probeDefaultC\":\"65\",\"probeMinF\":\"100\",\"probeMaxF\":\"200\",\"probeDefaultF\":\"150\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"5\",\"tempIntervalF\":\"5\",\"probeIntervalC\":\"1\",\"probeIntervalF\":\"1\"},{\"mode\":\"Broil\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"Setting\",\"cavity\":\"Single\",\"tempMinC\":\"61442\",\"tempMaxC\":\"61441\",\"tempDefaultC\":\"61441\",\"tempListLengthC\":\"2\",\"tempListDataC\":[\"61441\",\"61442\"],\"tempMinF\":\"61442\",\"tempMaxF\":\"61441\",\"tempDefaultF\":\"61441\",\"tempListLengthF\":\"2\",\"tempListDataF\":[\"61441\",\"61442\"],\"timeMin\":\"NotSupported\",\"timeMax\":\"NotSupported\",\"timeDefault\":\"NotSupported\",\"probeMinC\":\"NotSupported\",\"probeMaxC\":\"NotSupported\",\"probeDefaultC\":\"NotSupported\",\"probeMinF\":\"NotSupported\",\"probeMaxF\":\"NotSupported\",\"probeDefaultF\":\"NotSupported\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"NotSupported\",\"tempIntervalF\":\"NotSupported\",\"probeIntervalC\":\"NotSupported\",\"probeIntervalF\":\"NotSupported\"},{\"mode\":\"ConvectionBake\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"Start&Setting\",\"cavity\":\"Single\",\"tempMinC\":\"80\",\"tempMaxC\":\"285\",\"tempDefaultC\":\"160\",\"tempListLengthC\":\"0\",\"tempMinF\":\"175\",\"tempMaxF\":\"550\",\"tempDefaultF\":\"325\",\"tempListLengthF\":\"0\",\"timeMin\":\"00:01:00\",\"timeMax\":\"09:59:00\",\"timeDefault\":\"01:00:00\",\"probeMinC\":\"40\",\"probeMaxC\":\"90\",\"probeDefaultC\":\"65\",\"probeMinF\":\"100\",\"probeMaxF\":\"200\",\"probeDefaultF\":\"150\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"5\",\"tempIntervalF\":\"5\",\"probeIntervalC\":\"1\",\"probeIntervalF\":\"1\"},{\"mode\":\"ConvectionRoast\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"Start&Setting\",\"cavity\":\"Single\",\"tempMinC\":\"80\",\"tempMaxC\":\"285\",\"tempDefaultC\":\"160\",\"tempListLengthC\":\"0\",\"tempMinF\":\"175\",\"tempMaxF\":\"550\",\"tempDefaultF\":\"325\",\"tempListLengthF\":\"0\",\"timeMin\":\"00:01:00\",\"timeMax\":\"09:59:00\",\"timeDefault\":\"01:00:00\",\"probeMinC\":\"40\",\"probeMaxC\":\"90\",\"probeDefaultC\":\"65\",\"probeMinF\":\"100\",\"probeMaxF\":\"200\",\"probeDefaultF\":\"150\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"5\",\"tempIntervalF\":\"5\",\"probeIntervalC\":\"1\",\"probeIntervalF\":\"1\"},{\"mode\":\"ConvectionVegetable\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"Start&Setting\",\"cavity\":\"Single\",\"tempMinC\":\"175\",\"tempMaxC\":\"230\",\"tempDefaultC\":\"205\",\"tempListLengthC\":\"0\",\"tempMinF\":\"350\",\"tempMaxF\":\"450\",\"tempDefaultF\":\"400\",\"tempListLengthF\":\"0\",\"timeMin\":\"00:01:00\",\"timeMax\":\"09:59:00\",\"timeDefault\":\"01:00:00\",\"probeMinC\":\"NotSupported\",\"probeMaxC\":\"NotSupported\",\"probeDefaultC\":\"NotSupported\",\"probeMinF\":\"NotSupported\",\"probeMaxF\":\"NotSupported\",\"probeDefaultF\":\"NotSupported\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"5\",\"tempIntervalF\":\"5\",\"probeIntervalC\":\"NotSupported\",\"probeIntervalF\":\"NotSupported\"},{\"mode\":\"AirFryer\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"Start&Setting\",\"cavity\":\"Single\",\"tempMinC\":\"175\",\"tempMaxC\":\"260\",\"tempDefaultC\":\"220\",\"tempListLengthC\":\"0\",\"tempMinF\":\"350\",\"tempMaxF\":\"500\",\"tempDefaultF\":\"425\",\"tempListLengthF\":\"0\",\"timeMin\":\"00:01:00\",\"timeMax\":\"09:59:00\",\"timeDefault\":\"01:00:00\",\"probeMinC\":\"NotSupported\",\"probeMaxC\":\"NotSupported\",\"probeDefaultC\":\"NotSupported\",\"probeMinF\":\"NotSupported\",\"probeMaxF\":\"NotSupported\",\"probeDefaultF\":\"NotSupported\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"5\",\"tempIntervalF\":\"5\",\"probeIntervalC\":\"NotSupported\",\"probeIntervalF\":\"NotSupported\"},{\"mode\":\"AirSousvide\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"Start&Setting\",\"cavity\":\"Single\",\"tempMinC\":\"40\",\"tempMaxC\":\"95\",\"tempDefaultC\":\"65\",\"tempListLengthC\":\"0\",\"tempMinF\":\"100\",\"tempMaxF\":\"205\",\"tempDefaultF\":\"150\",\"tempListLengthF\":\"0\",\"timeMin\":\"00:01:00\",\"timeMax\":\"99:59:00\",\"timeDefault\":\"01:00:00\",\"probeMinC\":\"NotSupported\",\"probeMaxC\":\"NotSupported\",\"probeDefaultC\":\"NotSupported\",\"probeMinF\":\"NotSupported\",\"probeMaxF\":\"NotSupported\",\"probeDefaultF\":\"NotSupported\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"1\",\"tempIntervalF\":\"1\",\"probeIntervalC\":\"NotSupported\",\"probeIntervalF\":\"NotSupported\"},{\"mode\":\"KeepWarm\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"Setting\",\"cavity\":\"Single\",\"tempMinC\":\"80\",\"tempMaxC\":\"80\",\"tempDefaultC\":\"80\",\"tempListLengthC\":\"1\",\"tempListDataC\":[\"80\"],\"tempMinF\":\"175\",\"tempMaxF\":\"175\",\"tempDefaultF\":\"175\",\"tempListLengthF\":\"1\",\"tempListDataF\":[\"175\"],\"timeMin\":\"NotSupported\",\"timeMax\":\"NotSupported\",\"timeDefault\":\"NotSupported\",\"probeMinC\":\"NotSupported\",\"probeMaxC\":\"NotSupported\",\"probeDefaultC\":\"NotSupported\",\"probeMinF\":\"NotSupported\",\"probeMaxF\":\"NotSupported\",\"probeDefaultF\":\"NotSupported\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"NotSupported\",\"tempIntervalF\":\"NotSupported\",\"probeIntervalC\":\"NotSupported\",\"probeIntervalF\":\"NotSupported\"},{\"mode\":\"BreadProof\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"Setting\",\"cavity\":\"Single\",\"tempMinC\":\"35\",\"tempMaxC\":\"35\",\"tempDefaultC\":\"35\",\"tempListLengthC\":\"1\",\"tempListDataC\":[\"35\"],\"tempMinF\":\"95\",\"tempMaxF\":\"95\",\"tempDefaultF\":\"95\",\"tempListLengthF\":\"1\",\"tempListDataF\":[\"95\"],\"timeMin\":\"NotSupported\",\"timeMax\":\"NotSupported\",\"timeDefault\":\"NotSupported\",\"probeMinC\":\"NotSupported\",\"probeMaxC\":\"NotSupported\",\"probeDefaultC\":\"NotSupported\",\"probeMinF\":\"NotSupported\",\"probeMaxF\":\"NotSupported\",\"probeDefaultF\":\"NotSupported\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"NotSupported\",\"tempIntervalF\":\"NotSupported\",\"probeIntervalC\":\"NotSupported\",\"probeIntervalF\":\"NotSupported\"},{\"mode\":\"Dehydrate\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"Start&Setting\",\"cavity\":\"Single\",\"tempMinC\":\"40\",\"tempMaxC\":\"105\",\"tempDefaultC\":\"65\",\"tempListLengthC\":\"0\",\"tempMinF\":\"100\",\"tempMaxF\":\"225\",\"tempDefaultF\":\"150\",\"tempListLengthF\":\"0\",\"timeMin\":\"00:01:00\",\"timeMax\":\"09:59:00\",\"timeDefault\":\"01:00:00\",\"probeMinC\":\"NotSupported\",\"probeMaxC\":\"NotSupported\",\"probeDefaultC\":\"NotSupported\",\"probeMinF\":\"NotSupported\",\"probeMaxF\":\"NotSupported\",\"probeDefaultF\":\"NotSupported\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"5\",\"tempIntervalF\":\"5\",\"probeIntervalC\":\"NotSupported\",\"probeIntervalF\":\"NotSupported\"},{\"mode\":\"Turkey\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"Start&Setting\",\"cavity\":\"Single\",\"tempMinC\":\"150\",\"tempMaxC\":\"260\",\"tempDefaultC\":\"175\",\"tempListLengthC\":\"0\",\"tempMinF\":\"300\",\"tempMaxF\":\"500\",\"tempDefaultF\":\"350\",\"tempListLengthF\":\"0\",\"timeMin\":\"00:01:00\",\"timeMax\":\"09:59:00\",\"timeDefault\":\"01:00:00\",\"probeMinC\":\"40\",\"probeMaxC\":\"90\",\"probeDefaultC\":\"65\",\"probeMinF\":\"100\",\"probeMaxF\":\"200\",\"probeDefaultF\":\"150\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"5\",\"tempIntervalF\":\"5\",\"probeIntervalC\":\"1\",\"probeIntervalF\":\"1\"},{\"mode\":\"SpareRib\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"Start&Setting\",\"cavity\":\"Single\",\"tempMinC\":\"150\",\"tempMaxC\":\"260\",\"tempDefaultC\":\"160\",\"tempListLengthC\":\"0\",\"tempMinF\":\"300\",\"tempMaxF\":\"500\",\"tempDefaultF\":\"325\",\"tempListLengthF\":\"0\",\"timeMin\":\"00:01:00\",\"timeMax\":\"09:59:00\",\"timeDefault\":\"01:00:00\",\"probeMinC\":\"NotSupported\",\"probeMaxC\":\"NotSupported\",\"probeDefaultC\":\"NotSupported\",\"probeMinF\":\"NotSupported\",\"probeMaxF\":\"NotSupported\",\"probeDefaultF\":\"NotSupported\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"5\",\"tempIntervalF\":\"5\",\"probeIntervalC\":\"NotSupported\",\"probeIntervalF\":\"NotSupported\"},{\"mode\":\"PizzaNaan\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"Start&Setting\",\"cavity\":\"Single\",\"tempMinC\":\"175\",\"tempMaxC\":\"260\",\"tempDefaultC\":\"220\",\"tempListLengthC\":\"0\",\"tempMinF\":\"350\",\"tempMaxF\":\"500\",\"tempDefaultF\":\"425\",\"tempListLengthF\":\"0\",\"timeMin\":\"00:01:00\",\"timeMax\":\"09:59:00\",\"timeDefault\":\"01:00:00\",\"probeMinC\":\"NotSupported\",\"probeMaxC\":\"NotSupported\",\"probeDefaultC\":\"NotSupported\",\"probeMinF\":\"NotSupported\",\"probeMaxF\":\"NotSupported\",\"probeDefaultF\":\"NotSupported\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"5\",\"tempIntervalF\":\"5\",\"probeIntervalC\":\"NotSupported\",\"probeIntervalF\":\"NotSupported\"},{\"mode\":\"Seafood\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"Start&Setting\",\"cavity\":\"Single\",\"tempMinC\":\"120\",\"tempMaxC\":\"230\",\"tempDefaultC\":\"160\",\"tempListLengthC\":\"0\",\"tempMinF\":\"250\",\"tempMaxF\":\"450\",\"tempDefaultF\":\"325\",\"tempListLengthF\":\"0\",\"timeMin\":\"00:01:00\",\"timeMax\":\"09:59:00\",\"timeDefault\":\"01:00:00\",\"probeMinC\":\"NotSupported\",\"probeMaxC\":\"NotSupported\",\"probeDefaultC\":\"NotSupported\",\"probeMinF\":\"NotSupported\",\"probeMaxF\":\"NotSupported\",\"probeDefaultF\":\"NotSupported\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"5\",\"tempIntervalF\":\"5\",\"probeIntervalC\":\"NotSupported\",\"probeIntervalF\":\"NotSupported\"},{\"mode\":\"Brownie\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"Start&Setting\",\"cavity\":\"Single\",\"tempMinC\":\"150\",\"tempMaxC\":\"230\",\"tempDefaultC\":\"175\",\"tempListLengthC\":\"0\",\"tempMinF\":\"300\",\"tempMaxF\":\"450\",\"tempDefaultF\":\"350\",\"tempListLengthF\":\"0\",\"timeMin\":\"00:01:00\",\"timeMax\":\"09:59:00\",\"timeDefault\":\"01:00:00\",\"probeMinC\":\"NotSupported\",\"probeMaxC\":\"NotSupported\",\"probeDefaultC\":\"NotSupported\",\"probeMinF\":\"NotSupported\",\"probeMaxF\":\"NotSupported\",\"probeDefaultF\":\"NotSupported\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"5\",\"tempIntervalF\":\"5\",\"probeIntervalC\":\"NotSupported\",\"probeIntervalF\":\"NotSupported\"},{\"mode\":\"SelfClean\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"NotSupported\",\"cavity\":\"Single\",\"tempMinC\":\"NotSupported\",\"tempMaxC\":\"NotSupported\",\"tempDefaultC\":\"NotSupported\",\"tempListLengthC\":\"0\",\"tempMinF\":\"NotSupported\",\"tempMaxF\":\"NotSupported\",\"tempDefaultF\":\"NotSupported\",\"tempListLengthF\":\"0\",\"timeMin\":\"NotSupported\",\"timeMax\":\"NotSupported\",\"timeDefault\":\"NotSupported\",\"probeMinC\":\"NotSupported\",\"probeMaxC\":\"NotSupported\",\"probeDefaultC\":\"NotSupported\",\"probeMinF\":\"NotSupported\",\"probeMaxF\":\"NotSupported\",\"probeDefaultF\":\"NotSupported\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"NotSupported\",\"tempIntervalF\":\"NotSupported\",\"probeIntervalC\":\"NotSupported\",\"probeIntervalF\":\"NotSupported\"},{\"mode\":\"SteamClean\",\"version\":\"0101\",\"default\":\"Normal\",\"control\":\"NotSupported\",\"cavity\":\"Single\",\"tempMinC\":\"NotSupported\",\"tempMaxC\":\"NotSupported\",\"tempDefaultC\":\"NotSupported\",\"tempListLengthC\":\"0\",\"tempMinF\":\"NotSupported\",\"tempMaxF\":\"NotSupported\",\"tempDefaultF\":\"NotSupported\",\"tempListLengthF\":\"0\",\"timeMin\":\"NotSupported\",\"timeMax\":\"NotSupported\",\"timeDefault\":\"NotSupported\",\"probeMinC\":\"NotSupported\",\"probeMaxC\":\"NotSupported\",\"probeDefaultC\":\"NotSupported\",\"probeMinF\":\"NotSupported\",\"probeMaxF\":\"NotSupported\",\"probeDefaultF\":\"NotSupported\",\"powerDefault\":\"NotSupported\",\"powerListLength\":\"0\",\"tempIntervalC\":\"NotSupported\",\"tempIntervalF\":\"NotSupported\",\"probeIntervalC\":\"NotSupported\",\"probeIntervalF\":\"NotSupported\"}]",
+        "x.com.samsung.da.modeStateList": [
+          {
+            "mode": "Bake",
+            "state": "Fixed"
+          },
+          {
+            "mode": "ConvectionBake",
+            "state": "Fixed"
+          },
+          {
+            "mode": "ConvectionRoast",
+            "state": "Show"
+          },
+          {
+            "mode": "ConvectionVegetable",
+            "state": "Show"
+          },
+          {
+            "mode": "Broil",
+            "state": "Show"
+          },
+          {
+            "mode": "AirFryer",
+            "state": "Show"
+          },
+          {
+            "mode": "AirSousvide",
+            "state": "Show"
+          },
+          {
+            "mode": "KeepWarm",
+            "state": "Show"
+          },
+          {
+            "mode": "BreadProof",
+            "state": "Show"
+          },
+          {
+            "mode": "Dehydrate",
+            "state": "Show"
+          },
+          {
+            "mode": "Turkey",
+            "state": "Show"
+          },
+          {
+            "mode": "SpareRib",
+            "state": "NotOpen"
+          },
+          {
+            "mode": "PizzaNaan",
+            "state": "Show"
+          },
+          {
+            "mode": "Seafood",
+            "state": "NotOpen"
+          },
+          {
+            "mode": "Brownie",
+            "state": "Show"
+          },
+          {
+            "mode": "SelfClean",
+            "state": "Fixed"
+          },
+          {
+            "mode": "SteamClean",
+            "state": "Fixed"
+          }
+        ],
+        "x.com.samsung.da.options": [
+          "DeviceType_NE9100D-/AA0",
+          "meatprobe_disconnected",
+          "TimeSystem_24",
+          "EnergySaving_On",
+          "AdjustingTemp_0",
+          "Sabbath_Off",
+          "UpperKeepWarmTemp_Off",
+          "UpperLamp_Off",
+          "AmbientLighting_Off",
+          "LinkToPowerAndAmbientLighting_On",
+          "AmbientLightingColor_Natural",
+          "SettingPossible_0",
+          "timelaps_Off"
+        ]
+      }
+    },
+    {
+      "href": "/operational/state/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.operation"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.state": "Ready",
+        "x.com.samsung.da.operationTime": "00:00:00",
+        "causeSource.state": "SETB_Ready",
+        "x.com.samsung.da.remainingTime": "00:00:00",
+        "x.com.samsung.da.progressPercentage": "1",
+        "x.com.samsung.da.defaultTime": "01:00:00"
+      }
+    },
+    {
+      "href": "/otninformation/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.otninformation"
+        ],
+        "if": [
+          "oic.if.s"
+        ],
+        "x.com.samsung.da.target": "",
+        "x.com.samsung.da.newVersionAvailable": "false",
+        "x.com.samsung.da.newVersionNo": "00000000",
+        "x.com.samsung.da.currentVersionInfo": "00000000",
+        "otnStatus": "None",
+        "flashingProgress": "00",
+        "otnTarget": "main",
+        "otnCompletedDate": "noHistory",
+        "otnList": [
+          {
+            "type": "WIFI",
+            "versions": [
+              "25030400"
+            ],
+            "modelId": "AKS-US-M64-24-NE91MU",
+            "visVersion": "250304"
+          },
+          {
+            "type": "Micom",
+            "versions": [
+              "24011500",
+              "23121600"
+            ],
+            "modelId": "07174047214140476841",
+            "visVersion": "240115"
+          },
+          {
+            "type": "Micom",
+            "versions": [
+              "25031700",
+              "ffffffff"
+            ],
+            "modelId": "0717C0112041FFFFFFFF",
+            "visVersion": "250317"
+          },
+          {
+            "type": "Micom",
+            "versions": [
+              "24080800",
+              "ffffffff"
+            ],
+            "modelId": "071740472241FFFFFFFF",
+            "visVersion": "240808"
+          },
+          {
+            "type": "Micom",
+            "versions": [
+              "25022600",
+              "ffffffff"
+            ],
+            "modelId": "071760142942FFFFFFFF",
+            "visVersion": "250226"
+          }
+        ],
+        "totalCount": "0",
+        "successCount": "0",
+        "failCount": "0"
+      }
+    },
+    {
+      "href": "/oven/spec/vs/0",
+      "rep": {
+        "rt": [
+          "ovenSpec"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "cavityInfo": {
+          "numberOfCavity": 1,
+          "type": "single",
+          "serviceMainCavity": "single",
+          "cavityList": [
+            {
+              "name": "single",
+              "flexSupport": false,
+              "single": {
+                "resourceId": 0,
+                "supportedFeatureList": [
+                  "burnNotification"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "href": "/oven/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.oven"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.state": "Ready"
+      }
+    },
+    {
+      "href": "/power/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.operation"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.power": "Off"
+      }
+    },
+    {
+      "href": "/remotectrl/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.configuration"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.remoteControlEnabled": "true"
+      }
+    },
+    {
+      "href": "/settings/sound/mode/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.settings.sound.mode"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "mode": "mute",
+        "supportedModes": [
+          "voice",
+          "tone",
+          "mute"
+        ]
+      }
+    },
+    {
+      "href": "/settings/sound/output/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.settings.sound.output"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "deviceType": "speaker",
+        "alarmInMute": "true"
+      }
+    },
+    {
+      "href": "/settings/sound/tone/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.settings.sound.tone"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "tone": "5",
+        "supportedTones": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ]
+      }
+    },
+    {
+      "href": "/settings/sound/voice/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.settings.sound.voice"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "voice": "112",
+        "supportedVoices": [
+          "112"
+        ]
+      }
+    },
+    {
+      "href": "/settings/sound/volume/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.settings.sound.volume"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "level": "0",
+        "minLevel": "0",
+        "maxLevel": "15",
+        "resolution": "1"
+      }
+    },
+    {
+      "href": "/temperatures/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.temperatures"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.current": "80",
+            "x.com.samsung.da.desired": "0",
+            "x.com.samsung.da.unit": "Celsius",
+            "x.com.samsung.da.increment": "5"
+          },
+          {
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.current": "0",
+            "x.com.samsung.da.desired": "0",
+            "x.com.samsung.da.unit": "Celsius",
+            "x.com.samsung.da.increment": "1"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/timezone/vs/0",
+      "rep": {
+        "rt": [
+          "timezone"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "timezoneid": "America/Toronto",
+        "offset": "-05:00",
+        "DST": "OFF"
+      }
+    },
+    {
+      "href": "/webrtc/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.webrtc"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "stunUrl": "stun:stun.st-av.net",
+        "supportedFeatures": {
+          "bundle": "true",
+          "order": "video/audio",
+          "audio": "recvonly",
+          "video": "recvonly",
+          "avpturn": "true"
+        }
+      }
+    },
+    {
+      "href": "/wirelessinfo/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.wireless.info"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "macaddressWiFi": "**REDACTED**",
+        "macaddressP2P": "**REDACTED**"
+      }
+    }
+  ],
+  "probes": {
+    "/file/list/vs/0": {
+      "rt": [
+        "x.com.samsung.file.list"
+      ],
+      "if": [
+        "oic.if.s"
+      ],
+      "x.com.samsung.items": [
+        {
+          "x.com.samsung.id": "0",
+          "x.com.samsung.name": "/opt/data/energy.db"
+        },
+        {
+          "x.com.samsung.id": "1",
+          "x.com.samsung.name": "hass.file"
+        }
+      ]
+    },
+    "/file/transfer/vs/0": {
+      "rt": [
+        "x.com.samsung.file.transfer"
+      ],
+      "if": [
+        "oic.if.a"
+      ],
+      "x.com.samsung.items": [
+        {
+          "x.com.samsung.id": "0"
+        }
+      ]
+    }
+  },
+  "probes_note": "LocalThings reads both hrefs with its probe tier, outside the /device/0 batch, and folds them into the diagnostics data.resources; they are copied from that download unchanged."
+}

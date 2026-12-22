@@ -13,10 +13,10 @@ import re
 import socket
 import ssl
 import time
-from collections.abc import Callable, Mapping
-from typing import Any
+from collections.abc import Awaitable, Callable, Mapping
+from functools import partial
+from typing import TYPE_CHECKING, Any
 
-import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.config_entries import SOURCE_REAUTH, ConfigFlowResult
 from homeassistant.core import callback
@@ -118,6 +118,13 @@ from .registry.subdevices import MAIN
 from .session import certificate_provider, psk_provider, uses_mfl
 from .transport import AuthRejected, DtlsTransport, earlier_hosts, local_source_port
 
+# Newer cores type their schemas as probatio and serve it under the
+# voluptuous name; older cores have only voluptuous.
+if TYPE_CHECKING:
+    import probatio as vol
+else:
+    import voluptuous as vol
+
 _TEXT = TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT))
 _MULTILINE = TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT, multiline=True))
 _PASSWORD = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
@@ -139,6 +146,9 @@ _CLOUD_WAIT_TIMEOUT_S = 180.0
 _CLOUD_PROBE_INTERVAL_S = 3.0
 
 _LOGGER = logging.getLogger(__name__)
+
+# Families whose resources come from a Tizen TV's SmartThings service.
+_TIZEN_FAMILIES = frozenset({"tv", "monitor", "projector"})
 
 _SAMSUNG_CLOUD_HOST = "connect-v2.samsungiotcloud.com"
 
@@ -283,6 +293,32 @@ class DeviceInStandby(CannotConnect):
     """A TV answered from network standby: its power switch reads off."""
 
     error_key = "tv_in_standby"
+
+
+class TvServiceOffline(CannotConnect):
+    """A TV that authenticates us while the service behind its own resources
+    is off, so none of them answer (issue #1186)."""
+
+    error_key = "tv_service_offline"
+
+
+class TvServiceCanBeEnabled(TvServiceOffline):
+    """The same, on a TV that takes a command to turn the service on.
+
+    Carries which TV answered, so it can be checked before the command is
+    offered, and the command sent to no other.
+    """
+
+    def __init__(self, message: str, *, device_key: str, ocf_device_id: str) -> None:
+        super().__init__(message)
+        self.device_key = device_key
+        self.ocf_device_id = ocf_device_id
+
+
+class TvServiceNotEnabled(CannotConnect):
+    """The user had that command sent, and the TV still answers nothing."""
+
+    error_key = "tv_service_not_enabled"
 
 
 class TokenNotReceived(CannotConnect):
@@ -819,7 +855,47 @@ def _answers_links(transport) -> bool:
     )
 
 
-def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
+# The service took 15 s to come online on the two boards seen (#1186).
+TV_SERVICE_WAIT_S = 45.0
+TV_SERVICE_POLL_S = 3.0
+
+
+def _read_with_tv_service_enabled(
+    transport, host: str, links, awake: str | None, read: Callable[[], dict[str, dict]]
+) -> dict[str, dict]:
+    """Turn a TV's SmartThings service on, then `read` it once it answers.
+
+    The full read gets a second try, and its own time isn't taken from the
+    wait: a service still starting can let it time out href by href.
+    """
+    from .registry.flat import enable_tv_service, tv_service_started
+    from .registry.mfl import reconnect
+
+    if not enable_tv_service(transport, logger=_LOGGER):
+        raise TvServiceNotEnabled(f"{host} refused to turn its SmartThings service on")
+    deadline = time.monotonic() + TV_SERVICE_WAIT_S
+    reads = 0
+    while reads < 2 and time.monotonic() < deadline:
+        time.sleep(TV_SERVICE_POLL_S)
+        if not tv_service_started(
+            transport,
+            links,
+            awake,
+            logger=_LOGGER,
+            reconnect=lambda: reconnect(transport, _LOGGER),
+        ):
+            continue
+        started = time.monotonic()
+        if resources := read():
+            return resources
+        reads += 1
+        deadline += time.monotonic() - started
+    raise TvServiceNotEnabled(f"{host} still shares nothing after enableThing")
+
+
+def _read_device(
+    transport, host: str, port: int, *, mfl: bool = False, enable_tv_service_for: str | None = None
+) -> dict:
     """Resolve this device's identity over an already-connected session.
 
     /oic/d before /device/0, deliberately: the device's own OCF device-type
@@ -837,7 +913,12 @@ def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
     from .registry.batch import parse_device0_batch
     from .registry.by_type import for_device_by_oic_type
     from .registry.by_type import resolve as resolve_registry
-    from .registry.flat import BoardInStandby, read_all
+    from .registry.flat import (
+        BoardInStandby,
+        read_all,
+        tv_service_can_be_enabled,
+        tv_service_offline,
+    )
     from .registry.identity import (
         proven_ocf_device_id,
         read_identity,
@@ -890,16 +971,39 @@ def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
         # will poll them (registry/flat.py). A batch board stored this way
         # while booting is moved back by the coordinator's /device/0 check.
         family = for_device_by_oic_type(identity.device_types)
-        try:
-            resources = read_all(
-                transport,
-                identity.raw.get("/oic/res") or [],
-                logger=_LOGGER,
-                awake=family.awake_href if family is not None else None,
-                unread=family.unread_hrefs if family is not None else frozenset(),
-            )
-        except BoardInStandby as err:
-            raise DeviceInStandby(f"{host}:{port} is in standby: {err}") from err
+        awake = family.awake_href if family is not None else None
+        links = identity.raw.get("/oic/res") or []
+
+        def read() -> dict[str, dict]:
+            try:
+                return read_all(
+                    transport,
+                    links,
+                    logger=_LOGGER,
+                    awake=awake,
+                    unread=family.unread_hrefs if family is not None else frozenset(),
+                )
+            except BoardInStandby as err:
+                raise DeviceInStandby(f"{host}:{port} is in standby: {err}") from err
+
+        if (
+            family is not None
+            and family.name in _TIZEN_FAMILIES
+            and tv_service_offline(transport, links, awake, logger=_LOGGER)
+        ):
+            message = f"{host}:{port} reports its SmartThings service offline"
+            device_id = proven_ocf_device_id(identity)
+            if device_id is None or not tv_service_can_be_enabled(transport, logger=_LOGGER):
+                raise TvServiceOffline(message)
+            if device_id != enable_tv_service_for:
+                raise TvServiceCanBeEnabled(
+                    message,
+                    device_key=resolve_device_key(identity, None, host),
+                    ocf_device_id=device_id,
+                )
+            resources = _read_with_tv_service_enabled(transport, host, links, awake, read)
+        else:
+            resources = read()
         usable = bool(resources)
     else:
         usable = code == 0x45 and body is not None
@@ -1034,6 +1138,7 @@ def _connect_and_read(
     *,
     auth: AuthenticationProvider | None = None,
     mfl: bool = False,
+    enable_tv_service_for: str | None = None,
 ) -> dict:
     transport = None
     try:
@@ -1045,7 +1150,9 @@ def _connect_and_read(
             )
         )
         transport.connect()
-        return _read_device(transport, host, port, mfl=mfl)
+        return _read_device(
+            transport, host, port, mfl=mfl, enable_tv_service_for=enable_tv_service_for
+        )
     finally:
         if transport is not None:
             with contextlib.suppress(Exception):
@@ -1061,6 +1168,7 @@ def _handshake_and_read(
     *,
     psk: PskAuth | None = None,
     mfl: bool = False,
+    enable_tv_service_for: str | None = None,
 ) -> dict:
     """Handshake each candidate in turn, returning the first device that answers.
 
@@ -1088,7 +1196,14 @@ def _handshake_and_read(
         while True:
             try:
                 return _connect_and_read(
-                    host, port, cert_pem, key_pem, local_port, auth=auth, mfl=auth is not psk
+                    host,
+                    port,
+                    cert_pem,
+                    key_pem,
+                    local_port,
+                    auth=auth,
+                    mfl=auth is not psk,
+                    enable_tv_service_for=enable_tv_service_for,
                 )
             except CannotConnect as err:
                 # The device answered, just not with something we can use --
@@ -1131,6 +1246,7 @@ def _probe_and_validate(
     existing_leaf: tuple[str, str] | None = None,
     local_port: int | None = None,
     mfl: bool = False,
+    enable_tv_service_for: str | None = None,
 ) -> dict:
     """Find the device's port, authenticate to it, and resolve its identity.
 
@@ -1182,7 +1298,15 @@ def _probe_and_validate(
     def attempt(use_mfl: bool) -> dict:
         nonlocal cert_pem, key_pem, reused
         try:
-            return _handshake_and_read(host, scan, cert_pem, key_pem, local_port, mfl=use_mfl)
+            return _handshake_and_read(
+                host,
+                scan,
+                cert_pem,
+                key_pem,
+                local_port,
+                mfl=use_mfl,
+                enable_tv_service_for=enable_tv_service_for,
+            )
         except CertRejected:
             # The only failure a fresh certificate can fix, and only worth a
             # second pass when the certificate wasn't freshly minted already.
@@ -1191,7 +1315,15 @@ def _probe_and_validate(
             _LOGGER.debug("Reused leaf rejected by %s; re-minting and retrying", host)
             cert_pem, key_pem = _mint_preferred(ca_cert_pem, ca_key_pem)
             reused = False
-            return _handshake_and_read(host, scan, cert_pem, key_pem, local_port, mfl=use_mfl)
+            return _handshake_and_read(
+                host,
+                scan,
+                cert_pem,
+                key_pem,
+                local_port,
+                mfl=use_mfl,
+                enable_tv_service_for=enable_tv_service_for,
+            )
 
     try:
         info = attempt(mfl)
@@ -1241,7 +1373,13 @@ def _mfl_fields(info: dict) -> dict[str, Any]:
     return fields
 
 
-def _probe_psk(host: str, identity: str, key: str, local_port: int | None = None) -> dict:
+def _probe_psk(
+    host: str,
+    identity: str,
+    key: str,
+    local_port: int | None = None,
+    enable_tv_service_for: str | None = None,
+) -> dict:
     """Authenticate with an imported pre-shared key and resolve the device.
 
     `identity` and `key` are already normalized (credentials.normalize_psk_*).
@@ -1256,7 +1394,15 @@ def _probe_psk(host: str, identity: str, key: str, local_port: int | None = None
     # the fixed port succeeded, True when it timed out and ephemeral succeeded.
     ephemeral_source_port: bool | None = None if local_port is None else False
     try:
-        info = _handshake_and_read(host, scan, None, None, local_port, psk=auth)
+        info = _handshake_and_read(
+            host,
+            scan,
+            None,
+            None,
+            local_port,
+            psk=auth,
+            enable_tv_service_for=enable_tv_service_for,
+        )
     except HandshakeTimeout:
         if local_port is None:
             raise
@@ -1268,7 +1414,9 @@ def _probe_psk(host: str, identity: str, key: str, local_port: int | None = None
             host,
             local_port,
         )
-        info = _handshake_and_read(host, scan, None, None, None, psk=auth)
+        info = _handshake_and_read(
+            host, scan, None, None, None, psk=auth, enable_tv_service_for=enable_tv_service_for
+        )
         ephemeral_source_port = True
     if info["ocf_device_id"] is None:
         raise IdentityUnproven(f"{host} authenticated but reported no usable /oic/d di")
@@ -1308,6 +1456,12 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._plaintext_port: int | None = None
         self._credential_hint = probing.CredentialHint()
         self._use_mfl = False
+        # The TV whose SmartThings service is offline, what reruns the step that
+        # met it, and the device that run may turn the service on for (#1186).
+        self._tv_host = ""
+        self._tv_device_id: str | None = None
+        self._tv_retry: Callable[[], Awaitable[ConfigFlowResult]] | None = None
+        self._enable_tv_service_for: str | None = None
 
     def _setup_source_port(
         self, host: str, entry: config_entries.ConfigEntry | None = None
@@ -1436,6 +1590,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     existing_leaf,
                     self._setup_source_port(self._host),
                     self._use_mfl,
+                    self._enable_tv_service_for,
                 )
             except LegacyHttpFamily:
                 # The washer authenticates nothing about the certificate (a
@@ -1453,6 +1608,13 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     errors["base"] = exc.error_key
                 else:
                     return await self.async_step_legacy_token()
+            except TvServiceCanBeEnabled as exc:
+                _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
+                await self.async_set_unique_id(f"localthings_{exc.device_key}")
+                self._abort_if_unique_id_configured()
+                return await self._offer_tv_service(
+                    self._host, exc, partial(self.async_step_user, user_input)
+                )
             except CertRejected as exc:
                 self._plaintext_port = exc.plaintext_port
                 # The self-signed leaf (or a reused one, re-minted and refused
@@ -1588,6 +1750,14 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         None,
                         self._setup_source_port(self._host),
                         self._use_mfl,
+                        self._enable_tv_service_for,
+                    )
+                except TvServiceCanBeEnabled as exc:
+                    _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
+                    await self.async_set_unique_id(f"localthings_{exc.device_key}")
+                    self._abort_if_unique_id_configured()
+                    return await self._offer_tv_service(
+                        self._host, exc, partial(self.async_step_fallback_ca, user_input)
                     )
                 except CertRejected as exc:
                     _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
@@ -1704,6 +1874,46 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Probe the same address again, as resubmitting the address form would."""
         return await self.async_step_user({CONF_HOST: self._host})
 
+    async def _offer_tv_service(
+        self,
+        host: str,
+        exc: TvServiceCanBeEnabled,
+        retry: Callable[[], Awaitable[ConfigFlowResult]],
+    ) -> ConfigFlowResult:
+        self._tv_host, self._tv_device_id, self._tv_retry = host, exc.ocf_device_id, retry
+        return await self.async_step_tv_service_offline()
+
+    async def async_step_tv_service_offline(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Explain a TV's offline SmartThings service and offer to turn it on.
+
+        Never done unasked: it also puts the TV back on Samsung's cloud, and
+        the TV lists no command to undo it (#1186).
+        """
+        return self.async_show_menu(
+            step_id="tv_service_offline",
+            menu_options=["tv_service_enable", "tv_service_retry"],
+            description_placeholders={"host": self._tv_host},
+        )
+
+    async def async_step_tv_service_enable(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Run the step again, turning the TV's service on along the way."""
+        self._enable_tv_service_for = self._tv_device_id
+        try:
+            return await self.async_step_tv_service_retry()
+        finally:
+            self._enable_tv_service_for = None
+
+    async def async_step_tv_service_retry(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Run the step again as it was, for a service turned on elsewhere."""
+        assert self._tv_retry is not None  # only reachable from the menu
+        return await self._tv_retry()
+
     async def async_step_credential_psk(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
@@ -1778,7 +1988,19 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             if identity is not None and key is not None:
                 try:
                     info = await self.hass.async_add_executor_job(
-                        _probe_psk, self._host, identity, key, self._setup_source_port(self._host)
+                        _probe_psk,
+                        self._host,
+                        identity,
+                        key,
+                        self._setup_source_port(self._host),
+                        self._enable_tv_service_for,
+                    )
+                except TvServiceCanBeEnabled as exc:
+                    _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
+                    await self.async_set_unique_id(f"localthings_{exc.device_key}")
+                    self._abort_if_unique_id_configured()
+                    return await self._offer_tv_service(
+                        self._host, exc, partial(self._psk_step, profile, user_input)
                     )
                 except CannotConnect as exc:
                     _LOGGER.warning(
@@ -2111,6 +2333,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         host,
                         *psk_credentials(entry.data),
                         self._setup_source_port(host, entry),
+                        self._enable_tv_service_for,
                     )
                 elif entry.data.get(CONF_TRANSPORT) == TRANSPORT_LEGACY_HTTP:
                     info = await self.hass.async_add_executor_job(
@@ -2131,11 +2354,25 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         (leaf_cert, leaf_key) if leaf_cert and leaf_key else None,
                         self._setup_source_port(host),
                         bool(user_input.get(CONF_USE_MFL, False)),
+                        self._enable_tv_service_for,
                     )
             except (LegacyHttpFamily, AuthRejected):
                 # An 8888 appliance where a DTLS one was, or one that refuses
                 # this entry's token: either way not this entry's appliance
                 # as it knows it.
+                errors["base"] = "wrong_device"
+            except TvServiceCanBeEnabled as exc:
+                _LOGGER.warning("Probe of %s failed [%s]: %s", host, exc.error_key, exc)
+                # Another TV typed by mistake must not have its service turned on.
+                answered = {
+                    "device_key": exc.device_key,
+                    "serial": host,
+                    "ocf_device_id": exc.ocf_device_id,
+                }
+                if _is_entrys_appliance(entry, answered, host):
+                    return await self._offer_tv_service(
+                        host, exc, partial(self.async_step_reconfigure, user_input)
+                    )
                 errors["base"] = "wrong_device"
             except (CannotConnect, InvalidCA) as exc:
                 _LOGGER.warning("Probe of %s failed [%s]: %s", host, exc.error_key, exc)
@@ -2145,17 +2382,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 _LOGGER.exception("Unexpected error during device probe")
                 errors["base"] = "unknown"
             else:
-                matches = _identity_matches(entry, info, host)
-                if authentication_carrier(entry.data) == AUTH_PSK:
-                    # The authenticated di is a PSK entry's only binding, so
-                    # it has to match outright (#435).
-                    matches = matches and (
-                        check_device_binding(
-                            entry.data.get(CONF_OCF_DEVICE_ID), info["ocf_device_id"]
-                        )
-                        is DeviceBinding.MATCHED
-                    )
-                if not matches:
+                if not _is_entrys_appliance(entry, info, host):
                     _LOGGER.warning(
                         "%s answered as %r, but this entry is registered as %r",
                         host,
@@ -2282,6 +2509,16 @@ def _identity_matches(entry: config_entries.ConfigEntry, info: dict, host: str) 
     # strand exactly the boards that exception exists to rescue. It still
     # takes an answer as identity-less as the entry is.
     return stored_serial is None or (_host_keyed(entry) and probed_key == host)
+
+
+def _is_entrys_appliance(entry: config_entries.ConfigEntry, info: dict, host: str) -> bool:
+    """_identity_matches, and for a PSK entry the authenticated di too: it is
+    that entry's only binding, so it has to match outright (#435)."""
+    return _identity_matches(entry, info, host) and (
+        authentication_carrier(entry.data) != AUTH_PSK
+        or check_device_binding(entry.data.get(CONF_OCF_DEVICE_ID), info["ocf_device_id"])
+        is DeviceBinding.MATCHED
+    )
 
 
 def _followed_title(entry: config_entries.ConfigEntry, host: str) -> str:

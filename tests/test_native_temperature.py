@@ -138,7 +138,8 @@ async def test_temperature_units_display_and_native_commands(
     assert entity.native_temperature_unit == unit
     assert entity.native_current_temperature == current
     assert entity.native_target_temperature == target
-    attributes = entity.state_attributes
+    # 2026.12 moved climate's temperature_unit to the capability attributes.
+    attributes = {**(entity.capability_attributes or {}), **entity.state_attributes}
     assert attributes["current_temperature"] == shown_current
     assert attributes["temperature"] == shown_target
 

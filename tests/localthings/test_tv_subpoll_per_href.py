@@ -87,8 +87,8 @@ async def test_a_key_waits_for_one_sub_polled_href_not_the_whole_pass(
         await asyncio.gather(sub_poll, key)
 
     assert session.log[:2] == [hrefs[0], f"PUT {REMOTE}"]
-    assert session.log.index(f"PUT {REMOTE}") < session.log.index(hrefs[1])
-    assert set(hrefs) <= set(session.log)
+    # The key holds the rest of the pass off (note_key).
+    assert not set(hrefs[1:]) & set(session.log)
 
 
 async def test_the_pass_budget_counts_the_reads_not_the_waits(hass: HomeAssistant) -> None:
@@ -138,6 +138,75 @@ async def test_other_flat_boards_keep_one_hold_per_pass(hass: HomeAssistant) -> 
         await coordinator._run_subpolls(force=True)
 
     assert {frozenset(hrefs) for hrefs in _passes(batch)} == {frozenset({"/a", "/b"})}
+
+
+async def test_a_key_holds_off_the_sub_polls(hass: HomeAssistant) -> None:
+    coordinator, _ = await _setup(hass)
+    coordinator._SUBPOLL_STEP_S = 0
+    coordinator._hot_hrefs = ["/a", "/b"]
+    coordinator._warm_hrefs = []
+    batch = AsyncMock(return_value=({}, 0.0))
+
+    coordinator.note_key()
+    with patch.object(coordinator, "_async_subpoll_batch", batch):
+        await coordinator._run_subpolls(force=True)
+
+    batch.assert_not_awaited()
+
+
+async def test_the_sub_polls_resume_once_the_keys_are_quiet(hass: HomeAssistant) -> None:
+    coordinator, _ = await _setup(hass)
+    coordinator._SUBPOLL_STEP_S = 0
+    coordinator._hot_hrefs = ["/a"]
+    coordinator._warm_hrefs = []
+    batch = AsyncMock(return_value=({}, 0.0))
+
+    with patch.object(coordinator, "_KEY_QUIET_S", 0.0):
+        coordinator.note_key()
+    with patch.object(coordinator, "_async_subpoll_batch", batch):
+        await coordinator._run_subpolls(force=True)
+
+    assert _passes(batch) == [["/a"]] * 9
+
+
+async def test_a_key_stops_a_sub_poll_before_its_next_href(hass: HomeAssistant) -> None:
+    coordinator, _ = await _setup(hass)
+
+    async def _read_then_key(hrefs, limits, **kwargs):
+        coordinator.note_key()
+        return {}, 0.0
+
+    batch = AsyncMock(side_effect=_read_then_key)
+    with patch.object(coordinator, "_async_subpoll_batch", batch):
+        await coordinator._async_read_per_href(
+            ["/a", "/b", "/c"], {"timeout": 2.5, "budget": 9.0}, yield_to_keys=True
+        )
+
+    assert _passes(batch) == [["/a"]]
+
+
+async def test_the_full_read_does_not_yield_to_keys(hass: HomeAssistant) -> None:
+    coordinator, _ = await _setup(hass)
+    batch = AsyncMock(return_value=({}, 0.0))
+
+    coordinator.note_key()
+    with patch.object(coordinator, "_async_subpoll_batch", batch):
+        await coordinator._async_read_per_href(["/a", "/b"], {"timeout": 2.5, "budget": 9.0})
+
+    assert _passes(batch) == [["/a"], ["/b"]]
+
+
+async def test_a_remote_key_holds_off_the_sub_polls(hass: HomeAssistant) -> None:
+    coordinator, session = await _setup(hass)
+    remote = hass.states.async_all("remote")[0].entity_id
+    assert not coordinator._keys_quiet()
+
+    await hass.services.async_call(
+        "remote", "send_command", {"entity_id": remote, "command": ["KEY_VOLUP"]}, blocking=True
+    )
+
+    assert coordinator._keys_quiet()
+    assert f"PUT {REMOTE}" in session.log
 
 
 async def test_a_tv_sub_poll_takes_the_lock_per_href(hass: HomeAssistant) -> None:
