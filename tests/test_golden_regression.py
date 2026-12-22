@@ -2042,6 +2042,22 @@ def test_registry_reproduces_golden_state_keys_for_range_ni9100dw():
     )
 
 
+def test_registry_reproduces_golden_state_keys_for_range_lcd_s905d3_ne91():
+    """NSI6DG9900SR induction range (LCD_S905D3_RANGE_NE91_US_24K): a Tizen
+    LCD board with one cavity, four burners and an oven camera."""
+    from tests.conftest import _load_device
+
+    name = "range_lcd_s905d3_ne91"
+    resources = _load_device(name)
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    state_keys = _new_state_keys(name, resources, device_types=("oic.wk.d", "oic.d.range"))
+    assert set(state_keys) == set(golden["state_keys"]), (
+        f"state_keys mismatch:\n"
+        f"  extra:   {sorted(set(state_keys) - set(golden['state_keys']))}\n"
+        f"  missing: {sorted(set(golden['state_keys']) - set(state_keys))}"
+    )
+
+
 def test_registry_reproduces_golden_state_keys_for_vacuum_station_vs9700():
     """VS9700 stick-vacuum clean station (issue #478) -- resolves via
     /oic/d's x.com.st.d.stickcleaner, and now binds the station light and
