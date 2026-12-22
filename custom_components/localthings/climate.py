@@ -590,10 +590,9 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         are the reverse. Confirmed on live units of both kinds.
 
         A lone current reading isn't the pair: a TP1X_DA-AC-RAC-01011 answers
-        a /temperature/desired/0 write with 4.04 (#1187)."""
-        return bool(self._rep(TEMP_CURRENT_HREF)) and self.coordinator.has_href(
-            self._bound.subdevice.to_actual(TEMP_DESIRED_HREF)
-        )
+        a /temperature/desired/0 write with 4.04 (#1187). A desired href that
+        is only advertised, never answered, doesn't count either."""
+        return bool(self._rep(TEMP_CURRENT_HREF)) and bool(self._rep(TEMP_DESIRED_HREF))
 
     def _temps_vs(self) -> dict:
         """Vendor temperature item: /temperatures/vs/0's items[0], or a

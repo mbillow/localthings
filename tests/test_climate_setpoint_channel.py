@@ -26,8 +26,10 @@ _AC = ("oic.wk.d", "oic.d.airconditioner")
         ),
     ],
 )
-async def test_the_ocf_setpoint_needs_the_whole_pair(hass, extra, kind, target):
+async def test_the_ocf_setpoint_needs_the_whole_pair(hass, monkeypatch, extra, kind, target):
     coordinator = _coordinator(hass)
+    # Advertised in every case: only an answered href is a channel.
+    monkeypatch.setattr(coordinator, "has_href", lambda href: True)
     await _discover(coordinator, "airconditioner_tp1x_da_ac_rac_01011", _AC)
     for href, rep in extra.items():
         coordinator._cache.apply_rep(href, rep, "poll")
