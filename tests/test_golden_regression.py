@@ -1665,6 +1665,14 @@ def _new_subdevice_aware_state_keys(name, device_types=()):
     return sorted(state.keys())
 
 
+def test_registry_reproduces_golden_state_keys_for_oven_nv9900j_8888():
+    """NV9900J over 8888 (#1189), typed by its record's `type`: the whole oven
+    plus its two zones as subdevices."""
+    name = "oven_nv9900j_8888"
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    assert _new_subdevice_aware_state_keys(name) == golden["state_keys"]
+
+
 def test_registry_reproduces_golden_state_keys_for_airconditioner_artik051_dongle_fac_18k():
     """The reporter's ARTIK051_DONGLE_FAC_18K (issue #177, Pattern A -- indexed
     siblings): a real v0.16.0 dump with a genuine second indoor subdevice at
