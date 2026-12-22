@@ -63,7 +63,12 @@ finding concerned sound mode, not picture mode.
   power switch off (measured on a QE85QN95A: 15 to 18 s every 5 minutes).
   That answer reads as off, so those wakes don't bring its other entities
   back with stale values. Any TV whose switch answers off is shown off; Art
-  Mode on The Frame and Ambient Mode have not been measured.
+  Mode is below, and Ambient Mode has not been measured.
+- A `KEY_POWER` or `KEY_POWEROFF` sent first to a TV that is on turns it off
+  as `remote.turn_off` does, and the keys after it are not sent. As a key,
+  `KEY_POWER` only toggles: a QN50LS03A (The Frame 2021), tapped or held 3 s,
+  and a QN65LS03B (The Frame 2022), tapped, stayed on. The QN65LS03B went to
+  Art Mode, where it reads on, with "Art Mode" as the media title.
 - After a Wake-on-LAN turn-on, LocalThings cancels a connection attempt still
   waiting on the TV that was off and looks for the TV again. The measured TV
   was on the network 1 to 2 s after the packet.
