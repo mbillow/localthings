@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Wasserfilter zurücksetzen"
       },
+      "freeze_wash_start": {
+        "name": "Freeze Wash starten"
+      },
       "filter_time_reset": {
         "name": "Filterzeit zurücksetzen"
       },
@@ -3318,6 +3321,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Aktiviere die Fernsteuerung und warte, bis Backofen und Kochfeld inaktiv sind, bevor du die Temperatureinheit änderst."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Schalten Sie die Klimaanlage aus, bevor Sie Freeze Wash starten."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Warte, bis der Betriebszustand der Klimaanlage aktualisiert wurde, und versuche es erneut."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Der Betriebszustand der Klimaanlage konnte nicht bestätigt werden. Prüfe die Verbindung und versuche es erneut."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Warten Sie, bis Freeze Wash beendet ist, bevor Sie es erneut starten."
     },
     "remote_control_disabled": {
       "message": "Die Fernsteuerung ist bei diesem Gerät ausgeschaltet. Schauen Sie im Handbuch Ihres Geräts nach, wie Sie die Fernsteuerung aktivieren, bevor Home Assistant es steuern kann."

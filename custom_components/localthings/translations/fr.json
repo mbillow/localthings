@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Réinitialiser le filtre à eau"
       },
+      "freeze_wash_start": {
+        "name": "Démarrer Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Réinitialiser la durée du filtre"
       },
@@ -3318,6 +3321,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Activez la commande à distance et attendez que le four et la table de cuisson soient au repos avant de changer l’unité."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Éteignez le climatiseur avant de démarrer Freeze Wash."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Attendez que l'état de marche du climatiseur soit actualisé, puis réessayez."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Impossible de confirmer l'état de marche du climatiseur. Vérifiez sa connexion, puis réessayez."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Attendez la fin de Freeze Wash avant de le redémarrer."
     },
     "remote_control_disabled": {
       "message": "Le contrôle à distance est désactivé sur cet appareil. Consultez le manuel de votre appareil pour savoir comment activer le contrôle à distance afin que Home Assistant puisse le piloter."

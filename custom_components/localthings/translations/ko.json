@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "정수 필터 초기화"
       },
+      "freeze_wash_start": {
+        "name": "Freeze Wash 시작"
+      },
       "filter_time_reset": {
         "name": "필터 사용 시간 초기화"
       },
@@ -3318,6 +3321,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "온도 단위를 변경하려면 원격 제어를 켜고 오븐과 쿡탑이 모두 대기 상태가 될 때까지 기다리세요."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Freeze Wash를 시작하기 전에 에어컨을 끄세요."
+    },
+    "freeze_wash_power_updating": {
+      "message": "에어컨의 전원 상태가 업데이트될 때까지 기다린 후 다시 시도하세요."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "에어컨의 전원 상태를 확인할 수 없습니다. 연결을 확인한 후 다시 시도하세요."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Freeze Wash가 종료된 후 다시 시작하세요."
     },
     "remote_control_disabled": {
       "message": "이 기기의 스마트 컨트롤이 꺼져 있습니다. Home Assistant에서 기기를 제어하려면 가전제품 설명서에서 스마트 컨트롤을 활성화하는 방법을 확인하세요."

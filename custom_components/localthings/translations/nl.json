@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Waterfilter resetten"
       },
+      "freeze_wash_start": {
+        "name": "Freeze Wash starten"
+      },
       "filter_time_reset": {
         "name": "Filterteller op nul zetten"
       },
@@ -3318,6 +3321,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Schakel de afstandsbediening in en wacht tot de oven en kookplaat niet meer in gebruik zijn voordat je de eenheid wijzigt."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Schakel de airconditioner uit voordat je Freeze Wash start."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Wacht totdat de aan-uitstatus van de airconditioner is bijgewerkt en probeer het opnieuw."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "De aan-uitstatus van de airconditioner kan niet worden bevestigd. Controleer de verbinding en probeer het opnieuw."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Wacht tot Freeze Wash is beëindigd voordat je het opnieuw start."
     },
     "remote_control_disabled": {
       "message": "Afstandsbediening is uitgeschakeld op dit apparaat. Raadpleeg de handleiding van je apparaat om afstandsbediening in te schakelen voordat Home Assistant het kan bedienen."

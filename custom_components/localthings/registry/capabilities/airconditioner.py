@@ -565,10 +565,34 @@ def _preset_options(code, rep):
     return option_write("Comode", code)
 
 
+def _validate_freeze_wash_start(payload, rep, resources):
+    """Require an idle cleaning cycle and a powered-off AC."""
+    if _option_token(rep, "SmartCoolClean") != "Off":
+        return "freeze_wash_not_idle"
+
+    power = (resources.get(HREF_POWER) or {}).get("value")
+    vendor_power = (resources.get(HREF_POWER_VS) or {}).get("x.com.samsung.da.power")
+
+    is_on = power is True or vendor_power == "On"
+    is_off = power is False or vendor_power == "Off"
+
+    # The two resources can update at different times after a power command.
+    if is_on and is_off:
+        return "freeze_wash_power_updating"
+
+    if is_on:
+        return "freeze_wash_requires_off"
+
+    if not is_off:
+        return "freeze_wash_power_unknown"
+
+    return None
+
+
 def _odor_controller_active(rep):
     """Odor-controller self-clean on/off, from the `SmartCoolClean_<On/Off>`
     option token (matches the SmartThings cloud's airConditionerOdorController
-    State field). Read-only: no confirmed write path."""
+    State field). Starting a cycle uses a separate button."""
     tok = _option_token(rep, "SmartCoolClean")
     if tok is None:
         return None
@@ -975,6 +999,17 @@ CLIMATE = Capability(
         ),
         # Odor-controller ("Smart Cool Clean") state + progress -- see
         # _odor_controller_active's docstring.
+        # Start confirmed on ARA-WW-TP1-22-COMMON (#1129).
+        # Token-based detection on other boards remains unverified.
+        ButtonDesc(
+            key="freeze_wash_start",
+            field="",
+            payload="On",
+            icon="mdi:snowflake",
+            exists_fn=_has_option_token_any_board("SmartCoolClean"),
+            validate_fn=_validate_freeze_wash_start,
+            write_fn=_option_switch_write("SmartCoolClean"),
+        ),
         BinarySensorDesc(
             key="odor_controller_active",
             rep_fn=_odor_controller_active,

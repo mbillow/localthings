@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Zresetuj filtr wody"
       },
+      "freeze_wash_start": {
+        "name": "Uruchom Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Zresetuj czas pracy filtra"
       },
@@ -3318,6 +3321,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Przed zmianą jednostki włącz zdalne sterowanie i poczekaj, aż piekarnik i płyta grzewcza będą bezczynne."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Wyłącz klimatyzator przed uruchomieniem Freeze Wash."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Poczekaj na aktualizację stanu zasilania klimatyzatora i spróbuj ponownie."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Nie można potwierdzić stanu zasilania klimatyzatora. Sprawdź połączenie i spróbuj ponownie."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Poczekaj na zakończenie Freeze Wash przed ponownym uruchomieniem."
     },
     "remote_control_disabled": {
       "message": "Zdalne sterowanie jest wyłączone w tym urządzeniu. Sprawdź w instrukcji obsługi urządzenia, jak włączyć zdalne sterowanie, zanim Home Assistant będzie mógł nim sterować."

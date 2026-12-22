@@ -270,6 +270,9 @@
       "filter_reset": {
         "name": "Resetovat vodní filtr"
       },
+      "freeze_wash_start": {
+        "name": "Spustit Freeze Wash"
+      },
       "filter_time_reset": {
         "name": "Vynulovat počítadlo filtru"
       },
@@ -3318,6 +3321,18 @@
   "exceptions": {
     "range_unit_unavailable": {
       "message": "Před změnou jednotky zapněte dálkové ovládání a počkejte, až budou trouba a varná deska nečinné."
+    },
+    "freeze_wash_requires_off": {
+      "message": "Před spuštěním Freeze Wash vypněte klimatizaci."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Počkejte na aktualizaci stavu napájení klimatizace a zkuste to znovu."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Nelze potvrdit stav napájení klimatizace. Zkontrolujte připojení a zkuste to znovu."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Před dalším spuštěním počkejte na dokončení Freeze Wash."
     },
     "remote_control_disabled": {
       "message": "Dálkové ovládání je na tomto zařízení vypnuté. V návodu ke spotřebiči zjistěte, jak zapnout dálkové ovládání, než jej bude moci Home Assistant ovládat."
