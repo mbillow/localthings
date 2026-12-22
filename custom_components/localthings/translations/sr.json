@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Ниво омекшивача низак"
       },
+      "rinse_aid_empty": {
+        "name": "Нема средства за испирање"
+      },
       "add_wash_available": {
         "name": "Додавање веша дозвољено"
       },

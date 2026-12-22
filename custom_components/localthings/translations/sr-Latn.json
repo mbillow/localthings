@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Nivo omekšivača nizak"
       },
+      "rinse_aid_empty": {
+        "name": "Nema sredstva za ispiranje"
+      },
       "add_wash_available": {
         "name": "Dodavanje veša dozvoljeno"
       },

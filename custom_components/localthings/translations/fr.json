@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Niveau d'adoucissant bas"
       },
+      "rinse_aid_empty": {
+        "name": "Liquide de rinçage vide"
+      },
       "add_wash_available": {
         "name": "AddWash autorisé"
       },

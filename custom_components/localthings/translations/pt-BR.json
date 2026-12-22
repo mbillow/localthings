@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Amaciante em nível baixo"
       },
+      "rinse_aid_empty": {
+        "name": "Abrilhantador vazio"
+      },
       "add_wash_available": {
         "name": "AddWash permitido"
       },

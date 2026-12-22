@@ -20,6 +20,7 @@
     "progress_percentage",
     "remote_control",
     "rinse_aid_dose",
+    "rinse_aid_empty",
     "sanitize",
     "sound",
     "storm_wash",

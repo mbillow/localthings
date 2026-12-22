@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "섬유유연제 부족"
       },
+      "rinse_aid_empty": {
+        "name": "린스 부족"
+      },
       "add_wash_available": {
         "name": "애드워시 허용"
       },

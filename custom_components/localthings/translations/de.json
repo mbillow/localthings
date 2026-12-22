@@ -130,6 +130,9 @@
       "softener_low": {
         "name": "Weichspüler niedrig"
       },
+      "rinse_aid_empty": {
+        "name": "Klarspüler leer"
+      },
       "add_wash_available": {
         "name": "AddWash erlaubt"
       },

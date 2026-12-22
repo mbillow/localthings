@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Aggiungi ammorbidente"
       },
+      "rinse_aid_empty": {
+        "name": "Brillantante esaurito"
+      },
       "add_wash_available": {
         "name": "AddWash consentito"
       },

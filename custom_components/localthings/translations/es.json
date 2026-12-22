@@ -668,6 +668,9 @@
       "softener_low": {
         "name": "Poco suavizante"
       },
+      "rinse_aid_empty": {
+        "name": "Abrillantador vacío"
+      },
       "add_wash_available": {
         "name": "AddWash permitido"
       },

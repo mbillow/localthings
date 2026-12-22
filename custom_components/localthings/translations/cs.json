@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Málo aviváže"
       },
+      "rinse_aid_empty": {
+        "name": "Chybí leštidlo"
+      },
       "add_wash_available": {
         "name": "AddWash povoleno"
       },
