@@ -156,5 +156,12 @@ directly rather than infer an external speaker toggle from the TV.
 record the QN90A hardware findings; [casting latency](investigations/tv-casting-latency.md)
 records the renderer and Gallery measurements from a UE50TU7172.
 
+For 6 s after a key, a TV's sub-polls (the hot and warm reads between polls)
+hold off, and one under way stops before its next resource, so the keys of a
+swipe or a volume burst don't each wait behind a read; the poll every 30 s
+still runs. A volume step went from 0.12-0.74 s to 0.12-0.24 s on a QN50LS03A
+and from 0.63-1.87 s to 0.51-1.16 s on a QN65LS03B, which itself takes about
+0.55 s to answer a key.
+
 TV writes settle for six seconds, as on the soundbar. Native mode writes returning an explicit refusal are accepted as an already-current
 no-op only after the coordinator confirms the exact value with a fresh device GET.
