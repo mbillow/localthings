@@ -146,6 +146,9 @@ _CLOUD_PROBE_INTERVAL_S = 3.0
 
 _LOGGER = logging.getLogger(__name__)
 
+# Families whose resources come from a Tizen TV's SmartThings service.
+_TIZEN_FAMILIES = frozenset({"tv", "monitor", "projector"})
+
 _SAMSUNG_CLOUD_HOST = "connect-v2.samsungiotcloud.com"
 
 
@@ -289,6 +292,13 @@ class DeviceInStandby(CannotConnect):
     """A TV answered from network standby: its power switch reads off."""
 
     error_key = "tv_in_standby"
+
+
+class TvServiceOffline(CannotConnect):
+    """A TV that authenticates us while the service behind its own resources
+    is off, so none of them answer (issue #1186)."""
+
+    error_key = "tv_service_offline"
 
 
 class TokenNotReceived(CannotConnect):
@@ -843,7 +853,7 @@ def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
     from .registry.batch import parse_device0_batch
     from .registry.by_type import for_device_by_oic_type
     from .registry.by_type import resolve as resolve_registry
-    from .registry.flat import BoardInStandby, read_all
+    from .registry.flat import BoardInStandby, read_all, tv_service_offline
     from .registry.identity import (
         proven_ocf_device_id,
         read_identity,
@@ -907,6 +917,13 @@ def _read_device(transport, host: str, port: int, *, mfl: bool = False) -> dict:
         except BoardInStandby as err:
             raise DeviceInStandby(f"{host}:{port} is in standby: {err}") from err
         usable = bool(resources)
+        if (
+            not usable
+            and family is not None
+            and family.name in _TIZEN_FAMILIES
+            and tv_service_offline(transport, logger=_LOGGER)
+        ):
+            raise TvServiceOffline(f"{host}:{port} reports its SmartThings service offline")
     else:
         usable = code == 0x45 and body is not None
         resources = parse_device0_batch(body) if usable and isinstance(body, list) else {}
