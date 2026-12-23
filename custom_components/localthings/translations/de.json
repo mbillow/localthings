@@ -249,6 +249,9 @@
       "diagnosis_start": {
         "name": "Diagnose starten"
       },
+      "auto_clean_start": {
+        "name": "Automatische Reinigung starten"
+      },
       "auto_clean_stop": {
         "name": "Automatische Reinigung stoppen"
       },
@@ -3361,13 +3364,13 @@
     "range_unit_unavailable": {
       "message": "Aktiviere die Fernsteuerung und warte, bis Backofen und Kochfeld inaktiv sind, bevor du die Temperatureinheit änderst."
     },
-    "freeze_wash_requires_off": {
-      "message": "Schalten Sie die Klimaanlage aus, bevor Sie Freeze Wash starten."
+    "cleaning_requires_off": {
+      "message": "Schalten Sie die Klimaanlage aus, bevor Sie einen Reinigungszyklus starten."
     },
-    "freeze_wash_power_updating": {
+    "cleaning_power_updating": {
       "message": "Warte, bis der Betriebszustand der Klimaanlage aktualisiert wurde, und versuche es erneut."
     },
-    "freeze_wash_power_unknown": {
+    "cleaning_power_unknown": {
       "message": "Der Betriebszustand der Klimaanlage konnte nicht bestätigt werden. Prüfe die Verbindung und versuche es erneut."
     },
     "freeze_wash_not_idle": {

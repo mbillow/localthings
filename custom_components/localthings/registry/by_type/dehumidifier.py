@@ -21,7 +21,7 @@ REGISTRY = DeviceRegistry(
             dehumidifier.MODE,
             dehumidifier.HUMIDITY,
             dehumidifier.WATERTANK_LIGHTING,
-            airconditioner.AUTO_CLEAN,
+            airconditioner.AUTO_CLEAN_WITHOUT_START,
             airconditioner.AIR_FILTER,
             airconditioner.MUTE_ONCE,
             air_purifier.DISPLAY,

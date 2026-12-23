@@ -249,6 +249,9 @@
       "diagnosis_start": {
         "name": "Diagnose starten"
       },
+      "auto_clean_start": {
+        "name": "Zelfreiniging starten"
+      },
       "auto_clean_stop": {
         "name": "Zelfreiniging stoppen"
       },
@@ -3361,13 +3364,13 @@
     "range_unit_unavailable": {
       "message": "Schakel de afstandsbediening in en wacht tot de oven en kookplaat niet meer in gebruik zijn voordat je de eenheid wijzigt."
     },
-    "freeze_wash_requires_off": {
-      "message": "Schakel de airconditioner uit voordat je Freeze Wash start."
+    "cleaning_requires_off": {
+      "message": "Schakel de airconditioner uit voordat je een reinigingscyclus start."
     },
-    "freeze_wash_power_updating": {
+    "cleaning_power_updating": {
       "message": "Wacht totdat de aan-uitstatus van de airconditioner is bijgewerkt en probeer het opnieuw."
     },
-    "freeze_wash_power_unknown": {
+    "cleaning_power_unknown": {
       "message": "De aan-uitstatus van de airconditioner kan niet worden bevestigd. Controleer de verbinding en probeer het opnieuw."
     },
     "freeze_wash_not_idle": {

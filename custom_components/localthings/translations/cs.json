@@ -249,6 +249,9 @@
       "diagnosis_start": {
         "name": "Spustit diagnostiku"
       },
+      "auto_clean_start": {
+        "name": "Spustit samočištění"
+      },
       "auto_clean_stop": {
         "name": "Zastavit samočištění"
       },
@@ -3361,13 +3364,13 @@
     "range_unit_unavailable": {
       "message": "Před změnou jednotky zapněte dálkové ovládání a počkejte, až budou trouba a varná deska nečinné."
     },
-    "freeze_wash_requires_off": {
-      "message": "Před spuštěním Freeze Wash vypněte klimatizaci."
+    "cleaning_requires_off": {
+      "message": "Před spuštěním čisticího cyklu vypněte klimatizaci."
     },
-    "freeze_wash_power_updating": {
+    "cleaning_power_updating": {
       "message": "Počkejte na aktualizaci stavu napájení klimatizace a zkuste to znovu."
     },
-    "freeze_wash_power_unknown": {
+    "cleaning_power_unknown": {
       "message": "Nelze potvrdit stav napájení klimatizace. Zkontrolujte připojení a zkuste to znovu."
     },
     "freeze_wash_not_idle": {

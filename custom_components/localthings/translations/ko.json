@@ -249,6 +249,9 @@
       "diagnosis_start": {
         "name": "진단 시작"
       },
+      "auto_clean_start": {
+        "name": "자동 청소 시작"
+      },
       "auto_clean_stop": {
         "name": "자동 청소 정지"
       },
@@ -3361,13 +3364,13 @@
     "range_unit_unavailable": {
       "message": "온도 단위를 변경하려면 원격 제어를 켜고 오븐과 쿡탑이 모두 대기 상태가 될 때까지 기다리세요."
     },
-    "freeze_wash_requires_off": {
-      "message": "Freeze Wash를 시작하기 전에 에어컨을 끄세요."
+    "cleaning_requires_off": {
+      "message": "청소 코스를 시작하기 전에 에어컨을 끄세요."
     },
-    "freeze_wash_power_updating": {
+    "cleaning_power_updating": {
       "message": "에어컨의 전원 상태가 업데이트될 때까지 기다린 후 다시 시도하세요."
     },
-    "freeze_wash_power_unknown": {
+    "cleaning_power_unknown": {
       "message": "에어컨의 전원 상태를 확인할 수 없습니다. 연결을 확인한 후 다시 시도하세요."
     },
     "freeze_wash_not_idle": {
