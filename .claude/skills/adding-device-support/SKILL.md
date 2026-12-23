@@ -81,7 +81,9 @@ print('state_keys:', sorted(state))
 
 `discover()` binds caps (applies `rt_filter`/`match_fn`); `flatten()` applies
 `exists_fn` and produces the final entity values. Use the same routine to
-regenerate a golden.
+regenerate a golden for a single-subdevice fixture. It sees only the master, so
+for a fixture with `oic_res`/`seeds` use `_new_subdevice_aware_state_keys` in
+`tests/test_golden_regression.py`, or the siblings' keys go missing.
 
 **A sibling subdevice's block runs through this unchanged.** `subdevices[i].resources`
 (and `subdevices_skipped[i].resources`) are keyed by *canonical* hrefs —
@@ -99,25 +101,27 @@ loses roughly **half** its entities (measured across the fixture corpus: 843 of
 `resolve(resources, device_types=())` is the only entry point — the
 coordinator, the config flow's probe and the golden-regression harness all
 call it, so the order can't drift between what ships and what the tests
-assert. Four stages, most-specific evidence first:
+assert. Four stages, in this order:
 
-1. **`for_device_by_oic_type(device_types)`** — the primary path whenever a
+1. **`for_device_by_resources(resources)`** — a *distinctive* resource
+   signature. It runs first so it can correct misleading metadata, and it
+   also types boards that report no `/information/vs/0`. A signature needs
+   two independent shapes, so few devices match one.
+2. **`for_device_by_oic_type(device_types)`** — the usual path whenever a
    dump has it. `device_types` is `/oic/d`'s `rt`, looked up against
    `_OIC_TYPE_TO_KEY`. The device naming its own type beats parsing board
-   part numbers, so this always wins when it hits. **Always check this first
-   when triaging a new dump** — see "Adding an /oic/d device type" below.
-2. **`for_device_by_subtype(deviceSubType)`** — the 8888 bridge's
+   part numbers. **Always check this first when triaging a new dump** — see
+   "Adding an /oic/d device type" below.
+3. **`for_device_by_subtype(deviceSubType)`** — the 8888 bridge's
    equivalent, since it serves no `/oic/d`. Each record names its own type in
    `Information.deviceSubType` (`Washer`, `Dryer`, `WallOven`, ...), which
    lands in `/information/vs/0` and is looked up against
    `_DEVICE_SUBTYPE_TO_KEY`. A new 8888 appliance needs a row here, not a
    board token.
-3. **`for_device_by_model(model_num, description)`** — the fallback for
+4. **`for_device_by_model(model_num, description)`** — the fallback for
    everything `/oic/d` doesn't resolve. Both fields come from
    `/information/vs/0`. Board-family tokens are matched against `modelNum`
    first, then `description`, then the fuzzy two-letter consumer-model prefix.
-4. **`for_device_by_resources(resources)`** — for boards that report no
-   `/information/vs/0` at all. Needs a *distinctive* signature.
 
 **`oneUiVersion` is not consulted.** It looks like the obvious signal — the
 device naming its own type, `'7.0 Dishwasher'` — and it used to be stage one.
@@ -153,8 +157,9 @@ carries rules:
   `TestBoardTokenAmbiguity` checks that invariant against every fixture, so a
   new dump exercises it automatically — if it fails, the answer is a narrower
   token, not a reordering.
-- **Two-letter tokens are a last resort.** `'CT'` (legacy gas cooktop) is the
-  only one, and it is loose enough to collide by accident.
+- **Two-letter tokens are a last resort.** `'CT'` (legacy gas cooktop) and
+  `'DF'` (air dresser) are the only ones, and they are loose enough to collide
+  by accident.
 
 Reach past the table only when the evidence isn't a board token:
 
@@ -173,7 +178,7 @@ Reach past the table only when the evidence isn't a board token:
 ### Adding an /oic/d device type
 
 `/oic/d`'s `rt` (OCF's own device-type declaration) is the *primary*
-detection path (`for_device_by_oic_type`, stage 1 above) — it sits outside
+detection path (`for_device_by_oic_type`, stage 2 above) — it sits outside
 the `/device/0` dump, read separately by `registry/identity.read_identity`,
 which fetches three endpoints in one shot:
 - **`/oic/d`** — the device type itself: `n` (device name) and `rt`, a list
@@ -191,8 +196,8 @@ or read live with `read_identity(sess, serial)` if you're driving a device
 directly.
 
 **Whenever you triage a dump, check `identity.device_types` before touching
-`_BOARD_TOKEN_TO_KEY` at all** — the whole point of this stage running first
-is that a real `/oic/d` type makes board-token routing unnecessary. Two
+`_BOARD_TOKEN_TO_KEY` at all** — the whole point of this stage running
+before model strings is that a real `/oic/d` type makes board-token routing unnecessary. Two
 outcomes:
 - The type is already a key in `_OIC_TYPE_TO_KEY` (`registry/by_type/__init__.py`)
   → detection already works; an unbound-hrefs gap on this device is a
@@ -219,9 +224,9 @@ outcomes:
   #659 brought a real robot-vacuum dump and its own `robot_vacuum` registry,
   rather than being pointed at `vacuum_station`, which covers a stick
   vacuum's clean *station* and has no vacuum body to drive.
-- Falls through to `for_device_by_model`/`for_device_by_resources` when
+- Falls through to `for_device_by_subtype` and `for_device_by_model` when
   `device_types` is empty or maps to nothing — most hardware still doesn't
-  populate `/oic/d` usefully, so those two stages stay load-bearing for
+  populate `/oic/d` usefully, so those stages stay load-bearing for
   everything this one doesn't catch.
 - On a multi-subdevice appliance, `device_types` only ever comes from the
   *master's* `/oic/d` (`discover_partitioned`'s `oic_device_types` param) —
@@ -532,7 +537,7 @@ table actually has the row.
    constructed. A fixture that quietly mixes the two is worse than no fixture:
    the whole point of the corpus is that it records what hardware actually did.
 2. Generate `tests/fixtures/golden/<type>.json` (`{"state_keys": [...]}`) with
-   the harness in §2. A multi-subdevice fixture's golden carries a sibling's
+   the harness §2 names for it. A multi-subdevice fixture's golden carries a sibling's
    keys under a prefix (`subdevice1_climate`, `subdevice_<uuid>_climate`)
    alongside the unprefixed master keys — that's the entity-ID namespacing,
    not a bug.
@@ -609,7 +614,7 @@ the dump in this order; each step rules out a different cause.
    `/device/1`, `/device/2` means indexed siblings. `resources['/subdevices/
    vs/0']` carrying a `subdeviceIdList` means a UUID-prefixed tree, and that
    same UUID usually shows up as an href prefix in `/oic/res` too — enumerate
-   whether or not `/<uuid>/device/0` itself answers, per §5's fallback.
+   whether or not `/<uuid>/device/0` itself answers, per step 1.
    Neither present, on a device the owner insists has two subdevices, is the
    interesting case — that's a third mechanism and needs a new dump, not a
    code guess.
