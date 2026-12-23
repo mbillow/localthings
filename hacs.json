@@ -1,6 +1,6 @@
 {
   "name": "LocalThings",
-  "homeassistant": "2025.2.0",
+  "homeassistant": "2025.12.0",
   "zip_release": true,
   "filename": "localthings.zip"
 }

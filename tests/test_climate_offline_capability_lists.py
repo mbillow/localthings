@@ -10,7 +10,7 @@ of the run.
 
 from unittest.mock import AsyncMock, patch
 
-from homeassistant.components.climate import ClimateEntityCapabilityAttribute, HVACMode
+from homeassistant.components.climate import ATTR_HVAC_MODES, HVACMode
 
 from custom_components.localthings.climate import AIRFLOW_HREF, LocalThingsClimate
 from custom_components.localthings.coordinator import LocalThingsCoordinator
@@ -123,7 +123,7 @@ async def test_offline_load_publishes_the_modes_homekit_reads(hass):
     for entity in _climate(hass, restored):
         capabilities = entity.capability_attributes
         assert capabilities is not None
-        modes = capabilities[ClimateEntityCapabilityAttribute.HVAC_MODES]
+        modes = capabilities[ATTR_HVAC_MODES]
         assert modes != [HVACMode.OFF]
         assert HVACMode.OFF in modes
 

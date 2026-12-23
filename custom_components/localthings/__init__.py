@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import inspect
 import logging
 import re
-from typing import Any
 
 from homeassistant import const as ha_const
 from homeassistant.config_entries import ConfigEntry
@@ -39,12 +37,10 @@ _LOGGER = logging.getLogger(__name__)
 # UnitOfDensity is the non-deprecated home for this value from whichever HA
 # release introduces it; CONCENTRATION_MICROGRAMS_PER_CUBIC_METER logs a
 # removal warning (2027.8) on those releases every time it's accessed.
-# hacs.json's floor (2025.2.0) predates UnitOfDensity existing at all, so
+# hacs.json's floor (2025.12) predates UnitOfDensity existing at all, so
 # this is a runtime getattr rather than a static import ty could only ever
-# resolve against one HA generation -- see _relabel_particulate_statistics'
-# own new_unit_class feature-detection below for the same pattern. The
-# getattr short-circuits before the deprecated name is ever touched on a
-# release new enough to have UnitOfDensity.
+# resolve against one HA generation. The getattr short-circuits before the
+# deprecated name is ever touched on a release that has UnitOfDensity.
 _unit_of_density = getattr(ha_const, "UnitOfDensity", None)
 PARTICULATE_UNIT = (
     _unit_of_density.MICROGRAMS_PER_CUBIC_METER
@@ -175,15 +171,10 @@ def _relabel_particulate_statistics(hass: HomeAssistant, entry: ConfigEntry) -> 
         async_update_statistics_metadata,
     )
 
-    kwargs: dict[str, Any] = {"new_unit_of_measurement": PARTICULATE_UNIT}
-    # `new_unit_class` only exists from HA 2025.11; hacs.json still supports
-    # 2025.2, where passing it is a TypeError -- which would propagate out of
-    # async_migrate_entry and fail the whole entry. Where it is supported it
-    # must be named, since omitting it is deprecated from HA 2026.11. µg/m³
-    # has a converter, so the value is 'concentration' rather than None.
-    if "new_unit_class" in inspect.signature(async_update_statistics_metadata).parameters:
-        converter = STATISTIC_UNIT_TO_UNIT_CONVERTER.get(PARTICULATE_UNIT)
-        kwargs["new_unit_class"] = converter.UNIT_CLASS if converter is not None else None
+    # Named because omitting it is deprecated from HA 2026.11. µg/m³ has a
+    # converter, so the value is 'concentration' rather than None.
+    converter = STATISTIC_UNIT_TO_UNIT_CONVERTER.get(PARTICULATE_UNIT)
+    unit_class = converter.UNIT_CLASS if converter is not None else None
 
     ent_reg = er.async_get(hass)
     for registry_entry in er.async_entries_for_config_entry(ent_reg, entry.entry_id):
@@ -193,7 +184,12 @@ def _relabel_particulate_statistics(hass: HomeAssistant, entry: ConfigEntry) -> 
             continue
         _LOGGER.debug("relabelling statistics unit for %s", registry_entry.entity_id)
         try:
-            async_update_statistics_metadata(hass, registry_entry.entity_id, **kwargs)
+            async_update_statistics_metadata(
+                hass,
+                registry_entry.entity_id,
+                new_unit_class=unit_class,
+                new_unit_of_measurement=PARTICULATE_UNIT,
+            )
         except Exception:
             # Relabelling is a convenience: without it the user gets Home
             # Assistant's own units_changed repair, which is where they were

@@ -1,9 +1,20 @@
+import importlib
 import json
+import sys
+from importlib.util import find_spec
 from pathlib import Path
 
 import pytest
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
+# The oldest supported core predates pytest-homeassistant; its harness is the
+# same package under its former name (the min-core group in pyproject.toml).
+if find_spec("pytest_homeassistant") is None:
+    for _module in ("", ".common", ".components", ".components.recorder.common"):
+        sys.modules[f"pytest_homeassistant{_module}"] = importlib.import_module(
+            f"pytest_homeassistant_custom_component{_module}"
+        )
 
 
 @pytest.fixture(autouse=True)
