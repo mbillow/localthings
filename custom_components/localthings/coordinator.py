@@ -62,18 +62,21 @@ from .const import (
     CONF_MODEL,
     CONF_OCF_DEVICE_ID,
     CONF_PORT,
+    CONF_PUSH_INPUT_CHANGES,
     CONF_READ_MODE,
     CONF_SERIAL,
     CONF_TRANSPORT,
     DEFAULT_CAMERA_CASTING,
     DEFAULT_CLOUD_COURSES_ENABLED,
     DEFAULT_LEARN_MODES,
+    DEFAULT_PUSH_INPUT_CHANGES,
     DEVICE_SUPPORT_ISSUE_URL,
     DOMAIN,
     READ_MODE_MFL_PER_HREF,
     READ_MODE_PER_HREF,
     SUMMARY_INTERVAL_S,
     TRANSPORT_LEGACY_HTTP,
+    TROUBLESHOOTING_URL,
 )
 from .credentials import (
     DeviceBinding,
@@ -1413,7 +1416,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     "pending": str(len(pending)),
                     "total": str(len(slots)),
                 },
-                learn_more_url=DEVICE_SUPPORT_ISSUE_URL,
+                learn_more_url=f"{TROUBLESHOOTING_URL}#downloaded-cycles",
             )
         else:
             ir.async_delete_issue(self.hass, DOMAIN, issue_id)
@@ -1786,6 +1789,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # an appliance with a dozen relations at the 5 req/s default.
         sess = self._session
         self._session = None
+        self._observe.drop_partial()
         if sess is not None:
             with contextlib.suppress(Exception):
                 sess.close()
@@ -2102,6 +2106,36 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """The family's advertised hrefs that discovery doesn't read."""
         family = self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)
         return registry_for(family).unread_hrefs
+
+    def _registry_pushed_hrefs(self) -> Mapping[str, frozenset[str]]:
+        family = self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)
+        return registry_for(family).pushed_hrefs
+
+    def _family_pushed_hrefs(self) -> Mapping[str, frozenset[str]]:
+        """The family's pushed_hrefs while CONF_PUSH_INPUT_CHANGES is on; read
+        live, so an options save applies from the next poll."""
+        if not self._entry.options.get(CONF_PUSH_INPUT_CHANGES, DEFAULT_PUSH_INPUT_CHANGES):
+            return {}
+        return self._registry_pushed_hrefs()
+
+    def _hold_pushed_hrefs(self) -> None:
+        """Hold the family's pushed_hrefs the device advertises on the live
+        session (ObserveManager partial mode). Blocking."""
+        sess = self._session
+        if sess is None:
+            return
+        pushed = self._family_pushed_hrefs()
+        hrefs = {h: pushed[h] for h in sorted(pushed) if self.has_href(h)}
+        self._observe.enter_partial_mode(sess, hrefs)
+
+    async def async_release_pushed_hrefs(self) -> None:
+        """Deregister the held pushed_hrefs once CONF_PUSH_INPUT_CHANGES is off.
+        Checked under the session lock: a poll holding it may be subscribing."""
+        if not self._registry_pushed_hrefs():
+            return
+        async with self._session_lock:
+            if self._observe.partial_hrefs and not self._family_pushed_hrefs():
+                await self.hass.async_add_executor_job(self._observe.leave_partial_mode)
 
     def _awake_href(self) -> str | None:
         """The family's DeviceRegistry.awake_href, once an entity is bound
@@ -4125,6 +4159,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 resources = await self.hass.async_add_executor_job(self._poll_once)
                 self._standby_cycle = False
                 self._mark_device_answered()
+                # Not in a cycle ending a failed update: a push would publish
+                # before it ends, while availability still reads failed.
+                if self.last_update_success and self._family_pushed_hrefs():
+                    await self.hass.async_add_executor_job(self._hold_pushed_hrefs)
             except AuthRejected as e:
                 self._standby_cycle = False
                 await self.hass.async_add_executor_job(self._close_session)
@@ -4202,6 +4240,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         )
                         self._observe.downgrade_to_poll()
                         self._resubscribe_due = True
+                    if self.last_update_success and self._family_pushed_hrefs():
+                        await self.hass.async_add_executor_job(self._hold_pushed_hrefs)
 
         if not self._flat:
             await self._async_poll_subdevice_seeds(resources)
@@ -4671,11 +4711,53 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if cache_after_ack and cache_write:
             self._observe.apply(write_href, _optimistic(body), source="optimistic")
             self._observe.mark_write_pending(write_href, settle_s=settle_s)
+        follow_up_fn = getattr(desc, "follow_up_fn", None)
+        if follow_up_fn is not None and not self._is_legacy_http():
+            await self._async_follow_up_write(
+                bound_entity, payload, write_href, follow_up_fn, settle_s
+            )
         # A key press changes nothing a poll would read back promptly, and
         # awaiting one per key stalls a send_command burst behind it.
         if refresh and not isinstance(desc, RemoteDesc):
             await self.async_request_refresh()
         return True
+
+    def _is_legacy_http(self) -> bool:
+        return self._entry.data.get(CONF_TRANSPORT) == TRANSPORT_LEGACY_HTTP
+
+    async def _async_follow_up_write(
+        self,
+        bound_entity: BoundEntity,
+        payload: Any,
+        write_href: str,
+        follow_up_fn: Callable[[Any, dict, dict], tuple[list[str], dict] | None],
+        settle_s: float,
+    ) -> None:
+        """Best-effort secondary write after a primary command succeeded.
+
+        Its failure is only logged: the primary command (an oven Stop) has
+        already succeeded and must not be reported as failed because a
+        follow-up cleanup write was refused or timed out.
+        """
+        resources = self.canonical_resources(bound_entity.subdevice)
+        try:
+            result = follow_up_fn(payload, self.entity_rep(write_href), resources)
+        except Exception as err:
+            self._log.warning("follow-up write_fn failed for %s: %s", write_href, err)
+            return
+        if result is None:
+            return
+        path_segs, body = result
+        follow_href = bound_entity.subdevice.to_actual("/" + "/".join(path_segs))
+        follow_segs = [s for s in follow_href.strip("/").split("/") if s]
+        try:
+            sent = await self._async_put(follow_segs, body, follow_href)
+        except Exception as err:
+            self._log.warning("best-effort follow-up write to %s failed: %s", follow_href, err)
+            return
+        if sent:
+            self._observe.apply(follow_href, body, source="optimistic")
+            self._observe.mark_write_pending(follow_href, settle_s=settle_s)
 
     async def _took_effect(
         self, path_segs: list[str], body: dict | list, *, strict: bool = False

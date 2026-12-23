@@ -63,7 +63,7 @@ LocalThings uses the standards the appliances implement:
 
 - **OCF, the [Open Connectivity Foundation](https://openconnectivity.org/) specification.** Samsung's connected appliances are OCF devices. LocalThings discovers each appliance's resources through `/oic/res` and reads its device type, such as `oic.d.washer`, from `/oic/d`. Where an appliance offers both a standard OCF resource and a Samsung extension for the same state, LocalThings uses the standard one.
 - **CoAP over DTLS.** LocalThings sends Constrained Application Protocol requests, defined in [RFC 7252](https://www.rfc-editor.org/rfc/rfc7252), over an encrypted DTLS session with an X.509 client certificate. It uses CoAP Observe, [RFC 7641](https://www.rfc-editor.org/rfc/rfc7641), for push updates, and block-wise transfer, [RFC 7959](https://www.rfc-editor.org/rfc/rfc7959), for large responses. The [`smartthings-local`](https://github.com/QuiteYellow/SmartThings-Local) library implements the protocol layer.
-- **Home Assistant's own patterns.** Setup, reconfigure and reauthentication run in the UI config flow. A data-update coordinator combines push and polling. DHCP discovery follows an appliance to a new IP address. Repairs notices report gaps. LocalThings redacts diagnostics downloads and translates entity names into twelve languages.
+- **Home Assistant's own patterns.** Setup, reconfigure and reauthentication run in the UI config flow. A data-update coordinator combines push and polling. DHCP discovery follows an appliance to a new IP address. Repairs notices report gaps. LocalThings redacts diagnostics downloads and translates entity names into thirteen languages.
 - **Declarative appliance maps.** Each appliance type is a table that maps the resources an appliance reports to Home Assistant entities. Tests check the tables against 90+ captures from real appliances, so a new model usually needs a table entry and no protocol code.
 
 ---
@@ -147,6 +147,10 @@ Each appliance reports which of its modes a remote may start, and the temperatur
 Some installations run several indoor units from one outdoor unit, all at one IP address. LocalThings finds the extra units after its first connection. Each unit gets its own Home Assistant device and climate card, linked to the main unit. LocalThings skips the unused slots some systems report. If a unit you expect is missing, attach a diagnostics download to an issue.
 
 ---
+
+## Troubleshooting
+
+If an appliance won't set up, stops responding or shows something wrong, start with the [troubleshooting guide](docs/troubleshooting.md). It lists each setup error with its likely causes, and explains how to collect a debug log. If it doesn't solve the problem, open a [support request](https://github.com/mbillow/localthings/issues/new?template=support-request.yml).
 
 ## Reporting a capability gap
 

@@ -181,6 +181,13 @@ DEFAULT_CLOUD_COURSES_ENABLED = True
 CONF_CAMERA_CASTING = "camera_casting"
 DEFAULT_CAMERA_CASTING = False
 
+# Options-flow key (families with pushed_hrefs, the TV): hold OBSERVE
+# relations on those hrefs, so a source switch shows within a second. Off by
+# default: the TV keeps one observer per resource, so while the relations are
+# held the SmartThings cloud gets no input or content changes from it.
+CONF_PUSH_INPUT_CHANGES = "push_input_changes"
+DEFAULT_PUSH_INPUT_CHANGES = False
+
 # The subdevices the user switched off in the options flow, as {key: name};
 # the name labels one whose device is gone. A slot can pass the liveness
 # gate without being hardware (#670, #681), and only the owner can tell;
@@ -283,6 +290,8 @@ CREDENTIAL_GUIDE_URL = (
     "https://github.com/mbillow/localthings/blob/main/docs/credential-acquisition.md"
 )
 ISSUES_URL = "https://github.com/mbillow/localthings/issues"
+TROUBLESHOOTING_URL = "https://github.com/mbillow/localthings/blob/main/docs/troubleshooting.md"
+SMARTTHINGS_ADVANCED_URL = "https://my.smartthings.com/advanced"
 
 # Service names (services.py), shared with config_flow.py so the
 # options-flow debug panel calls the exact same service a user could call

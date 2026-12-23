@@ -72,6 +72,7 @@ from .const import (
     CONF_PSK_IDENTITY,
     CONF_PSK_KEY,
     CONF_PSK_PROFILE,
+    CONF_PUSH_INPUT_CHANGES,
     CONF_READ_MODE,
     CONF_SERIAL,
     CONF_TRANSPORT,
@@ -81,6 +82,7 @@ from .const import (
     DEFAULT_CLOUD_COURSES_ENABLED,
     DEFAULT_FINISH_TIME_HYSTERESIS_MINUTES,
     DEFAULT_LEARN_MODES,
+    DEFAULT_PUSH_INPUT_CHANGES,
     DOMAIN,
     DTLS_ENGINE_MFL,
     ISSUES_URL,
@@ -92,7 +94,9 @@ from .const import (
     READ_MODE_MFL_PER_HREF,
     READ_MODE_PER_HREF,
     SERVICE_WRITE_RESOURCE,
+    SMARTTHINGS_ADVANCED_URL,
     TRANSPORT_LEGACY_HTTP,
+    TROUBLESHOOTING_URL,
 )
 from .credentials import (
     DeviceBinding,
@@ -113,6 +117,7 @@ from .legacy_http_token import (
     CallbackPortUnavailable,
     obtain_device_token,
 )
+from .registry.by_type import registry_for
 from .registry.capabilities.laundry import cycle_options, personal_course_labels
 from .registry.subdevices import MAIN
 from .session import certificate_provider, psk_provider, uses_mfl
@@ -146,6 +151,13 @@ _CLOUD_WAIT_TIMEOUT_S = 180.0
 _CLOUD_PROBE_INTERVAL_S = 3.0
 
 _LOGGER = logging.getLogger(__name__)
+
+# Every form that can show a probe error has to pass these: hassfest rejects a
+# literal URL in a translation, and a missing one replaces the whole message.
+_ERROR_LINKS = {
+    "smartthings_url": SMARTTHINGS_ADVANCED_URL,
+    "troubleshooting_url": TROUBLESHOOTING_URL,
+}
 
 # Families whose resources come from a Tizen TV's SmartThings service.
 _TIZEN_FAMILIES = frozenset({"tv", "monitor", "projector"})
@@ -1669,6 +1681,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             data_schema=self.add_suggested_values_to_schema(schema, user_input),
             errors=errors,
             description_placeholders={
+                **_ERROR_LINKS,
                 "model": "unknown",
                 "port": "unknown",
                 **self._error_placeholders,
@@ -1788,6 +1801,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=errors,
             description_placeholders={
                 "host": self._host,
+                **_ERROR_LINKS,
                 "model": "unknown",
                 "port": "unknown",
                 **self._error_placeholders,
@@ -1949,7 +1963,12 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return ["psk_owner", "psk_peer", "fallback_ca"]
 
     def _psk_placeholders(self) -> dict[str, str]:
-        return {"host": self._host, "guide_url": CREDENTIAL_GUIDE_URL, "issues_url": ISSUES_URL}
+        return {
+            "host": self._host,
+            "guide_url": CREDENTIAL_GUIDE_URL,
+            "issues_url": ISSUES_URL,
+            **_ERROR_LINKS,
+        }
 
     async def async_step_psk_owner(
         self, user_input: dict[str, Any] | None = None
@@ -2211,7 +2230,10 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             step_id=self._legacy_step,
             data_schema=vol.Schema({vol.Optional(CONF_DEVICE_TOKEN, default=""): _TEXT}),
             errors=errors or {},
-            description_placeholders={"host": self._host},
+            description_placeholders={
+                "host": self._host,
+                **_ERROR_LINKS,
+            },
         )
 
     async def async_step_confirm_unknown_type(
@@ -2454,6 +2476,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             description_placeholders={
                 # identity_unproven links the issue tracker.
                 "issues_url": ISSUES_URL,
+                **_ERROR_LINKS,
                 "model": "unknown",
                 "port": "unknown",
                 **self._error_placeholders,
@@ -2587,7 +2610,32 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
             self.config_entry.data.get(CONF_DEVICE_TYPE) == "tv"
         ):
             menu.insert(1, "camera_casting")
+        family = (coord.device_type_name if coord is not None else None) or (
+            self.config_entry.data.get(CONF_DEVICE_TYPE)
+        )
+        if registry_for(family).pushed_hrefs:
+            menu.insert(1, "push_input_changes")
         return self.async_show_menu(step_id="init", menu_options=menu)
+
+    async def async_step_push_input_changes(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """CONF_PUSH_INPUT_CHANGES: see its comment, and docs/samsung-tv.md."""
+        if user_input is not None:
+            return self.async_create_entry(data={**self.config_entry.options, **user_input})
+        return self.async_show_form(
+            step_id="push_input_changes",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        CONF_PUSH_INPUT_CHANGES,
+                        default=self.config_entry.options.get(
+                            CONF_PUSH_INPUT_CHANGES, DEFAULT_PUSH_INPUT_CHANGES
+                        ),
+                    ): bool,
+                }
+            ),
+        )
 
     async def async_step_camera_casting(
         self, user_input: dict[str, Any] | None = None

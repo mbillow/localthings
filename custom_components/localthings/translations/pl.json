@@ -252,6 +252,9 @@
       "diagnosis_start": {
         "name": "Rozpocznij diagnostykę"
       },
+      "auto_clean_start": {
+        "name": "Rozpocznij automatyczne czyszczenie"
+      },
       "auto_clean_stop": {
         "name": "Zatrzymaj automatyczne czyszczenie"
       },
@@ -1847,6 +1850,7 @@
         "name": "Tryb połączenia",
         "state": {
           "observe": "Push (observe)",
+          "partial": "Częściowy push",
           "poll": "Odpytywanie"
         }
       },
@@ -3182,16 +3186,16 @@
       }
     },
     "error": {
-      "no_response": "Brak odpowiedzi spod tego adresu IP — żaden port z zakresu lokalnego API urządzenia (UDP 49152-49160) nie odpowiedział. Sprawdź, czy adres IP jest poprawny, czy urządzenie jest włączone i w tej samej sieci co Home Assistant oraz czy zapora nie blokuje ruchu UDP do niego.",
-      "ports_closed": "Ten adres IP jest osiągalny, ale aktywnie odrzucił każdy port z zakresu lokalnego API (UDP 49152-49160) i nie odpowiedział na kanale wykrywania. Najprawdopodobniej nie jest to urządzenie Samsung albo nie ma włączonego lokalnego API.",
-      "no_dtls_server": "Porty z zakresu lokalnego API są pod tym adresem osiągalne, ale nic nie odpowiedziało na uzgadnianie DTLS. Sprawdź, czy ten adres IP należy do urządzenia, a nie do innego sprzętu w sieci.",
+      "no_response": "Brak odpowiedzi spod tego adresu IP — żaden port z zakresu lokalnego API urządzenia (UDP 49152-49160) nie odpowiedział. Sprawdź, czy adres IP jest poprawny, czy urządzenie jest włączone i w tej samej sieci co Home Assistant oraz czy zapora nie blokuje ruchu UDP do niego. [Przewodnik rozwiązywania problemów]({troubleshooting_url})",
+      "ports_closed": "Ten adres IP jest osiągalny, ale aktywnie odrzucił każdy port z zakresu lokalnego API (UDP 49152-49160) i nie odpowiedział na kanale wykrywania. Najprawdopodobniej nie jest to urządzenie Samsung albo nie ma włączonego lokalnego API. Jeśli adres jest poprawny, sprawdź typ urządzenia na [my.smartthings.com/advanced]({smartthings_url}): LocalThings nie może obsłużyć urządzenia typu MQTT, ponieważ łączy się ono tylko z chmurą Samsunga. [Przewodnik rozwiązywania problemów]({troubleshooting_url})",
+      "no_dtls_server": "Porty z zakresu lokalnego API są pod tym adresem osiągalne, ale nic nie odpowiedziało na uzgadnianie DTLS. Sprawdź, czy ten adres IP należy do urządzenia, a nie do innego sprzętu w sieci. Jeśli adres jest poprawny, sprawdź typ urządzenia na [my.smartthings.com/advanced]({smartthings_url}): LocalThings nie może obsłużyć urządzenia typu MQTT, ponieważ łączy się ono tylko z chmurą Samsunga. [Przewodnik rozwiązywania problemów]({troubleshooting_url})",
       "exec_memory_denied": "Home Assistant nie może tworzyć pamięci wykonywalnej, której biblioteka DTLS potrzebuje do swoich wywołań zwrotnych, więc żaden handshake nie mógł się nawet rozpocząć. To ustawienie hosta Home Assistant, a nie problem z urządzeniem. W instalacji z systemd ustaw MemoryDenyWriteExecute=no (lub usuń tę linię) w jednostce usługi Home Assistant i uruchom ją ponownie. To samo może powodować ustawienie deny_execmem w SELinux lub utwardzone jądra. Dokładny błąd jest w logu Home Assistant.",
       "appliance_no_dtls": "Pod tym adresem znajduje się urządzenie Samsung — przedstawiło się jako {model} na nieszyfrowanym kanale wykrywania i podało {port} jako swój bezpieczny port — ale nigdy nie ukończyło tam uzgadniania DTLS. Problemem nie jest adres. Sprawdź, czy w panelu urządzenia nie wyłączono Zdalnego sterowania lub podobnego ustawienia, i zajrzyj do dziennika Home Assistant po dokładną przyczynę błędu.",
       "non_appliance_stack": "Pod tym adresem IP coś odpowiedziało, ale tylko pomocnicza usługa OCF, a nie usługa samego urządzenia. Jeśli urządzenie jest uśpione lub w trybie czuwania, obudź je i spróbuj ponownie. W przeciwnym razie Home Assistant musi być w tej samej podsieci i sieci VLAN co urządzenie, a nie w sieci bridge Dockera.",
       "multiple_appliances": "Pod tym adresem IP odpowiada więcej niż jedno urządzenie Samsung i LocalThings nie potrafi jeszcze wybrać spośród nich. Zgłoś to w systemie zgłoszeń LocalThings i dołącz log Home Assistant.",
-      "handshake_timeout": "Urządzenie odpowiedziało na porcie lokalnego API, ale nie ukończyło uzgadniania DTLS. Zwykle oznacza to, że wciąż utrzymuje sesję z poprzedniej próby — odczekaj około minuty i spróbuj ponownie.",
+      "handshake_timeout": "Urządzenie odpowiedziało na porcie lokalnego API, ale nie ukończyło uzgadniania DTLS. Zwykle oznacza to, że wciąż utrzymuje sesję z poprzedniej próby — odczekaj około minuty i spróbuj ponownie. [Przewodnik rozwiązywania problemów]({troubleshooting_url})",
       "cert_rejected": "Urządzenie odrzuciło certyfikat. Najprawdopodobniej certyfikat i klucz CA nie pochodzą z CA AC14K_M, któremu ufa to urządzenie, albo do siebie nie pasują. Dokładny alert wysłany przez urządzenie znajdziesz w dzienniku Home Assistant.",
-      "psk_rejected": "Urządzenie odrzuciło klucz współdzielony. Tożsamość lub klucz są nieprawidłowe albo należą do innego urządzenia lub do właściciela, który się od tego czasu zmienił. Dokładny alert znajdziesz w logu Home Assistant.",
+      "psk_rejected": "Urządzenie odrzuciło klucz współdzielony. Tożsamość lub klucz są nieprawidłowe albo należą do innego urządzenia lub do właściciela, który się od tego czasu zmienił. Dokładny alert znajdziesz w logu Home Assistant. [Przewodnik rozwiązywania problemów]({troubleshooting_url})",
       "identity_unproven": "Klucz zadziałał, ale urządzenie nie podało swojego identyfikatora urządzenia OCF przez szyfrowane połączenie, więc LocalThings nie może potwierdzić, które urządzenie ma ten klucz, i go nie doda. Spróbuj ponownie, gdy urządzenie jest wybudzone. Jeśli problem się powtarza, [utwórz zgłoszenie]({issues_url}) i dołącz log Home Assistant.",
       "invalid_psk_identity": "Wprowadź tożsamość jako UUID, na przykład 12345678-1234-1234-1234-123456789abc.",
       "psk_identity_zero_byte": "Ten UUID zawiera bajt zerowy, którego zainstalowany transport nie może przesłać. Zachowaj odzyskaną tożsamość bez zmian.",
@@ -3206,7 +3210,7 @@
       "invalid_ca": "Nie udało się wczytać certyfikatu CA lub klucza prywatnego. Sprawdź, czy zawartość PEM jest poprawna i czy klucz pasuje do certyfikatu.",
       "unknown": "Nieoczekiwany błąd. Szczegóły znajdziesz w dziennikach Home Assistant.",
       "wrong_device": "Pod tym adresem odpowiedziało urządzenie Samsung, ale nie to — zgłosiło inną tożsamość. Sprawdź, czy adres należy do tego urządzenia. Aby dodać to drugie, użyj opcji Dodaj urządzenie.",
-      "token_not_received": "Nie otrzymano tokenu urządzenia. Pozostaw pole puste. Gdy Home Assistant czeka, włącz funkcję Remote Control, Smart Control lub Smart Connect zgodnie z instrukcją obsługi Twojego modelu. Upewnij się, że urządzenie może połączyć się z Home Assistant na porcie 8889. Jeśli nie może, uzyskaj token w inny sposób i wklej go tutaj.",
+      "token_not_received": "Nie otrzymano tokenu urządzenia. Pozostaw pole puste. Gdy Home Assistant czeka, włącz funkcję Remote Control, Smart Control lub Smart Connect zgodnie z instrukcją obsługi Twojego modelu. Upewnij się, że urządzenie może połączyć się z Home Assistant na porcie 8889. Jeśli nie może, uzyskaj token w inny sposób i wklej go tutaj. [Przewodnik rozwiązywania problemów]({troubleshooting_url})",
       "invalid_token": "Urządzenie odrzuciło ten token. Pozostaw pole puste, aby poprosić o nowy.",
       "callback_port_in_use": "Port 8889 jest już zajęty w Home Assistant, zwykle przez wciąż oczekujące żądanie tokenu. Spróbuj ponownie za półtorej minuty.",
       "callback_cert_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło samopodpisany certyfikat Home Assistant. Wklej certyfikat i klucz CA AC14K_M, aby LocalThings podpisał certyfikat, który zostanie zaakceptowany; potem żądanie tokenu zostanie powtórzone.",
@@ -3236,7 +3240,8 @@
           "cloud_courses": "Pobrane cykle",
           "forget_learned_modes": "Zapomnij zapamiętane tryby",
           "debug_write": "Debugowanie: zapis do zasobu",
-          "camera_casting": "Przesyłanie kamer"
+          "camera_casting": "Przesyłanie kamer",
+          "push_input_changes": "Natychmiastowe zmiany wejścia"
         }
       },
       "settings": {
@@ -3322,6 +3327,13 @@
         "data": {
           "camera_casting": "Przesyłaj kamery przez LocalThings (ffmpeg)"
         }
+      },
+      "push_input_changes": {
+        "title": "Natychmiastowe zmiany wejścia",
+        "description": "Gdy ta opcja jest włączona, Home Assistant pokazuje zmianę wejścia tego telewizora w około sekundę, a nie dopiero przy następnym odpytaniu.\n\nTelewizor wysyła te zmiany tylko do jednego odbiorcy. Dopóki opcja jest włączona, odbiorcą jest Home Assistant, więc aplikacja SmartThings przestaje otrzymywać zmiany wejścia i odtwarzania z tego telewizora. Po wyłączeniu opcji wyłącz i ponownie włącz telewizor, aby aplikacja SmartThings znów je otrzymywała.",
+        "data": {
+          "push_input_changes": "Wysyłaj zmiany wejścia do Home Assistanta"
+        }
       }
     },
     "error": {
@@ -3340,7 +3352,7 @@
   "issues": {
     "device_gap": {
       "title": "Niepełna obsługa funkcji dla {device_name}",
-      "description": "Temu urządzeniu brakuje pełnej obsługi funkcji. Albo jego typ nie został rozpoznany, albo część udostępnianych przez nie zasobów nie jest jeszcze odwzorowana. Będzie działać nadal z tym, co jest już obsługiwane. Możesz pomóc w rozszerzeniu obsługi, przechodząc do Ustawienia > Urządzenia i usługi > {device_name} > menu (prawy górny róg) > Pobierz diagnostykę, a następnie zgłaszając ją przy użyciu powiązanego szablonu zgłoszenia."
+      "description": "Temu urządzeniu brakuje pełnej obsługi funkcji. Albo jego typ nie został rozpoznany, albo część udostępnianych przez nie zasobów nie jest jeszcze odwzorowana. Będzie działać nadal z tym, co jest już obsługiwane. Najpierw zaktualizuj LocalThings do najnowszej wersji i uruchom ponownie Home Assistant, ponieważ to urządzenie może być już obsługiwane. Możesz pomóc w rozszerzeniu obsługi, przechodząc do Ustawienia > Urządzenia i usługi > {device_name} > menu (prawy górny róg) > Pobierz diagnostykę, a następnie zgłaszając ją przy użyciu powiązanego szablonu zgłoszenia."
     },
     "cloud_courses_undiscovered": {
       "title": "Pobrane cykle nieskonfigurowane dla {device_name}",
@@ -3355,13 +3367,13 @@
     "range_unit_unavailable": {
       "message": "Przed zmianą jednostki włącz zdalne sterowanie i poczekaj, aż piekarnik i płyta grzewcza będą bezczynne."
     },
-    "freeze_wash_requires_off": {
-      "message": "Wyłącz klimatyzator przed uruchomieniem Freeze Wash."
+    "cleaning_requires_off": {
+      "message": "Wyłącz klimatyzator przed uruchomieniem cyklu czyszczenia."
     },
-    "freeze_wash_power_updating": {
+    "cleaning_power_updating": {
       "message": "Poczekaj na aktualizację stanu zasilania klimatyzatora i spróbuj ponownie."
     },
-    "freeze_wash_power_unknown": {
+    "cleaning_power_unknown": {
       "message": "Nie można potwierdzić stanu zasilania klimatyzatora. Sprawdź połączenie i spróbuj ponownie."
     },
     "freeze_wash_not_idle": {

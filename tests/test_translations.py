@@ -393,3 +393,10 @@ def test_instance_name_templates_lead_with_the_placeholder():
         for platform, key in keys:
             name = entity[platform][key]["name"]
             assert name.startswith("{instance_name}"), (language, platform, key, name)
+
+
+@pytest.mark.parametrize("language", _languages())
+def test_no_catalog_carries_a_literal_url(language):
+    """hassfest rejects one; links go through placeholders."""
+    urls = [path for path, value in _walk_strings(_load(language)) if "://" in value]
+    assert urls == []

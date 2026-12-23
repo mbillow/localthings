@@ -252,6 +252,9 @@
       "diagnosis_start": {
         "name": "Spustiť diagnostiku"
       },
+      "auto_clean_start": {
+        "name": "Spustiť samočistenie"
+      },
       "auto_clean_stop": {
         "name": "Zastaviť samočistenie"
       },
@@ -1847,6 +1850,7 @@
         "name": "Režim pripojenia",
         "state": {
           "observe": "Priebežné aktualizácie (observe)",
+          "partial": "Čiastočné priebežné aktualizácie",
           "poll": "Pravidelné dopytovanie"
         }
       },
@@ -3182,16 +3186,16 @@
       }
     },
     "error": {
-      "no_response": "Z tejto IP adresy neprišla žiadna odpoveď – neodpovedal žiadny port v rozsahu lokálneho API spotrebiča (UDP 49152-49160). Skontrolujte, či je IP adresa správna, či je spotrebič zapnutý a v rovnakej sieti ako Home Assistant a či firewall neblokuje komunikáciu UDP smerujúcu k nemu.",
-      "ports_closed": "Táto IP adresa je dostupná, ale aktívne odmietla spojenie na každom porte v rozsahu lokálneho API (UDP 49152-49160) a na kanáli zisťovania vôbec neodpovedala. Najskôr nejde o spotrebič Samsung, alebo ide o taký, ktorý nemá zapnuté lokálne API.",
-      "no_dtls_server": "Porty v rozsahu lokálneho API sú na tejto adrese dostupné, ale žiadny neodpovedal na nadviazanie spojenia DTLS. Skontrolujte, či IP adresa patrí spotrebiču a nie inému zariadeniu vo vašej sieti.",
+      "no_response": "Z tejto IP adresy neprišla žiadna odpoveď – neodpovedal žiadny port v rozsahu lokálneho API spotrebiča (UDP 49152-49160). Skontrolujte, či je IP adresa správna, či je spotrebič zapnutý a v rovnakej sieti ako Home Assistant a či firewall neblokuje komunikáciu UDP smerujúcu k nemu. [Príručka na riešenie problémov]({troubleshooting_url})",
+      "ports_closed": "Táto IP adresa je dostupná, ale aktívne odmietla spojenie na každom porte v rozsahu lokálneho API (UDP 49152-49160) a na kanáli zisťovania vôbec neodpovedala. Najskôr nejde o spotrebič Samsung, alebo ide o taký, ktorý nemá zapnuté lokálne API. Ak je adresa správna, skontrolujte typ spotrebiča na [my.smartthings.com/advanced]({smartthings_url}): spotrebič s typom MQTT LocalThings nemôže podporovať, pretože sa pripája iba ku cloudu Samsungu. [Príručka na riešenie problémov]({troubleshooting_url})",
+      "no_dtls_server": "Porty v rozsahu lokálneho API sú na tejto adrese dostupné, ale žiadny neodpovedal na nadviazanie spojenia DTLS. Skontrolujte, či IP adresa patrí spotrebiču a nie inému zariadeniu vo vašej sieti. Ak je adresa správna, skontrolujte typ spotrebiča na [my.smartthings.com/advanced]({smartthings_url}): spotrebič s typom MQTT LocalThings nemôže podporovať, pretože sa pripája iba ku cloudu Samsungu. [Príručka na riešenie problémov]({troubleshooting_url})",
       "exec_memory_denied": "Home Assistant nemá povolené vytvárať spustiteľnú pamäť, ktorú knižnica DTLS potrebuje pre svoje spätné volania, takže handshake sa nemohol ani začať. Ide o nastavenie hostiteľa Home Assistant, nie o problém spotrebiča. Pri inštalácii so systemd nastavte v servisnej jednotke Home Assistant MemoryDenyWriteExecute=no (alebo riadok odstráňte) a službu reštartujte. To isté môže spôsobiť nastavenie deny_execmem v SELinuxe alebo zabezpečené jadrá. Presná chyba je v logu Home Assistant.",
       "appliance_no_dtls": "Na tejto adrese je spotrebič Samsung — cez nešifrovaný kanál zisťovania sa predstavil ako {model} a ako svoj zabezpečený port uviedol {port} — no nadviazanie spojenia DTLS na ňom nikdy nedokončil. Adresa teda nie je problém. Skontrolujte, či spotrebič nemá na paneli vypnuté diaľkové ovládanie alebo podobné nastavenie, a presnú príčinu zlyhania nájdete v protokole Home Assistant.",
       "non_appliance_stack": "Na tejto IP adrese niečo odpovedalo, ale len pomocná služba OCF, nie služba samotného spotrebiča. Ak spotrebič spí alebo je v pohotovostnom režime, zobuďte ho a skúste to znova. Inak musí byť Home Assistant v rovnakej podsieti a VLAN ako spotrebič, a nie v sieti Docker bridge.",
       "multiple_appliances": "Na tejto IP adrese odpovedá viac ako jeden spotrebič Samsung a LocalThings medzi nimi zatiaľ nevie vybrať. Nahláste to prosím v systéme hlásení chýb LocalThings a priložte log Home Assistanta.",
-      "handshake_timeout": "Spotrebič odpovedal na porte lokálneho API, ale nedokončil nadviazanie spojenia DTLS ani po opakovanom pokuse. Skúste to znova. Ak to stále zlyháva, reštart spotrebiča uvoľní spojenia, ktoré ešte drží; presnú chybu nájdete v logu Home Assistantu.",
+      "handshake_timeout": "Spotrebič odpovedal na porte lokálneho API, ale nedokončil nadviazanie spojenia DTLS ani po opakovanom pokuse. Skúste to znova. Ak to stále zlyháva, reštart spotrebiča uvoľní spojenia, ktoré ešte drží; presnú chybu nájdete v logu Home Assistantu. [Príručka na riešenie problémov]({troubleshooting_url})",
       "cert_rejected": "Spotrebič odmietol certifikát. Certifikát a kľúč CA pravdepodobne nepatria CA AC14K_M, ktorej tento spotrebič dôveruje, alebo sa navzájom nezhodujú. Presné upozornenie odoslané spotrebičom nájdete v protokole Home Assistant.",
-      "psk_rejected": "Spotrebič odmietol vopred zdieľaný kľúč. Identita alebo kľúč sú nesprávne, alebo patria inému spotrebiču či vlastníkovi, ktorý sa medzitým zmenil. Presný alert je v logu Home Assistant.",
+      "psk_rejected": "Spotrebič odmietol vopred zdieľaný kľúč. Identita alebo kľúč sú nesprávne, alebo patria inému spotrebiču či vlastníkovi, ktorý sa medzitým zmenil. Presný alert je v logu Home Assistant. [Príručka na riešenie problémov]({troubleshooting_url})",
       "identity_unproven": "Kľúč fungoval, ale spotrebič cez šifrované spojenie nenahlásil svoje ID zariadenia OCF, takže LocalThings nemôže potvrdiť, ktorý spotrebič kľúč drží, a nepridá ho. Skúste to znova, keď je spotrebič prebudený. Ak sa to opakuje, [založte issue]({issues_url}) a priložte log Home Assistant.",
       "invalid_psk_identity": "Zadajte identitu ako UUID, napríklad 12345678-1234-1234-1234-123456789abc.",
       "psk_identity_zero_byte": "Toto UUID obsahuje nulový bajt, ktorý nainštalovaný transport nedokáže odoslať. Obnovenú identitu ponechajte bez zmeny.",
@@ -3206,7 +3210,7 @@
       "invalid_ca": "Certifikát CA alebo súkromný kľúč sa nepodarilo načítať. Overte, či je obsah PEM správny a či kľúč zodpovedá certifikátu.",
       "unknown": "Neočakávaná chyba. Podrobnosti nájdete v protokoloch Home Assistant.",
       "wrong_device": "Na tejto adrese odpovedal spotrebič Samsung, ale nie je to tento spotrebič – nahlásil inú identitu. Skontrolujte, či adresa patrí tomuto spotrebiču. Ak chcete pridať ten druhý, použite možnosť Pridať zariadenie.",
-      "token_not_received": "Nedorazil žiadny token zariadenia. Nechajte pole prázdne a skúste to znova. Kým Home Assistant čaká, zapnite podľa návodu k svojmu modelu funkciu Remote Control, Smart Control alebo Smart Connect. Uistite sa, že sa spotrebič dostane k Home Assistant na port 8889. Ak nie, získajte token iným spôsobom a vložte ho sem.",
+      "token_not_received": "Nedorazil žiadny token zariadenia. Nechajte pole prázdne a skúste to znova. Kým Home Assistant čaká, zapnite podľa návodu k svojmu modelu funkciu Remote Control, Smart Control alebo Smart Connect. Uistite sa, že sa spotrebič dostane k Home Assistant na port 8889. Ak nie, získajte token iným spôsobom a vložte ho sem. [Príručka na riešenie problémov]({troubleshooting_url})",
       "invalid_token": "Spotrebič tento token zariadenia odmietol. Nechajte pole prázdne a požiadajte o nový.",
       "callback_port_in_use": "Port 8889 je v Home Assistant už obsadený, zvyčajne ešte čakajúcou žiadosťou o token. Skúste to znova o minútu a pol.",
       "callback_cert_rejected": "Spotrebič sa ozval späť na porte 8889, ale odmietol certifikát Home Assistant podpísaný sám sebou. Vložte certifikát a kľúč CA AC14K_M, aby LocalThings podpísal certifikát, ktorý prijme; žiadosť o token sa potom spustí znova.",
@@ -3236,7 +3240,8 @@
           "cloud_courses": "Stiahnuté cykly",
           "forget_learned_modes": "Zabudnúť zapamätané režimy",
           "debug_write": "Ladenie: zápis do prostriedku",
-          "camera_casting": "Prenos kamier"
+          "camera_casting": "Prenos kamier",
+          "push_input_changes": "Okamžité zmeny vstupu"
         }
       },
       "settings": {
@@ -3322,6 +3327,13 @@
         "data": {
           "camera_casting": "Prenášať kamery cez LocalThings (ffmpeg)"
         }
+      },
+      "push_input_changes": {
+        "title": "Okamžité zmeny vstupu",
+        "description": "Keď je táto voľba zapnutá, Home Assistant zobrazí zmenu vstupu na tomto televízore zhruba do sekundy, a nie až pri ďalšom dotaze.\n\nTelevízor tieto zmeny posiela len jednému príjemcovi. Kým je voľba zapnutá, je týmto príjemcom Home Assistant, takže aplikácia SmartThings pri tomto televízore prestane dostávať zmeny vstupu a prehrávaného obsahu. Po vypnutí voľby televízor vypnite a znova zapnite, aby ich aplikácia SmartThings opäť dostávala.",
+        "data": {
+          "push_input_changes": "Posielať zmeny vstupu do Home Assistantu"
+        }
       }
     },
     "error": {
@@ -3340,7 +3352,7 @@
   "issues": {
     "device_gap": {
       "title": "Neúplné pokrytie funkcií pre {device_name}",
-      "description": "Toto zariadenie nemá úplné pokrytie funkcií. Buď nebol rozpoznaný jeho typ spotrebiča, alebo niektoré prostriedky, ktoré poskytuje, ešte nie sú spracované. Naďalej bude fungovať so všetkými už podporovanými funkciami. S rozšírením podpory môžete pomôcť tak, že prejdete do Nastavenia > Zariadenia a služby > {device_name} > ponuka (vpravo hore) > Stiahnuť diagnostiku a priložíte ju k hláseniu vytvorenému pomocou odkazovanej šablóny problému."
+      "description": "Toto zariadenie nemá úplné pokrytie funkcií. Buď nebol rozpoznaný jeho typ spotrebiča, alebo niektoré prostriedky, ktoré poskytuje, ešte nie sú spracované. Naďalej bude fungovať so všetkými už podporovanými funkciami. Najprv aktualizujte LocalThings na najnovšiu verziu a reštartujte Home Assistant, pretože toto zariadenie už môže byť podporované. S rozšírením podpory môžete pomôcť tak, že prejdete do Nastavenia > Zariadenia a služby > {device_name} > ponuka (vpravo hore) > Stiahnuť diagnostiku a priložíte ju k hláseniu vytvorenému pomocou odkazovanej šablóny problému."
     },
     "cloud_courses_undiscovered": {
       "title": "Stiahnuté cykly nie sú nastavené pre {device_name}",
@@ -3355,13 +3367,13 @@
     "range_unit_unavailable": {
       "message": "Pred zmenou jednotky zapnite diaľkové ovládanie a počkajte, kým budú rúra a varná doska nečinné."
     },
-    "freeze_wash_requires_off": {
-      "message": "Pred spustením Freeze Wash vypnite klimatizáciu."
+    "cleaning_requires_off": {
+      "message": "Pred spustením čistiaceho cyklu vypnite klimatizáciu."
     },
-    "freeze_wash_power_updating": {
+    "cleaning_power_updating": {
       "message": "Počkajte na aktualizáciu stavu napájania klimatizácie a skúste to znova."
     },
-    "freeze_wash_power_unknown": {
+    "cleaning_power_unknown": {
       "message": "Nie je možné potvrdiť stav napájania klimatizácie. Skontrolujte pripojenie a skúste to znova."
     },
     "freeze_wash_not_idle": {

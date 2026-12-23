@@ -354,8 +354,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # toggle not working. Every other option (CONF_LEARN_MODES,
     # CONF_BYPASS_REMOTE_CONTROL, ...) is read live on its own next use and
     # has no comparable standing state to refresh, so this listener exists
-    # for cloud courses and the subdevice choice, which reloads, rather than
-    # as a general options-changed hook. Must be a coroutine function -- HA wraps
+    # for cloud courses, the subdevice choice, which reloads, and the TV's
+    # held push relations (CONF_PUSH_INPUT_CHANGES), rather than as a general
+    # options-changed hook. Must be a coroutine function -- HA wraps
     # whatever an update listener returns in async_create_task, which raises
     # on a plain callback's None.
     entry.async_on_unload(entry.add_update_listener(_async_options_updated))
@@ -390,6 +391,7 @@ async def _async_options_updated(hass: HomeAssistant, entry: ConfigEntry) -> Non
     else:
         # Ends a camera this TV is casting; the views refuse it from now on.
         await coordinator.playback.async_close()
+    await coordinator.async_release_pushed_hrefs()
     coordinator._on_cloud_courses_changed()
 
 

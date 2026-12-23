@@ -252,6 +252,9 @@
       "diagnosis_start": {
         "name": "진단 시작"
       },
+      "auto_clean_start": {
+        "name": "자동 청소 시작"
+      },
       "auto_clean_stop": {
         "name": "자동 청소 정지"
       },
@@ -1847,6 +1850,7 @@
         "name": "연결 모드",
         "state": {
           "observe": "푸시(OBSERVE)",
+          "partial": "부분 푸시",
           "poll": "폴링"
         }
       },
@@ -3182,16 +3186,16 @@
       }
     },
     "error": {
-      "no_response": "해당 IP 주소에서 응답이 없습니다. 가전제품의 로컬 API 포트 범위(UDP 49152-49160)에 있는 어떤 포트에서도 응답하지 않았습니다. IP 주소가 올바른지, 가전제품의 전원이 켜져 있고 Home Assistant와 같은 네트워크에 연결되어 있는지, 방화벽이 가전제품으로 향하는 UDP 트래픽을 차단하고 있지 않은지 확인하세요.",
-      "ports_closed": "해당 IP 주소에는 연결할 수 있지만, 로컬 API 포트 범위(UDP 49152-49160)의 모든 포트가 연결을 거부했고 검색 채널에서도 응답이 전혀 없었습니다. 삼성 가전제품이 아니거나, 로컬 API가 활성화되지 않은 기기일 가능성이 큽니다.",
-      "no_dtls_server": "해당 주소의 로컬 API 포트 범위에는 연결할 수 있지만, DTLS 핸드셰이크에 응답하는 서버가 없습니다. IP 주소가 네트워크의 다른 기기가 아닌 해당 가전제품의 주소인지 확인하세요.",
+      "no_response": "해당 IP 주소에서 응답이 없습니다. 가전제품의 로컬 API 포트 범위(UDP 49152-49160)에 있는 어떤 포트에서도 응답하지 않았습니다. IP 주소가 올바른지, 가전제품의 전원이 켜져 있고 Home Assistant와 같은 네트워크에 연결되어 있는지, 방화벽이 가전제품으로 향하는 UDP 트래픽을 차단하고 있지 않은지 확인하세요. [문제 해결 가이드]({troubleshooting_url})",
+      "ports_closed": "해당 IP 주소에는 연결할 수 있지만, 로컬 API 포트 범위(UDP 49152-49160)의 모든 포트가 연결을 거부했고 검색 채널에서도 응답이 전혀 없었습니다. 삼성 가전제품이 아니거나, 로컬 API가 활성화되지 않은 기기일 가능성이 큽니다. 주소가 맞다면 [my.smartthings.com/advanced]({smartthings_url})에서 가전제품의 유형을 확인하세요. MQTT로 표시된 가전제품은 삼성 클라우드에만 연결되므로 LocalThings에서 지원할 수 없습니다. [문제 해결 가이드]({troubleshooting_url})",
+      "no_dtls_server": "해당 주소의 로컬 API 포트 범위에는 연결할 수 있지만, DTLS 핸드셰이크에 응답하는 서버가 없습니다. IP 주소가 네트워크의 다른 기기가 아닌 해당 가전제품의 주소인지 확인하세요. 주소가 맞다면 [my.smartthings.com/advanced]({smartthings_url})에서 가전제품의 유형을 확인하세요. MQTT로 표시된 가전제품은 삼성 클라우드에만 연결되므로 LocalThings에서 지원할 수 없습니다. [문제 해결 가이드]({troubleshooting_url})",
       "exec_memory_denied": "Home Assistant가 DTLS 라이브러리의 콜백에 필요한 실행 가능 메모리를 만들 수 없어 핸드셰이크를 시작조차 하지 못했습니다. 기기 문제가 아니라 Home Assistant 호스트의 설정 문제입니다. systemd로 설치했다면 Home Assistant 서비스 유닛에서 MemoryDenyWriteExecute=no로 설정하거나 해당 줄을 삭제한 뒤 다시 시작하세요. SELinux의 deny_execmem 설정이나 보안 강화 커널도 같은 문제를 일으킬 수 있습니다. 정확한 오류는 Home Assistant 로그에 있습니다.",
       "appliance_no_dtls": "해당 주소는 삼성 가전제품입니다. 암호화되지 않은 검색 채널을 통해 모델을 \"{model}\"(으)로 알리고 보안 포트를 {port}(으)로 알렸지만, 해당 포트에서 DTLS 핸드셰이크를 완료하지 못했습니다. 주소 자체는 문제가 아닙니다. 가전제품 조작부에서 스마트 컨트롤 등의 설정이 꺼져 있지 않은지 확인하고, 정확한 실패 원인은 Home Assistant 로그에서 확인하세요.",
       "non_appliance_stack": "해당 IP 주소에서 응답이 있었지만 가전제품 자체의 서비스가 아니라 보조 OCF 서비스만 응답했습니다. 가전제품이 절전 또는 대기 상태라면 깨운 뒤 다시 시도하세요. 그렇지 않다면 Home Assistant가 가전제품과 같은 서브넷과 VLAN에 있어야 하며 Docker 브리지 네트워크에 있으면 안 됩니다.",
       "multiple_appliances": "해당 IP 주소에서 둘 이상의 삼성 가전제품이 응답하며, LocalThings는 아직 그중 하나를 선택할 수 없습니다. LocalThings 이슈 트래커에 Home Assistant 로그와 함께 알려 주세요.",
-      "handshake_timeout": "가전제품이 로컬 API 포트에서 응답했지만 재시도 후에도 DTLS 핸드셰이크를 완료하지 않았습니다. 다시 시도하세요. 계속 실패하면 가전제품을 다시 시작하면 아직 유지 중인 연결이 정리됩니다. 정확한 오류는 Home Assistant 로그에서 확인할 수 있습니다.",
+      "handshake_timeout": "가전제품이 로컬 API 포트에서 응답했지만 재시도 후에도 DTLS 핸드셰이크를 완료하지 않았습니다. 다시 시도하세요. 계속 실패하면 가전제품을 다시 시작하면 아직 유지 중인 연결이 정리됩니다. 정확한 오류는 Home Assistant 로그에서 확인할 수 있습니다. [문제 해결 가이드]({troubleshooting_url})",
       "cert_rejected": "가전제품이 인증서를 거부했습니다. CA 인증서와 키가 이 가전제품에서 신뢰하는 AC14K_M CA의 것이 아니거나 서로 일치하지 않을 가능성이 큽니다. 가전제품이 보낸 정확한 경고는 Home Assistant 로그에 기록됩니다.",
-      "psk_rejected": "기기가 사전 공유 키를 거부했습니다. ID나 키가 잘못되었거나, 다른 기기 또는 이후 바뀐 소유자의 것입니다. 정확한 경고는 Home Assistant 로그에 기록됩니다.",
+      "psk_rejected": "기기가 사전 공유 키를 거부했습니다. ID나 키가 잘못되었거나, 다른 기기 또는 이후 바뀐 소유자의 것입니다. 정확한 경고는 Home Assistant 로그에 기록됩니다. [문제 해결 가이드]({troubleshooting_url})",
       "identity_unproven": "키는 작동했지만 기기가 암호화된 연결로 OCF 기기 ID를 알려 주지 않아, LocalThings가 어느 기기가 키를 가지고 있는지 확인할 수 없으므로 추가하지 않습니다. 기기가 깨어 있을 때 다시 시도하세요. 계속 발생하면 Home Assistant 로그와 함께 [이슈를 등록해 주세요]({issues_url}).",
       "invalid_psk_identity": "ID를 UUID 형식으로 입력하세요. 예: 12345678-1234-1234-1234-123456789abc",
       "psk_identity_zero_byte": "이 UUID에는 설치된 전송 계층이 보낼 수 없는 0 바이트가 들어 있습니다. 복구한 ID를 변경하지 마세요.",
@@ -3206,7 +3210,7 @@
       "invalid_ca": "CA 인증서 또는 개인 키를 불러올 수 없습니다. PEM 내용이 올바르고 키가 인증서와 일치하는지 확인하세요.",
       "unknown": "예기치 않은 오류가 발생했습니다. 자세한 내용은 Home Assistant 로그에서 확인하세요.",
       "wrong_device": "해당 주소에서 삼성 가전제품이 응답했지만 이 기기가 아닙니다. 다른 신원을 보고했습니다. 주소가 이 가전제품의 것인지 확인하세요. 다른 기기를 추가하려면 기기 추가를 사용하세요.",
-      "token_not_received": "기기 토큰이 도착하지 않았습니다. 칸을 비워 두고 다시 시도하세요. Home Assistant가 기다리는 동안 사용 설명서에 따라 해당 모델의 Remote Control, Smart Control 또는 Smart Connect 기능을 켜세요. 가전이 8889 포트로 Home Assistant에 연결할 수 있는지 확인하십시오. 연결할 수 없으면 다른 방법으로 토큰을 구해 여기에 붙여넣으십시오.",
+      "token_not_received": "기기 토큰이 도착하지 않았습니다. 칸을 비워 두고 다시 시도하세요. Home Assistant가 기다리는 동안 사용 설명서에 따라 해당 모델의 Remote Control, Smart Control 또는 Smart Connect 기능을 켜세요. 가전이 8889 포트로 Home Assistant에 연결할 수 있는지 확인하십시오. 연결할 수 없으면 다른 방법으로 토큰을 구해 여기에 붙여넣으십시오. [문제 해결 가이드]({troubleshooting_url})",
       "invalid_token": "가전제품이 해당 기기 토큰을 거부했습니다. 새 토큰을 요청하려면 칸을 비워 두세요.",
       "callback_port_in_use": "Home Assistant의 포트 8889가 이미 사용 중입니다. 보통 아직 대기 중인 토큰 요청 때문입니다. 1분 30초 후에 다시 시도하세요.",
       "callback_cert_rejected": "가전이 포트 8889로 콜백했지만 Home Assistant의 자체 서명 인증서를 거부했습니다. LocalThings가 기기가 받아들일 인증서에 서명할 수 있도록 AC14K_M CA 인증서와 키를 붙여 넣으세요. 그러면 토큰 요청이 다시 실행됩니다.",
@@ -3236,7 +3240,8 @@
           "cloud_courses": "다운로드 코스",
           "forget_learned_modes": "기억된 모드 지우기",
           "debug_write": "디버그: 리소스에 쓰기",
-          "camera_casting": "카메라 전송"
+          "camera_casting": "카메라 전송",
+          "push_input_changes": "즉시 입력 변경"
         }
       },
       "settings": {
@@ -3322,6 +3327,13 @@
         "data": {
           "camera_casting": "LocalThings로 카메라 전송 (ffmpeg)"
         }
+      },
+      "push_input_changes": {
+        "title": "즉시 입력 변경",
+        "description": "이 옵션을 켜면 Home Assistant가 이 TV의 입력 변경을 다음 폴링을 기다리지 않고 약 1초 안에 표시합니다.\n\nTV는 이러한 변경을 하나의 수신자에게만 보냅니다. 이 옵션이 켜져 있는 동안에는 그 수신자가 Home Assistant이므로 SmartThings 앱은 이 TV의 입력 및 재생 변경을 받지 못합니다. 옵션을 끈 후 TV를 껐다가 다시 켜면 SmartThings 앱이 다시 변경을 받습니다.",
+        "data": {
+          "push_input_changes": "입력 변경을 Home Assistant로 즉시 전송"
+        }
       }
     },
     "error": {
@@ -3340,7 +3352,7 @@
   "issues": {
     "device_gap": {
       "title": "{device_name}의 기능 지원이 완전하지 않음",
-      "description": "이 기기의 일부 기능이 아직 완전히 지원되지 않습니다. 가전제품 유형이 인식되지 않았거나, 기기가 제공하는 일부 리소스가 아직 구현되지 않았습니다. 현재 지원되는 기능은 계속 사용할 수 있습니다. 설정 > 기기 및 서비스 > {device_name} > 오른쪽 위 메뉴 > 진단 정보 다운로드로 이동하여 진단 정보를 내려받은 뒤, 연결된 이슈 양식에 첨부하면 지원 범위를 넓히는 데 도움을 줄 수 있습니다."
+      "description": "이 기기의 일부 기능이 아직 완전히 지원되지 않습니다. 가전제품 유형이 인식되지 않았거나, 기기가 제공하는 일부 리소스가 아직 구현되지 않았습니다. 현재 지원되는 기능은 계속 사용할 수 있습니다. 먼저 LocalThings를 최신 버전으로 업데이트하고 Home Assistant를 다시 시작하세요. 최신 버전에서 이미 이 기기를 지원할 수 있습니다. 설정 > 기기 및 서비스 > {device_name} > 오른쪽 위 메뉴 > 진단 정보 다운로드로 이동하여 진단 정보를 내려받은 뒤, 연결된 이슈 양식에 첨부하면 지원 범위를 넓히는 데 도움을 줄 수 있습니다."
     },
     "cloud_courses_undiscovered": {
       "title": "{device_name}의 다운로드 코스가 설정되지 않음",
@@ -3355,13 +3367,13 @@
     "range_unit_unavailable": {
       "message": "온도 단위를 변경하려면 원격 제어를 켜고 오븐과 쿡탑이 모두 대기 상태가 될 때까지 기다리세요."
     },
-    "freeze_wash_requires_off": {
-      "message": "Freeze Wash를 시작하기 전에 에어컨을 끄세요."
+    "cleaning_requires_off": {
+      "message": "청소 코스를 시작하기 전에 에어컨을 끄세요."
     },
-    "freeze_wash_power_updating": {
+    "cleaning_power_updating": {
       "message": "에어컨의 전원 상태가 업데이트될 때까지 기다린 후 다시 시도하세요."
     },
-    "freeze_wash_power_unknown": {
+    "cleaning_power_unknown": {
       "message": "에어컨의 전원 상태를 확인할 수 없습니다. 연결을 확인한 후 다시 시도하세요."
     },
     "freeze_wash_not_idle": {

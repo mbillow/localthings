@@ -1259,11 +1259,11 @@ def test_freeze_wash_start_requires_power_off():
     assert validate("On", rep, {"/power/0": {"value": False}}) is None
     assert validate("On", rep, {"/power/vs/0": {"x.com.samsung.da.power": "Off"}}) is None
 
-    assert validate("On", rep, {"/power/0": {"value": True}}) == "freeze_wash_requires_off"
+    assert validate("On", rep, {"/power/0": {"value": True}}) == "cleaning_requires_off"
 
     assert (
         validate("On", rep, {"/power/vs/0": {"x.com.samsung.da.power": "On"}})
-        == "freeze_wash_requires_off"
+        == "cleaning_requires_off"
     )
 
     assert (
@@ -1275,10 +1275,10 @@ def test_freeze_wash_start_requires_power_off():
                 "/power/vs/0": {"x.com.samsung.da.power": "On"},
             },
         )
-        == "freeze_wash_power_updating"
+        == "cleaning_power_updating"
     )
 
-    assert validate("On", rep, {}) == "freeze_wash_power_unknown"
+    assert validate("On", rep, {}) == "cleaning_power_unknown"
 
 
 def test_freeze_wash_start_power_status_disagreement():
@@ -1289,14 +1289,14 @@ def test_freeze_wash_start_power_status_disagreement():
         "/power/0": {"value": True},
         "/power/vs/0": {"x.com.samsung.da.power": "Off"},
     }
-    assert validate("On", rep, resources) == "freeze_wash_power_updating"
+    assert validate("On", rep, resources) == "cleaning_power_updating"
 
     resources["/power/0"]["value"] = False
     assert validate("On", rep, resources) is None
 
     resources["/power/0"]["value"] = True
     resources["/power/vs/0"]["x.com.samsung.da.power"] = "On"
-    assert validate("On", rep, resources) == "freeze_wash_requires_off"
+    assert validate("On", rep, resources) == "cleaning_requires_off"
 
 
 def test_freeze_wash_start_requires_idle_cleaning():
