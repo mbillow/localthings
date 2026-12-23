@@ -249,6 +249,9 @@
       "diagnosis_start": {
         "name": "Diagnosztika indítása"
       },
+      "auto_clean_start": {
+        "name": "Automatikus tisztítás indítása"
+      },
       "auto_clean_stop": {
         "name": "Automatikus tisztítás leállítása"
       },
@@ -1844,6 +1847,7 @@
         "name": "Kapcsolati mód",
         "state": {
           "observe": "Push (megfigyelés)",
+          "partial": "Részleges push",
           "poll": "Lekérdezés"
         }
       },
@@ -3179,16 +3183,16 @@
       }
     },
     "error": {
-      "no_response": "Nem érkezett válasz erről az IP-címről – a készülék helyi API-tartományának (UDP 49152-49160) egyik portján sem. Ellenőrizze, hogy helyes-e az IP-cím, be van-e kapcsolva a készülék, ugyanazon a hálózaton van-e, mint a Home Assistant, és hogy nem dobja-e el tűzfal a neki küldött UDP-forgalmat.",
-      "ports_closed": "Az IP-cím elérhető, de a helyi API-tartomány (UDP 49152-49160) minden portját kifejezetten elutasította, és a felderítési csatornán sem válaszolt. Valószínűleg nem Samsung készülék, vagy nincs rajta engedélyezve a helyi API.",
-      "no_dtls_server": "Ezen a címen a helyi API-tartomány portjai elérhetők, de semmi sem válaszolt a DTLS-kézfogásra. Ellenőrizze, hogy az IP-cím a készülékhez tartozik-e, és nem a hálózat másik eszközéhez.",
+      "no_response": "Nem érkezett válasz erről az IP-címről – a készülék helyi API-tartományának (UDP 49152-49160) egyik portján sem. Ellenőrizze, hogy helyes-e az IP-cím, be van-e kapcsolva a készülék, ugyanazon a hálózaton van-e, mint a Home Assistant, és hogy nem dobja-e el tűzfal a neki küldött UDP-forgalmat. [Hibaelhárítási útmutató]({troubleshooting_url})",
+      "ports_closed": "Az IP-cím elérhető, de a helyi API-tartomány (UDP 49152-49160) minden portját kifejezetten elutasította, és a felderítési csatornán sem válaszolt. Valószínűleg nem Samsung készülék, vagy nincs rajta engedélyezve a helyi API. Ha a cím helyes, ellenőrizze a készülék típusát a [my.smartthings.com/advanced]({smartthings_url}) oldalon: ha ott MQTT szerepel, a LocalThings nem tudja támogatni, mert a készülék csak a Samsung felhőjéhez csatlakozik. [Hibaelhárítási útmutató]({troubleshooting_url})",
+      "no_dtls_server": "Ezen a címen a helyi API-tartomány portjai elérhetők, de semmi sem válaszolt a DTLS-kézfogásra. Ellenőrizze, hogy az IP-cím a készülékhez tartozik-e, és nem a hálózat másik eszközéhez. Ha a cím helyes, ellenőrizze a készülék típusát a [my.smartthings.com/advanced]({smartthings_url}) oldalon: ha ott MQTT szerepel, a LocalThings nem tudja támogatni, mert a készülék csak a Samsung felhőjéhez csatlakozik. [Hibaelhárítási útmutató]({troubleshooting_url})",
       "exec_memory_denied": "A Home Assistant nem hozhat létre végrehajtható memóriát, amelyre a DTLS-könyvtárnak a visszahívásaihoz szüksége van, ezért a kézfogás el sem kezdődhetett. Ez a Home Assistantot futtató gép beállítása, nem a készülék hibája. Systemd-alapú telepítésnél állítsa be a MemoryDenyWriteExecute=no értéket a Home Assistant szolgáltatásegységében (vagy törölje a sort), majd indítsa újra. Ugyanezt okozhatja a SELinux deny_execmem beállítása és a megerősített kernel is. A pontos hibát a Home Assistant naplója tartalmazza.",
       "appliance_no_dtls": "Ezen a címen Samsung készülék található – a titkosítatlan felderítési csatornán {model} modellként azonosította magát, és a(z) {port} portot jelölte meg biztonságos portként –, de ott nem fejezte be a DTLS-kézfogást. Nem a címmel van a gond. Ellenőrizze a készülék kezelőpaneljén, hogy nincs-e kikapcsolva a Remote Control vagy hasonló beállítás, a pontos hibát pedig keresse a Home Assistant naplójában.",
       "non_appliance_stack": "Ezen az IP-címen válaszolt valami, de csak egy segédszolgáltatás (OCF), nem a készülék saját szolgáltatása. Ha a készülék alszik vagy készenlétben van, ébressze fel, és próbálja újra. Egyébként a Home Assistantnak a készülékkel azonos alhálózaton és VLAN-on kell lennie, és nem lehet Docker bridge hálózaton.",
       "multiple_appliances": "Ezen az IP-címen több Samsung készülék is válaszol, és a LocalThings még nem tud választani közülük. Jelentse a hibát a LocalThings hibakövetőjében, és mellékelje a Home Assistant naplóját.",
-      "handshake_timeout": "A készülék válaszolt a helyi API-portján, de újrapróbálkozás után sem fejezte be a DTLS-kézfogást. Próbálja újra. Ha továbbra sem sikerül, a készülék újraindítása megszünteti a még fenntartott kapcsolatokat; a pontos hibát a Home Assistant naplója tartalmazza.",
+      "handshake_timeout": "A készülék válaszolt a helyi API-portján, de újrapróbálkozás után sem fejezte be a DTLS-kézfogást. Próbálja újra. Ha továbbra sem sikerül, a készülék újraindítása megszünteti a még fenntartott kapcsolatokat; a pontos hibát a Home Assistant naplója tartalmazza. [Hibaelhárítási útmutató]({troubleshooting_url})",
       "cert_rejected": "A készülék elutasította a tanúsítványt. A CA-tanúsítvány és a kulcs valószínűleg nem az az AC14K_M CA, amelyben a készülék megbízik, vagy nem tartoznak össze. A készülék által küldött pontos riasztást a Home Assistant naplója tartalmazza.",
-      "psk_rejected": "A készülék elutasította az előre megosztott kulcsot. Az azonosító vagy a kulcs hibás, másik készülékhez, vagy egy azóta megváltozott tulajdonoshoz tartozik. A pontos riasztást a Home Assistant naplója tartalmazza.",
+      "psk_rejected": "A készülék elutasította az előre megosztott kulcsot. Az azonosító vagy a kulcs hibás, másik készülékhez, vagy egy azóta megváltozott tulajdonoshoz tartozik. A pontos riasztást a Home Assistant naplója tartalmazza. [Hibaelhárítási útmutató]({troubleshooting_url})",
       "identity_unproven": "A kulcs működött, de a készülék nem közölte az OCF-eszközazonosítóját a titkosított kapcsolaton, ezért a LocalThings nem tudja megállapítani, melyik készüléké a kulcs, és nem adja hozzá. Próbálja újra, amikor a készülék ébren van. Ha a hiba ismétlődik, [nyisson hibajegyet]({issues_url}), és mellékelje a Home Assistant naplóját.",
       "invalid_psk_identity": "Az azonosítót UUID formátumban adja meg, például: 12345678-1234-1234-1234-123456789abc.",
       "psk_identity_zero_byte": "Ez az UUID nulla értékű bájtot tartalmaz, amelyet a telepített átviteli réteg nem tud elküldeni. A kinyert azonosítót hagyja változatlanul.",
@@ -3203,7 +3207,7 @@
       "invalid_ca": "Nem sikerült betölteni a CA-tanúsítványt vagy a privát kulcsot. Ellenőrizze, hogy helyes-e a PEM-tartalom, és a kulcs a tanúsítványhoz tartozik-e.",
       "unknown": "Váratlan hiba. A részleteket a Home Assistant naplójában találja.",
       "wrong_device": "Ezen a címen egy Samsung készülék válaszolt, de nem ez az – más azonosítót közölt. Ellenőrizze, hogy a cím ehhez a készülékhez tartozik-e. A másik készüléket az Eszköz hozzáadása lehetőséggel veheti fel.",
-      "token_not_received": "Nem érkezett eszköztoken. Az újrapróbálkozáshoz hagyja üresen a mezőt. Amíg a Home Assistant várakozik, kapcsolja be a készüléken a Remote Control, Smart Control vagy Smart Connect funkciót (amelyik az adott modellen megtalálható) a használati útmutató szerint. Győződjön meg arról, hogy a készülék eléri a Home Assistant 8889-es portját. Ha nem éri el, szerezzen tokent más módon, és illessze be ide.",
+      "token_not_received": "Nem érkezett eszköztoken. Az újrapróbálkozáshoz hagyja üresen a mezőt. Amíg a Home Assistant várakozik, kapcsolja be a készüléken a Remote Control, Smart Control vagy Smart Connect funkciót (amelyik az adott modellen megtalálható) a használati útmutató szerint. Győződjön meg arról, hogy a készülék eléri a Home Assistant 8889-es portját. Ha nem éri el, szerezzen tokent más módon, és illessze be ide. [Hibaelhárítási útmutató]({troubleshooting_url})",
       "invalid_token": "A készülék elutasította ezt az eszköztokent. Új token kéréséhez hagyja üresen a mezőt.",
       "callback_port_in_use": "A Home Assistant 8889-es portja már foglalt, általában egy még várakozó tokenkérés miatt. Próbálja újra másfél perc múlva.",
       "callback_cert_rejected": "A készülék visszahívott a 8889-es porton, de elutasította a Home Assistant önaláírt tanúsítványát. Illessze be az AC14K_M CA tanúsítványát és kulcsát, hogy a LocalThings olyan tanúsítványt írhasson alá, amelyet a készülék elfogad; ezután a tokenkérés újraindul.",
@@ -3233,7 +3237,8 @@
           "cloud_courses": "Letöltött programok",
           "forget_learned_modes": "Megjegyzett módok elfelejtése",
           "debug_write": "Hibakeresés: írás egy erőforrásba",
-          "camera_casting": "Kameraképek átküldése"
+          "camera_casting": "Kameraképek átküldése",
+          "push_input_changes": "Azonnali bemenetváltás"
         }
       },
       "settings": {
@@ -3319,6 +3324,13 @@
         "data": {
           "camera_casting": "Kameraképek átküldése a LocalThingsen keresztül (ffmpeg)"
         }
+      },
+      "push_input_changes": {
+        "title": "Azonnali bemenetváltás",
+        "description": "Ha ez be van kapcsolva, a Home Assistant nagyjából egy másodpercen belül megjeleníti a bemenet váltását ezen a tévén, nem csak a következő lekérdezéskor.\n\nA tévé ezeket a változásokat egyszerre csak egy fogadónak küldi el. Amíg ez be van kapcsolva, a Home Assistant a fogadó, ezért a SmartThings alkalmazás nem kapja meg ennek a tévének a bemenetváltásait és az éppen lejátszott tartalom változásait. A kikapcsolása után kapcsolja ki, majd újra be a tévét, hogy a SmartThings alkalmazás ismét megkapja őket.",
+        "data": {
+          "push_input_changes": "Bemenetváltások küldése a Home Assistantnak"
+        }
       }
     },
     "error": {
@@ -3337,7 +3349,7 @@
   "issues": {
     "device_gap": {
       "title": "Hiányos funkciólefedettség: {device_name}",
-      "description": "Ennek az eszköznek nem minden funkciója támogatott. Vagy a készülék típusát nem ismerte fel a rendszer, vagy az elérhető erőforrásai közül néhány még nincs feldolgozva. A már támogatott funkciók továbbra is működnek. A támogatás bővítésében úgy segíthet, hogy megnyitja a Beállítások > Eszközök és szolgáltatások > {device_name} > a menü (jobbra fent) > Diagnosztikai adatok letöltése pontot, majd a letöltött fájlt beküldi a hivatkozott hibajegysablonnal."
+      "description": "Ennek az eszköznek nem minden funkciója támogatott. Vagy a készülék típusát nem ismerte fel a rendszer, vagy az elérhető erőforrásai közül néhány még nincs feldolgozva. A már támogatott funkciók továbbra is működnek. Először frissítse a LocalThingst a legújabb verzióra, és indítsa újra a Home Assistantot, mert lehet, hogy az már támogatja ezt az eszközt. A támogatás bővítésében úgy segíthet, hogy megnyitja a Beállítások > Eszközök és szolgáltatások > {device_name} > a menü (jobbra fent) > Diagnosztikai adatok letöltése pontot, majd a letöltött fájlt beküldi a hivatkozott hibajegysablonnal."
     },
     "cloud_courses_undiscovered": {
       "title": "Beállítatlan letöltött programok: {device_name}",
@@ -3352,13 +3364,13 @@
     "range_unit_unavailable": {
       "message": "A hőmérséklet mértékegységének módosítása előtt engedélyezze a távvezérlést, és várja meg, amíg a sütő és a főzőlap is tétlen."
     },
-    "freeze_wash_requires_off": {
-      "message": "A Freeze Wash indítása előtt kapcsolja ki a légkondicionálót."
+    "cleaning_requires_off": {
+      "message": "A tisztítási ciklus indítása előtt kapcsolja ki a légkondicionálót."
     },
-    "freeze_wash_power_updating": {
+    "cleaning_power_updating": {
       "message": "Várja meg, amíg a légkondicionáló bekapcsolási állapota frissül, majd próbálja újra."
     },
-    "freeze_wash_power_unknown": {
+    "cleaning_power_unknown": {
       "message": "Nem sikerült megállapítani a légkondicionáló bekapcsolási állapotát. Ellenőrizze a kapcsolatát, majd próbálja újra."
     },
     "freeze_wash_not_idle": {
