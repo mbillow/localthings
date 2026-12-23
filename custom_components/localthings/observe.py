@@ -87,7 +87,8 @@ SUCCESS_FRACTION = 0.8
 STALE_SWEEPS_TO_FALLBACK = 2
 
 
-_ALARM_ITEMS_FIELD = "x.com.samsung.da.items"
+_ITEMS_FIELD = "x.com.samsung.da.items"
+_ITEM_ID_FIELD = "x.com.samsung.da.id"
 _ALARM_TIME_FIELD = "x.com.samsung.da.triggeredTime"
 
 
@@ -95,12 +96,12 @@ def _without_alarm_times(rep: dict) -> dict:
     """An alarms rep without its items' triggeredTime. An 8-unit MIM-H04N kit
     re-stamps it every few seconds with no alarm change, so every sweep read
     as a missed notify and forced a full hot/warm sub-poll each cycle."""
-    items = rep.get(_ALARM_ITEMS_FIELD)
+    items = rep.get(_ITEMS_FIELD)
     if not isinstance(items, list):
         return rep
     return {
         **rep,
-        _ALARM_ITEMS_FIELD: [
+        _ITEMS_FIELD: [
             {k: v for k, v in item.items() if k != _ALARM_TIME_FIELD}
             if isinstance(item, dict)
             else item
@@ -133,6 +134,28 @@ def _is_alarms_href(href: str) -> bool:
     return head.endswith("/alarms/vs")
 
 
+def _scalar_fields(rep: dict) -> dict[tuple[str, ...], Any]:
+    """`rep`'s plain, non-blank values by path, with items[] rows keyed by
+    their id. Numbers compare as numbers: boards mix "22" and 22.0."""
+    fields: dict[tuple[str, ...], Any] = {}
+
+    def _add(path: tuple[str, ...], values: dict) -> None:
+        for name, value in values.items():
+            if value == "" or not isinstance(value, (str, int, float)):
+                continue
+            try:
+                fields[(*path, name)] = float(value)
+            except ValueError:
+                fields[(*path, name)] = value
+
+    _add((), rep)
+    rows = rep.get(_ITEMS_FIELD)
+    for row in rows if isinstance(rows, list) else ():
+        if isinstance(row, dict) and _ITEM_ID_FIELD in row:
+            _add((_ITEMS_FIELD, str(row[_ITEM_ID_FIELD])), row)
+    return fields
+
+
 class ObserveManager:
     """Per-device observe-mode state: mode, write-settle guard, and (later)
     subscription/staleness tracking. Pure sync logic — safe to call from
@@ -146,6 +169,12 @@ class ObserveManager:
         self.last_mode_change_ts = time.monotonic()
         self.last_mode_change_wall = time.time()
         self._settle_until: dict[str, float] = {}
+        # Per settling href, the values each written field may still echo, for
+        # writes armed with `prior` and `written`. Guarded by _settle_lock.
+        self._settle_echoes: dict[str, dict[tuple[str, ...], set]] = {}
+        # When the write that armed each window was acknowledged; absent until
+        # then. Guarded by _settle_lock.
+        self._settle_acked: dict[str, float] = {}
         self._settle_lock = threading.Lock()
         self._cache_lock = threading.Lock()
         # Per href, when a push last carried each field, so a read that
@@ -233,12 +262,67 @@ class ObserveManager:
         """
         self._on_applied = callback
 
-    def mark_write_pending(self, href: str, settle_s: float = DEFAULT_SETTLE_S) -> float:
-        """Arm the settle window; returns its deadline."""
+    def mark_write_pending(
+        self,
+        href: str,
+        settle_s: float = DEFAULT_SETTLE_S,
+        *,
+        prior: dict | None = None,
+        written: dict | None = None,
+    ) -> float:
+        """Arm the settle window; returns its deadline.
+
+        With `written` (the body sent) and `prior` (the rep it replaced), an
+        update where a written field holds neither value ends the window: no
+        echo of this write reads that way, so it was changed at the appliance
+        (#1230). That counts only from write_acknowledged on: before it, the
+        value may be an older one the cache never saw. A write armed without
+        them keeps the whole window."""
+        now = time.monotonic()
         with self._settle_lock:
-            deadline = time.monotonic() + settle_s
+            self._settle_acked.pop(href, None)
+            open_until = self._settle_until.get(href)
+            settling = open_until is not None and now < open_until
+            known = self._settle_echoes.pop(href, None)
+            if written is not None and (known is not None or not settling):
+                # Values from writes still settling can echo late as well.
+                echoes = known if known is not None and settling else {}
+                before = _scalar_fields(prior or {})
+                for field, value in _scalar_fields(written).items():
+                    if field in before:
+                        echoes.setdefault(field, set()).update((before[field], value))
+                self._settle_echoes[href] = echoes
+            deadline = now + settle_s
             self._settle_until[href] = deadline
             return deadline
+
+    def write_acknowledged(self, href: str, armed: float) -> None:
+        """The write that armed the window ending at `armed` has landed. A
+        newer write's window still waits for its own."""
+        with self._settle_lock:
+            if self._settle_until.get(href) == armed:
+                self._settle_acked[href] = time.monotonic()
+
+    def _changed_at_appliance(self, href: str, rep: dict, read_since: float | None) -> bool:
+        """Whether `rep` holds a value no echo of the settling writes could;
+        ends the window if so. A value from before the acknowledgement is one
+        the write replaced, so it is remembered as an echo instead."""
+        with self._settle_lock:
+            echoes = self._settle_echoes.get(href)
+            if not echoes:
+                return False
+            fields = _scalar_fields(rep)
+            acked = self._settle_acked.get(href)
+            if acked is None or (read_since is not None and read_since < acked):
+                for f, seen in echoes.items():
+                    if f in fields:
+                        seen.add(fields[f])
+                return False
+            if not any(f in fields and fields[f] not in seen for f, seen in echoes.items()):
+                return False
+            self._settle_until.pop(href, None)
+            del self._settle_echoes[href]
+            return True
 
     def settle_deadline(self, href: str) -> float | None:
         with self._settle_lock:
@@ -252,6 +336,7 @@ class ObserveManager:
                 return
             if previous is None or previous <= time.monotonic():
                 self._settle_until.pop(href, None)
+                self._settle_echoes.pop(href, None)
             else:
                 self._settle_until[href] = previous
 
@@ -262,6 +347,7 @@ class ObserveManager:
                 return False
             if time.monotonic() >= until:
                 del self._settle_until[href]
+                self._settle_echoes.pop(href, None)
                 return False
             return True
 
@@ -322,7 +408,11 @@ class ObserveManager:
         happened to expire, i.e. the exact symptom this guard exists to
         prevent, just relocated to whichever write loses the race.
         """
-        if source != "optimistic" and self._is_settling(href):
+        if (
+            source != "optimistic"
+            and self._is_settling(href)
+            and not self._changed_at_appliance(href, rep, read_since)
+        ):
             self.log.debug("dropping %s update for %s (settling)", source, href)
             return False
         with self._cache_lock:

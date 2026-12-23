@@ -1,6 +1,6 @@
 """Refrigerator device registry."""
 
-from ..capabilities import av, common, dishwasher, fridge, ignored, water_purifier
+from ..capabilities import av, common, dishwasher, fridge, ignored, laundry, water_purifier
 from ..capability import Capability
 from ._base import DeviceRegistry, _build, unpolled
 
@@ -49,6 +49,14 @@ _FAMILY_HUB_PER_HREF = (
     Capability(href="/noise/diagnosis/vs/0"),
 )
 
+# The ARF-WW-M64-25-COMMON board (issue #1220).
+_ARF_M64_IGNORED = (
+    # Opaque voice-pack ids, as on the washers (_laundry.AWM_M64_IGNORED).
+    Capability(href="/settings/sound/voice/vs/0"),
+    # A STUN server and media directions, not state.
+    Capability(href="/webrtc/vs/0"),
+)
+
 # An air conditioner's resources that an RB38C674CSA's TP1X_REF_21K firmware
 # also serves (issue #975), every one at its idle default: humidity 0, wind,
 # air purification, auto clean and dust/odor sensors reading 0.
@@ -82,6 +90,7 @@ REGISTRY = DeviceRegistry(
         [
             *ignored.IGNORED,
             *_FAMILY_HUB_SCREEN,
+            *_ARF_M64_IGNORED,
             *unpolled(av.TIZEN_PLUMBING, _FAMILY_HUB_PER_HREF),
             *_AC_TEMPLATE,
             *_OVEN_TEMPLATE,
@@ -99,6 +108,7 @@ REGISTRY = DeviceRegistry(
             water_purifier.SOUND_MODE,
             water_purifier.SOUND_OUTPUT,
             water_purifier.SOUND_VOLUME,
+            laundry.SOUND_TONE,
             common.WATER_FILTER,
             fridge.AIR_FILTER,
             fridge.DEODOR_FILTER,

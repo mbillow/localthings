@@ -1846,6 +1846,17 @@ def test_registry_reproduces_golden_state_keys_for_refrigerator_ailite_ref_25k()
     )
 
 
+def test_registry_reproduces_golden_state_keys_for_refrigerator_arf_ww_m64_25():
+    from tests.conftest import _load_device
+
+    name = "refrigerator_arf_ww_m64_25"
+    golden = json.loads((GOLDEN / f"{name}.json").read_text())
+    assert (
+        _new_state_keys(name, _load_device(name), device_types=("oic.wk.d", "oic.d.refrigerator"))
+        == golden["state_keys"]
+    )
+
+
 def test_registry_reproduces_golden_state_keys_for_refrigerator_definite_cooler():
     """RT42DG6630B1FZ (issue #186) -- a single-door "cooler only" fridge whose
     /temperature/definite/cooler/vs/0 doesn't match either

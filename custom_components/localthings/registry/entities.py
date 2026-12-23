@@ -130,6 +130,10 @@ class SamsungEntityDescription:
     # Overrides the family's write-settle window, for a resource the board
     # reads back at once; None keeps the family's.
     write_settle_s: float | None = None
+    # End the settle window early when the appliance reports a value that is
+    # neither the old one nor the one written: a change made at the appliance.
+    # Not for a board that passes through other values on the way.
+    settle_yields_to_change: bool = False
 
     def __post_init__(self) -> None:
         # Excluded is the normal state of a dynamic entity, so neither

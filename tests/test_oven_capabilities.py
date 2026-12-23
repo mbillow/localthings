@@ -491,10 +491,18 @@ def _temps(desired, current, unit):
         ("175", "175", "Fahrenheit", 175),  # KeepWarm at exactly the floor
         ("350", "175", "Fahrenheit", 175),  # preheat from cold shows the floor, like the panel
         ("350", "212", "Fahrenheit", 212),
+        ("61442", "175", "Fahrenheit", 175),  # Broil's level isn't an idle setpoint (#1217)
     ],
 )
 def test_current_temp_blanks_idle_floor_only(desired, current, unit, expected):
     assert _current_temp_desc().rep_fn(_temps(desired, current, unit)) == expected
+
+
+@pytest.mark.parametrize(("desired", "expected"), [("61441", None), ("61442", None), ("350", 350)])
+def test_a_broil_level_is_not_shown_as_a_temperature(desired, expected):
+    desc = next(e for e in oven.OVEN_SETPOINT.entities if e.key == "oven_setpoint")
+    items = _temps(desired, "175", "Fahrenheit")["x.com.samsung.da.items"]
+    assert desc.value_fn(items) == expected
 
 
 def test_current_temp_none_without_items():

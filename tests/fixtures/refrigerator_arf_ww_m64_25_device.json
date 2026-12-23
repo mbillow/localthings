@@ -1,0 +1,1023 @@
+{
+  "seeds_note": "From the issue #1220 reporter's diagnostics download, with identifiers and the time zone replaced. The probe-tier /file reads are in `probes`.",
+  "oic_device_types": [
+    "oic.wk.d",
+    "oic.d.refrigerator"
+  ],
+  "device0": [
+    {
+      "rt": [
+        "x.com.samsung.devcol",
+        "oic.wk.col"
+      ],
+      "if": [
+        "oic.if.baseline",
+        "oic.if.ll",
+        "oic.if.b"
+      ]
+    },
+    {
+      "href": "/information/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.information"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.modelNum": "ARF-WW-M64-25-COMMON|70671441|0004014104192330c104040000fb9e00",
+        "x.com.samsung.da.otnDUID": "REDACTED",
+        "x.com.samsung.da.description": "ARF-WW-M64-25-COMMON",
+        "x.com.samsung.da.serialNum": "REDACTED",
+        "x.com.samsung.da.versionId": "default",
+        "x.com.samsung.da.approvedState": "0",
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.type": "Software",
+            "x.com.samsung.da.name": "default",
+            "x.com.samsung.da.number": "250620",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          },
+          {
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.name": "default",
+            "x.com.samsung.da.number": "26020921, FFFFFFFF",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          },
+          {
+            "x.com.samsung.da.id": "2",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.name": "default",
+            "x.com.samsung.da.number": "24120600, FFFFFFFF",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          },
+          {
+            "x.com.samsung.da.id": "3",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.name": "default",
+            "x.com.samsung.da.number": "25082208, FFFFFFFF",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          },
+          {
+            "x.com.samsung.da.id": "4",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.name": "default",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          },
+          {
+            "x.com.samsung.da.id": "5",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.name": "default",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          },
+          {
+            "x.com.samsung.da.id": "6",
+            "x.com.samsung.da.type": "Firmware",
+            "x.com.samsung.da.name": "default",
+            "x.com.samsung.da.newVersionAvailable": "0"
+          }
+        ],
+        "x.com.samsung.da.diagProtocolType": "BLE_OCF",
+        "x.com.samsung.da.diagLogType": [
+          "errCode",
+          "dump"
+        ],
+        "x.com.samsung.da.diagDumpType": "file",
+        "x.com.samsung.da.diagEndPoint": "PIPER",
+        "x.com.samsung.da.diagMnid": "0AJT",
+        "x.com.samsung.da.diagSetupid": "RA4",
+        "x.com.samsung.da.diagMinVersion": "3.0",
+        "x.com.samsung.da.diagTsId": "DA10"
+      }
+    },
+    {
+      "href": "/configuration/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.configuration"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.countryCode": ""
+      }
+    },
+    {
+      "href": "/alarms/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.alarms"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.id": "16",
+            "x.com.samsung.da.code": "F-Alarm",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "18",
+            "x.com.samsung.da.code": "Freeze_Door_Alarm",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "19",
+            "x.com.samsung.da.code": "Fridge_Door_Alarm",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "33",
+            "x.com.samsung.da.code": "Freeze_High_Temp",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "34",
+            "x.com.samsung.da.code": "Fridge_High_Temp",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "35",
+            "x.com.samsung.da.code": "CV_High_Temp",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "48",
+            "x.com.samsung.da.code": "Ice_Maker_No_Water",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "49",
+            "x.com.samsung.da.code": "Ice_Maker_Unused_Long",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "50",
+            "x.com.samsung.da.code": "Ice_Maker_Unused_Short",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "53",
+            "x.com.samsung.da.code": "Auto_Fill_No_water",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "54",
+            "x.com.samsung.da.code": "Auto_Fill_Unused_Long",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "55",
+            "x.com.samsung.da.code": "Auto_Fill_Unused_Short",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "64",
+            "x.com.samsung.da.code": "Peltier_Error",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "65",
+            "x.com.samsung.da.code": "Peltier_Fan_Error",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "66",
+            "x.com.samsung.da.code": "Freezer_Fan_Error",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "67",
+            "x.com.samsung.da.code": "Fridge_Fan_Error",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "68",
+            "x.com.samsung.da.code": "Flexzone_Fan_Error",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "69",
+            "x.com.samsung.da.code": "Mechanical_Fan_Error",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "70",
+            "x.com.samsung.da.code": "Compressor_Error",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "224",
+            "x.com.samsung.da.code": "Water_Fill_Alarm",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "225",
+            "x.com.samsung.da.code": "Curd_Done",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          },
+          {
+            "x.com.samsung.da.id": "226",
+            "x.com.samsung.da.code": "Power_Outage",
+            "x.com.samsung.da.state": "none",
+            "x.com.samsung.da.triggeredTime": "2026-12-22T03:26:14Z"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/diagnosis/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.diagnosis"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.diagnosisStart": "Ready"
+      }
+    },
+    {
+      "href": "/doors/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.doors"
+        ],
+        "if": [
+          "oic.if.s"
+        ],
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.openState": "Close"
+          },
+          {
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.openState": "Close"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/door/cooler/0",
+      "rep": {
+        "rt": [
+          "oic.r.door"
+        ],
+        "if": [
+          "oic.if.s"
+        ],
+        "openState": "Closed",
+        "door.locations": [
+          "right"
+        ],
+        "door.state": [
+          "Close"
+        ]
+      }
+    },
+    {
+      "href": "/door/freezer/0",
+      "rep": {
+        "rt": [
+          "oic.r.door"
+        ],
+        "if": [
+          "oic.if.s"
+        ],
+        "openState": "Closed",
+        "door.locations": [
+          "left"
+        ],
+        "door.state": [
+          "Close"
+        ]
+      }
+    },
+    {
+      "href": "/energy/consumption/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.energyconsumption"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.cumulativePower": "461590",
+        "x.com.samsung.da.cumulativeUnit": "Wh",
+        "x.com.samsung.da.instantaneousPower": "123",
+        "x.com.samsung.da.instantaneousPowerUnit": "W",
+        "x.com.samsung.da.monthlyConsumption": "25100",
+        "x.com.samsung.da.thismonthlyConsumption": "18390",
+        "x.com.samsung.da.cumulativeSavedPower": "0"
+      }
+    },
+    {
+      "href": "/temperatures/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.temperatures"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "temperature.unit.control": "true",
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.current": "-19",
+            "x.com.samsung.da.desired": "-19",
+            "x.com.samsung.da.minimum": "-23",
+            "x.com.samsung.da.maximum": "-15",
+            "x.com.samsung.da.unit": "Celsius"
+          },
+          {
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.current": "3",
+            "x.com.samsung.da.desired": "3",
+            "x.com.samsung.da.minimum": "1",
+            "x.com.samsung.da.maximum": "7",
+            "x.com.samsung.da.unit": "Celsius"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/temperature/desired/cooler/0",
+      "rep": {
+        "rt": [
+          "oic.r.temperature"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "temperature": 3.0,
+        "units": "C",
+        "range": [
+          1.0,
+          7.0
+        ]
+      }
+    },
+    {
+      "href": "/temperature/desired/freezer/0",
+      "rep": {
+        "rt": [
+          "oic.r.temperature"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "temperature": -19.0,
+        "units": "C",
+        "range": [
+          -23.0,
+          -15.0
+        ]
+      }
+    },
+    {
+      "href": "/temperature/current/cooler/0",
+      "rep": {
+        "rt": [
+          "oic.r.temperature"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "temperature": 3.0,
+        "units": "C",
+        "range": [
+          1.0,
+          7.0
+        ]
+      }
+    },
+    {
+      "href": "/temperature/current/freezer/0",
+      "rep": {
+        "rt": [
+          "oic.r.temperature"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "temperature": -19.0,
+        "units": "C",
+        "range": [
+          -23.0,
+          -15.0
+        ]
+      }
+    },
+    {
+      "href": "/refrigeration/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.fridge"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.rapidFridge": "Off",
+        "x.com.samsung.da.rapidFreezing": "Off"
+      }
+    },
+    {
+      "href": "/refrigeration/0",
+      "rep": {
+        "rt": [
+          "oic.r.refrigeration"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "rapidCool": false,
+        "rapidFreeze": false
+      }
+    },
+    {
+      "href": "/mode/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.mode"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.supportedModes": [
+          "ENERGY_REPORT_MODEL",
+          "HOMECARE_WIZARD_V2",
+          "WATERFILTER_DISABLE",
+          "WATERFILTER_ENABLE",
+          "RVACATION_OFF",
+          "RVACATION_ON",
+          "VACATION_MODE_CONTROL"
+        ],
+        "x.com.samsung.da.modes": [
+          "FHUB_FEATURE",
+          "WATERFILTER_DISABLE",
+          "RVACATION_OFF"
+        ]
+      }
+    },
+    {
+      "href": "/mode/0",
+      "rep": {
+        "rt": [
+          "oic.r.mode"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "supportedModes": [
+          "ENERGY_REPORT_MODEL",
+          "HOMECARE_WIZARD_V2",
+          "WATERFILTER_DISABLE",
+          "WATERFILTER_ENABLE",
+          "RVACATION_OFF",
+          "RVACATION_ON",
+          "VACATION_MODE_CONTROL"
+        ],
+        "modes": [
+          "FHUB_FEATURE",
+          "WATERFILTER_DISABLE",
+          "RVACATION_OFF"
+        ]
+      }
+    },
+    {
+      "href": "/status/lock/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.lockstatus"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.ado.devicecontrol": "On",
+        "x.com.samsung.da.ado.mode": "WIDE_OPEN",
+        "x.com.samsung.da.ado.supportedModes": [
+          "EASY_OPEN",
+          "WIDE_OPEN"
+        ],
+        "x.com.samsung.da.doorAlarmSound": "On"
+      }
+    },
+    {
+      "href": "/icemaker/nighttime/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.ice.night"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "ice.night.status": "Off",
+        "ice.night.starttime": "2026-12-22T10:00:00",
+        "ice.night.duration": "540"
+      }
+    },
+    {
+      "href": "/cabinet/light/total/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.cabinetlight"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.lightControl.hide": "true",
+        "x.com.samsung.da.lightLevel": "100",
+        "x.com.samsung.da.lightResolution": "3",
+        "light.dimming.status": "On"
+      }
+    },
+    {
+      "href": "/cabinet/light/enhanced/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.light.enhanced"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "light.control.status": "Off",
+        "level.brightness.daytime": "100",
+        "level.brightness.nighttime": "100"
+      }
+    },
+    {
+      "href": "/drlc/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.drlc"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.drlcLevel": "0",
+        "x.com.samsung.da.realSaving": "Off"
+      }
+    },
+    {
+      "href": "/energy/ailevel/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.ailevel"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "aiLevel": "1",
+        "supportedAiLevel": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "href": "/icemaker/status/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.fridge"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.iceMaker": "On"
+      }
+    },
+    {
+      "href": "/icemaker/one/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.icemaker"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.iceMaker.state": "On",
+        "x.com.samsung.da.iceMaker.type": "toggle",
+        "x.com.samsung.da.iceMaker.name": "ICE_MAKER",
+        "x.com.samsung.da.iceMaker.iceMakingStatus": "ICESTATUS_STOP"
+      }
+    },
+    {
+      "href": "/filter/waterfilter/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.filter.water"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "x.com.samsung.da.filterUsage": "0",
+        "x.com.samsung.da.filterUsageResolution": "1",
+        "x.com.samsung.da.filterStatus": "normal",
+        "x.com.samsung.da.filterResetType": [
+          "replaceable"
+        ]
+      }
+    },
+    {
+      "href": "/wirelessinfo/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.wireless.info"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "macaddressWiFi": "REDACTED",
+        "macaddressBLE": "REDACTED",
+        "macaddressBT": "REDACTED",
+        "macaddressP2P": "REDACTED"
+      }
+    },
+    {
+      "href": "/connectionconfig/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.connectionconfig"
+        ],
+        "if": [
+          "oic.if.s"
+        ],
+        "autoReconnectionMinVersion": "1.0",
+        "autoReconnection": "true",
+        "autoReconnectionProtocolType": [
+          "helper_hotspot",
+          "ble_ocf"
+        ],
+        "supportedWiFiAuthType": [
+          "OPEN",
+          "WEP",
+          "WPA-PSK",
+          "WPA2-PSK",
+          "SAE"
+        ],
+        "supportedWiFiCryptoType": [
+          "WEP-64",
+          "WEP-128",
+          "TKIP",
+          "AES"
+        ],
+        "supportedWiFiFreq": [
+          "2.4G",
+          "5G"
+        ],
+        "calmConnectionCare": {
+          "version": "1.0",
+          "role": [
+            "things",
+            "helper"
+          ]
+        }
+      }
+    },
+    {
+      "href": "/otninformation/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.otninformation"
+        ],
+        "if": [
+          "oic.if.s"
+        ],
+        "x.com.samsung.da.target": "",
+        "x.com.samsung.da.newVersionAvailable": "false",
+        "x.com.samsung.da.newVersionNo": "00000000",
+        "x.com.samsung.da.currentVersionInfo": "00000000",
+        "otnStatus": "None",
+        "flashingProgress": "00",
+        "otnTarget": "main",
+        "otnCompletedDate": "2026-04-18",
+        "otnList": [
+          {
+            "type": "WIFI",
+            "versions": [
+              "25062000"
+            ],
+            "modelId": "ARF-EU-M64-25-XXXXMU",
+            "visVersion": "250620"
+          },
+          {
+            "type": "Micom",
+            "versions": [
+              "26020921",
+              "ffffffff"
+            ],
+            "modelId": "822270671441FFFFFFFF",
+            "visVersion": "260209"
+          },
+          {
+            "type": "Micom",
+            "versions": [
+              "26020921",
+              "ffffffff"
+            ],
+            "modelId": "022270671441FFFFFFFF",
+            "visVersion": "260209"
+          },
+          {
+            "type": "Micom",
+            "versions": [
+              "24120600",
+              "ffffffff"
+            ],
+            "modelId": "022270661841FFFFFFFF",
+            "visVersion": "241206"
+          },
+          {
+            "type": "Micom",
+            "versions": [
+              "25082208",
+              "ffffffff"
+            ],
+            "modelId": "022270668841FFFFFFFF",
+            "visVersion": "250822"
+          }
+        ],
+        "scheduledTime": "None",
+        "swVersionInfo": {
+          "platform": "Tizen",
+          "oneUiVersion": "7.0 Refrigerator",
+          "osVersion": "7.0"
+        }
+      }
+    },
+    {
+      "href": "/settings/sound/output/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.settings.sound.output"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "deviceType": "speaker",
+        "alarmInMute": "false"
+      }
+    },
+    {
+      "href": "/settings/sound/mode/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.settings.sound.mode"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "mode": "voice",
+        "supportedModes": [
+          "voice",
+          "tone",
+          "mute"
+        ]
+      }
+    },
+    {
+      "href": "/settings/sound/volume/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.settings.sound.volume"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "level": "7",
+        "minLevel": "0",
+        "maxLevel": "15",
+        "resolution": "1"
+      }
+    },
+    {
+      "href": "/settings/sound/tone/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.settings.sound.tone"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "tone": "1",
+        "supportedTones": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ]
+      }
+    },
+    {
+      "href": "/settings/sound/voice/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.settings.sound.voice"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "voice": "154",
+        "supportedVoices": [
+          "154"
+        ]
+      }
+    },
+    {
+      "href": "/timezone/vs/0",
+      "rep": {
+        "rt": [
+          "timezone"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "timezoneid": "Etc/UTC",
+        "offset": "+00:00",
+        "DST": "OFF"
+      }
+    },
+    {
+      "href": "/quickcontrol/info/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.quickcontrol.info"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "supportedVersion": "1.0"
+      }
+    },
+    {
+      "href": "/logtrigger/vs/0",
+      "rep": {
+        "rt": [
+          "logtrigger"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "logRequestState": "idle",
+        "logState": "idle"
+      }
+    },
+    {
+      "href": "/accessibility/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.accessibility"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "voiceguide": {
+          "value": "off",
+          "supportedValues": [
+            "on",
+            "off"
+          ]
+        },
+        "grayscale": {
+          "value": "off",
+          "supportedValues": [
+            "on",
+            "off"
+          ]
+        },
+        "colorinversion": {
+          "value": "off",
+          "supportedValues": [
+            "on",
+            "off"
+          ]
+        },
+        "highcontrast": {
+          "value": "off",
+          "supportedValues": [
+            "on",
+            "off"
+          ]
+        },
+        "fontsize": {
+          "value": 1,
+          "supportedValues": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "href": "/bixbyuservalidate/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.bixbyuservalidate"
+        ],
+        "if": [
+          "oic.if.a"
+        ]
+      }
+    },
+    {
+      "href": "/defrost/prediction/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.defrost.prediction"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "ai.cooling.care": "Off"
+      }
+    },
+    {
+      "href": "/webrtc/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.webrtc"
+        ],
+        "if": [
+          "oic.if.a"
+        ],
+        "stunUrl": "stun:stun.st-av.net",
+        "supportedFeatures": {
+          "bundle": "true",
+          "order": "video/audio",
+          "audio": "recvonly",
+          "video": "recvonly",
+          "avpturn": "true"
+        }
+      }
+    }
+  ],
+  "probes": {
+    "/file/list/vs/0": {
+      "rt": [
+        "x.com.samsung.file.list"
+      ],
+      "if": [
+        "oic.if.s"
+      ],
+      "x.com.samsung.items": [
+        {
+          "x.com.samsung.id": "0",
+          "x.com.samsung.name": "/opt/data/energy.db"
+        },
+        {
+          "x.com.samsung.id": "1",
+          "x.com.samsung.name": "hass.file"
+        }
+      ]
+    },
+    "/file/transfer/vs/0": {
+      "rt": [
+        "x.com.samsung.file.transfer"
+      ],
+      "if": [
+        "oic.if.a"
+      ],
+      "x.com.samsung.items": [
+        {
+          "x.com.samsung.id": "0"
+        }
+      ]
+    }
+  }
+}
