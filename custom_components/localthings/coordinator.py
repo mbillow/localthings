@@ -4641,9 +4641,15 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     }
             return optimistic
 
+        prior = self._cache.get(write_href) or {}
+
+        def _arm_settle() -> float:
+            echoes = {"prior": prior, "written": body} if desc.settle_yields_to_change else {}
+            return self._observe.mark_write_pending(write_href, settle_s=settle_s, **echoes)
+
         if cache_before_send:
             self._observe.apply(write_href, _optimistic(body), source="optimistic")
-            armed_settle = self._observe.mark_write_pending(write_href, settle_s=settle_s)
+            armed_settle = _arm_settle()
 
         def _rearm() -> None:
             nonlocal armed_settle
@@ -4653,7 +4659,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # revert-then-reapply symptom settle_s exists to prevent (issue
             # #9). Re-arm it fresh now that the write actually landed.
             if cache_before_send:
-                armed_settle = self._observe.mark_write_pending(write_href, settle_s=settle_s)
+                armed_settle = _arm_settle()
 
         def _prepare_body() -> dict | None:
             nonlocal body
@@ -4735,7 +4741,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             raise
         if cache_after_ack and cache_write:
             self._observe.apply(write_href, _optimistic(body), source="optimistic")
-            self._observe.mark_write_pending(write_href, settle_s=settle_s)
+            _arm_settle()
         follow_up_fn = getattr(desc, "follow_up_fn", None)
         if follow_up_fn is not None and not self._is_legacy_http():
             await self._async_follow_up_write(

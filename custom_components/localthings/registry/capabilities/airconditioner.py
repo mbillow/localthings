@@ -767,6 +767,7 @@ CLIMATE = Capability(
             rep_fn=_first_mode,
             write_fn=_climate_write,
             confirm_on_refusal=True,
+            settle_yields_to_change=True,
         ),
         # Purification/Ventilation/SmartVentilation mode select (PR #316) --
         # _is_ventilation_mode_device gates this to devices using that
