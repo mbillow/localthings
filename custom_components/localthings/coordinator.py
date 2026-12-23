@@ -1540,10 +1540,35 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     moved,
                     type(e).__name__,
                 )
-                self._open_session_retrying_collision(moved)
+                try:
+                    self._open_session_retrying_collision(moved)
+                except (TimeoutError, EndpointError) as dead:
+                    moved = self._open_unadvertised_port(port, moved, dead)
                 self._moved_port = moved
         self._rediscovery_backoff_s = 0.0
         self._next_rediscovery_ts = 0.0
+
+    def _open_unadvertised_port(self, stored: int, advertised: int, dead: Exception) -> int:
+        """Open a session on whichever port answers a ClientHello, for a device
+        whose stored and advertised ports are both dead (#1218); returns it, or
+        raises `dead`. Blocking."""
+        if self._av_flat:
+            raise dead  # its "advertised" port came from the same scan
+        # The device answered the lookup, so it is up: keep asking at the
+        # shortest step instead of backing off as for one that is switched off.
+        self._rediscovery_backoff_s = 0.0
+        self._next_rediscovery_ts = time.monotonic() + self._REDISCOVERY_BACKOFF_MIN_S
+        port = probing.answering_secure_port(self._entry.data[CONF_HOST], (stored, advertised))
+        if port is None:
+            raise dead
+        self._log.info("advertised port %d is dead; trying %d, which answers", advertised, port)
+        try:
+            self._open_session_retrying_collision(port)
+        except Exception as e:
+            # Unadvertised, so it may not be this device's: not its failure.
+            self._log.debug("port %d did not open a session: %s", port, e)
+            raise dead from e
+        return port
 
     def _open_session_retrying_collision(self, port: int) -> None:
         """A handshake the appliance started at the same moment clears its
