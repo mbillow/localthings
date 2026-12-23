@@ -1,0 +1,3739 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "compressor": {
+        "name": "Kompresszor működik"
+      },
+      "water_pump": {
+        "name": "Vízszivattyú működik"
+      },
+      "backup_heater": {
+        "name": "Kiegészítő fűtés működik"
+      },
+      "dhw_flow": {
+        "name": "HMV-vízáramlás"
+      },
+      "zone1_flow": {
+        "name": "1. zóna vízáramlása"
+      },
+      "auto_clean_running": {
+        "name": "Automatikus tisztítás folyamatban"
+      },
+      "after_run_active": {
+        "name": "Utószellőztetés aktív"
+      },
+      "any_burner_active": {
+        "name": "Bármelyik főzőzóna aktív"
+      },
+      "automatic_operation": {
+        "name": "Automatikus működés"
+      },
+      "battery_charging": {
+        "name": "Töltés"
+      },
+      "burner_hot_surface": {
+        "name": "{number}. főzőzóna forró felülete"
+      },
+      "burner_pan_detected": {
+        "name": "{number}. főzőzónán edény észlelve"
+      },
+      "child_lock": {
+        "name": "Gyermekzár"
+      },
+      "cloud_connected": {
+        "name": "Felhőhöz csatlakozva"
+      },
+      "dustbag_full": {
+        "name": "Porzsák tele"
+      },
+      "cooktop_power": {
+        "name": "Főzőlap tápellátása"
+      },
+      "cooktop_safety_shutoff_enabled": {
+        "name": "Forró felület automatikus lekapcsolása engedélyezve"
+      },
+      "current_limit_enabled": {
+        "name": "Áramkorlátozás engedélyezve"
+      },
+      "overload_protection_active": {
+        "name": "Túlterhelés elleni védelem aktív"
+      },
+      "odor_controller_active": {
+        "name": "Szagmentesítés aktív"
+      },
+      "cycle_active": {
+        "name": "Működés"
+      },
+      "defrost_active": {
+        "name": "Leolvasztás aktív"
+      },
+      "detergent_low": {
+        "name": "Kevés a mosószer"
+      },
+      "device_active": {
+        "name": "Eszköz aktív"
+      },
+      "door_open": {
+        "name": "Ajtó"
+      },
+      "door_1_open": {
+        "name": "1. ajtó"
+      },
+      "door_2_open": {
+        "name": "2. ajtó"
+      },
+      "door_3_open": {
+        "name": "3. ajtó"
+      },
+      "door_4_open": {
+        "name": "4. ajtó"
+      },
+      "filter_blockage": {
+        "name": "Szűrő eltömődése"
+      },
+      "filter_door_status": {
+        "name": "Szűrőajtó"
+      },
+      "firmware_update": {
+        "name": "Firmware-frissítés érhető el"
+      },
+      "instance_open": {
+        "name": "{instance_name} nyitva"
+      },
+      "paired_hood_connected": {
+        "name": "Párosított páraelszívó csatlakoztatva"
+      },
+      "paired_hood_light": {
+        "name": "Párosított páraelszívó világítása"
+      },
+      "paired_hood_power": {
+        "name": "Párosított páraelszívó tápellátása"
+      },
+      "pouring": {
+        "name": "Kitöltés"
+      },
+      "alarm_in_mute": {
+        "name": "Riasztás némítva"
+      },
+      "power_state": {
+        "name": "Tápellátás állapota"
+      },
+      "probe_connected": {
+        "name": "Maghőmérő csatlakoztatva"
+      },
+      "power_switch": {
+        "name": "Tápellátás"
+      },
+      "rapid_freezing": {
+        "name": "Gyorsfagyasztás"
+      },
+      "rapid_fridge": {
+        "name": "Gyorshűtés"
+      },
+      "remote_control": {
+        "name": "Smart Control"
+      },
+      "softener_low": {
+        "name": "Kevés az öblítő"
+      },
+      "add_wash_available": {
+        "name": "AddWash engedélyezett"
+      },
+      "add_wash_indicator": {
+        "name": "AddWash most használható"
+      },
+      "pre_wash_selected": {
+        "name": "Előmosás kiválasztva"
+      },
+      "delay_wash_set": {
+        "name": "Késleltetett befejezés beállítva"
+      },
+      "stick_ble_connected": {
+        "name": "Rúdporszívó BLE-n csatlakozva"
+      },
+      "cooktop_burner": {
+        "name": "{number}. főzőzóna"
+      },
+      "beep": {
+        "name": "Hangjelzés"
+      },
+      "remind_beep": {
+        "name": "Befejezési jelzés ismétlése"
+      },
+      "display_time_auto_sync": {
+        "name": "Kijelzett idő automatikus szinkronizálása"
+      },
+      "grease_filter_alarm": {
+        "name": "Zsírszűrő riasztása"
+      },
+      "front_vent_open": {
+        "name": "Elülső szellőző"
+      },
+      "dual_setpoint_enabled": {
+        "name": "Kettős célérték engedélyezve"
+      },
+      "divider": {
+        "name": "Elválasztó"
+      },
+      "reservoir_open": {
+        "name": "Víztartály"
+      },
+      "wrinkle_prevent_active": {
+        "name": "Gyűrődésmegelőzés aktív"
+      },
+      "cooktop_sync_control": {
+        "name": "Sync Control"
+      },
+      "cooktop_paused": {
+        "name": "Szüneteltetve"
+      },
+      "booster_heater": {
+        "name": "Rásegítő fűtés"
+      },
+      "bluetooth_pairing": {
+        "name": "Bluetooth-párosítás"
+      },
+      "rear_speakers": {
+        "name": "Hátsó hangszórók"
+      },
+      "woofer_connection": {
+        "name": "Mélynyomó kapcsolata"
+      },
+      "bluetooth_speaker": {
+        "name": "Bluetooth-hangszóró"
+      },
+      "ip_control": {
+        "name": "IP-vezérlés"
+      },
+      "lamp": {
+        "name": "Lámpa"
+      },
+      "energy_saving": {
+        "name": "Energiatakarékosság"
+      },
+      "mop_attached": {
+        "name": "Felmosó felszerelve"
+      },
+      "dust_bag_full": {
+        "name": "Dokkoló porzsákja tele"
+      },
+      "dock_filter": {
+        "name": "Dokkoló szűrője"
+      },
+      "motor_filter": {
+        "name": "Motorszűrő"
+      },
+      "do_not_disturb": {
+        "name": "Ne zavarjanak"
+      },
+      "clean_water_tank": {
+        "name": "Tisztavíz-tartály"
+      },
+      "dirty_water_tank": {
+        "name": "Szennyvíztartály"
+      },
+      "station_water_leak": {
+        "name": "Vízszivárgás az állomáson"
+      },
+      "uv_sterilization": {
+        "name": "UV-sterilizálás"
+      },
+      "energy_saving_active": {
+        "name": "Energiatakarékosság aktív"
+      }
+    },
+    "button": {
+      "after_run_cancel": {
+        "name": "Utószellőztetés megszakítása"
+      },
+      "diagnosis_start": {
+        "name": "Diagnosztika indítása"
+      },
+      "auto_clean_stop": {
+        "name": "Automatikus tisztítás leállítása"
+      },
+      "air_filter_reset": {
+        "name": "Levegőszűrő visszaállítása"
+      },
+      "air_filter_pm1_reset": {
+        "name": "PM1.0-szűrő visszaállítása"
+      },
+      "hepa_filter_reset": {
+        "name": "HEPA-szűrő visszaállítása"
+      },
+      "deodor_filter_reset": {
+        "name": "Szagtalanító szűrő visszaállítása"
+      },
+      "hood_filter_reset": {
+        "name": "Páraelszívó szűrőjének visszaállítása"
+      },
+      "filter_reset": {
+        "name": "Vízszűrő visszaállítása"
+      },
+      "freeze_wash_start": {
+        "name": "Freeze Wash indítása"
+      },
+      "filter_time_reset": {
+        "name": "Szűrőidő visszaállítása"
+      },
+      "pause": {
+        "name": "Szüneteltetés"
+      },
+      "selfcheck_start": {
+        "name": "Önellenőrzés indítása"
+      },
+      "start": {
+        "name": "Indítás"
+      },
+      "sync_clock": {
+        "name": "Óra szinkronizálása"
+      },
+      "stop": {
+        "name": "Leállítás"
+      },
+      "start_cooking": {
+        "name": "Sütés indítása"
+      },
+      "pair_bluetooth": {
+        "name": "Bluetooth párosítása"
+      },
+      "ambient_mode": {
+        "name": "Ambient mód"
+      },
+      "screen_off": {
+        "name": "Képernyő kikapcsolása"
+      },
+      "empty_dust_bin": {
+        "name": "Portartály kiürítése"
+      },
+      "find_robot": {
+        "name": "Robot megkeresése"
+      }
+    },
+    "climate": {
+      "airconditioner": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "turbo": "Turbó",
+              "max": "Maximum"
+            }
+          },
+          "preset_mode": {
+            "state": {
+              "ai_comfort": "AI komfort",
+              "quiet": "Csendes",
+              "smart": "Intelligens",
+              "speed": "Gyors",
+              "nano": "WindFree",
+              "sleep": "Alvás",
+              "nanosleep": "WindFree alvás",
+              "longwind": "Hosszú légáramlat",
+              "motionindirect": "Mozgásérzékelés: közvetett légáram",
+              "motiondirect": "Mozgásérzékelés: közvetlen légáram",
+              "drycomfort": "Komfort párátlanítás",
+              "dlightcool": "d'light Cool",
+              "2step": "Kétlépcsős"
+            }
+          }
+        }
+      },
+      "zone_climate": {
+        "name": "1. zóna"
+      },
+      "zone2_climate": {
+        "name": "2. zóna"
+      }
+    },
+    "fan": {
+      "air_purifier_fan": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Automatikus",
+              "smart": "Intelligens",
+              "max": "Maximum",
+              "mid": "Közepes",
+              "windfree": "WindFree",
+              "sleep": "Alvás"
+            }
+          }
+        }
+      },
+      "hood_fan": {
+        "name": "Páraelszívó ventilátora"
+      }
+    },
+    "light": {
+      "lamp": {
+        "name": "Lámpa"
+      },
+      "ambient_light": {
+        "name": "Hangulatvilágítás"
+      },
+      "paired_hood_light": {
+        "name": "Párosított páraelszívó világítása"
+      },
+      "drum_light": {
+        "name": "Dobvilágítás"
+      },
+      "hood_light": {
+        "name": "Páraelszívó világítása"
+      }
+    },
+    "number": {
+      "cook_time": {
+        "name": "Sütési idő"
+      },
+      "delay_start_hours": {
+        "name": "Késleltetett indítás"
+      },
+      "delay_end_hours": {
+        "name": "Késleltetett befejezés"
+      },
+      "dispense_capacity": {
+        "name": "Adagolt mennyiség"
+      },
+      "freezer_setpoint": {
+        "name": "Fagyasztó célhőmérséklete"
+      },
+      "fridge_setpoint": {
+        "name": "Hűtőtér célhőmérséklete"
+      },
+      "good_sleep": {
+        "name": "Jó alvás"
+      },
+      "instance_setpoint": {
+        "name": "{instance_name} célhőmérséklete"
+      },
+      "oven_setpoint": {
+        "name": "Célhőmérséklet"
+      },
+      "food_probe_target": {
+        "name": "Maghőmérő célértéke"
+      },
+      "paired_hood_shutoff_timer": {
+        "name": "Párosított páraelszívó kikapcsolási időzítője"
+      },
+      "sensing_interval": {
+        "name": "AI légtisztítás időköze"
+      },
+      "setpoint": {
+        "name": "Célhőmérséklet"
+      },
+      "sound_volume": {
+        "name": "Hangerő"
+      },
+      "speaker_volume": {
+        "name": "Hangszóró hangereje"
+      },
+      "target_humidity": {
+        "name": "Cél páratartalom"
+      },
+      "tropical_night_mode": {
+        "name": "Trópusi éjszaka mód"
+      },
+      "zone_target_temperature": {
+        "name": "Zóna célhőmérséklete"
+      },
+      "audio_sync": {
+        "name": "Hangszinkron"
+      },
+      "bass": {
+        "name": "Mély hangok"
+      },
+      "channel_level_center": {
+        "name": "Középső hangszóró szintje"
+      },
+      "channel_level_front": {
+        "name": "Első hangszórók szintje"
+      },
+      "channel_level_front_top": {
+        "name": "Első felső hangszórók szintje"
+      },
+      "channel_level_rear": {
+        "name": "Hátsó hangszórók szintje"
+      },
+      "channel_level_rear_side": {
+        "name": "Hátsó oldalsó hangszórók szintje"
+      },
+      "channel_level_rear_top": {
+        "name": "Hátsó felső hangszórók szintje"
+      },
+      "channel_level_side": {
+        "name": "Oldalsó hangszórók szintje"
+      },
+      "channel_level_wide": {
+        "name": "Széles hangszórók szintje"
+      },
+      "eq_band_1": {
+        "name": "EQ 150 Hz"
+      },
+      "eq_band_2": {
+        "name": "EQ 300 Hz"
+      },
+      "eq_band_3": {
+        "name": "EQ 600 Hz"
+      },
+      "eq_band_4": {
+        "name": "EQ 1,2 kHz"
+      },
+      "eq_band_5": {
+        "name": "EQ 2,5 kHz"
+      },
+      "eq_band_6": {
+        "name": "EQ 5 kHz"
+      },
+      "eq_band_7": {
+        "name": "EQ 10 kHz"
+      },
+      "treble": {
+        "name": "Magas hangok"
+      },
+      "woofer_level": {
+        "name": "Mélynyomó szintje"
+      }
+    },
+    "select": {
+      "north_flap": {
+        "name": "Északi terelőlap",
+        "state": {
+          "stop": "Rögzített",
+          "vertical": "Legyezés"
+        }
+      },
+      "east_flap": {
+        "name": "Keleti terelőlap",
+        "state": {
+          "stop": "Rögzített",
+          "vertical": "Legyezés"
+        }
+      },
+      "south_flap": {
+        "name": "Déli terelőlap",
+        "state": {
+          "stop": "Rögzített",
+          "vertical": "Legyezés"
+        }
+      },
+      "west_flap": {
+        "name": "Nyugati terelőlap",
+        "state": {
+          "stop": "Rögzített",
+          "vertical": "Legyezés"
+        }
+      },
+      "welcome_lighting_proximity": {
+        "name": "Üdvözlő világítás távolsága",
+        "state": {
+          "nearest": "Legközelebbi",
+          "near": "Közeli",
+          "middle": "Középső",
+          "far": "Távoli"
+        }
+      },
+      "ai_energy_level": {
+        "name": "AI energiamód szintje"
+      },
+      "air_filter_threshold": {
+        "name": "Szűrőriasztás küszöbértéke"
+      },
+      "auto_door_timer": {
+        "name": "Automatikus ajtónyitás időzítője"
+      },
+      "auto_door_mode": {
+        "name": "Automatikus ajtónyitás módja",
+        "state": {
+          "easy_open": "Könnyű nyitás",
+          "wide_open": "Teljes nyitás"
+        }
+      },
+      "beverage_zone_mode": {
+        "name": "Italzóna módja",
+        "state": {
+          "sp_ttype_beer_drinks": "Ital",
+          "sp_ttype_wine_dessert": "Bor és desszert"
+        }
+      },
+      "brightness_level": {
+        "name": "Éjszakai fényerő",
+        "state": {
+          "33": "Alacsony",
+          "66": "Közepes",
+          "100": "Magas"
+        }
+      },
+      "cooler_temperature_setpoint": {
+        "name": "Hűtőtér hőmérséklete"
+      },
+      "day_brightness": {
+        "name": "Belső világítás fényereje",
+        "state": {
+          "33": "Alacsony",
+          "66": "Közepes",
+          "100": "Magas"
+        }
+      },
+      "buzzer_sound": {
+        "name": "Hangjelző hangja",
+        "state": {
+          "off": "Ki",
+          "on": "Be",
+          "volume_off": "Ki",
+          "volume_low": "Alacsony",
+          "volume_med": "Közepes",
+          "volume_high": "Magas"
+        }
+      },
+      "discharging_time": {
+        "name": "Ürítési idő",
+        "state": {
+          "1": "1 perc",
+          "3": "3 perc"
+        }
+      },
+      "cycle": {
+        "name": "Program"
+      },
+      "detergent_quantity": {
+        "name": "Mosószer mennyisége",
+        "state": {
+          "00": "Nincs",
+          "01": "Kevés",
+          "02": "Közepes",
+          "03": "Sok"
+        }
+      },
+      "detergent_concentration": {
+        "name": "Mosószer koncentrációja",
+        "state": {
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
+        }
+      },
+      "dishwasher_cycle": {
+        "name": "Program",
+        "state": {
+          "80": "Kényes",
+          "83": "Normál",
+          "84": "Erős",
+          "86": "Expressz 60",
+          "90": "Öntisztítás",
+          "0e": "AI mosogatás",
+          "07": "Előmosás intenzív sugárral",
+          "8d": "Lábasok és serpenyők",
+          "85": "Kényes",
+          "0c": "Expressz",
+          "0d": "Öntisztítás",
+          "8e": "Műanyag",
+          "8f": "Babaedények",
+          "82": "Automatikus",
+          "8a": "Normál",
+          "a7": "Erős",
+          "a8": "Expressz",
+          "8c": "Extra csendes",
+          "88": "Öntisztítás",
+          "87": "Csak öblítés"
+        }
+      },
+      "dishwasher_cycle_dw8700b": {
+        "name": "Program",
+        "state": {
+          "80": "Kényes",
+          "83": "Normál",
+          "84": "Erős",
+          "86": "Expressz 60",
+          "90": "Öntisztítás",
+          "0e": "AI mosogatás",
+          "07": "Előmosás intenzív sugárral",
+          "8d": "Lábasok és serpenyők",
+          "85": "Kényes",
+          "0c": "Expressz",
+          "0d": "Öntisztítás",
+          "8e": "Műanyag",
+          "8f": "Babaedények",
+          "82": "Automatikus",
+          "8a": "Eco",
+          "a7": "Erős",
+          "a8": "Expressz",
+          "8c": "Extra csendes",
+          "88": "Öntisztítás",
+          "87": "Csak öblítés",
+          "01": "Előmosogatás"
+        }
+      },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Program",
+        "state": {
+          "83": "Normál",
+          "0e": "AI mosogatás",
+          "07": "Öntisztítás",
+          "06": "Cumisüvegek",
+          "0a": "Áztatás gőzzel",
+          "0b": "Öblítés és szárítás",
+          "03": "Csak szárítás",
+          "8e": "Műanyag",
+          "80": "Kényes",
+          "04": "Expressz a felső kosárban",
+          "14": "Gyors",
+          "05": "Hideg öblítés",
+          "a7": "Intenzív",
+          "13": "Poharak",
+          "0f": "Éjszakai"
+        }
+      },
+      "dispense_type": {
+        "name": "Adagolás típusa"
+      },
+      "door_alert": {
+        "name": "Ajtóriasztás",
+        "state": {
+          "1": "1. riasztás",
+          "2": "2. riasztás",
+          "3": "3. riasztás",
+          "4": "4. riasztás"
+        }
+      },
+      "dryer_cycle_table_00": {
+        "name": "Program",
+        "state": {
+          "01": "Normál",
+          "9c": "Vastag anyagok",
+          "a5": "Ágynemű",
+          "9e": "Könnyen kezelhető",
+          "9b": "Gőzfertőtlenítés+",
+          "27": "Felfrissítés",
+          "a0": "Levegős bolyhosítás",
+          "a4": "Szárítási idő",
+          "a6": "Gyors szárítás",
+          "a3": "Technikai ruházat",
+          "a2": "Kímélő",
+          "9a": "Pamut",
+          "ca": "Átszellőztetés",
+          "db": "Szupergyors",
+          "99": "Vegyes töltet",
+          "93": "Vasalószáraz",
+          "b5": "Gyapjú",
+          "d7": "Kültéri ruházat",
+          "96": "Hűvös levegő",
+          "97": "Meleg levegő",
+          "7f": "Szárítási idő",
+          "98": "35 perces gyorsszárítás",
+          "eb": "Kímélő",
+          "b6": "Műszálas",
+          "94": "Törölközők",
+          "a1": "Gyűrődéseltávolítás",
+          "ad": "Ing/blúz",
+          "ae": "Alsónemű",
+          "af": "Pulóver",
+          "b0": "Kiegészítők",
+          "92": "Átszellőztetés",
+          "b4": "Kültéri ruházat",
+          "95": "Szárítási idő",
+          "f1": "Pamut",
+          "2c": "Műszálas",
+          "23": "Kímélő",
+          "ce": "Ágynemű",
+          "56": "Törölközők",
+          "24": "Szárítási idő",
+          "25": "Gyors szárítás",
+          "ec": "Ingek",
+          "0b": "Levegős felfrissítés",
+          "0d": "Levegős ágyneműápolás",
+          "0c": "Levegős fertőtlenítés",
+          "87": "Állványos szárítás"
+        }
+      },
+      "dryer_cycle_table_03": {
+        "name": "Program",
+        "state": {
+          "01": "Normál",
+          "06": "Szárítási idő",
+          "16": "Pamut",
+          "17": "Szupergyors",
+          "18": "Műszálas",
+          "19": "Kímélő",
+          "20": "Vasalószáraz",
+          "21": "Higiénikus kezelés",
+          "22": "Csendes szárítás",
+          "23": "35 perces gyorsszárítás",
+          "24": "Hűvös levegő",
+          "25": "Meleg levegő",
+          "26": "Átszellőztetés",
+          "27": "Szárítási idő",
+          "29": "AI szárítás",
+          "2a": "Higiénikus kezelés+",
+          "1a": "Gyapjú",
+          "1b": "Ágynemű",
+          "1c": "Ingek",
+          "43": "Ingek",
+          "1d": "Törölközők",
+          "1e": "Kültéri",
+          "1f": "Vegyes töltet",
+          "2b": "Dob önszárítása",
+          "4c": "Levegős felfrissítés",
+          "51": "Eco pamut",
+          "53": "AI szárítás+",
+          "4e": "Önszárítás",
+          "02": "AI szárítás",
+          "03": "Szupergyors",
+          "05": "Ágynemű",
+          "07": "Kímélő",
+          "09": "Ingek",
+          "0b": "Bélelt ruházat ápolása",
+          "0c": "Kültéri víztaszító ruházat ápolása",
+          "0e": "Törölközők",
+          "0f": "Gyapjú",
+          "11": "Hűvös levegő",
+          "28": "Belső fertőtlenítés forró levegővel",
+          "37": "Blúzok",
+          "38": "Vasalószáraz",
+          "39": "Helyiség párátlanítása",
+          "3a": "Higiénikus kezelés",
+          "3b": "Ágynemű/portalanítás",
+          "3c": "Technikai ruházat",
+          "3d": "Farmer",
+          "2f": "Vastag anyagok",
+          "30": "Technikai ruházat",
+          "32": "Könnyen kezelhető",
+          "33": "Gőzfertőtlenítés+",
+          "34": "Gőzös felfrissítés",
+          "35": "Gyűrődéseltávolítás",
+          "36": "Levegős bolyhosítás",
+          "3e": "Kis töltet",
+          "2e": "Eco normál",
+          "42": "Felfrissítés",
+          "44": "Gyors szárítás",
+          "47": "Kisállatos szárítás"
+        }
+      },
+      "dryer_dry_level": {
+        "name": "Szárítás foka",
+        "state": {
+          "none": "Ki",
+          "damp": "Nyirkos",
+          "less": "Kevésbé száraz",
+          "normal": "Normál",
+          "more": "Szárazabb",
+          "very": "Nagyon száraz"
+        }
+      },
+      "drying_temperature": {
+        "name": "Szárítási hőfok",
+        "state": {
+          "none": "Fűtés nélkül",
+          "extra_low": "Extra alacsony",
+          "low": "Alacsony",
+          "medium_low": "Közepesen alacsony",
+          "medium": "Közepes",
+          "high": "Magas"
+        }
+      },
+      "favorite_capacity": {
+        "name": "Kedvenc mennyiség"
+      },
+      "favorite_hotwater_temperature": {
+        "name": "Kedvenc melegvíz-hőmérséklet"
+      },
+      "filter_alarm_time": {
+        "name": "Szűrőriasztás időköze",
+        "state": {
+          "180": "180 óra",
+          "300": "300 óra",
+          "500": "500 óra",
+          "700": "700 óra"
+        }
+      },
+      "finish_sound": {
+        "name": "Befejezési hang",
+        "state": {
+          "off": "Ki",
+          "on": "Be"
+        }
+      },
+      "flex_zone_mode": {
+        "name": "Flex zóna módja",
+        "state": {
+          "cv_ttype_rf9000a_fridge": "Hűtő",
+          "cv_ttype_rf9000a_freeze": "Fagyasztás",
+          "cv_ttype_rf9000a_softfreeze": "Lágy fagyasztás",
+          "cv_ttype_rf9000a_meat_fish": "Hús/hal",
+          "cv_ttype_rf9000a_fruit_veggies": "Gyümölcs és zöldség",
+          "cv_ttype_rf9000a_beverage": "Ital",
+          "cv_fdr_wine": "Bor",
+          "cv_fdr_deli": "Csemege",
+          "cv_fdr_beverage": "Ital",
+          "cv_fdr_meat": "Hús",
+          "cv_fdr_soft_freezer": "Lágy fagyasztó",
+          "fconvert_freezer": "Fagyasztás",
+          "fconvert_fridge": "Hűtő",
+          "fconvert_off": "Ki",
+          "cv_ttype_freezer": "Fagyasztó",
+          "cv_ttype_soft_freezer": "Lágy fagyasztó",
+          "cv_ttype_chill": "Frissen tartás",
+          "cv_ttype_cool": "Hűvös",
+          "cv_ttype_ferment": "Erjesztés",
+          "cv_ttype_kimchi_warm": "Kimchi, gyenge",
+          "cv_ttype_kimchi_normal": "Kimchi",
+          "cv_ttype_kimchi_cold": "Kimchi, erős"
+        }
+      },
+      "rinse_aid_dose": {
+        "name": "Öblítőszer adagja",
+        "state": {
+          "0": "Ki",
+          "1": "Nagyon alacsony",
+          "2": "Alacsony",
+          "3": "Közepesen alacsony",
+          "4": "Közepes",
+          "5": "Magas",
+          "6": "Nagyon magas"
+        }
+      },
+      "heated_dry": {
+        "name": "Smart Dry",
+        "state": {
+          "off": "Ki",
+          "low": "Alacsony",
+          "high": "Magas",
+          "extra_high": "Extra magas"
+        }
+      },
+      "hot_water_temperature": {
+        "name": "Meleg víz hőmérséklete"
+      },
+      "ice_type": {
+        "name": "{instance_name} típusa",
+        "state": {
+          "off": "Ki",
+          "whiskey_iceball_3": "3 golyó/nap",
+          "whiskey_iceball_6": "6 golyó/nap",
+          "whiskey_iceball_9": "9 golyó/nap"
+        }
+      },
+      "led_brightness": {
+        "name": "Ajtó LED fényereje",
+        "state": {
+          "low": "Alacsony",
+          "high": "Magas"
+        }
+      },
+      "led_night_brightness": {
+        "name": "Ajtó LED éjszakai fényereje",
+        "state": {
+          "low": "Alacsony",
+          "high": "Magas"
+        }
+      },
+      "range_temperature_unit": {
+        "name": "Hőmérséklet mértékegysége",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
+      "cooking_mode": {
+        "name": "Sütési mód",
+        "state": {
+          "no_operation": "Nincs művelet",
+          "micro_wave": "Mikrohullám",
+          "micro_wave_grill": "Mikrohullám + grill",
+          "micro_wave_convection": "Mikrohullám + légkeverés",
+          "convection": "Légkeverés",
+          "air_fryer": "Forrólevegős sütés",
+          "grill": "Grill",
+          "autocook": "Automatikus sütés",
+          "autocook_custom": "Automatikus sütés (egyéni)",
+          "deodorization": "Szagtalanítás",
+          "keep_warm": "Melegen tartás"
+        }
+      },
+      "oven_mode": {
+        "name": "Sütési mód",
+        "state": {
+          "no_operation": "Nincs művelet",
+          "bake": "Sütés",
+          "broil": "Grillezés",
+          "convection": "Légkeverés",
+          "convection_bake": "Légkeveréses sütés",
+          "convection_broil": "Légkeveréses grillezés",
+          "frozen_pizza_plus": "Fagyasztott pizza+",
+          "slow_cook": "Lassú főzés",
+          "plate_warm": "Tányérmelegítés",
+          "air_fry": "Forrólevegős sütés",
+          "convection_roast": "Légkeveréses hússütés",
+          "keep_warm": "Melegen tartás",
+          "bread_proof": "Kenyérkelesztés",
+          "dehydrate": "Aszalás",
+          "self_clean": "Öntisztítás",
+          "air_fryer": "Forrólevegős sütés",
+          "upper_broil": "Felső grillezés",
+          "upper_convection_bake": "Felső légkeveréses sütés",
+          "upper_convection_roast": "Felső légkeveréses hússütés",
+          "lower_bake": "Alsó sütés",
+          "lower_convection_bake": "Alsó légkeveréses sütés",
+          "steam_bake": "Gőzsütés",
+          "steam_roast": "Gőzös hússütés",
+          "upper_steam_bake": "Felső gőzsütés",
+          "descale": "Vízkőmentesítés",
+          "drain": "Vízleeresztés",
+          "healthycook1": "Egészséges sütés 1",
+          "healthycook2": "Egészséges sütés 2",
+          "healthycook3": "Egészséges sütés 3",
+          "healthycook4": "Egészséges sütés 4",
+          "healthycook5": "Egészséges sütés 5",
+          "healthycook6": "Egészséges sütés 6",
+          "upper_healthycook1": "Felső egészséges sütés 1",
+          "upper_healthycook2": "Felső egészséges sütés 2",
+          "upper_healthycook3": "Felső egészséges sütés 3",
+          "upper_healthycook4": "Felső egészséges sütés 4",
+          "lower_healthycook1": "Alsó egészséges sütés 1",
+          "lower_healthycook2": "Alsó egészséges sütés 2",
+          "lower_healthycook3": "Alsó egészséges sütés 3",
+          "lower_healthycook4": "Alsó egészséges sütés 4"
+        }
+      },
+      "operating_mode": {
+        "name": "Üzemmód"
+      },
+      "kimchi_zone_mode": {
+        "name": "{instance_name} tárolási módja",
+        "state": {
+          "off": "Ki",
+          "kimchi_storage_normal": "Kimchi",
+          "kimchi_storage_cold": "Kimchi, erős",
+          "kimchi_storage_warm": "Kimchi, gyenge",
+          "kimchi_storage_low_salt_normal": "Kevésbé sós kimchi",
+          "kimchi_storage_low_salt_cold": "Kevésbé sós kimchi, erős",
+          "kimchi_storage_low_salt_warm": "Kevésbé sós kimchi, gyenge",
+          "kimchi_storage_crunfch": "Ropogós kimchi",
+          "kimchi_storage_buy": "Bolti kimchi",
+          "storage_fridge_normal": "Hűtő",
+          "storage_fridge_cold": "Hűtő, erős",
+          "storage_fridge_warm": "Hűtő, gyenge",
+          "storage_fridge": "Hűtő",
+          "storage_freezer_normal": "Fagyasztó",
+          "storage_freezer_cold": "Fagyasztó, erős",
+          "storage_freezer_warm": "Fagyasztó, gyenge",
+          "storage_freezer": "Fagyasztó",
+          "kimchi_ripe_low_temp": "Kimchi érlelése, alacsony hőmérséklet",
+          "kimchi_ripe_normal_temp": "Kimchi érlelése, szobahőmérséklet",
+          "kimchi_ripe_kkakdugi": "Kkakdugi érlelése",
+          "kimchi_ripe_dongchimi": "Dongchimi érlelése",
+          "meat_ripe_normal": "Hús érlelése",
+          "storage_meat": "Hús és hal",
+          "storage_fridge_vegetables_fruit": "Gyümölcs és zöldség",
+          "storage_fresh_cereal": "Gabonafélék",
+          "storage_fridge_drink": "Italok",
+          "storage_fresh_wine": "Bor",
+          "storage_fresh_potato_banana": "Burgonya és banán",
+          "newmode_kimchi_0000": "Új mód"
+        }
+      },
+      "pantry_zone_mode": {
+        "name": "Kamrazóna módja",
+        "state": {
+          "fdr_wine": "Bor",
+          "fdr_deli": "Csemege",
+          "fdr_drinks": "Italok",
+          "ttype_meat_fish": "Hús/hal",
+          "ttype_rf9000a_fridge": "Hűtő"
+        }
+      },
+      "winecellar_pantry_zone_mode": {
+        "name": "Kamrazóna módja",
+        "state": {
+          "processed_meat": "Húskészítmények",
+          "cheese": "Sajt",
+          "nuts": "Diófélék",
+          "fruit": "Gyümölcs",
+          "wine": "Bor"
+        }
+      },
+      "range_burner_power_level": {
+        "name": "{number}. főzőzóna teljesítményszintje",
+        "state": {
+          "0": "Ki",
+          "boost": "Gyorsfelfűtés",
+          "simmer": "Lassú forralás"
+        }
+      },
+      "range_hood_lamp_brightness": {
+        "name": "Lámpa fényereje",
+        "state": {
+          "1": "1. szint",
+          "2": "2. szint"
+        }
+      },
+      "rinse_cycles": {
+        "name": "Öblítések száma"
+      },
+      "laundry_out_time": {
+        "name": "Kipakolási emlékeztető",
+        "state": {
+          "0": "Ki",
+          "30": "30 percenként",
+          "60": "60 percenként",
+          "90": "90 percenként"
+        }
+      },
+      "sensing_mode": {
+        "name": "AI légtisztítás művelete",
+        "state": {
+          "off": "Csak érzékelés",
+          "airpurify": "Automatikus légtisztítás",
+          "alarm": "Értesítés kérése"
+        }
+      },
+      "softener_concentration": {
+        "name": "Öblítő koncentrációja",
+        "state": {
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
+        }
+      },
+      "softener_quantity": {
+        "name": "Öblítő mennyisége",
+        "state": {
+          "00": "Nincs",
+          "01": "Kevés",
+          "02": "Közepes",
+          "03": "Sok"
+        }
+      },
+      "soil_level": {
+        "name": "Szennyezettségi szint",
+        "state": {
+          "none": "Nincs",
+          "extra_light": "Extra enyhe",
+          "light": "Enyhe",
+          "normal": "Normál",
+          "heavy": "Erős",
+          "extra_heavy": "Extra erős"
+        }
+      },
+      "sound_mode": {
+        "name": "Hangmód",
+        "state": {
+          "voice": "Beszéd",
+          "tone": "Hangjelzés",
+          "mute": "Némítás"
+        }
+      },
+      "sound_tone": {
+        "name": "Hangszín"
+      },
+      "energy_saving_mode": {
+        "name": "Energiatakarékos mód"
+      },
+      "air_purifier_sound_mode": {
+        "name": "Hangmód",
+        "state": {
+          "mute": "Némítás",
+          "buzzer": "Hangjelző"
+        }
+      },
+      "water_purifier_sound_mode": {
+        "name": "Hangmód",
+        "state": {
+          "voice": "Beszéd",
+          "fixedtone": "Rögzített hangjelzés",
+          "mute": "Némítás"
+        }
+      },
+      "spin_speed": {
+        "name": "Centrifuga fordulatszáma",
+        "state": {
+          "rinse_hold": "Öblítőstop",
+          "no_spin": "Centrifugálás nélkül",
+          "low": "Alacsony",
+          "medium": "Közepes",
+          "high": "Magas",
+          "extra_low": "Extra alacsony",
+          "extra_high": "Extra magas",
+          "400": "400 ford./perc",
+          "600": "600 ford./perc",
+          "800": "800 ford./perc",
+          "1000": "1000 ford./perc",
+          "1200": "1200 ford./perc",
+          "1400": "1400 ford./perc",
+          "1600": "1600 ford./perc"
+        }
+      },
+      "dryer_temperature": {
+        "name": "Hőmérséklet",
+        "state": {
+          "none": "Nincs",
+          "extra_low": "Extra alacsony",
+          "low": "Alacsony",
+          "medium_low": "Közepesen alacsony",
+          "medium": "Közepes",
+          "high": "Magas"
+        }
+      },
+      "wash_temperature": {
+        "name": "Mosási hőmérséklet",
+        "state": {
+          "none": "Nincs",
+          "cold": "Hideg",
+          "cool": "Hűvös",
+          "warm": "Meleg",
+          "hot": "Forró",
+          "extra_hot": "Extra forró",
+          "tap_cold": "Hideg csapvíz",
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "70": "70 °C",
+          "75": "75 °C",
+          "80": "80 °C",
+          "90": "90 °C",
+          "95": "95 °C"
+        }
+      },
+      "washer_cycle_table_00": {
+        "name": "Program",
+        "state": {
+          "01": "Normál",
+          "11": "Gyapjú",
+          "19": "Öblítés+Centrifuga",
+          "1b": "Kifőzés",
+          "1e": "Gyermekruha",
+          "1f": "Napi mosás",
+          "2c": "Műszálas",
+          "2f": "Pamut",
+          "30": "Farmer",
+          "31": "Sötét ruházat",
+          "33": "Eco dobtisztítás",
+          "34": "Szuper Eco mosás",
+          "35": "Kültéri ruházat",
+          "37": "Babaápolás",
+          "3a": "Ágynemű",
+          "3b": "Csak centrifuga",
+          "3e": "Optimális mosás",
+          "3f": "Vasalható eco pamut",
+          "41": "Kerti ruházat",
+          "42": "Technikai ruházat",
+          "43": "Fertőtlenítés",
+          "47": "Szupergyors",
+          "48": "Kímélő",
+          "50": "Pamut szárítás",
+          "51": "Műszálas szárítás",
+          "55": "Fehér",
+          "57": "Öntisztítás+",
+          "5b": "Pamut",
+          "5c": "Extra gyors",
+          "5d": "Szuper Eco mosás",
+          "5e": "Kímélő",
+          "5f": "Babaápolás",
+          "60": "Kültéri",
+          "61": "Sötét ruházat",
+          "63": "Dobtisztítás",
+          "64": "Öblítés+Centrifuga",
+          "65": "Gyapjú",
+          "66": "Ágynemű",
+          "67": "Műszálas",
+          "68": "E Pamut",
+          "6b": "Csak centrifuga",
+          "6c": "Farmer",
+          "70": "Erősen szennyezett",
+          "71": "Ágynemű",
+          "72": "Fertőtlenítés",
+          "73": "Öblítés+Centrifuga",
+          "74": "Technikai ruházat",
+          "75": "Kímélő",
+          "77": "Könnyen kezelhető",
+          "78": "Gyorsmosás",
+          "91": "Öntisztítás",
+          "94": "Törölközők",
+          "9c": "Erősen szennyezett",
+          "9d": "Öblítés+Centrifuga",
+          "9e": "Könnyen kezelhető",
+          "9f": "Gyorsmosás",
+          "a2": "Kímélő",
+          "a3": "Technikai ruházat",
+          "a5": "Ágynemű",
+          "a9": "Fertőtlenítés",
+          "aa": "Fehér",
+          "ab": "Eco hideg",
+          "b1": "Öntisztítás+",
+          "ba": "Ürítés/Centrifuga",
+          "bd": "Automatikus optimális mosás",
+          "c7": "Eco dobtisztítás",
+          "ca": "Átszellőztetés",
+          "d0": "Pamut",
+          "d1": "E Pamut",
+          "d2": "Műszálas",
+          "d3": "Kímélő",
+          "d4": "Öblítés+Centrifuga",
+          "d5": "Dobtisztítás",
+          "d6": "Ágynemű",
+          "d7": "Kültéri ruházat",
+          "d8": "Gyapjú",
+          "da": "Szuper Eco mosás",
+          "db": "Szupergyors",
+          "dc": "15 perces gyorsmosás",
+          "e3": "Napi mosás",
+          "e4": "Allergénmentesítés",
+          "e7": "Gyorsmosás+Szárítás",
+          "be": "Pamut",
+          "bf": "Gyapjú",
+          "c2": "Babaápolás",
+          "e5": "Törölközők",
+          "c3": "Kültéri",
+          "c1": "Power Bubble",
+          "3c": "Energiatakarékos"
+        }
+      },
+      "washer_cycle_table_02": {
+        "name": "Program",
+        "state": {
+          "01": "Normál",
+          "02": "Rendkívül szennyezett",
+          "03": "Szuper Eco mosás",
+          "04": "Gyorsmosás",
+          "05": "Gyapjú/fehérnemű",
+          "06": "Ágynemű",
+          "07": "Kültéri",
+          "08": "Öblítés+Centrifuga",
+          "09": "Dobtisztítás",
+          "0a": "Törölközők",
+          "0b": "Kifőzés",
+          "0c": "Babaápolás",
+          "0d": "Csak centrifuga",
+          "0e": "Felhős nap",
+          "0f": "Tiszta mosás",
+          "10": "Centrifugás szárítás",
+          "11": "Nyári ágynemű",
+          "12": "Pamut",
+          "13": "Fekete pamut",
+          "14": "Kényes alsónemű",
+          "15": "Technikai ruházat",
+          "16": "Blúzok",
+          "17": "Letöltött",
+          "18": "Soft Bubble",
+          "19": "AI mosás",
+          "1a": "Ingek",
+          "1b": "Pamut",
+          "1c": "Eco 40-60",
+          "1d": "Szupergyors",
+          "1e": "15 perces gyorsmosás",
+          "1f": "Intenzív hideg",
+          "20": "Higiénikus gőzölés",
+          "21": "Színes",
+          "22": "Gyapjú",
+          "23": "Kültéri",
+          "24": "Ágynemű",
+          "25": "Műszálas",
+          "26": "Kímélő",
+          "27": "Öblítés+Centrifuga",
+          "28": "Ürítés/Centrifuga",
+          "29": "Dobtisztítás+",
+          "2a": "Farmer",
+          "2b": "AI mosás",
+          "2d": "Csendes mosás",
+          "2e": "Babaápolás",
+          "2f": "Technikai ruházat",
+          "30": "Felhős nap",
+          "32": "Ingek",
+          "33": "Törölközők",
+          "34": "Vegyes töltet",
+          "35": "E Pamut",
+          "36": "Mosás+Szárítás",
+          "37": "Átszellőztetés",
+          "38": "Pamut szárítás",
+          "39": "Műszálas szárítás",
+          "3a": "Dobtisztítás",
+          "51": "Szupergyors",
+          "52": "Eco hideg",
+          "53": "Erősen szennyezett",
+          "54": "Törölközők",
+          "55": "Technikai ruházat",
+          "56": "Ágynemű",
+          "57": "Kímélő",
+          "5a": "Gőzfertőtlenítés",
+          "5b": "Kis töltet",
+          "5e": "Öblítés+Centrifuga",
+          "60": "Öntisztítás+",
+          "64": "Gőzös fehér mosás",
+          "65": "Színes",
+          "66": "Farmer",
+          "69": "AI mosás",
+          "6a": "Gyapjú",
+          "6b": "Farmer",
+          "6c": "Blúzok",
+          "6d": "Kímélő",
+          "6e": "Technikai ruházat",
+          "6f": "Ágynemű",
+          "70": "Törölközők",
+          "71": "Gyorsmosás",
+          "72": "Ingek",
+          "73": "Fertőtlenítés",
+          "74": "Dobtisztítás",
+          "75": "Kültéri",
+          "76": "Babaápolás",
+          "77": "Pamut",
+          "78": "Öblítés+Centrifuga",
+          "79": "Csak centrifuga",
+          "7c": "Fehér",
+          "7d": "Ágynemű/vízálló",
+          "7e": "Öntisztítás",
+          "7f": "Gyapjú/kényes",
+          "85": "Gőzös normál mosás",
+          "86": "Mélytisztító mosás",
+          "87": "Letöltött",
+          "88": "Kisállatos ruházat",
+          "8b": "Gyorsmosás",
+          "8c": "AI OptiWash",
+          "8f": "Intenzív hideg",
+          "96": "Kevesebb mikroszál",
+          "a0": "15 perces gyorsmosás",
+          "b0": "Vegyes töltet",
+          "58": "Gyapjú",
+          "5c": "Kültéri",
+          "5d": "Erős öblítés",
+          "5f": "Csak centrifuga",
+          "63": "Erős gőz",
+          "67": "Allergénmentesítés gőzzel",
+          "68": "Gőzös mosás nagy daraboknak",
+          "a1": "Normál",
+          "a7": "Termékápolás",
+          "a9": "Tide Pod hideg",
+          "ad": "AI OptiWash+Szárítás",
+          "59": "Könnyen kezelhető",
+          "a8": "Szárítási idő",
+          "aa": "Levegős bolyhosítás"
+        }
+      },
+      "washer_dry_level": {
+        "name": "Szárítás foka",
+        "state": {
+          "30": "30 perc",
+          "60": "1 óra",
+          "90": "1 óra 30 perc",
+          "120": "2 óra",
+          "180": "3 óra",
+          "240": "4 óra",
+          "none": "Ki",
+          "cupboard": "Szekrényszáraz",
+          "damp": "Nyirkos",
+          "less": "Kevésbé száraz",
+          "normal": "Normál",
+          "more": "Szárazabb",
+          "very": "Nagyon száraz"
+        }
+      },
+      "zone_mode": {
+        "name": "Zóna módja"
+      },
+      "watertank_light_color": {
+        "name": "Víztartály világításának színe",
+        "state": {
+          "warmwhite": "Meleg fehér",
+          "naturalwhite": "Természetes fehér",
+          "coolwhite": "Hideg fehér",
+          "green": "Zöld",
+          "purple": "Lila",
+          "blue": "Kék",
+          "orange": "Narancssárga",
+          "pink": "Rózsaszín"
+        }
+      },
+      "watertank_light_brightness": {
+        "name": "Víztartály világításának fényereje"
+      },
+      "air_filter_pm1_threshold": {
+        "name": "PM1-szűrő riasztási küszöbértéke"
+      },
+      "freezer_temperature_setpoint": {
+        "name": "Fagyasztó hőmérséklete"
+      },
+      "edge_lighting_mode": {
+        "name": "Élvilágítás módja",
+        "state": {
+          "smart": "Intelligens",
+          "high": "Magas",
+          "low": "Alacsony"
+        }
+      },
+      "edge_lighting_color": {
+        "name": "Élvilágítás színe",
+        "state": {
+          "3000k": "3000 K",
+          "4000k": "4000 K",
+          "6500k": "6500 K"
+        }
+      },
+      "indicator_light_mode": {
+        "name": "Jelzőfény módja",
+        "state": {
+          "smart": "Intelligens",
+          "high": "Magas",
+          "low": "Alacsony"
+        }
+      },
+      "always_on_display_mode": {
+        "name": "Mindig bekapcsolt kijelző módja",
+        "state": {
+          "always": "Mindig",
+          "scheduled": "Ütemezett"
+        }
+      },
+      "ventilation_mode": {
+        "name": "Mód",
+        "state": {
+          "purification": "Tisztítás",
+          "ventilation": "Szellőztetés",
+          "smartventilation": "Intelligens szellőztetés",
+          "aicomfort": "AI komfort",
+          "autoventilation": "Automatikus szellőztetés",
+          "freshairintake": "Friss levegő beszívása",
+          "indoorpurification": "Beltéri tisztítás",
+          "indoordehumidification": "Beltéri párátlanítás"
+        }
+      },
+      "dry_time": {
+        "name": "Szárítási idő"
+      },
+      "booster_fan_mode": {
+        "name": "Booster ventilátorának módja",
+        "state": {
+          "off": "Ki",
+          "auto": "Automatikus",
+          "high": "Magas",
+          "medium": "Közepes"
+        }
+      },
+      "booster_light_color_temperature": {
+        "name": "Booster világításának színhőmérséklete",
+        "state": {
+          "3000k": "3000 K",
+          "4000k": "4000 K",
+          "6500k": "6500 K"
+        }
+      },
+      "booster_light_brightness": {
+        "name": "Booster világításának fényereje",
+        "state": {
+          "smart": "Intelligens",
+          "high": "Magas",
+          "low": "Alacsony"
+        }
+      },
+      "booster_oscillation_angle": {
+        "name": "Booster legyezési szöge",
+        "state": {
+          "normal": "Normál",
+          "circulation": "Keringetés",
+          "right_narrow": "Jobbra, keskeny",
+          "right_wide": "Jobbra, széles",
+          "left_narrow": "Balra, keskeny",
+          "left_wide": "Balra, széles"
+        }
+      },
+      "ai_motion_wind": {
+        "name": "AI mozgáskövető légáram",
+        "state": {
+          "off": "Ki",
+          "surround": "Körkörös",
+          "longreach": "Nagy hatótávolságú",
+          "down": "Lefelé",
+          "power": "Erős",
+          "windfree": "WindFree",
+          "aidirect": "AI közvetlen",
+          "aiindirect": "AI közvetett"
+        }
+      },
+      "motion_detect_wind": {
+        "name": "Mozgásérzékelő légáram módja",
+        "state": {
+          "off": "Ki",
+          "direct": "Közvetlen",
+          "indirect": "Közvetett"
+        }
+      },
+      "wash_zone": {
+        "name": "Mosogatási zóna",
+        "state": {
+          "on_on": "Mindkét kosár",
+          "off_on": "Csak az alsó kosár",
+          "on_off": "Csak a felső kosár"
+        }
+      },
+      "lamp_level": {
+        "name": "Lámpa szintje",
+        "state": {
+          "off": "Ki",
+          "low": "Alacsony",
+          "high": "Magas"
+        }
+      },
+      "ambient_light_color": {
+        "name": "Hangulatvilágítás színe",
+        "state": {
+          "natural": "Természetes",
+          "cool": "Hideg",
+          "warm": "Meleg"
+        }
+      },
+      "audio_prompt_language": {
+        "name": "Hangos útmutatás nyelve",
+        "state": {
+          "eng": "Angol",
+          "deu": "Német",
+          "fra": "Francia",
+          "kor": "Koreai",
+          "spa": "Spanyol",
+          "eng_uk": "Angol (Egyesült Királyság)",
+          "ita": "Olasz"
+        }
+      },
+      "tv_remote": {
+        "name": "Tévé-távirányító",
+        "state": {
+          "tv_remote_all": "Minden távirányító",
+          "tv_remote_off": "Ki",
+          "tv_remote_samsung": "Csak Samsung távirányítók"
+        }
+      },
+      "equalizer": {
+        "name": "Hangszínszabályzó",
+        "state": {
+          "none": "Nincs",
+          "pop": "Pop",
+          "jazz": "Dzsessz",
+          "classic": "Klasszikus",
+          "custom": "Egyéni"
+        }
+      },
+      "cleaning_mode": {
+        "name": "Takarítási mód",
+        "state": {
+          "auto": "Automatikus",
+          "part": "Folt",
+          "repeat": "Ismétlés",
+          "manual": "Kézi",
+          "stop": "Leállítás",
+          "map": "Térkép",
+          "spot": "Folt",
+          "area": "Helyiség",
+          "object": "Tárgy"
+        }
+      },
+      "robot_sound": {
+        "name": "Hang",
+        "state": {
+          "soundeffect": "Hangeffektusok",
+          "mute": "Némítás",
+          "voice": "Beszéd",
+          "voicefeed": "Beszéd"
+        }
+      },
+      "smart_ventilate_mode": {
+        "name": "Intelligens szellőztetés módja",
+        "state": {
+          "sensing": "Csak észlelés",
+          "alarm": "Értesítések kérése",
+          "airpurify": "Csendes szellőztetés"
+        }
+      },
+      "picture_mode": {
+        "name": "Képmód"
+      },
+      "rear_speaker_position": {
+        "name": "Hátsó hangszóró elhelyezése",
+        "state": {
+          "front": "Elöl",
+          "rear": "Hátul"
+        }
+      },
+      "open_app": {
+        "name": "Alkalmazás megnyitása"
+      },
+      "cleaning_method": {
+        "name": "Takarítási módszer",
+        "state": {
+          "vacuum": "Porszívózás",
+          "mop": "Felmosás",
+          "atonce": "Porszívózás és felmosás",
+          "mopaftervacuum": "Felmosás porszívózás után"
+        }
+      },
+      "water_level": {
+        "name": "Vízmennyiség",
+        "state": {
+          "veryhigh": "Nagyon magas",
+          "high": "Magas",
+          "med": "Közepes",
+          "low": "Alacsony",
+          "verylow": "Nagyon alacsony"
+        }
+      },
+      "cleaning_option": {
+        "name": "Takarítási beállítás",
+        "state": {
+          "daily": "Napi",
+          "intensive": "Intenzív",
+          "light": "Enyhe"
+        }
+      },
+      "vertical_angle": {
+        "name": "Függőleges terelőlap szöge"
+      },
+      "horizontal_angle": {
+        "name": "Vízszintes terelőlap szöge"
+      },
+      "erv_mode": {
+        "name": "Mód",
+        "state": {
+          "auto": "Automatikus",
+          "heatex": "Hőcsere",
+          "bypass": "Megkerülés",
+          "sleep": "Alvás"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Ventilátorsebesség"
+      },
+      "dryer_cycle_table_03_dv8000ck": {
+        "name": "Program",
+        "state": {
+          "01": "Normál",
+          "06": "Szárítási idő",
+          "16": "Pamut",
+          "17": "Szupergyors",
+          "18": "Műszálas",
+          "19": "Kímélő",
+          "20": "Vasalószáraz",
+          "21": "Higiénikus kezelés",
+          "22": "Csendes szárítás",
+          "23": "35 perces gyorsszárítás",
+          "24": "Hűvös levegő",
+          "25": "Meleg levegő",
+          "26": "Átszellőztetés",
+          "27": "Szárítási idő",
+          "29": "AI szárítás",
+          "2a": "Higiénikus kezelés+",
+          "1a": "Gyapjú",
+          "1b": "Ágynemű",
+          "1c": "Ingek",
+          "43": "Ingek",
+          "1d": "Törölközők",
+          "1e": "Kültéri",
+          "1f": "Vegyes töltet",
+          "2b": "Dob önszárítása",
+          "4c": "Levegős felfrissítés",
+          "51": "Eco pamut",
+          "53": "AI szárítás+",
+          "4e": "Önszárítás",
+          "02": "AI szárítás",
+          "03": "Szupergyors",
+          "05": "Ágynemű",
+          "07": "Kímélő",
+          "09": "Ingek",
+          "0b": "Bélelt ruházat ápolása",
+          "0c": "Kültéri víztaszító ruházat ápolása",
+          "0e": "Törölközők",
+          "0f": "Gyapjú",
+          "11": "Hűvös levegő",
+          "28": "Belső fertőtlenítés forró levegővel",
+          "37": "Blúzok",
+          "38": "Vasalószáraz",
+          "39": "Helyiség párátlanítása",
+          "3a": "Higiénikus kezelés",
+          "3b": "Ágynemű/portalanítás",
+          "3c": "Technikai ruházat",
+          "3d": "Farmer",
+          "2f": "Vastag anyagok",
+          "30": "Technikai ruházat",
+          "32": "Könnyen kezelhető",
+          "33": "Gőzfertőtlenítés+",
+          "34": "Gőzös felfrissítés",
+          "35": "Gyűrődéseltávolítás",
+          "36": "Levegős bolyhosítás",
+          "3e": "Kis töltet",
+          "2e": "Eco normál",
+          "42": "Felfrissítés",
+          "44": "Gyors szárítás",
+          "47": "Kisállatos szárítás",
+          "0d": "Állványos szárítás",
+          "48": "Helyiségápolás+"
+        }
+      }
+    },
+    "sensor": {
+      "flow_temperature": {
+        "name": "Kilépő víz hőmérséklete"
+      },
+      "return_temperature": {
+        "name": "Belépő víz hőmérséklete"
+      },
+      "flow_rate": {
+        "name": "Vízáramlás mértéke"
+      },
+      "water_pressure": {
+        "name": "Víznyomás"
+      },
+      "outdoor_operating_mode": {
+        "name": "Kültéri egység üzemmódja",
+        "state": {
+          "heating": "Fűtés"
+        }
+      },
+      "welcome_lighting_sense_level": {
+        "name": "Üdvözlő világítás érzékelési szintje",
+        "state": {
+          "nearest": "Legközelebbi",
+          "near": "Közeli",
+          "middle": "Középső",
+          "far": "Távoli"
+        }
+      },
+      "auto_clean_progress": {
+        "name": "Automatikus tisztítás előrehaladása"
+      },
+      "after_run_progress": {
+        "name": "Utószellőztetés előrehaladása"
+      },
+      "air_filter_usage": {
+        "name": "Szűrőhasználat"
+      },
+      "air_filter_usage_hours": {
+        "name": "Szűrőhasználat óraszáma"
+      },
+      "deodor_filter_usage": {
+        "name": "Szűrőhasználat"
+      },
+      "air_quality_standard": {
+        "name": "Levegőminőségi szabvány"
+      },
+      "air_sensing_state": {
+        "name": "Levegőérzékelés állapota"
+      },
+      "alarm_code": {
+        "name": "Riasztási kód",
+        "state": {
+          "none": "Nincs"
+        }
+      },
+      "auto_ventilation_action": {
+        "name": "Automatikus szellőztetés művelete"
+      },
+      "battery": {
+        "name": "Akkumulátor"
+      },
+      "burner_state": {
+        "name": "{number}. főzőzóna állapota"
+      },
+      "burner_power_level": {
+        "name": "{number}. főzőzóna teljesítményszintje"
+      },
+      "clean_level": {
+        "name": "Tisztasági szint"
+      },
+      "co2": {
+        "name": "CO2"
+      },
+      "coffee_brew_status": {
+        "name": "Kávéfőzés állapota"
+      },
+      "connection_mode": {
+        "name": "Kapcsolati mód",
+        "state": {
+          "observe": "Push (megfigyelés)",
+          "poll": "Lekérdezés"
+        }
+      },
+      "last_response": {
+        "name": "Utolsó válasz"
+      },
+      "filter_activity": {
+        "name": "Szűrési tevékenység",
+        "state": {
+          "none": "Tétlen",
+          "filtering": "Szűrés",
+          "bypassing": "Megkerülés",
+          "waiting": "Várakozás",
+          "stopping": "Leállítás folyamatban",
+          "sensing": "Érzékelés"
+        }
+      },
+      "cooktop_running_state": {
+        "name": "Főzőlap működési állapota"
+      },
+      "cooktop_state": {
+        "name": "Főzőlap állapota"
+      },
+      "current_limit_level": {
+        "name": "Áramkorlátozás szintje"
+      },
+      "filter_time": {
+        "name": "Szűrőidő"
+      },
+      "hepa_filter_usage": {
+        "name": "HEPA-szűrő használata"
+      },
+      "outdoor_temperature": {
+        "name": "Külső hőmérséklet"
+      },
+      "odor_controller_progress": {
+        "name": "Szagmentesítés előrehaladása"
+      },
+      "panel_status": {
+        "name": "Panel állapota"
+      },
+      "sound_output": {
+        "name": "Hangkimenet"
+      },
+      "dustbag_usage": {
+        "name": "Porzsák telítettsége"
+      },
+      "cleanstation_status": {
+        "name": "Tisztítóállomás állapota"
+      },
+      "stick_status": {
+        "name": "Rúdporszívó állapota"
+      },
+      "stick_operation_mode": {
+        "name": "Rúdporszívó üzemmódja"
+      },
+      "stick_cleaning_status": {
+        "name": "Rúdporszívó takarítási állapota"
+      },
+      "uvc_operation_time": {
+        "name": "UV-C működési ideje"
+      },
+      "uvc_total_operation_time": {
+        "name": "UV-C teljes működési ideje"
+      },
+      "uvc_finished_time": {
+        "name": "UV-C befejezésének ideje"
+      },
+      "uvc_emitted_time": {
+        "name": "UV-C kibocsátásának ideje"
+      },
+      "overload_protection_mode": {
+        "name": "Túlterhelés elleni védelem módja",
+        "state": {
+          "alarm": "Riasztás",
+          "powersaving": "Energiatakarékos"
+        }
+      },
+      "absence_power_saving_mode": {
+        "name": "Távolléti energiatakarékosság módja",
+        "state": {
+          "eco": "Eco",
+          "normal": "Normál",
+          "comfort": "Komfort"
+        }
+      },
+      "motion_detect_wind_mode": {
+        "name": "Mozgásérzékelő légáram módja",
+        "state": {
+          "direct": "Közvetlen",
+          "indirect": "Közvetett"
+        }
+      },
+      "energy_saving_state": {
+        "name": "Energiatakarékosság állapota"
+      },
+      "energy_saving_operating_status": {
+        "name": "Energiatakarékosság működési állapota"
+      },
+      "current_temp_c": {
+        "name": "Hőmérséklet"
+      },
+      "food_probe_temp": {
+        "name": "Maghőmérő"
+      },
+      "food_probe_setpoint": {
+        "name": "Maghőmérő célértéke"
+      },
+      "current_temperature_c": {
+        "name": "Hőmérséklet"
+      },
+      "diagnosis": {
+        "name": "Diagnosztika",
+        "state": {
+          "ready": "Készen áll"
+        }
+      },
+      "diagnosis_status": {
+        "name": "Diagnosztika állapota",
+        "state": {
+          "ready": "Készen áll"
+        }
+      },
+      "drum_clean_cycles_remaining": {
+        "name": "Dobtisztításig hátravan"
+      },
+      "drum_clean_last_cleaned": {
+        "name": "Utolsó dobtisztítás"
+      },
+      "combo_dry_clean_cycles_remaining": {
+        "name": "Dobtisztításig hátravan (szárítás)"
+      },
+      "combo_dry_clean_last_cleaned": {
+        "name": "Utolsó dobtisztítás (szárítás)"
+      },
+      "quick_wash": {
+        "name": "Gyorsmosás",
+        "state": {
+          "off": "Ki",
+          "on": "Be"
+        }
+      },
+      "dryer_type": {
+        "name": "Szárítógép típusa",
+        "state": {
+          "electricity": "Elektromos",
+          "gas": "Gáz"
+        }
+      },
+      "dust": {
+        "name": "Por"
+      },
+      "energy_kwh": {
+        "name": "Energia"
+      },
+      "usage_runtime_hours": {
+        "name": "Üzemidő"
+      },
+      "energy_last_month_kwh": {
+        "name": "Energia (az előző hónapban)"
+      },
+      "energy_saved_kwh": {
+        "name": "Megtakarított energia"
+      },
+      "energy_this_month_kwh": {
+        "name": "Energia (ebben a hónapban)"
+      },
+      "fan_direction": {
+        "name": "Légáram iránya"
+      },
+      "fan_speed_level": {
+        "name": "Ventilátor fokozata"
+      },
+      "filter_clean_remain_time": {
+        "name": "Szűrőtisztításig hátralévő idő"
+      },
+      "filter_progress": {
+        "name": "Szűrő elhasználódása"
+      },
+      "filter_usage": {
+        "name": "Szűrőhasználat"
+      },
+      "fine_dust": {
+        "name": "Finom por"
+      },
+      "finish_time": {
+        "name": "Becsült befejezés"
+      },
+      "completion_minutes": {
+        "name": "Befejezési idő"
+      },
+      "freezer_temperature": {
+        "name": "Fagyasztó hőmérséklete"
+      },
+      "fridge_temperature": {
+        "name": "Hűtőtér hőmérséklete"
+      },
+      "kimchi_ripening_status": {
+        "name": "{instance_name} érlelési állapota"
+      },
+      "kimchi_ripening_remaining": {
+        "name": "{instance_name} hátralévő érlelési ideje"
+      },
+      "kimchi_rack_count": {
+        "name": "{instance_name} rácsainak száma"
+      },
+      "hood_filter_capacity": {
+        "name": "Szűrő kapacitása"
+      },
+      "humidity": {
+        "name": "Páratartalom"
+      },
+      "hood_filter_usage": {
+        "name": "Szűrőhasználat"
+      },
+      "instance_temperature": {
+        "name": "{instance_name} hőmérséklete"
+      },
+      "job_beginning_status": {
+        "name": "Munkafolyamat kezdeti állapota",
+        "state": {
+          "none": "Nincs"
+        }
+      },
+      "last_air_sensing_level": {
+        "name": "Utolsó levegőérzékelés szintje"
+      },
+      "last_air_sensing_time": {
+        "name": "Utolsó levegőérzékelés ideje"
+      },
+      "main_timer_current": {
+        "name": "Időzítő aktuális értéke"
+      },
+      "main_timer_state": {
+        "name": "Időzítő állapota"
+      },
+      "odor": {
+        "name": "Szag"
+      },
+      "operating_mode": {
+        "name": "Üzemmód"
+      },
+      "operation_origin": {
+        "name": "Utolsó művelet forrása"
+      },
+      "operation_time_minutes": {
+        "name": "Működési idő"
+      },
+      "oven_state": {
+        "name": "Sütőtér állapota",
+        "state": {
+          "ready": "Készen áll",
+          "preheat": "Előmelegítés",
+          "cooking": "Sütés",
+          "finish": "Befejezve"
+        }
+      },
+      "cavity_state": {
+        "name": "Sütőtér állapota",
+        "state": {
+          "ready": "Készen áll",
+          "preheat": "Előmelegítés",
+          "cooking": "Sütés",
+          "finish": "Befejezve"
+        }
+      },
+      "power_level": {
+        "name": "Teljesítményszint"
+      },
+      "paired_hood_fan_setting": {
+        "name": "Párosított páraelszívó ventilátorbeállítása",
+        "state": {
+          "off": "Ki",
+          "low": "Alacsony",
+          "medium": "Közepes",
+          "high": "Magas",
+          "boost": "Turbó"
+        }
+      },
+      "paired_hood_fan_speed": {
+        "name": "Párosított páraelszívó ventilátorsebessége"
+      },
+      "paired_hood_firmware": {
+        "name": "Párosított páraelszívó firmware-e"
+      },
+      "paired_hood_model": {
+        "name": "Párosított páraelszívó modellje"
+      },
+      "paired_hood_shutoff_timer_set": {
+        "name": "Párosított páraelszívó beállított kikapcsolási ideje"
+      },
+      "paired_hood_shutoff_timer_state": {
+        "name": "Párosított páraelszívó kikapcsolási időzítőjének állapota"
+      },
+      "power_energy_kwh": {
+        "name": "Összesített energiafogyasztás"
+      },
+      "power_watts": {
+        "name": "Teljesítmény"
+      },
+      "probe_battery": {
+        "name": "Maghőmérő akkumulátora"
+      },
+      "probe_target_temperature": {
+        "name": "Maghőmérő célhőmérséklete"
+      },
+      "probe_temperature": {
+        "name": "Maghőmérő hőmérséklete"
+      },
+      "progress": {
+        "name": "Folyamat",
+        "state": {
+          "idle": "Tétlen",
+          "delaywash": "Késleltetett indítás",
+          "weightsensing": "Súlyérzékelés",
+          "laundrysensing": "Ruhanemű érzékelése",
+          "wash": "Mosás",
+          "rinse": "Öblítés",
+          "spin": "Centrifugálás",
+          "finish": "Befejezve",
+          "steaming": "Gőzölés",
+          "airwashing": "Átszellőztetés",
+          "aidrying": "AI szárítás",
+          "drying": "Szárítás",
+          "dryingwithdooropen": "Szellőztetés",
+          "cooling": "Hűtés",
+          "predrain": "Kezdeti vízleeresztés",
+          "prewash": "Előmosás",
+          "sanitizing": "Fertőtlenítés"
+        }
+      },
+      "progress_percentage": {
+        "name": "Előrehaladás"
+      },
+      "wash_progress_percentage": {
+        "name": "Mosás előrehaladása"
+      },
+      "dry_progress_percentage": {
+        "name": "Szárítás előrehaladása"
+      },
+      "wash_remaining_minutes": {
+        "name": "Hátralévő mosási idő"
+      },
+      "selfcheck_error": {
+        "name": "Önellenőrzés hibája"
+      },
+      "selfcheck_result": {
+        "name": "Önellenőrzés eredménye"
+      },
+      "selfcheck_status": {
+        "name": "Önellenőrzés állapota"
+      },
+      "sterilize_last_time": {
+        "name": "Utolsó sterilizálás ideje"
+      },
+      "sterilize_period": {
+        "name": "Sterilizálás gyakorisága"
+      },
+      "sterilize_plan_time": {
+        "name": "Tervezett sterilizálás ideje"
+      },
+      "sterilize_run_time": {
+        "name": "Sterilizálás időtartama"
+      },
+      "super_fine_dust": {
+        "name": "Ultrafinom por"
+      },
+      "warming_center_state": {
+        "name": "Melegentartó zóna állapota"
+      },
+      "water_liters": {
+        "name": "Vízfogyasztás"
+      },
+      "waterpurifier_status": {
+        "name": "Állapot"
+      },
+      "cup_state": {
+        "name": "Pohár állapota"
+      },
+      "last_pour_type": {
+        "name": "Utolsó kitöltés típusa"
+      },
+      "last_pour_capacity": {
+        "name": "Utolsó kitöltés mennyisége"
+      },
+      "machine_state": {
+        "name": "Gép állapota",
+        "state": {
+          "idle": "Tétlen",
+          "active": "Aktív",
+          "pause": "Szüneteltetve"
+        }
+      },
+      "filter_status": {
+        "name": "Szűrő állapota",
+        "state": {
+          "normal": "Normál",
+          "wash": "Mosás szükséges",
+          "replace": "Csere szükséges"
+        }
+      },
+      "ice_making_status": {
+        "name": "{instance_name} készítésének állapota",
+        "state": {
+          "icestatus_stop": "Tétlen",
+          "icestatus_run": "Jégkészítés"
+        }
+      },
+      "zone_temperature": {
+        "name": "Zóna hőmérséklete"
+      },
+      "zone_water_law_offset": {
+        "name": "Zóna fűtési görbéjének eltolása"
+      },
+      "zone2_water_law_offset": {
+        "name": "2. zóna fűtési görbéjének eltolása"
+      },
+      "fsv_outdoor_curve_cold_point": {
+        "name": "Fűtési görbe külső hőmérséklete, hideg pont (FSV 2011)"
+      },
+      "fsv_outdoor_curve_warm_point": {
+        "name": "Fűtési görbe külső hőmérséklete, meleg pont (FSV 2012)"
+      },
+      "fsv_water_law_1_cold_target": {
+        "name": "1. fűtési görbe célhőmérséklete hideg külső hőmérsékletnél (FSV 2021)"
+      },
+      "fsv_water_law_1_warm_target": {
+        "name": "1. fűtési görbe célhőmérséklete meleg külső hőmérsékletnél (FSV 2022)"
+      },
+      "fsv_water_law_2_cold_target": {
+        "name": "2. fűtési görbe célhőmérséklete hideg külső hőmérsékletnél (FSV 2031)"
+      },
+      "fsv_water_law_2_warm_target": {
+        "name": "2. fűtési görbe célhőmérséklete meleg külső hőmérsékletnél (FSV 2032)"
+      },
+      "fsv_dhw_temperature_maximum": {
+        "name": "HMV-célhőmérséklet felső határa (FSV 1051)"
+      },
+      "fsv_dhw_temperature_minimum": {
+        "name": "HMV-célhőmérséklet alsó határa (FSV 1052)"
+      },
+      "fsv_dhw_application_mode": {
+        "name": "HMV alkalmazási módja (FSV 3011)"
+      },
+      "fsv_heating_dhw_priority": {
+        "name": "Fűtés és HMV elsőbbsége (FSV 4011)"
+      },
+      "fsv_heating_dhw_changeover_temperature": {
+        "name": "Fűtés/HMV elsőbbségváltásának külső hőmérséklete (FSV 4012)"
+      },
+      "fsv_backup_heater_application": {
+        "name": "Kiegészítő fűtés alkalmazása (FSV 4021)"
+      },
+      "fsv_heating_outlet_temperature_maximum": {
+        "name": "Kilépő fűtővíz hőmérsékletének felső határa (FSV 1031)"
+      },
+      "fsv_heating_outlet_temperature_minimum": {
+        "name": "Kilépő fűtővíz hőmérsékletének alsó határa (FSV 1032)"
+      },
+      "fsv_zone_control_application": {
+        "name": "Zónaszabályozás alkalmazása (FSV 4061)"
+      },
+      "zone2_temperature": {
+        "name": "2. zóna hőmérséklete"
+      },
+      "watertank_full_alarm_status": {
+        "name": "Víztartály megtelése miatti riasztás állapota"
+      },
+      "air_filter_pm1_usage": {
+        "name": "PM1-szűrő használata"
+      },
+      "air_filter_pm1_usage_hours": {
+        "name": "PM1-szűrő használati óraszáma"
+      },
+      "active_burners": {
+        "name": "Aktív főzőzónák"
+      },
+      "cooktop_monitoring": {
+        "name": "Főzőlap felügyelete"
+      },
+      "booster_angle_location": {
+        "name": "Booster szöghelyzete"
+      },
+      "cooking_mode": {
+        "name": "Sütési mód",
+        "state": {
+          "no_operation": "Nincs művelet",
+          "micro_wave": "Mikrohullám",
+          "autocook": "Automatikus sütés",
+          "keep_warm": "Melegen tartás"
+        }
+      },
+      "cook_time": {
+        "name": "Sütési idő"
+      },
+      "cook_time_remaining": {
+        "name": "Hátralévő sütési idő"
+      },
+      "cook_finish_time": {
+        "name": "Sütés befejezésének ideje"
+      },
+      "sub_operation": {
+        "name": "Alművelet"
+      },
+      "hood_fan_speed": {
+        "name": "Ventilátorsebesség",
+        "state": {
+          "off": "Ki",
+          "low": "Alacsony",
+          "medium": "Közepes",
+          "high": "Magas",
+          "boost": "Turbó"
+        }
+      },
+      "hood_lamp": {
+        "name": "Lámpa",
+        "state": {
+          "off": "Ki",
+          "medium": "Közepes",
+          "on": "Be"
+        }
+      },
+      "dual_setpoint_cooling": {
+        "name": "Kettős célérték, hűtés"
+      },
+      "dual_setpoint_heating": {
+        "name": "Kettős célérték, fűtés"
+      },
+      "auto_changeover_cool_primary_offset": {
+        "name": "Automatikus átváltás, hűtés elsődleges eltolása"
+      },
+      "auto_changeover_cool_secondary_offset": {
+        "name": "Automatikus átváltás, hűtés másodlagos eltolása"
+      },
+      "auto_changeover_heat_primary_offset": {
+        "name": "Automatikus átváltás, fűtés elsődleges eltolása"
+      },
+      "auto_changeover_heat_secondary_offset": {
+        "name": "Automatikus átváltás, fűtés másodlagos eltolása"
+      },
+      "cooktop_device_type": {
+        "name": "Eszköztípus kódja"
+      },
+      "cooktop_flex_coil": {
+        "name": "Flex tekercs kódja"
+      },
+      "main_timer_set": {
+        "name": "Fő időzítő beállítása"
+      },
+      "burner_pan_size": {
+        "name": "{number}. főzőzóna edénymérete"
+      },
+      "cooktop_timer_remaining": {
+        "name": "Főzőlap-időzítő hátralévő ideje"
+      },
+      "cooktop_timer_status": {
+        "name": "Főzőlap-időzítő állapota"
+      },
+      "cooktop_ring_size": {
+        "name": "{number}. főzőzóna gyűrűmérete",
+        "state": {
+          "idle": "Tétlen",
+          "single": "Egyes",
+          "dual": "Kettős",
+          "triple": "Hármas"
+        }
+      },
+      "heat_generated_kwh": {
+        "name": "Termelt hő"
+      },
+      "cycle_flow_temperature": {
+        "name": "Hűtőkör előremenő hőmérséklete"
+      },
+      "cycle_return_temperature": {
+        "name": "Hűtőkör visszatérő hőmérséklete"
+      },
+      "cycle_flow_rate": {
+        "name": "Hűtőkör áramlási mértéke"
+      },
+      "cycle_pump_speed": {
+        "name": "Hűtőkör szivattyúsebessége"
+      },
+      "compressor_frequency": {
+        "name": "Kompresszor frekvenciája"
+      },
+      "compressor_target_frequency": {
+        "name": "Kompresszor célfrekvenciája"
+      },
+      "discharge_temperature": {
+        "name": "Nyomóoldali hőmérséklet"
+      },
+      "evaporator_saturation_temperature": {
+        "name": "Elpárologtató telítési hőmérséklete"
+      },
+      "suction_temperature": {
+        "name": "Szívóoldali hőmérséklet"
+      },
+      "cycle_updated": {
+        "name": "Hűtőkör adatainak frissítése"
+      },
+      "three_way_valve": {
+        "name": "Háromutas szelep"
+      },
+      "current_eq_mode": {
+        "name": "Aktuális EQ-mód"
+      },
+      "installation_type": {
+        "name": "Telepítés típusa"
+      },
+      "bluetooth_connection_type": {
+        "name": "Bluetooth-kapcsolat típusa"
+      },
+      "audio_codec": {
+        "name": "Hangkodek"
+      },
+      "micom_version": {
+        "name": "Micom verziója"
+      },
+      "network_connection": {
+        "name": "Kapcsolat",
+        "state": {
+          "ethernet": "Ethernet",
+          "wifi": "Wi-Fi"
+        }
+      },
+      "sound_from": {
+        "name": "Hang forrása"
+      },
+      "speaker_status": {
+        "name": "Hangszóró állapota"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi-jel"
+      },
+      "robot_status": {
+        "name": "Robot állapota",
+        "state": {
+          "cleaning": "Takarítás",
+          "point": "Folttakarítás",
+          "homing": "Visszatérés az állomásra",
+          "charging": "Töltés",
+          "idle": "Tétlen",
+          "pause": "Szüneteltetve",
+          "alarm": "Riasztás",
+          "reserve": "Ütemezett",
+          "poweroff": "Kikapcsolva",
+          "charged": "Feltöltve"
+        }
+      },
+      "robot_movement": {
+        "name": "Mozgás"
+      },
+      "robot_last_clean_start": {
+        "name": "Utolsó takarítás kezdete"
+      },
+      "robot_last_clean_elapsed": {
+        "name": "Utolsó takarítás eltelt ideje"
+      },
+      "robot_last_clean_cells": {
+        "name": "Utolsó takarítás megtisztított cellái"
+      },
+      "robot_last_clean_type": {
+        "name": "Utolsó takarítás típusa"
+      },
+      "robot_last_clean_suction": {
+        "name": "Utolsó takarítás szívóereje"
+      },
+      "robot_last_clean_error": {
+        "name": "Utolsó takarítás hibája"
+      },
+      "robot_voice_feedback_language": {
+        "name": "Hangos visszajelzés nyelve"
+      },
+      "robot_speaker_level": {
+        "name": "Hangszóró szintje"
+      },
+      "oven_setpoint": {
+        "name": "Célhőmérséklet"
+      },
+      "air_sensing_interval": {
+        "name": "Levegőérzékelés időköze"
+      },
+      "range_hood_pm10_air_quality": {
+        "name": "PM10-levegőminőség",
+        "state": {
+          "good": "Jó",
+          "normal": "Normál",
+          "poor": "Rossz",
+          "very_poor": "Nagyon rossz",
+          "processing": "Feldolgozás"
+        }
+      },
+      "range_hood_pm25_air_quality": {
+        "name": "PM2.5-levegőminőség",
+        "state": {
+          "good": "Jó",
+          "normal": "Normál",
+          "poor": "Rossz",
+          "very_poor": "Nagyon rossz",
+          "processing": "Feldolgozás"
+        }
+      },
+      "range_hood_pm1_air_quality": {
+        "name": "PM1.0-levegőminőség",
+        "state": {
+          "good": "Jó",
+          "normal": "Normál",
+          "poor": "Rossz",
+          "very_poor": "Nagyon rossz",
+          "processing": "Feldolgozás"
+        }
+      },
+      "range_hood_last_air_sensing_level": {
+        "name": "Utolsó levegőérzékelés szintje",
+        "state": {
+          "good": "Jó",
+          "normal": "Normál",
+          "poor": "Rossz",
+          "very_poor": "Nagyon rossz"
+        }
+      },
+      "range_hood_clean_level": {
+        "name": "Tisztasági szint",
+        "state": {
+          "good": "Jó",
+          "normal": "Normál",
+          "poor": "Rossz",
+          "very_poor": "Nagyon rossz"
+        }
+      },
+      "illuminance": {
+        "name": "Megvilágítás"
+      },
+      "channel": {
+        "name": "Csatorna"
+      },
+      "now_showing": {
+        "name": "Most látható"
+      },
+      "cast_session": {
+        "name": "Átküldési munkamenet"
+      },
+      "cast_item": {
+        "name": "Átküldött elem"
+      },
+      "battery_health": {
+        "name": "Akkumulátor állapota"
+      },
+      "deodorization_filter_usage": {
+        "name": "Szagtalanító szűrő használata"
+      },
+      "deodorization_filter_status": {
+        "name": "Szagtalanító szűrő állapota",
+        "state": {
+          "normal": "Normál",
+          "wash": "Mosás szükséges",
+          "replace": "Csere szükséges"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Porgyűjtő szűrő használata"
+      },
+      "dust_collector_filter_status": {
+        "name": "Porgyűjtő szűrő állapota",
+        "state": {
+          "normal": "Normál",
+          "wash": "Mosás szükséges",
+          "replace": "Csere szükséges"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "UV-sterilizálás típusa"
+      }
+    },
+    "switch": {
+      "night_lighting_schedule": {
+        "name": "Éjszakai világítás ütemezése"
+      },
+      "ai_energy_level": {
+        "name": "AI energiamód"
+      },
+      "air_monitoring": {
+        "name": "Levegőfigyelés"
+      },
+      "air_purify": {
+        "name": "Légtisztítás"
+      },
+      "humidifier": {
+        "name": "Párásító"
+      },
+      "auto_clean": {
+        "name": "Automatikus tisztítás"
+      },
+      "absence_power_saving_active": {
+        "name": "Távolléti energiatakarékosság aktív"
+      },
+      "absence_clean": {
+        "name": "Távolléti tisztítás"
+      },
+      "motion_detect_wind_active": {
+        "name": "Mozgásérzékelő légáramkerülés aktív"
+      },
+      "beep": {
+        "name": "Hangjelzés"
+      },
+      "display": {
+        "name": "Kijelző"
+      },
+      "periodic_air_sensing": {
+        "name": "AI légtisztítás"
+      },
+      "periodic_sensing_skip_status": {
+        "name": "AI légtisztítás érzékelésének kihagyása"
+      },
+      "pet_filter_activation": {
+        "name": "Kisállatszűrő aktiválása"
+      },
+      "auto_empty": {
+        "name": "Automatikus ürítés"
+      },
+      "dustbin_auto_close": {
+        "name": "Portartály automatikus zárása"
+      },
+      "spi": {
+        "name": "Tisztító ionok"
+      },
+      "uvc_intensive_mode": {
+        "name": "UV-C intenzív mód"
+      },
+      "auto_door_opener": {
+        "name": "Automatikus ajtónyitó"
+      },
+      "auto_door_sound_control": {
+        "name": "Automatikus ajtó hangja"
+      },
+      "auto_door_voice_control": {
+        "name": "Automatikus ajtó hangvezérlése"
+      },
+      "auto_release_dry": {
+        "name": "Szárítás automatikus ajtónyitással"
+      },
+      "autofill": {
+        "name": "Automatikusan töltődő kancsó"
+      },
+      "bubble_soak": {
+        "name": "Habos áztatás"
+      },
+      "buzz_lock": {
+        "name": "Hangjelző zárolása"
+      },
+      "cabinet_light_dim": {
+        "name": "Fokozatos kivilágosodás"
+      },
+      "cabinet_light_switch": {
+        "name": "Belső világítás"
+      },
+      "child_lock": {
+        "name": "Gyermekzár"
+      },
+      "coldwater_lock": {
+        "name": "Hideg víz zárolása"
+      },
+      "cooktop_child_lock": {
+        "name": "Gyermekzár"
+      },
+      "defrost_delay": {
+        "name": "Leolvasztás késleltetése"
+      },
+      "display_light": {
+        "name": "Kijelző világítása"
+      },
+      "dnd": {
+        "name": "Ne zavarjanak"
+      },
+      "fast_preheat": {
+        "name": "Gyors előmelegítés"
+      },
+      "favorite_capacity_enabled": {
+        "name": "Kedvenc mennyiség"
+      },
+      "favorite_coffee_enabled": {
+        "name": "Kedvenc kávé"
+      },
+      "filter_remind": {
+        "name": "Szűrőemlékeztető"
+      },
+      "fridge_sound": {
+        "name": "Hang"
+      },
+      "hotwater_lock": {
+        "name": "Meleg víz zárolása"
+      },
+      "ice_maker_enabled": {
+        "name": "Jégkészítő"
+      },
+      "ice_night_mode": {
+        "name": "Éjszakai csendes jégkészítés"
+      },
+      "ai_precise_cooling": {
+        "name": "AI precíz hűtés"
+      },
+      "instance_enabled": {
+        "name": "{instance_name} engedélyezve"
+      },
+      "intensive": {
+        "name": "Intenzív"
+      },
+      "add_wash_alarm": {
+        "name": "AddWash-jelzés"
+      },
+      "add_wash_alarm_rinse": {
+        "name": "AddWash öblítésnél"
+      },
+      "add_wash_alarm_final_rinse": {
+        "name": "AddWash utolsó öblítésnél"
+      },
+      "add_wash_alarm_spin": {
+        "name": "AddWash centrifugálásnál"
+      },
+      "lamp": {
+        "name": "Lámpa"
+      },
+      "ambient_light_follows_power": {
+        "name": "Hangulatvilágítás a tápellátást követi"
+      },
+      "led_night_light": {
+        "name": "Ajtó LED éjszakai fénye"
+      },
+      "mute_once": {
+        "name": "Egyszeri némítás"
+      },
+      "natural_steam": {
+        "name": "Természetes gőz"
+      },
+      "energy_saving": {
+        "name": "Energiatakarékosság"
+      },
+      "cooktop_on_alert": {
+        "name": "Bekapcsolt főzőlap jelzése"
+      },
+      "power_switch": {
+        "name": "Tápellátás"
+      },
+      "pre_wash": {
+        "name": "Előmosás"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
+      },
+      "rapid_freezing": {
+        "name": "Gyorsfagyasztás"
+      },
+      "rapid_fridge": {
+        "name": "Gyorshűtés"
+      },
+      "remind_beep": {
+        "name": "Befejezési jelzés ismétlése"
+      },
+      "sabbath_mode": {
+        "name": "Sabbath mód"
+      },
+      "sanitize": {
+        "name": "Fertőtlenítés"
+      },
+      "sound": {
+        "name": "Hang"
+      },
+      "station_light": {
+        "name": "Állomás világítása"
+      },
+      "storm_wash": {
+        "name": "Storm Wash+"
+      },
+      "vacation_mode": {
+        "name": "Vakáció mód"
+      },
+      "welcome_lighting": {
+        "name": "Üdvözlő világítás"
+      },
+      "wrinkle_prevent": {
+        "name": "Gyűrődésmegelőzés"
+      },
+      "zone_power": {
+        "name": "Zóna tápellátása"
+      },
+      "away_mode": {
+        "name": "Távoli mód"
+      },
+      "watertank_light": {
+        "name": "Víztartály világítása"
+      },
+      "uv_led": {
+        "name": "UV LED"
+      },
+      "ventilation_alarm": {
+        "name": "Szellőztetési riasztás"
+      },
+      "edge_lighting": {
+        "name": "Élvilágítás"
+      },
+      "indicator_light": {
+        "name": "Jelzőfény"
+      },
+      "always_on_display": {
+        "name": "Mindig bekapcsolt kijelző"
+      },
+      "bluetooth_discoverable": {
+        "name": "Bluetoothon felfedezhető"
+      },
+      "windfree": {
+        "name": "WindFree mód"
+      },
+      "windsleep": {
+        "name": "Alvás mód"
+      },
+      "auto_detergent": {
+        "name": "Automatikus mosószer-adagolás"
+      },
+      "auto_softener": {
+        "name": "Automatikus öblítőadagolás"
+      },
+      "booster_light": {
+        "name": "Booster világítása"
+      },
+      "booster_light_manual_brightness": {
+        "name": "Booster kézi fényereje"
+      },
+      "booster_oscillation": {
+        "name": "Booster legyezése"
+      },
+      "auto_changeover": {
+        "name": "Automatikus átváltás"
+      },
+      "interlock": {
+        "name": "Reteszelés"
+      },
+      "speed_booster": {
+        "name": "Speed Booster"
+      },
+      "hi_temp_wash": {
+        "name": "Magas hőmérsékletű mosogatás"
+      },
+      "zone_booster": {
+        "name": "Zónás intenzív mosogatás"
+      },
+      "damp_alert": {
+        "name": "Nedvességjelzés"
+      },
+      "stay_connect": {
+        "name": "Kapcsolat fenntartása"
+      },
+      "extra_rinse": {
+        "name": "Extra öblítés"
+      },
+      "active_voice_amplifier": {
+        "name": "Active Voice Amplifier"
+      },
+      "audio_prompt": {
+        "name": "Hangos útmutatás"
+      },
+      "auto_power_down": {
+        "name": "Automatikus kikapcsolás"
+      },
+      "sound_grouping": {
+        "name": "Hangcsoportosítás"
+      },
+      "auto_update": {
+        "name": "Automatikus frissítés"
+      },
+      "bass_boost": {
+        "name": "Mélyhangkiemelés"
+      },
+      "night_mode": {
+        "name": "Éjszakai mód"
+      },
+      "pass_through": {
+        "name": "Átengedés"
+      },
+      "q_symphony": {
+        "name": "Q-Symphony"
+      },
+      "spacefit_sound": {
+        "name": "SpaceFit Sound"
+      },
+      "voice_amplifier": {
+        "name": "Beszédhang-kiemelés"
+      },
+      "repeated_cleaning": {
+        "name": "Ismételt takarítás"
+      },
+      "buzzer_sound": {
+        "name": "Hangjelző hangja"
+      },
+      "smart_ventilate": {
+        "name": "Intelligens szellőztetés"
+      },
+      "hood_do_not_disturb": {
+        "name": "Ne zavarjanak"
+      },
+      "robot_lighting": {
+        "name": "Világítás"
+      },
+      "ai_energy_mode": {
+        "name": "AI energiamód"
+      },
+      "erv_power": {
+        "name": "Szellőztetés"
+      },
+      "front_vent": {
+        "name": "Elülső szellőző"
+      }
+    },
+    "time": {
+      "delay_finish_at": {
+        "name": "Befejezés időpontja"
+      },
+      "dnd_end": {
+        "name": "Ne zavarjanak vége"
+      },
+      "dnd_start": {
+        "name": "Ne zavarjanak kezdete"
+      },
+      "led_night_end": {
+        "name": "Ajtó LED éjszakai fényének vége"
+      },
+      "led_night_start": {
+        "name": "Ajtó LED éjszakai fényének kezdete"
+      },
+      "ice_night_end": {
+        "name": "Éjszakai csendes jégkészítés vége"
+      },
+      "ice_night_start": {
+        "name": "Éjszakai csendes jégkészítés kezdete"
+      },
+      "night_end": {
+        "name": "Éjszakai fény vége"
+      },
+      "night_start": {
+        "name": "Éjszakai fény kezdete"
+      },
+      "sensing_skip_end": {
+        "name": "AI légtisztítás érzékelési szünetének vége"
+      },
+      "always_on_display_start": {
+        "name": "Mindig bekapcsolt kijelző kezdete"
+      },
+      "always_on_display_end": {
+        "name": "Mindig bekapcsolt kijelző vége"
+      },
+      "sensing_skip_start": {
+        "name": "AI légtisztítás érzékelési szünetének kezdete"
+      },
+      "hood_do_not_disturb_start": {
+        "name": "Ne zavarjanak kezdete"
+      },
+      "hood_do_not_disturb_end": {
+        "name": "Ne zavarjanak vége"
+      }
+    },
+    "water_heater": {
+      "dhw": {
+        "name": "Meleg víz"
+      }
+    },
+    "vacuum": {
+      "robot_vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "normal": "Normál",
+              "turbo": "Turbó",
+              "quiet": "Csendes",
+              "extra_quiet": "Extra csendes",
+              "ultra_quiet": "Ultracsendes"
+            }
+          }
+        }
+      }
+    },
+    "remote": {
+      "remote": {
+        "name": "Távirányító"
+      }
+    },
+    "notify": {
+      "notification": {
+        "name": "Értesítések"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Samsung készülék hozzáadása",
+        "description": "Adja meg a Samsung készülék IP-címét. A LocalThings automatikusan beállítja egy önaláírt tanúsítvánnyal – a legtöbb készülékhez semmi más nem szükséges.",
+        "data": {
+          "host": "IP-cím",
+          "use_max_fragment_length": "A max_fragment_length használata"
+        },
+        "data_description": {
+          "host": "A Samsung készülék helyi IP-címe (például 192.168.1.50).",
+          "use_max_fragment_length": "Olyan készülékekhez, amelyek a beállítás közben lekapcsolódnak a Wi-Firől. A beállítás a kézfogás időtúllépése után magától is megpróbálja; jelölje be, ha már az elejétől használni szeretné."
+        }
+      },
+      "user_reuse": {
+        "title": "Samsung készülék hozzáadása",
+        "description": "Adja meg a Samsung készülék IP-címét. A rendszer egy meglévő LocalThings-készülék CA hitelesítő adatait használja újra.",
+        "data": {
+          "host": "IP-cím",
+          "use_max_fragment_length": "A max_fragment_length használata"
+        },
+        "data_description": {
+          "host": "A Samsung készülék helyi IP-címe (például 192.168.1.50).",
+          "use_max_fragment_length": "Olyan készülékekhez, amelyek a beállítás közben lekapcsolódnak a Wi-Firől. A beállítás a kézfogás időtúllépése után magától is megpróbálja; jelölje be, ha már az elejétől használni szeretné."
+        }
+      },
+      "credential": {
+        "title": "A készülék elutasította a tanúsítványt",
+        "description": "A(z) {host} elutasította az automatikus tanúsítványt, és a titkosítatlan biztonsági metaadataiból nem derül ki, milyen hitelesítő adatot fogad el helyette. Egyes készülékek előre megosztott kulcsot várnak, amelyet a LocalThings nem tud beszerezni, ezért olyat importáljon, amellyel már rendelkezik. Mások a Samsung AC14K_M CA alapján ellenőrzik a tanúsítványt.\n\nAz előre megosztott kulcsot használó készülékek működését még csak most ismerjük meg, ezért valószínűleg problémákba fog ütközni velük. A [hitelesítő adatok beszerzéséről szóló útmutató]({guide_url}) leírja, hogyan próbáltak eddig kulcshoz jutni a tulajdonosok, milyen kockázatokkal jár ez, és hogyan ellenőrizhető a kulcs az importálás előtt.",
+        "menu_options": {
+          "psk_owner": "Tulajdonosi előre megosztott kulcs importálása",
+          "psk_peer": "Társeszköz előre megosztott kulcsának importálása",
+          "fallback_ca": "AC14K_M CA-tanúsítvány kipróbálása"
+        }
+      },
+      "credential_psk": {
+        "title": "Ez a készülék valószínűleg előre megosztott kulcsot használ",
+        "description": "A(z) {host} elutasította az automatikus tanúsítványt, és a titkosítatlan biztonsági metaadatai szerint előre megosztott kulccsal hitelesít. A LocalThings ezt a kulcsot nem tudja beszerezni, ezért olyat importáljon, amellyel már rendelkezik.\n\nAz előre megosztott kulcsot használó készülékek működését még csak most ismerjük meg, ezért valószínűleg problémákba fog ütközni velük. A [hitelesítő adatok beszerzéséről szóló útmutató]({guide_url}) leírja, hogyan próbáltak eddig kulcshoz jutni a tulajdonosok, milyen kockázatokkal jár ez, és hogyan ellenőrizhető a kulcs az importálás előtt.",
+        "menu_options": {
+          "psk_owner": "Tulajdonosi előre megosztott kulcs importálása",
+          "psk_peer": "Társeszköz előre megosztott kulcsának importálása",
+          "fallback_ca": "AC14K_M CA-tanúsítvány kipróbálása"
+        }
+      },
+      "credential_timeout": {
+        "title": "A készülék már nem válaszol",
+        "description": "A(z) {host} válaszolt a helyi API-portján, de a tanúsítványos kézfogás közben, még az újrapróbálkozás után sem felelt többé. Egyes készülékek akkor viselkednek így, ha az automatikus tanúsítvány helyett más hitelesítő adatra van szükségük. Mások még egy régi kapcsolatot tartanak fenn, amelyet a készülék újraindítása megszüntet. Ha most indította újra, próbálja meg ismét. Ellenkező esetben válasszon hitelesítő adatot. A LocalThings nem tud előre megosztott kulcsot beszerezni, ezért csak akkor importáljon ilyet, ha már rendelkezik vele.\n\nAz előre megosztott kulcsot használó készülékek működését még csak most ismerjük meg, ezért valószínűleg problémákba fog ütközni velük. A [hitelesítő adatok beszerzéséről szóló útmutató]({guide_url}) leírja, hogyan próbáltak eddig kulcshoz jutni a tulajdonosok, milyen kockázatokkal jár ez, és hogyan ellenőrizhető a kulcs az importálás előtt.",
+        "menu_options": {
+          "retry_probe": "Újra",
+          "psk_owner": "Tulajdonosi előre megosztott kulcs importálása",
+          "psk_peer": "Társeszköz előre megosztott kulcsának importálása",
+          "fallback_ca": "AC14K_M CA-tanúsítvány kipróbálása"
+        }
+      },
+      "ca_rejected": {
+        "title": "A készülék továbbra is elutasítja a tanúsítványt",
+        "description": "A(z) {host} az ezzel a CA-val aláírt tanúsítványt is elutasította. Ellenőrizze, hogy az AC14K_M CA-t és a hozzá tartozó kulcsot illesztette-e be, vagy importáljon helyette előre megosztott kulcsot: lehet, hogy a készülék azt fogad el. A pontos riasztást a Home Assistant naplója tartalmazza.\n\nAz előre megosztott kulcsot használó készülékek működését még csak most ismerjük meg, ezért valószínűleg problémákba fog ütközni velük. A [hitelesítő adatok beszerzéséről szóló útmutató]({guide_url}) leírja, hogyan próbáltak eddig kulcshoz jutni a tulajdonosok, milyen kockázatokkal jár ez, és hogyan ellenőrizhető a kulcs az importálás előtt.",
+        "menu_options": {
+          "psk_owner": "Tulajdonosi előre megosztott kulcs importálása",
+          "psk_peer": "Társeszköz előre megosztott kulcsának importálása",
+          "fallback_ca": "A CA ismételt megadása"
+        }
+      },
+      "fallback_ca": {
+        "title": "AC14K_M CA-tanúsítvány",
+        "description": "Egyes készülékek a Samsung AC14K_M CA alapján ellenőrzik a tanúsítványt, és elutasítják az automatikus, önaláírt tanúsítványt. Illessze be az AC14K_M CA tanúsítványát és privát kulcsát. A LocalThings ezekkel ír alá eszköztanúsítványt a következőhöz: {host}.",
+        "data": {
+          "ca_cert_pem": "CA-tanúsítvány (PEM)",
+          "ca_key_pem": "CA privát kulcsa (PEM)"
+        },
+        "data_description": {
+          "ca_cert_pem": "A PEM-kódolású AC14K_M CA-tanúsítványlánc. Illessze be a fullchain PEM teljes tartalmát, az összes BEGIN/END CERTIFICATE blokkal együtt.",
+          "ca_key_pem": "A PEM-kódolású AC14K_M privát kulcs. Illessze be a teljes tartalmát, a BEGIN/END PRIVATE KEY fejléccel és lábléccel együtt."
+        }
+      },
+      "psk_owner": {
+        "title": "Tulajdonosi előre megosztott kulcs",
+        "description": "Adja meg a következőhöz tartozó tulajdonosi előre megosztott kulcsot: {host}. Az azonosító az OCF-tulajdonos UUID-je, amely automatikusan kitöltődik, ha a készülék közli. A LocalThings a hozzáadás előtt ellenőrzi a kulcsot a készüléken, és rögzíti, hogy melyik készülék válaszolt.\n\nAz előre megosztott kulcsot használó készülékek működését még csak most ismerjük meg, ezért valószínűleg problémákba fog ütközni velük. A [hitelesítő adatok beszerzéséről szóló útmutató]({guide_url}) leírja, hogyan próbáltak eddig kulcshoz jutni a tulajdonosok, milyen kockázatokkal jár ez, és hogyan ellenőrizhető a kulcs az importálás előtt.",
+        "data": {
+          "psk_identity": "Azonosító (tulajdonos UUID-je)",
+          "psk_key": "Kulcs"
+        },
+        "data_description": {
+          "psk_key": "32 vagy 64 hexadecimális karakter."
+        }
+      },
+      "psk_peer": {
+        "title": "Társeszköz előre megosztott kulcsa",
+        "description": "Adja meg a Samsung tulajdonjoga mellett a következőre telepített páronkénti társhitelesítő adatot: {host}. Pontosan úgy adja meg, ahogyan a telepítő eszköz kiírta. Sem az azonosító, sem a kulcs nem olvasható ki a készülékből. A LocalThings a hozzáadás előtt ellenőrzi a kulcsot a készüléken, és rögzíti, hogy melyik készülék válaszolt.\n\nAz előre megosztott kulcsot használó készülékek működését még csak most ismerjük meg, ezért valószínűleg problémákba fog ütközni velük. A [hitelesítő adatok beszerzéséről szóló útmutató]({guide_url}) leírja, hogyan próbáltak eddig kulcshoz jutni a tulajdonosok, milyen kockázatokkal jár ez, és hogyan ellenőrizhető a kulcs az importálás előtt.",
+        "data": {
+          "psk_identity": "Azonosító (társeszköz UUID-je)",
+          "psk_key": "Kulcs"
+        },
+        "data_description": {
+          "psk_key": "32 vagy 64 hexadecimális karakter."
+        }
+      },
+      "tv_service_offline": {
+        "title": "A tévé SmartThings-szolgáltatása ki van kapcsolva",
+        "description": "Ha a tévé ki van kapcsolva vagy készenlétben van, kapcsolja be, és először válassza „A tévé módosítása nélküli újbóli ellenőrzés” lehetőséget.\n\nA(z) {host} kapcsolat működik, de a tévé azt jelenti, hogy a saját SmartThings-szolgáltatása offline, és semmit sem oszt meg a LocalThingsszel.\n\nEz a szolgáltatás a tévé szoftverének része. Ez köti össze a tévét a SmartThings alkalmazással, és ez válaszol a LocalThingsnek is a helyi hálózaton. Amíg offline, a tévé megjeleníthet képet és normálisan működhet, miközben minden kérést figyelmen kívül hagy.\n\nA LocalThings küldhet a tévének egy parancsot a szolgáltatás bekapcsolására. A két modellen, amelyen eddig ezt a hibát láttuk (egy Q60C tévén és egy Smart Monitor M5-ön), ez 15 másodpercen belül megoldotta a problémát.\n\nMielőtt döntene, tudnia kell, hogy a tévé a Samsung SmartThings felhőjéhez is újra csatlakozik, és a LocalThings a szolgáltatást nem tudja újra kikapcsolni. Ha ezt nem szeretné, hagyja a tévét úgy, ahogy van, és zárja be ezt az ablakot.\n\nEz néhány percig is eltarthat.",
+        "menu_options": {
+          "tv_service_enable": "A szolgáltatás bekapcsolása és folytatás",
+          "tv_service_retry": "A tévé módosítása nélküli újbóli ellenőrzés"
+        }
+      },
+      "reconfigure": {
+        "title": "Készülék címének módosítása",
+        "description": "Adja meg a készülék jelenlegi IP-címét. Az eszközzel kapcsolatos minden más változatlan marad: az entitások, az előzmények és az automatizmusok megmaradnak.",
+        "data": {
+          "host": "IP-cím",
+          "use_max_fragment_length": "A max_fragment_length használata"
+        },
+        "data_description": {
+          "host": "A Samsung készülék helyi IP-címe (például 192.168.1.50).",
+          "use_max_fragment_length": "Bejelölve: mindig ezt használja. Nincs bejelölve: először egyszerű kézfogással próbálkozik, és csak időtúllépés esetén használja a max_fragment_length beállítást."
+        }
+      },
+      "confirm_unknown_type": {
+        "title": "Ismeretlen készüléktípus",
+        "description": "Ez a készülék a(z) „{model}” modellt jelentette, amelyet a LocalThings még nem ismer. Így is hozzáadható, de a készülékcsaládjának teljes funkciókészlete helyett csak az általános funkciókkal (például be- és kikapcsolás, riasztások, ha vannak). Utólag segíthet a teljes támogatás kialakításában, ha letölti az eszköz diagnosztikai adatait (Beállítások > Eszközök és szolgáltatások > ez az eszköz > a menü > Diagnosztikai adatok letöltése), és új hibajegyben beküldi őket. A mégis hozzáadáshoz küldje el az űrlapot."
+      },
+      "legacy_token": {
+        "title": "Eszköztoken",
+        "description": "Ez a készülék ({host}) a Samsung régebbi helyi API-ját használja, amelyhez a tanúsítvány mellett eszköztoken is szükséges.\n\nToken kéréséhez hagyja üresen a mezőt, és küldje el az űrlapot. Amíg a Home Assistant várakozik, kapcsolja be a készüléken a Remote Control, Smart Control vagy Smart Connect funkciót (amelyik az adott modellen megtalálható) a használati útmutató szerint. Ez legfeljebb másfél percig tart.\n\nGyőződjön meg arról, hogy a készülék eléri a Home Assistant 8889-es portját. Ha nem éri el, szerezzen tokent más módon, és illessze be ide.",
+        "data": {
+          "device_token": "Eszköztoken (új kéréséhez hagyja üresen)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "A készülék elutasította az eszköztokent",
+        "description": "A(z) {host} már nem fogadja el az eszköztokenjét. Új token kéréséhez hagyja üresen a mezőt, és küldje el az űrlapot. Amíg a Home Assistant várakozik, kapcsolja be a készüléken a Remote Control, Smart Control vagy Smart Connect funkciót (amelyik az adott modellen megtalálható) a használati útmutató szerint. Győződjön meg arról, hogy a készülék eléri a Home Assistant 8889-es portját. Ha nem éri el, szerezzen tokent más módon, és illessze be ide.",
+        "data": {
+          "device_token": "Eszköztoken (új kéréséhez hagyja üresen)"
+        }
+      },
+      "non_appliance_stack": {
+        "title": "Nem található készülék ezen a címen",
+        "description": "A(z) {host} válaszolt, de csak egy segédszolgáltatással (OCF), nem a készülék saját szolgáltatásával. A Samsung készülékek ezt a segédszolgáltatást a sajátjuk mellett futtatják, és egyes készülékeken alvó állapotban vagy készenlétben csak ez válaszol. A LocalThings kereste a készülék saját szolgáltatását, de nem találta. Ennek általában az alábbiak egyike az oka:\n\n- **A készülék alszik vagy készenlétben van.** Ébressze fel: kapcsolja be a tévét vagy a hangprojektort, illetve érintse meg a készülék képernyőjét vagy kezelőpaneljét. Ezután egy percen belül próbálja újra.\n- **A Home Assistant nem látja a készülék felderítési forgalmát.** Ugyanazon az alhálózaton és VLAN-on kell lennie. A Docker bridge hálózatán futó Home Assistant-konténer nem felel meg: használjon host hálózatot vagy macvlan hálózatot.\n\nAz előre megosztott kulcs itt nem segít. A segédszolgáltatás minden hitelesítő adatot elutasít, ezért a beállításnak először a készülék saját szolgáltatását kell elérnie.",
+        "menu_options": {
+          "retry_probe": "Újra",
+          "user": "Másik cím megadása"
+        }
+      }
+    },
+    "error": {
+      "no_response": "Nem érkezett válasz erről az IP-címről – a készülék helyi API-tartományának (UDP 49152-49160) egyik portján sem. Ellenőrizze, hogy helyes-e az IP-cím, be van-e kapcsolva a készülék, ugyanazon a hálózaton van-e, mint a Home Assistant, és hogy nem dobja-e el tűzfal a neki küldött UDP-forgalmat.",
+      "ports_closed": "Az IP-cím elérhető, de a helyi API-tartomány (UDP 49152-49160) minden portját kifejezetten elutasította, és a felderítési csatornán sem válaszolt. Valószínűleg nem Samsung készülék, vagy nincs rajta engedélyezve a helyi API.",
+      "no_dtls_server": "Ezen a címen a helyi API-tartomány portjai elérhetők, de semmi sem válaszolt a DTLS-kézfogásra. Ellenőrizze, hogy az IP-cím a készülékhez tartozik-e, és nem a hálózat másik eszközéhez.",
+      "exec_memory_denied": "A Home Assistant nem hozhat létre végrehajtható memóriát, amelyre a DTLS-könyvtárnak a visszahívásaihoz szüksége van, ezért a kézfogás el sem kezdődhetett. Ez a Home Assistantot futtató gép beállítása, nem a készülék hibája. Systemd-alapú telepítésnél állítsa be a MemoryDenyWriteExecute=no értéket a Home Assistant szolgáltatásegységében (vagy törölje a sort), majd indítsa újra. Ugyanezt okozhatja a SELinux deny_execmem beállítása és a megerősített kernel is. A pontos hibát a Home Assistant naplója tartalmazza.",
+      "appliance_no_dtls": "Ezen a címen Samsung készülék található – a titkosítatlan felderítési csatornán {model} modellként azonosította magát, és a(z) {port} portot jelölte meg biztonságos portként –, de ott nem fejezte be a DTLS-kézfogást. Nem a címmel van a gond. Ellenőrizze a készülék kezelőpaneljén, hogy nincs-e kikapcsolva a Remote Control vagy hasonló beállítás, a pontos hibát pedig keresse a Home Assistant naplójában.",
+      "non_appliance_stack": "Ezen az IP-címen válaszolt valami, de csak egy segédszolgáltatás (OCF), nem a készülék saját szolgáltatása. Ha a készülék alszik vagy készenlétben van, ébressze fel, és próbálja újra. Egyébként a Home Assistantnak a készülékkel azonos alhálózaton és VLAN-on kell lennie, és nem lehet Docker bridge hálózaton.",
+      "multiple_appliances": "Ezen az IP-címen több Samsung készülék is válaszol, és a LocalThings még nem tud választani közülük. Jelentse a hibát a LocalThings hibakövetőjében, és mellékelje a Home Assistant naplóját.",
+      "handshake_timeout": "A készülék válaszolt a helyi API-portján, de újrapróbálkozás után sem fejezte be a DTLS-kézfogást. Próbálja újra. Ha továbbra sem sikerül, a készülék újraindítása megszünteti a még fenntartott kapcsolatokat; a pontos hibát a Home Assistant naplója tartalmazza.",
+      "cert_rejected": "A készülék elutasította a tanúsítványt. A CA-tanúsítvány és a kulcs valószínűleg nem az az AC14K_M CA, amelyben a készülék megbízik, vagy nem tartoznak össze. A készülék által küldött pontos riasztást a Home Assistant naplója tartalmazza.",
+      "psk_rejected": "A készülék elutasította az előre megosztott kulcsot. Az azonosító vagy a kulcs hibás, másik készülékhez, vagy egy azóta megváltozott tulajdonoshoz tartozik. A pontos riasztást a Home Assistant naplója tartalmazza.",
+      "identity_unproven": "A kulcs működött, de a készülék nem közölte az OCF-eszközazonosítóját a titkosított kapcsolaton, ezért a LocalThings nem tudja megállapítani, melyik készüléké a kulcs, és nem adja hozzá. Próbálja újra, amikor a készülék ébren van. Ha a hiba ismétlődik, [nyisson hibajegyet]({issues_url}), és mellékelje a Home Assistant naplóját.",
+      "invalid_psk_identity": "Az azonosítót UUID formátumban adja meg, például: 12345678-1234-1234-1234-123456789abc.",
+      "psk_identity_zero_byte": "Ez az UUID nulla értékű bájtot tartalmaz, amelyet a telepített átviteli réteg nem tud elküldeni. A kinyert azonosítót hagyja változatlanul.",
+      "invalid_psk_key": "A kulcsot 32 vagy 64 hexadecimális karakterként adja meg.",
+      "handshake_failed": "A készülék a tanúsítványtól független okból utasította el a DTLS-kézfogást, valószínűleg protokoll- vagy titkosításeltérés miatt. A készülék által küldött pontos riasztást a Home Assistant naplója tartalmazza.",
+      "cloud_unreachable": "Nem sikerült elérni a Samsung felhőátjáróját az eszköz tanúsítványának elkészítéséhez szükséges UUID lekéréséhez. Ellenőrizze a Home Assistant internetkapcsolatát, és próbálja újra.",
+      "unexpected_response": "A kapcsolódás sikerült, de az eszköz nem küldött használható eszközleírást. Lehet, hogy ezt a készüléket az integráció nem támogatja. A kapott választ a Home Assistant naplója tartalmazza.",
+      "tv_in_standby": "A tévé készenlétben van. Kapcsolja be, majd próbálja újra.",
+      "tv_service_offline": "A kapcsolat a tévével létrejött, de a saját SmartThings-szolgáltatása offline, és enélkül a tévé semmit sem oszt meg a helyi hálózaton. Ellenőrizze a SmartThings alkalmazásban, hogy a tévé csatlakozik-e, majd próbálja újra.",
+      "tv_service_not_enabled": "A tévé SmartThings-szolgáltatása nem indult el, így a tévé továbbra sem oszt meg semmit a LocalThingsszel. Kapcsolja ki, majd be a tévét, ellenőrizze a SmartThings alkalmazásban, hogy csatlakozik-e, majd próbálja újra. A Home Assistant naplójában látható, mit válaszolt a tévé.",
+      "cannot_connect": "Nem lehet csatlakozni az eszközhöz. Ellenőrizze, hogy helyes-e az IP-cím, be van-e kapcsolva a készülék, és csatlakozik-e a hálózathoz.",
+      "invalid_ca": "Nem sikerült betölteni a CA-tanúsítványt vagy a privát kulcsot. Ellenőrizze, hogy helyes-e a PEM-tartalom, és a kulcs a tanúsítványhoz tartozik-e.",
+      "unknown": "Váratlan hiba. A részleteket a Home Assistant naplójában találja.",
+      "wrong_device": "Ezen a címen egy Samsung készülék válaszolt, de nem ez az – más azonosítót közölt. Ellenőrizze, hogy a cím ehhez a készülékhez tartozik-e. A másik készüléket az Eszköz hozzáadása lehetőséggel veheti fel.",
+      "token_not_received": "Nem érkezett eszköztoken. Az újrapróbálkozáshoz hagyja üresen a mezőt. Amíg a Home Assistant várakozik, kapcsolja be a készüléken a Remote Control, Smart Control vagy Smart Connect funkciót (amelyik az adott modellen megtalálható) a használati útmutató szerint. Győződjön meg arról, hogy a készülék eléri a Home Assistant 8889-es portját. Ha nem éri el, szerezzen tokent más módon, és illessze be ide.",
+      "invalid_token": "A készülék elutasította ezt az eszköztokent. Új token kéréséhez hagyja üresen a mezőt.",
+      "callback_port_in_use": "A Home Assistant 8889-es portja már foglalt, általában egy még várakozó tokenkérés miatt. Próbálja újra másfél perc múlva.",
+      "callback_cert_rejected": "A készülék visszahívott a 8889-es porton, de elutasította a Home Assistant önaláírt tanúsítványát. Illessze be az AC14K_M CA tanúsítványát és kulcsát, hogy a LocalThings olyan tanúsítványt írhasson alá, amelyet a készülék elfogad; ezután a tokenkérés újraindul.",
+      "callback_ca_rejected": "A készülék visszahívott a 8889-es porton, de az AC14K_M CA-val aláírt tanúsítványt is elutasította. Illesszen be egy más módon szerzett tokent; a kézfogási hibát a Home Assistant naplójában találja.",
+      "ca_refused": "A(z) {host} az ezzel a CA-val aláírt tanúsítványt is elutasította. A biztonsági metaadatai szerint csak tanúsítványt fogad el, ezért ellenőrizze, hogy az AC14K_M CA-t és a hozzá tartozó kulcsot illesztette-e be. A pontos riasztást a Home Assistant naplója tartalmazza."
+    },
+    "abort": {
+      "already_configured": "Az eszköz már konfigurálva van",
+      "already_in_progress": "A konfigurálás már folyamatban van",
+      "reconfigure_successful": "A cím frissítve",
+      "no_entry_for_mac": "Egyik konfigurált készülékhez sem tartozik ez a MAC-cím",
+      "second_interface": "Egy már konfigurált készülék másik hálózati csatolója; a készülék a jelenlegi címén továbbra is válaszol",
+      "reauth_successful": "Az új eszköztoken működik; a készülék újracsatlakozik.",
+      "reauth_unsupported": "Ennek a készüléknek nincs itt megújítható hitelesítő adata. Ha már nem válaszol, távolítsa el, és adja hozzá újra."
+    },
+    "progress": {
+      "legacy_token": "Várakozás arra, hogy a(z) {host} eszköztokent küldjön a Home Assistant 8889-es portjára. Amíg a Home Assistant várakozik, kapcsolja be a készüléken a Remote Control, Smart Control vagy Smart Connect funkciót (amelyik az adott modellen megtalálható) a használati útmutató szerint. Ez legfeljebb másfél percig tart."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "A LocalThings beállításai",
+        "menu_options": {
+          "settings": "Eszközbeállítások",
+          "subdevices": "Aleszközök",
+          "cloud_courses": "Letöltött programok",
+          "forget_learned_modes": "Megjegyzett módok elfelejtése",
+          "debug_write": "Hibakeresés: írás egy erőforrásba",
+          "camera_casting": "Kameraképek átküldése"
+        }
+      },
+      "settings": {
+        "title": "Eszközbeállítások",
+        "description": "Egyes eszközök bizonyos írásokat (például a mosógép alapértelmezett mosószer- és öblítőadagolását) akkor is elfogadnak, amikor kikapcsolt távvezérlést jelentenek. Alapértelmezés szerint a LocalThings minden írást egyértelmű hibaüzenettel letilt, ha az eszköz kikapcsolt távvezérlést jelent, hogy ne az eszköz utasítsa el őket észrevétlenül. Csak akkor engedélyezze ezt, ha meggyőződött róla, hogy az írás ezen az eszközön kikapcsolt távvezérléssel is működik – különben az egyértelmű hibaüzenet helyett észrevétlen hibát kap.\n\nA becsült befejezés az egyes hátralévőidő-értékek beérkezésétől számítódik: másodpercre pontosan azoknál a készülékeknél, amelyek másodperceket is jelentenek, és percre kerekítve azoknál, amelyek nem. A hátralévő idő kb. 5%-ánál kisebb módosításokat a rendszer visszatartja, legfeljebb a lenti legkisebb változás értékéig, így kevesebb felesleges bejegyzés kerül az előzményekbe és a naplóba. Állítsa 0-ra, ha minden változást látni szeretne.\n\nEgyes modellek olyan módot is jelentenek, amelyet nem sorolnak fel támogatottként – például egy légkondicionáló Csendes módban van, miközben csak a Ki, Alvás és Gyors módot kínálja. A LocalThings megjegyzi az ilyen módokat, és továbbra is felkínálja őket, így kiválaszthatók maradnak, ha az eszköz legalább egyszer használta őket. Kapcsolja ki, ha csak az eszköz által felsorolt módokat szeretné látni; a már megjegyzett módokat az előző képernyő „Megjegyzett módok elfelejtése” pontjával törölheti.\n\nHa egy felhőből letöltött programokat kezelő mosó- vagy szárítógép olyan programot jelent, amelyet a Home Assistant még nem tud felkínálni, itt emlékeztető jelenik meg – egyes eszközök akkor is jelentenek ilyet, ha Ön soha nem nyitotta meg a SmartThings alkalmazás „Letöltött programok” képernyőjét. Kapcsolja ki az emlékeztető leállításához és a már elnevezett letöltött programok elrejtéséhez a programlistából; a korábbi beállítások nem vesznek el, és visszakapcsoláskor azonnal újra megjelennek.",
+        "data": {
+          "bypass_remote_control_lock": "Írás engedélyezése akkor is, ha az eszköz kikapcsolt távvezérlést jelent",
+          "finish_time_hysteresis_minutes": "Becsült befejezés – legkisebb változás (perc)",
+          "learn_device_modes": "Az eszköz által jelentett, de fel nem sorolt módok megjegyzése",
+          "cloud_courses_enabled": "Letöltött programok felkínálása"
+        }
+      },
+      "subdevices": {
+        "title": "Aleszközök",
+        "description": "Egyes készülékek több eszközként jelennek meg: ilyen a multi-split rendszer minden beltéri egysége vagy a dupla sütő két sütőtere. Mások olyan plusz helyet is jelentenek, amely mögött nincs valódi hardver, és ez ismétlődő vagy üres eszközként látszik. Törölje a jelölést azoknál az aleszközöknél, amelyeknek semmi sem felel meg a készüléken. Az eszköz törlődik, és az integráció nélküle töltődik be újra; ha ismét bejelöli, visszakerül.",
+        "data": {
+          "enabled_subdevices": "Megtartandó aleszközök"
+        }
+      },
+      "forget_learned_modes": {
+        "title": "Megjegyzett módok elfelejtése",
+        "description": "Jelenleg megjegyezve: {codes}\n\nEzekben a módokban az eszköz már működött, de nem sorolta fel őket támogatottként; a rendszer azért őrzi meg őket, hogy kiválaszthatók maradjanak. Ha valamelyik hibásnak bizonyult, az elfelejtésük megoldja a problémát – amit az eszköz valóban újra jelent, azt a rendszer ismét megjegyzi, hacsak ki nem kapcsolja az Eszközbeállításokban „Az eszköz által jelentett, de fel nem sorolt módok megjegyzése” lehetőséget."
+      },
+      "debug_write": {
+        "title": "Hibakeresés: írás egy erőforrásba",
+        "description": "Haladó felhasználóknak szánt eszköz az adott készülék írási viselkedésének felderítéséhez. Válassza ki az írni kívánt erőforrást (href), vagy írjon be egy olyat, amely nincs a listában. Ez megkerüli a kikapcsolt távvezérlés miatti tiltást, és pontosan a megadott mezőket küldi el – elállíthatja vele a készüléket, ezért körültekintően használja.",
+        "data": {
+          "href": "Erőforrás href értéke"
+        }
+      },
+      "debug_edit": {
+        "title": "Hibakereső írás: {href}",
+        "description": "A(z) `{href}` jelenlegi értéke:\n```\n{current_value}\n```\nAlább CSAK a módosítani kívánt mező(ke)t adja meg. A megadott tartalmat az eszköz változtatás nélkül kapja meg (részleges frissítés); a rendszer NEM egyesíti a fent látható mezőkkel, ezért ne illessze vissza a teljes értéket. Ügyeljen a típusokra: az olyan számot tartalmazó szövegnek, mint az \"1\", idézőjelben kell maradnia – az idézőjel nélküli 1 egész számként kerül elküldésre, amelyet egyes eszközök elutasítanak.",
+        "data": {
+          "payload": "Kiírandó adat"
+        }
+      },
+      "debug_result": {
+        "title": "A hibakereső írás eredménye",
+        "description": "Az eszköz {code} CoAP-kódot adott vissza. A 2.xx osztály azt jelenti, hogy az írást elfogadta, a 4.xx/5.xx pedig azt, hogy elutasította. Az erőforrás most ezt tartalmazza:\n```\n{new_value}\n```\nHa az érték nem változott, az eszköz valószínűleg eldobta az írást. Válassza ki a következő lépést:",
+        "menu_options": {
+          "debug_write": "Írás másik erőforrásba",
+          "finish": "Befejezés"
+        }
+      },
+      "cloud_manual": {
+        "title": "Letöltött programok",
+        "description": "Ezen a készüléken legalább {total} letöltött program van; eddig {found} vált láthatóvá.\n\nEgy letöltött program beállításai csak addig láthatók, amíg az a program van betöltve, a nevét pedig a készülék soha nem közli. A hiányzók ({pending}) hozzáadásához a SmartThings alkalmazásban (nem magán a készüléken) nyissa meg ezt a készüléket, és koppintson a „Letöltött programok” lehetőségre – ez a „Program” sortól különálló, lejjebb található sor, és itt erre van szükség. Lépkedjen végig egyenként a letöltött programokon, mindegyiknél várjon néhány másodpercet, hogy a LocalThings észlelje, majd térjen vissza ide.\n\nAdjon mindegyiknek olyan nevet, amelyet a Home Assistantban látni szeretne. Ha egy nevet üresen hagy, az a program nem kerül be a programlistába. A neveknek egyedinek kell lenniük.\n\nA Letöltött program az a programhely ezen a készüléken, amely a letöltött programot futtatja. A rendszer automatikusan felismeri, de használat előtt itt ellenőrizze: letöltött program kiválasztásakor ez a programkód kerül a készülékre.",
+        "data": {
+          "download_course": "A Letöltött program kódja"
+        }
+      },
+      "cloud_courses": {
+        "title": "Letöltött programok",
+        "description": "Az irányított beállítás végigvezeti a folyamaton: a SmartThings alkalmazásban (nem magán a készüléken) nyissa meg ezt a készüléket, és koppintson a „Letöltött programok” lehetőségre – ez a „Program” sortól különálló, lejjebb található sor, és itt erre van szükség. Válasszon ott egy programot, majd térjen vissza, és nevezze el, amikor a rendszer megtalálta; egyszerre egyet.\n\nA Nevek szerkesztése egyszerre mutat mindent, amit a rendszer eddig talált – később ezzel nevezhet át vagy javíthat ki valamit. Az elnevezés mindkét módon működik, de az elnevezett program csak akkor választható ki, ha az Eszközbeállításokban be van kapcsolva a „Letöltött programok felkínálása”.",
+        "menu_options": {
+          "cloud_guided": "Irányított beállítás",
+          "cloud_manual": "Nevek szerkesztése"
+        }
+      },
+      "cloud_wait": {
+        "title": "Letöltött programok"
+      },
+      "cloud_name": {
+        "title": "Program elnevezése",
+        "description": "A készülék letöltött programhelyén most új program van ({slot}. hely), a hátralévő idő: {remaining}.\n\nAdjon neki olyan nevet, amelyet a Home Assistantban látni szeretne, majd a SmartThings alkalmazás „Letöltött programok” képernyőjén válassza ki a következőt, amelyen még nem szerepel a „Letöltve” jelölés. Ha üresen hagyja, ez a program nem kerül be a listába.\n\nEddig elnevezve ({named}/{total}): {named_list}\n\nA neveknek egyedinek kell lenniük. Ezt az ablakot bármikor bezárhatja – a nevek folyamatosan mentésre kerülnek.",
+        "data": {
+          "name": "Név",
+          "download_course": "A Letöltött program kódja"
+        }
+      },
+      "cloud_timeout": {
+        "title": "Nincs kiválasztott program",
+        "description": "A készüléken nem változott semmi. Győződjön meg arról, hogy a SmartThings alkalmazásban a „Letöltött programok” lehetőségre koppintott – ez a „Program” sortól különálló, lejjebb található sor –, olyan programot választott, amelyen még nem szerepelt a „Letöltve” jelölés, majd a Kész gombra koppintott.\n\nEddig elnevezve ({named}/{total}): {named_list}\n\nAz eddig elnevezett programok már mentve vannak.",
+        "menu_options": {
+          "cloud_guided": "Várakozás újra",
+          "cloud_finish": "Befejezés"
+        }
+      },
+      "camera_casting": {
+        "title": "Kameraképek átküldése kis késleltetéssel",
+        "description": "Amikor kameraképet küld erre a tévére, a Home Assistant általában a saját adatfolyamán keresztül szolgálja ki, amelyet a tévé körülbelül 20 másodpercig pufferel. Ha ezt bekapcsolja, a LocalThings ffmpeget futtat, és maga szolgálja ki a kameraképet, így a késleltetés néhány másodpercre csökken.\n\nEz két végpontot ad a Home Assistant webkiszolgálójához. A tévé véletlenszerű, egyszer használatos hivatkozással nyitja meg az adatfolyamot, mert nem tud bejelentkezni. Hagyja kikapcsolva, hacsak nem küld kameraképet a tévére, és fontos a késleltetés: a tévén semmi másnak nincs rá szüksége. Az ffmpeg megléte és a tévéről elérhető Home Assistant-URL szükséges hozzá.",
+        "data": {
+          "camera_casting": "Kameraképek átküldése a LocalThingsen keresztül (ffmpeg)"
+        }
+      }
+    },
+    "error": {
+      "empty_payload": "Adjon meg legalább egy írandó mezőt.",
+      "write_failed": "Az írás nem sikerült. A részleteket a Home Assistant naplójában találja.",
+      "cloud_course_name_duplicate": "Két programnak azonos a neve. A neveknek egyedinek kell lenniük.",
+      "cloud_course_unknown_course": "Ezt a programot a készülék nem kínálja. Válasszon egyet a listából."
+    },
+    "abort": {
+      "not_loaded": "Ez az eszköz még nem csatlakozik. Próbálja újra, ha már betöltődött."
+    },
+    "progress": {
+      "cloud_wait": "A SmartThings alkalmazásban (nem magán a készüléken) nyissa meg ezt a készüléket, és koppintson a „Letöltött programok” lehetőségre – ez a „Program” sortól különálló, lejjebb található sor, amely csak az itt felismerhető programokat tartalmazza. Válasszon olyat, amelyen még nem szerepel a „Letöltve” jelölés, majd koppintson a Kész gombra.\n\nA készüléknek nem kell a közelben lennie, és a programnak sem kell futnia – elég, ha be van kapcsolva és csatlakozik.\n\nEddig elnevezve ({named}/{total}): {named_list}\n\nEzt az ablakot bármikor bezárhatja – a nevek folyamatosan mentésre kerülnek."
+    }
+  },
+  "issues": {
+    "device_gap": {
+      "title": "Hiányos funkciólefedettség: {device_name}",
+      "description": "Ennek az eszköznek nem minden funkciója támogatott. Vagy a készülék típusát nem ismerte fel a rendszer, vagy az elérhető erőforrásai közül néhány még nincs feldolgozva. A már támogatott funkciók továbbra is működnek. A támogatás bővítésében úgy segíthet, hogy megnyitja a Beállítások > Eszközök és szolgáltatások > {device_name} > a menü (jobbra fent) > Diagnosztikai adatok letöltése pontot, majd a letöltött fájlt beküldi a hivatkozott hibajegysablonnal."
+    },
+    "cloud_courses_undiscovered": {
+      "title": "Beállítatlan letöltött programok: {device_name}",
+      "description": "A(z) {device_name} {total} letöltött programjából {pending} olyan van, amelyet a Home Assistant még nem tud felkínálni. Egy letöltött program csak akkor használható, ha a rendszer már látta betöltve a készüléken – a SmartThings alkalmazás „Letöltött programok”, nem pedig a „Program” képernyőjén –, és Ön nevet adott neki.\n\nA beállításukhoz nyissa meg a Beállítások > Eszközök és szolgáltatások > LocalThings > {device_name} > Konfigurálás > Letöltött programok pontot, és kövesse az ott található utasításokat.\n\nNem használ letöltött programokat? Akkor a Konfigurálás > Eszközbeállítások pontban kapcsolja ki a „Letöltött programok felkínálása” lehetőséget, és ez az emlékeztető végleg megszűnik."
+    },
+    "removed_entities": {
+      "title": "Eltávolított entitások: {device_name}",
+      "description": "A LocalThings olyan entitásokat távolított el a(z) {device_name} eszközről, amelyeket már nem biztosít, általában azért, mert ebben a kiadásban más típusú entitássá váltak. Ezek az automatizmusok és szkriptek még hivatkoznak rájuk:\n\n{entities}\n\nMódosítsa őket úgy, hogy az eszköz oldalán található új entitásokat használják, majd zárja be ezt az értesítést."
+    }
+  },
+  "exceptions": {
+    "range_unit_unavailable": {
+      "message": "A hőmérséklet mértékegységének módosítása előtt engedélyezze a távvezérlést, és várja meg, amíg a sütő és a főzőlap is tétlen."
+    },
+    "freeze_wash_requires_off": {
+      "message": "A Freeze Wash indítása előtt kapcsolja ki a légkondicionálót."
+    },
+    "freeze_wash_power_updating": {
+      "message": "Várja meg, amíg a légkondicionáló bekapcsolási állapota frissül, majd próbálja újra."
+    },
+    "freeze_wash_power_unknown": {
+      "message": "Nem sikerült megállapítani a légkondicionáló bekapcsolási állapotát. Ellenőrizze a kapcsolatát, majd próbálja újra."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Várja meg, amíg a Freeze Wash befejeződik, mielőtt újra elindítaná."
+    },
+    "remote_control_disabled": {
+      "message": "Ezen az eszközön ki van kapcsolva a távvezérlés. A készülék használati útmutatójában megtalálja, hogyan engedélyezheti a távvezérlést, hogy a Home Assistant vezérelhesse."
+    },
+    "oven_mode_idle_not_selectable": {
+      "message": "A sütő tétlen állapotban NoOperation értéket jelent. Ez nem választható ki módként; a sütést a sütő kezelőpaneljén szakítsa meg."
+    },
+    "debug_payload_empty": {
+      "message": "A hibakereső írás adatának nem üres objektumnak kell lennie."
+    },
+    "debug_batch_too_many_elements": {
+      "message": "A kötegelt adatnak 1 és {max} közötti számú elemet kell tartalmaznia."
+    },
+    "debug_batch_element_invalid": {
+      "message": "A köteg minden elemének href értékkel rendelkező objektumnak kell lennie, és ha van benne rep, annak is objektumnak kell lennie."
+    },
+    "resource_href_required": {
+      "message": "Meg kell adni az erőforrás href értékét."
+    },
+    "write_href_query": {
+      "message": "Az írás nem tartalmazhat lekérdezést, de ebben van: {href}. Írjon az útvonalra a lekérdezés nélkül."
+    },
+    "bubble_soak_unavailable_for_cycle": {
+      "message": "A Habos áztatás nem érhető el a kiválasztott programnál."
+    },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "A QuickDrive nem érhető el a kiválasztott programnál."
+    },
+    "pre_wash_unavailable_for_cycle": {
+      "message": "Az Előmosás nem érhető el a kiválasztott programnál."
+    },
+    "intensive_unavailable_for_cycle": {
+      "message": "Az Intenzív funkció nem érhető el a kiválasztott programnál."
+    },
+    "command_failed": {
+      "message": "A(z) {href} erőforrásnak küldött parancs az újracsatlakozás után sem sikerült: {error}"
+    },
+    "cook_start_unconfirmed": {
+      "message": "A sütés indítását nem sikerült megerősíteni, és a rendszer nem próbálta újra. Újrapróbálkozás előtt ellenőrizze a készüléket. Részletek: {error}"
+    },
+    "command_refused": {
+      "message": "A készülék elutasította a(z) {href} erőforrásnak küldött parancsot: {error}"
+    },
+    "command_not_confirmed": {
+      "message": "A(z) {href} erőforrásnak küldött parancs kikapcsolt távvezérlés mellett ment el, de a készüléken még nem látszik a hatása. Ha nem hajtja végre, kapcsolja be a távvezérlést a készüléken."
+    },
+    "debug_read_failed": {
+      "message": "A(z) {href} olvasása nem sikerült: {error}"
+    },
+    "observe_duration_out_of_range": {
+      "message": "Az időtartamnak 0-nál nagyobbnak, de legfeljebb {max} másodpercnek kell lennie."
+    },
+    "observe_not_supported": {
+      "message": "Ennek a készüléknek az illesztőfelülete nem támogatja az erőforrások megfigyelését."
+    },
+    "observe_query_while_observed": {
+      "message": "Ezt az erőforrást az integráció már megfigyeli, ezért lekérdezéssel nem figyelhető meg még egyszer: {href}."
+    },
+    "observe_in_progress": {
+      "message": "Ezt az erőforrást már egy másik hívás megfigyeli: {href}. Várja meg, amíg befejeződik."
+    },
+    "debug_observe_failed": {
+      "message": "A(z) {href} megfigyelése nem sikerült: {error}"
+    },
+    "debug_too_many_writes": {
+      "message": "1 és 10 közötti számú írást adjon meg."
+    },
+    "debug_settle_out_of_range": {
+      "message": "A settle értékének 0 és 30 másodperc között kell lennie."
+    },
+    "debug_verify_after_out_of_range": {
+      "message": "A verify_after értékének 0 és 60 másodperc között kell lennie."
+    },
+    "service_device_target_invalid": {
+      "message": "Ehhez a szolgáltatáshoz pontosan egy céleszközt kell megadni."
+    },
+    "service_device_not_found": {
+      "message": "Nem található a megadott célnak megfelelő eszköz."
+    },
+    "service_device_not_loaded": {
+      "message": "Ez az eszköz még nem csatlakozik. Próbálja újra, ha már betöltődött."
+    },
+    "cook_start_not_supported": {
+      "message": "Ez a készülék nem jelent távolról indítható sütési módot, ezért a Home Assistantból nem indítható el."
+    },
+    "cook_start_not_idle": {
+      "message": "A készülék már működik. Előbb állítsa le, vagy működés közben módosítsa a célhőmérsékletet és a sütési időt."
+    },
+    "cook_mode_required": {
+      "message": "Először válasszon sütési módot. Ez a készülék a következő módokban indítható: {startable}."
+    },
+    "cook_mode_not_startable": {
+      "message": "Ezen a készüléken a(z) {mode} mód nem indítható távolról. Indítható módok: {startable}."
+    },
+    "cook_mode_unavailable": {
+      "message": "A(z) {mode} mód ebben a sütőtérben most nem érhető el. Indítható módok: {startable}."
+    },
+    "cook_temperature_not_supported": {
+      "message": "A(z) {mode} módhoz nem adható meg hőmérséklet."
+    },
+    "cook_temperature_required": {
+      "message": "A(z) {mode} módhoz meg kell adni a hőmérsékletet."
+    },
+    "cook_temperature_not_a_choice": {
+      "message": "A(z) {mode} módhoz csak ezek az értékek adhatók meg: {choices}."
+    },
+    "cook_temperature_out_of_range": {
+      "message": "A(z) {mode} módhoz megadható hőmérséklet: {min} – {max}."
+    },
+    "cook_duration_not_supported": {
+      "message": "A(z) {mode} módhoz nem adható meg sütési idő."
+    },
+    "cook_duration_required": {
+      "message": "A(z) {mode} módhoz meg kell adni a sütési időt."
+    },
+    "cook_duration_out_of_range": {
+      "message": "A(z) {mode} módhoz megadható sütési idő: {min} – {max}."
+    },
+    "extra_rinse_unavailable_for_cycle": {
+      "message": "Az Extra öblítés nem érhető el a kiválasztott programnál."
+    },
+    "paired_hood_fan_off": {
+      "message": "A kikapcsolási időzítő beállítása előtt kapcsolja be a páraelszívó ventilátorát."
+    },
+    "vacuum_unsupported_fan_speed": {
+      "message": "Ez a robotporszívó nem támogatja ezt a szívóerőt: {fan_speed}."
+    },
+    "vacuum_unsupported_command": {
+      "message": "Ez a robotporszívó nem sorolja fel a támogatott parancsai között a következőt: {command}."
+    },
+    "vacuum_command_params": {
+      "message": "A robotporszívó parancsaihoz nem adhatók meg paraméterek."
+    },
+    "media_option_not_supported": {
+      "message": "Ez az eszköz jelenleg nem kínálja ezt a lehetőséget."
+    },
+    "unknown_remote_command": {
+      "message": "Ismeretlen távirányító-parancs: {command}"
+    },
+    "remote_power_unavailable": {
+      "message": "Ennél az eszköznél nem érhető el a be- és kikapcsolás"
+    },
+    "tv_off": {
+      "message": "A tévé ki van kapcsolva. Előbb kapcsolja be."
+    },
+    "wake_on_lan_failed": {
+      "message": "Nem sikerült Wake-on-LAN-jelet küldeni a tévének: {error}"
+    },
+    "unsupported_media_type": {
+      "message": "Ez a tévé csatornákat, alkalmazásokat, képeket, videófájlokat, HLS-adatfolyamokat, kameraképeket és YouTube-videókat tud megjeleníteni (channel, app, image, video, url vagy youtube), ezt nem: {media_type}."
+    },
+    "invalid_channel_number": {
+      "message": "Ez nem csatornaszám: {channel}. Számjegyeket használjon, például: 5 vagy 5-1."
+    },
+    "invalid_app_id": {
+      "message": "Adja meg az alkalmazás azonosítóját (például kIciSQlYEM.plex), vagy egy olyan alkalmazás nevét, amely már futott a tévén."
+    },
+    "search_unsupported": {
+      "message": "Ez az eszköz nem tud keresni; erre csak a Samsung tévék képesek."
+    },
+    "invalid_media_url": {
+      "message": "Ez nem képre, videófájlra vagy HLS-adatfolyamra mutató http(s)-hivatkozás, és nem is YouTube-hivatkozás vagy -videóazonosító: {url} (az MJPEG-adatfolyamok és a DASH .mpd leírófájlok nem támogatottak)."
+    },
+    "cast_unsupported": {
+      "message": "Ez az eszköz nem tud képeket megjeleníteni vagy YouTube-videókat lejátszani."
+    },
+    "notify_unsupported": {
+      "message": "Ez az eszköz nem tud értesítéseket megjeleníteni."
+    },
+    "notify_message_empty": {
+      "message": "Az értesítés szövege üres."
+    },
+    "audio_notification_unsupported": {
+      "message": "Ez az eszköz nem tud hangos értesítéseket lejátszani."
+    },
+    "audio_notification_media_type": {
+      "message": "A hangprojektor értesítésként hangot tud lejátszani (music, url vagy audio/* típus), ezt nem: {media_type}."
+    },
+    "audio_notification_invalid_url": {
+      "message": "Ez nem hangfájlra mutató http(s)-hivatkozás: {url}."
+    },
+    "audio_notification_conversion_failed": {
+      "message": "Nem sikerült átalakítani a hangot a hangprojektor számára: {error}"
+    },
+    "audio_notification_no_url": {
+      "message": "A Home Assistantnak nincs olyan helyi URL-címe, amelyről a hangprojektor letölthetné a hangot. Állítsa be a helyi hálózati URL-címet a Beállítások > Rendszer > Hálózat pontban."
+    },
+    "settings_unsupported": {
+      "message": "Ennek az eszköznek nincs vezérelhető tévés beállításmenüje."
+    },
+    "apps_unsupported": {
+      "message": "Ez az eszköz nem tárol tévés alkalmazáslistát."
+    },
+    "invalid_ask": {
+      "message": "Az extra.ask értéke csak true vagy false lehet, ez nem: {value}."
+    },
+    "camera_timeout": {
+      "message": "Ez a kamera túl sokáig nem válaszolt: {camera}."
+    },
+    "wake_on_lan_no_route": {
+      "message": "Nem sikerült Wake-on-LAN-jelet küldeni a tévének: nincs hálózati útvonal a következőhöz: {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "A hőszivattyú a jelenlegi módjában nem fogad el célhőmérsékletet. A beállításához kapcsolja a zónát Fűtés módba."
+    }
+  },
+  "selector": {
+    "instance_name": {
+      "options": {
+        "freezer": "Fagyasztó",
+        "cooler": "Hűtőtér",
+        "top": "Felső rekesz",
+        "middle": "Középső rekesz",
+        "bottom": "Alsó rekesz",
+        "onedoor": "Kimchirekesz",
+        "winecellar_top": "Felső borzóna",
+        "winecellar_bottom": "Alsó borzóna",
+        "door_freezer": "Fagyasztóajtó",
+        "door_cooler": "Hűtőajtó",
+        "door_fridge": "Hűtőajtó",
+        "door_cvroom": "Flex zóna ajtaja",
+        "door_winecellar": "Borhűtő ajtaja",
+        "door_onedoorfreezer": "Fő ajtó",
+        "door_onedoorkimchi": "Fő ajtó",
+        "ice_maker": "Jégkészítő",
+        "cubed_ice": "Kockajég",
+        "ice_bites": "Jégdarabkák",
+        "whiskey_ice_ball": "Jéggolyók"
+      }
+    }
+  },
+  "services": {
+    "start_cooking": {
+      "name": "Sütés indítása",
+      "description": "Elindítja a sütést egy sütőben, tűzhelyen vagy mikrohullámú sütőben. Csak olyan mód használható, amelyről maga a készülék jelzi, hogy távolról indítható, az adott módhoz tartozó hőmérséklet- és időkorlátokkal. A készüléken be kell kapcsolni a távvezérlést, és a készüléknek tétlennek kell lennie. Ha minden mezőt üresen hagy, a mód, a célhőmérséklet és a sütési idő entitásainak értékeivel indul; egyébként a kihagyott mezőknél a mód saját alapértéke érvényes.",
+      "fields": {
+        "device_id": {
+          "name": "Eszköz",
+          "description": "Az elindítandó sütő, tűzhely vagy mikrohullámú sütő."
+        },
+        "mode": {
+          "name": "Mód",
+          "description": "A sütési mód, ahogyan a készülék nevezi (például Bake vagy ConvectionBake). Alapértelmezés szerint a készülék saját alapértelmezett módja."
+        },
+        "temperature": {
+          "name": "Hőmérséklet",
+          "description": "A Home Assistant hőmérséklet-mértékegységében. A rendszer a mód lépésközére kerekíti. Alapértelmezés szerint a mód saját alapértéke. Hőmérséklet nélküli módnál hagyja üresen."
+        },
+        "duration": {
+          "name": "Sütési idő",
+          "description": "A sütés időtartama az előmelegítéssel együtt. Alapértelmezés szerint a mód saját alapértéke."
+        }
+      }
+    },
+    "write_resource": {
+      "name": "Erőforrás írása",
+      "description": "Egy vagy több nyers, részleges rep írást küld közvetlenül az eszköz OCF-erőforrásaiba, sorrendben, a lépések között választható várakozással, a végén pedig késleltetett újraolvasással. Az eszköz írási viselkedésének visszafejtésére való (#300-as hibajegy), nem mindennapi vezérlésre. Megkerüli a kikapcsolt távvezérlés miatti tiltást, valamint minden write_fn/validate_fn ellenőrzést, amelyen a normál entitásírás átmegy, és pontosan a megadott mezőket küldi el változtatás nélkül: elállíthatja vele a készüléket. Amit az integráció már kezel, ahhoz inkább valódi entitást vagy az integráció Konfigurálás menüjének hibakereső írás paneljét használja.",
+      "fields": {
+        "device_id": {
+          "name": "Eszköz",
+          "description": "A készülék vagy annak egyik aleszköze, amelyre írni kell."
+        },
+        "writes": {
+          "name": "Írások",
+          "description": "1–10 írás, amelyek sorrendben futnak le. Minden elemhez kell href (a kanonikus erőforrás, például /mode/vs/0) és payload (nem üres objektum, amely változtatás nélkül, részleges rep POST-ként kerül elküldésre, vagy href és választhatóan rep mezőt tartalmazó elemek listája, amely változtatás nélkül, OCF Collection kötegként kerül elküldésre – ilyen alakban válaszol olvasáskor a /device/0, és a mérések szerint ez indít el sütést a sütőben; az elemekből a rep elhagyható, a köteg belső href értékeit pedig a rendszer soha nem írja át, aleszköznél sem). A settle azt adja meg, hány másodpercet kell várni az írás után a következő indításáig (0–30, alapértelmezés: 0). A readback (alapértelmezés: true) azt adja meg, hogy a rendszer azonnal visszaolvassa-e az erőforrást az „after” és a „changed” mezőhöz. Állítsa false értékre olyan vezérlőnél, amely elfogadja, majd visszavonja az írást – egyes firmware-eknél éppen ez az azonnali GET váltja ki a visszavonást, így bekapcsolva a visszaolvasás is a kísérlet részévé válik. Nélküle a „changed” értéke null, és csak a verify_after ellenőriz."
+        },
+        "hold_session_lock": {
+          "name": "A munkamenet fenntartása a teljes sorozat alatt",
+          "description": "Fenntartja az eszköz munkamenetét a teljes sorozat idejére, a várakozásokkal együtt, így semmi más – időszakos lekérdezés vagy egy másik entitás írása – nem kerülhet két lépés közé, és egyértelmű marad, melyik írásra reagált a készülék. Alapértelmezés szerint be van kapcsolva. Kikapcsolva írásonként foglalja le a munkamenetet, és a várakozások idejére felszabadítja; így hosszú sorozat közben is frissülhetnek az entitások, de ez a bizonyosság elvész."
+        },
+        "verify_after": {
+          "name": "Utólagos ellenőrzés",
+          "description": "Ennyi másodpercet vár a teljes sorozat befejezése után, mielőtt újraolvassa az összes érintett href értékét, hogy kiderüljön, megmaradtak-e az értékek, vagy a vezérlő visszavonta őket. A 0 (alapértelmezés) kihagyja az ellenőrzést."
+        }
+      }
+    },
+    "read_resource": {
+      "name": "Erőforrás olvasása",
+      "description": "Közvetlenül olvassa az eszköz OCF-erőforrásait, az integráció entitásmodelljének megkerülésével. Adjon meg egy href értéket, ha élő GET-kérést szeretne az eszközről – ez szándékosan nem a gyorsítótár, amely akár egy lekérdezési időköznyivel is elmaradhat –, vagy hagyja el, ha az integráció által az eszközön jelenleg követett összes erőforrás gyorsítótárazott pillanatképét szeretné megkapni.",
+      "fields": {
+        "device_id": {
+          "name": "Eszköz",
+          "description": "A készülék vagy annak egyik aleszköze, amelyről olvasni kell."
+        },
+        "href": {
+          "name": "Erőforrás href értéke",
+          "description": "Az olvasandó kanonikus erőforrás href értéke (például /mode/vs/0). A ? után lekérdezést is megadhat, amely a GET-kéréssel együtt kerül elküldésre, például /device/1?if=oic.if.b, a paraméterek között & jellel. Ha elhagyja, élő GET helyett az összes követett erőforrás gyorsítótárazott pillanatképét kapja."
+        },
+        "timeout": {
+          "name": "Időkorlát",
+          "description": "Az olvasásra engedélyezett idő másodpercben, alapértelmezés szerint 10. Hosszabb érték a 64 KB-os méretkorlátot is feloldja nagy erőforrásokhoz, például fájlátvitelhez. Futás közben a lekérdezés és a parancsok várakoznak."
+        },
+        "save_to_file": {
+          "name": "Fájlok mentése",
+          "description": "Az olvasás által visszaadott minden fájlt a Home Assistant konfigurációs könyvtárának localthings_downloads mappájába ment, és a válaszban a tartalmuk helyett a mentett fájlokat sorolja fel."
+        }
+      }
+    },
+    "observe_resource": {
+      "name": "Erőforrás megfigyelése",
+      "description": "Egy ideig CoAP OBSERVE használatával feliratkozik az eszköz egyik OCF-erőforrására, és visszaad minden kapott értesítést, ugyanazon erőforrás egyszerű GET-válaszával együtt. Olyan mezők felderítésére való, amelyeket az eszköz csak értesítésben küld, nem mindennapi használatra. A figyelés közben a lekérdezés és az írás folytatódik. A 8888-as TCP-portot használó készülékeken nem érhető el.",
+      "fields": {
+        "device_id": {
+          "name": "Eszköz",
+          "description": "A megfigyelendő készülék vagy annak egyik aleszköze."
+        },
+        "href": {
+          "name": "Erőforrás href értéke",
+          "description": "A megfigyelendő kanonikus erőforrás href értéke (például /energy/consumption/vs/0). A ? után lekérdezést is megadhat, amely a feliratkozással együtt kerül elküldésre, az Erőforrás olvasása művelethez hasonlóan."
+        },
+        "duration": {
+          "name": "Időtartam",
+          "description": "A figyelés időtartama másodpercben, legfeljebb 120."
+        }
+      }
+    },
+    "forget_known_apps": {
+      "name": "Megjegyzett tévés alkalmazások elfelejtése",
+      "description": "Törli azokat az alkalmazásokat, amelyeket a rendszer már futni látott a tévén, és amelyeket az Alkalmazás megnyitása választólista és a media_player.play_media név szerint kínál. A beépített képernyők megmaradnak. A rendszer újra megjegyzi az alkalmazásokat, ahogy a tévé megjeleníti őket, elsőként az éppen megnyitottat.",
+      "fields": {
+        "device_id": {
+          "name": "Eszköz",
+          "description": "A tévé, amelynek megjegyzett alkalmazásait el kell felejteni."
+        }
+      }
+    },
+    "search": {
+      "name": "Keresés a tévén",
+      "description": "Keresést nyit meg egy Samsung tévén: a YouTube a találatokkal nyílik meg, a többi webhely a tévé böngészőjében.",
+      "fields": {
+        "device_id": {
+          "name": "Eszköz",
+          "description": "A tévé, amelyen keresni kell."
+        },
+        "query": {
+          "name": "Keresőkifejezés",
+          "description": "A keresett szöveg."
+        },
+        "site": {
+          "name": "Webhely",
+          "description": "A keresés helye. Alapértelmezés szerint YouTube."
+        }
+      }
+    },
+    "open_settings": {
+      "name": "Tévés beállításoldal megnyitása",
+      "description": "Megnyitja egy Samsung tévé beállításmenüjének egyik oldalát. A lista a Samsung firmware-éből származik; nem minden tévén van meg minden oldal, és más oldalazonosító is beírható.",
+      "fields": {
+        "device_id": {
+          "name": "Eszköz",
+          "description": "A tévé, amelyen meg kell nyitni az oldalt."
+        },
+        "page": {
+          "name": "Oldal",
+          "description": "A megnyitandó beállításoldal."
+        }
+      }
+    },
+    "set_sleep_timer": {
+      "name": "A tévé elalvási időzítőjének beállítása",
+      "description": "Ennyi perc múlva kikapcsol egy Samsung tévét; a 0 kikapcsolja az elalvási időzítőt. A tévé nem jelenti a hátralévő időt, ezért azt a menüjében ellenőrizze (Általános, Rendszerkezelő, Idő, Elalvási időzítő).",
+      "fields": {
+        "device_id": {
+          "name": "Eszköz",
+          "description": "A tévé, amelyen be kell állítani az elalvási időzítőt."
+        },
+        "minutes": {
+          "name": "Perc",
+          "description": "Ennyi perc múlva kapcsol ki a tévé; a 0 kikapcsolja az elalvási időzítőt."
+        }
+      }
+    }
+  }
+}
