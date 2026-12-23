@@ -3,7 +3,7 @@ integration supports.
 
 HA 2026.9 deprecated `DeviceInfo`'s `via_device` for `via_device_id` and
 `device_registry.async_get_device` for `async_get_device_by_identifier`, both
-breaking in 2027.8; neither replacement exists on hacs.json's 2025.2 floor.
+breaking in 2027.8; neither replacement exists on hacs.json's 2025.12 floor.
 The lookups here are written to need no replacement at all, and the one call
 that does feature-detects at runtime -- same pattern as `__init__.py`'s
 PARTICULATE_UNIT and `new_unit_class`.

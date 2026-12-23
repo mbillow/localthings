@@ -16,19 +16,40 @@ The `Dockerfile` starts from the official `home-assistant/home-assistant:stable`
 ## Tests and checks
 
 ```sh
-python3.14 -m venv .venv
-.venv/bin/pip install -r requirements-dev.txt
-.venv/bin/ruff format --check custom_components tests
-.venv/bin/ruff check custom_components tests
-.venv/bin/ty check custom_components tests
-.venv/bin/pytest tests/ -q -n auto
+uv sync
+uv run ruff format --check custom_components tests
+uv run ruff check custom_components tests
+uv run ty check custom_components tests
+uv run pytest tests/ -q -n auto
 ```
+
+[uv](https://docs.astral.sh/uv/getting-started/installation/) reads the `dev` group in `pyproject.toml`, installs the exact versions in `uv.lock` and fetches Python 3.14 if you don't have it.
 
 `-n auto` runs the suite on every core through pytest-xdist, which `pytest-homeassistant` already installs. Leave it off when running a single file: each worker pays a few seconds of Home Assistant import before its first test. Tests mustn't wait on real time; patch the delay or the clock, as `tests/test_sensor_sticky.py` does.
 
-CI runs these four checks on Python 3.14. Use Python 3.14.2 or newer locally. On anything older, pip finds no compatible `pytest-homeassistant` and the install fails. `requirements-dev.txt` installs Home Assistant, pytest, ruff and ty at matching versions, and pins `smartthings-local` the same way `manifest.json` does, so the tests run against the published protocol library.
+CI runs these four checks on Python 3.14 with the locked versions, and the test suite again on the oldest supported Home Assistant core. The nightly run ignores the lock and takes the newest release of everything, so it fails first when a new release breaks us.
+
+Dependabot opens a pull request when a locked version has an update. To change a dependency yourself, edit `pyproject.toml`, run `uv lock` and commit both files.
 
 The suite covers registry composition, discovery, entity descriptors, the coordinator and config flow, and golden-file regression against captured device dumps in `tests/fixtures/`.
+
+## Supported Home Assistant versions
+
+LocalThings supports the Home Assistant cores released in the last 12 months. `hacs.json` declares the oldest one, and CI runs the whole test suite against it.
+
+Raise the minimum when preparing a release, once the declared core is more than 12 months old:
+
+1. Set `homeassistant` in `hacs.json` to the first release of the new oldest month, such as `2026.1.0`.
+2. Point the `min-core` group in `pyproject.toml` at the `pytest-homeassistant-custom-component` release that pins that core, and run `uv lock`. CI fails if the two disagree.
+3. Remove compatibility code the older cores needed. Searching for `hacs.json` in `custom_components/` finds most of it.
+4. Say so in the release notes.
+
+To run the suite against that core locally:
+
+```sh
+UV_PROJECT_ENVIRONMENT=.venv-min uv sync -p 3.13 --no-default-groups --group min-core
+UV_PROJECT_ENVIRONMENT=.venv-min uv run --no-sync pytest tests/ -q -n auto
+```
 
 ## Repo layout
 
@@ -65,7 +86,8 @@ custom_components/localthings/
     capabilities/      Shared and per-family Capability definitions
     by_type/           One DeviceRegistry per appliance type, built from capabilities/
 tests/                 The test suite, with captured device dumps in fixtures/
-requirements-dev.txt   Test and lint dependencies
+pyproject.toml         Test and lint dependencies, and tool settings
+uv.lock                Their exact versions
 docker-compose.yml, ha_config/
                        The local Home Assistant dev environment
 ```
@@ -107,7 +129,7 @@ This codebase works out undocumented device APIs, so a comment that records why 
 
 ## Commits
 
-- **The author and committer must be the person accountable for the change.** Never use a tool, bot or AI agent identity, even when an AI coding agent drafted or applied the change. Set both the author and committer to that person's real name and email before committing. This rule is about whose name goes on the change. The identity comes from whoever is responsible for the work in each session, the same as if they had run `git commit` themselves. Don't copy a name from this file.
+- **The author and committer must be the person accountable for the change.** Never use a tool, bot or AI agent identity, even when an AI coding agent drafted or applied the change. Set both the author and committer to that person's real name and email before committing. This rule is about whose name goes on the change. The identity comes from whoever is responsible for the work in each session, the same as if they had run `git commit` themselves. Don't copy a name from this file. Dependabot's own version bumps are the one exception.
 - **No co-author trailers for AI tools or assistants.** Don't add `Co-Authored-By` lines, or any similar attribution, crediting an AI agent, assistant or tool that helped produce the change. The commit belongs entirely to the accountable person.
 
 ## For AI coding agents

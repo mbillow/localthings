@@ -1,5 +1,45 @@
 [project]
+name = "localthings"
+version = "0"  # placeholder; manifest.json holds the real version
 requires-python = ">=3.13"
+
+[dependency-groups]
+# Locked in uv.lock. Dependabot moves the lock, so a new Home Assistant core
+# is taken in its own pull request; the nightly run ignores it.
+dev = [
+    # Test harness, published by Home Assistant with every core release and
+    # pinned to that release's homeassistant, pytest and pytest plugins. The
+    # bluetooth extra is required: the plugin's fixtures patch habluetooth,
+    # and only the extra pins the version they match.
+    "pytest-homeassistant[bluetooth]>=2026.12.3",
+    # Needed to import the component under test; manifest.json declares the
+    # first two as well.
+    "smartthings-local>=0.1.27",
+    "cbor2>=5.4.6",
+    "pyOpenSSL>=23.0",
+    "cryptography>=41.0",
+    "ruff==0.16.1",
+    "ty==0.0.65",
+]
+# The oldest Home Assistant core we support: hacs.json's version, through the
+# harness release that pins it. See "Supported Home Assistant versions" in
+# CONTRIBUTING.md before changing it.
+min-core = [
+    "pytest-homeassistant-custom-component==0.13.298",  # core 2025.12.0
+    # That core's aiodns fails to import against pycares 5.
+    "pycares<5",
+    "smartthings-local>=0.1.27",
+    "cbor2>=5.4.6",
+]
+
+[tool.uv]
+package = false
+# Two Home Assistant cores can't share an environment.
+conflicts = [[{ group = "dev" }, { group = "min-core" }]]
+
+[tool.uv.dependency-groups]
+dev = { requires-python = ">=3.14.2" }
+min-core = { requires-python = ">=3.13.2,<3.14" }
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

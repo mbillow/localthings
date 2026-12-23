@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      lint:
+        patterns: [ruff, ty]
+      runtime-libraries:
+        patterns: [cbor2, cryptography, pyopenssl]
+    ignore:
+      # The min-core group: the oldest supported Home Assistant core, moved
+      # by hand under the policy in CONTRIBUTING.md.
+      - dependency-name: pytest-homeassistant-custom-component
+      - dependency-name: pycares
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

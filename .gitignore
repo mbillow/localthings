@@ -17,6 +17,9 @@ token.txt
 __pycache__/
 *.pyc
 .venv/
+.venv-min/
+# Home Assistant writes its stock blueprints here during a test run
+/blueprints/
 venv/
 
 # Capture / dump files
