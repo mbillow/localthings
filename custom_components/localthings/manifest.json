@@ -14,5 +14,5 @@
     "cbor2>=5.4.6",
     "smartthings-local>=0.1.27"
   ],
-  "version": "0.42.0"
+  "version": "0.43.0"
 }
