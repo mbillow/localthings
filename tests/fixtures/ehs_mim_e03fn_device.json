@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "S905D3_SAC_EHS_24 heat pump behind a MIM-E03FN kit."
+  ],
   "device0": [
     {
       "href": "/oic/p",

@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "A-VSKR-TP1-22-VS9500AL stick-vacuum clean/auto-empty station (issue #131) -- reports no oneUiVersion; resolved via the new '-VSKR-' modelNum fallback onto a new vacuum_station registry (see capabilities/vacuum_station.py's module docstring for why this needed a new device type rather than reusing an existing one: the dump has no vacuum-body state at all, only station-specific dustbag/dustbin/ UV-sanitize resources that share no hrefs with anything else already modeled). Binds with zero unbound hrefs."
+  ],
   "device0": [
     {
       "rt": [

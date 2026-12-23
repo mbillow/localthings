@@ -1,10 +1,8 @@
 {
-  "meta": {
-    "model": "ARTIK051_PRAC_20K",
-    "device_type": "airconditioner",
-    "source": "issue #17 diagnostics (scrubbed)",
-    "note": "First air-conditioner /device/0 dump; first composite HA climate entity."
-  },
+  "notes": [
+    "ARTIK051_PRAC_20K. issue #17 diagnostics (scrubbed).",
+    "First air-conditioner /device/0 dump; first composite HA climate entity."
+  ],
   "device0": [
     {
       "rt": [

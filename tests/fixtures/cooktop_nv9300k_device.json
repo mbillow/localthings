@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP2X_DA-KS-COOKTOP-000001 NV9300K induction (issue #508) -- same burner-options surface and routing as cooktop_nv8000t."
+  ],
   "device0": [
     {
       "rt": [

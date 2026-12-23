@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "Probe-tier hrefs from the same diagnostics download, read outside the /device/0 batch. /file/transfer/vs/0's usage blob emptied."
+  ],
   "device0": [
     {
       "rt": [
@@ -398,6 +401,5 @@
       ]
     },
     "/file/transfer/vs/0": {}
-  },
-  "probes_note": "Probe-tier hrefs from the same diagnostics download, read outside the /device/0 batch. /file/transfer/vs/0's usage blob emptied."
+  }
 }

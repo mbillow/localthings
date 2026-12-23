@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "Same TP1X_DA-KS-MICROWAVE-01051/ME7500D board as microwave_me7500d, but this live capture (issue #152) is the first to report a non-Off Lamp token ('Lamp_High'). Locks in that the lamp switch reads it as on rather than the previously-hardcoded 'On'-only comparison."
+  ],
   "device0": [
     {
       "rt": [

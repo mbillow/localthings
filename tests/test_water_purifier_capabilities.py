@@ -89,9 +89,7 @@ def test_hot_water_temperature_is_a_select_not_a_number():
 
 def test_dispense_capacity_bounds_come_live_not_hardcoded():
     """Bounds and step come from the device's own desiredCapacityRange/
-    capacityResolution fields, not a hardcoded constant -- see the
-    adding-device-support skill's 'never hard-code the one dump's values'
-    section."""
+    capacityResolution fields, not a hardcoded constant."""
     desc = _desc("dispense_capacity")
     assert isinstance(desc, NumberDesc)
     assert desc.native_min is None

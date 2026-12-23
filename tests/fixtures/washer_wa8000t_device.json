@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "Top-load washer (WA8000T, issue #106) reports no oneUiVersion and used the 'WA' consumer-model prefix, previously unmapped in _CONSUMER_PREFIX_TO_KEY -- fell back to 'unknown'. Also gains drum_clean_last_cleaned (issue #258): this fixture's DrumCleanLog_ is a '|'-joined multi-entry history, which always failed datetime.fromisoformat and silently returned None before laundry.drum_clean_last_cleaned learned to take the last entry."
+  ],
   "device0": [
     {
       "rt": [

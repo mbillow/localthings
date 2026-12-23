@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "ARTIK051_PRAC_20K, WindFree-capable unit (issue #75) -- same modelNum family as the original issue #17 fixture, but its /mode/convenient/vs/0 additionally reports Nano/NanoSleep/MotionDirect/MotionIndirect, its /wind/direction/vs/0 reports Left_And_Right, and /humidity/vs/0's fivepercentHumidity is actually populated."
+  ],
   "device0": [
     {
       "rt": [

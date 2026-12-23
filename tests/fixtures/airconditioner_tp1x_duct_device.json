@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "TP1X_DA-AC-DUCT slim duct (issue #501): adds the auto-changeover and dual-setpoint resources; routes on /oic/d's oic.d.airconditioner."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.airconditioner"
+    ]
+  },
   "device0": [
     {
       "rt": [

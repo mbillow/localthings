@@ -1,5 +1,8 @@
 {
-  "seeds_note": "Canonical hrefs generated with legacy_http.to_resources from the real issue #698 capture in refrigerator_dongle_0281_8888.json; these hrefs are bridge mappings, not appliance-served OCF resources.",
+  "notes": [
+    "RR40M7165WW behind a DONGLE_0281 bridge (#698).",
+    "Canonical hrefs generated with legacy_http.to_resources from the real issue #698 capture in refrigerator_dongle_0281_8888.json; these hrefs are bridge mappings, not appliance-served OCF resources."
+  ],
   "device0": [
     {
       "href": "/mode/vs/0",

@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "A-CAWW-TP2-20-COMMON (issue #52, System AC / multi-indoor-unit commercial install) reports no oneUiVersion and no '_RAC_'/'_PRAC_' token; resolved via the '-CAWW-' modelNum fallback in for_device_by_model. Otherwise binds cleanly against the existing airconditioner registry -- same TP1X/TP2X-class resource surface, plus one SAC-only installation-topology resource (ignored)."
+  ],
   "device0": [
     {
       "rt": [

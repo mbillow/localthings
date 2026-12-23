@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "Induction cooktop whose burners live in the /mode/vs/0 options array; no /information/vs/0, so typed by its resource signature."
+  ],
   "device0": [
     {
       "rt": [

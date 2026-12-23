@@ -1,7 +1,9 @@
 {
-  "meta": {
-    "note": "DW60BG750USLET (DA_DW_TP1_21_COMMON), issue #538. Resources verbatim from the reporter's redacted diagnostics download, idle; /file/transfer/vs/0's usage blob emptied."
-  },
+  "notes": [
+    "DW60BG750USLET (DA_DW_TP1_21_COMMON), issue #538. Resources verbatim from the reporter's redacted diagnostics download, idle; /file/transfer/vs/0's usage blob emptied.",
+    "A DW60BG750 (DA_DW_TP1_21_COMMON, issue #538) reporting Speed Booster and a rack zone on /dishwasher/vs/0, and no heatedDry at all -- so no Smart Dry select, where an ungated one showed as a dead entity.",
+    "Probe-tier hrefs from the same diagnostics download, read outside the /device/0 batch. /file/transfer/vs/0's usage blob emptied."
+  ],
   "device0": [
     {
       "rt": [
@@ -382,6 +384,5 @@
       ]
     },
     "/file/transfer/vs/0": {}
-  },
-  "probes_note": "Probe-tier hrefs from the same diagnostics download, read outside the /device/0 batch. /file/transfer/vs/0's usage blob emptied."
+  }
 }

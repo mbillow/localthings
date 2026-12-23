@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "AWM-US-M64-25-WF90 / WF90F53ADSA5 washer, added with an OwnerPSK (issue #435)."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.washer"
+    ]
+  },
   "device0": [
     {
       "rt": [

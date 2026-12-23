@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_REF_21K, single-freezer-door Auto Door Open variant (issue #328): /autodoor/single/vs/0 + /autodoor/timer/vs/0, plus STATUS_LOCK's ado.voicecontrol sibling toggle."
+  ],
   "device0": [
     {
       "rt": [

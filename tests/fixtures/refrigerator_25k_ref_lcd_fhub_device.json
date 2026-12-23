@@ -1,5 +1,14 @@
 {
-  "seeds_note": "25K_REF_LCD_FHUB10.0 Family Hub side-by-side refrigerator (RS6HA8880S9/EG, Tizen 7.0), verbatim from redacted diagnostics collected in per-href mode over OwnerPSK. Probe-tier /file/list/vs/0 and /file/transfer/vs/0 are left out: they are probed separately, never part of a batch.",
+  "notes": [
+    "25K_REF_LCD_FHUB10.0 Family Hub (RS6HA8880S9/EG): read per-href over OwnerPSK after /device/0 answers links only and drops if=oic.if.b.",
+    "25K_REF_LCD_FHUB10.0 Family Hub side-by-side refrigerator (RS6HA8880S9/EG, Tizen 7.0), verbatim from redacted diagnostics collected in per-href mode over OwnerPSK. Probe-tier /file/list/vs/0 and /file/transfer/vs/0 are left out: they are probed separately, never part of a batch."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.refrigerator"
+    ]
+  },
   "device0": [
     {
       "href": "/accessibility/vs/0",

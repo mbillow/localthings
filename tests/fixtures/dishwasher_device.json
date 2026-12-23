@@ -1,9 +1,8 @@
 {
-  "meta": {
-    "ip": "10.0.0.129",
-    "port": 49154,
-    "cert": "ab0b0ac4_fullchain.pem"
-  },
+  "notes": [
+    "Dishwasher, the development unit.",
+    "ALL REAL CAPTURED DATA -- issue #301. Both hrefs sit outside the /device/0 batch (no dump in this corpus carries /file/transfer/vs/0 in one) and were read with the read_resource service on 2026-08-31, verbatim. A plain GET: no ?if= query and no selection write. READ LATER THAN device0 ABOVE, which is from an earlier capture of this same unit -- so the blob's record does NOT match this fixture's /energy/consumption/vs/0 rep, and nothing here should assert that it does. It matched the meter live at read time: the blob decodes as one 12-byte record <uint32 LE ts=1788037200><uint32 LE value=1631><uint32 LE 0>, and the same session's /energy/consumption/vs/0 reported cumulativePower 163100 Wh (= 1631 tenths of a kWh) and cumulativeDate 1788037200 (= the record's ts, exactly). Note the ts matches cumulativeDate and NOT cumulativeDateUTC, which this board reports 18000s apart -- the same offset this fixture's own energy rep carries, and one of the reasons this capture is attributed to this unit. Two open oddities, deliberately recorded rather than smoothed: the transfer resource calls what it served /mnt/usage.db, which is not either name /file/list/vs/0 reports; and 12 bytes is a single record where the issue #301 reporters measured 181 and 281. The blob is stored as the marker registry/encode.py emits for a byte string; tests/conftest.py decodes it back to real bytes via from_json_safe. See docs/investigations/file-transfer-usage-db.md."
+  ],
   "device0": [
     {
       "rt": [
@@ -648,7 +647,7 @@
               "en_US"
             ],
             "description": [
-              "\uc2dd\uae30\uc138\ucc99\uae30 \ubb38 \uc5f4\uc5b4\uc918"
+              "식기세척기 문 열어줘"
             ]
           }
         }
@@ -736,6 +735,5 @@
         }
       ]
     }
-  },
-  "probes_note": "ALL REAL CAPTURED DATA -- issue #301. Both hrefs sit outside the /device/0 batch (no dump in this corpus carries /file/transfer/vs/0 in one) and were read with the read_resource service on 2026-08-31, verbatim. A plain GET: no ?if= query and no selection write. READ LATER THAN device0 ABOVE, which is from an earlier capture of this same unit -- so the blob's record does NOT match this fixture's /energy/consumption/vs/0 rep, and nothing here should assert that it does. It matched the meter live at read time: the blob decodes as one 12-byte record <uint32 LE ts=1788037200><uint32 LE value=1631><uint32 LE 0>, and the same session's /energy/consumption/vs/0 reported cumulativePower 163100 Wh (= 1631 tenths of a kWh) and cumulativeDate 1788037200 (= the record's ts, exactly). Note the ts matches cumulativeDate and NOT cumulativeDateUTC, which this board reports 18000s apart -- the same offset this fixture's own energy rep carries, and one of the reasons this capture is attributed to this unit. Two open oddities, deliberately recorded rather than smoothed: the transfer resource calls what it served /mnt/usage.db, which is not either name /file/list/vs/0 reports; and 12 bytes is a single record where the issue #301 reporters measured 181 and 281. The blob is stored as the marker registry/encode.py emits for a byte string; tests/conftest.py decodes it back to real bytes via from_json_safe. See docs/investigations/file-transfer-usage-db.md."
+  }
 }

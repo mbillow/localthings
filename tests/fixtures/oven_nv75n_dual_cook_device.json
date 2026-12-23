@@ -1,5 +1,24 @@
 {
-  "seeds_note": "Verbatim from the issue #490 reporter's diagnostics download, with the serial and the /oic/d device name replaced. Diagnostics renders the coordinator's cache under `resources`, not the raw batch, so the probe tier's own reads arrive mixed in with it -- /file/list/vs/0 is one of those and lives in `probes` here, not in device0. device0 is the master (upper cavity); seeds['/device/1'] is the lower cavity, de-canonicalized back to the '/vs/1' hrefs it answers on the wire so enumeration exercises the real transform. oic_res is constructed -- the dump records the two /device/N links that enumeration found (subdevice_probes: /device/1 true, /multidevice/vs/0 false) but not the raw link array.",
+  "notes": [
+    "The issue #490 Dual Cook Flex wall oven: two cavities over one connection, and the first board in the corpus advertising the OCF-standard temperature pair alongside the vendor array. The golden carries exactly one temperature/setpoint key per cavity -- if the OCF fallback ever stops standing down, duplicates show up here first.",
+    "Verbatim from the issue #490 reporter's diagnostics download, with the serial and the /oic/d device name replaced. Diagnostics renders the coordinator's cache under `resources`, not the raw batch, so the probe tier's own reads arrive mixed in with it -- /file/list/vs/0 is one of those and lives in `probes` here, not in device0. device0 is the master (upper cavity); seeds['/device/1'] is the lower cavity, de-canonicalized back to the '/vs/1' hrefs it answers on the wire so enumeration exercises the real transform. oic_res is constructed -- the dump records the two /device/N links that enumeration found (subdevice_probes: /device/1 true, /multidevice/vs/0 false) but not the raw link array."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.oven"
+    ],
+    "resources": {
+      "/oic/res": [
+        {
+          "href": "/device/0"
+        },
+        {
+          "href": "/device/1"
+        }
+      ]
+    }
+  },
   "device0": [
     {
       "x.com.samsung.devcol": "collection"
@@ -218,14 +237,6 @@
           }
         ]
       }
-    }
-  ],
-  "oic_res": [
-    {
-      "href": "/device/0"
-    },
-    {
-      "href": "/device/1"
     }
   ],
   "seeds": {

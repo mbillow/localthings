@@ -1,19 +1,21 @@
 {
-  "state_keys": [
-    "alarm_code",
-    "defrost_delay",
-    "door_cvroom_open",
-    "door_freezer_open",
-    "door_fridge_open",
-    "door_open",
-    "filter_status",
-    "flex_zone_mode",
-    "freezer_setpoint",
-    "freezer_temperature",
-    "fridge_setpoint",
-    "fridge_temperature",
-    "ice_maker_enabled",
-    "rapid_freezing",
-    "rapid_fridge"
-  ]
+  "device_type": "refrigerator",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.door_cvroom_open": {"href": "/doors/vs/0", "value": false},
+    "binary_sensor.door_freezer_open": {"href": "/doors/vs/0", "value": false},
+    "binary_sensor.door_fridge_open": {"href": "/doors/vs/0", "value": false},
+    "binary_sensor.door_open": {"href": "/doors/vs/0", "value": false},
+    "number.freezer_setpoint": {"href": "/temperatures/vs/0", "value": 0, "unit": "°F", "range": [-8.0, 5.0, 1.0]},
+    "number.fridge_setpoint": {"href": "/temperatures/vs/0", "value": 37, "unit": "°F", "range": [34.0, 44.0, 1.0]},
+    "select.flex_zone_mode": {"href": "/mode/vs/0", "value": "CV_TTYPE_FREEZER", "options": ["CV_TTYPE_FREEZER", "CV_TTYPE_SOFT_FREEZER", "CV_TTYPE_CHILL", "CV_TTYPE_COOL", "CV_TTYPE_FERMENT", "CV_TTYPE_KIMCHI_WARM", "CV_TTYPE_KIMCHI_NORMAL", "CV_TTYPE_KIMCHI_COLD"]},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
+    "sensor.filter_status": {"href": "/mode/vs/0", "value": "normal", "options": ["normal", "replace"]},
+    "sensor.freezer_temperature": {"href": "/temperatures/vs/0", "value": 0, "unit": "°F"},
+    "sensor.fridge_temperature": {"href": "/temperatures/vs/0", "value": 37, "unit": "°F"},
+    "switch.defrost_delay": {"href": "/refrigeration/vs/0", "value": false},
+    "switch.ice_maker_enabled": {"href": "/refrigeration/vs/0", "value": false},
+    "switch.rapid_freezing": {"href": "/refrigeration/vs/0", "value": false},
+    "switch.rapid_fridge": {"href": "/refrigeration/vs/0", "value": false}
+  }
 }

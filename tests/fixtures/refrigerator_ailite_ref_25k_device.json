@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "RS80F66KCFEF French-door fridge on the AILITE_REF_25K board (issue #495). Its /settings/sound/{mode,output,volume}/vs/0 were unbound -- now the water purifier's sound capabilities -- and /status/lock/vs/0 carries Auto Door Open's ado.mode against its own ado.supportedModes. Binds cleanly with zero unbound hrefs."
+  ],
   "device0": [
     {
       "rt": [

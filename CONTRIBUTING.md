@@ -17,9 +17,9 @@ The `Dockerfile` starts from the official `home-assistant/home-assistant:stable`
 
 ```sh
 uv sync
-uv run ruff format --check custom_components tests
-uv run ruff check custom_components tests
-uv run ty check custom_components tests
+uv run ruff format --check custom_components tests scripts
+uv run ruff check custom_components tests scripts
+uv run ty check custom_components tests scripts
 uv run pytest tests/ -q -n auto
 ```
 
@@ -31,7 +31,7 @@ CI runs these four checks on Python 3.14 with the locked versions, and the test 
 
 Dependabot opens a pull request when a locked version has an update. To change a dependency yourself, edit `pyproject.toml`, run `uv lock` and commit both files.
 
-The suite covers registry composition, discovery, entity descriptors, the coordinator and config flow, and golden-file regression against captured device dumps in `tests/fixtures/`.
+The suite covers registry composition, discovery, entity descriptors, the coordinator and config flow, and golden-file regression against captured device dumps in `tests/fixtures/`. Every fixture there must route to a type, bind every resource and match its golden.
 
 ## Supported Home Assistant versions
 
@@ -85,6 +85,9 @@ custom_components/localthings/
     redact.py          Removes account and identity data before diagnostics leave Home Assistant
     capabilities/      Shared and per-family Capability definitions
     by_type/           One DeviceRegistry per appliance type, built from capabilities/
+scripts/
+  triage_dump.py       Shows what a diagnostics download produces, and turns it into a fixture
+  device_fixtures.py   Fixture loading, discovery and goldens, shared with the test suite
 tests/                 The test suite, with captured device dumps in fixtures/
 pyproject.toml         Test and lint dependencies, and tool settings
 uv.lock                Their exact versions
@@ -102,9 +105,17 @@ docker-compose.yml, ha_config/
    - the OCF device type from `/oic/d`, in `_OIC_TYPE_TO_KEY`. The diagnostics download shows it under `identity.device_types`. Check this first, because an appliance that names its own type needs no other routing.
    - for an 8888 appliance, which serves no `/oic/d`, the `deviceSubType` its record reports, in `_DEVICE_SUBTYPE_TO_KEY`.
    - the board token from `modelNum`, in `_BOARD_TOKEN_TO_KEY`, for example `'VSKR': 'vacuum_station'`. LocalThings upper-cases the model string and splits it on non-alphanumerics, so one row matches every spelling. `TP1X_DA-AC-RAC-01001` and `TP2X_RAC_20K` both match `RAC`. Name the specific type, never the board family. `DA-AC-` covers air conditioners, dehumidifiers and air purifiers alike, so an `AC` row would catch all three. Washers and dryers share the `DA_WM_` board, so they route on the consumer-model prefix in `description`, in `_CONSUMER_PREFIX_TO_KEY`.
-5. Add the dump as a fixture and a golden file in `tests/`.
+5. Add the dump as a fixture with a golden file. This scrubs it and writes both:
 
-You don't need to change the config flow. The registry drives type detection and entity wiring. [`.claude/skills/adding-device-support/SKILL.md`](.claude/skills/adding-device-support/SKILL.md) is the full version of this workflow, covering the entity categories, coverage rules and fixtures.
+   ```sh
+   scripts/triage_dump.py add <download.json> <name> --note "Why this dump matters."
+   ```
+
+   Read the fixture before you commit it. [`tests/fixtures/README.md`](tests/fixtures/README.md) describes the format.
+
+`scripts/triage_dump.py show <download.json>` prints where a dump routes, which resources are still unbound and every entity it produces. It needs only Python 3.13 or later, not Home Assistant. If a change alters existing goldens, run `scripts/triage_dump.py golden` and check in the diff that every changed line is one you meant to change.
+
+You don't need to change the config flow. The registry drives type detection and entity wiring. [`.claude/skills/adding-device-support/SKILL.md`](.claude/skills/adding-device-support/SKILL.md) goes deeper on the judgment calls: entity categories, unconfirmed writes, subdevices and 8888 appliances.
 
 ## Don't gate behavior on a model number
 

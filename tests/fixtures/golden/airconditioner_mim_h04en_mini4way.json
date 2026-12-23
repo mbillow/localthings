@@ -1,20 +1,21 @@
 {
-  "state_keys": [
-    "air_filter_status",
-    "air_filter_usage",
-    "air_filter_usage_hours",
-    "alarm_code",
-    "auto_clean",
-    "auto_clean_progress",
-    "auto_clean_running",
-    "climate",
-    "current_temperature_c",
-    "energy_kwh",
-    "motion_detect_wind",
-    "outdoor_temperature",
-    "power_energy_kwh",
-    "power_watts",
-    "remote_control",
-    "windfree"
-  ]
+  "device_type": "airconditioner",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.remote_control": {"href": "/remotectrl/vs/0", "value": true},
+    "button.air_filter_reset": {"href": "/filter/airdustfilter/vs/0"},
+    "climate.climate": {"href": "/mode/vs/0", "value": "Heat"},
+    "select.motion_detect_wind": {"href": "/option/motiondetectwind/vs/0", "value": "Off", "options": ["Off", "Direct", "Indirect"]},
+    "sensor.air_filter_status": {"href": "/filter/airdustfilter/vs/0", "value": "normal", "options": ["normal", "wash", "replace"]},
+    "sensor.air_filter_usage": {"href": "/filter/airdustfilter/vs/0", "value": 47, "unit": "%"},
+    "sensor.air_filter_usage_hours": {"href": "/filter/airdustfilter/vs/0", "value": 470.0, "unit": "h"},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "DA_SAC_E_E000", "options": ["none"]},
+    "sensor.current_temperature_c": {"href": "/temperatures/indoor/vs/0", "value": 29.1, "unit": "°C"},
+    "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": null, "unit": "kWh"},
+    "sensor.outdoor_temperature": {"href": "/temperatures/outside/vs/0", "value": 8.8, "unit": "°C"},
+    "sensor.power_energy_kwh": {"href": "/energy/consumption/vs/0", "value": 0.0, "unit": "kWh"},
+    "sensor.power_watts": {"href": "/energy/consumption/vs/0", "value": 0.0, "unit": "kW"},
+    "switch.auto_clean": {"href": "/option/autoclean/vs/0", "value": true},
+    "switch.windfree": {"href": "/modeoption/windfree/vs/0", "value": false}
+  }
 }

@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "FlexWash twin washers (WV-prefix consumer model, e.g. WV55M9600AW) report no oneUiVersion and previously fell through for_device_by_model's consumer-prefix map entirely -- issue #19. Also gains drum_clean_last_cleaned (issue #258) -- see washer_wa8000t for why."
+  ],
   "device0": [
     {
       "rt": [

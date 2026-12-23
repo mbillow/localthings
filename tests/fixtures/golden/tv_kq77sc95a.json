@@ -1,12 +1,17 @@
 {
-  "state_keys": [
-    "channel",
-    "illuminance",
-    "media_player",
-    "network_connection",
-    "now_showing",
-    "open_app",
-    "picture_mode",
-    "sound_output"
-  ]
+  "device_type": "tv",
+  "unbound_hrefs": [],
+  "entities": {
+    "button.ambient_mode": {"href": "/sec/tv/switch/ambient"},
+    "button.screen_off": {"href": "/sec/tv/uicontrol"},
+    "media_player.media_player": {"href": "/sec/tv/switch/binary", "value": "off"},
+    "remote.remote": {"href": "/sec/tv/uicontrol"},
+    "select.open_app": {"href": "/sec/tv/launchapp", "value": null, "options": ["apps", "browser", "channel list", "connection guide", "guide", "home", "menu", "schedule manager", "search all", "setup remote controller", "sources", "tvplus", "usb"]},
+    "select.picture_mode": {"href": "/sec/tv/mode/picture", "value": "modeGen_327705", "options": ["modeIntelligent"]},
+    "sensor.channel": {"href": "/sec/tv/channel", "value": null},
+    "sensor.illuminance": {"href": "/light/sensor/brightness/vs/0", "value": 481, "unit": "lx"},
+    "sensor.network_connection": {"href": "/WiFiConfResURI", "value": "wifi", "options": ["ethernet", "wifi"]},
+    "sensor.now_showing": {"href": "/sec/tv/contentinfo", "value": "**REDACTED**"},
+    "sensor.sound_output": {"href": "/sec/tv/mediaOutput", "value": "Arc Ultra(HDMI-eARC)"}
+  }
 }

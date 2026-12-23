@@ -1,7 +1,8 @@
 {
-  "meta": {
-    "note": "DW80R9950UT/AA (DA_DW_A51_20_COMMON). Resources verbatim from the owner's redacted diagnostics download, idle and powered off; /file/transfer/vs/0's usage blob emptied."
-  },
+  "notes": [
+    "DW80R9950UT/AA (DA_DW_A51_20_COMMON). Resources verbatim from the owner's redacted diagnostics download, idle and powered off; /file/transfer/vs/0's usage blob emptied.",
+    "Probe-tier hrefs from the same diagnostics download, read outside the /device/0 batch. /file/transfer/vs/0's usage blob emptied."
+  ],
   "device0": [
     {
       "rt": [
@@ -247,6 +248,5 @@
       ]
     },
     "/file/transfer/vs/0": {}
-  },
-  "probes_note": "Probe-tier hrefs from the same diagnostics download, read outside the /device/0 batch. /file/transfer/vs/0's usage blob emptied."
+  }
 }

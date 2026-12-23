@@ -1,5 +1,13 @@
 {
-  "seeds_note": "One indoor subdevice of a Samsung multi-indoor system AC fronted by an AIM-H04N Wi-Fi kit (issue #177 shape). Captured from a redacted diagnostics download; this is the per-subdevice canonical /device/0 view. The subdevice reports temperature via the flat vendor /temperatures/indoor/vs/0 (same fields as /temperatures/vs/0's items[0], no items[] wrapper) and omits the OCF /temperature/current+desired pair from the batch.",
+  "notes": [
+    "AIM-H04N indoor subdevice (#789): locks in current_temperature_c from the flat /temperatures/indoor/vs/0 and the Wh-scale meter selection. Routed by /oic/d alone -- SAC_SLIM1WAY has no board-token mapping.",
+    "One indoor subdevice of a Samsung multi-indoor system AC fronted by an AIM-H04N Wi-Fi kit (issue #177 shape). Captured from a redacted diagnostics download; this is the per-subdevice canonical /device/0 view. The subdevice reports temperature via the flat vendor /temperatures/indoor/vs/0 (same fields as /temperatures/vs/0's items[0], no items[] wrapper) and omits the OCF /temperature/current+desired pair from the batch."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.d.airconditioner"
+    ]
+  },
   "device0": [
     {
       "rt": [

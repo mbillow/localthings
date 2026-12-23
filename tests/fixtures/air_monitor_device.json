@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "Samsung Air Monitor Plus (ASM-KR-TP1-22-ACMB1M, issue #210) -- a standalone battery-powered air-quality sensor puck, the first device this integration has no controllable-appliance concept for at all (no /power/*, only /energy/battery/vs/0). Routes via both /oic/d ('x.com.st.d.airqualitysensor') and the 'ASM' modelNum board token. Reuses air_purifier.AIR_QUALITY's /sensors/vs/0 decode (common.sensor_item_value) for dust/fine_dust/super_fine_dust/odor/ clean_level, adding a CO2 reading those families don't report. Binds cleanly with zero unbound hrefs."
+  ],
   "device0": [
     {
       "rt": [

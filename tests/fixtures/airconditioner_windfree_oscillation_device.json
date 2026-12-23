@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_DA-AC-RAC-01011_0000 Bespoke AI WindFree Deluxe (model AR60H10D1JWNME, issue #126) -- the same board family as the airconditioner_tp1x_da_ac_rac_01011 fixture, but a newer firmware variant reporting no /wind/direction/vs/0 at all: swing lives on the 2-axis /wind/oscillation/vs/0 resource instead (airconditioner. HREF_WIND_OSCILLATION, climate.py's oscillation fallback), and it adds an /anomalyload/vs/0 overload-response resource (airconditioner. ANOMALY_LOAD, read-only per the 'don't guess' rule). Binds cleanly with zero unbound hrefs."
+  ],
   "device0": [
     {
       "rt": [

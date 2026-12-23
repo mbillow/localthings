@@ -1,18 +1,21 @@
 {
-  "state_keys": [
-    "airflow_fan",
-    "alarm_code",
-    "clean_level",
-    "device_active",
-    "diagnosis_status",
-    "display_light",
-    "dust",
-    "fan_direction",
-    "filter_progress",
-    "fine_dust",
-    "odor",
-    "operating_mode",
-    "power_switch",
-    "super_fine_dust"
-  ]
+  "device_type": "air_purifier",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.device_active": {"href": "/devicespecificinfo/vs/0", "value": true},
+    "button.diagnosis_start": {"href": "/diagnosis/vs/0"},
+    "fan.airflow_fan": {"href": "/airflow/0", "value": 0},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "FilterAlarm", "options": ["none"]},
+    "sensor.clean_level": {"href": "/sensors/vs/0", "value": 0},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.dust": {"href": "/sensors/vs/0", "value": 11, "unit": "μg/m³"},
+    "sensor.fan_direction": {"href": "/airflow/0", "value": "Off"},
+    "sensor.filter_progress": {"href": "/consumable/vs/0", "value": 100, "unit": "%"},
+    "sensor.fine_dust": {"href": "/sensors/vs/0", "value": 9, "unit": "μg/m³"},
+    "sensor.odor": {"href": "/sensors/vs/0", "value": 0},
+    "sensor.operating_mode": {"href": "/mode/vs/0", "value": "Off"},
+    "sensor.super_fine_dust": {"href": "/sensors/vs/0", "value": 5, "unit": "μg/m³"},
+    "switch.display_light": {"href": "/mode/vs/0", "value": true},
+    "switch.power_switch": {"href": "/power/0", "value": false}
+  }
 }

@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "NE6516A-class range (issue #183) -- no /information/vs/0, resolved via the same 'Bake'-in-supportedModes + /cooktopmonitoring/vs/0 signature as the other no-info range fixtures. Its /mode/vs/0 options[] carries EnergySaving_On and BurnerOnAlert_Off (previously unbound entirely) but no fastpreheat_*/NaturalSteam_* tokens at all -- locks in that those two switches now correctly stay unbound instead of binding as always-off, does-nothing phantom controls."
+  ],
   "device0": [
     {
       "rt": [

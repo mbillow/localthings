@@ -1,4 +1,277 @@
 {
+  "notes": [
+    "The reporter's TP2X_FAC_BORA_21K (issue #177, Pattern B -- UUID-prefixed tree): device0/oic_res are real; the wall-mounted subdevice's own /information/vs/0 is real (confirmed live by the reporter), the rest of its seed tree is constructed (see the fixture's own seeds_note) -- just enough to bind a real climate card under the `subdevice_6c2dff6dee5cdad16a5e000000000001_` prefix. Distinct from tests/fixtures/airconditioner_fac_bora_device.json, which is deliberately left unchanged as the redacted-subdeviceIdList regression case (zero subdevices).",
+    "device0 and oic_res are real, captured from the reporter's diagnostics dump for the TP2X_FAC_BORA_21K board (issue #177, the same physical device as tests/fixtures/airconditioner_fac_bora_device.json -- that fixture's redacted x.com.samsung.da.subdeviceIdList string is a deliberate, separate regression case and is NOT changed here). subdeviceIdList is restored to the real ['6c2dff6d-ee5c-dad1-6a5e-000000000001'] reported in the issue thread (redacted in the raw capture the same way serialNum/otnDUID/deviceId are -- it matches redact.py's 'deviceid' substring rule, not because it's actually account data). The seed's /information/vs/0 rep is REAL, verbatim from the reporter's live debug-panel read of /6c2dff6d-.../information/vs/0 (serial replaced with a placeholder) -- modelNum TP2X_FAC_BORA_RAC_21K confirms this is the wall-mounted room subdevice, distinct from the master's floor subdevice TP2X_FAC_BORA_21K. Every other href in this seed batch is CONSTRUCTED (never read from this subdevice) so the subdevice's climate entity has a resource surface to bind -- per DESIGN-177.md section 4, retrieval for this pattern is batch-only, and confirming '/6c2dff6d-.../device/0' actually returns a full batch (as opposed to just answering the information probe the reporter tried by hand) is listed as a follow-up, not something this fixture can attest to."
+  ],
+  "identity": {
+    "resources": {
+      "/oic/res": [
+        {
+          "di": "**REDACTED**",
+          "links": [
+            {
+              "href": "/oic/sec/doxm",
+              "rt": [
+                "oic.r.doxm"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49154,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/oic/sec/pstat",
+              "rt": [
+                "oic.r.pstat"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49154,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/oic/d",
+              "rt": [
+                "oic.wk.d",
+                "oic.d.airconditioner"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/oic/p",
+              "rt": [
+                "oic.wk.p"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/hass/state/vs/0",
+              "rt": [
+                "x.com.samsung.da.hass.state"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/hass/command/vs/0",
+              "rt": [
+                "x.com.samsung.da.hass.command"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/file/transfer/chunk/vs/0",
+              "rt": [
+                "x.com.samsung.file.chunk"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/file/list/vs/0",
+              "rt": [
+                "x.com.samsung.file.list"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/file/transfer/vs/0",
+              "rt": [
+                "x.com.samsung.file.transfer"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/6c2dff6d-ee5c-dad1-6a5e-000000000001/file/list/vs/0",
+              "rt": [
+                "x.com.samsung.file.list"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/6c2dff6d-ee5c-dad1-6a5e-000000000001/file/transfer/vs/0",
+              "rt": [
+                "x.com.samsung.file.transfer"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/EasySetupResURI",
+              "rt": [
+                "oic.r.easysetup"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.ll",
+                "oic.if.b"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49154,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/WiFiConfResURI",
+              "rt": [
+                "oic.wk.wifi"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49154,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/CoapCloudConfResURI",
+              "rt": [
+                "oic.wk.cloudserver"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49154,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/DevConfResURI",
+              "rt": [
+                "oic.wk.devconf"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49154,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/provisioninginfo",
+              "rt": [
+                "x.com.samsung.provisioninginfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/sec/accesspointlist",
+              "rt": [
+                "x.com.samsung.accesspointlist"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
   "device0": [
     {
       "rt": [
@@ -444,271 +717,6 @@
       }
     }
   ],
-  "oic_res": [
-    {
-      "di": "**REDACTED**",
-      "links": [
-        {
-          "href": "/oic/sec/doxm",
-          "rt": [
-            "oic.r.doxm"
-          ],
-          "if": [
-            "oic.if.baseline"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": true,
-            "port": 49154,
-            "x.org.iotivity.tls": 0
-          }
-        },
-        {
-          "href": "/oic/sec/pstat",
-          "rt": [
-            "oic.r.pstat"
-          ],
-          "if": [
-            "oic.if.baseline"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": true,
-            "port": 49154,
-            "x.org.iotivity.tls": 0
-          }
-        },
-        {
-          "href": "/oic/d",
-          "rt": [
-            "oic.wk.d",
-            "oic.d.airconditioner"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.r"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        },
-        {
-          "href": "/oic/p",
-          "rt": [
-            "oic.wk.p"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.r"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        },
-        {
-          "href": "/hass/state/vs/0",
-          "rt": [
-            "x.com.samsung.da.hass.state"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.a"
-          ],
-          "p": {
-            "bm": 3,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        },
-        {
-          "href": "/hass/command/vs/0",
-          "rt": [
-            "x.com.samsung.da.hass.command"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.a"
-          ],
-          "p": {
-            "bm": 3,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        },
-        {
-          "href": "/file/transfer/chunk/vs/0",
-          "rt": [
-            "x.com.samsung.file.chunk"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.a"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        },
-        {
-          "href": "/file/list/vs/0",
-          "rt": [
-            "x.com.samsung.file.list"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.s"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        },
-        {
-          "href": "/file/transfer/vs/0",
-          "rt": [
-            "x.com.samsung.file.transfer"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.a"
-          ],
-          "p": {
-            "bm": 3,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        },
-        {
-          "href": "/6c2dff6d-ee5c-dad1-6a5e-000000000001/file/list/vs/0",
-          "rt": [
-            "x.com.samsung.file.list"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.s"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        },
-        {
-          "href": "/6c2dff6d-ee5c-dad1-6a5e-000000000001/file/transfer/vs/0",
-          "rt": [
-            "x.com.samsung.file.transfer"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.a"
-          ],
-          "p": {
-            "bm": 3,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        },
-        {
-          "href": "/EasySetupResURI",
-          "rt": [
-            "oic.r.easysetup"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.ll",
-            "oic.if.b"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": true,
-            "port": 49154,
-            "x.org.iotivity.tls": 0
-          }
-        },
-        {
-          "href": "/WiFiConfResURI",
-          "rt": [
-            "oic.wk.wifi"
-          ],
-          "if": [
-            "oic.if.baseline"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": true,
-            "port": 49154,
-            "x.org.iotivity.tls": 0
-          }
-        },
-        {
-          "href": "/CoapCloudConfResURI",
-          "rt": [
-            "oic.wk.cloudserver"
-          ],
-          "if": [
-            "oic.if.baseline"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": true,
-            "port": 49154,
-            "x.org.iotivity.tls": 0
-          }
-        },
-        {
-          "href": "/DevConfResURI",
-          "rt": [
-            "oic.wk.devconf"
-          ],
-          "if": [
-            "oic.if.baseline"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": true,
-            "port": 49154,
-            "x.org.iotivity.tls": 0
-          }
-        },
-        {
-          "href": "/sec/provisioninginfo",
-          "rt": [
-            "x.com.samsung.provisioninginfo"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.a"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        },
-        {
-          "href": "/sec/accesspointlist",
-          "rt": [
-            "x.com.samsung.accesspointlist"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.s"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        }
-      ]
-    }
-  ],
   "seeds": {
     "/6c2dff6d-ee5c-dad1-6a5e-000000000001/device/0": [
       {
@@ -804,6 +812,5 @@
         }
       }
     ]
-  },
-  "seeds_note": "device0 and oic_res are real, captured from the reporter's diagnostics dump for the TP2X_FAC_BORA_21K board (issue #177, the same physical device as tests/fixtures/airconditioner_fac_bora_device.json -- that fixture's redacted x.com.samsung.da.subdeviceIdList string is a deliberate, separate regression case and is NOT changed here). subdeviceIdList above is restored to the real ['6c2dff6d-ee5c-dad1-6a5e-000000000001'] reported in the issue thread (redacted in the raw capture the same way serialNum/otnDUID/deviceId are -- it matches redact.py's 'deviceid' substring rule, not because it's actually account data). The seed's /information/vs/0 rep is REAL, verbatim from the reporter's live debug-panel read of /6c2dff6d-.../information/vs/0 (serial replaced with a placeholder) -- modelNum TP2X_FAC_BORA_RAC_21K confirms this is the wall-mounted room subdevice, distinct from the master's floor subdevice TP2X_FAC_BORA_21K. Every other href in this seed batch is CONSTRUCTED (never read from this subdevice) so the subdevice's climate entity has a resource surface to bind -- per DESIGN-177.md section 4, retrieval for this pattern is batch-only, and confirming '/6c2dff6d-.../device/0' actually returns a full batch (as opposed to just answering the information probe the reporter tried by hand) is listed as a follow-up, not something this fixture can attest to."
+  }
 }

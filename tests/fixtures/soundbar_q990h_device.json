@@ -1,5 +1,14 @@
 {
-  "seeds_note": "Reconstructed minimal HW-Q990H contract fixture from authenticated read/write/readback observations. Field names and value types were confirmed on hardware; example states are synthetic. This is not a complete or untouched device capture and contains no identity or network resources.",
+  "notes": [
+    "A reconstructed Q990H contract fixture adds three settings, not a new registry.",
+    "Reconstructed minimal HW-Q990H contract fixture from authenticated read/write/readback observations. Field names and value types were confirmed on hardware; example states are synthetic. This is not a complete or untouched device capture and contains no identity or network resources."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.networkaudio"
+    ]
+  },
   "device0": [
     {
       "href": "/sec/networkaudio/av/soundsetting",
@@ -13,7 +22,10 @@
       "rep": {
         "x.com.samsung.networkaudio.isSupport": 1,
         "x.com.samsung.networkaudio.currentRearPosition": "Rear",
-        "x.com.samsung.networkaudio.rearPositionList": ["Rear", "Front"]
+        "x.com.samsung.networkaudio.rearPositionList": [
+          "Rear",
+          "Front"
+        ]
       }
     }
   ]

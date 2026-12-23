@@ -1,5 +1,8 @@
 {
-  "seeds_note": "Canonical hrefs generated with legacy_http.to_resources from the real issue #749 capture in refrigerator_tp6x_ref_16k_8888.json; these hrefs are bridge mappings, not appliance-served OCF resources.",
+  "notes": [
+    "RF28K9380SR/AA over 8888 (#749): named doors, the CVRoom's mode, and the switches and filter alert its board keeps on shared resources.",
+    "Canonical hrefs generated with legacy_http.to_resources from the real issue #749 capture in refrigerator_tp6x_ref_16k_8888.json; these hrefs are bridge mappings, not appliance-served OCF resources."
+  ],
   "device0": [
     {
       "href": "/mode/vs/0",

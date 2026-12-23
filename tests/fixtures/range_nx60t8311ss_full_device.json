@@ -1,5 +1,8 @@
 {
-  "seeds_note": "Verbatim master resources from issue #670's diagnostics download (NX60T8311SS, TP2X_DA-KS-RANGE-0101X, LocalThings 0.33.0); identifiers were already redacted by the download. Its /device/1 sibling and the separately read /file/list/vs/0 are not included.",
+  "notes": [
+    "The NX60T8311SS's full 33-href dump (issue #670).",
+    "Verbatim master resources from issue #670's diagnostics download (NX60T8311SS, TP2X_DA-KS-RANGE-0101X, LocalThings 0.33.0); identifiers were already redacted by the download. Its /device/1 sibling and the separately read /file/list/vs/0 are not included."
+  ],
   "device0": [
     {
       "rt": [

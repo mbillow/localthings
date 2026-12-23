@@ -77,7 +77,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["custom_components"]
+known-first-party = ["custom_components", "scripts"]
 
 [tool.ty.environment]
 python-version = "3.13"

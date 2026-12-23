@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "AI Air Combo ventilator AJ020FERPBC2 (issue #551, TP1X_DA-AC-RHS-01001)."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.airconditioner"
+    ]
+  },
   "device0": [
     {
       "rt": [

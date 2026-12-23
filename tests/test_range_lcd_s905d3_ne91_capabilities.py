@@ -1,12 +1,11 @@
 """Samsung NSI6DG9900SR: an induction range on the LCD_S905D3_RANGE_NE91_US_24K board."""
 
-import json
-
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import resolve
 from custom_components.localthings.registry.discovery import discover
 from custom_components.localthings.registry.entities import NumberDesc, SelectDesc
-from tests.conftest import FIXTURES, _load_device
+from scripts.device_fixtures import load_fixture
+from tests.conftest import _load_device
 
 NAME = "range_lcd_s905d3_ne91"
 
@@ -22,10 +21,7 @@ _COVERED = {
 
 def _discovered():
     resources = _load_device(NAME)
-    dump = json.loads((FIXTURES / f"{NAME}_device.json").read_text())
-    identity = dump["identity"]
-    device_types = tuple(identity["device_types"])
-    assert device_types == tuple(identity["resources"]["/oic/d"]["rt"])
+    device_types = load_fixture(NAME).device_types
     reg = resolve(resources, device_types=device_types)
     assert reg is not None
     assert reg.name == "range"

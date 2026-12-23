@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_DA-AC-AIR-01031_0000 (issue #130) self-reports oneUiVersion '7.0 Air purifier' (unused for routing) and resolves via its 'AIR' board token onto the existing air_purifier registry (shared with the older ARTIK051_TVTL family via per-href match_fn discrimination -- see capabilities/air_purifier.py). Its /mode/vs/0 reports modes/supportedModes directly (Smart/Max/Mid/ WindFree/Sleep) rather than the older family's packed options[] scheme, which the new air_purifier.FAN capability now binds to a real `fan` entity (PRESET_MODE, not an ordered speed -- see fan.py). Binds with zero unbound hrefs."
+  ],
   "device0": [
     {
       "rt": [

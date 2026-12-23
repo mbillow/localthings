@@ -391,8 +391,7 @@ def has_sensor_type(type_):
 # resource (/power/vs/0, x.com.samsung.da.power), since Samsung advertises
 # both while its firmware migrates onto the OCF standard model. Prefer the
 # OCF-standard href when present; the '-vs' href binds only when it's
-# absent, via match_fn. Older firmware has only the '-vs' resource. See
-# the adding-device-support skill's "OCF-standard vs vendor" section.
+# absent, via match_fn. Older firmware has only the '-vs' resource.
 # Every device registry lists both caps of each pair.
 
 POWER_GENERIC = Capability(
@@ -915,8 +914,7 @@ SELF_CHECK = Capability(
 # call the same way ignored.IGNORED is. discover() only binds a capability
 # whose href is actually present in a given device's dump, so listing one
 # here for a family that doesn't expose the href is a no-op, not a phantom
-# entity -- see the adding-device-support skill's coverage-discipline
-# section.
+# entity.
 #
 # UNIVERSAL holds every capability with no known family that both has the
 # href and needs to model it some other way.

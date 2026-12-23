@@ -1,8 +1,18 @@
 {
+  "notes": [
+    "AHD-WW-TP1-22-COMMON range hood."
+  ],
   "device0": [
     {
-      "rt": ["x.com.samsung.devcol", "oic.wk.col"],
-      "if": ["oic.if.baseline", "oic.if.ll", "oic.if.b"]
+      "rt": [
+        "x.com.samsung.devcol",
+        "oic.wk.col"
+      ],
+      "if": [
+        "oic.if.baseline",
+        "oic.if.ll",
+        "oic.if.b"
+      ]
     },
     {
       "href": "/personality/presence/vs/0",
@@ -34,7 +44,10 @@
         "x.com.samsung.da.lastSensingTime": "1784651378",
         "x.com.samsung.da.lastSensingLevel": "Kr2",
         "x.com.samsung.da.autoExeState": "Sensing",
-        "x.com.samsung.da.supportedAutoExeState": ["Airpurify", "Alarm"],
+        "x.com.samsung.da.supportedAutoExeState": [
+          "Airpurify",
+          "Alarm"
+        ],
         "x.com.samsung.da.periodicSensingSkipStatus": "Off",
         "x.com.samsung.da.periodicSensingSkipTime": "00000000"
       }
@@ -64,18 +77,31 @@
         "x.com.samsung.da.cumulativeUnit": "Wh"
       }
     },
-    {"href": "/energy/consumption/0", "rep": {}},
+    {
+      "href": "/energy/consumption/0",
+      "rep": {}
+    },
     {
       "href": "/mode/vs/0",
       "rep": {
-        "x.com.samsung.da.options": ["OptionCode_19322", "UpdateAllow_NotAllowed"]
+        "x.com.samsung.da.options": [
+          "OptionCode_19322",
+          "UpdateAllow_NotAllowed"
+        ]
       }
     },
     {
       "href": "/power/vs/0",
-      "rep": {"x.com.samsung.da.power": "Off"}
+      "rep": {
+        "x.com.samsung.da.power": "Off"
+      }
     },
-    {"href": "/power/0", "rep": {"value": false}},
+    {
+      "href": "/power/0",
+      "rep": {
+        "value": false
+      }
+    },
     {
       "href": "/sensors/vs/0",
       "rep": {
@@ -84,25 +110,36 @@
             "x.com.samsung.da.id": "0",
             "x.com.samsung.da.description": "Sensor for CleanLevel",
             "x.com.samsung.da.type": "CleanLevel",
-            "x.com.samsung.da.value": ["2"]
+            "x.com.samsung.da.value": [
+              "2"
+            ]
           },
           {
             "x.com.samsung.da.id": "2",
             "x.com.samsung.da.description": "Sensor for Dust",
             "x.com.samsung.da.type": "Dust",
-            "x.com.samsung.da.value": ["18", "1"]
+            "x.com.samsung.da.value": [
+              "18",
+              "1"
+            ]
           },
           {
             "x.com.samsung.da.id": "3",
             "x.com.samsung.da.description": "Sensor for FineDust",
             "x.com.samsung.da.type": "FineDust",
-            "x.com.samsung.da.value": ["14", "1"]
+            "x.com.samsung.da.value": [
+              "14",
+              "1"
+            ]
           },
           {
             "x.com.samsung.da.id": "4",
             "x.com.samsung.da.description": "Sensor for SuperFineDust",
             "x.com.samsung.da.type": "SuperFineDust",
-            "x.com.samsung.da.value": ["9", "1"]
+            "x.com.samsung.da.value": [
+              "9",
+              "1"
+            ]
           }
         ]
       }
@@ -119,13 +156,17 @@
     },
     {
       "href": "/file/information/vs/0",
-      "rep": {"x.com.samsung.timeoffset": "-05:00"}
+      "rep": {
+        "x.com.samsung.timeoffset": "-05:00"
+      }
     },
     {
       "href": "/configuration/vs/0",
       "rep": {
         "x.com.samsung.da.region": "0000000000",
-        "x.com.samsung.da.airconOptionList": ["DR"],
+        "x.com.samsung.da.airconOptionList": [
+          "DR"
+        ],
         "x.com.samsung.da.countryCode": ""
       }
     },
@@ -158,7 +199,9 @@
     },
     {
       "href": "/da/softreset/vs/0",
-      "rep": {"x.com.samsung.da.softwarereset": "false"}
+      "rep": {
+        "x.com.samsung.da.softwarereset": "false"
+      }
     },
     {
       "href": "/afterrun/vs/0",
@@ -176,7 +219,10 @@
         "x.com.samsung.da.filterStatus": "wash",
         "x.com.samsung.da.filterCapacity": "60",
         "x.com.samsung.da.filterCapacityUnit": "Hour",
-        "x.com.samsung.da.filterResetType": ["replaceable", "washable"]
+        "x.com.samsung.da.filterResetType": [
+          "replaceable",
+          "washable"
+        ]
       }
     },
     {
@@ -184,7 +230,12 @@
       "rep": {
         "x.com.samsung.da.hood.autoOperation": "Off",
         "x.com.samsung.da.hood.fanSpeed": "14",
-        "x.com.samsung.da.hood.supportedFanSpeed": ["14", "15", "16", "17"]
+        "x.com.samsung.da.hood.supportedFanSpeed": [
+          "14",
+          "15",
+          "16",
+          "17"
+        ]
       }
     },
     {
@@ -192,10 +243,18 @@
       "rep": {
         "x.com.samsung.lamp.power": "Off",
         "x.com.samsung.lamp.current": "2",
-        "x.com.samsung.lamp.range": ["1", "2"]
+        "x.com.samsung.lamp.range": [
+          "1",
+          "2"
+        ]
       }
     },
-    {"href": "/autoventilation/vs/0", "rep": {"action": "Start"}},
+    {
+      "href": "/autoventilation/vs/0",
+      "rep": {
+        "action": "Start"
+      }
+    },
     {
       "href": "/otninformation/vs/0",
       "rep": {

@@ -1,0 +1,13 @@
+{
+  "device_type": "projector",
+  "unbound_hrefs": [],
+  "entities": {
+    "media_player.media_player": {"href": "/sec/tv/switch/binary", "value": "off"},
+    "remote.remote": {"href": "/sec/tv/uicontrol"},
+    "select.open_app": {"href": "/sec/tv/launchapp", "value": null, "options": ["apps", "browser", "channel list", "connection guide", "guide", "home", "menu", "schedule manager", "search all", "setup remote controller", "sources", "tvplus", "usb"]},
+    "select.picture_mode": {"href": "/sec/tv/mode/picture", "value": "modeStandard", "options": ["modeMovie", "modeDynamic", "modeFilmmakerMode", "modeStandard"]},
+    "sensor.channel": {"href": "/sec/tv/channel", "value": null},
+    "sensor.network_connection": {"href": "/WiFiConfResURI", "value": "wifi", "options": ["ethernet", "wifi"]},
+    "sensor.now_showing": {"href": "/sec/tv/contentinfo", "value": "Chromecast"}
+  }
+}

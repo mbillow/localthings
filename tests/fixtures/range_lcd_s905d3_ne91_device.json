@@ -1,11 +1,10 @@
 {
-  "capture_note": "NSI6DG9900SR induction range (LCD_S905D3_RANGE_NE91_US_24K, reports DeviceType_NE9100D-/AA0); Home Assistant diagnostics download from LocalThings 0.42.0, 2026-12-21. All 32 resources from data.resources with values unchanged: 30 in device0 and the two file reads under probes. device0 is a synthetic wrapper, not a real Collection response. identity is the download's data.identity block, with the OCF device ID redacted.",
-  "device_types": [
-    "oic.wk.d",
-    "oic.d.range"
+  "notes": [
+    "NSI6DG9900SR induction range (LCD_S905D3_RANGE_NE91_US_24K): a Tizen LCD board with one cavity, four burners and an oven camera.",
+    "NSI6DG9900SR induction range (LCD_S905D3_RANGE_NE91_US_24K, reports DeviceType_NE9100D-/AA0); Home Assistant diagnostics download from LocalThings 0.42.0, 2026-12-21. All 32 resources from data.resources with values unchanged: 30 in device0 and the two file reads under probes. device0 is a synthetic wrapper, not a real Collection response. identity is the download's data.identity block, with the OCF device ID redacted.",
+    "LocalThings reads both hrefs with its probe tier, outside the /device/0 batch, and folds them into the diagnostics data.resources; they are copied from that download unchanged."
   ],
   "identity": {
-    "ocf_device_id": "**REDACTED**",
     "manufacturer": "Samsung Electronics",
     "model": "LCD_S905D3_RANGE_NE91_US_24K|40472141|5001011e041823912a00000000000000",
     "device_types": [
@@ -1897,6 +1896,5 @@
         }
       ]
     }
-  },
-  "probes_note": "LocalThings reads both hrefs with its probe tier, outside the /device/0 batch, and folds them into the diagnostics data.resources; they are copied from that download unchanged."
+  }
 }

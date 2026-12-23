@@ -1,5 +1,8 @@
 {
-  "seeds_note": "Canonical hrefs generated with legacy_http.to_resources from the real issue #761 capture in dryer_dongle_dv45k6500ex_8888.json; these hrefs are bridge mappings, not appliance-served OCF resources.",
+  "notes": [
+    "DV45K6500EW behind a DONGLE_DV45K6500Ex module (#761), typed by its record's `type` since it reports no `deviceSubType`.",
+    "Canonical hrefs generated with legacy_http.to_resources from the real issue #761 capture in dryer_dongle_dv45k6500ex_8888.json; these hrefs are bridge mappings, not appliance-served OCF resources."
+  ],
   "device0": [
     {
       "href": "/kidslock/vs/0",

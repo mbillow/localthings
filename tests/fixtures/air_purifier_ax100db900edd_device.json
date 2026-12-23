@@ -1,4 +1,14 @@
 {
+  "notes": [
+    "AX100DB900EDD (issue #441), a tower unit on the same TP1X_DA-AC-AIR-01031_0000 board as air_purifier_tp1x_da_ac_air. Its only difference from that dump is the three /booster/ hrefs -- the fan, light and oscillating head on top -- so its keys are that fixture's plus the eight air_purifier.BOOSTER_* entities. Binds with zero unbound hrefs; the /oic/d type resolves it before the board token gets a look.",
+    "Verbatim /device/0 capture from an AX100DB900EDD tower air purifier (TP1X_DA-AC-AIR-01031_0000, issue #441), the same board family as air_purifier_tp1x_da_ac_air but with the three /booster/ resources the compact model doesn't report. Serial and DUID redacted by the diagnostics download; devcol head constructed."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.airpurifier"
+    ]
+  },
   "device0": [
     {
       "rt": [
@@ -528,6 +538,5 @@
         "connectedApSsid": "**REDACTED**"
       }
     }
-  ],
-  "seeds_note": "Verbatim /device/0 capture from an AX100DB900EDD tower air purifier (TP1X_DA-AC-AIR-01031_0000, issue #441), the same board family as air_purifier_tp1x_da_ac_air but with the three /booster/ resources the compact model doesn't report. Serial and DUID redacted by the diagnostics download; devcol head constructed."
+  ]
 }

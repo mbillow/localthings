@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP2X_REF_20K -- CV_FDR_-prefixed flex zone (issue #32) plus the extra energy fields (cumulativeConsumption/monthlyConsumption/ thismonthlyConsumption) surfaced by issue #26."
+  ],
   "device0": [
     {
       "rt": [

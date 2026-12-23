@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "DA_DF_TP1_21_COMMON AirDresser (model DF3000B, issue #208) -- another board generation routed via the '_DF_' modelNum token fallback into the same air_dresser registry as #162's and #157's boards (its dump also happens to be the first AirDresser one to carry /oic/d's device type, 'x.com.st.d.steamcloset' -- see test_by_type.py's TestForDeviceByOicType for that mapping's own coverage). The first AirDresser dump to report /buzzersound/vs/0 (laundry.BUZZER_SOUND, added for this issue -- #162's and #157's boards don't report it at all). Binds cleanly with zero unbound hrefs; course codes for this board's table still aren't identified (same as #162's), so 'cycle' remains the raw code rather than a table-specific translation."
+  ],
   "device0": [
     {
       "rt": [

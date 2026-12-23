@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "RR40M7165WW (issue #78) -- the same ARTIK051_DONGLE_REF household dongle family as issue #77's freezer, but the fridge half: reports /door/cooler/0 *and* /door/onedoorfreezer/vs/0 (the latter apparently shared firmware naming, not an actual second freezer compartment) plus /temperature/{current,desired}/cooler/0. Same pipe-delimited modelNum detection gap and DOOR_GENERIC field-name gap as #77, same fix."
+  ],
   "device0": [
     {
       "rt": [

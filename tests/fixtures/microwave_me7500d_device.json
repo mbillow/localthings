@@ -1,8 +1,18 @@
 {
+  "notes": [
+    "TP1X_DA-KS-MICROWAVE-01051 plain microwave (model ME7500D, issues #137/#142) -- the same microwave registry as microwave_mw7300b, but this board also reports the built-in vent fan's `/hood/fanspeed/vs/0` resource, previously unbound. Bound via range_hood.HOOD_FAN (reused directly, same resource shape a standalone range hood reports); unlike a standalone hood this board has no sibling `/power/0` or `/power/vs/0` resource, so fan.py's LocalThingsRangeHoodFan treats fan speed 0 as the off state instead of writing a separate power resource -- see its `_speed_zero_is_off` check. This board also has no `/temperatures/vs/0` or `x.com.samsung.da.hood.autoOperation` field, unlike MW7300B, so `setpoint`/`current_temp_c` and `automatic_operation` are correctly absent here."
+  ],
   "device0": [
     {
-      "rt": ["x.com.samsung.devcol", "oic.wk.col"],
-      "if": ["oic.if.baseline", "oic.if.ll", "oic.if.b"]
+      "rt": [
+        "x.com.samsung.devcol",
+        "oic.wk.col"
+      ],
+      "if": [
+        "oic.if.baseline",
+        "oic.if.ll",
+        "oic.if.b"
+      ]
     },
     {
       "href": "/otninformation/vs/0",
@@ -15,19 +25,27 @@
           {
             "type": "WIFI",
             "modelId": "AKS-WW-TP1-23-MICROWAVE-OTR",
-            "versions": ["40241114"],
+            "versions": [
+              "40241114"
+            ],
             "visVersion": "241114"
           },
           {
             "type": "Micom",
             "modelId": "07424047334140473241",
-            "versions": ["24071000", "23120700"],
+            "versions": [
+              "24071000",
+              "23120700"
+            ],
             "visVersion": "240710"
           },
           {
             "type": "Micom",
             "modelId": "074240475443FFFFFFFF",
-            "versions": ["23120800", "FFFFFFFF"],
+            "versions": [
+              "23120800",
+              "FFFFFFFF"
+            ],
             "visVersion": "231208"
           }
         ]
@@ -37,8 +55,13 @@
       "href": "/connected/vs/0",
       "rep": {
         "x.com.samsung.da.connected": "On",
-        "rt": ["x.com.samsung.da.connected"],
-        "if": ["oic.if.baseline", "oic.if.s"]
+        "rt": [
+          "x.com.samsung.da.connected"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.s"
+        ]
       }
     },
     {
@@ -51,8 +74,13 @@
             "x.com.samsung.da.openState": "Close"
           }
         ],
-        "rt": ["x.com.samsung.da.doors"],
-        "if": ["oic.if.baseline", "oic.if.s"]
+        "rt": [
+          "x.com.samsung.da.doors"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.s"
+        ]
       }
     },
     {
@@ -86,7 +114,10 @@
           }
         ],
         "x.com.samsung.da.diagProtocolType": "BLE_OCF",
-        "x.com.samsung.da.diagLogType": ["errCode", "dump"],
+        "x.com.samsung.da.diagLogType": [
+          "errCode",
+          "dump"
+        ],
         "x.com.samsung.da.diagDumpType": "file",
         "x.com.samsung.da.diagEndPoint": "SSM",
         "x.com.samsung.da.diagMnid": "0AJT",
@@ -98,8 +129,15 @@
     {
       "href": "/mode/vs/0",
       "rep": {
-        "x.com.samsung.da.supportedModes": ["NoOperation", "MicroWave", "Autocook", "KeepWarm"],
-        "x.com.samsung.da.modes": ["NoOperation"],
+        "x.com.samsung.da.supportedModes": [
+          "NoOperation",
+          "MicroWave",
+          "Autocook",
+          "KeepWarm"
+        ],
+        "x.com.samsung.da.modes": [
+          "NoOperation"
+        ],
         "x.com.samsung.da.options": [
           "DeviceType_ME7500D-/AA1",
           "TimeAutoSync_On",
@@ -111,8 +149,13 @@
           "Lamp_Off"
         ],
         "x.com.samsung.da.defaultMode": "MicroWave",
-        "rt": ["x.com.samsung.da.mode"],
-        "if": ["oic.if.baseline", "oic.if.a"]
+        "rt": [
+          "x.com.samsung.da.mode"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ]
       }
     },
     {
@@ -122,15 +165,25 @@
         "x.com.samsung.da.operationTime": "00:00:00",
         "x.com.samsung.da.remainingTime": "00:00:00",
         "x.com.samsung.da.progressPercentage": "0",
-        "rt": ["x.com.samsung.da.operation"],
-        "if": ["oic.if.baseline", "oic.if.a"]
+        "rt": [
+          "x.com.samsung.da.operation"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ]
       }
     },
     {
       "href": "/alarms/vs/0",
       "rep": {
-        "rt": ["x.com.samsung.da.alarms"],
-        "if": ["oic.if.baseline", "oic.if.s"],
+        "rt": [
+          "x.com.samsung.da.alarms"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.s"
+        ],
         "x.com.samsung.da.items": [
           {
             "x.com.samsung.da.id": "0",
@@ -148,8 +201,13 @@
         "x.com.samsung.da.state": "Ready",
         "x.com.samsung.da.recipe": "00000000000000",
         "x.com.samsung.da.powerLevel": "0",
-        "rt": ["x.com.samsung.da.oven"],
-        "if": ["oic.if.baseline", "oic.if.s"]
+        "rt": [
+          "x.com.samsung.da.oven"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.s"
+        ]
       }
     },
     {
@@ -173,7 +231,13 @@
       "href": "/hood/fanspeed/vs/0",
       "rep": {
         "x.com.samsung.da.hood.fanSpeed": "0",
-        "x.com.samsung.da.hood.supportedFanSpeed": ["0", "1", "2", "3", "4"],
+        "x.com.samsung.da.hood.supportedFanSpeed": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
         "x.com.samsung.da.hood.settableMaxFanSpeed": "4",
         "x.com.samsung.da.hood.settableMinFanSpeed": "0"
       }

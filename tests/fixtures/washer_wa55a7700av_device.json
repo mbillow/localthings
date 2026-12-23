@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "DA_WM_TP1_21_COMMON top-load washer (model WA55A7700AV, issue #111) -- a different board generation than the WA8000T's TP2_20_COMMON, reached through the same 'WA' consumer-model-prefix fallback (issue #106). Binds cleanly against the existing washer registry with zero unbound hrefs. Also gains drum_clean_last_cleaned (issue #258) -- see washer_wa8000t for why."
+  ],
   "device0": [
     {
       "rt": [

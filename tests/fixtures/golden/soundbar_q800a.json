@@ -1,9 +1,11 @@
 {
-  "state_keys": [
-    "channel_level_center",
-    "channel_level_front_top",
-    "channel_level_rear",
-    "channel_level_rear_top",
-    "rear_speakers"
-  ]
+  "device_type": "soundbar",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.rear_speakers": {"href": "/sec/networkaudio/channelVolume", "value": true},
+    "number.channel_level_center": {"href": "/sec/networkaudio/channelVolume", "value": 0, "range": [-6, 6, 1]},
+    "number.channel_level_front_top": {"href": "/sec/networkaudio/channelVolume", "value": 0, "range": [-6, 6, 1]},
+    "number.channel_level_rear": {"href": "/sec/networkaudio/channelVolume", "value": 3, "range": [-6, 6, 1]},
+    "number.channel_level_rear_top": {"href": "/sec/networkaudio/channelVolume", "value": 3, "range": [-6, 6, 1]}
+  }
 }

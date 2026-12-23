@@ -1,19 +1,21 @@
 {
-  "state_keys": [
-    "alarm_code",
-    "auto_empty",
-    "cleanstation_status",
-    "discharging_time",
-    "dustbag_full",
-    "dustbag_usage",
-    "dustbin_auto_close",
-    "energy_kwh",
-    "firmware_update",
-    "stick_status",
-    "uvc_emitted_time",
-    "uvc_finished_time",
-    "uvc_intensive_mode",
-    "uvc_operation_time",
-    "uvc_total_operation_time"
-  ]
+  "device_type": "vacuum_station",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.dustbag_full": {"href": "/component/station/dustbag/vs/0", "value": false},
+    "binary_sensor.firmware_update": {"href": "/otninformation/vs/0", "value": false},
+    "select.discharging_time": {"href": "/setting/dustbin/vs/0", "value": "3", "options": ["1", "3"]},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
+    "sensor.cleanstation_status": {"href": "/status/cleanstation/vs/0", "value": "Ready"},
+    "sensor.dustbag_usage": {"href": "/component/station/dustbagusage/vs/0", "value": 506},
+    "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 0.915, "unit": "kWh"},
+    "sensor.stick_status": {"href": "/status/cleanstation/vs/0", "value": "On"},
+    "sensor.uvc_emitted_time": {"href": "/status/cleanstation/vs/0", "value": "<datetime>"},
+    "sensor.uvc_finished_time": {"href": "/status/cleanstation/vs/0", "value": "<datetime>"},
+    "sensor.uvc_operation_time": {"href": "/status/cleanstation/vs/0", "value": 90},
+    "sensor.uvc_total_operation_time": {"href": "/status/cleanstation/vs/0", "value": 90},
+    "switch.auto_empty": {"href": "/setting/dustbin/vs/0", "value": true},
+    "switch.dustbin_auto_close": {"href": "/setting/dustbin/vs/0", "value": true},
+    "switch.uvc_intensive_mode": {"href": "/status/cleanstation/vs/0", "value": false}
+  }
 }

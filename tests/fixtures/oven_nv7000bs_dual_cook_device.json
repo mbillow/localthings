@@ -1,5 +1,24 @@
 {
-  "seeds_note": "Verbatim from a diagnostics download of an NV7000BS/EUB (TP1X_DA-KS-OVEN-0107X) Dual Cook, taken idle with the divider out (/connected/vs/1 = Off), with the serial, DUID and OCF device id replaced. Diagnostics renders the coordinator's cache under `resources`, not the raw batch, so device0 holds that cache. seeds['/device/1'] is the lower cavity's own resources, de-canonicalized back to the '/vs/1' hrefs it answers on the wire. oic_res is constructed: the dump records subdevice_probes (/device/1 true, /device/2 false, /multidevice/vs/0 false) but not the raw link array.",
+  "notes": [
+    "The NV7000BS/EUB Dual Cook wall oven: its lower cavity lists only Lower* modes (no defaultMode, modeSpec or description), so the divider sensor appears only because the mode list names the cavity.",
+    "Verbatim from a diagnostics download of an NV7000BS/EUB (TP1X_DA-KS-OVEN-0107X) Dual Cook, taken idle with the divider out (/connected/vs/1 = Off), with the serial, DUID and OCF device id replaced. Diagnostics renders the coordinator's cache under `resources`, not the raw batch, so device0 holds that cache. seeds['/device/1'] is the lower cavity's own resources, de-canonicalized back to the '/vs/1' hrefs it answers on the wire. oic_res is constructed: the dump records subdevice_probes (/device/1 true, /device/2 false, /multidevice/vs/0 false) but not the raw link array."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.oven"
+    ],
+    "resources": {
+      "/oic/res": [
+        {
+          "href": "/device/0"
+        },
+        {
+          "href": "/device/1"
+        }
+      ]
+    }
+  },
   "device0": [
     {
       "x.com.samsung.devcol": "collection"
@@ -341,14 +360,6 @@
       }
     }
   ],
-  "oic_res": [
-    {
-      "href": "/device/0"
-    },
-    {
-      "href": "/device/1"
-    }
-  ],
   "seeds": {
     "/device/1": [
       {
@@ -470,6 +481,5 @@
         }
       }
     ]
-  },
-  "probes": {}
+  }
 }

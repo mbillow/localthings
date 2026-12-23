@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "NE63A6111SS (issue #473), the second board measured starting a cook from one /device/0 write. Captured in Keep Warm."
+  ],
   "device0": [
     {
       "rt": [

@@ -1,14 +1,15 @@
 {
-  "meta": {
-    "model": "TP1X_DA-AC-SAC-01001_0000",
-    "device_type": "airconditioner",
-    "source": "issue #704 diagnostics (redacted by the integration); /file/transfer/vs/0 left out, as it is probed outside the batch",
-    "note": "4-way cassette indoor unit; /fourwayflaps/vs/0 carries one Stop/Vertical vane field per side. Routed by /oic/d (oic.d.airconditioner)."
-  },
-  "oic_device_types": [
-    "oic.wk.d",
-    "oic.d.airconditioner"
+  "notes": [
+    "TP1X_DA-AC-SAC-01001_0000. issue #704 diagnostics (redacted by the integration); /file/transfer/vs/0 left out, as it is probed outside the batch.",
+    "4-way cassette indoor unit; /fourwayflaps/vs/0 carries one Stop/Vertical vane field per side. Routed by /oic/d (oic.d.airconditioner).",
+    "TP1X_DA-AC-SAC-01001 4-way cassette (issue #704), typed by /oic/d; its /fourwayflaps/vs/0 vanes bind as one select per side."
   ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.airconditioner"
+    ]
+  },
   "device0": [
     {
       "href": "/aisleep/vs/0",

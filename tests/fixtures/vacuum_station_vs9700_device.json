@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "VS9700 stick-vacuum clean station (issue #478) -- resolves via /oic/d's x.com.st.d.stickcleaner, and now binds the station light and Do Not Disturb toggle it also reports."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "x.com.st.d.stickcleaner"
+    ]
+  },
   "device0": [
     {
       "rt": [

@@ -1,4 +1,14 @@
 {
+  "notes": [
+    "DAWIT 3.0 generation TP1X_DA-KS-MICROWAVE-0102X combi (model OT80H30-/AA0, issue #433) -- reports none of the older microwave hrefs at all (no /oven/vs/0, /mode/vs/0, /temperatures/vs/0, /doors/vs/0, /operational/state/vs/0, /hood/fanspeed/vs/0). Cavity state, cooking mode, child lock, power level and cook time all live in one bare-field /oven/status/vs/0 instead; the built-in vent hood is the analogous /hood/status/vs/0. Also the first fixture with a real /oic/d ('oic.d.microwave'), confirming the new _OIC_TYPE_TO_KEY row routes it the same way the modelNum 'MICROWAVE' board token already did.",
+    "Verbatim /device/0 capture from an ME80H2160RAA over-the-range combi (TP1X_DA-KS-MICROWAVE-0102X, micom OT80H30-/AA0, issue #433), oven and hood idle. Serial, DUID and MACs redacted by the diagnostics download; devcol head constructed. The rt/if arrays this board sends on the DAWIT 3.0 resources are absent from the diagnostics snapshot -- a separate live read of /oven/status/vs/0 on the same unit reported if=[oic.if.baseline, oic.if.s], which is why nothing here is writable."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.microwave"
+    ]
+  },
   "device0": [
     {
       "rt": [
@@ -351,6 +361,5 @@
         "macaddressBLE": "**REDACTED**"
       }
     }
-  ],
-  "seeds_note": "Verbatim /device/0 capture from an ME80H2160RAA over-the-range combi (TP1X_DA-KS-MICROWAVE-0102X, micom OT80H30-/AA0, issue #433), oven and hood idle. Serial, DUID and MACs redacted by the diagnostics download; devcol head constructed. The rt/if arrays this board sends on the DAWIT 3.0 resources are absent from the diagnostics snapshot -- a separate live read of /oven/status/vs/0 on the same unit reported if=[oic.if.baseline, oic.if.s], which is why nothing here is writable."
+  ]
 }

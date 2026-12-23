@@ -1,9 +1,13 @@
 {
-  "seeds_note": "From the issue #1220 reporter's diagnostics download, with identifiers and the time zone replaced. The probe-tier /file reads are in `probes`.",
-  "oic_device_types": [
-    "oic.wk.d",
-    "oic.d.refrigerator"
+  "notes": [
+    "From the issue #1220 reporter's diagnostics download, with identifiers and the time zone replaced. The probe-tier /file reads are in `probes`."
   ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.refrigerator"
+    ]
+  },
   "device0": [
     {
       "rt": [

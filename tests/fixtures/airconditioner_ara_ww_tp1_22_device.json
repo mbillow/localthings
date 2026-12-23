@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "ARA-WW-TP1-22-COMMON wall-mount RACs (model AR10/13/18BYEAAWKNME, issues #115/#116/#117/#120) report no oneUiVersion and no '_RAC_'/'-RAC-' token -- resolved via the 'ARA-WW-' modelNum fallback. Same resource surface as the other TP1X-class room ACs; binds cleanly against the existing airconditioner registry with zero unbound hrefs, so no new device type was needed."
+  ],
   "device0": [
     {
       "rt": [

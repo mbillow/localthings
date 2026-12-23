@@ -1,7 +1,9 @@
 {
-  "state_keys": [
-    "active_voice_amplifier",
-    "rear_speaker_position",
-    "spacefit_sound"
-  ]
+  "device_type": "soundbar",
+  "unbound_hrefs": [],
+  "entities": {
+    "select.rear_speaker_position": {"href": "/sec/networkaudio/surroundspeaker", "value": "Rear", "options": ["Rear", "Front"]},
+    "switch.active_voice_amplifier": {"href": "/sec/networkaudio/av/soundsetting", "value": false},
+    "switch.spacefit_sound": {"href": "/sec/networkaudio/av/soundsetting", "value": true}
+  }
 }

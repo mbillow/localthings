@@ -1,22 +1,24 @@
 {
-  "state_keys": [
-    "alarm_code",
-    "auto_door_opener",
-    "auto_door_timer",
-    "auto_door_voice_control",
-    "door_onedoorkimchi_open",
-    "energy_kwh",
-    "energy_saved_kwh",
-    "firmware_update",
-    "fridge_sound",
-    "onedoor_mode",
-    "onedoor_rack_count",
-    "onedoor_ripening_remaining",
-    "onedoor_ripening_status",
-    "power_energy_kwh",
-    "power_watts",
-    "selfcheck_error",
-    "selfcheck_result",
-    "selfcheck_status"
-  ]
+  "device_type": "refrigerator",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.door_onedoorkimchi_open": {"href": "/door/onedoorkimchi/vs/0", "value": false},
+    "binary_sensor.firmware_update": {"href": "/otninformation/vs/0", "value": false},
+    "button.selfcheck_start": {"href": "/selfcheck/vs/0"},
+    "select.auto_door_timer": {"href": "/autodoor/timer/vs/0", "value": "1", "options": ["1", "2", "3", "4", "5", "6"]},
+    "select.onedoor_mode": {"href": "/status/kimchi/onedoor/vs/0", "value": "KIMCHI_STORAGE_NORMAL", "options": ["KIMCHI_STORAGE_NORMAL", "KIMCHI_STORAGE_COLD", "KIMCHI_STORAGE_WARM", "KIMCHI_STORAGE_CRUNFCH", "KIMCHI_STORAGE_BUY", "STORAGE_FRIDGE", "STORAGE_FREEZER", "KIMCHI_RIPE_NORMAL_TEMP", "KIMCHI_RIPE_LOW_TEMP", "NEWMODE_KIMCHI_0000", "NEWMODE_KIMCHI_0000", "NEWMODE_KIMCHI_0000"]},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
+    "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 174.59, "unit": "kWh"},
+    "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": 0.0, "unit": "kWh"},
+    "sensor.onedoor_rack_count": {"href": "/status/kimchi/onedoor/vs/0", "value": 8},
+    "sensor.onedoor_ripening_remaining": {"href": "/status/kimchi/onedoor/vs/0", "value": 0},
+    "sensor.onedoor_ripening_status": {"href": "/status/kimchi/onedoor/vs/0", "value": "Off"},
+    "sensor.power_energy_kwh": {"href": "/energy/consumption/vs/0", "value": 53.539, "unit": "kWh"},
+    "sensor.power_watts": {"href": "/energy/consumption/vs/0", "value": 4.0, "unit": "W"},
+    "sensor.selfcheck_error": {"href": "/selfcheck/vs/0", "value": "DA_ERROR_NONE"},
+    "sensor.selfcheck_result": {"href": "/selfcheck/vs/0", "value": "Success"},
+    "sensor.selfcheck_status": {"href": "/selfcheck/vs/0", "value": "Ready"},
+    "switch.auto_door_voice_control": {"href": "/status/lock/vs/0", "value": false},
+    "switch.fridge_sound": {"href": "/status/lock/vs/0", "value": true}
+  }
 }

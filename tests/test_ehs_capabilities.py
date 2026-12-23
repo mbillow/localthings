@@ -127,8 +127,7 @@ def test_zone_target_temperature_write_contract():
 
 def test_zone_target_temperature_bounds_read_live():
     """min/max/step come from the device's own resource fields rather than
-    a hardcoded constant -- see the adding-device-support skill's 'never
-    hard-code the one dump's values' section."""
+    a hardcoded constant."""
     desc = _desc("zone_target_temperature")
     rep = {"x.com.samsung.da.minimum": "5.0", "x.com.samsung.da.maximum": "25.0"}
     assert desc.native_min_fn(rep) == 5.0
