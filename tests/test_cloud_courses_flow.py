@@ -25,6 +25,7 @@ from custom_components.localthings.const import (
     CONF_CLOUD_COURSES,
     CONF_CLOUD_COURSES_ENABLED,
     DOMAIN,
+    TROUBLESHOOTING_URL,
 )
 from custom_components.localthings.coordinator import LocalThingsCoordinator
 from custom_components.localthings.registry.entities import SelectDesc
@@ -206,6 +207,7 @@ async def test_a_repair_is_raised_until_every_program_is_named(hass: HomeAssista
     issue = registry.async_get_issue(DOMAIN, issue_id)
     assert issue is not None
     assert (issue.translation_placeholders or {})["total"] == "9"
+    assert issue.learn_more_url == f"{TROUBLESHOOTING_URL}#downloaded-cycles"
 
     for slot in cloudcourse.advertised_slots(coordinator.cloud_course_rep()):
         # Only two are learned; name every advertised slot to close the gap.

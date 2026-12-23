@@ -283,6 +283,8 @@ CREDENTIAL_GUIDE_URL = (
     "https://github.com/mbillow/localthings/blob/main/docs/credential-acquisition.md"
 )
 ISSUES_URL = "https://github.com/mbillow/localthings/issues"
+TROUBLESHOOTING_URL = "https://github.com/mbillow/localthings/blob/main/docs/troubleshooting.md"
+SMARTTHINGS_ADVANCED_URL = "https://my.smartthings.com/advanced"
 
 # Service names (services.py), shared with config_flow.py so the
 # options-flow debug panel calls the exact same service a user could call

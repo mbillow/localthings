@@ -2306,3 +2306,29 @@ async def test_a_handshake_failure_to_the_certificate_offers_the_credential_step
     else:
         assert result["type"] == FlowResultType.FORM
         assert result["errors"] == {"base": "handshake_failed"}
+
+
+async def test_every_form_that_shows_a_probe_error_supplies_its_links(
+    hass: HomeAssistant,
+) -> None:
+    """HA replaces the whole message when a placeholder is missing."""
+    from custom_components.localthings import config_flow
+
+    links = {"smartthings_url", "troubleshooting_url"}
+    flow = config_flow.LocalThingsConfigFlow()
+    flow.hass = hass
+    flow.context = {"source": "user"}
+    flow._host = MOCK_HOST
+    entry = MockConfigEntry(domain=DOMAIN, data=ENTRY_DATA)
+    entry.add_to_hass(hass)
+
+    forms = [
+        await flow.async_step_user(),
+        await flow.async_step_fallback_ca(),
+        await flow.async_step_psk_owner(),
+        flow._legacy_token_form(),
+        await entry.start_reconfigure_flow(hass),
+    ]
+    for form in forms:
+        assert form["type"] is FlowResultType.FORM
+        assert links <= set(form["description_placeholders"] or {}), form["step_id"]

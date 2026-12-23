@@ -1,0 +1,49 @@
+name: Bug report or feature request
+description: Report a bug you've narrowed down in LocalThings itself, or suggest an improvement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For help with an appliance that won't set up or stopped responding, use the [support request form](https://github.com/mbillow/localthings/issues/new?template=support-request.yml). For a missing control, sensor or cycle name, use the [device support form](https://github.com/mbillow/localthings/issues/new?template=device-support.yml).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this?
+      options:
+        - Bug
+        - Feature request
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: For a bug, give the steps to reproduce it, what you expected and what happened. For a feature, say what you want to do and why you can't do it today.
+    validations:
+      required: true
+  - type: input
+    id: localthings_version
+    attributes:
+      label: LocalThings version
+      description: Give the number, not "latest".
+      placeholder: 0.42.0
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Appliance model
+      description: If it affects a particular appliance.
+    validations:
+      required: false
+  - type: textarea
+    id: files
+    attributes:
+      label: Diagnostics and logs
+      description: |
+        For a bug, drag and drop a diagnostics download, a [debug log](https://github.com/mbillow/localthings/blob/main/docs/troubleshooting.md#debug-log), or both.
+
+        Read a log before you post it. Never post a pre-shared key, device token, private key or phone backup.
+    validations:
+      required: false

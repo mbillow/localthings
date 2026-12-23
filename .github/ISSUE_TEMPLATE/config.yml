@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting guide
+    url: https://github.com/mbillow/localthings/blob/main/docs/troubleshooting.md
+    about: Fixes for setup errors, unavailable appliances and wrong values. Start here.
+  - name: Getting a pre-shared key
+    url: https://github.com/mbillow/localthings/blob/main/docs/credential-acquisition.md
+    about: What owners have done to get a key, and the risks. LocalThings can't get one for you.

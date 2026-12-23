@@ -74,6 +74,7 @@ from .const import (
     READ_MODE_PER_HREF,
     SUMMARY_INTERVAL_S,
     TRANSPORT_LEGACY_HTTP,
+    TROUBLESHOOTING_URL,
 )
 from .credentials import (
     DeviceBinding,
@@ -1413,7 +1414,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     "pending": str(len(pending)),
                     "total": str(len(slots)),
                 },
-                learn_more_url=DEVICE_SUPPORT_ISSUE_URL,
+                learn_more_url=f"{TROUBLESHOOTING_URL}#downloaded-cycles",
             )
         else:
             ir.async_delete_issue(self.hass, DOMAIN, issue_id)
