@@ -1844,6 +1844,7 @@
         "name": "Tryb połączenia",
         "state": {
           "observe": "Push (observe)",
+          "partial": "Częściowy push",
           "poll": "Odpytywanie"
         }
       },
@@ -3233,7 +3234,8 @@
           "cloud_courses": "Pobrane cykle",
           "forget_learned_modes": "Zapomnij zapamiętane tryby",
           "debug_write": "Debugowanie: zapis do zasobu",
-          "camera_casting": "Przesyłanie kamer"
+          "camera_casting": "Przesyłanie kamer",
+          "push_input_changes": "Natychmiastowe zmiany wejścia"
         }
       },
       "settings": {
@@ -3318,6 +3320,13 @@
         "description": "Gdy przesyłasz kamerę na ten telewizor, Home Assistant zwykle udostępnia ją przez własny strumień, który telewizor buforuje przez około 20 sekund. Włącz tę opcję, aby LocalThings uruchamiał ffmpeg i sam udostępniał kamerę, co skraca opóźnienie do kilku sekund.\n\nDodaje to dwa punkty końcowe do serwera WWW Home Assistanta. Telewizor otwiera strumień losowym jednorazowym linkiem, ponieważ nie może się zalogować. Zostaw wyłączone, chyba że przesyłasz kamery i opóźnienie ma znaczenie: nic innego w telewizorze tego nie wymaga. Wymaga ffmpeg i adresu URL Home Assistanta dostępnego z telewizora.",
         "data": {
           "camera_casting": "Przesyłaj kamery przez LocalThings (ffmpeg)"
+        }
+      },
+      "push_input_changes": {
+        "title": "Natychmiastowe zmiany wejścia",
+        "description": "Gdy ta opcja jest włączona, Home Assistant pokazuje zmianę wejścia tego telewizora w około sekundę, a nie dopiero przy następnym odpytaniu.\n\nTelewizor wysyła te zmiany tylko do jednego odbiorcy. Dopóki opcja jest włączona, odbiorcą jest Home Assistant, więc aplikacja SmartThings przestaje otrzymywać zmiany wejścia i odtwarzania z tego telewizora. Po wyłączeniu opcji wyłącz i ponownie włącz telewizor, aby aplikacja SmartThings znów je otrzymywała.",
+        "data": {
+          "push_input_changes": "Wysyłaj zmiany wejścia do Home Assistanta"
         }
       }
     },

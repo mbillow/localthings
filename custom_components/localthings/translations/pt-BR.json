@@ -1844,6 +1844,7 @@
         "name": "Modo de conexão",
         "state": {
           "observe": "Atualização por envio (observação)",
+          "partial": "Atualização por envio (parcial)",
           "poll": "Consulta periódica"
         }
       },
@@ -3233,7 +3234,8 @@
           "cloud_courses": "Baixar ciclos",
           "forget_learned_modes": "Esquecer modos memorizados",
           "debug_write": "Depuração: gravar em um recurso",
-          "camera_casting": "Transmissão de câmeras"
+          "camera_casting": "Transmissão de câmeras",
+          "push_input_changes": "Mudanças de entrada instantâneas"
         }
       },
       "settings": {
@@ -3318,6 +3320,13 @@
         "description": "Quando você transmite uma câmera para esta TV, o Home Assistant normalmente a serve pelo próprio stream, que a TV armazena em buffer por cerca de 20 segundos. Ative esta opção para que o LocalThings execute o ffmpeg e sirva a câmera diretamente, reduzindo o atraso para poucos segundos.\n\nIsso adiciona dois endpoints ao servidor web do Home Assistant. A TV abre o stream com um link aleatório de uso único, porque não consegue fazer login. Deixe desativado, a menos que você transmita câmeras e o atraso importe: nada mais na TV precisa disso. Requer ffmpeg e uma URL do Home Assistant acessível pela TV.",
         "data": {
           "camera_casting": "Transmitir câmeras pelo LocalThings (ffmpeg)"
+        }
+      },
+      "push_input_changes": {
+        "title": "Mudanças de entrada instantâneas",
+        "description": "Com esta opção ativada, o Home Assistant mostra uma mudança de entrada desta TV em cerca de um segundo, em vez de esperar a próxima consulta.\n\nA TV envia essas mudanças para um único destinatário. Enquanto esta opção estiver ativada, esse destinatário é o Home Assistant, então o app SmartThings deixa de receber as mudanças de entrada e de reprodução desta TV. Depois de desativá-la, desligue e ligue a TV novamente para que o app SmartThings volte a recebê-las.",
+        "data": {
+          "push_input_changes": "Enviar mudanças de entrada ao Home Assistant"
         }
       }
     },

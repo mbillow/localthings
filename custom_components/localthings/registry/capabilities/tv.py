@@ -13,7 +13,9 @@ writes carry the mode id, never the localized name.
 import json
 import re
 from collections import Counter
+from collections.abc import Mapping
 from math import isfinite
+from types import MappingProxyType
 from urllib.parse import parse_qs, urlsplit
 
 from ... import tvapps
@@ -398,6 +400,14 @@ def _screen_off_write(p, rep, href=None):
 # Advertised but not answering a GET while a QE85QN95A is on, so each costs
 # discovery a read timeout; no entity reads them (has_href uses /oic/res).
 UNREAD_HREFS = frozenset({"/sec/tv/remotecontrol", HREF_NATIVE_APP, "/autoreconnect/ap"})
+
+# The only hrefs a QE85QN95A pushed changes of (a source switch, within 0.4-1.2 s);
+# mute, keys and picture mode pushed none. Of the input, only the selected one is
+# checked against pushes: renaming an input (an HDMI device's own name appearing
+# or going) is not pushed. Which content info fields push is not measured.
+PUSHED_HREFS: Mapping[str, frozenset[str]] = MappingProxyType(
+    {HREF_INPUT: frozenset({CURRENT_MODE}), HREF_CONTENTINFO: frozenset()}
+)
 
 # Accepts KEY_* names; remote.py adds friendly aliases. The notify entity and
 # the screen-off button ride the same anchor: their resources

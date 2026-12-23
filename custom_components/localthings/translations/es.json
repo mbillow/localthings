@@ -198,7 +198,8 @@
           "cloud_courses": "Ciclos descargados",
           "forget_learned_modes": "Olvidar los modos recordados",
           "debug_write": "Depuración: escribir en un recurso",
-          "camera_casting": "Transmisión de cámaras"
+          "camera_casting": "Transmisión de cámaras",
+          "push_input_changes": "Cambios de entrada al instante"
         }
       },
       "settings": {
@@ -283,6 +284,13 @@
         "description": "Cuando envías una cámara a este televisor, Home Assistant la sirve normalmente a través de su propio stream, que el televisor almacena en búfer unos 20 segundos. Actívalo para que LocalThings ejecute ffmpeg y sirva la cámara por sí mismo, lo que reduce el retraso a unos pocos segundos.\n\nEsto añade dos endpoints al servidor web de Home Assistant. El televisor abre el stream con un enlace aleatorio de un solo uso, porque no puede iniciar sesión. Déjalo desactivado salvo que envíes cámaras y el retraso te importe: nada más del televisor lo necesita. Requiere ffmpeg y una URL de Home Assistant accesible desde el televisor.",
         "data": {
           "camera_casting": "Enviar cámaras a través de LocalThings (ffmpeg)"
+        }
+      },
+      "push_input_changes": {
+        "title": "Cambios de entrada al instante",
+        "description": "Con esta opción activada, Home Assistant muestra un cambio de entrada de este televisor en aproximadamente un segundo, en lugar de en la siguiente consulta.\n\nEl televisor envía estos cambios a un solo receptor. Mientras esta opción esté activada, ese receptor es Home Assistant, así que la app SmartThings deja de recibir los cambios de entrada y de reproducción de este televisor. Después de desactivarla, apaga y vuelve a encender el televisor para que la app SmartThings vuelva a recibirlos.",
+        "data": {
+          "push_input_changes": "Enviar los cambios de entrada a Home Assistant"
         }
       }
     },
@@ -2376,6 +2384,7 @@
         "name": "Modo de conexión",
         "state": {
           "observe": "Push (observación)",
+          "partial": "Push parcial",
           "poll": "Sondeo"
         }
       },

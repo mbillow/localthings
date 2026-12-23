@@ -1844,6 +1844,7 @@
         "name": "Verbindingsmodus",
         "state": {
           "observe": "Push (observeren)",
+          "partial": "Gedeeltelijke push",
           "poll": "Polling"
         }
       },
@@ -3233,7 +3234,8 @@
           "cloud_courses": "Gedownloade programma's",
           "forget_learned_modes": "Onthouden modi vergeten",
           "debug_write": "Foutopsporing: naar een resource schrijven",
-          "camera_casting": "Camera casten"
+          "camera_casting": "Camera casten",
+          "push_input_changes": "Directe ingangswijzigingen"
         }
       },
       "settings": {
@@ -3318,6 +3320,13 @@
         "description": "Als je een camera naar deze tv cast, levert Home Assistant die normaal via een eigen stream, die de tv ongeveer 20 seconden buffert. Zet dit aan om LocalThings ffmpeg te laten draaien en de camera zelf te laten leveren; de vertraging daalt dan tot enkele seconden.\n\nDit voegt twee endpoints toe aan de webserver van Home Assistant. De tv opent de stream met een willekeurige eenmalige link, omdat hij niet kan inloggen. Laat het uit tenzij je camera's cast en de vertraging ertoe doet: niets anders op de tv heeft het nodig. Vereist ffmpeg en een Home Assistant-URL die de tv kan bereiken.",
         "data": {
           "camera_casting": "Camera's casten via LocalThings (ffmpeg)"
+        }
+      },
+      "push_input_changes": {
+        "title": "Directe ingangswijzigingen",
+        "description": "Als dit aan staat, toont Home Assistant een ingangswissel op deze tv binnen ongeveer een seconde, in plaats van bij de volgende peiling.\n\nDe tv stuurt deze wijzigingen naar maar één ontvanger. Zolang dit aan staat, is dat Home Assistant, en krijgt de SmartThings-app geen ingangs- en afspeelwijzigingen van deze tv meer. Zet de tv na het uitzetten van deze optie uit en weer aan, zodat de SmartThings-app ze weer krijgt.",
+        "data": {
+          "push_input_changes": "Ingangswijzigingen direct naar Home Assistant sturen"
         }
       }
     },

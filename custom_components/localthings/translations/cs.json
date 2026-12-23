@@ -1844,6 +1844,7 @@
         "name": "Režim připojení",
         "state": {
           "observe": "Push (observe)",
+          "partial": "Částečný push",
           "poll": "Dotazování"
         }
       },
@@ -3233,7 +3234,8 @@
           "cloud_courses": "Stažené cykly",
           "forget_learned_modes": "Zapomenout zapamatované režimy",
           "debug_write": "Ladění: zápis do prostředku",
-          "camera_casting": "Přenos kamer"
+          "camera_casting": "Přenos kamer",
+          "push_input_changes": "Okamžité změny vstupu"
         }
       },
       "settings": {
@@ -3318,6 +3320,13 @@
         "description": "Když na tuto televizi přenášíte kameru, Home Assistant ji běžně poskytuje přes vlastní stream, který si televize ukládá do vyrovnávací paměti asi 20 sekund. Po zapnutí spustí LocalThings ffmpeg a kameru poskytne sám, čímž se zpoždění zkrátí na několik sekund.\n\nTím se na webový server Home Assistantu přidají dva koncové body. Televize stream otevírá náhodným jednorázovým odkazem, protože se nemůže přihlásit. Nechte vypnuté, pokud nepřenášíte kamery a zpoždění vám nevadí: nic jiného v televizi to nepotřebuje. Vyžaduje ffmpeg a adresu Home Assistantu dostupnou z televize.",
         "data": {
           "camera_casting": "Přenášet kamery přes LocalThings (ffmpeg)"
+        }
+      },
+      "push_input_changes": {
+        "title": "Okamžité změny vstupu",
+        "description": "Když je tato volba zapnutá, Home Assistant zobrazí změnu vstupu na tomto televizoru zhruba do sekundy, a ne až při dalším dotazu.\n\nTelevizor tyto změny posílá jen jednomu příjemci. Dokud je volba zapnutá, je tímto příjemcem Home Assistant, takže aplikace SmartThings u tohoto televizoru přestane dostávat změny vstupu a přehrávaného obsahu. Po vypnutí volby televizor vypněte a znovu zapněte, aby je aplikace SmartThings opět dostávala.",
+        "data": {
+          "push_input_changes": "Posílat změny vstupu do Home Assistantu"
         }
       }
     },
