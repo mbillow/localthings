@@ -38,10 +38,14 @@ from ._base import DeviceRegistry, _build, exclude_when, read_only_when
 
 # TP2X_DA-KS-MICROWAVE-01031 reads a fan speed write back at once (#1040). A
 # standalone hood is unmeasured, so it keeps the default window.
+# Named, unlike the standalone hood's, whose fan is the device itself: under
+# the microwave's own name it read as missing (#1228).
 VENT_FAN = dataclasses.replace(
     range_hood.HOOD_FAN,
     entities=tuple(
-        dataclasses.replace(desc, write_settle_s=6.0) if isinstance(desc, FanDesc) else desc
+        dataclasses.replace(desc, write_settle_s=6.0, translation_key="hood_fan")
+        if isinstance(desc, FanDesc)
+        else desc
         for desc in range_hood.HOOD_FAN.entities
     ),
 )
