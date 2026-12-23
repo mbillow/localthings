@@ -137,7 +137,12 @@ def test_redacts_ocf_wificonf_credentials_and_terse_mac_values():
     """wificonf's SSID and passphrase are redacted by key, devconf's embedded MACs by shape."""
     redacted = redact_resources(
         {
-            "/WiFiConfResURI": {"tnn": "somebodys-house", "cd": "hunter2", "swf": 2},
+            "/WiFiConfResURI": {
+                "tnn": "somebodys-house",
+                "cd": "hunter2",
+                "swf": 2,
+                "x.com.samsung.candidateaps": [{"channel": 36, "passphrase": "hunter3"}],
+            },
             "/DevConfResURI": {
                 "x.com.samsung.rsd": "{\n"
                 '\t"bm" : "AA:BB:CC:DD:EE:FF",\n'
@@ -147,7 +152,12 @@ def test_redacts_ocf_wificonf_credentials_and_terse_mac_values():
             },
         }
     )
-    assert redacted["/WiFiConfResURI"] == {"tnn": REDACTED, "cd": REDACTED, "swf": 2}
+    assert redacted["/WiFiConfResURI"] == {
+        "tnn": REDACTED,
+        "cd": REDACTED,
+        "swf": 2,
+        "x.com.samsung.candidateaps": [{"channel": 36, "passphrase": REDACTED}],
+    }
     rsd = redacted["/DevConfResURI"]["x.com.samsung.rsd"]
     assert "AA:BB:CC:DD:EE:FF" not in rsd
     assert "VOICE" in rsd  # the substitution redacts the address, not the string

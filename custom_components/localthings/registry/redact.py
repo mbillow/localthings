@@ -30,6 +30,9 @@ _SENSITIVE_SUBSTRINGS = (
     "duid",
     "tglogid",
     "password",
+    # wificonf's x.com.samsung.candidateaps lists Wi-Fi networks with their
+    # passphrase in the clear (a Jet Bot, #1117).
+    "passphrase",
     "secret",
     # DevConf's x.com.samsung.ssolist: embedded JSON holding the owner's
     # Samsung account e-mail. Its inner keys aren't walked, so drop it whole.
