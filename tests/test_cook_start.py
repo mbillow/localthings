@@ -84,10 +84,18 @@ def _running(resources):
         ("microwave_me7500d", ["KeepWarm"]),
         ("microwave_nw9300md", ["Convection"]),
         ("oven_nv75n_dual_cook", []),
+        # supportedModes is `[""]` (#1217).
+        ("range_nx58k7850ss", []),
     ],
 )
 def test_startable_modes_come_from_the_boards_own_declaration(name, startable):
     assert cook.startable_modes(_load_device(name)) == startable
+
+
+def test_a_blank_mode_list_offers_no_start():
+    """#1217: the blank read as a startable mode, so the range got a Start
+    button that could only fail and held its setpoint for that start."""
+    assert not cook.can_start({}, _load_device("range_nx58k7850ss"))
 
 
 class TestPlan:

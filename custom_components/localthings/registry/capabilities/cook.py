@@ -175,8 +175,10 @@ def selectable_modes(live: list) -> list:
 
 
 def _specless_startable(mode: str) -> bool:
+    # The ARTIK051_GB_RG_001 ranges report `[""]`: no list, not a mode (#1217).
     return (
-        mode not in _NEVER_STARTABLE
+        bool(mode)
+        and mode not in _NEVER_STARTABLE
         and "MicroWave" not in mode
         and not mode.removeprefix("Upper")
         .removeprefix("Lower")
