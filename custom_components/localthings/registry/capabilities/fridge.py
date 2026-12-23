@@ -29,7 +29,7 @@ from ..entities import (
     SwitchDesc,
     TimeDesc,
 )
-from .common import filter_reset_button, int_or_none, normalize_temp_unit
+from .common import filter_reset_button, int_or_none, merge_items_field, normalize_temp_unit
 
 # Display names for the beverage zone, flex zone, ice type, and
 # ice-making-status enums below live in translations/en.json, keyed by the
@@ -72,15 +72,37 @@ TEMP_CURRENT_GENERIC = Capability(
 )
 
 
-def _temperatures_item_write(item_id, p):
-    """One compartment's setpoint as a /temperatures/vs/0 items write."""
+def _temperatures_item_write(item_id, p, rep=None):
+    """One compartment's setpoint as a /temperatures/vs/0 write.
+
+    The 25K_REF_LCD_FHUB10.0 rejects a partial item with 4.00 and accepts the
+    matching item only when it carries all its fields (#1113). Send that item
+    from the cached rep, leaving out the other compartment so its possibly
+    stale desired value is not echoed; fall back to the partial item when the
+    rep has no match.
+    """
+    desired = str(round(float(p)))
+    items = (rep or {}).get("x.com.samsung.da.items")
+    if isinstance(items, list):
+        for item in items:
+            if isinstance(item, dict) and str(item.get("x.com.samsung.da.id")) == str(item_id):
+                merged = merge_items_field(
+                    [item],
+                    [
+                        {
+                            "x.com.samsung.da.id": item.get("x.com.samsung.da.id"),
+                            "x.com.samsung.da.desired": desired,
+                        }
+                    ],
+                )
+                return (["temperatures", "vs", "0"], {"x.com.samsung.da.items": merged})
     return (
         ["temperatures", "vs", "0"],
         {
             "x.com.samsung.da.items": [
                 {
                     "x.com.samsung.da.id": item_id,
-                    "x.com.samsung.da.desired": str(round(float(p))),
+                    "x.com.samsung.da.desired": desired,
                 }
             ]
         },
@@ -101,7 +123,10 @@ def _temp_setpoint_write(p, rep, href=None, resources=None):
             item_id = "0"
         else:
             return None
-        return _temperatures_item_write(item_id, p)
+        vendor_rep = resources.get("/temperatures/vs/0")
+        return _temperatures_item_write(
+            item_id, p, vendor_rep if isinstance(vendor_rep, dict) else None
+        )
     return ([s for s in href.strip("/").split("/") if s], {"temperature": round(float(p))})
 
 
@@ -1509,7 +1534,7 @@ def _temp_item_write(keyword):
         item_id = _temp_item(rep.get("x.com.samsung.da.items"), keyword).get("x.com.samsung.da.id")
         if item_id is None:
             return None
-        return _temperatures_item_write(item_id, p)
+        return _temperatures_item_write(item_id, p, rep)
 
     return _write
 
