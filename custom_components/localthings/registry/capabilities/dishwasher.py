@@ -14,7 +14,7 @@ from ..batch import is_stub_rep
 from ..capability import Capability
 from ..entities import BinarySensorDesc, ButtonDesc, SelectDesc, SensorDesc, SwitchDesc
 from . import common
-from .common import _active_alarm_codes, diagnosis_status
+from .common import active_alarm_codes, diagnosis_status
 from .laundry import (
     bool_option_exists,
     bool_option_switch,
@@ -48,7 +48,6 @@ DISHWASHER_SETTINGS = Capability(
         # sanitize; read and write whichever field the board reports.
         SwitchDesc(
             key="sanitize",
-            dynamic_presence=True,
             field="x.com.samsung.da.sanitize",
             icon="mdi:bacteria",
             exists_fn=lambda rep, resources: (
@@ -74,7 +73,6 @@ DISHWASHER_SETTINGS = Capability(
         # Rinse Plus: supportedAddRinse is ["0", "1"] on the DW8000F.
         SwitchDesc(
             key="add_rinse",
-            dynamic_presence=True,
             field="x.com.samsung.da.addRinse",
             translation_key="extra_rinse",
             icon="mdi:water-plus",
@@ -288,7 +286,7 @@ ALARMS = dataclasses.replace(
             device_class="problem",
             icon="mdi:alert-circle-outline",
             rep_fn=lambda rep: (
-                "RinseA_Empty" in _active_alarm_codes(rep.get("x.com.samsung.da.items")).split(", ")
+                "RinseA_Empty" in active_alarm_codes(rep.get("x.com.samsung.da.items"))
             ),
         ),
     ),

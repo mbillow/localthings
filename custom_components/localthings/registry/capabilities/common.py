@@ -132,8 +132,8 @@ def _ml_to_l(v):
     return round(n / 1000.0, 1) if n is not None else None
 
 
-def _active_alarm_codes(items):
-    """Join active alarm codes; skip retained rows Samsung leaves as
+def active_alarm_codes(items):
+    """List active alarm codes; skip retained rows Samsung leaves as
     Deleted, and any code ending in '_OFF'.
 
     Laundry boards keep a Deleted ErrorCode row in /alarms/vs/0 after the
@@ -149,8 +149,8 @@ def _active_alarm_codes(items):
     state 'none' instead; joined, they overflow HA's 255-character state.
     """
     if not items or not isinstance(items, list):
-        return "none"
-    codes = [
+        return []
+    return [
         i.get("x.com.samsung.da.code")
         for i in items
         if isinstance(i, dict)
@@ -158,6 +158,10 @@ def _active_alarm_codes(items):
         and str(i.get("x.com.samsung.da.state", "")).lower() not in ("deleted", "none")
         and not str(i.get("x.com.samsung.da.code", "")).lower().endswith("_off")
     ]
+
+
+def _active_alarm_codes(items):
+    codes = active_alarm_codes(items)
     return ", ".join(codes) if codes else "none"
 
 

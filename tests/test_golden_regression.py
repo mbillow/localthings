@@ -2205,6 +2205,24 @@ def test_registry_reproduces_golden_state_keys_for_dishwasher_dw80r9950():
     )
 
 
+def test_registry_reproduces_golden_state_keys_for_dishwasher_dw90f79f1u01():
+    """A DW90F79F1U01 (ADW-WW-RTL-24-AILITE, DW8000F-class) captured
+    from the owner's redacted diagnostics. It is the first dump to report
+    sanitizingwash and addRinse on /dishwasher/vs/0, so the sanitize and
+    add_rinse switches bind from real board data rather than hand-written
+    reps; rinse_aid_empty binds from /alarms/vs/0 with no alarm firing."""
+    from tests.conftest import _load_device
+
+    resources = _load_device("dishwasher_dw90f79f1u01")
+    golden = json.loads((GOLDEN / "dishwasher_dw90f79f1u01.json").read_text())
+    state_keys = _new_state_keys("dishwasher_dw90f79f1u01", resources)
+    assert set(state_keys) == set(golden["state_keys"]), (
+        f"state_keys mismatch:\n"
+        f"  extra:   {sorted(set(state_keys) - set(golden['state_keys']))}\n"
+        f"  missing: {sorted(set(golden['state_keys']) - set(state_keys))}"
+    )
+
+
 def test_registry_reproduces_golden_state_keys_for_washer_wf80h():
     """A KR-market WF80H (DA_WM_TP1_21_COMMON, Table_02) captured mid-cycle
     on a delayed start (issues #437/#438 came from the same reporter, a

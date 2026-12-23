@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Kevés az öblítő"
       },
+      "rinse_aid_empty": {
+        "name": "Öblítőszer kifogyott"
+      },
       "add_wash_available": {
         "name": "AddWash engedélyezett"
       },
