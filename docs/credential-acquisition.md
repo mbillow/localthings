@@ -85,7 +85,7 @@ none creates one.
   `Library/Security/oic_svr_db_client.dat` inside the app's data.
 - **One phone holds a record for every appliance it paired**, not only the one
   you're after. Select exactly one record and never publish the store.
-- **Some models never write it to the phone at all.** A Bespoke washer/dryer with a built-in SmartThings hub (`SAMSUNG_WASHER_DRYER_TIZEN_OPEN`, e.g. `WD90F53AVSUS`) answers locally only while that hub is enabled and then prompts for an Owner PSK, but no matching `credtype 1` record ever appears in `oic_svr_db_client.dat` — not after onboarding, and not after removing and re-adding the washer and re-enabling the hub. The store keeps only the `trust_ca`/`mfg_trust_ca` certificates and the unrelated PSKs of other appliances, and every import fails `bad_record_mac` (owner identity accepted, key rejected). For this hardware class the OwnerPSK appears to stay cloud-side and is not recoverable from the iPhone backup. (#1223)
+- **One owner's report.** On a Bespoke `WD90F53AVSUS` washer with the built-in hub, `oic_svr_db_client.dat` held no `credtype 1` record for the washer — in encrypted and unencrypted backups, and after removing and re-adding the washer and re-enabling the hub. Other owners of the same model have recovered a key from an unencrypted backup, so this is one store's result, not a property of the model. (#1223)
 
 ## Reported routes
 
