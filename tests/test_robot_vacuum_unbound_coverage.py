@@ -196,3 +196,30 @@ def test_the_powerbot_7000_schedule_slots_are_covered():
     gaps, bound = _gaps_and_bound(extra)
     assert not set(extra) & set(gaps)
     assert not any(b.href in extra for b in bound)
+
+
+def test_the_resources_only_a_per_href_read_returns_are_covered_and_not_polled():
+    # Issue #1117's gap list is a superset of what the bulk read of the same
+    # firmware shows (#1127); one href from each group.
+    extra = {
+        href: {"if": ["oic.if.a"]}
+        for href in (
+            "/WiFiConfResURI",
+            "/calmconnection/command",
+            "/capability/mediaPlayback/main/0",
+            "/capability/mediaPlayback/main/vs/0",
+            "/da/voice/languageAndVoiceStyle/vs/0",
+            "/map/previousmap/list/vs/0",
+            "/monitoring/patrol/vs/0",
+            "/refilldrain/vs/0",
+            "/sec/networkaudio/queueItemList",
+            "/sec/networkaudio/queueItemList/vs/0",
+            "/selfhealing/session",
+        )
+    }
+    gaps, bound = _gaps_and_bound(extra)
+    assert not set(extra) & set(gaps)
+    assert not any(b.href in extra for b in bound)
+    reg = resolve(_load_device("robot_vacuum_jetbot_combo"), device_types=_DEVICE_TYPES)
+    assert reg is not None
+    assert {cap.poll_tier for href in extra for cap in reg.capabilities[href]} == {"never"}
