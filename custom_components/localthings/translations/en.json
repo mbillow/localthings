@@ -637,7 +637,9 @@
           "a8": "Express",
           "8c": "Extra Silence",
           "88": "Self Clean",
-          "87": "Rinse Only"
+          "87": "Rinse Only",
+          "01": "Pre-wash",
+          "13": "Drinkware"
         }
       },
       "dishwasher_cycle_dw8700b": {
@@ -1408,7 +1410,11 @@
           "ad": "AI OptiWash+Dry",
           "59": "Perm Press",
           "a8": "Time Dry",
-          "aa": "Air Fluff"
+          "aa": "Air Fluff",
+          "92": "Jeans",
+          "91": "Energy Saving",
+          "4f": "Eco Tub Clean",
+          "4d": "Power Tub Clean"
         }
       },
       "washer_dry_level": {

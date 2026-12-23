@@ -741,3 +741,24 @@ async def test_discovered_hrefs_are_added_to_the_entry(hass: HomeAssistant) -> N
     coordinator._persist_mfl_hrefs(["/b/vs/0"])
 
     assert entry.data[CONF_MFL_HREFS] == ["/a/vs/0", "/b/vs/0"]
+
+
+def test_a_robot_vacuums_plumbing_is_read_only_when_listed_and_its_wifi_never() -> None:
+    from custom_components.localthings.registry.by_type.robot_vacuum import REGISTRY
+
+    wifi, reset = "/WiFiConfResURI", "/da/softreset/vs/0"
+    board = _Board({}, links=[{"href": wifi}, {"href": reset}])
+
+    listed = candidate_hrefs(
+        board, links=board.links, registry=REGISTRY, remembered=[wifi], logger=_LOG
+    )
+    assert listed[reset] == SOURCE_OIC_RES
+    assert "/relocal/pause/vs/0" not in listed
+    assert wifi not in listed
+
+    unlisted = candidate_hrefs(_Board({}), links=[], registry=REGISTRY, logger=_LOG)
+    assert not {wifi, reset} & set(unlisted)
+    assert "x.com.samsung.da.debug" not in registry_rts(REGISTRY)
+    # Nothing an entity needs is left to the board's own list.
+    for href in REGISTRY.advertised_only_hrefs:
+        assert not any(cap.entities for cap in REGISTRY.capabilities[href])

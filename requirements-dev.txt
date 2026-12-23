@@ -7,7 +7,7 @@ pytest-homeassistant[bluetooth]>=2026.12.3,<2027.1
 
 # Integration runtime deps, needed to import the component under test
 # (also declared in custom_components/localthings/manifest.json).
-smartthings-local>=0.1.26
+smartthings-local>=0.1.27
 cbor2>=5.4.6
 pyOpenSSL>=23.0
 cryptography>=41.0

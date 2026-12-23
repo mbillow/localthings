@@ -137,7 +137,12 @@ def test_redacts_ocf_wificonf_credentials_and_terse_mac_values():
     """wificonf's SSID and passphrase are redacted by key, devconf's embedded MACs by shape."""
     redacted = redact_resources(
         {
-            "/WiFiConfResURI": {"tnn": "somebodys-house", "cd": "hunter2", "swf": 2},
+            "/WiFiConfResURI": {
+                "tnn": "somebodys-house",
+                "cd": "hunter2",
+                "swf": 2,
+                "x.com.samsung.candidateaps": [{"channel": 36, "passphrase": "hunter3"}],
+            },
             "/DevConfResURI": {
                 "x.com.samsung.rsd": "{\n"
                 '\t"bm" : "AA:BB:CC:DD:EE:FF",\n'
@@ -147,10 +152,44 @@ def test_redacts_ocf_wificonf_credentials_and_terse_mac_values():
             },
         }
     )
-    assert redacted["/WiFiConfResURI"] == {"tnn": REDACTED, "cd": REDACTED, "swf": 2}
+    assert redacted["/WiFiConfResURI"] == {
+        "tnn": REDACTED,
+        "cd": REDACTED,
+        "swf": 2,
+        "x.com.samsung.candidateaps": [{"channel": 36, "passphrase": REDACTED}],
+    }
     rsd = redacted["/DevConfResURI"]["x.com.samsung.rsd"]
     assert "AA:BB:CC:DD:EE:FF" not in rsd
     assert "VOICE" in rsd  # the substitution redacts the address, not the string
+
+
+def test_redacts_credentials_inside_embedded_json():
+    def redact(value):
+        return redact_resources({"/x": {"info": value}})["/x"]["info"]
+
+    raw = json.dumps(
+        {
+            "ap": {"wifiPassword": 'a"b,c', "channel": "36"},
+            "passcode": 12345678,
+            "nested": json.dumps({"privateKey": "hunter2"}),
+        }
+    )
+    expected = {
+        "ap": {"wifiPassword": REDACTED, "channel": "36"},
+        "passcode": REDACTED,
+        "nested": f'{{"privateKey":"{REDACTED}"}}',
+    }
+    assert json.loads(redact(raw)) == expected
+    assert json.loads(redact(raw.encode())) == expected
+    # Truncated, so it doesn't parse.
+    for text in ('{"channel": "36", "passphrase": "hunt', '{"channel": "36", "pwd": 1234, "x'):
+        assert "hunt" not in redact(text) and "1234" not in redact(text)
+        assert '"channel": "36"' in redact(text)
+
+
+def test_embedded_text_with_nothing_sensitive_is_left_as_it_was():
+    for value in ('{ "a" :1}', b'{ "a" :1}', b"\xff\x00"):
+        assert redact_resources({"info": value}) == {"info": value}
 
 
 def test_redacts_upnp_device_name():
@@ -320,11 +359,11 @@ def test_the_alexa_user_profile_and_embedded_emails_are_redacted():
     redacted = redact_resources(
         {
             "/sec/alexa/userprofile": {"x.com.samsung.alexa.userprofile": profile},
-            "/sec/other": {"x.com.samsung.blob": '{"owner":"someone@example.org","n":1}'},
+            "/sec/other": {"x.com.samsung.blob": '{"owner":"someone@example.org","count":1}'},
         }
     )
     assert redacted["/sec/alexa/userprofile"] == {"x.com.samsung.alexa.userprofile": REDACTED}
-    assert redacted["/sec/other"]["x.com.samsung.blob"] == f'{{"owner":"{REDACTED}","n":1}}'
+    assert redacted["/sec/other"]["x.com.samsung.blob"] == f'{{"owner":"{REDACTED}","count":1}}'
 
 
 def test_a_version_tag_shaped_like_an_address_is_kept():

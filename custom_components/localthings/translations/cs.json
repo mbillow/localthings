@@ -637,7 +637,9 @@
           "85": "Jemné",
           "0c": "Express",
           "0d": "Samočištění",
-          "87": "Pouze máchání"
+          "87": "Pouze máchání",
+          "01": "Předmytí",
+          "13": "Nádobí na pití"
         }
       },
       "dishwasher_cycle_dw8700b": {
@@ -1397,7 +1399,11 @@
           "ad": "AI OptiWash+sušení",
           "59": "Nežehlivé prádlo",
           "a8": "Časové sušení",
-          "aa": "Provětrání"
+          "aa": "Provětrání",
+          "92": "Džíny",
+          "91": "Úspora energie",
+          "4f": "Eco čištění bubnu",
+          "4d": "Intenzivní čištění bubnu"
         }
       },
       "washer_dry_level": {

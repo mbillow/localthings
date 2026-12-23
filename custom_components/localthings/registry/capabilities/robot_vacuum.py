@@ -775,3 +775,62 @@ COVERAGE: list[Capability] = [
         "/smartthings/token/vs/0",
     )
 ]  # fmt: skip
+
+# Resources only a per-href read returns (#1117, #1127): the bulk /device/0
+# read of the same firmware leaves them out. Read once, at discovery.
+PER_HREF_COVERAGE: list[Capability] = [
+    Capability(href=href)
+    for href in (
+        "/WiFiConfResURI",
+        "/debug/vs/0",
+        # Never read live (registry/flat.py skips the raw ZIP).
+        "/devicelog/file",
+        "/notification",
+        "/rm/eventupdate/vs/0",
+        "/rm/wifi/vs/0",
+        # Command hooks and encrypted or one-off service state.
+        "/checkBixbytermsServer/vs/0",
+        "/da/softreset/vs/0",
+        "/hass/command/vs/0",
+        "/hass/file/list/vs/0",
+        "/hass/state/vs/0",
+        "/oobe/vs/0",
+        "/relocal/pause/vs/0",
+        "/sabbath/vs/0",
+        # Map editing and home monitoring, as in COVERAGE.
+        "/addautonogozone/vs/0",
+        "/map/ignoreobstacles/vs/0",
+        "/map/meta/vs/0",
+        "/map/objectmove/vs/0",
+        "/map/obstacleclean/vs/0",
+        "/map/obstaclecleaninfo/vs/0",
+        "/map/previousmap/list/vs/0",
+        "/monitoring/patrol/vs/0",
+        "/monitoring/tilt/vs/0",
+        "/person/find/vs/0",
+        # The built-in speaker: voice, phone calls and network audio.
+        "/bixby/voiceid/registinformation/vs/0",
+        "/da/voice/languageAndVoiceStyle/vs/0",
+        "/da/voice/privacy/vs/0",
+        "/mde/status/vs/0",
+        "/voice/soundfeedback/vs/0",
+        "/voice/wakeupword/vs/0",
+        *(
+            f"/capability/{name}/main/{tail}"
+            for name in (
+                "audioTrackData", "mediaPlayback", "mediaPlaybackRepeat",
+                "mediaPlaybackShuffle", "mediaTrackControl",
+            )
+            for tail in ("0", "vs/0")
+        ),
+        *(
+            f"/sec/networkaudio/{name}{tail}"
+            for name in ("mode", "queueItemCount", "queueItemList", "queueItemSelect")
+            for tail in ("", "/vs/0")
+        ),
+        # Seen in one idle dump each, so their other values are unknown.
+        "/object/detection/vs/0",
+        "/powersaving/vs/0",
+        "/refilldrain/vs/0",
+    )
+]  # fmt: skip
