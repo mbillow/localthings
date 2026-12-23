@@ -1558,27 +1558,30 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # shortest step instead of backing off as for one that is switched off.
         self._rediscovery_backoff_s = 0.0
         self._next_rediscovery_ts = time.monotonic() + self._REDISCOVERY_BACKOFF_MIN_S
-        port = probing.answering_secure_port(self._entry.data[CONF_HOST], (stored, advertised))
-        if port is None:
-            raise dead
-        self._log.info("advertised port %d is dead; trying %d, which answers", advertised, port)
-        try:
-            self._open_session_retrying_collision(port)
-        except Exception as e:
-            # Unadvertised, so it may not be this device's: not its failure.
-            self._log.debug("port %d did not open a session: %s", port, e)
-            raise dead from e
-        return port
+        for port in probing.answering_secure_ports(
+            self._entry.data[CONF_HOST], (stored, advertised)
+        ):
+            if self._closed:
+                break
+            self._log.info("advertised port %d is dead; trying %d, which answers", advertised, port)
+            try:
+                self._open_session_retrying_collision(port, prove_device=True)
+            except Exception as e:
+                # Unadvertised, so it may not be this device's: not its failure.
+                self._log.debug("port %d did not open a session: %s", port, e)
+            else:
+                return port
+        raise dead
 
-    def _open_session_retrying_collision(self, port: int) -> None:
+    def _open_session_retrying_collision(self, port: int, *, prove_device: bool = False) -> None:
         """A handshake the appliance started at the same moment clears its
         peer, so one immediate retry normally succeeds (issue #567, the same
         rule as config_flow._worth_retrying)."""
         try:
-            self._open_session(port)
+            self._open_session(port, prove_device=prove_device)
         except PeerInitiatedHandshakeError as e:
             self._log.debug("handshake collided with the appliance's own; retrying: %s", e)
-            self._open_session(port)
+            self._open_session(port, prove_device=prove_device)
 
     def cancel_connect(self) -> None:
         """End the handshake in flight: one started before the device came up
@@ -1715,7 +1718,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self.hass.config_entries.async_entries(DOMAIN), self._entry
         )
 
-    def _open_session(self, port: int) -> None:
+    def _open_session(self, port: int, *, prove_device: bool = False) -> None:
         host = self._entry.data[CONF_HOST]
         # Only an entry setup showed to need it skips the fixed source port
         # (config_flow._probe_psk); the fixed port stays the default (#504).
@@ -1750,7 +1753,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # the wrong appliance must never become the one polls and commands
         # run against, and `_close_session` reads `self._session`.
         try:
-            self._check_device_binding(identity)
+            self._check_device_binding(identity, prove_device=prove_device)
         except Exception:
             with contextlib.suppress(Exception):
                 sess.close()
@@ -1768,7 +1771,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._last_oic_res = links
         self._log.debug("connected to %s:%d", host, port)
 
-    def _check_device_binding(self, identity: DeviceIdentity | None) -> None:
+    def _check_device_binding(
+        self, identity: DeviceIdentity | None, *, prove_device: bool = False
+    ) -> None:
         """Refuse a session that authenticated against a different appliance.
 
         Only the profiles that need it (issue #435): ECDHE-PSK has no server
@@ -1788,15 +1793,24 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         usable `di` has told us nothing either way -- neither is evidence of
         the wrong device, and `_persist_identity` records the `di` once a
         poll corroborates it.
+
+        With `prove_device`, for a port the device never advertised (#1218),
+        every profile is checked and only a match proceeds.
         """
-        if not requires_authenticated_device_id(self._entry.data):
+        if not prove_device and not requires_authenticated_device_id(self._entry.data):
             return
         binding = check_device_binding(
             self._entry.data.get(CONF_OCF_DEVICE_ID),
             proven_ocf_device_id(identity),
         )
-        if binding is not DeviceBinding.MISMATCHED:
+        if binding is DeviceBinding.MATCHED or (
+            binding is DeviceBinding.UNPROVEN and not prove_device
+        ):
             return
+        if binding is DeviceBinding.UNPROVEN:
+            raise DeviceIdentityMismatch(
+                f"{self._entry.data[CONF_HOST]} did not prove it is this entry's OCF device"
+            )
         # The credential is fine -- it completed a handshake. What is wrong
         # is which appliance answered, so this must not read as a rejected
         # credential and must not start a reauthentication the user cannot
@@ -4653,6 +4667,13 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         def _rearm() -> None:
             nonlocal armed_settle
+            # The window may have run out during the reconnect and let the old
+            # value back in. Not over a newer write's value.
+            if cache_before_send and self._observe.settle_deadline(write_href) in (
+                None,
+                armed_settle,
+            ):
+                self._observe.apply(write_href, _optimistic(body), source="optimistic")
             # The retry's own reconnect pause + second PUT can eat well
             # into the settle window armed above, leaving too little of it
             # for the confirming poll below and reviving the
@@ -4741,7 +4762,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             raise
         if cache_after_ack and cache_write:
             self._observe.apply(write_href, _optimistic(body), source="optimistic")
-            _arm_settle()
+            armed_settle = _arm_settle()
+        self._observe.write_acknowledged(write_href, armed_settle)
         follow_up_fn = getattr(desc, "follow_up_fn", None)
         if follow_up_fn is not None and not self._is_legacy_http():
             await self._async_follow_up_write(

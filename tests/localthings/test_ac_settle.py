@@ -105,3 +105,61 @@ async def test_an_expired_windows_values_are_forgotten(coordinator, climate, mon
     await coordinator.async_send_command(climate, ("temperature_indoor", 21))
 
     assert coordinator._observe.apply(INDOOR, _indoor("24"), source="observe")
+
+
+@SURFACES
+@pytest.mark.parametrize("source", ["observe", "poll"])
+async def test_a_value_from_before_the_acknowledgement_is_an_echo(
+    coordinator, climate, kind, href, rep, source
+) -> None:
+    """The remote set 23 before Home Assistant's 22, but no poll had read it."""
+
+    def _write(*args, **kwargs):
+        assert not coordinator._observe.apply(href, rep("23"), source=source)
+        return 0x44, None
+
+    coordinator._session = Mock(write=_write)
+    before = time.monotonic()
+    await coordinator.async_send_command(climate, (kind, 22))
+
+    assert not coordinator._observe.apply(href, rep("23"), source=source)
+    # A sweep that began before the write and is applied after it.
+    assert not coordinator._observe.apply(href, rep("23.5"), source="sweep", read_since=before)
+    assert coordinator._observe.apply(href, rep("20"), source=source)
+
+
+async def test_a_retried_write_shows_its_value_again(coordinator, climate, monkeypatch) -> None:
+    """The window ran out during the reconnect and a poll put 24 back."""
+    attempts = []
+
+    def _write(*args, **kwargs):
+        attempts.append(args)
+        if len(attempts) == 1:
+            with coordinator._observe._settle_lock:
+                coordinator._observe._settle_until[INDOOR] = 0.0
+            assert coordinator._observe.apply(INDOOR, _indoor("24"), source="poll")
+            raise RuntimeError("session is closed")
+        return 0x44, None
+
+    coordinator._session = Mock(write=_write)
+    monkeypatch.setattr(coordinator, "_close_session", lambda: None)
+    monkeypatch.setattr(coordinator, "_RECONNECT_PAUSE_S", 0)
+    await coordinator.async_send_command(climate, ("temperature_indoor", 22))
+
+    assert len(attempts) == 2
+    assert coordinator.resource(INDOOR)[DESIRED] == "22"
+
+
+async def test_an_acknowledgement_does_not_cover_a_newer_write(coordinator) -> None:
+    observe = coordinator._observe
+    first = observe.mark_write_pending(
+        INDOOR, settle_s=30, prior=_indoor("24"), written={DESIRED: "22"}
+    )
+    second = observe.mark_write_pending(
+        INDOOR, settle_s=31, prior=_indoor("22"), written={DESIRED: "21"}
+    )
+
+    observe.write_acknowledged(INDOOR, first)
+    assert not observe.apply(INDOOR, _indoor("20"), source="observe")
+    observe.write_acknowledged(INDOOR, second)
+    assert observe.apply(INDOOR, _indoor("19"), source="observe")

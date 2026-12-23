@@ -577,8 +577,8 @@ def moved_secure_port(
     return None
 
 
-def answering_secure_port(host: str, skip: tuple[int, ...]) -> int | None:
-    """A DTLS port on `host` that answers a ClientHello, outside `skip`.
+def answering_secure_ports(host: str, skip: tuple[int, ...]) -> list[int]:
+    """The DTLS ports on `host` that answer a ClientHello, outside `skip`.
 
     For a device whose advertised port is dead (#1218). A board may answer
     from its live port whichever one was dialled, so this can find one that
@@ -587,8 +587,8 @@ def answering_secure_port(host: str, skip: tuple[int, ...]) -> int | None:
         live = _clienthello_scan(host, _probe_ports(()))
     except Exception as exc:
         _LOGGER.debug("ClientHello probe on %s failed: %s", host, exc)
-        return None
-    return next((p for p in live if p not in skip and p != MULTICAST_SECURE_PORT), None)
+        return []
+    return [p for p in live if p not in skip and p != MULTICAST_SECURE_PORT]
 
 
 def _read_plaintext_identity(host: str, port: int) -> PlaintextIdentity | None:

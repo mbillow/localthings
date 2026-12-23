@@ -172,6 +172,9 @@ class ObserveManager:
         # Per settling href, the values each written field may still echo, for
         # writes armed with `prior` and `written`. Guarded by _settle_lock.
         self._settle_echoes: dict[str, dict[tuple[str, ...], set]] = {}
+        # When the write that armed each window was acknowledged; absent until
+        # then. Guarded by _settle_lock.
+        self._settle_acked: dict[str, float] = {}
         self._settle_lock = threading.Lock()
         self._cache_lock = threading.Lock()
         # Per href, when a push last carried each field, so a read that
@@ -272,9 +275,12 @@ class ObserveManager:
         With `written` (the body sent) and `prior` (the rep it replaced), an
         update where a written field holds neither value ends the window: no
         echo of this write reads that way, so it was changed at the appliance
-        (#1230). A write armed without them keeps the whole window."""
+        (#1230). That counts only from write_acknowledged on: before it, the
+        value may be an older one the cache never saw. A write armed without
+        them keeps the whole window."""
         now = time.monotonic()
         with self._settle_lock:
+            self._settle_acked.pop(href, None)
             open_until = self._settle_until.get(href)
             settling = open_until is not None and now < open_until
             known = self._settle_echoes.pop(href, None)
@@ -290,14 +296,28 @@ class ObserveManager:
             self._settle_until[href] = deadline
             return deadline
 
-    def _changed_at_appliance(self, href: str, rep: dict) -> bool:
+    def write_acknowledged(self, href: str, armed: float) -> None:
+        """The write that armed the window ending at `armed` has landed. A
+        newer write's window still waits for its own."""
+        with self._settle_lock:
+            if self._settle_until.get(href) == armed:
+                self._settle_acked[href] = time.monotonic()
+
+    def _changed_at_appliance(self, href: str, rep: dict, read_since: float | None) -> bool:
         """Whether `rep` holds a value no echo of the settling writes could;
-        ends the window if so."""
+        ends the window if so. A value from before the acknowledgement is one
+        the write replaced, so it is remembered as an echo instead."""
         with self._settle_lock:
             echoes = self._settle_echoes.get(href)
             if not echoes:
                 return False
             fields = _scalar_fields(rep)
+            acked = self._settle_acked.get(href)
+            if acked is None or (read_since is not None and read_since < acked):
+                for f, seen in echoes.items():
+                    if f in fields:
+                        seen.add(fields[f])
+                return False
             if not any(f in fields and fields[f] not in seen for f, seen in echoes.items()):
                 return False
             self._settle_until.pop(href, None)
@@ -391,7 +411,7 @@ class ObserveManager:
         if (
             source != "optimistic"
             and self._is_settling(href)
-            and not self._changed_at_appliance(href, rep)
+            and not self._changed_at_appliance(href, rep, read_since)
         ):
             self.log.debug("dropping %s update for %s (settling)", source, href)
             return False

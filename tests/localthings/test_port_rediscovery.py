@@ -19,6 +19,7 @@ from smartthings_local.errors import PeerInitiatedHandshakeError, SessionError
 from custom_components.localthings import coordinator as coordinator_module
 from custom_components.localthings import probing
 from custom_components.localthings.const import (
+    AUTH_CERTIFICATE,
     AUTH_PSK,
     CONF_AUTH_CARRIER,
     CONF_DEVICE_TOKEN,
@@ -180,12 +181,12 @@ def dead_advertisement(appliance, monkeypatch):
         appliance.lookups += 1
         return DEAD_PORT
 
-    def _scan(host: str, skip: tuple[int, ...]) -> int | None:
+    def _scan(host: str, skip: tuple[int, ...]) -> list[int]:
         scans.append(skip)
-        return next(iter(scan), None)
+        return scan
 
     monkeypatch.setattr(probing, "moved_secure_port", _lookup)
-    monkeypatch.setattr(probing, "answering_secure_port", _scan)
+    monkeypatch.setattr(probing, "answering_secure_ports", _scan)
     return scan, scans
 
 
@@ -229,6 +230,35 @@ async def test_a_flat_board_is_not_scanned_twice(
     assert dead_advertisement[1] == []
 
 
+async def test_every_port_that_answers_the_scan_is_tried(
+    hass: HomeAssistant, appliance, dead_advertisement
+) -> None:
+    other = 49154
+    dead_advertisement[0].extend([other, NEW_PORT])
+    coordinator = _coordinator(hass)
+
+    await hass.async_add_executor_job(coordinator._connect_session)
+
+    assert appliance.dialled == [OLD_PORT, DEAD_PORT, other, NEW_PORT]
+    assert coordinator._moved_port == NEW_PORT
+
+
+@pytest.mark.parametrize("reported", ["0d9c8b7a-6f5e-4d3c-8b2a-19f8e7d6c5b4", None])
+async def test_a_scanned_port_must_prove_the_device_on_a_certificate_entry(
+    hass: HomeAssistant, appliance, dead_advertisement, reported
+) -> None:
+    """An advertised port isn't checked there; one found by scanning is."""
+    dead_advertisement[0].append(NEW_PORT)
+    appliance.device_id = reported
+    coordinator = _coordinator(hass, **{CONF_AUTH_CARRIER: AUTH_CERTIFICATE})
+
+    with pytest.raises(TimeoutError):
+        coordinator._connect_session()
+    assert appliance.dialled[-1] == NEW_PORT
+    assert coordinator._session is None
+    assert coordinator._moved_port is None
+
+
 async def test_a_scanned_port_of_another_device_is_not_this_ones_failure(
     hass: HomeAssistant, appliance, dead_advertisement
 ) -> None:
@@ -245,8 +275,8 @@ async def test_a_scanned_port_of_another_device_is_not_this_ones_failure(
 def test_the_answering_port_skips_dead_ports_and_5684(monkeypatch) -> None:
     live = [MULTICAST_SECURE_PORT, OLD_PORT, NEW_PORT]
     monkeypatch.setattr(probing, "_clienthello_scan", lambda host, ports: live)
-    assert probing.answering_secure_port(HOST, (OLD_PORT, DEAD_PORT)) == NEW_PORT
-    assert probing.answering_secure_port(HOST, (OLD_PORT, NEW_PORT)) is None
+    assert probing.answering_secure_ports(HOST, (OLD_PORT, DEAD_PORT)) == [NEW_PORT]
+    assert probing.answering_secure_ports(HOST, (OLD_PORT, NEW_PORT)) == []
 
 
 async def test_the_backoff_is_capped(hass: HomeAssistant, appliance, monkeypatch) -> None:
