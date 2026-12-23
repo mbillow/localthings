@@ -269,7 +269,7 @@ _WITHOUT_SC_FIELD = "x.com.samsung.da.isModelSettingWithoutSC"
 
 # Boards whose setinfo leaving the power flag out means no. Only one is
 # confirmed: a TP2X_WM_COM_19K dryer reporting no flag answered a /power/0
-# write with 4.00. Add a board here when it is seen doing the same.
+# write with 4.00.
 _BOARDS_WITHOUT_POWER_FLAG_READ_ONLY = ("TP2X_WM_COM_19K",)
 
 

@@ -238,6 +238,15 @@ differ: `vacuum_station` earned one because it shares no hrefs with anything
 modelled; `microwave` split from `oven` over a distinct mode vocabulary,
 setpoint bounds, and a `powerLevel` field.
 
+### Model strings stop at routing
+
+The tables above choose a registry. Past that point, never check `modelNum`,
+a board token or `description` in a capability, `exists_fn`, `match_fn` or
+`write_fn`, and never ask for such a check in a review. Key on what the
+device reports, or fix the shared path for every device. The existing checks
+in `capabilities/` aren't precedent. See "Don't gate behavior on a model
+number" in `CONTRIBUTING.md`.
+
 ## 4. OCF-standard vs vendor hrefs (`/x/0` vs `/x/vs/0`)
 
 Samsung appliances run RT-OCF and often expose the **same state twice**:

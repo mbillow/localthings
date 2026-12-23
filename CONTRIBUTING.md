@@ -84,6 +84,16 @@ docker-compose.yml, ha_config/
 
 You don't need to change the config flow. The registry drives type detection and entity wiring. [`.claude/skills/adding-device-support/SKILL.md`](.claude/skills/adding-device-support/SKILL.md) is the full version of this workflow, covering the entity categories, coverage rules and fixtures.
 
+## Don't gate behavior on a model number
+
+Never decide what an entity does, or what a write sends, by checking a model number, board name or `description`. This applies to new code and to what a reviewer asks for. Such a check fixes only the appliance someone reported, leaves every sibling with the same firmware broken until its owner files the same issue, and grows into a list nobody can verify.
+
+- **Decide from what the appliance reports:** the resources it has, its fields and flags, its supported values, its declared interfaces, or how it answers a write.
+- **If one payload works for every shape, send it everywhere.** A quirk confirmed on one model is a reason to fix the shared code path, not to fence that model off. "Nobody has reported this on other boards" isn't a reason to add a model check. Ask owners of other models to test the shared fix instead.
+- **If nothing the appliance reports tells the cases apart, say so in the issue or pull request** and leave the decision to the maintainer. Don't fall back to a model check.
+
+Picking an appliance's registry is the one place model strings belong, through the tables in `registry/by_type/__init__.py` described above. Some capabilities still have model checks from before this rule. They aren't precedent: don't copy, extend or cite them.
+
 ## Code comments
 
 This codebase works out undocumented device APIs, so a comment that records why a decision was made is worth more here than in most codebases. Examples are a calibration, a rejected write, or the issue a quirk was confirmed against. Keep the conclusion and cut the investigation. A file with a paragraph under every line is as hard to read as one with no comments.
