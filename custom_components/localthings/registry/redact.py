@@ -29,11 +29,20 @@ _SENSITIVE_SUBSTRINGS = (
     "uuid",
     "duid",
     "tglogid",
-    "password",
-    # wificonf's x.com.samsung.candidateaps lists Wi-Fi networks with their
-    # passphrase in the clear (a Jet Bot, #1117).
-    "passphrase",
     "secret",
+    # wificonf's x.com.samsung.candidateaps lists Wi-Fi networks with their
+    # passphrase in the clear (a Jet Bot, #1117). The rest are other names
+    # for the same thing, not seen in a dump yet.
+    "password",
+    "passphrase",
+    "passwd",
+    "passcode",
+    "passkey",
+    "pwd",
+    "psk",
+    "privatekey",
+    "private_key",
+    "credential",
     # DevConf's x.com.samsung.ssolist: embedded JSON holding the owner's
     # Samsung account e-mail. Its inner keys aren't walked, so drop it whole.
     "ssolist",
@@ -128,6 +137,11 @@ _MAC_VALUE_RE = re.compile(r"\b(?:[0-9a-fA-F]{2}:){3,5}[0-9a-fA-F]{2}\b")
 # version tag like fw@1.0.3 readable.
 _EMAIL_VALUE_RE = re.compile(r"[\w.+-]+@(?:[\w-]+\.)+[A-Za-z]{2,}\b")
 
+# The same for a Wi-Fi password inside embedded JSON, by its key.
+_EMBEDDED_PASSWORD_RE = re.compile(
+    r'("[^"]*(?:password|passphrase|passwd|pwd|psk)[^"]*"\s*:\s*")(?:[^"\\]|\\.)*', re.IGNORECASE
+)
+
 
 def redact_resources(resources):
     """Recursively redact sensitive values, matched by key name or by shape.
@@ -151,5 +165,6 @@ def redact_resources(resources):
     if isinstance(resources, list):
         return [redact_resources(item) for item in resources]
     if isinstance(resources, str):
+        resources = _EMBEDDED_PASSWORD_RE.sub(rf"\g<1>{REDACTED}", resources)
         return _EMAIL_VALUE_RE.sub(REDACTED, _MAC_VALUE_RE.sub(REDACTED, resources))
     return resources

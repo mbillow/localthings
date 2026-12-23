@@ -163,6 +163,12 @@ def test_redacts_ocf_wificonf_credentials_and_terse_mac_values():
     assert "VOICE" in rsd  # the substitution redacts the address, not the string
 
 
+def test_redacts_a_password_inside_embedded_json():
+    raw = '{"ap": {"wifiPassword" : "a\\"b,c", "channel": "36"}}'
+    redacted = redact_resources({"/x": {"info": raw}})["/x"]["info"]
+    assert json.loads(redacted) == {"ap": {"wifiPassword": REDACTED, "channel": "36"}}
+
+
 def test_redacts_upnp_device_name():
     """UPnP's udn is a per-unit UUID (TV /sec/tv/deviceinfo)."""
     redacted = redact_resources(
