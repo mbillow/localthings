@@ -7,6 +7,8 @@ clean station and has no vacuum body to drive.
 from ..capabilities import air_purifier, av, common, ignored, robot_vacuum
 from ._base import DeviceRegistry, _build, unpolled
 
+_PER_HREF_COVERAGE = unpolled(av.TIZEN_PLUMBING, robot_vacuum.PER_HREF_COVERAGE)
+
 REGISTRY = DeviceRegistry(
     name="robot_vacuum",
     capabilities=_build(
@@ -34,7 +36,10 @@ REGISTRY = DeviceRegistry(
             robot_vacuum.VOICE_FEEDBACK,
             robot_vacuum.SPEAKER_LEVEL,
             *robot_vacuum.COVERAGE,
-            *unpolled(av.TIZEN_PLUMBING, robot_vacuum.PER_HREF_COVERAGE),
+            *_PER_HREF_COVERAGE,
         ]
     ),
+    # Holds the Wi-Fi password in the clear (#1117), and nothing here needs it.
+    unread_hrefs=frozenset({"/WiFiConfResURI"}),
+    advertised_only_hrefs=frozenset(cap.href for cap in _PER_HREF_COVERAGE if cap.href),
 )

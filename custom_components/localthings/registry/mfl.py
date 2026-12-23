@@ -134,7 +134,7 @@ def registry_rts(registry: DeviceRegistry | None) -> list[str]:
         caps = [cap for caps in registry.capabilities.values() for cap in caps]
         caps += registry.pattern_capabilities
         rts.update(cap.rt_filter for cap in caps if cap.rt_filter)
-        for href in registry.capabilities:
+        for href in registry.capabilities.keys() - registry.advertised_only_hrefs:
             if match := _VENDOR_HREF.fullmatch(href):
                 rts.add(f"x.com.samsung.da.{match.group(1)}")
     return sorted(rts)
@@ -158,9 +158,11 @@ def candidate_hrefs(
     hrefs and the ones an earlier read found follow, because neither of the
     first two lists everything.
     """
+    unread = registry.unread_hrefs if registry is not None else frozenset()
     sources: dict[str, str] = {}
     for href in flat_hrefs(links or []):
-        sources.setdefault(href, SOURCE_OIC_RES)
+        if href not in unread:
+            sources.setdefault(href, SOURCE_OIC_RES)
     if not links:
         deadline = time.monotonic() + _RT_QUERY_BUDGET_S
         asked = False
@@ -194,14 +196,14 @@ def candidate_hrefs(
                 continue
             for link in _iter_oic_res_hrefs(body):
                 href = link.get("href")
-                if isinstance(href, str) and readable(href):
+                if isinstance(href, str) and readable(href) and href not in unread:
                     sources.setdefault(href, SOURCE_RT_QUERY)
     if registry is not None:
-        for href in sorted(registry.capabilities):
-            if readable(href) and href not in registry.unread_hrefs:
+        for href in sorted(registry.capabilities.keys() - registry.advertised_only_hrefs):
+            if readable(href) and href not in unread:
                 sources.setdefault(href, SOURCE_REGISTRY)
     for href in sorted(remembered):
-        if readable(href):
+        if readable(href) and href not in unread:
             sources.setdefault(href, SOURCE_REMEMBERED)
     return sources
 
