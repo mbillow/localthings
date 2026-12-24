@@ -14,7 +14,12 @@ its own entities:
   standby, when the power switch is written instead (see below). Wi-Fi wake
   needs the TV's "Power On with Mobile" setting. The packet goes to the
   entry's MAC and to the Ethernet and Wi-Fi MACs the TV reports, because a
-  wired set can be stored under its Wi-Fi MAC. A projector turns on the same
+  wired set can be stored under its Wi-Fi MAC. It also goes to the MAC behind
+  the TV's IP address, which Home Assistant reads from its ARP table when it
+  connects on the same subnet: a TV with two Wi-Fi radios can report only the
+  one that doesn't wake it ([#1248](https://github.com/mbillow/localthings/issues/1248)).
+  If the TV still doesn't wake, set the MAC yourself under **Configure >
+  Wake-on-LAN address**; the packet then goes to that one only. A projector turns on the same
   way; The Premiere woke from its wired MAC with Power On with Mobile on.
 - **Remote** (`remote.send_command` with `KEY_*` names or aliases; while the TV
   is off (in standby, unreachable, or two polls failed) a key fails at once with

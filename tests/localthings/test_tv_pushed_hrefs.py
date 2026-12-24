@@ -248,8 +248,10 @@ async def test_a_tv_coming_back_never_reads_unavailable(hass: HomeAssistant, mon
         coordinator.last_update_success = False  # as a load with the TV off starts
         coordinator._session = pushing
         await coordinator.async_refresh()
-        await hass.async_block_till_done()
+        # Before anything else runs: a TV that came back is polled again at
+        # once, and that cycle may subscribe.
         on_recovery = list(pushing.subscribed)
+        await hass.async_block_till_done()
         await coordinator.async_refresh()
         await hass.async_block_till_done()
 

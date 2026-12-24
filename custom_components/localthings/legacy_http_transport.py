@@ -174,11 +174,12 @@ _CLOCK_PATH = f"{_device_path(0)}/{CLOCK_ENDPOINT}"
 _ENERGY_HREF = "/energy/consumption/vs/0"
 _ENERGY_FIELD = "x.com.samsung.da.cumulativePower"
 _USAGE_INTERVAL_S = 600.0
-# Record types whose usage log scale is measured: the DW60M9970SS (#1085),
-# whose own EnergyKW_ equals a year of the counter over ten. The washer and
-# dryer name a usage log too, but nobody has checked what their counter
-# counts, and a wrong scale in a total_increasing sensor is never corrected.
-_USAGE_LOG_TYPES = frozenset({"Dishwasher"})
+# Record types whose usage log is read as tenths of a kWh. A wash adds a
+# plausible 1.2 kWh on a DW60M9970SS dishwasher (#1085); a DA_WM washer's log
+# matches its own cumulativePower at that scale (#301), so the 8888 washer's is
+# read the same way (#1249). Other types stay out until an owner checks: some
+# air conditioners log plain Wh or hours, and a wrong total is never corrected.
+_USAGE_LOG_TYPES = frozenset({"Dishwasher", "Washer"})
 
 
 class LegacyHttpTransport:
@@ -793,6 +794,8 @@ class LegacyHttpTransport:
                     for wrapper in unmapped_wrappers(
                         state.last_bodies, table_for(state.device_type)
                     )
+                    # No table row, but the usage log it names was read.
+                    if not (wrapper == "EnergyConsumption" and state.usage is not None)
                 }
             ),
             "bodies": _resource_bodies(main),

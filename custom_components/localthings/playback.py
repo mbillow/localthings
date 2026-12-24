@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import AsyncIterator, Awaitable, Callable
+from collections.abc import AsyncGenerator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from functools import partial
 from typing import TYPE_CHECKING
@@ -26,7 +26,7 @@ class PlaybackController:
         self.camera_cast: CameraCast | None = None
 
     @asynccontextmanager
-    async def async_change(self) -> AsyncIterator[None]:
+    async def async_change(self) -> AsyncGenerator[None]:
         """Release the old camera only after replacement playback succeeds."""
         async with self.lock:
             generation = self._generation

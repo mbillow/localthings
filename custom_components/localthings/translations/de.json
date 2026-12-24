@@ -3247,7 +3247,8 @@
           "debug_write": "Debug: In eine Ressource schreiben",
           "forget_learned_modes": "Gemerkte Modi vergessen",
           "camera_casting": "Kamera-Übertragung",
-          "push_input_changes": "Sofortige Eingangswechsel"
+          "push_input_changes": "Sofortige Eingangswechsel",
+          "wake_mac": "Wake-on-LAN-Adresse"
         }
       },
       "settings": {
@@ -3340,13 +3341,21 @@
         "data": {
           "push_input_changes": "Eingangswechsel sofort an Home Assistant senden"
         }
+      },
+      "wake_mac": {
+        "title": "Wake-on-LAN-Adresse",
+        "description": "LocalThings schaltet dieses Gerät ein, indem es ein Wake-on-LAN-Paket an jede bekannte MAC-Adresse des Geräts sendet. Wacht es dadurch nicht auf, geben Sie die MAC-Adresse ein, mit der es funktioniert; das Paket geht dann nur an diese. Lassen Sie das Feld leer, um die Adresse automatisch zu wählen.",
+        "data": {
+          "wake_mac": "MAC-Adresse"
+        }
       }
     },
     "error": {
       "empty_payload": "Geben Sie mindestens ein zu schreibendes Feld ein.",
       "write_failed": "Der Schreibvorgang ist fehlgeschlagen. Weitere Details finden Sie im Home-Assistant-Protokoll.",
       "cloud_course_name_duplicate": "Zwei Programme haben denselben Namen. Namen müssen eindeutig sein.",
-      "cloud_course_unknown_course": "Dieses Programm wird von diesem Gerät nicht angeboten. Wählen Sie eines aus der Liste."
+      "cloud_course_unknown_course": "Dieses Programm wird von diesem Gerät nicht angeboten. Wählen Sie eines aus der Liste.",
+      "invalid_mac": "Geben Sie eine MAC-Adresse wie 12:34:56:78:9a:bc ein."
     },
     "abort": {
       "not_loaded": "Dieses Gerät ist noch nicht verbunden. Versuchen Sie es erneut, sobald es geladen wurde."

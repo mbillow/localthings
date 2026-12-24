@@ -55,8 +55,7 @@ _BURNER_LIST_POWER = dataclasses.replace(
 
 def _unique(caps):
     """Both surfaces pull in some of the same shared capabilities."""
-    seen: set[int] = set()
-    return [c for c in caps if not (id(c) in seen or seen.add(id(c)))]
+    return list({id(c): c for c in caps}.values())
 
 
 # They exclude the empty slot themselves, and fan.py and number.py pick their

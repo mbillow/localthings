@@ -30,6 +30,7 @@ from custom_components.localthings.const import (
     CONF_LEAF_KEY_PEM,
     CONF_MAC,
     CONF_PORT,
+    CONF_SECOND_INTERFACE,
     CONF_SERIAL,
     DOMAIN,
 )
@@ -352,6 +353,68 @@ async def test_a_silent_second_interface_leaves_a_reachable_entry_alone(
     assert entry.data[CONF_HOST] == "10.0.0.5"
     assert entry.title == "Air conditioner (10.0.0.5)"
     reload.assert_not_called()
+
+
+async def test_a_known_second_interface_is_refused_in_standby(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+    network: _Network,
+    monkeypatch: pytest.MonkeyPatch,
+):
+    """#1247: a TV in standby answers at neither address, which looked like a
+    lease that moved. The address was proven silent while the TV was up."""
+    monkeypatch.setattr(cf, "_SECOND_INTERFACE_RETRY_S", 0)
+    entry = _entry(hass, **{CONF_MAC: MAC})
+    network.silent.add("10.0.0.77")
+    await _dhcp(hass, _sighting("10.0.0.77"))
+    assert entry.data[CONF_SECOND_INTERFACE] == ["10.0.0.5", "10.0.0.77"]
+
+    network.silent.add("10.0.0.5")
+    result = await _dhcp(hass, _sighting("10.0.0.77"))
+    # It is asked again for a while, and gives up on one that stays silent.
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert result["reason"] == "second_interface"
+    assert entry.data[CONF_HOST] == "10.0.0.5"
+
+    # Any other address is still a lease that moved.
+    network.silent.add("10.0.0.88")
+    await _dhcp(hass, _sighting("10.0.0.88"))
+    assert entry.data[CONF_HOST] == "10.0.0.88"
+
+
+async def test_a_real_move_to_the_second_interface_is_followed_once_it_answers(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+    network: _Network,
+    monkeypatch: pytest.MonkeyPatch,
+):
+    """Home Assistant doesn't repeat the sighting, so the refusal asks again."""
+    monkeypatch.setattr(cf, "_SECOND_INTERFACE_RETRY_S", 0)
+    entry = _entry(hass, **{CONF_MAC: MAC, CONF_SECOND_INTERFACE: ["10.0.0.5", "10.0.0.77"]})
+    network.silent.update(("10.0.0.5", "10.0.0.77"))
+
+    result = await _dhcp(hass, _sighting("10.0.0.77"))
+    assert result["reason"] == "second_interface"
+    assert entry.data[CONF_HOST] == "10.0.0.5"
+
+    network.silent.discard("10.0.0.77")
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert entry.data[CONF_HOST] == "10.0.0.77"
+
+
+async def test_a_known_second_interface_that_answers_is_followed(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+    network: _Network,
+):
+    entry = _entry(hass, **{CONF_MAC: MAC, CONF_SECOND_INTERFACE: ["10.0.0.5", "10.0.0.77"]})
+    network.silent.add("10.0.0.5")
+
+    await _dhcp(hass, _sighting("10.0.0.77"))
+
+    assert entry.data[CONF_HOST] == "10.0.0.77"
 
 
 async def test_a_lease_that_moved_is_followed_before_the_new_address_answers(

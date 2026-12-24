@@ -1547,6 +1547,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self._moved_port = moved
         self._rediscovery_backoff_s = 0.0
         self._next_rediscovery_ts = 0.0
+        self.av.look_up_host_mac()
 
     def _open_unadvertised_port(self, stored: int, advertised: int, dead: Exception) -> int:
         """Open a session on whichever port answers a ClientHello, for a device
@@ -4076,6 +4077,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.last_response = dt_util.utcnow()
         self._persist_moved_port()
         self._persist_read_mode()
+        self.av.store_host_mac()
         self._consecutive_poll_timeouts = 0
         if self._last_state_discard is None and not self._av_flat:
             # Only the most recent close may be restored. Once the appliance

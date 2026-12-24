@@ -1,0 +1,18 @@
+{
+  "device_type": "projector",
+  "unbound_hrefs": [],
+  "entities": {
+    "button.ambient_mode": {"href": "/sec/tv/switch/ambient"},
+    "button.screen_off": {"href": "/sec/tv/uicontrol"},
+    "media_player.media_player": {"href": "/sec/tv/switch/binary", "value": "on"},
+    "notify.notification": {"href": "/sec/tv/uicontrol"},
+    "remote.remote": {"href": "/sec/tv/uicontrol"},
+    "select.open_app": {"href": "/sec/tv/launchapp", "value": null, "options": ["apps", "browser", "channel list", "connection guide", "guide", "home", "menu", "schedule manager", "search all", "setup remote controller", "sources", "tvplus", "usb"]},
+    "select.picture_mode": {"href": "/sec/tv/mode/picture", "value": "modeDynamic", "options": ["modeMovie", "modeDynamic", "modeStandard"]},
+    "sensor.channel": {"href": "/sec/tv/channel", "value": null},
+    "sensor.illuminance": {"href": "/light/sensor/brightness/vs/0", "value": 1, "unit": "lx"},
+    "sensor.network_connection": {"href": "/WiFiConfResURI", "value": "wifi", "options": ["ethernet", "wifi"]},
+    "sensor.now_showing": {"href": "/sec/tv/contentinfo", "value": "SmartThings"},
+    "sensor.sound_output": {"href": "/sec/tv/mediaOutput", "value": "Haut-parleur de Projector"}
+  }
+}

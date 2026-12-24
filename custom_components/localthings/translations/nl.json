@@ -3247,7 +3247,8 @@
           "forget_learned_modes": "Onthouden modi vergeten",
           "debug_write": "Foutopsporing: naar een resource schrijven",
           "camera_casting": "Camera casten",
-          "push_input_changes": "Directe ingangswijzigingen"
+          "push_input_changes": "Directe ingangswijzigingen",
+          "wake_mac": "Wake-on-LAN-adres"
         }
       },
       "settings": {
@@ -3340,13 +3341,21 @@
         "data": {
           "push_input_changes": "Ingangswijzigingen direct naar Home Assistant sturen"
         }
+      },
+      "wake_mac": {
+        "title": "Wake-on-LAN-adres",
+        "description": "LocalThings zet dit apparaat aan door een Wake-on-LAN-pakket te sturen naar elk MAC-adres dat ervan bekend is. Gaat het daarmee niet aan, vul dan het MAC-adres in dat wel werkt; het pakket gaat dan alleen daarnaartoe. Laat het veld leeg om automatisch te kiezen.",
+        "data": {
+          "wake_mac": "MAC-adres"
+        }
       }
     },
     "error": {
       "empty_payload": "Voer ten minste één veld in om te schrijven.",
       "write_failed": "De schrijfbewerking is mislukt. Raadpleeg de Home Assistant-logboeken voor meer informatie.",
       "cloud_course_name_duplicate": "Twee programma's hebben dezelfde naam. Namen moeten uniek zijn.",
-      "cloud_course_unknown_course": "Dat programma biedt dit apparaat niet aan. Kies er een uit de lijst."
+      "cloud_course_unknown_course": "Dat programma biedt dit apparaat niet aan. Kies er een uit de lijst.",
+      "invalid_mac": "Voer een MAC-adres in, zoals 12:34:56:78:9a:bc."
     },
     "abort": {
       "not_loaded": "Dit apparaat is nog niet verbonden. Probeer het opnieuw zodra het is geladen."

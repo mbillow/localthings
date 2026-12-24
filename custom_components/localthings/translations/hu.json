@@ -3247,7 +3247,8 @@
           "forget_learned_modes": "Megjegyzett módok elfelejtése",
           "debug_write": "Hibakeresés: írás egy erőforrásba",
           "camera_casting": "Kameraképek átküldése",
-          "push_input_changes": "Azonnali bemenetváltás"
+          "push_input_changes": "Azonnali bemenetváltás",
+          "wake_mac": "Wake-on-LAN-cím"
         }
       },
       "settings": {
@@ -3340,13 +3341,21 @@
         "data": {
           "push_input_changes": "Bemenetváltások küldése a Home Assistantnak"
         }
+      },
+      "wake_mac": {
+        "title": "Wake-on-LAN-cím",
+        "description": "A LocalThings úgy kapcsolja be ezt az eszközt, hogy Wake-on-LAN-csomagot küld az összes ismert MAC-címére. Ha ettől nem ébred fel, adja meg azt a MAC-címet, amelyikkel működik, és a csomag csak arra megy. Az automatikus választáshoz hagyja üresen.",
+        "data": {
+          "wake_mac": "MAC-cím"
+        }
       }
     },
     "error": {
       "empty_payload": "Adjon meg legalább egy írandó mezőt.",
       "write_failed": "Az írás nem sikerült. A részleteket a Home Assistant naplójában találja.",
       "cloud_course_name_duplicate": "Két programnak azonos a neve. A neveknek egyedinek kell lenniük.",
-      "cloud_course_unknown_course": "Ezt a programot a készülék nem kínálja. Válasszon egyet a listából."
+      "cloud_course_unknown_course": "Ezt a programot a készülék nem kínálja. Válasszon egyet a listából.",
+      "invalid_mac": "Adjon meg egy MAC-címet, például 12:34:56:78:9a:bc."
     },
     "abort": {
       "not_loaded": "Ez az eszköz még nem csatlakozik. Próbálja újra, ha már betöltődött."

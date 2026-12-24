@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import ipaddress
 import time
+import warnings
 import zlib
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, Protocol
@@ -43,6 +44,21 @@ from .session import authentication_provider_from_entry, entry_endpoint
 
 if TYPE_CHECKING:
     from .registry.mfl import HrefBackoff
+
+
+def ignore_pyopenssl_deprecations() -> None:
+    """Keep two warnings about smartthings-local's certificate loading out of
+    the log. Every handshake raised them again, 9,148 times in 27 hours
+    (issue #1240), and only the library can move off the old objects."""
+    warnings.filterwarnings(
+        "ignore",
+        message=r"Passing pyOpenSSL (X509|PKey) objects is deprecated",
+        category=DeprecationWarning,
+        module=r"OpenSSL\.SSL",
+    )
+
+
+ignore_pyopenssl_deprecations()
 
 # Ports for a host whose last octet another entry's host shares (#918): above
 # every last-octet port, up to the top of the range.

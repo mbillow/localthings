@@ -50,7 +50,7 @@ def device_info_set(info: DeviceInfo, key: str, value: Any) -> None:
 def device_info_with(info: DeviceInfo, **changes: Any) -> DeviceInfo:
     """A copy of `info` with `changes` applied."""
     if dataclasses.is_dataclass(info):
-        return cast("DeviceInfo", dataclasses.replace(cast("Any", info), **changes))
+        return dataclasses.replace(cast("Any", info), **changes)
     return cast("DeviceInfo", {**info, **changes})
 
 
