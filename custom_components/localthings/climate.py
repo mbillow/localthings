@@ -851,23 +851,49 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         # honor it (setting the mode also powers the unit on) so a dashboard
         # "turn on to Auto 24" button doesn't set the setpoint alone.
         hvac_mode = kwargs.get("hvac_mode")
+        temp = kwargs.get("temperature")
+        if hvac_mode == HVACMode.OFF:
+            if temp is None:
+                await self.async_set_hvac_mode(hvac_mode)
+            else:
+                await self._turn_off_with_setpoint(temp)
+            return
         if hvac_mode is not None:
             await self.async_set_hvac_mode(hvac_mode)
-            if hvac_mode == HVACMode.OFF:
-                return
-        temp = kwargs.get("temperature")
-        if temp is None:
-            return
+        if temp is not None:
+            kind = await self._prepare_setpoint(temp)
+            await self.coordinator.async_send_command(self._bound, (kind, temp))
+
+    async def _turn_off_with_setpoint(self, temp) -> None:
+        """Write the setpoint, then switch off (#964).
+
+        The setpoint goes first, while a running unit still takes writes, and
+        without a refresh, which would hold up the power-off. A refused one
+        must not leave the unit on. On a unit already off a refusal is only
+        logged, since not every board takes a setpoint then.
+        """
+        was_on = self._is_on()
+        try:
+            kind = await self._prepare_setpoint(temp)
+            await self.coordinator.async_send_command(self._bound, (kind, temp), refresh=False)
+        except HomeAssistantError as err:
+            if was_on:
+                raise
+            _LOGGER.warning("Setpoint refused while the unit is off: %s", err)
+        finally:
+            await self.async_set_hvac_mode(HVACMode.OFF)
+
+    async def _prepare_setpoint(self, temp) -> str:
+        """The command kind that writes the setpoint, after any write that has
+        to go out ahead of it."""
         # OCF-pair boards write /temperature/desired/0; vendor boards write
         # /temperatures/vs/0 (see airconditioner._climate_write).
         if self._ocf_temp_authoritative():
-            kind = "temperature_ocf"
-        elif self._uses_indoor_vendor():
+            return "temperature_ocf"
+        if self._uses_indoor_vendor():
             await self._write_ocf_setpoint_first(temp)
-            kind = "temperature_indoor"
-        else:
-            kind = "temperature"
-        await self.coordinator.async_send_command(self._bound, (kind, temp))
+            return "temperature_indoor"
+        return "temperature"
 
     async def _write_ocf_setpoint_first(self, temp) -> None:
         """Also write the setpoint to an indoor unit's OCF

@@ -3244,7 +3244,8 @@
           "forget_learned_modes": "Zabudnúť zapamätané režimy",
           "debug_write": "Ladenie: zápis do prostriedku",
           "camera_casting": "Prenos kamier",
-          "push_input_changes": "Okamžité zmeny vstupu"
+          "push_input_changes": "Okamžité zmeny vstupu",
+          "wake_mac": "Adresa Wake-on-LAN"
         }
       },
       "settings": {
@@ -3337,13 +3338,21 @@
         "data": {
           "push_input_changes": "Posielať zmeny vstupu do Home Assistantu"
         }
+      },
+      "wake_mac": {
+        "title": "Adresa Wake-on-LAN",
+        "description": "LocalThings zapína toto zariadenie odoslaním paketu Wake-on-LAN na všetky jeho známe adresy MAC. Ak ho to neprebudí, zadajte adresu MAC, ktorá funguje, a paket sa bude posielať iba na ňu. Nechajte prázdne pre automatický výber.",
+        "data": {
+          "wake_mac": "Adresa MAC"
+        }
       }
     },
     "error": {
       "empty_payload": "Zadajte aspoň jedno pole na zápis.",
       "write_failed": "Zápis zlyhal. Podrobnosti nájdete v protokoloch Home Assistant.",
       "cloud_course_name_duplicate": "Dva cykly majú rovnaký názov. Názvy musia byť jedinečné.",
-      "cloud_course_unknown_course": "Tento program spotrebič neponúka. Vyberte program zo zoznamu."
+      "cloud_course_unknown_course": "Tento program spotrebič neponúka. Vyberte program zo zoznamu.",
+      "invalid_mac": "Zadajte adresu MAC, napríklad 12:34:56:78:9a:bc."
     },
     "abort": {
       "not_loaded": "Toto zariadenie ešte nie je pripojené. Skúste to znova, keď sa načíta."

@@ -199,7 +199,8 @@
           "forget_learned_modes": "Olvidar los modos recordados",
           "debug_write": "Depuración: escribir en un recurso",
           "camera_casting": "Transmisión de cámaras",
-          "push_input_changes": "Cambios de entrada al instante"
+          "push_input_changes": "Cambios de entrada al instante",
+          "wake_mac": "Dirección Wake-on-LAN"
         }
       },
       "settings": {
@@ -292,13 +293,21 @@
         "data": {
           "push_input_changes": "Enviar los cambios de entrada a Home Assistant"
         }
+      },
+      "wake_mac": {
+        "title": "Dirección Wake-on-LAN",
+        "description": "LocalThings enciende este dispositivo enviando un paquete Wake-on-LAN a todas las direcciones MAC que conoce de él. Si no se enciende, introduce la dirección MAC que sí funciona y el paquete se enviará solo a esa. Déjalo vacío para elegirla automáticamente.",
+        "data": {
+          "wake_mac": "Dirección MAC"
+        }
       }
     },
     "error": {
       "empty_payload": "Introduce al menos un campo para escribir.",
       "write_failed": "La escritura falló. Consulta los registros de Home Assistant para más detalles.",
       "cloud_course_name_duplicate": "Dos ciclos tienen el mismo nombre. Los nombres deben ser únicos.",
-      "cloud_course_unknown_course": "Ese programa no es uno que ofrezca este dispositivo. Elige uno de la lista."
+      "cloud_course_unknown_course": "Ese programa no es uno que ofrezca este dispositivo. Elige uno de la lista.",
+      "invalid_mac": "Introduce una dirección MAC como 12:34:56:78:9a:bc."
     },
     "abort": {
       "not_loaded": "Este dispositivo aún no está conectado. Inténtalo de nuevo cuando se haya cargado."

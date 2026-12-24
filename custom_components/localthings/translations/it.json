@@ -3244,7 +3244,8 @@
           "forget_learned_modes": "Dimentica le modalità memorizzate",
           "debug_write": "Debug: scrivi su una risorsa",
           "camera_casting": "Trasmissione telecamere",
-          "push_input_changes": "Cambi di ingresso immediati"
+          "push_input_changes": "Cambi di ingresso immediati",
+          "wake_mac": "Indirizzo Wake-on-LAN"
         }
       },
       "settings": {
@@ -3337,13 +3338,21 @@
         "data": {
           "push_input_changes": "Invia i cambi di ingresso a Home Assistant"
         }
+      },
+      "wake_mac": {
+        "title": "Indirizzo Wake-on-LAN",
+        "description": "LocalThings accende questo dispositivo inviando un pacchetto Wake-on-LAN a tutti gli indirizzi MAC noti. Se non si accende, inserisci l'indirizzo MAC che funziona: il pacchetto verrà inviato solo a quello. Lascia vuoto per la scelta automatica.",
+        "data": {
+          "wake_mac": "Indirizzo MAC"
+        }
       }
     },
     "error": {
       "empty_payload": "Inserisci almeno un campo da scrivere.",
       "write_failed": "Operazione di scrittura non riuscita. Controlla i registri di Home Assistant per i dettagli.",
       "cloud_course_name_duplicate": "Due cicli hanno lo stesso nome. I nomi devono essere univoci.",
-      "cloud_course_unknown_course": "Quel programma non è tra quelli offerti da questo dispositivo. Selezionarne uno dall'elenco."
+      "cloud_course_unknown_course": "Quel programma non è tra quelli offerti da questo dispositivo. Selezionarne uno dall'elenco.",
+      "invalid_mac": "Inserisci un indirizzo MAC come 12:34:56:78:9a:bc."
     },
     "abort": {
       "not_loaded": "Questo dispositivo non è ancora connesso. Riprova dopo il caricamento."

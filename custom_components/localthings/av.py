@@ -18,7 +18,15 @@ from homeassistant.helpers.device_registry import (
 )
 
 from . import wol
-from .const import CONF_DEVICE_TYPE, CONF_HOST, CONF_MAC, DOMAIN
+from .const import (
+    CONF_DEVICE_TYPE,
+    CONF_HOST,
+    CONF_HOST_MAC,
+    CONF_MAC,
+    CONF_WAKE_MAC,
+    DOMAIN,
+    WAKE_FAMILIES,
+)
 from .devices import find_entry_device
 from .registration import EntityId, bound_id
 from .registry.capabilities import tv as tv_caps
@@ -42,9 +50,6 @@ _URL_CREDENTIALS = re.compile(r"(authSig=)[^&#]+|(/camera_dash/[A-Za-z0-9_-]{6})
 # Latest-value-wins media commands whose queued writes coalesce behind
 # command_lock so bursts only send the final value (#931).
 _COALESCED_KINDS = frozenset({"volume", "sound_mode"})
-# Families woken by Wake-on-LAN. The Premiere wakes from its wired MAC with
-# Power On with Mobile on (#1054).
-_WAKE_FAMILIES = frozenset({"tv", "projector"})
 # A wired projector's stored MAC was its Wi-Fi one (#1054), so the packet also
 # goes to every interface the board reports.
 _BOARD_MAC_FIELDS = ("x.com.samsung.tv.ethmac", "x.com.samsung.tv.wifimac")
@@ -85,12 +90,16 @@ class AVControl:
         self.command_lock = asyncio.Lock()
         self._latest_command: dict[tuple[EntityId, str], object] = {}
         self._wake_task: asyncio.Task | None = None
+        # The MACs _wake_task resends to.
+        self._woken_macs: list[str] = []
         self.coming_on = TvTurnOn(coordinator)
         self._closed = False
         # The device registry's MAC, looked up once per registry change:
         # _wake_mac runs several times on every state write.
         self._registry_mac: tuple[str | None] | None = None
         self._unsub_registry: CALLBACK_TYPE | None = None
+        # Read when a session opened, until a poll on it gets through.
+        self._host_mac: str | None = None
 
     def close(self) -> None:
         self._closed = True
@@ -105,19 +114,41 @@ class AVControl:
         """A Wake-on-LAN follow-up is looking for the TV."""
         return self._wake_task is not None and not self._wake_task.done()
 
+    def _wakes_by_packet(self) -> bool:
+        # The stored family too: an offline load knows no live one yet.
+        return (
+            self._coordinator.device_type_name
+            or self._coordinator._entry.data.get(CONF_DEVICE_TYPE)
+        ) in WAKE_FAMILIES
+
+    def look_up_host_mac(self) -> None:
+        """Read the MAC behind the host a session just opened to. Blocking."""
+        self._host_mac = wol.neighbor_mac(self._coordinator._entry.data[CONF_HOST])
+
+    @callback
+    def store_host_mac(self) -> None:
+        """Store what look_up_host_mac read, once a poll proved the device."""
+        # Kept while the family is unknown, as in a new entry's first poll.
+        if self._host_mac is None or not self._wakes_by_packet():
+            return
+        mac, self._host_mac = self._host_mac, None
+        entry = self._coordinator._entry
+        if entry.data.get(CONF_HOST_MAC) == mac:
+            return
+        self.hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_HOST_MAC: mac})
+
     def _wake_mac(self) -> str | None:
         """The MAC a TV's or projector's magic packet goes to, or None for
         any other family.
 
-        The entry's own, else the device registry's (a MAC another source
-        put on this device -- the entry only stores one a poll reported).
+        The one the user set, the entry's own, the device registry's (a MAC
+        another source put on this device -- the entry only stores one a poll
+        reported), else the one behind the entry's host.
         """
-        # The stored family too: an offline load knows no live one yet.
-        if (
-            self._coordinator.device_type_name
-            or self._coordinator._entry.data.get(CONF_DEVICE_TYPE)
-        ) not in _WAKE_FAMILIES:
+        if not self._wakes_by_packet():
             return None
+        if mac := self._coordinator._entry.options.get(CONF_WAKE_MAC):
+            return mac
         if mac := self._coordinator._entry.data.get(CONF_MAC):
             return mac
         if self._registry_mac is None:
@@ -126,10 +157,11 @@ class AVControl:
                     EVENT_DEVICE_REGISTRY_UPDATED, self._on_registry_updated
                 )
             self._registry_mac = (self._lookup_registry_mac(),)
-        return self._registry_mac[0]
+        return self._registry_mac[0] or self._coordinator._entry.data.get(CONF_HOST_MAC)
 
     def _wake_macs(self) -> list[str]:
-        """_wake_mac, then the board's own Ethernet and Wi-Fi MACs.
+        """Only the MAC the user set, or else _wake_mac, the board's own
+        Ethernet and Wi-Fi MACs, and the one behind its host (#1248).
 
         A restart with the TV off leaves no live deviceinfo, so the discovery
         snapshot's stands in: the stored MAC alone can be the unused Wi-Fi one
@@ -137,6 +169,9 @@ class AVControl:
         """
         if (mac := self._wake_mac()) is None:
             return []
+        entry = self._coordinator._entry
+        if entry.options.get(CONF_WAKE_MAC):
+            return [mac]
         href = tv_caps.HREF_DEVICE_INFO
         info = (
             self._coordinator.resource(href)
@@ -144,7 +179,8 @@ class AVControl:
             or {}
         )
         board = (normalized_mac(info.get(field)) for field in _BOARD_MAC_FIELDS)
-        return list(dict.fromkeys([normalized_mac(mac) or mac, *filter(None, board)]))
+        host_mac = entry.data.get(CONF_HOST_MAC)
+        return list(dict.fromkeys([normalized_mac(mac) or mac, *filter(None, [*board, host_mac])]))
 
     def _lookup_registry_mac(self) -> str | None:
         device = find_entry_device(
@@ -396,8 +432,11 @@ class AVControl:
             if self._closed or self.hass.is_stopping:
                 return
             if self._wake_task is not None and not self._wake_task.done():
-                self._log.debug("Wake-on-LAN already in progress; not sending again")
-                return
+                if macs == self._woken_macs:
+                    self._log.debug("Wake-on-LAN already in progress; not sending again")
+                    return
+                # The user set another address since; the old wake is no use.
+                self._wake_task.cancel()
             targets = await wol.async_targets(self.hass, self._coordinator._entry.data[CONF_HOST])
             if self._closed or self.hass.is_stopping:
                 return
@@ -422,6 +461,7 @@ class AVControl:
             # the regular sub-poll sees its switch turn on; nothing to look for.
             if not self._coordinator.is_tv():
                 return
+            self._woken_macs = macs
             self._wake_task = self.hass.async_create_background_task(
                 self._async_follow_wake(macs, targets), name="localthings_wake"
             )
