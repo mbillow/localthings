@@ -181,9 +181,9 @@ def run_discovery(
         ),
         device_type=device_type,
         unbound=sorted(set(unbound)),
-        advertised=unread
-        | write_only
-        | {link.get("href", "") for link in _iter_oic_res_hrefs(oic_res)},
+        advertised=frozenset(
+            unread | write_only | {link.get("href", "") for link in _iter_oic_res_hrefs(oic_res)}
+        ),
     )
 
 

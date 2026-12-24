@@ -11,10 +11,10 @@ from custom_components.localthings.climate import LocalThingsClimate
 
 def _range(ocf: dict, vendor: dict):
     entity = object.__new__(LocalThingsClimate)
-    entity._rep = lambda href: ocf  # ty: ignore[invalid-assignment]
-    entity._capability_rep = lambda href: {}  # ty: ignore[invalid-assignment]
-    entity._temps_vs = lambda: vendor  # ty: ignore[invalid-assignment]
-    entity._capability_temps_vs = dict  # ty: ignore[invalid-assignment]
+    entity._rep = lambda href: ocf
+    entity._capability_rep = lambda href: {}
+    entity._temps_vs = lambda: vendor
+    entity._capability_temps_vs = dict
     return entity._range()
 
 
