@@ -18,8 +18,8 @@ dev = [
     "cbor2>=5.4.6",
     "pyOpenSSL>=23.0",
     "cryptography>=41.0",
-    "ruff==0.16.1",
-    "ty==0.0.65",
+    "ruff==0.17.8",
+    "ty==1.5.0",
 ]
 # The oldest Home Assistant core we support: hacs.json's version, through the
 # harness release that pins it. See "Supported Home Assistant versions" in
