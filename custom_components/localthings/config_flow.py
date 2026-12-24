@@ -74,6 +74,7 @@ from .const import (
     CONF_PSK_PROFILE,
     CONF_PUSH_INPUT_CHANGES,
     CONF_READ_MODE,
+    CONF_SECOND_INTERFACE,
     CONF_SERIAL,
     CONF_TRANSPORT,
     CONF_USE_MFL,
@@ -2281,7 +2282,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         await self.async_set_unique_id(entry.unique_id)
         if discovery_info.ip != entry.data.get(CONF_HOST) and await self._second_interface(
-            entry.data[CONF_HOST], discovery_info.ip
+            entry, discovery_info.ip
         ):
             return self.async_abort(reason="second_interface")
         # The address the title names moves with the entry; one the user has
@@ -2303,20 +2304,30 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             self.hass.config_entries.async_schedule_reload(entry.entry_id)
         return self.async_abort(reason="already_configured")
 
-    async def _second_interface(self, current: str, sighted: str) -> bool:
-        """Whether a sighting is another interface of an appliance still at `current`.
+    async def _second_interface(self, entry: config_entries.ConfigEntry, sighted: str) -> bool:
+        """Whether a sighting is another interface of an appliance still at its host.
 
         A dual-radio TV reports the MAC of a Wi-Fi interface its OCF stack
         doesn't listen on (issue #994), so following that lease strands the
         entry. A lease that really moved leaves the old address silent, so
-        this only holds while it answers and the sighted one doesn't.
+        this is only proven while it answers and the sighted one doesn't. The
+        pair is then remembered, because a TV in standby answers at neither
+        (issue #1247).
         """
+        current = entry.data[CONF_HOST]
         sighted_answers, current_answers = await asyncio.gather(
             self.hass.async_add_executor_job(probing.answers, sighted),
             self.hass.async_add_executor_job(probing.answers, current),
         )
-        if sighted_answers or not current_answers:
+        if sighted_answers:
             return False
+        pair = [current, sighted]
+        if not current_answers:
+            return entry.data.get(CONF_SECOND_INTERFACE) == pair
+        if entry.data.get(CONF_SECOND_INTERFACE) != pair:
+            self.hass.config_entries.async_update_entry(
+                entry, data={**entry.data, CONF_SECOND_INTERFACE: pair}
+            )
         _LOGGER.debug(
             "DHCP sighting at %s answers nothing while %s still does; keeping %s",
             sighted,

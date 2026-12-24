@@ -126,6 +126,10 @@ CONF_OCF_DEVICE_ID = "ocf_device_id"
 # the lease moves (issue #469). Absent on boards that don't report
 # /wirelessinfo/vs/0, and on entries whose last poll predates this key.
 CONF_MAC = "mac"
+# [host, address]: `address` answered nothing while the appliance answered at
+# `host`, so it is another interface of the same appliance (issue #994). A
+# sighting there in standby, when neither answers, is refused too (#1247).
+CONF_SECOND_INTERFACE = "second_interface"
 CONF_MODEL = "model"
 CONF_MANUFACTURER = "manufacturer"
 CONF_DEVICE_TYPE = "device_type"
