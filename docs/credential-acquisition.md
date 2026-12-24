@@ -85,6 +85,7 @@ none creates one.
   `Library/Security/oic_svr_db_client.dat` inside the app's data.
 - **One phone holds a record for every appliance it paired**, not only the one
   you're after. Select exactly one record and never publish the store.
+- **One owner's report.** On a Bespoke `WD90F53AVSUS` washer with the built-in hub, `oic_svr_db_client.dat` held no `credtype 1` record for the washer — in encrypted and unencrypted backups, and after removing and re-adding the washer and re-enabling the hub. Other owners of the same model have recovered a key from an unencrypted backup, so this is one store's result, not a property of the model. (#1223)
 
 ## Reported routes
 
