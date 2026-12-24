@@ -59,6 +59,12 @@ async def test_brightness_light_turn_on_defaults_to_high():
     send_command.assert_awaited_once_with(light._bound, 255)
 
 
+async def test_brightness_light_turn_on_keeps_the_level_of_a_lamp_already_on():
+    light, send_command = _light(128, supports_brightness=True)
+    await light.async_turn_on()
+    send_command.assert_awaited_once_with(light._bound, 128)
+
+
 async def test_onoff_light_has_no_brightness_and_sends_booleans():
     light, send_command = _light(False, supports_brightness=False)
     assert light.is_on is False
