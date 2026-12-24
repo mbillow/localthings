@@ -74,7 +74,7 @@ def _same_board(fixture: df.Fixture) -> list[str]:
 
 def report(fixture: df.Fixture) -> str:
     found = df.discover_fixture(fixture)
-    golden = df.describe(found)
+    golden = df.describe(found, tolerant=True)
     info = fixture.resources.get("/information/vs/0", {})
     lines = [
         f"model:        {_model(fixture) or '(none reported)'}",
@@ -92,9 +92,18 @@ def report(fixture: df.Fixture) -> str:
         ]
     if fixture.raw.get("bodies"):
         lines.append("transport:    8888 (translated by legacy_http.py)")
+        lines.append(f"  unmapped:   {', '.join(df.unmapped_bodies(fixture.raw)) or 'none'}")
+    if unprobed := df.unprobed_write_only(fixture, found):
+        lines.append(
+            f"not known:    whether {', '.join(unprobed)} exists. The coordinator probes it; "
+            "controls that need it are left out here."
+        )
 
     lines.append(f"\nunbound hrefs ({len(found.unbound)}):")
     lines += [f"  {href}  {_short(found.resources[href], 400)}" for href in found.unbound]
+    if failed := {k: row for k, row in golden["entities"].items() if "error" in row}:
+        lines.append(f"\nfailing on this dump ({len(failed)}), which breaks the whole device:")
+        lines += [f"  {key}  {row['error']}  <- {row['href']}" for key, row in failed.items()]
     lines.append(f"\nentities ({len(golden['entities'])}):")
     lines += [
         f"  {key}  {_short({k: v for k, v in row.items() if k != 'href'})}  <- {row['href']}"
@@ -108,9 +117,7 @@ def reported(download: dict) -> str:
     data = download.get("data", download)
     return (
         f"\nreported by LocalThings {data.get('integration_version', '?')}: "
-        f"type {data.get('device_type', '?')}, unbound {_short(data.get('unbound_hrefs') or [])}, "
-        f"unmapped 8888 resources "
-        f"{_short((data.get('transport') or {}).get('unmapped_resources') or [])}"
+        f"type {data.get('device_type', '?')}, unbound {_short(data.get('unbound_hrefs') or [])}"
     )
 
 
@@ -131,6 +138,9 @@ def add(source: str, name: str, notes: list[str], force: bool) -> str:
     raw = _convert(Path(source), tuple(notes))
     if problems := df.residue(raw):
         raise SystemExit("not written, still carries: " + "; ".join(problems))
+    rows = df.describe(df.discover_fixture(df.Fixture(name, raw)), tolerant=True)["entities"]
+    if failed := [f"{key} ({row['error']})" for key, row in rows.items() if "error" in row]:
+        raise SystemExit(f"not written, the code fails on this dump: {'; '.join(failed)}")
     target.write_text(df.format_fixture(raw), encoding="utf-8")
     write_golden(name)
     return (

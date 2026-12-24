@@ -6,6 +6,8 @@ import sys
 
 import pytest
 
+from custom_components.localthings.registry.capabilities import cook
+from custom_components.localthings.registry.encode import json_safe
 from custom_components.localthings.registry.redact import redact_resources
 from custom_components.localthings.registry.subdevices import canonical_view
 from scripts import device_fixtures as df
@@ -43,7 +45,7 @@ def _download(name: str) -> dict:
         "multidevice": fixture.seeds.get("/multidevice/vs/0", {}),
         "transport": {k: raw[k] for k in ("bodies", "device_bodies") if k in raw},
     }
-    return json.loads(json.dumps({"home_assistant": {}, "data": data}))
+    return json.loads(json.dumps(json_safe({"home_assistant": {}, "data": data})))
 
 
 @pytest.mark.parametrize(
@@ -105,6 +107,68 @@ def test_usage_history_is_emptied():
 def test_something_else_is_refused():
     with pytest.raises(ValueError, match="not a LocalThings diagnostics download"):
         df.fixture_from_diagnostics({"data": {"entries": []}})
+
+
+def _rep(download: dict, href: str) -> dict:
+    return download["data"]["resources"][href]
+
+
+def test_a_remembered_mode_spec_types_the_device():
+    """#744: the live list names no mode, and only the remembered spec says microwave."""
+    download = _download("microwave_nq7000b")
+    mode = _rep(download, "/mode/vs/0")
+    spec = mode.pop(cook.MODE_SPEC, None) or json.dumps(
+        [{"mode": m} for m in mode["x.com.samsung.da.supportedModes"]]
+    )
+    mode["x.com.samsung.da.supportedModes"] = ["HOMECARE_WIZARD_V2"]
+    without = df.Fixture("x", df.fixture_from_diagnostics(download))
+    download["data"]["remembered_mode_specs"] = {"/mode/vs/0": {"in_use": True, "spec": spec}}
+    remembered = df.Fixture("x", df.fixture_from_diagnostics(download))
+
+    assert df.discover_fixture(without).device_type == "oven"
+    assert df.discover_fixture(remembered).device_type == "microwave"
+
+
+def test_8888_bodies_are_translated_with_the_current_tables():
+    """A row added since the reporter's version shows up, on the main device and its sibling."""
+    download = _download("cooktop_tp6x_ct_16k_hood_8888")
+    del download["data"]["resources"]["/kidslock/vs/0"]
+    del download["data"]["subdevices"][0]["resources"]["/mode/vs/0"]
+    fixture = df.Fixture("x", df.fixture_from_diagnostics(download))
+
+    assert "/kidslock/vs/0" in fixture.resources
+    assert "/mode/vs/1" in df.discover_fixture(fixture).resources
+
+
+def test_the_write_only_probe_result_is_kept():
+    download = _download("microwave_me80h2160raa")
+    unknown = df.Fixture("x", df.fixture_from_diagnostics(download))
+    assert df.unprobed_write_only(unknown, df.discover_fixture(unknown)) == ["/hood/control/vs/0"]
+
+    for hrefs, entity in (
+        (["/hood/control/vs/0"], "fan.hood_fan"),
+        ([], "binary_sensor.front_vent_open"),
+    ):
+        download["data"]["write_only_hrefs"] = hrefs
+        fixture = df.Fixture("x", df.fixture_from_diagnostics(download))
+        found = df.discover_fixture(fixture)
+        assert df.unprobed_write_only(fixture, found) == []
+        assert entity in df.describe(found)["entities"]
+
+
+def test_one_unreadable_value_does_not_hide_the_rest(tmp_path):
+    download = _download("dishwasher")
+    _rep(download, "/settings/sound/volume/vs/0")["level"] = "N/A"
+    path = tmp_path / "download.json"
+    path.write_text(json.dumps(download))
+
+    result = _run("show", str(path))
+    assert result.returncode == 0, result.stderr
+    assert "routes to:    dishwasher" in result.stdout
+    assert "failing on this dump (1)" in result.stdout
+
+    assert "the code fails on this dump" in _run("add", str(path), "x", "--note", "n").stderr
+    assert not df.fixture_path("x").exists()
 
 
 def _run(*args: str) -> subprocess.CompletedProcess[str]:

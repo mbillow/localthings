@@ -101,6 +101,9 @@ async def async_get_config_entry_diagnostics(
                 "/".join(ident) for ident in coordinator.registration.retained
             ),
             "unconfirmed_hrefs": sorted(coordinator._unconfirmed),
+            # Write-only hrefs the first-discovery probe found (by_type.WRITE_ONLY_PROBES):
+            # no read shows them, but controls depend on them.
+            "write_only_hrefs": sorted(coordinator._write_only_hrefs),
             # As stored in the entry: "per_href" for a board without a
             # /device/0 Collection (registry/flat.py), "mfl_per_href" for one
             # whose Collection doesn't fit its fragment length, None otherwise.

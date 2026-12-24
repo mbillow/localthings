@@ -9,15 +9,17 @@ from __future__ import annotations
 import datetime
 import json
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from custom_components.localthings import legacy_http
 from custom_components.localthings.registration import by_id, is_included
 from custom_components.localthings.registry import by_type
 from custom_components.localthings.registry.adapter import _key
 from custom_components.localthings.registry.batch import parse_device0_batch
+from custom_components.localthings.registry.capabilities import cook
 from custom_components.localthings.registry.discovery import BoundEntity
 from custom_components.localthings.registry.encode import from_json_safe, json_safe
 from custom_components.localthings.registry.entities import PLATFORM_OF
@@ -43,6 +45,8 @@ FIXTURE_KEYS = (
     "device0",
     "seeds",
     "probes",
+    "write_only",
+    "mode_specs",
     "bodies",
     "device_bodies",
 )
@@ -51,6 +55,9 @@ IDENTITY_KEYS = ("manufacturer", "model", "device_types", "resources")
 
 @dataclass(frozen=True)
 class Fixture:
+    """A fixture file. Binary values are stored as the marker diagnostics
+    write for them, and read back as bytes."""
+
     name: str
     raw: dict[str, Any]
 
@@ -65,13 +72,22 @@ class Fixture:
 
     @property
     def resources(self) -> dict[str, dict]:
-        return parse_device0_batch(self.raw["device0"])
+        return parse_device0_batch(from_json_safe(self.raw["device0"]))
 
     @property
     def seeds(self) -> dict[str, Any]:
-        """What the device answers beyond /device/0, by href. A probe may be
-        a binary rep, stored as the marker diagnostics write for one."""
-        return {**self.raw.get("seeds", {}), **from_json_safe(self.raw.get("probes", {}))}
+        """What the device answers beyond /device/0, by href."""
+        return from_json_safe({**self.raw.get("seeds", {}), **self.raw.get("probes", {})})
+
+    @property
+    def write_only(self) -> frozenset[str]:
+        """Hrefs the coordinator's write-only probe found (Capability.write_only_hrefs)."""
+        return frozenset(self.raw.get("write_only", ()))
+
+    @property
+    def mode_specs(self) -> dict[str, Any]:
+        """The last modeSpec with entries per href, standing in for a missing one."""
+        return self.raw.get("mode_specs", {})
 
 
 def fixture_names() -> list[str]:
@@ -118,6 +134,8 @@ class Discovery:
     skipped: list[SkippedSubdevice]
     # `resources` plus every sibling's, under the hrefs they answer on.
     resources: dict[str, dict]
+    # The same as entities read it: the coordinator's _cook_view.
+    entity_resources: dict[str, dict]
     device_type: str | None
     unbound: list[str]
     advertised: frozenset[str]
@@ -128,13 +146,19 @@ def run_discovery(
     oic_res: list,
     seeds: dict[str, Any],
     device_types: Iterable[str] = (),
+    *,
+    write_only: frozenset[str] = frozenset(),
+    mode_specs: Mapping[str, Any] | None = None,
 ) -> Discovery:
     """The coordinator's subdevice-aware discovery, against captured data."""
     candidates, extra = enumerate_subdevices(FakeCoapSession(seeds), resources, oic_res)
     # The coordinator keeps this one apart: it describes the connection.
     extra.pop("/multidevice/vs/0", None)
     # A family's unread hrefs count as present but are never polled.
-    family = by_type.resolve(resources, device_types=tuple(device_types))
+    specs = dict(mode_specs or {})
+    family = by_type.resolve(
+        cook.with_cached_specs(resources, specs), device_types=tuple(device_types)
+    )
     unread = family.unread_hrefs & resources.keys() if family is not None else frozenset()
     full = {h: rep for h, rep in {**resources, **extra}.items() if h not in unread}
     unbound: list[str] = []
@@ -145,15 +169,21 @@ def run_discovery(
         CAPABILITIES,
         log=unbound.append,
         oic_device_types=tuple(device_types),
+        type_resources=cook.with_cached_specs(full, specs),
     )
     return Discovery(
         bound=bound,
         materialized=materialized,
         skipped=skipped,
         resources=full,
+        entity_resources=cook.share_mode_spec(
+            cook.with_cached_specs(full, specs), [su.to_actual for su in materialized]
+        ),
         device_type=device_type,
         unbound=sorted(set(unbound)),
-        advertised=unread | {link.get("href", "") for link in _iter_oic_res_hrefs(oic_res)},
+        advertised=unread
+        | write_only
+        | {link.get("href", "") for link in _iter_oic_res_hrefs(oic_res)},
     )
 
 
@@ -161,7 +191,12 @@ def discover_fixture(fixture: Fixture) -> Discovery:
     seeds = fixture.seeds
     probed = {href: seeds[href] for href in PROBE_HREFS if href in seeds}
     return run_discovery(
-        {**fixture.resources, **probed}, fixture.oic_res, seeds, fixture.device_types
+        {**fixture.resources, **probed},
+        fixture.oic_res,
+        seeds,
+        fixture.device_types,
+        write_only=fixture.write_only,
+        mode_specs=fixture.mode_specs,
     )
 
 
@@ -179,6 +214,18 @@ def routing_stage(resources: dict[str, dict], device_types: Iterable[str] = ()) 
         "model string": by_type.for_device_by_model(model, description),
     }
     return next((stage for stage, registry in stages.items() if registry is not None), "none")
+
+
+def unprobed_write_only(fixture: Fixture, found: Discovery) -> list[str]:
+    """Write-only hrefs some bound entity depends on, whose probe result the
+    fixture doesn't record."""
+    wanted = {h for b in found.bound for h in (b.desc.requires_href, b.desc.absent_href) if h}
+    known = found.advertised | found.resources.keys()
+    return sorted(
+        href
+        for href, behind in by_type.WRITE_ONLY_PROBES.items()
+        if href in wanted - known and behind in found.resources and "write_only" not in fixture.raw
+    )
 
 
 class _Presence:
@@ -250,28 +297,42 @@ def _describe(bound: BoundEntity, rep: dict, view: dict[str, dict]) -> dict[str,
     return out
 
 
-def describe(found: Discovery) -> dict[str, Any]:
+def describe(found: Discovery, *, tolerant: bool = False) -> dict[str, Any]:
     """The golden for a discovery: its type, its unbound hrefs, and every
-    entity Home Assistant would register, as `<platform>.<state key>`."""
+    entity Home Assistant would register, as `<platform>.<state key>`.
+
+    `tolerant` reports an entity whose code raises on this dump as an `error`
+    instead of failing, for reading a dump the code can't handle yet."""
     views: dict[Subdevice, dict] = {}
 
     def view(subdevice: Subdevice) -> dict[str, dict]:
         if subdevice not in views:
-            views[subdevice] = canonical_view(subdevice, found.resources, found.materialized)
+            views[subdevice] = canonical_view(subdevice, found.entity_resources, found.materialized)
         return views[subdevice]
 
     presence: Any = _Presence(found)
 
     def included(bound: BoundEntity) -> bool:
-        return is_included(bound, presence, evidence=found.resources, evidence_view=view)
+        try:
+            return is_included(bound, presence, evidence=found.resources, evidence_view=view)
+        except Exception:
+            if tolerant:
+                return True  # so that row() below reports it
+            raise
+
+    def row(bound: BoundEntity) -> dict[str, Any]:
+        try:
+            is_included(bound, presence, evidence=found.resources, evidence_view=view)
+            rep = found.entity_resources.get(bound.href) or {}
+            return _describe(bound, rep, view(bound.subdevice))
+        except Exception as err:
+            if tolerant:
+                return {"href": bound.href, "error": f"{type(err).__name__}: {err}"}
+            raise
 
     chosen = by_id(found.bound, included)
     entities = {
-        f"{PLATFORM_OF[type(b.desc)]}.{_key(b)}": _describe(
-            b, found.resources.get(b.href) or {}, view(b.subdevice)
-        )
-        for b in chosen.values()
-        if included(b)
+        f"{PLATFORM_OF[type(b.desc)]}.{_key(b)}": row(b) for b in chosen.values() if included(b)
     }
     return {
         "device_type": found.device_type,
@@ -297,7 +358,7 @@ def format_golden(golden: dict[str, Any]) -> str:
 
 
 def format_fixture(raw: dict[str, Any]) -> str:
-    ordered = {key: raw[key] for key in FIXTURE_KEYS if raw.get(key) or key == "device0"}
+    ordered = {key: raw[key] for key in FIXTURE_KEYS if key in raw}
     return json.dumps(ordered, indent=2, ensure_ascii=False) + "\n"
 
 
@@ -336,6 +397,38 @@ def _without_usage_blob(resources: dict[str, dict]) -> dict[str, dict]:
     }
 
 
+def _translated(bodies: dict[str, Any], family: str | None = None) -> dict[str, dict]:
+    """8888 bodies as this branch translates them."""
+    device_type = bodies.get("type")
+    out = legacy_http.to_resources(
+        legacy_http.with_record_type(bodies, device_type), legacy_http.table_for(device_type)
+    )
+    out.update(legacy_http.model_settings(family, bodies))
+    out.update(legacy_http.course_table(family))
+    return out
+
+
+def _filled_in(reported: dict[str, dict], current: dict[str, dict]) -> dict[str, dict]:
+    """`reported` plus the hrefs and fields only `current` has. What the
+    reporter's version read wins: the transport also adjusts some values
+    (an oven's modes per cavity) from state the bodies don't hold."""
+    return {**current, **{h: {**current.get(h, {}), **rep} for h, rep in reported.items()}}
+
+
+def unmapped_bodies(raw: dict[str, Any]) -> list[str]:
+    """The 8888 resources in a fixture that no table row translates."""
+    every = [raw.get("bodies") or {}, *(raw.get("device_bodies") or {}).values()]
+    return sorted(
+        {
+            wrapper
+            for bodies in every
+            for wrapper in legacy_http.unmapped_wrappers(
+                bodies, legacy_http.table_for(bodies.get("type"))
+            )
+        }
+    )
+
+
 def fixture_from_diagnostics(download: dict[str, Any], notes: Iterable[str] = ()) -> dict[str, Any]:
     """A diagnostics download, scrubbed and in the fixture format."""
     data = download.get("data", download)
@@ -360,10 +453,21 @@ def fixture_from_diagnostics(download: dict[str, Any], notes: Iterable[str] = ()
             "multidevice": data.get("multidevice") or {},
             "bodies": transport.get("bodies") or {},
             "device_bodies": transport.get("device_bodies") or {},
+            "mode_specs": {
+                href: entry["spec"]
+                for href, entry in (data.get("remembered_mode_specs") or {}).items()
+                if entry.get("in_use")
+            },
         }
     )
 
     resources = clean["resources"]
+    if clean["bodies"]:
+        # Translated again, so a row added since the reporter's version counts.
+        resources = _filled_in(resources, _translated(clean["bodies"], transport.get("family")))
+        for su in clean["siblings"]:
+            if bodies := clean["device_bodies"].get(su["key"]):
+                su["resources"] = _filled_in(su["resources"], _translated(bodies))
     if clean["prefixed"] and _ID_LIST_FIELD in resources.get("/subdevices/vs/0", {}):
         resources["/subdevices/vs/0"][_ID_LIST_FIELD] = clean["prefixed"]
 
@@ -389,10 +493,16 @@ def fixture_from_diagnostics(download: dict[str, Any], notes: Iterable[str] = ()
         "device0": _batch({h: rep for h, rep in resources.items() if h not in probed}),
         "seeds": seeds,
         "probes": probes,
+        "mode_specs": clean["mode_specs"],
         "bodies": clean["bodies"],
         "device_bodies": clean["device_bodies"],
     }
-    return {key: value for key, value in raw.items() if value or key == "device0"}
+    raw = {key: value for key, value in raw.items() if value or key == "device0"}
+    # An empty result is worth keeping too: it was probed, and isn't there.
+    probed_for = any(behind in resources for behind in by_type.WRITE_ONLY_PROBES.values())
+    if "write_only_hrefs" in data and probed_for:
+        raw["write_only"] = list(data["write_only_hrefs"])
+    return raw
 
 
 def residue(raw: dict[str, Any]) -> list[str]:

@@ -11,6 +11,8 @@
 | `device0` | The main device's resources as `{href, rep}` entries. Required. |
 | `seeds` | Each sibling's own batch, by the href that answers it: `/device/1`, `/<uuid>/device/0`. |
 | `probes` | Resources read one at a time, outside any batch, by href. |
+| `write_only` | Hrefs that take writes but never answer a read, which the coordinator found by probing. Some controls exist only with them. Empty means it looked and found none; leave the key out if the download predates it. |
+| `mode_specs` | An oven's remembered `modeSpec` by href, when the live one was empty or missing. |
 | `bodies`, `device_bodies` | An 8888 appliance's responses before translation. `device0` holds the translation. |
 
 Never change a captured value to make a test pass. To test a state the dump doesn't show, copy the resources and edit them in the test.

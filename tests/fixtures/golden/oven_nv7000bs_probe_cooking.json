@@ -22,7 +22,7 @@
     "number.subdevice1_cook_time": {"href": "/operational/state/vs/1", "value": 0, "unit": "min", "range": [0, 1439, 1.0]},
     "number.subdevice1_oven_setpoint": {"href": "/temperatures/vs/1", "value": null, "unit": "°C", "range": [30.0, 270.0, 5.0]},
     "select.oven_mode": {"href": "/mode/vs/0", "value": "Conventional", "options": ["NoOperation", "UpperConvection", "UpperTopConvection", "UpperLargeGrill", "UpperAutocook"]},
-    "select.subdevice1_oven_mode": {"href": "/mode/vs/1", "value": "NoOperation", "options": ["NoOperation", "LowerConvection", "LowerBottomConvection", "LowerBottom"]},
+    "select.subdevice1_oven_mode": {"href": "/mode/vs/1", "value": "NoOperation", "options": ["NoOperation", "LowerConvection", "LowerBottomConvection", "LowerBottom", "LowerAutocook"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.current_temp_c": {"href": "/temperatures/vs/0", "value": 105, "unit": "°C"},
     "sensor.finish_time": {"href": "/operational/state/vs/0", "value": null},

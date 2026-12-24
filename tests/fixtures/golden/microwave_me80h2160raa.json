@@ -8,9 +8,10 @@
     "binary_sensor.display_time_auto_sync": {"href": "/oven/settings/status/vs/0", "value": true},
     "binary_sensor.door_open": {"href": "/oven/status/vs/0", "value": false},
     "binary_sensor.firmware_update": {"href": "/otninformation/vs/0", "value": false},
-    "binary_sensor.front_vent_open": {"href": "/hood/status/vs/0", "value": true},
     "binary_sensor.grease_filter_alarm": {"href": "/hood/status/vs/0", "value": false},
     "binary_sensor.remind_beep": {"href": "/oven/settings/status/vs/0", "value": true},
+    "fan.hood_fan": {"href": "/hood/status/vs/0", "value": "off"},
+    "light.hood_light": {"href": "/hood/status/vs/0", "value": 0},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.cook_finish_time": {"href": "/oven/status/vs/0", "value": null},
     "sensor.cook_time": {"href": "/oven/status/vs/0", "value": 0, "unit": "s"},
@@ -21,6 +22,7 @@
     "sensor.hood_lamp": {"href": "/hood/status/vs/0", "value": "off", "options": ["off", "medium", "on"]},
     "sensor.machine_state": {"href": "/oven/status/vs/0", "value": "idle", "options": ["idle", "active", "pause"]},
     "sensor.power_level": {"href": "/oven/status/vs/0", "value": 0, "unit": "%"},
-    "sensor.sub_operation": {"href": "/oven/status/vs/0", "value": "ready"}
+    "sensor.sub_operation": {"href": "/oven/status/vs/0", "value": "ready"},
+    "switch.front_vent": {"href": "/hood/status/vs/0", "value": true}
   }
 }
