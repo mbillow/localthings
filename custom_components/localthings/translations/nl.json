@@ -747,7 +747,15 @@
           "0b": "Opfrissen met lucht",
           "0d": "Beddengoedverzorging met lucht",
           "0c": "Hygiëne met lucht",
-          "87": "Drogen op rek"
+          "87": "Drogen op rek",
+          "0e": "Intensief",
+          "15": "Strijkvrij",
+          "65": "Wol",
+          "74": "Sportkleding",
+          "7d": "Opfrissen",
+          "7e": "Luchtdrogen",
+          "82": "Kleine lading",
+          "83": "40' Express"
         }
       },
       "dryer_cycle_table_03": {
@@ -1279,7 +1287,15 @@
           "e5": "Handdoeken",
           "c3": "Outdoor",
           "c1": "Power Bubble",
-          "3c": "Energiebesparing"
+          "3c": "Energiebesparing",
+          "0e": "Intensief",
+          "15": "Strijkvrij",
+          "16": "Sport",
+          "21": "Handdoeken",
+          "f2": "Diepe stoom",
+          "f3": "Anti-allergie",
+          "f4": "15' Express",
+          "f5": "Self Clean+"
         }
       },
       "washer_cycle_table_02": {

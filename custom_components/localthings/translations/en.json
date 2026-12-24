@@ -747,7 +747,15 @@
           "0b": "Air Refresh",
           "0d": "Air Bedding Care",
           "0c": "Air Sanitize",
-          "87": "Rack Dry"
+          "87": "Rack Dry",
+          "0e": "Heavy Duty",
+          "15": "Perm Press",
+          "65": "Wool",
+          "74": "Active Wear",
+          "7d": "Refresh",
+          "7e": "Air Fluff",
+          "82": "Small Load",
+          "83": "40' Express"
         }
       },
       "dryer_cycle_table_03": {
@@ -1290,7 +1298,15 @@
           "e5": "Towels",
           "c3": "Outdoor",
           "c1": "Power Bubble",
-          "3c": "Energy Saving"
+          "3c": "Energy Saving",
+          "0e": "Heavy Duty",
+          "15": "Perm Press",
+          "16": "Active Wear",
+          "21": "Towels",
+          "f2": "Deep Steam",
+          "f3": "Allergen",
+          "f4": "15' Express",
+          "f5": "Self Clean+"
         }
       },
       "washer_cycle_table_02": {

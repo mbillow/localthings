@@ -1299,7 +1299,15 @@
           "0b": "Renovación con aire",
           "0d": "Cuidado de ropa de cama con aire",
           "0c": "Higienización con aire",
-          "87": "Secado en rejilla"
+          "87": "Secado en rejilla",
+          "0e": "Servicio intensivo",
+          "15": "Planchado fácil",
+          "65": "Lana",
+          "74": "Ropa deportiva",
+          "7d": "Renovar",
+          "7e": "Aireación",
+          "82": "Carga pequeña",
+          "83": "Express 40'"
         }
       },
       "dryer_cycle_table_03": {
@@ -1831,7 +1839,15 @@
           "e5": "Toallas",
           "c3": "Impermeable",
           "c1": "Power Bubble",
-          "3c": "Ahorro de energía"
+          "3c": "Ahorro de energía",
+          "0e": "Servicio intensivo",
+          "15": "Planchado fácil",
+          "16": "Ropa deportiva",
+          "21": "Toallas",
+          "f2": "Vapor profundo",
+          "f3": "Antialérgico",
+          "f4": "Express 15'",
+          "f5": "Autolimpieza+"
         }
       },
       "washer_cycle_table_02": {

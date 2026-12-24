@@ -747,7 +747,15 @@
           "0b": "Osvežavanje vazduhom",
           "0d": "Nega posteljine vazduhom",
           "0c": "Higijena vazduhom",
-          "87": "Sušenje na rešetki"
+          "87": "Sušenje na rešetki",
+          "0e": "Intenzivno",
+          "15": "Lako održavanje",
+          "65": "Vuna",
+          "74": "Sportska odeća",
+          "7d": "Osvežavanje",
+          "7e": "Provetravanje hladnim vazduhom",
+          "82": "Mala količina veša",
+          "83": "Ekspres 40'"
         }
       },
       "dryer_cycle_table_03": {
@@ -1290,7 +1298,15 @@
           "e5": "Peškiri",
           "c3": "Odeća za spoljne aktivnosti",
           "c1": "Power Bubble",
-          "3c": "Ušteda energije"
+          "3c": "Ušteda energije",
+          "0e": "Intenzivno pranje",
+          "15": "Lako održavanje",
+          "16": "Sportska odeća",
+          "21": "Peškiri",
+          "f2": "Dubinska para",
+          "f3": "Antialergijski program",
+          "f4": "Ekspres 15'",
+          "f5": "Samočišćenje+"
         }
       },
       "washer_cycle_table_02": {

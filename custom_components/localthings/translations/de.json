@@ -747,7 +747,15 @@
           "0b": "Luftauffrischung",
           "0d": "Bettwäschepflege mit Luft",
           "0c": "Hygiene mit Luft",
-          "87": "Trocknen im Trockengestell"
+          "87": "Trocknen im Trockengestell",
+          "0e": "Intensiv",
+          "15": "Pflegeleicht",
+          "65": "Wolle",
+          "74": "Sportkleidung",
+          "7d": "Auffrischen",
+          "7e": "Lüften",
+          "82": "Kleine Beladung",
+          "83": "Express 40'"
         }
       },
       "dryer_cycle_table_03": {
@@ -1242,7 +1250,15 @@
           "e5": "Handtücher",
           "c3": "Outdoor",
           "c1": "Power Bubble",
-          "3c": "Energiesparen"
+          "3c": "Energiesparen",
+          "0e": "Intensiv",
+          "15": "Pflegeleicht",
+          "16": "Sportkleidung",
+          "21": "Handtücher",
+          "f2": "Tiefendampf",
+          "f3": "Anti-Allergie",
+          "f4": "Express 15'",
+          "f5": "Selbstreinigung+"
         }
       },
       "washer_cycle_table_02": {

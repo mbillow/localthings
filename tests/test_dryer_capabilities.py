@@ -207,6 +207,30 @@ def test_reported_table_00_course_codes_are_translated():
     assert confirmed <= translated_states("select", "dryer_cycle_table_00")
 
 
+def test_dv22n6850hx_table_00_course_codes_are_translated():
+    """All 14 Table_00 courses advertised by DV22N6850HX (DA_WM_A51_20_COMMON)
+    have labels matching documented panel labels and per-course masks (#464)."""
+    from custom_components.localthings.catalog import translated_states
+
+    confirmed = {
+        "01",
+        "0e",
+        "15",
+        "23",
+        "56",
+        "65",
+        "74",
+        "7d",
+        "7e",
+        "82",
+        "83",
+        "95",
+        "99",
+        "ec",
+    }
+    assert confirmed <= translated_states("select", "dryer_cycle_table_00")
+
+
 def test_st_dryercourse_is_ignored():
     """/st/dryercourse/vs/0 re-encodes the course exposed via /course/vs/0 and
     is globally ignored -- the mirror of /st/washercourse/vs/0."""

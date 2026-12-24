@@ -747,7 +747,15 @@
           "0b": "Osvieženie vzduchom",
           "0d": "Starostlivosť o posteľnú bielizeň vzduchom",
           "0c": "Hygiena vzduchom",
-          "87": "Sušenie na rošte"
+          "87": "Sušenie na rošte",
+          "0e": "Intenzívny",
+          "15": "Nekrčivá bielizeň",
+          "65": "Vlna",
+          "74": "Športové oblečenie",
+          "7d": "Osvieženie",
+          "7e": "Prevetranie",
+          "82": "Malá náplň",
+          "83": "40-minútový expresný"
         }
       },
       "dryer_cycle_table_03": {
@@ -1279,7 +1287,15 @@
           "e5": "Uteráky",
           "c3": "Outdoor",
           "c1": "Power Bubble",
-          "3c": "Úspora energie"
+          "3c": "Úspora energie",
+          "0e": "Intenzívny",
+          "15": "Nekrčivá bielizeň",
+          "16": "Športové oblečenie",
+          "21": "Uteráky",
+          "f2": "Hĺbková para",
+          "f3": "Antialergénny",
+          "f4": "15-minútový expresný",
+          "f5": "Samočistenie+"
         }
       },
       "washer_cycle_table_02": {
