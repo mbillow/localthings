@@ -169,7 +169,7 @@ class TestSeed:
 
         assert code == 0x45
         assert reps["/st/washercourse/vs/0"] == {PREFIX + "st.courseTable": "Table_00"}
-        assert len(_FakeConnection.log) - before == 4  # with the clock probe
+        assert len(_FakeConnection.log) - before == 5  # with the clock probe and usage log
 
     def test_indexed_dryer_seed_carries_its_course_table(self, transport, monkeypatch):
         transport._family = "TP6X_DRYER_DRUM"

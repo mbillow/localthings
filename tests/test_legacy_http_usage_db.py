@@ -1,4 +1,5 @@
-"""The 8888 dishwasher's energy, from the usage log its record names (#1085).
+"""8888 energy, from the usage log a dishwasher's or washer's record names
+(#1085, #1249).
 
 `EnergyConsumption` carries no reading, only `saveLocation`. The bridge
 serves that file as base64 text: a SQLite database whose `power_usage_table`
@@ -17,6 +18,7 @@ from custom_components.localthings.legacy_http import usage_db_cumulative_wh
 from custom_components.localthings.legacy_http_transport import LegacyHttpTransport
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.batch import parse_device0_batch
+from custom_components.localthings.registry.by_type import washer
 from custom_components.localthings.registry.discovery import discover
 from custom_components.localthings.registry.registry import CAPABILITIES
 from tests.test_legacy_http_transport import _FakeConnection
@@ -266,10 +268,20 @@ class TestTheSweep:
         assert ENERGY not in _sweep(dishwasher)
         assert _usage_reads() == 1
 
-    @pytest.mark.parametrize("device_type", ["Washer", "Dryer"])
+    def test_a_washer_reads_its_log_too(self, dishwasher):
+        """#1249: a TP6X_WW6500 names the same file."""
+        _FakeConnection.routes = _routes(_record("Washer"))
+
+        resources = _sweep(dishwasher)
+        state = flatten(discover(resources, washer.REGISTRY.capabilities), resources)
+
+        assert state["energy_kwh"] == 2044.4
+        assert "EnergyConsumption" not in dishwasher.diagnostics()["unmapped_resources"]
+
+    @pytest.mark.parametrize("device_type", ["Dryer", "Refrigerator"])
     def test_an_unmeasured_type_never_reads_its_log(self, dishwasher, device_type):
-        """A washer's or dryer's log may count in another unit, and a wrong
-        scale in a lifetime total is never corrected."""
+        """Another type's log may count in another unit, and a wrong scale in
+        a lifetime total is never corrected."""
         _FakeConnection.routes = _routes(_record(device_type))
 
         assert ENERGY not in _sweep(dishwasher)
