@@ -480,6 +480,92 @@ COOKTOP_MONITORING = Capability(
 )
 
 
+# Some electric ranges report cooktop status only as tokens in /mode/vs/0's
+# options array. NE59M6850SS/AA testing confirmed the four position bits;
+# unlike /cooktopmonitoring/vs/0, this is not the gas-range mask.
+_OPTIONS = "x.com.samsung.da.options"
+_OPTIONS_BURNERS = (
+    ("front_left_burner", 1),
+    ("rear_left_burner", 2),
+    ("rear_right_burner", 8),
+    ("front_right_burner", 16),
+)
+
+
+def _options_cooktop_mask(rep):
+    options = rep.get(_OPTIONS)
+    if not isinstance(options, list):
+        return None
+    values = [
+        item.removeprefix("Cooktop_")
+        for item in options
+        if isinstance(item, str) and item.startswith("Cooktop_")
+    ]
+    if len(values) != 1 or not values[0].isdecimal():
+        return None
+    mask = int(values[0])
+    # The tested layout uses bits 0, 1, 3, and 4. Bit 2 has not
+    # been identified, so don't interpret unknown masks as all-off.
+    return mask if mask & ~27 == 0 else None
+
+
+def _options_warming_level(rep):
+    options = rep.get(_OPTIONS)
+    if not isinstance(options, list):
+        return None
+    levels = [
+        item.removeprefix("WarmingCenter_")
+        for item in options
+        if isinstance(item, str) and item.startswith("WarmingCenter_")
+    ]
+    if len(levels) != 1 or levels[0] not in ("Off", "Low", "Mid", "High"):
+        return None
+    return levels[0]
+
+
+def _options_burner_fn(bit):
+    def read(rep):
+        mask = _options_cooktop_mask(rep)
+        return None if mask is None else bool(mask & bit)
+
+    return read
+
+
+def _options_cooktop_active(rep):
+    mask = _options_cooktop_mask(rep)
+    warming = _options_warming_level(rep)
+    if mask is None or warming is None:
+        return None
+    return bool(mask) or warming != "Off"
+
+
+OPTIONS_COOKTOP_ENTITIES = (
+    *(
+        BinarySensorDesc(
+            key=key,
+            icon="mdi:stove",
+            rep_fn=_options_burner_fn(bit),
+            exists_fn=lambda rep, resources: _options_cooktop_mask(rep) is not None,
+        )
+        for key, bit in _OPTIONS_BURNERS
+    ),
+    SensorDesc(
+        key="warming_center_level",
+        icon="mdi:heat-wave",
+        rep_fn=_options_warming_level,
+        exists_fn=lambda rep, resources: _options_warming_level(rep) is not None,
+    ),
+    BinarySensorDesc(
+        key="cooktop_active",
+        icon="mdi:stove",
+        rep_fn=_options_cooktop_active,
+        exists_fn=lambda rep, resources: (
+            _options_cooktop_mask(rep) is not None and _options_warming_level(rep) is not None
+        ),
+    ),
+)
+
+
 # ---------------------------------------------------------------------------
 # DAWIT 3.0 oven half (issue #726, OS70H30E / TP1X_DA-KS-RANGE-0103X)
 #
