@@ -288,9 +288,9 @@ class ObserveManager:
                 # Values from writes still settling can echo late as well.
                 echoes = known if known is not None and settling else {}
                 before = _scalar_fields(prior or {})
-                for field, value in _scalar_fields(written).items():
-                    if field in before:
-                        echoes.setdefault(field, set()).update((before[field], value))
+                for name, value in _scalar_fields(written).items():
+                    if name in before:
+                        echoes.setdefault(name, set()).update((before[name], value))
                 self._settle_echoes[href] = echoes
             deadline = now + settle_s
             self._settle_until[href] = deadline
