@@ -1154,13 +1154,27 @@ async def test_a_mac_the_user_set_is_the_only_one_woken(
     assert entry.options[CONF_WAKE_MAC] == "02:00:00:00:00:05"
     await coordinator.av.async_power_on(_media_bound(coordinator))
     assert packets.pop() == (["02:00:00:00:00:05"], ["255.255.255.255"])
-    no_follow.set()  # the first wake is over, so the next one sends
-    await coordinator.av._wake_task
+    # The same address again waits for the wake in progress; another replaces it.
+    await coordinator.av.async_power_on(_media_bound(coordinator))
+    assert packets == []
 
     await _enter_wake_mac(hass, entry, {})
     assert CONF_WAKE_MAC not in entry.options
     await coordinator.av.async_power_on(_media_bound(coordinator))
     assert packets.pop() == ([TV_MAC, HOST_MAC], ["255.255.255.255"])
+
+
+async def test_the_learned_mac_wakes_a_tv_that_reports_none(
+    hass: HomeAssistant, packets, no_follow
+) -> None:
+    entry = _tv_entry(hass, **{CONF_HOST_MAC: HOST_MAC})
+    await _setup_tv(hass, entry)
+    coordinator = hass.data[DOMAIN][entry.entry_id]
+    _switch_off(coordinator)
+
+    await coordinator.av.async_power_on(_media_bound(coordinator))
+
+    assert packets == [([HOST_MAC], ["255.255.255.255"])]
 
 
 async def test_a_mac_the_user_set_wakes_a_tv_that_reports_none(hass: HomeAssistant) -> None:

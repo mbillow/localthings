@@ -90,6 +90,8 @@ class AVControl:
         self.command_lock = asyncio.Lock()
         self._latest_command: dict[tuple[EntityId, str], object] = {}
         self._wake_task: asyncio.Task | None = None
+        # The MACs _wake_task resends to.
+        self._woken_macs: list[str] = []
         self.coming_on = TvTurnOn(coordinator)
         self._closed = False
         # The device registry's MAC, looked up once per registry change:
@@ -139,9 +141,9 @@ class AVControl:
         """The MAC a TV's or projector's magic packet goes to, or None for
         any other family.
 
-        The one the user set, the entry's own, else the device registry's (a
-        MAC another source put on this device -- the entry only stores one a
-        poll reported).
+        The one the user set, the entry's own, the device registry's (a MAC
+        another source put on this device -- the entry only stores one a poll
+        reported), else the one behind the entry's host.
         """
         if not self._wakes_by_packet():
             return None
@@ -155,7 +157,7 @@ class AVControl:
                     EVENT_DEVICE_REGISTRY_UPDATED, self._on_registry_updated
                 )
             self._registry_mac = (self._lookup_registry_mac(),)
-        return self._registry_mac[0]
+        return self._registry_mac[0] or self._coordinator._entry.data.get(CONF_HOST_MAC)
 
     def _wake_macs(self) -> list[str]:
         """Only the MAC the user set, or else _wake_mac, the board's own
@@ -430,8 +432,11 @@ class AVControl:
             if self._closed or self.hass.is_stopping:
                 return
             if self._wake_task is not None and not self._wake_task.done():
-                self._log.debug("Wake-on-LAN already in progress; not sending again")
-                return
+                if macs == self._woken_macs:
+                    self._log.debug("Wake-on-LAN already in progress; not sending again")
+                    return
+                # The user set another address since; the old wake is no use.
+                self._wake_task.cancel()
             targets = await wol.async_targets(self.hass, self._coordinator._entry.data[CONF_HOST])
             if self._closed or self.hass.is_stopping:
                 return
@@ -456,6 +461,7 @@ class AVControl:
             # the regular sub-poll sees its switch turn on; nothing to look for.
             if not self._coordinator.is_tv():
                 return
+            self._woken_macs = macs
             self._wake_task = self.hass.async_create_background_task(
                 self._async_follow_wake(macs, targets), name="localthings_wake"
             )
