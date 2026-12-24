@@ -18,6 +18,8 @@ import time
 from collections.abc import Callable, Iterable, Iterator
 from typing import TYPE_CHECKING
 
+from smartthings_local.errors import FragmentLimitTimeoutError
+
 from .flat import _SKIP_EXACT, _SKIP_PREFIXES, flat_hrefs
 from .subdevices import _iter_oic_res_hrefs
 
@@ -182,10 +184,10 @@ def candidate_hrefs(
                 )
             except Exception as e:
                 logger.debug("%s: %s", key, e)
+                if backoff is not None and isinstance(e, FragmentLimitTimeoutError):
+                    backoff.failed(key)
                 if not transport.fragment_limit_hit:
                     continue
-                if backoff is not None:
-                    backoff.failed(key)
                 if reconnect is None or not reconnect():
                     break
                 asked = False

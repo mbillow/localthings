@@ -314,14 +314,22 @@ def test_entry_fields_for_an_mfl_probe() -> None:
 class _LibrarySession:
     negotiated_fragment_length = 1024
 
-    def __init__(self, too_big=("/course/vs/0",)):
+    def __init__(self, too_big=("/course/vs/0",), survives=False):
         self.too_big = set(too_big)
+        self.survives = survives
+        self.lost = False
         self.gets: list[str] = []
+
+    def pace(self):
+        pass
 
     def get(self, path, query=(), timeout=10.0, **caps):
         href = "/" + "/".join(path)
         self.gets.append(href)
+        if self.lost:
+            raise TimeoutError
         if href in self.too_big:
+            self.lost = not self.survives
             raise FragmentLimitTimeoutError(1024)
         return 0x45, b"\xa0"
 
@@ -341,12 +349,53 @@ def test_the_transport_backs_off_an_href_that_didnt_fit() -> None:
     # The session is gone: nothing more is asked of it.
     with pytest.raises(TimeoutError):
         transport.read(["power", "vs", "0"], timeout=1.0)
-    assert session.gets == ["/power/vs/0", "/course/vs/0"]
+    assert session.gets == ["/power/vs/0", "/course/vs/0", "/oic/d"]
 
     # On the next session the backed-off href answers 4.04 without being asked.
     transport.fragment_limit_hit = False
     assert transport.read(["course", "vs", "0"], timeout=1.0) == (0x84, None)
-    assert session.gets == ["/power/vs/0", "/course/vs/0"]
+    assert session.gets == ["/power/vs/0", "/course/vs/0", "/oic/d"]
+
+
+def test_a_session_that_still_answers_is_kept() -> None:
+    """#1269: a dryer's session outlived the read that got no answer."""
+    backoff = HrefBackoff()
+    transport = DtlsTransport(MOCK_HOST, 49154, auth=cast(Any, object()), href_backoff=backoff)
+    transport._session = cast(Any, _LibrarySession(survives=True))
+
+    with pytest.raises(FragmentLimitTimeoutError):
+        transport.read(["course", "vs", "0"], timeout=1.0)
+    assert not transport.fragment_limit_hit
+    assert backoff.blocked("/course/vs/0")
+    assert transport.read(["power", "vs", "0"], timeout=1.0) == (0x45, {})
+
+
+def test_a_poll_keeps_a_session_that_outlived_device0(hass: HomeAssistant) -> None:
+    coordinator = LocalThingsCoordinator(hass, _mfl_entry(hass))
+    transport = DtlsTransport(MOCK_HOST, 49154, auth=cast(Any, object()))
+    transport._session = cast(Any, _LibrarySession(too_big=["/device/0"], survives=True))
+    coordinator._session = transport
+
+    with pytest.raises(FragmentLimitTimeoutError):
+        coordinator._poll_once()
+    assert coordinator._session is transport
+    assert coordinator._fragment_limit_polls == 1
+
+
+def test_a_filtered_query_the_session_outlived_is_backed_off() -> None:
+    board = _Board({})
+    read = board.read
+
+    def unanswered(path, timeout=None, query=()):
+        if query:
+            raise FragmentLimitTimeoutError(1024)
+        return read(path, timeout, query)
+
+    board.read = cast(Any, unanswered)
+    backoff = HrefBackoff()
+    candidate_hrefs(board, links=[], registry=_WASHER, logger=_LOG, backoff=backoff)
+
+    assert all(backoff.blocked(rt_query_key(rt)) for rt in mfl.registry_rts(_WASHER))
 
 
 def test_a_collection_is_never_backed_off() -> None:

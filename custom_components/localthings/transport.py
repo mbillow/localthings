@@ -190,6 +190,8 @@ class Transport(Protocol):
 
 
 _BATCH_QUERY = ("if=oic.if.b",)
+_LIVENESS_PATH = ["oic", "d"]
+_LIVENESS_TIMEOUT_S = 5.0
 
 
 def _is_index(segment: str) -> bool:
@@ -250,9 +252,9 @@ class DtlsTransport:
         # the batch straight away from then on, one GET instead of two.
         self._batch_paths: set[tuple[str, ...]] = set()
         self._href_backoff = href_backoff
-        # Set when a reply didn't fit the negotiated fragment length. The
-        # session is dead after that on the boards measured (#504), so later
-        # reads fail at once instead of each waiting out its timeout.
+        # Set when a reply didn't fit the negotiated fragment length and the
+        # session stopped answering with it, as on the boards in #504. Later
+        # reads then fail at once instead of each waiting out its timeout.
         self.fragment_limit_hit = False
         self.last_fragment_limit_href: str | None = None
 
@@ -351,7 +353,7 @@ class DtlsTransport:
                 max_blocks=max_blocks,
             )
         except FragmentLimitTimeoutError:
-            self.fragment_limit_hit = True
+            self.fragment_limit_hit = not self._still_answers(session, path_segs)
             self.last_fragment_limit_href = href
             if backoff is not None:
                 backoff.failed(href)
@@ -359,6 +361,19 @@ class DtlsTransport:
         if backoff is not None and _is_success(code):
             backoff.answered(href)
         return code, body
+
+    @staticmethod
+    def _still_answers(session: DtlsCoapSession, failed: Sequence[str]) -> bool:
+        """Whether `session` survived a read the fragment length left
+        unanswered. A DA_WM_TP2_20_COMMON dryer's did (#1269)."""
+        if list(failed) == _LIVENESS_PATH:
+            return False
+        try:
+            session.pace()
+            session.get(_LIVENESS_PATH, timeout=_LIVENESS_TIMEOUT_S)
+        except Exception:
+            return False
+        return True
 
     def _read(
         self,

@@ -978,7 +978,8 @@ def _read_device(
             code, body = transport.read(["device", "0"], timeout=3 * PROBE_GET_TIMEOUT_S)
         except FragmentLimitTimeoutError:
             _LOGGER.debug("%s:%d /device/0 didn't fit the fragment length", host, port)
-            _reconnect(transport, host)
+            if transport.fragment_limit_hit:
+                _reconnect(transport, host)
             code, body = None, None
             mfl_per_href = True
         else:

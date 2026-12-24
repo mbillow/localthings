@@ -1995,7 +1995,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # raising TimeoutError every cycle on an otherwise-fine device.
             code, body = sess.read(_SEED_PATH, timeout=self._POLL_TIMEOUT_S)
         except FragmentLimitTimeoutError:
-            self._close_session()
+            if _fragment_lost(sess):
+                self._close_session()
             self._fragment_limit_polls += 1
             if self._fragment_limit_polls >= self._MFL_SWITCH_AFTER:
                 self._log.info(
