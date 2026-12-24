@@ -851,13 +851,22 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         # honor it (setting the mode also powers the unit on) so a dashboard
         # "turn on to Auto 24" button doesn't set the setpoint alone.
         hvac_mode = kwargs.get("hvac_mode")
+        temp = kwargs.get("temperature")
+        if hvac_mode == HVACMode.OFF:
+            # The setpoint goes first, while a running unit still takes writes,
+            # and a refused one must not leave the unit on (#964).
+            try:
+                if temp is not None:
+                    await self._write_setpoint(temp)
+            finally:
+                await self.async_set_hvac_mode(hvac_mode)
+            return
         if hvac_mode is not None:
             await self.async_set_hvac_mode(hvac_mode)
-            if hvac_mode == HVACMode.OFF:
-                return
-        temp = kwargs.get("temperature")
-        if temp is None:
-            return
+        if temp is not None:
+            await self._write_setpoint(temp)
+
+    async def _write_setpoint(self, temp) -> None:
         # OCF-pair boards write /temperature/desired/0; vendor boards write
         # /temperatures/vs/0 (see airconditioner._climate_write).
         if self._ocf_temp_authoritative():

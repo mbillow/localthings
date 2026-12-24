@@ -631,6 +631,34 @@ async def test_turning_on_in_the_last_mode_still_sets_the_temperature():
     ]
 
 
+async def test_turning_off_with_a_temperature_writes_both():
+    """#964: the setpoint was dropped without an error."""
+    resources = _load_device(FIXTURE)
+    coordinator = _FakeCoordinator(resources)
+
+    await _climate(resources, coordinator).async_set_temperature(
+        hvac_mode=HVACMode.OFF, temperature=20
+    )
+
+    assert [payload for _, payload in coordinator.commands] == [
+        ("temperature_ocf", 20),
+        ("power", False),
+    ]
+
+
+async def test_a_refused_setpoint_still_turns_the_unit_off():
+    resources = _load_device(FIXTURE)
+    coordinator = _FakeCoordinator(resources)
+    coordinator.fail_next = [("temperature_ocf", 20)]
+
+    with pytest.raises(HomeAssistantError):
+        await _climate(resources, coordinator).async_set_temperature(
+            hvac_mode=HVACMode.OFF, temperature=20
+        )
+
+    assert coordinator.commands[-1][1] == ("power", False)
+
+
 def test_preset_comes_from_the_comode_token():
     resources = _load_device(FIXTURE)
     entity = _climate(resources)
