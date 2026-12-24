@@ -78,6 +78,7 @@ from .const import (
     CONF_SERIAL,
     CONF_TRANSPORT,
     CONF_USE_MFL,
+    CONF_WAKE_MAC,
     CREDENTIAL_GUIDE_URL,
     DEFAULT_CAMERA_CASTING,
     DEFAULT_CLOUD_COURSES_ENABLED,
@@ -98,6 +99,7 @@ from .const import (
     SMARTTHINGS_ADVANCED_URL,
     TRANSPORT_LEGACY_HTTP,
     TROUBLESHOOTING_URL,
+    WAKE_FAMILIES,
 )
 from .credentials import (
     DeviceBinding,
@@ -2626,6 +2628,8 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
         )
         if registry_for(family).pushed_hrefs:
             menu.insert(1, "push_input_changes")
+        if family in WAKE_FAMILIES:
+            menu.insert(1, "wake_mac")
         return self.async_show_menu(step_id="init", menu_options=menu)
 
     async def async_step_push_input_changes(
@@ -2646,6 +2650,31 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
                     ): bool,
                 }
             ),
+        )
+
+    async def async_step_wake_mac(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """CONF_WAKE_MAC: see its comment. Left empty goes back to automatic."""
+        from .registry.identity import normalized_mac
+
+        options = dict(self.config_entry.options)
+        entered = options.get(CONF_WAKE_MAC, "")
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            entered = user_input.get(CONF_WAKE_MAC, "").strip()
+            options.pop(CONF_WAKE_MAC, None)
+            if not entered:
+                return self.async_create_entry(data=options)
+            if (mac := normalized_mac(entered)) is not None:
+                return self.async_create_entry(data={**options, CONF_WAKE_MAC: mac})
+            errors = {CONF_WAKE_MAC: "invalid_mac"}
+        return self.async_show_form(
+            step_id="wake_mac",
+            data_schema=vol.Schema(
+                {vol.Optional(CONF_WAKE_MAC, description={"suggested_value": entered}): str}
+            ),
+            errors=errors,
         )
 
     async def async_step_camera_casting(

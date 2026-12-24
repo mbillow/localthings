@@ -3244,7 +3244,8 @@
           "forget_learned_modes": "기억된 모드 지우기",
           "debug_write": "디버그: 리소스에 쓰기",
           "camera_casting": "카메라 전송",
-          "push_input_changes": "즉시 입력 변경"
+          "push_input_changes": "즉시 입력 변경",
+          "wake_mac": "Wake-on-LAN 주소"
         }
       },
       "settings": {
@@ -3337,13 +3338,21 @@
         "data": {
           "push_input_changes": "입력 변경을 Home Assistant로 즉시 전송"
         }
+      },
+      "wake_mac": {
+        "title": "Wake-on-LAN 주소",
+        "description": "LocalThings는 이 기기의 알려진 모든 MAC 주소로 Wake-on-LAN 패킷을 보내 기기를 켭니다. 그래도 켜지지 않으면 작동하는 MAC 주소를 입력하세요. 그러면 패킷이 해당 주소로만 전송됩니다. 자동으로 선택하려면 비워 두세요.",
+        "data": {
+          "wake_mac": "MAC 주소"
+        }
       }
     },
     "error": {
       "empty_payload": "쓸 필드를 하나 이상 입력하세요.",
       "write_failed": "쓰기에 실패했습니다. 자세한 내용은 Home Assistant 로그에서 확인하세요.",
       "cloud_course_name_duplicate": "두 코스의 이름이 같습니다. 이름은 서로 달라야 합니다.",
-      "cloud_course_unknown_course": "이 기기가 제공하지 않는 코스입니다. 목록에서 선택하세요."
+      "cloud_course_unknown_course": "이 기기가 제공하지 않는 코스입니다. 목록에서 선택하세요.",
+      "invalid_mac": "12:34:56:78:9a:bc와 같은 MAC 주소를 입력하세요."
     },
     "abort": {
       "not_loaded": "이 기기는 아직 연결되지 않았습니다. 기기를 불러온 후 다시 시도하세요."

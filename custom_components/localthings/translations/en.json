@@ -3244,7 +3244,8 @@
           "forget_learned_modes": "Forget remembered modes",
           "debug_write": "Debug: write to a resource",
           "camera_casting": "Camera casting",
-          "push_input_changes": "Instant input changes"
+          "push_input_changes": "Instant input changes",
+          "wake_mac": "Wake-on-LAN address"
         }
       },
       "settings": {
@@ -3337,13 +3338,21 @@
         "data": {
           "push_input_changes": "Push input changes to Home Assistant"
         }
+      },
+      "wake_mac": {
+        "title": "Wake-on-LAN address",
+        "description": "LocalThings turns this device on by sending a Wake-on-LAN packet to every MAC address it knows for it. If that doesn't wake it, enter the MAC address that does, and the packet goes only to that one. Leave it empty to choose automatically.",
+        "data": {
+          "wake_mac": "MAC address"
+        }
       }
     },
     "error": {
       "empty_payload": "Enter at least one field to write.",
       "write_failed": "The write failed. Check the Home Assistant logs for details.",
       "cloud_course_name_duplicate": "Two cycles have the same name. Names must be unique.",
-      "cloud_course_unknown_course": "That course isn't one this appliance offers. Pick one from the list."
+      "cloud_course_unknown_course": "That course isn't one this appliance offers. Pick one from the list.",
+      "invalid_mac": "Enter a MAC address such as 12:34:56:78:9a:bc."
     },
     "abort": {
       "not_loaded": "This device isn't connected yet. Try again once it has loaded."

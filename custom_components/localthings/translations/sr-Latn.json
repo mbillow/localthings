@@ -3244,7 +3244,8 @@
           "forget_learned_modes": "Zaboravi zapamćene režime",
           "debug_write": "Otklanjanje grešaka: upisivanje u resurs",
           "camera_casting": "Prenos kamera",
-          "push_input_changes": "Trenutne promene ulaza"
+          "push_input_changes": "Trenutne promene ulaza",
+          "wake_mac": "Wake-on-LAN adresa"
         }
       },
       "settings": {
@@ -3337,13 +3338,21 @@
         "data": {
           "push_input_changes": "Šalji promene ulaza u Home Assistant"
         }
+      },
+      "wake_mac": {
+        "title": "Wake-on-LAN adresa",
+        "description": "LocalThings uključuje ovaj uređaj slanjem Wake-on-LAN paketa na sve njegove poznate MAC adrese. Ako ga to ne probudi, unesite MAC adresu koja radi i paket će se slati samo na nju. Ostavite prazno za automatski izbor.",
+        "data": {
+          "wake_mac": "MAC adresa"
+        }
       }
     },
     "error": {
       "empty_payload": "Unesite najmanje jedno polje za upis.",
       "write_failed": "Upis nije uspeo. Proverite dnevnike (logs) Home Assistant-a za više detalja.",
       "cloud_course_name_duplicate": "Dva ciklusa imaju isto ime. Imena moraju biti jedinstvena.",
-      "cloud_course_unknown_course": "Taj program nije među onima koje ovaj aparat nudi. Izaberite neki sa liste."
+      "cloud_course_unknown_course": "Taj program nije među onima koje ovaj aparat nudi. Izaberite neki sa liste.",
+      "invalid_mac": "Unesite MAC adresu, na primer 12:34:56:78:9a:bc."
     },
     "abort": {
       "not_loaded": "Ovaj uređaj još uvek nije povezan. Pokušajte ponovo kada se učita."

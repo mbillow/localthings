@@ -130,6 +130,9 @@ CONF_MAC = "mac"
 # `host`, so it is another interface of the same appliance (issue #994). A
 # sighting there in standby, when neither answers, is refused too (#1247).
 CONF_SECOND_INTERFACE = "second_interface"
+# The MAC this host's ARP table gave for CONF_HOST while a TV answered there. A
+# dual-Wi-Fi TV reports only its other radio's, which doesn't wake it (#1248).
+CONF_HOST_MAC = "host_mac"
 CONF_MODEL = "model"
 CONF_MANUFACTURER = "manufacturer"
 CONF_DEVICE_TYPE = "device_type"
@@ -191,6 +194,14 @@ DEFAULT_CAMERA_CASTING = False
 # held the SmartThings cloud gets no input or content changes from it.
 CONF_PUSH_INPUT_CHANGES = "push_input_changes"
 DEFAULT_PUSH_INPUT_CHANGES = False
+
+# Families turned on by Wake-on-LAN. The Premiere wakes from its wired MAC
+# with Power On with Mobile on (#1054).
+WAKE_FAMILIES = frozenset({"tv", "projector"})
+
+# Options-flow key (WAKE_FAMILIES): the one MAC the magic packet goes to,
+# instead of every MAC LocalThings knows. Absent means automatic.
+CONF_WAKE_MAC = "wake_mac"
 
 # The subdevices the user switched off in the options flow, as {key: name};
 # the name labels one whose device is gone. A slot can pass the liveness

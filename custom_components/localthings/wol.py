@@ -11,8 +11,11 @@ import socket
 import time
 from collections.abc import Callable, Iterable, Sequence
 from ipaddress import IPv4Interface
+from pathlib import Path
 
 from homeassistant.core import HomeAssistant
+
+from .registry.identity import normalized_mac
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -22,6 +25,7 @@ WOL_PORT = 9
 WOL_PACKETS = 3
 WOL_INTERVAL_S = 0.25
 IPV4_BROADCAST = "255.255.255.255"
+_ARP_TABLE = Path("/proc/net/arp")
 
 
 def magic_packet(mac: str) -> bytes:
@@ -61,6 +65,22 @@ def send_magic_packet(
                     except OSError as err:
                         _LOGGER.debug("Wake-on-LAN to %s failed: %s", target, err)
     return sent
+
+
+def neighbor_mac(host: str) -> str | None:
+    """The MAC this machine's ARP table has for `host`, or None: another
+    subnet, a hostname, or a system without the table. Blocking."""
+    try:
+        rows = _ARP_TABLE.read_text().splitlines()[1:]
+    except OSError:
+        return None
+    for row in rows:
+        # IP address, HW type, flags, HW address, mask, device; an unresolved
+        # row's address is all zeros, which normalized_mac refuses.
+        fields = row.split()
+        if len(fields) >= 4 and fields[0] == host and (mac := normalized_mac(fields[3])):
+            return mac
+    return None
 
 
 async def async_targets(hass: HomeAssistant, host: str) -> list[str]:
