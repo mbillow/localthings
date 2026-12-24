@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_DA-KS-MICROWAVE-01041 combi microwave (model MW7300B, issue #121) -- reports no oneUiVersion; resolved via the '-MICROWAVE-' modelNum token fallback onto its own microwave registry. Shares the oven board family's operational-state/door/connected/recipe-cook Capability objects (reused directly from oven.py), but has its own cooking-mode vocabulary, setpoint bounds, and cavity power-level sensor (capabilities/microwave.py) -- this device's initial routing folded it into the oven registry (issue #121); split into its own device type per user feedback that microwaves shouldn't show up as ovens."
+  ],
   "device0": [
     {
       "rt": [

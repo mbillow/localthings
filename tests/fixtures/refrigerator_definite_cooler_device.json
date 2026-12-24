@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "RT42DG6630B1FZ (issue #186) -- a single-door \"cooler only\" fridge whose /temperature/definite/cooler/vs/0 doesn't match either TEMP_CURRENT_GENERIC's '/temperature/current/' or TEMP_SETPOINT's '/temperature/desired/' href prefix, so temperature control was entirely unbound. Resolved via the new DEFINITE_TEMPERATURE_COOLER capability (a select over the device's own discrete supportedList, not a continuous NumberDesc range -- 5 and 6 aren't valid setpoints on this model). Binds cleanly with zero unbound hrefs."
+  ],
   "device0": [
     {
       "rt": [

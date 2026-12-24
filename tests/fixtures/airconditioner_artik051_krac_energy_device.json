@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "AR12NXWXCWKNEU/ARTIK051_KRAC_18K (issue #193) -- same legacy board generation as the artik051_krac_18k fixture, but this dump has a nonzero cumulativePower. The /100000 scale fix is asserted separately in test_airconditioner_capabilities.py since golden only compares key sets, not values."
+  ],
   "device0": [
     {
       "rt": [

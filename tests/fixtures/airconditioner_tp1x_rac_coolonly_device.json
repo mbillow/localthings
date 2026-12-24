@@ -1,10 +1,9 @@
 {
-  "meta": {
-    "model": "TP1X_DA-AC-RAC-01001_0000",
-    "device_type": "airconditioner",
-    "source": "user diagnostics (scrubbed)",
-    "note": "Cool-only global TP1X RAC variant (airconOptionList AI_RAC_GLOBAL_COOLONLY_3.0). Unlike the other TP1X_DA-AC-RAC dumps, its /otninformation/vs/0 ships no swVersionInfo block, so oneUiVersion is empty and detection must fall back to the hyphenated '-RAC-' modelNum token in for_device_by_model. Adds two hrefs absent from the other AC dumps -- /stepcontrol/vs/0 (manual airflow step) and /remotedeviceinfo/vs/0 (empty paired-device list), both ignored -- and exposes Samsung WindFree via the convenient-mode codes Nano/NanoSleep (in place of the Smart code on other boards; confirmed by an off-vs-on dump diff)."
-  },
+  "notes": [
+    "TP1X_DA-AC-RAC-01001_0000. user diagnostics (scrubbed).",
+    "Cool-only global TP1X RAC variant (airconOptionList AI_RAC_GLOBAL_COOLONLY_3.0). Unlike the other TP1X_DA-AC-RAC dumps, its /otninformation/vs/0 ships no swVersionInfo block, so oneUiVersion is empty and detection must fall back to the hyphenated '-RAC-' modelNum token in for_device_by_model. Adds two hrefs absent from the other AC dumps -- /stepcontrol/vs/0 (manual airflow step) and /remotedeviceinfo/vs/0 (empty paired-device list), both ignored -- and exposes Samsung WindFree via the convenient-mode codes Nano/NanoSleep (in place of the Smart code on other boards; confirmed by an off-vs-on dump diff).",
+    "TP1X_DA-AC-RAC-01001 cool-only global variant (issue #91) whose /otninformation/vs/0 ships no swVersionInfo block -- resolves via the 'RAC' board token in its modelNum."
+  ],
   "device0": [
     {
       "rt": [

@@ -1,5 +1,14 @@
 {
-  "seeds_note": "ViewFinity S9 LS27C902PAUXEN (issue #891), verbatim from the reporter's redacted diagnostics, with the LAN address and the light sensor's per-unit UUID prefix replaced by placeholders.",
+  "notes": [
+    "ViewFinity S9 (#891): the UUID-nested light-sensor copy is covered.",
+    "ViewFinity S9 LS27C902PAUXEN (issue #891), verbatim from the reporter's redacted diagnostics, with the LAN address and the light sensor's per-unit UUID prefix replaced by placeholders."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "x.com.st.d.monitor"
+    ]
+  },
   "device0": [
     {
       "href": "/WiFiConfResURI",

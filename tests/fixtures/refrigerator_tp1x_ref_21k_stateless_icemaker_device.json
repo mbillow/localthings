@@ -1,5 +1,14 @@
 {
-  "seeds_note": "TP1X_REF_21K (issue #876), verbatim from the reporter's redacted diagnostics. /icemaker/one/vs/0 reports no iceMaker.state. Probe-tier /file/list/vs/0, /file/transfer/vs/0 left out: probed separately, never in a batch.",
+  "notes": [
+    "TP1X_REF_21K (#876): an ice maker reporting no iceMaker.state binds.",
+    "TP1X_REF_21K (issue #876), verbatim from the reporter's redacted diagnostics. /icemaker/one/vs/0 reports no iceMaker.state. Probe-tier /file/list/vs/0, /file/transfer/vs/0 left out: probed separately, never in a batch."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.refrigerator"
+    ]
+  },
   "device0": [
     {
       "href": "/alarms/vs/0",

@@ -1,12 +1,14 @@
 {
-  "capture_note": "KQ77SC95A KQ77SC95AFXKR (2023 S95C, Korea); full 66-resource per-href diagnostics snapshot from LocalThings 0.41.0, 2026-12-08, TV on with an HDMI eARC soundbar selected as the sound output. Identity/network/location/content values redacted additionally for publication. device0 is a synthetic wrapper for this flat board, not a real Collection response. Resource values are a snapshot, not a write-support claim; mediaOutput and custom.energyType writes answer 2.04 and change nothing (#895).",
+  "notes": [
+    "KQ77SC95A KQ77SC95AFXKR (2023 S95C, Korea); full 66-resource per-href diagnostics snapshot from LocalThings 0.41.0, 2026-12-08, TV on with an HDMI eARC soundbar selected as the sound output. Identity/network/location/content values redacted additionally for publication. device0 is a synthetic wrapper for this flat board, not a real Collection response. Resource values are a snapshot, not a write-support claim; mediaOutput and custom.energyType writes answer 2.04 and change nothing (#895)."
+  ],
   "identity": {
+    "manufacturer": "Samsung Electronics",
+    "model": "KQ77SC95AFXKR",
     "device_types": [
       "oic.wk.d",
       "oic.d.tv"
-    ],
-    "manufacturer": "Samsung Electronics",
-    "model": "KQ77SC95AFXKR"
+    ]
   },
   "device0": [
     {
@@ -1307,9 +1309,5 @@
         ]
       }
     }
-  ],
-  "device_types": [
-    "oic.wk.d",
-    "oic.d.tv"
   ]
 }

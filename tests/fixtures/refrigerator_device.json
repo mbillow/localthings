@@ -1,9 +1,7 @@
 {
-  "meta": {
-    "ip": "10.0.0.254",
-    "port": 49154,
-    "cert": "ab0b0ac4_fullchain.pem"
-  },
+  "notes": [
+    "TP1X_REF_21K refrigerator, the development unit; model number replaced by a placeholder."
+  ],
   "device0": [
     {
       "rt": [

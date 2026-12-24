@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "AR18CYLZBGEN (issue #569): the TP1X_DA-AC-RAC-01001 board with /oadr/vs/0 and an empty /auxiliaryheater/vs/0."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.airconditioner"
+    ]
+  },
   "device0": [
     {
       "rt": [

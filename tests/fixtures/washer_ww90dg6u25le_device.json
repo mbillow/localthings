@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "A Table_02 front-loader with bubble soak, pre-wash and intensive availability bitmaps in a different course order from its editCourseList (#511)."
+  ],
   "device0": [
     {
       "href": "/course/vs/0",

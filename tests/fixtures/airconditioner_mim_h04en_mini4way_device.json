@@ -1,5 +1,14 @@
 {
-  "seeds_note": "The indoor unit (SAC_GLOBAL_MINI4WAY, AC071RNNDKG) behind a MIM-H04EN Wi-Fi kit, from issue #1201's redacted 0.42.0 diagnostics: the subdevice's canonical view, every rep verbatim except its owner-set name and /file/transfer/vs/0, which LocalThings probes for outside the batch.",
+  "notes": [
+    "SAC_GLOBAL_MINI4WAY indoor unit behind a MIM-H04EN kit (#1201), typed by its kit's /oic/d.",
+    "The indoor unit (SAC_GLOBAL_MINI4WAY, AC071RNNDKG) behind a MIM-H04EN Wi-Fi kit, from issue #1201's redacted 0.42.0 diagnostics: the subdevice's canonical view, every rep verbatim except its owner-set name and /file/transfer/vs/0, which LocalThings probes for outside the batch."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.airconditioner"
+    ]
+  },
   "device0": [
     {
       "rt": [

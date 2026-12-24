@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_DA_AC_DHM_01001_0000 revision (issues #271/#231) additionally reports /display/vs/0 (air_purifier.DISPLAY's exact shape, reused as-is) and /watertank/lighting/vs/0 (new WATERTANK_LIGHTING capability), both unbound on the original issue #88 dump."
+  ],
   "device0": [
     {
       "rt": [

@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_FAC_TIME_23K (issue #270) reports a UV-C LED, a ventilation-alarm toggle, and a second (PM1-rated, no live usage field) dust filter, none previously modeled. Also a 2-in-1 system on this dump (numofsubdevice=2, a UUID-prefixed sibling materializes via the flat fallback) -- the three new/ignored hrefs are fixed on their canonical form so the sibling picks them up too, per the adding-device-support skill's 'never index or prefix a registry href' rule."
+  ],
   "device0": [
     {
       "rt": [

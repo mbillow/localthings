@@ -1,14 +1,15 @@
 {
-  "meta": {
-    "model": "powerbot_7000_17M",
-    "device_type": "robot_vacuum",
-    "source": "issue #659 diagnostics (redacted by the integration); /file/list/vs/0 and /file/transfer/vs/0 left out, as they are probed outside the batch (the transfer read times out on this robot)",
-    "note": "POWERbot R7040 robot vacuum, docked and charging. No /information/vs/0 in the batch and an empty modelNum, so it routes by /oic/d (oic.d.robotcleaner) alone."
-  },
-  "oic_device_types": [
-    "oic.wk.d",
-    "oic.d.robotcleaner"
+  "notes": [
+    "powerbot_7000_17M. issue #659 diagnostics (redacted by the integration); /file/list/vs/0 and /file/transfer/vs/0 left out, as they are probed outside the batch (the transfer read times out on this robot).",
+    "POWERbot R7040 robot vacuum, docked and charging. No /information/vs/0 in the batch and an empty modelNum, so it routes by /oic/d (oic.d.robotcleaner) alone.",
+    "POWERbot R7040 robot vacuum (issue #659): empty modelNum, typed by /oic/d alone."
   ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.robotcleaner"
+    ]
+  },
   "device0": [
     {
       "rt": [

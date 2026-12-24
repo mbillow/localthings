@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "Microfiber laundry-lint filter appliance (issue #475) -- resolves to its own registry via /oic/d's x.com.st.d.microfiberfilter, and binds its water/microfiber filter plus /filterstatus/vs/0 blockage notice."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "x.com.st.d.microfiberfilter"
+    ]
+  },
   "device0": [
     {
       "rt": [

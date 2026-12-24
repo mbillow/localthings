@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "The DV80H27H half of the same reporter's pair (issue #438), idle. Guards the dry_level/dry_time move from read-only sensors to selects driven by the board's own supportedDryLevel/supportedDryTime."
+  ],
   "device0": [
     {
       "rt": [

@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "ARTIK051_DONGLE_REF standalone freezer (issues #77/#83) -- reports no oneUiVersion and a pipe-delimited modelNum ('..._DONGLE_REF|<rest>') that the old '_REF_' substring check missed entirely; resolved via the segment-based check in for_device_by_model. Its door (/door/onedoorfreezer/vs/0) and temperature (/temperature/{current,desired}/freezer/0) hrefs only bind through fridge.py's pattern capabilities, which the 'unknown' fallback never tries -- so this also regression-tests that those resources bind at all once routed to the right registry."
+  ],
   "device0": [
     {
       "rt": [

@@ -1,10 +1,9 @@
 {
-  "meta": {
-    "model": "TP1X_DA-KS-OVEN-0107X (NV7000BS/ET5)",
-    "device_type": "oven",
-    "source": "issue #55 diagnostics (scrubbed)",
-    "note": "Wall oven reports no oneUiVersion; resolved via the '-OVEN-' modelNum token fallback in for_device_by_model, mirroring the '-RANGE-' fallback added for issue #44."
-  },
+  "notes": [
+    "TP1X_DA-KS-OVEN-0107X (NV7000BS/ET5). issue #55 diagnostics (scrubbed).",
+    "Wall oven reports no oneUiVersion; resolved via the '-OVEN-' modelNum token fallback in for_device_by_model, mirroring the '-RANGE-' fallback added for issue #44.",
+    "Wall oven (model TP1X_DA-KS-OVEN-0107X, issue #55) -- reports no oneUiVersion; resolved via the '-OVEN-' modelNum token fallback in for_device_by_model, mirroring the '-RANGE-' fallback added for issue #44. Before that fallback existed the device type came back 'unknown' and every href fell through to the global CAPABILITIES registry instead of the oven family's own."
+  ],
   "device0": [
     {
       "rt": [

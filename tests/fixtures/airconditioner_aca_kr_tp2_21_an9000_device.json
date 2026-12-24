@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "System Fresh Air Ventilator (issue #522): routes only by /oic/d's oic.d.airconditioner, and its modes are ventilation ones."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.airconditioner"
+    ]
+  },
   "device0": [
     {
       "rt": [

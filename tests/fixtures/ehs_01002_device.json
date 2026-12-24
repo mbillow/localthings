@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "Issue #581: a two-zone EHS gets a climate entity per zone."
+  ],
   "device0": [
     {
       "rt": [

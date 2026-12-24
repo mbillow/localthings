@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_REF_21K, EU region variant (issue #165) -- self-reports oneUiVersion \"7.0 Refrigerator\" like the US variant, but additionally carries /rm/control/vs/0 (a bare resource-monitoring poll-interval config, added to the global ignore list) that the US dump doesn't report at all. Door sensors (the reporter's actual ask) were already covered by fridge.DOOR_GENERIC/DOORS_FALLBACK -- this href was the only gap keeping the coverage repair open."
+  ],
   "device0": [
     {
       "rt": [

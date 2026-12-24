@@ -1,14 +1,15 @@
 {
-  "meta": {
-    "model": "TP1X_DA-KS-RANGE-0103X (OS70H30E/AA0)",
-    "device_type": "range",
-    "source": "issue #726 diagnostics (redacted by the integration)",
-    "note": "DAWIT 3.0 range: the oven half is the bare-field /oven/status/vs/0 generation the ME80H microwave uses (#433), with no /oven/vs/0, /mode/vs/0 or /temperatures/vs/0. Typed by /oic/d (oic.d.range)."
-  },
-  "oic_device_types": [
-    "oic.wk.d",
-    "oic.d.range"
+  "notes": [
+    "TP1X_DA-KS-RANGE-0103X (OS70H30E/AA0). issue #726 diagnostics (redacted by the integration).",
+    "DAWIT 3.0 range: the oven half is the bare-field /oven/status/vs/0 generation the ME80H microwave uses (#433), with no /oven/vs/0, /mode/vs/0 or /temperatures/vs/0. Typed by /oic/d (oic.d.range).",
+    "OS70H30E range (issue #726): the DAWIT 3.0 oven half is one bare-field /oven/status/vs/0, typed by /oic/d."
   ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.range"
+    ]
+  },
   "device0": [
     {
       "rt": [

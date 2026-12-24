@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_DA_AC_WAC_01001_0000 (issue #87, Bespoke Window AC AW06C7155EWAZ) reports no oneUiVersion and carries the '_WAC_' (Window Air Conditioner) token instead of '_RAC_'/'_PRAC_'; resolved via the '_WAC_' modelNum fallback in for_device_by_model. Otherwise binds cleanly against the existing airconditioner registry with zero unbound hrefs."
+  ],
   "device0": [
     {
       "rt": [

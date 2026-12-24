@@ -1,12 +1,14 @@
 {
-  "capture_note": "QN90A QE50QN90AATXXU; full 49-resource cached diagnostics snapshot from LocalThings 0.38.0, 2026-11-12. Identity/network/account/content/log/mailbox values redacted additionally for publication. device0 is a synthetic wrapper for this flat board, not a real Collection response; hrefs that timed out may be absent or empty. Resource values are a snapshot, not a write-support claim.",
+  "notes": [
+    "QN90A QE50QN90AATXXU; full 49-resource cached diagnostics snapshot from LocalThings 0.38.0, 2026-11-12. Identity/network/account/content/log/mailbox values redacted additionally for publication. device0 is a synthetic wrapper for this flat board, not a real Collection response; hrefs that timed out may be absent or empty. Resource values are a snapshot, not a write-support claim."
+  ],
   "identity": {
+    "manufacturer": "Samsung Electronics",
+    "model": "QE50QN90AATXXU",
     "device_types": [
       "oic.wk.d",
       "oic.d.tv"
-    ],
-    "manufacturer": "Samsung Electronics",
-    "model": "QE50QN90AATXXU"
+    ]
   },
   "device0": [
     {
@@ -856,9 +858,5 @@
         ]
       }
     }
-  ],
-  "device_types": [
-    "oic.wk.d",
-    "oic.d.tv"
   ]
 }

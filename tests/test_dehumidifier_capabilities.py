@@ -84,8 +84,7 @@ def test_target_humidity_write_contract():
 
 def test_target_humidity_step_reads_live_increment():
     """Step comes from the device's own `increment` field rather than a
-    hardcoded constant -- see the adding-device-support skill's 'never
-    hard-code the one dump's values' section."""
+    hardcoded constant."""
     desc = _desc("target_humidity")
     assert desc.step_fn({"increment": "5"}) == 5
     assert desc.step_fn({"increment": "10"}) == 10

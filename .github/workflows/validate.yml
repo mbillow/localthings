@@ -65,13 +65,13 @@ jobs:
         run: uv sync $SYNC_FLAGS
 
       - name: Run ruff format check
-        run: uv run --no-sync ruff format --check custom_components tests
+        run: uv run --no-sync ruff format --check custom_components tests scripts
 
       - name: Run ruff lint
-        run: uv run --no-sync ruff check custom_components tests
+        run: uv run --no-sync ruff check custom_components tests scripts
 
       - name: Run ty type check
-        run: uv run --no-sync ty check custom_components tests
+        run: uv run --no-sync ty check custom_components tests scripts
 
   tests:
     name: Pytest

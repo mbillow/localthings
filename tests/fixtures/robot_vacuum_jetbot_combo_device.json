@@ -1,5 +1,14 @@
 {
-  "seeds_note": "JETBOT_COMBOT_9X00_24K (Bespoke Jet Bot Combo, issue #838), verbatim from the reporter's redacted diagnostics. The region code was redacted further, and /file/list/vs/0 is left out: it is a probed href, not part of the batch.",
+  "notes": [
+    "Bespoke Jet Bot Combo (#838): mop, station and dock resources.",
+    "JETBOT_COMBOT_9X00_24K (Bespoke Jet Bot Combo, issue #838), verbatim from the reporter's redacted diagnostics. The region code was redacted further, and /file/list/vs/0 is left out: it is a probed href, not part of the batch."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.robotcleaner"
+    ]
+  },
   "device0": [
     {
       "href": "/power/vs/0",

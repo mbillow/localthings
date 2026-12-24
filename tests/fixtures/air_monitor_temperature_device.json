@@ -1,5 +1,8 @@
 {
-  "seeds_note": "Verbatim resources from issue #683's diagnostics download (ASM-KR-TP1-22-ACMB1M, LocalThings 0.35.0); serial and DUID were already redacted by the download.",
+  "notes": [
+    "An Air Monitor Plus unit that also reports /temperatures/vs/0 (#683).",
+    "Verbatim resources from issue #683's diagnostics download (ASM-KR-TP1-22-ACMB1M, LocalThings 0.35.0); serial and DUID were already redacted by the download."
+  ],
   "device0": [
     {
       "rt": [

@@ -1,5 +1,19 @@
 {
-  "seeds_note": "An NV7000BS/EUB (TP1X_DA-KS-OVEN-0107X) Dual Cook with its divider in, rebuilt from diagnostics and live reads of one oven, with the serial, DUID and OCF device id replaced. The lower cavity is a diagnostics capture; the upper cavity's /temperatures/vs/0 and the meatprobe_connected option are verbatim from a read with the probe plugged in and idle (item 1 desired 0, current 31). The rest of device0 is the same diagnostics capture, with Remote Control set on. oic_res is constructed.",
+  "notes": [
+    "An NV7000BS/EUB (TP1X_DA-KS-OVEN-0107X) Dual Cook with its divider in, rebuilt from diagnostics and live reads of one oven, with the serial, DUID and OCF device id replaced. The lower cavity is a diagnostics capture; the upper cavity's /temperatures/vs/0 and the meatprobe_connected option are verbatim from a read with the probe plugged in and idle (item 1 desired 0, current 31). The rest of device0 is the same diagnostics capture, with Remote Control set on. oic_res is constructed."
+  ],
+  "identity": {
+    "resources": {
+      "/oic/res": [
+        {
+          "href": "/device/0"
+        },
+        {
+          "href": "/device/1"
+        }
+      ]
+    }
+  },
   "device0": [
     {
       "x.com.samsung.devcol": "collection"
@@ -322,14 +336,6 @@
       }
     }
   ],
-  "oic_res": [
-    {
-      "href": "/device/0"
-    },
-    {
-      "href": "/device/1"
-    }
-  ],
   "seeds": {
     "/device/1": [
       {
@@ -451,6 +457,5 @@
         }
       }
     ]
-  },
-  "probes": {}
+  }
 }

@@ -10,11 +10,11 @@ from custom_components.localthings.registry.adapter import _key
 from custom_components.localthings.registry.by_type import refrigerator
 from custom_components.localthings.registry.capabilities.fridge import ICEMAKER_GENERIC
 from custom_components.localthings.registry.discovery import discover
-from tests.conftest import _load_resources
+from tests.conftest import _load_device
 
 
 def test_two_doors_get_distinct_keys():
-    resources = _load_resources("10.0.0.254")
+    resources = _load_device("refrigerator")
     reg = refrigerator.REGISTRY
     bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
     door_keys = sorted(_key(b) for b in bound if _key(b).startswith("door"))
@@ -23,7 +23,7 @@ def test_two_doors_get_distinct_keys():
 
 
 def test_two_ice_makers_get_distinct_keys():
-    resources = _load_resources("10.0.0.254")
+    resources = _load_device("refrigerator")
     reg = refrigerator.REGISTRY
     bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
     ice_keys = sorted(_key(b) for b in bound if _key(b).startswith("icemaker_"))

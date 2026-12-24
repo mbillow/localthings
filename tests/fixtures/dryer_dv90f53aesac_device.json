@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "AWM-US-M64-25-DV90 / DV90F53AESAC dryer, added with an OwnerPSK (issue #435)."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.dryer"
+    ]
+  },
   "device0": [
     {
       "rt": [

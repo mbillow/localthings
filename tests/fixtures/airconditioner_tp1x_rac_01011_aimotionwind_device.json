@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "AR80H12CAAWNSK (issue #554): the TP1X_DA-AC-RAC-01011 board with the AI motion wind picker."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.airconditioner"
+    ]
+  },
   "device0": [
     {
       "rt": [

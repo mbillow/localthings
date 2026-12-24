@@ -1,15 +1,17 @@
 {
-  "state_keys": [
-    "alarm_code",
-    "battery",
-    "battery_charging",
-    "child_lock",
-    "cleaning_mode",
-    "power_switch",
-    "repeated_cleaning",
-    "robot_movement",
-    "robot_sound",
-    "robot_status",
-    "vacuum"
-  ]
+  "device_type": "robot_vacuum",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.battery_charging": {"href": "/mode/vs/0", "value": true},
+    "binary_sensor.child_lock": {"href": "/mode/vs/0", "value": true},
+    "select.cleaning_mode": {"href": "/mode/vs/0", "value": "Stop", "options": ["Auto", "Part", "Repeat", "Manual", "Stop"]},
+    "select.robot_sound": {"href": "/mode/vs/0", "value": "SoundEffect", "options": ["SoundEffect", "Mute"]},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
+    "sensor.battery": {"href": "/energy/battery/0", "value": 100, "unit": "%"},
+    "sensor.robot_movement": {"href": "/movement/vs/0", "value": "Stop"},
+    "sensor.robot_status": {"href": "/mode/vs/0", "value": "charging", "options": ["homing", "alarm", "idle", "charging", "reserve", "poweroff", "viewset", "after", "point", "pause", "cleaning"]},
+    "switch.power_switch": {"href": "/power/0", "value": true},
+    "switch.repeated_cleaning": {"href": "/mode/vs/0", "value": false},
+    "vacuum.vacuum": {"href": "/mode/vs/0", "value": "docked"}
+  }
 }

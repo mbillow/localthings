@@ -1,5 +1,14 @@
 {
-  "seeds_note": "HW-Q700C (issue #796), verbatim from the reporter's redacted diagnostics. The Alexa code challenge and the nearby speaker's nickname and id were redacted further.",
+  "notes": [
+    "Media resources under /sec/networkaudio/av/ (#796).",
+    "HW-Q700C (issue #796), verbatim from the reporter's redacted diagnostics. The Alexa code challenge and the nearby speaker's nickname and id were redacted further."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.networkaudio"
+    ]
+  },
   "device0": [
     {
       "href": "/WiFiConfResURI",

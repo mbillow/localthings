@@ -1,15 +1,18 @@
 {
-  "state_keys": [
-    "alarm_code",
-    "diagnosis_status",
-    "energy_kwh",
-    "filter_activity",
-    "filter_blockage",
-    "filter_status",
-    "filter_usage",
-    "firmware_update",
-    "machine_state",
-    "power_switch",
-    "remote_control"
-  ]
+  "device_type": "microfiber_filter",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.filter_blockage": {"href": "/filterstatus/vs/0", "value": false},
+    "binary_sensor.firmware_update": {"href": "/otninformation/vs/0", "value": false},
+    "binary_sensor.power_switch": {"href": "/power/0", "value": true},
+    "binary_sensor.remote_control": {"href": "/remotectrl/0", "value": false},
+    "button.filter_reset": {"href": "/filter/waterfilter/vs/0"},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": null, "options": ["ready"]},
+    "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 1.3, "unit": "kWh"},
+    "sensor.filter_activity": {"href": "/operational/state/vs/0", "value": "waiting", "options": ["none", "filtering", "bypassing", "waiting", "stopping", "sensing"]},
+    "sensor.filter_status": {"href": "/filter/waterfilter/vs/0", "value": "normal", "options": ["normal", "wash", "replace"]},
+    "sensor.filter_usage": {"href": "/filter/waterfilter/vs/0", "value": "0", "unit": "%"},
+    "sensor.machine_state": {"href": "/operational/state/vs/0", "value": "idle", "options": ["idle", "active", "pause"]}
+  }
 }

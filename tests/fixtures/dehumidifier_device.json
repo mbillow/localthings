@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_DA_AC_DHM_01001_0000 (issue #88, AY18CG7500GED) shares the DA_AC_ board family with the room-AC models but carries the '_DHM_' token; resolved via the '_DHM_' modelNum fallback in for_device_by_model into a dedicated dehumidifier registry (target humidity, operating mode, reused AC filter/auto-clean/mute-once capabilities)."
+  ],
   "device0": [
     {
       "rt": [

@@ -1,5 +1,8 @@
 {
-  "seeds_note": "Verbatim from the issue #626 reporter's diagnostics download (AMF-WW-TP1-22-COMMON microfiber filter), with the serial and OTN DUID replaced. /file/list/vs/0 is a probe-tier read mixed into the diagnostics cache, so it lives in `probes`; /file/transfer/vs/0's usage-database blob is left out.",
+  "notes": [
+    "Issue #626's microfiber filter, whose /oic/d answered empty: routed by its AMF board token, with every href bound and none of the washer's cycle entities.",
+    "Verbatim from the issue #626 reporter's diagnostics download (AMF-WW-TP1-22-COMMON microfiber filter), with the serial and OTN DUID replaced. /file/list/vs/0 is a probe-tier read mixed into the diagnostics cache, so it lives in `probes`; /file/transfer/vs/0's usage-database blob is left out."
+  ],
   "device0": [
     {
       "x.com.samsung.devcol": "collection"

@@ -1,10 +1,13 @@
 {
-  "state_keys": [
-    "channel",
-    "media_player",
-    "network_connection",
-    "now_showing",
-    "open_app",
-    "picture_mode"
-  ]
+  "device_type": "monitor",
+  "unbound_hrefs": [],
+  "entities": {
+    "media_player.media_player": {"href": "/sec/tv/switch/binary", "value": "on"},
+    "remote.remote": {"href": "/sec/tv/uicontrol"},
+    "select.open_app": {"href": "/sec/tv/launchapp", "value": null, "options": ["apps", "browser", "channel list", "connection guide", "guide", "home", "menu", "schedule manager", "search all", "setup remote controller", "sources", "tvplus", "usb"]},
+    "select.picture_mode": {"href": "/sec/tv/mode/picture", "value": "modeEntertainment", "options": ["modeEntertainment", "modeStandardPC"]},
+    "sensor.channel": {"href": "/sec/tv/channel", "value": null},
+    "sensor.network_connection": {"href": "/WiFiConfResURI", "value": "wifi", "options": ["ethernet", "wifi"]},
+    "sensor.now_showing": {"href": "/sec/tv/contentinfo", "value": ""}
+  }
 }

@@ -1,5 +1,7 @@
 {
-  "seeds_note": "NZ64N7757GK cooktop (ARTIK051_GB_CT_001) with an NK24N9804VB hood paired over Bluetooth. device0 (less the probed /file/list/vs/0) and the /device/1 reps are a LocalThings 0.41.0 diagnostics download; the /device/1 entries without a rep were listed so by a live read of the batch. The hood's /mode/vs/1 and /power/vs/1 read Off here and stayed Off while its light and fan ran, whether switched by a write or on the hood.",
+  "notes": [
+    "NZ64N7757GK cooktop (ARTIK051_GB_CT_001) with an NK24N9804VB hood paired over Bluetooth. device0 (less the probed /file/list/vs/0) and the /device/1 reps are a LocalThings 0.41.0 diagnostics download; the /device/1 entries without a rep were listed so by a live read of the batch. The hood's /mode/vs/1 and /power/vs/1 read Off here and stayed Off while its light and fan ran, whether switched by a write or on the hood."
+  ],
   "device0": [
     {
       "rt": [
@@ -165,7 +167,6 @@
       }
     }
   ],
-  "oic_res": [],
   "seeds": {
     "/device/1": [
       {

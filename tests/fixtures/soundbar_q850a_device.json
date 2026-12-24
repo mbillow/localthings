@@ -1,5 +1,14 @@
 {
-  "seeds_note": "HW-Q850A (issue #877), verbatim from the reporter's redacted diagnostics.",
+  "notes": [
+    "HW-Q850A (#877): every href binds, btConnectionType included.",
+    "HW-Q850A (issue #877), verbatim from the reporter's redacted diagnostics."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.networkaudio"
+    ]
+  },
   "device0": [
     {
       "href": "/WiFiConfResURI",

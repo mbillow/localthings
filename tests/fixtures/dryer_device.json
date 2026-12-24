@@ -1,10 +1,8 @@
 {
-  "meta": {
-    "model": "DV90BB5245AES1",
-    "device_type": "dryer",
-    "source": "issue #14 diagnostics (scrubbed)",
-    "note": "First full dryer /device/0 dump. DA_WM_TP1_21_COMMON board."
-  },
+  "notes": [
+    "DV90BB5245AES1. issue #14 diagnostics (scrubbed).",
+    "First full dryer /device/0 dump. DA_WM_TP1_21_COMMON board."
+  ],
   "device0": [
     {
       "rt": [

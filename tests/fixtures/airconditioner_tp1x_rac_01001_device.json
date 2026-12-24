@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_DA-AC-RAC-01001_0000 (model AR07C9150HZN, issue #155) -- binds cleanly against the existing airconditioner registry with zero unbound hrefs (the registry/discovery side was never the gap here). Its /wind/strength/vs/0 reports supportedModes \"0\"/\"31\"-\"35\" instead of the \"0\"-\"4\" scale climate.py's _DEVICE_TO_FAN was built from, which silently dropped every fan speed but Auto -- see test_airconditioner_tp1x_rac_01001_fan.py for the climate-level fix."
+  ],
   "device0": [
     {
       "rt": [

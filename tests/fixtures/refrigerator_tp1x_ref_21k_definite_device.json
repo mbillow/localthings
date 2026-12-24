@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_REF_21K (issue #229) reports the discrete definite-setpoint pattern (issue #186) on *both* compartments -- previously only the cooler half was modeled; DEFINITE_TEMPERATURE_FREEZER covers the freezer's identical-shape /temperature/definite/freezer/vs/0."
+  ],
   "device0": [
     {
       "rt": [

@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "ARTIK051_TVTL_18K (issue #56) -- reports no oneUiVersion; resolved via the '_TVTL_' modelNum token fallback in for_device_by_model."
+  ],
   "device0": [
     {
       "rt": [

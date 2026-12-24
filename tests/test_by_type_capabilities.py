@@ -1,47 +1,9 @@
 """Tests for device-type registries and DOOR_GENERIC pattern capability."""
 
-import json
-from pathlib import Path
-
 from custom_components.localthings.registry.adapter import _key
-from custom_components.localthings.registry.by_type import dishwasher, refrigerator
+from custom_components.localthings.registry.by_type import refrigerator
 from custom_components.localthings.registry.capabilities import fridge
 from custom_components.localthings.registry.discovery import discover
-from tests.conftest import _load_resources
-
-GOLDEN = Path(__file__).parent / "fixtures" / "golden"
-
-
-# ---------------------------------------------------------------------------
-# Integration: dishwasher and refrigerator registries
-# ---------------------------------------------------------------------------
-
-
-def test_dishwasher_registry_discovers_expected_keys():
-    """Discover over dishwasher dump and verify golden state_keys are a subset."""
-    resources = _load_resources("10.0.0.129")
-    reg = dishwasher.REGISTRY
-    bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
-    actual_keys = {_key(b) for b in bound}
-    golden = json.loads((GOLDEN / "dishwasher.json").read_text())
-    golden_keys = set(golden["state_keys"])
-    missing = golden_keys - actual_keys
-    assert not missing, f"Golden keys not found in dishwasher discover output:\n  {sorted(missing)}"
-
-
-def test_refrigerator_registry_discovers_expected_keys():
-    """Discover over refrigerator dump and verify golden state_keys are a subset."""
-    resources = _load_resources("10.0.0.254")
-    reg = refrigerator.REGISTRY
-    bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
-    actual_keys = {_key(b) for b in bound}
-    golden = json.loads((GOLDEN / "refrigerator.json").read_text())
-    golden_keys = set(golden["state_keys"])
-    missing = golden_keys - actual_keys
-    assert not missing, (
-        f"Golden keys not found in refrigerator discover output:\n  {sorted(missing)}"
-    )
-
 
 # ---------------------------------------------------------------------------
 # DOOR_GENERIC pattern capability unit tests

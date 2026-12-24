@@ -1,22 +1,23 @@
 {
-  "state_keys": [
-    "air_sensing_state",
-    "alarm_code",
-    "clean_level",
-    "device_active",
-    "energy_kwh",
-    "firmware_update",
-    "hepa_filter_status",
-    "hepa_filter_usage",
-    "last_air_sensing_level",
-    "last_air_sensing_time",
-    "periodic_air_sensing",
-    "periodic_sensing_skip_status",
-    "power_switch",
-    "sensing_interval",
-    "sensing_mode",
-    "sensing_skip_end",
-    "sensing_skip_start",
-    "wind_strength_fan"
-  ]
+  "device_type": "air_purifier",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.device_active": {"href": "/devicespecificinfo/vs/0", "value": true},
+    "binary_sensor.firmware_update": {"href": "/otninformation/vs/0", "value": false},
+    "button.hepa_filter_reset": {"href": "/filter/hepafilter/vs/0"},
+    "fan.wind_strength_fan": {"href": "/wind/strength/vs/0", "value": "91"},
+    "number.sensing_interval": {"href": "/airlevelcheck/vs/0", "value": 10, "unit": "min", "range": [1, 60, 1]},
+    "sensor.air_sensing_state": {"href": "/airlevelcheck/vs/0", "value": "NonProcessing"},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
+    "sensor.clean_level": {"href": "/sensors/vs/0", "value": 1},
+    "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 12.691, "unit": "kWh"},
+    "sensor.hepa_filter_status": {"href": "/filter/hepafilter/vs/0", "value": "normal", "options": ["normal", "wash", "replace"]},
+    "sensor.hepa_filter_usage": {"href": "/filter/hepafilter/vs/0", "value": 9, "unit": "%"},
+    "sensor.last_air_sensing_level": {"href": "/airlevelcheck/vs/0", "value": "Kr1"},
+    "sensor.last_air_sensing_time": {"href": "/airlevelcheck/vs/0", "value": "<datetime>"},
+    "switch.periodic_sensing_skip_status": {"href": "/airlevelcheck/vs/0", "value": false},
+    "switch.power_switch": {"href": "/power/0", "value": true},
+    "time.sensing_skip_end": {"href": "/airlevelcheck/vs/0", "value": "00:00:00"},
+    "time.sensing_skip_start": {"href": "/airlevelcheck/vs/0", "value": "00:00:00"}
+  }
 }

@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_REF_21K, air-filter-equipped variant (issue #318) -- reports /filter/airdustfilter/vs/0 (internal deodorizing filter), the one unbound href on this dump. Unlike airconditioner.AIR_FILTER's filterUsage/filterCapacity pair, this board's filterUsage is already a 0-100 percentage with no filterCapacity to divide by."
+  ],
   "device0": [
     {
       "rt": [

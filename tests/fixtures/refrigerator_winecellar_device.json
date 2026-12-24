@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "Wine-cellar refrigerator variant (issue #328) -- resolves via /oic/d's x.com.st.d.winecellar, same TP1X_REF_21K board as the other two. Adds the deodorizing filter at its own href, the multi-compartment pantry select, and the table-revision info resource."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "x.com.st.d.winecellar"
+    ]
+  },
   "device0": [
     {
       "rt": [

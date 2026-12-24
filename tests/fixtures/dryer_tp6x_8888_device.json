@@ -1,5 +1,9 @@
 {
-  "seeds_note": "Canonical hrefs generated with legacy_http.to_resources from the real issue #646 capture in dryer_tp6x_dv80m8214aw_cooling_8888.json; these hrefs are bridge mappings, not appliance-served OCF resources.",
+  "notes": [
+    "DV80M8214AW over 8888 (#646), typed by its record's `deviceSubType`.",
+    "Canonical hrefs generated with legacy_http.to_resources from the real issue #646 capture in dryer_tp6x_dv80m8214aw_cooling_8888.json; these hrefs are bridge mappings, not appliance-served OCF resources.",
+    "/st/dryercourse/vs/0 is not from the appliance: legacy_http.course_table declares it for this family, as the transport does."
+  ],
   "device0": [
     {
       "href": "/kidslock/vs/0",
@@ -105,6 +109,12 @@
             "x.com.samsung.da.triggeredTime": "REDACTED"
           }
         ]
+      }
+    },
+    {
+      "href": "/st/dryercourse/vs/0",
+      "rep": {
+        "x.com.samsung.da.st.courseTable": "Table_00"
       }
     }
   ]
