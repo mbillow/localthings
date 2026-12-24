@@ -1,12 +1,15 @@
 {
-  "state_keys": [
-    "air_filter_status",
-    "air_filter_usage",
-    "air_filter_usage_hours",
-    "alarm_code",
-    "erv_fan_speed",
-    "erv_mode",
-    "erv_power",
-    "remote_control"
-  ]
+  "device_type": "airconditioner",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.remote_control": {"href": "/remotectrl/vs/0", "value": true},
+    "button.air_filter_reset": {"href": "/filter/airdustfilter/vs/0"},
+    "select.erv_fan_speed": {"href": "/airflow/vs/0", "value": "2", "options": ["2", "3", "4"]},
+    "select.erv_mode": {"href": "/mode/ventilator/vs/0", "value": "HeatEx", "options": ["Auto", "HeatEx", "Bypass", "Sleep"]},
+    "sensor.air_filter_status": {"href": "/filter/airdustfilter/vs/0", "value": "normal", "options": ["normal", "wash", "replace"]},
+    "sensor.air_filter_usage": {"href": "/filter/airdustfilter/vs/0", "value": 0, "unit": "%"},
+    "sensor.air_filter_usage_hours": {"href": "/filter/airdustfilter/vs/0", "value": 0.0, "unit": "h"},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "DA_SAC_E_E000", "options": ["none"]},
+    "switch.erv_power": {"href": "/power/ventilator/vs/0", "value": false}
+  }
 }

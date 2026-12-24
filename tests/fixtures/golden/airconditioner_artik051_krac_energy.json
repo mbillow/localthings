@@ -1,20 +1,25 @@
 {
-  "state_keys": [
-    "air_monitoring",
-    "alarm_code",
-    "auto_clean_legacy",
-    "auto_clean_progress_legacy",
-    "beep",
-    "climate",
-    "current_temperature_c",
-    "diagnosis_status",
-    "display_light",
-    "energy_kwh",
-    "filter_alarm_time",
-    "filter_time",
-    "good_sleep",
-    "humidity",
-    "outdoor_temperature",
-    "spi"
-  ]
+  "device_type": "airconditioner",
+  "unbound_hrefs": [],
+  "entities": {
+    "button.auto_clean_stop": {"href": "/mode/vs/0"},
+    "button.diagnosis_start": {"href": "/diagnosis/vs/0"},
+    "button.filter_time_reset": {"href": "/mode/vs/0"},
+    "climate.climate": {"href": "/mode/vs/0", "value": "Cool"},
+    "number.good_sleep": {"href": "/mode/vs/0", "value": 0.0, "unit": "h", "range": [0, 12, 0.5]},
+    "select.filter_alarm_time": {"href": "/mode/vs/0", "value": "500", "options": ["180", "300", "500", "700"]},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
+    "sensor.auto_clean_progress_legacy": {"href": "/mode/vs/0", "value": 0.0, "unit": "%"},
+    "sensor.current_temperature_c": {"href": "/temperature/current/0", "value": 23.0, "unit": "°C"},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 1174.3, "unit": "kWh"},
+    "sensor.filter_time": {"href": "/mode/vs/0", "value": 142.5, "unit": "h"},
+    "sensor.humidity": {"href": "/humidity/vs/0", "value": null, "unit": "%"},
+    "sensor.outdoor_temperature": {"href": "/mode/vs/0", "value": 30.0, "unit": "°C"},
+    "switch.air_monitoring": {"href": "/mode/vs/0", "value": false},
+    "switch.auto_clean_legacy": {"href": "/mode/vs/0", "value": false},
+    "switch.beep": {"href": "/mode/vs/0", "value": true},
+    "switch.display_light": {"href": "/mode/vs/0", "value": true},
+    "switch.spi": {"href": "/mode/vs/0", "value": false}
+  }
 }

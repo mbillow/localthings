@@ -9,7 +9,7 @@ together, including device_info_for/via_device and the "no phantom
 from __future__ import annotations
 
 import asyncio
-from typing import Any, cast
+from typing import cast
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
@@ -407,7 +407,7 @@ async def test_flat_subdevice_materializes_and_repolls_end_to_end(hass: HomeAssi
     # FakeCoapSession's `seeds` is typed `dict[str, list]` for the common
     # batch-list shape, but (per its own docstring) also legitimately holds
     # plain Property maps for probe-style hrefs like these two.
-    seeds_map = cast("dict[str, Any]", cast(FakeCoapSession, coordinator._session).seeds)
+    seeds_map = cast(FakeCoapSession, coordinator._session).seeds
     seeds_map[f"/{_SUB_UUID}/temperature/current/0"] = {
         "range": [18.0, 30.0],
         "units": "C",

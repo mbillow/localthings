@@ -1,5 +1,24 @@
 {
-  "seeds_note": "Verbatim from a second diagnostics download of the same NV7000BS/EUB (TP1X_DA-KS-OVEN-0107X) as oven_nv7000bs_dual_cook, taken idle with the divider back in (/connected/vs/1 = On): the upper cavity then lists only Upper* modes with defaultMode UpperConvection, while the lower cavity's own list is unchanged. The serial, DUID and OCF device id are replaced. device0 holds the coordinator's cache, and seeds['/device/1'] the lower cavity's resources de-canonicalized to the '/vs/1' hrefs it answers on. oic_res is constructed from subdevice_probes.",
+  "notes": [
+    "The same NV7000BS/EUB with its divider inserted: both cavities then name themselves, and the entity set matches the divider-out capture.",
+    "Verbatim from a second diagnostics download of the same NV7000BS/EUB (TP1X_DA-KS-OVEN-0107X) as oven_nv7000bs_dual_cook, taken idle with the divider back in (/connected/vs/1 = On): the upper cavity then lists only Upper* modes with defaultMode UpperConvection, while the lower cavity's own list is unchanged. The serial, DUID and OCF device id are replaced. device0 holds the coordinator's cache, and seeds['/device/1'] the lower cavity's resources de-canonicalized to the '/vs/1' hrefs it answers on. oic_res is constructed from subdevice_probes."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.oven"
+    ],
+    "resources": {
+      "/oic/res": [
+        {
+          "href": "/device/0"
+        },
+        {
+          "href": "/device/1"
+        }
+      ]
+    }
+  },
   "device0": [
     {
       "x.com.samsung.devcol": "collection"
@@ -329,14 +348,6 @@
       }
     }
   ],
-  "oic_res": [
-    {
-      "href": "/device/0"
-    },
-    {
-      "href": "/device/1"
-    }
-  ],
   "seeds": {
     "/device/1": [
       {
@@ -458,6 +469,5 @@
         }
       }
     ]
-  },
-  "probes": {}
+  }
 }

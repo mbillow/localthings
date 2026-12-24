@@ -1,19 +1,15 @@
 """Samsung RF32CB532012EM: two compartments, two ice makers and no monthly totals."""
 
-import json
-
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import resolve
 from custom_components.localthings.registry.discovery import discover
-from tests.conftest import FIXTURES, _load_device
+from scripts.device_fixtures import load_fixture
+from tests.conftest import _load_device
 
 
 def test_mx_refrigerator_readings():
     resources = _load_device("refrigerator_tp1x_ref_21k_mx")
-    dump = json.loads((FIXTURES / "refrigerator_tp1x_ref_21k_mx_device.json").read_text())
-    identity = dump["identity"]
-    device_types = tuple(identity["device_types"])
-    assert device_types == tuple(identity["resources"]["/oic/d"]["rt"])
+    device_types = load_fixture("refrigerator_tp1x_ref_21k_mx").device_types
     reg = resolve(resources, device_types=device_types)
     assert reg is not None
     assert reg.name == "refrigerator"

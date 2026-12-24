@@ -13,6 +13,18 @@ on:
 
 permissions: {}
 
+concurrency:
+  # A new push to a pull request cancels the run it replaces. Runs on main
+  # each get their own group, so every commit there is checked.
+  group: validate-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  # Everyone else runs the versions in uv.lock. The nightly run takes the
+  # newest of everything, so a release that breaks us shows up there instead
+  # of on someone's pull request.
+  SYNC_FLAGS: ${{ github.event_name == 'schedule' && '--upgrade' || '--locked' }}
+
 jobs:
   hassfest:
     name: Hassfest validation
@@ -43,24 +55,23 @@ jobs:
       - name: Checkout the repository
         uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.14"
+          enable-cache: true
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements-dev.txt
+        run: uv sync $SYNC_FLAGS
 
       - name: Run ruff format check
-        run: ruff format --check custom_components tests
+        run: uv run --no-sync ruff format --check custom_components tests scripts
 
       - name: Run ruff lint
-        run: ruff check custom_components tests
+        run: uv run --no-sync ruff check custom_components tests scripts
 
       - name: Run ty type check
-        run: ty check custom_components tests
+        run: uv run --no-sync ty check custom_components tests scripts
 
   tests:
     name: Pytest
@@ -69,15 +80,42 @@ jobs:
       - name: Checkout the repository
         uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.14"
+          enable-cache: true
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements-dev.txt
+        run: uv sync $SYNC_FLAGS
 
       - name: Run tests
-        run: pytest tests/ -q -n auto
+        run: uv run --no-sync pytest tests/ -q -n auto
+
+  tests-min-core:
+    name: Pytest (oldest supported core)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v7
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked --no-default-groups --group min-core
+
+      - name: Check that this is the core hacs.json declares
+        run: |
+          declared=$(jq -r .homeassistant hacs.json)
+          installed=$(uv run --no-sync python -c 'from importlib.metadata import version; print(version("homeassistant"))')
+          if [ "$declared" != "$installed" ]; then
+            echo "::error::hacs.json declares $declared, but the min-core group installs $installed"
+            exit 1
+          fi
+
+      - name: Run tests
+        run: uv run --no-sync pytest tests/ -q -n auto

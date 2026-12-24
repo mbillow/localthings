@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "Washer/dryer combo units carry a writable dryLevel field on /washer/vs/0 itself, with no separate dryer resource -- issue #22. Also gains drum_clean_last_cleaned (issue #258) -- see washer_wa8000t for why."
+  ],
   "device0": [
     {
       "rt": [

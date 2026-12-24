@@ -1,11 +1,9 @@
 {
-  "capture_note": "RF32CB532012EM (Mexico); Home Assistant diagnostics download from LocalThings 0.42.0, 2026-12-19. All 36 resources from data.resources with values unchanged: 34 in device0 and the two file reads under probes. device0 is a synthetic wrapper for this flat board, not a real Collection response. identity is the download's data.identity block, with the OCF device ID redacted.",
-  "device_types": [
-    "oic.wk.d",
-    "oic.d.refrigerator"
+  "notes": [
+    "RF32CB532012EM (Mexico); Home Assistant diagnostics download from LocalThings 0.42.0, 2026-12-19. All 36 resources from data.resources with values unchanged: 34 in device0 and the two file reads under probes. device0 is a synthetic wrapper for this flat board, not a real Collection response. identity is the download's data.identity block, with the OCF device ID redacted.",
+    "Both hrefs sit outside the /device/0 batch. LocalThings read them with its probe tier and folded them into the diagnostics data.resources; they are copied from that download unchanged."
   ],
   "identity": {
-    "ocf_device_id": "**REDACTED**",
     "manufacturer": "Samsung Electronics",
     "model": "TP1X_REF_21K|00165941|00020259031711304103000021010000",
     "device_types": [
@@ -838,6 +836,5 @@
         }
       ]
     }
-  },
-  "probes_note": "Both hrefs sit outside the /device/0 batch. LocalThings read them with its probe tier and folded them into the diagnostics data.resources; they are copied from that download unchanged."
+  }
 }

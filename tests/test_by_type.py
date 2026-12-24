@@ -1,6 +1,5 @@
 """Tests for samsung_appliance/registry/by_type."""
 
-import json
 from typing import cast
 
 import pytest
@@ -841,12 +840,11 @@ class TestOneUiVersionIsNotConsulted:
         carries no board token of its own: `SAC` is shared with the EHS's
         `SAC_EHS_MONO`."""
         from custom_components.localthings.registry.by_type import resolve
-        from tests.conftest import FIXTURES
+        from scripts.device_fixtures import load_fixture
 
         seen = 0
         for name, resources in all_device_fixtures.items():
-            raw = json.loads((FIXTURES / f"{name}_device.json").read_text())
-            device_types = tuple(raw.get("oic_device_types", ()))
+            device_types = load_fixture(name).device_types
             one_ui = (
                 resources.get("/otninformation/vs/0", {})
                 .get("swVersionInfo", {})

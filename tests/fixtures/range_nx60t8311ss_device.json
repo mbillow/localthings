@@ -1,4 +1,14 @@
 {
+  "notes": [
+    "Gas NX60T8311SS/AA (issue #444), the first TP2X range in the corpus, captured with all five burners lit so /cooktopmonitoring/vs/0's bitmask entities are exercised non-zero.",
+    "Verbatim /device/0 capture from a gas NX60T8311SS/AA (TP2X_DA-KS-RANGE-0101X) with all five burners lit (cooktopMonitoring 31), oven idle. Serial and DUID redacted by the diagnostics download; devcol head constructed."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.range"
+    ]
+  },
   "device0": [
     {
       "rt": [
@@ -250,6 +260,5 @@
         ]
       }
     }
-  ],
-  "seeds_note": "Verbatim /device/0 capture from a gas NX60T8311SS/AA (TP2X_DA-KS-RANGE-0101X) with all five burners lit (cooktopMonitoring 31), oven idle. Serial and DUID redacted by the diagnostics download; devcol head constructed."
+  ]
 }

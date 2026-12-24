@@ -1,9 +1,9 @@
 {
-  "meta": {
-    "note": "Samsung NV9000D induction cooktop (NV9000D-/KO2). Scrubbed real /device/0 dump captured for compatibility regression coverage. This firmware starts directly with /connectionconfig/vs/0 instead of a device-level collection representation.",
-    "model": "TP1X_DA-KS-COOKTOP-01011",
-    "product": "NV9000D-/KO2"
-  },
+  "notes": [
+    "TP1X_DA-KS-COOKTOP-01011 NV9000D-/KO2.",
+    "Samsung NV9000D induction cooktop (NV9000D-/KO2). Scrubbed real /device/0 dump captured for compatibility regression coverage. This firmware starts directly with /connectionconfig/vs/0 instead of a device-level collection representation.",
+    "NV9000D-/KO2 compatibility fixture: the same three-burner registry, with the safety-shutoff status but without optional probe/hood resources."
+  ],
   "device0": [
     {
       "href": "/connectionconfig/vs/0",

@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP2X_WATERPURIFIER_20K coffee-capable variant (issue #107) adds /favorite/coffee/vs/0, /favorite/hotwater/vs/0, and three static coffee-recipe resources not present in issue #90's original dump. This fixture's /setting/waterpurifier/vs/0 turns out to report no supportedHotTemperatures either (only hotwaterLevel/hotwaterRange, the same shape issue #196 surfaced) -- so hot_water_temperature dropped out of this golden when the #196 fix (see water_purifier.DISPENSE's exists_fn) landed. This fixture was quietly hitting the same 'unknown' bug all along; the registry-level golden just had no way to show it since flatten()'s state dict doesn't model select option membership."
+  ],
   "device0": [
     {
       "rt": [

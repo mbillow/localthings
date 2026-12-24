@@ -1,4 +1,14 @@
 {
+  "notes": [
+    "AVT-WW-TP1-22-TOUCHOTN (issue #414), the first purifier in the corpus whose /sensors/vs/0 lists only CleanLevel. Its golden is the other AVT/ VTWW purifiers' minus dust/fine_dust/super_fine_dust/odor, which is the point: those four used to be created here and read unknown forever.",
+    "Verbatim /device/0 capture from an AVT-WW-TP1-22-TOUCHOTN air purifier (reported in issue #414 as an AP70F03102RVD), powered on and running. Its /sensors/vs/0 lists a single CleanLevel item -- no Dust/FineDust/SuperFineDust/Odor -- which is the only thing that distinguishes it from the other AVT/VTWW purifier fixtures and the reason it's in the corpus. Serial, DUID and MACs redacted by the diagnostics download; the WiFi SSID by hand, since that build predates redact.py's ssid rule. Devcol head constructed."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.airpurifier"
+    ]
+  },
   "device0": [
     {
       "rt": [
@@ -324,6 +334,5 @@
         "connectedApSsid": "**REDACTED**"
       }
     }
-  ],
-  "seeds_note": "Verbatim /device/0 capture from an AVT-WW-TP1-22-TOUCHOTN air purifier (reported in issue #414 as an AP70F03102RVD), powered on and running. Its /sensors/vs/0 lists a single CleanLevel item -- no Dust/FineDust/SuperFineDust/Odor -- which is the only thing that distinguishes it from the other AVT/VTWW purifier fixtures and the reason it's in the corpus. Serial, DUID and MACs redacted by the diagnostics download; the WiFi SSID by hand, since that build predates redact.py's ssid rule. Devcol head constructed."
+  ]
 }

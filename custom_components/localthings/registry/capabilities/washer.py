@@ -235,11 +235,16 @@ WASHER_SETTINGS = Capability(
         # sharing this registry without a wash surface would otherwise get.
         #
         # Options are narrowed to the selected course, as the dryer's are.
+        #
+        # A change made on the panel just after a write shows at once: the
+        # washer pushes it within a second, and holding it back for the
+        # settle window delayed it by up to a minute (#1040).
         SelectDesc(
             key="wash_temperature",
             field=_TEMPERATURE,
             icon="mdi:thermometer-water",
             entity_category="config",
+            settle_yields_to_change=True,
             options=_app_locked("temperature", _TEMPERATURE, _temperature_options),
             display_fn=_temperature_label,
             exists_fn=_wash_control_present("waterTemperature"),
@@ -253,6 +258,7 @@ WASHER_SETTINGS = Capability(
             field="x.com.samsung.da.spinLevel",
             icon="mdi:sync",
             entity_category="config",
+            settle_yields_to_change=True,
             options=_app_locked(
                 "spin",
                 "x.com.samsung.da.spinLevel",
@@ -273,6 +279,7 @@ WASHER_SETTINGS = Capability(
             field=_RINSE,
             icon="mdi:water-sync",
             entity_category="config",
+            settle_yields_to_change=True,
             options=_app_locked("rinse", _RINSE, _rinse_options),
             exists_fn=_wash_control_present("rinseCycles"),
             write_fn=lambda p, rep, href=None: (
@@ -285,6 +292,7 @@ WASHER_SETTINGS = Capability(
             field="x.com.samsung.da.soilLevel",
             icon="mdi:liquid-spot",
             entity_category="config",
+            settle_yields_to_change=True,
             options=course_narrowed_options(
                 OPTION_KIND_SOIL,
                 "x.com.samsung.da.soilLevel",

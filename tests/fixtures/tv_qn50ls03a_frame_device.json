@@ -1,5 +1,14 @@
 {
-  "seeds_note": "The Frame QN50LS03AAGXZS (issue #868), verbatim from the reporter's redacted diagnostics.",
+  "notes": [
+    "The Frame 2021 (#868): its category flag is covered.",
+    "The Frame QN50LS03AAGXZS (issue #868), verbatim from the reporter's redacted diagnostics."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.tv"
+    ]
+  },
   "device0": [
     {
       "href": "/WiFiConfResURI",

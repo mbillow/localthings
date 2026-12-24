@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "AWM-US-M64-24-WD80 washer-dryer (issue #784): sound settings bound."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.washer"
+    ]
+  },
   "device0": [
     {
       "rt": [

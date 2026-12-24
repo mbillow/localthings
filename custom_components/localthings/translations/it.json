@@ -640,7 +640,9 @@
           "85": "Delicato",
           "0c": "Express",
           "0d": "Autopulizia",
-          "87": "Solo risciacquo"
+          "87": "Solo risciacquo",
+          "01": "Prelavaggio",
+          "13": "Bicchieri e tazze"
         }
       },
       "dishwasher_cycle_dw8700b": {
@@ -1400,7 +1402,11 @@
           "ad": "AI OptiWash+Asciugatura",
           "59": "Pronto da stirare",
           "a8": "Asciugatura a tempo",
-          "aa": "Arieggiatura"
+          "aa": "Arieggiatura",
+          "92": "Jeans",
+          "91": "Risparmio energetico",
+          "4f": "Pulizia cestello Eco",
+          "4d": "Pulizia cestello intensiva"
         }
       },
       "washer_dry_level": {

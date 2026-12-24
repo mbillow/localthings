@@ -1,10 +1,9 @@
 {
-  "meta": {
-    "model": "TP1X_DA-AC-RAC-01001_0000",
-    "device_type": "airconditioner",
-    "source": "issue #38 diagnostics (scrubbed)",
-    "note": "Newer TP1X RAC board (oneUiVersion '7.0 Air conditioner') with a fuller resource set than the ARTIK051/TP2X boards: display light, self-check, mute-once, and a circuit-breaker current-limit setting."
-  },
+  "notes": [
+    "TP1X_DA-AC-RAC-01001_0000. issue #38 diagnostics (scrubbed).",
+    "Newer TP1X RAC board (oneUiVersion '7.0 Air conditioner') with a fuller resource set than the ARTIK051/TP2X boards: display light, self-check, mute-once, and a circuit-breaker current-limit setting.",
+    "TP1X_DA-AC-RAC-01001_0000 (issue #38) -- fuller RAC board with display light, self-check, mute-once, and a current-limit setting."
+  ],
   "device0": [
     {
       "rt": [

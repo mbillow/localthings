@@ -130,30 +130,6 @@ async def test_defers_rather_than_consuming_the_migration_without_the_recorder(
     assert entry.version == 4
 
 
-async def test_omits_unit_class_on_an_older_home_assistant(hass: HomeAssistant) -> None:
-    """`new_unit_class` only exists from HA 2025.11, and hacs.json still
-    declares 2025.2 as the minimum. Passing it to the older signature is a
-    TypeError out of async_migrate_entry, which fails the whole entry -- so
-    the kwarg is feature-detected rather than assumed.
-
-    Stands in for an older HA by patching in that exact signature; the
-    autospec'd tests above cover the modern one.
-    """
-    entry = _entry(hass, "air_purifier")
-    _add_sensor(hass, entry, "dust")
-
-    seen: list[dict] = []
-
-    def old_signature(hass, statistic_id, *, new_statistic_id=None, **kwargs):
-        seen.append(kwargs)
-
-    with patch(RELABEL, old_signature):
-        assert await async_migrate_entry(hass, entry) is True
-
-    assert seen == [{"new_unit_of_measurement": CONCENTRATION_MICROGRAMS_PER_CUBIC_METER}]
-    assert entry.version == 4
-
-
 async def test_a_relabel_failure_never_fails_the_entry(hass: HomeAssistant) -> None:
     """Relabelling is a convenience -- without it the user gets HA's own
     units_changed repair, which is where they were before. An older HA whose

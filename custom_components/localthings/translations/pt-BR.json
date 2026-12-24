@@ -640,7 +640,9 @@
           "a8": "Expresso",
           "8c": "Extra silencioso",
           "88": "Autolimpeza",
-          "87": "Somente enxágue"
+          "87": "Somente enxágue",
+          "01": "Pré-lavagem",
+          "13": "Copos e xícaras"
         }
       },
       "dishwasher_cycle_dw8700b": {
@@ -1400,7 +1402,11 @@
           "ad": "AI OptiWash + secar",
           "59": "Antirrugas",
           "a8": "Secagem por tempo",
-          "aa": "Arejar sem aquecer"
+          "aa": "Arejar sem aquecer",
+          "92": "Jeans",
+          "91": "Economia de energia",
+          "4f": "Lavagem do tambor Eco",
+          "4d": "Lavagem intensiva do tambor"
         }
       },
       "washer_dry_level": {

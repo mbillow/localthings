@@ -405,14 +405,11 @@ def test_gas_dryer_type_is_named():
 def test_the_tp6x_dryer_labels_its_cycles_from_dryer_table_00():
     """#888: the DV80M8214AW serves no course table, so its cycle select
     showed raw codes such as 93 (Iron Dry) until the family declared one."""
-    from custom_components.localthings.legacy_http import course_table
     from custom_components.localthings.registry.by_type import resolve
     from custom_components.localthings.registry.discovery import discover
     from tests.conftest import _load_device
 
     resources = _load_device("dryer_tp6x_8888")
-    family = resources["/information/vs/0"]["x.com.samsung.da.description"]
-    resources.update(course_table(family))
     registry = resolve(resources)
     assert registry is not None and registry.name == "dryer"
     bound = discover(resources, registry.capabilities, registry.pattern_capabilities)

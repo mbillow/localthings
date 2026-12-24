@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "AWM-US-M64-25-WD80 / WD90F53AVS washer-dryer (issue #786)."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.washer"
+    ]
+  },
   "device0": [
     {
       "rt": [

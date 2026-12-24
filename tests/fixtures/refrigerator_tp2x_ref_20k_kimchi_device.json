@@ -1,8 +1,18 @@
 {
+  "notes": [
+    "A different physical unit reporting the same \"TP2X_REF_20K\" modelNum string as refrigerator_tp2x_ref_20k (issue #26's second reporter) -- a 3-compartment kimchi refrigerator with no flex zone, doors/icemaker, or freezer/cooler split, but its own /status/kimchi/<slot>/vs/0 and /kimchidoors/top/vs/0 resources (fridge.KIMCHI_ZONE/KIMCHI_DOOR_GENERIC)."
+  ],
   "device0": [
     {
-      "rt": ["x.com.samsung.devcol", "oic.wk.col"],
-      "if": ["oic.if.baseline", "oic.if.ll", "oic.if.b"]
+      "rt": [
+        "x.com.samsung.devcol",
+        "oic.wk.col"
+      ],
+      "if": [
+        "oic.if.baseline",
+        "oic.if.ll",
+        "oic.if.b"
+      ]
     },
     {
       "href": "/alarms/vs/0",

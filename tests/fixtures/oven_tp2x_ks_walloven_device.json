@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "TP2X_DA-KS-WALLOVEN-000002 (issue #300), a steam-oven-class board (water tank, descale, pyro-free) quite unlike the NV7000BS-class board oven.py's write comments were written against. /diagnosis/vs/0 was the dump's only unbound href, now covered via dishwasher.DIAGNOSIS. The board's options[] also has no UpperLamp_ token at all -- confirms LAMP's new exists_fn keeps it from registering a phantom switch here, same fastpreheat/NaturalSteam-class gap issue #183 fixed on its siblings."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.oven"
+    ]
+  },
   "device0": [
     {
       "rt": [

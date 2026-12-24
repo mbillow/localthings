@@ -329,3 +329,10 @@ class TestRinseAidEmpty:
     def test_alarm_code_sensor_is_kept(self):
         keys = [e.key for e in dishwasher.ALARMS.entities]
         assert keys == ["alarm_code", "rinse_aid_empty"]
+
+    def test_dw90f79f1u01_capture_reads_on(self):
+        # Captured with RinseA_Empty firing alongside DoorA_Opened.
+        from tests.conftest import _load_device
+
+        resources = _load_device("dishwasher_dw90f79f1u01")
+        assert self._desc().rep_fn(resources["/alarms/vs/0"]) is True

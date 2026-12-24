@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "DVE50A8600V/A3 (issue #79) -- description pairs two model numbers ('..._DVE50A8800_8600/...'), so the true 'DV' consumer-model token sits one segment before the actual last segment ('8600'). The old last-segment-only check missed it and fell back to 'unknown'; resolved via _consumer_model_key scanning segments from the end. This board reports supportedDryLevel but no dryTime/supportedDryTime at all, so it lost its permanently-empty dry_time key when that descriptor became a select gated on the supported list (issue #438)."
+  ],
   "device0": [
     {
       "rt": [

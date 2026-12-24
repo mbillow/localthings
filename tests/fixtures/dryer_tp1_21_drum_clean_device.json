@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "DA_WM_TP1_21_COMMON/DV9400B (issue #258) is the first dryer dump with live DrumCleanProposal_/WashingTimes_ tokens (dryer's default fixture only ever had 'DrumCleanLog_Empty', same as the parallel washer capability started from) -- locks in the new drum_clean_cycles_remaining/ drum_clean_last_cleaned entities, including the dryer-specific '|'-joined multi-timestamp DrumCleanLog_ shape."
+  ],
   "device0": [
     {
       "rt": [

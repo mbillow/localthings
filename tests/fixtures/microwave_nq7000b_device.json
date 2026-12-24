@@ -1,9 +1,14 @@
 {
-  "meta": {
-    "model": "TP1X_DA-KS-OVEN-01061 (NQ7000B-/EU4)",
-    "device_type": "microwave",
-    "source": "issue #496 diagnostics (scrubbed)",
-    "note": "Compact oven with microwave. Declares oic.d.oven (oic.wk.d, oic.d.oven) and carries an OVEN board token, but its /oven/vs/0 cavity reports powerLevel and supportedModes lists the MicroWave* modes, so it routes to the microwave registry like the Qooker MW7500A."
+  "notes": [
+    "TP1X_DA-KS-OVEN-01061 (NQ7000B-/EU4). issue #496 diagnostics (scrubbed).",
+    "Compact oven with microwave. Declares oic.d.oven (oic.wk.d, oic.d.oven) and carries an OVEN board token, but its /oven/vs/0 cavity reports powerLevel and supportedModes lists the MicroWave* modes, so it routes to the microwave registry like the Qooker MW7500A.",
+    "TP1X_DA-KS-OVEN-01061 compact oven with microwave (NQ7000B-/EU4, issue #496). Declares oic.d.oven, but routes to the microwave registry on its MicroWave-mode + /oven/vs/0 surface like the Qooker; its lamp is the oven-style 'UpperLamp' token."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.oven"
+    ]
   },
   "device0": [
     {

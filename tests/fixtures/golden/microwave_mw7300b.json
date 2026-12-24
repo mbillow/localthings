@@ -1,23 +1,27 @@
 {
-  "state_keys": [
-    "alarm_code",
-    "cavity_state",
-    "child_lock",
-    "cloud_connected",
-    "cook_time",
-    "cooking_mode",
-    "current_temp_c",
-    "cycle_active",
-    "door_open",
-    "energy_kwh",
-    "finish_time",
-    "firmware_update",
-    "machine_state",
-    "operation_time_minutes",
-    "power_level",
-    "progress_percentage",
-    "remote_control",
-    "setpoint",
-    "sound"
-  ]
+  "device_type": "microwave",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.child_lock": {"href": "/kidslock/vs/0", "value": true},
+    "binary_sensor.cloud_connected": {"href": "/connected/vs/0", "value": true},
+    "binary_sensor.cycle_active": {"href": "/operational/state/vs/0", "value": false},
+    "binary_sensor.door_open": {"href": "/doors/vs/0", "value": false},
+    "binary_sensor.firmware_update": {"href": "/otninformation/vs/0", "value": false},
+    "binary_sensor.remote_control": {"href": "/remotectrl/vs/0", "value": false},
+    "button.start_cooking": {"href": "/operational/state/vs/0"},
+    "button.stop": {"href": "/operational/state/vs/0"},
+    "number.cook_time": {"href": "/operational/state/vs/0", "value": 0, "unit": "min", "range": [0, 1439, 1.0]},
+    "number.setpoint": {"href": "/temperatures/vs/0", "value": 0, "unit": "°C", "range": [40.0, 200.0, 5.0]},
+    "select.cooking_mode": {"href": "/mode/vs/0", "value": "NoOperation", "options": ["NoOperation", "Autocook", "AutocookCustom", "Convection", "AirFryer", "Grill", "MicroWave", "MicroWaveGrill", "MicroWaveConvection", "Deodorization"]},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
+    "sensor.cavity_state": {"href": "/oven/vs/0", "value": "ready", "options": ["ready", "preheat", "cooking", "finish"]},
+    "sensor.current_temp_c": {"href": "/temperatures/vs/0", "value": 1, "unit": "°C"},
+    "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 91.8, "unit": "kWh"},
+    "sensor.finish_time": {"href": "/operational/state/vs/0", "value": null},
+    "sensor.machine_state": {"href": "/operational/state/vs/0", "value": "idle", "options": ["idle", "active", "pause"]},
+    "sensor.operation_time_minutes": {"href": "/operational/state/vs/0", "value": 0, "unit": "min"},
+    "sensor.power_level": {"href": "/oven/vs/0", "value": 0, "unit": "W"},
+    "sensor.progress_percentage": {"href": "/operational/state/vs/0", "value": 0, "unit": "%"},
+    "switch.sound": {"href": "/mode/vs/0", "value": false}
+  }
 }

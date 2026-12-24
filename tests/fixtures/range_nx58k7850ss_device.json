@@ -1,5 +1,24 @@
 {
-  "seeds_note": "Verbatim from the issue #624 reporter's diagnostics download (NX58K7850SS Flex Duo gas range), with the serial replaced. device0 is the master (upper cavity and cooktop); seeds['/device/1'] is the lower cavity, de-canonicalized back to the '/vs/1' hrefs it answers on the wire. Probe-tier reads mixed into the diagnostics cache live in `probes`. oic_res is reduced to the two /device/N links the dump's /oic/res advertises (subdevice_probes: /device/1 true, /multidevice/vs/0 false).",
+  "notes": [
+    "The issue #624 Flex Duo gas range: its lower cavity is an indexed subdevice, and both cavities report the oven's diagnosisStart shape, which left them with unbound hrefs before the range bound it.",
+    "Verbatim from the issue #624 reporter's diagnostics download (NX58K7850SS Flex Duo gas range), with the serial replaced. device0 is the master (upper cavity and cooktop); seeds['/device/1'] is the lower cavity, de-canonicalized back to the '/vs/1' hrefs it answers on the wire. Probe-tier reads mixed into the diagnostics cache live in `probes`. oic_res is reduced to the two /device/N links the dump's /oic/res advertises (subdevice_probes: /device/1 true, /multidevice/vs/0 false)."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.range"
+    ],
+    "resources": {
+      "/oic/res": [
+        {
+          "href": "/device/0"
+        },
+        {
+          "href": "/device/1"
+        }
+      ]
+    }
+  },
   "device0": [
     {
       "x.com.samsung.devcol": "collection"
@@ -220,14 +239,6 @@
           }
         ]
       }
-    }
-  ],
-  "oic_res": [
-    {
-      "href": "/device/0"
-    },
-    {
-      "href": "/device/1"
     }
   ],
   "seeds": {

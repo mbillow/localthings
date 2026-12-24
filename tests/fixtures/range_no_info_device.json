@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "NE63B8411SS (issue #74) -- reports no oneUiVersion *and* no /information/vs/0 at all, so neither for_device nor for_device_by_model has anything to key off; resolved via the 'Bake'- in-supportedModes + /cooktopmonitoring/vs/0 signature in for_device_by_resources. This board's local API has no per-burner /cooktop/status/vs/0 array either -- only the coarse /cooktopmonitoring/vs/0 monitoring resource covered by range.py's COOKTOP_MONITORING."
+  ],
   "device0": [
     {
       "rt": [

@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP2X_FAC_BORA_21K Wind-Free 2-in-1 (floor-standing + wall-mounted indoor units sharing one outdoor unit and one local IP, issues #150/#153) -- reports no oneUiVersion; resolved via the '_FAC_' modelNum fallback. Binds cleanly against the existing airconditioner registry (including a real climate entity, the actual reported gap) with zero unbound hrefs -- /subdevices/vs/0 and /runn/vs/0 are the only hrefs this board reports that no other AC family does, both added to _AC_IGNORED as undocumented/not-locally-actionable."
+  ],
   "device0": [
     {
       "rt": [

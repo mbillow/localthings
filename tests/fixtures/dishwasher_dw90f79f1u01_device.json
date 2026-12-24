@@ -1,19 +1,289 @@
 {
-  "meta": {
-    "note": "DW90F79F1U01 (ADW-WW-RTL-24-AILITE, DW8000F-class). Resources verbatim from the owner's redacted diagnostics download; /file/transfer/vs/0's usage blob emptied. Reports sanitizingwash and addRinse on /dishwasher/vs/0; no alarm was firing at capture time."
+  "notes": [
+    "DW90F79F1U01 (ADW-WW-RTL-24-AILITE, DW8000F-class), captured with RinseA_Empty firing alongside DoorA_Opened.",
+    "First dump to report sanitizingwash and addRinse on /dishwasher/vs/0, so the sanitize and add_rinse switches and the rinse_aid_empty binary sensor bind from real board data."
+  ],
+  "identity": {
+    "manufacturer": "Samsung Electronics",
+    "model": "ADW-WW-RTL-24-AILITE|90000541|400002000019130059C1000500E10000",
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.dishwasher"
+    ],
+    "resources": {
+      "/oic/p": {
+        "rt": [
+          "oic.wk.p"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.r"
+        ],
+        "vid": "DA-WM-DW-01011",
+        "mnsl": "http://www.samsung.com",
+        "mnfv": "ADW-WW-RTL-24-AILITE_30260114",
+        "mnhw": "Realtek",
+        "mnos": "TizenRT 4.0",
+        "mnpv": "SYSTEM 2.0",
+        "mnmo": "ADW-WW-RTL-24-AILITE|90000541|400002000019130059C1000500E10000",
+        "mnml": "http://www.samsung.com",
+        "mnmn": "Samsung Electronics",
+        "pi": "00000000-0000-0000-0000-000000000001"
+      },
+      "/oic/d": {
+        "rt": [
+          "oic.wk.d",
+          "oic.d.dishwasher"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.r"
+        ],
+        "di": "00000000-0000-0000-0000-000000000001",
+        "dmv": "res.1.1.0,sh.1.1.0",
+        "icv": "core.1.1.0",
+        "n": "**REDACTED**"
+      },
+      "/oic/res": [
+        {
+          "di": "00000000-0000-0000-0000-000000000001",
+          "links": [
+            {
+              "href": "/oic/sec/doxm",
+              "rt": [
+                "oic.r.doxm"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49154,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/oic/sec/pstat",
+              "rt": [
+                "oic.r.pstat"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49154,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/oic/d",
+              "rt": [
+                "oic.wk.d",
+                "oic.d.dishwasher"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/oic/p",
+              "rt": [
+                "oic.wk.p"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/multidevice/vs/0",
+              "rt": [
+                "x.com.samsung.da.multidevice"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/EasySetupResURI",
+              "rt": [
+                "oic.r.easysetup"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.ll",
+                "oic.if.b"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 49154,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/WiFiConfResURI",
+              "rt": [
+                "oic.wk.wifi"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49154,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/CoapCloudConfResURI",
+              "rt": [
+                "oic.wk.cloudserver"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49154,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/DevConfResURI",
+              "rt": [
+                "oic.wk.devconf"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49154,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/devicelog/connectioninfo",
+              "rt": [
+                "x.com.samsung.devicelog"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/devicelog/file",
+              "rt": [
+                "x.com.samsung.devicelog.file"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/calmconnection/command",
+              "rt": [
+                "x.com.samsung.calmconnection.command"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49154,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/provisioninginfo",
+              "rt": [
+                "x.com.samsung.provisioninginfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/sec/accesspointlist",
+              "rt": [
+                "x.com.samsung.accesspointlist"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/autoreconnect/ap",
+              "rt": [
+                "x.com.samsung.autoreconnect.ap"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49154,
+                "x.org.iotivity.tls": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
   },
   "device0": [
-    {
-      "rt": [
-        "x.com.samsung.devcol",
-        "oic.wk.col"
-      ],
-      "if": [
-        "oic.if.baseline",
-        "oic.if.ll",
-        "oic.if.b"
-      ]
-    },
     {
       "href": "/alarms/vs/0",
       "rep": {
@@ -23,93 +293,23 @@
         "if": [
           "oic.if.baseline",
           "oic.if.a"
-        ]
-      }
-    },
-    {
-      "href": "/bixby/status/vs/0",
-      "rep": {
-        "x.com.samsung.da.enable": "false"
-      }
-    },
-    {
-      "href": "/bixby/vs/0",
-      "rep": {
-        "x.com.samsung.da.voiceWakeup": "Disable",
-        "x.com.samsung.da.multidevWakeup": "true"
-      }
-    },
-    {
-      "href": "/bixbyterms/vs/0",
-      "rep": {
-        "x.com.samsung.da.items": [
-          {
-            "x.com.samsung.da.accountInfo": "**REDACTED**",
-            "x.com.samsung.da.termsName": "AudioReview",
-            "x.com.samsung.da.termsStatus": "Disagreed",
-            "x.com.samsung.da.termsType": "Optional",
-            "x.com.samsung.da.termsURL": "https://d264isyiyrfhr3.cloudfront.net/storage/tos/kor/1.0.1/1773704680415/kor/kor_kor_AudioRecordingReview.html"
-          },
-          {
-            "x.com.samsung.da.accountInfo": "**REDACTED**",
-            "x.com.samsung.da.termsName": "Datasharing",
-            "x.com.samsung.da.termsStatus": "Agreed",
-            "x.com.samsung.da.termsType": "Mandatory",
-            "x.com.samsung.da.termsURL": "https://d264isyiyrfhr3.cloudfront.net/storage/tos/kor/1.0.1/1690269284216/kor/kor_kor_DataSharingAgreement_v3.html"
-          },
-          {
-            "x.com.samsung.da.accountInfo": "**REDACTED**",
-            "x.com.samsung.da.termsName": "Personalization",
-            "x.com.samsung.da.termsStatus": "Disagreed",
-            "x.com.samsung.da.termsType": "Optional",
-            "x.com.samsung.da.termsURL": "https://d264isyiyrfhr3.cloudfront.net/storage/tos/kor/1.0.2/1773644167282/kor/kor_kor_PersonalizationAgreement.html"
-          },
-          {
-            "x.com.samsung.da.accountInfo": "**REDACTED**",
-            "x.com.samsung.da.termsName": "PrivacyNotice",
-            "x.com.samsung.da.termsStatus": "Agreed",
-            "x.com.samsung.da.termsType": "Mandatory",
-            "x.com.samsung.da.termsURL": "https://d264isyiyrfhr3.cloudfront.net/storage/tos/kor/1.0.2/1726806774110/kor/kor_kor_pn.html"
-          },
-          {
-            "x.com.samsung.da.accountInfo": "**REDACTED**",
-            "x.com.samsung.da.termsName": "PrivacyPolicy",
-            "x.com.samsung.da.termsStatus": "Agreed",
-            "x.com.samsung.da.termsType": "Mandatory",
-            "x.com.samsung.da.termsURL": "https://d264isyiyrfhr3.cloudfront.net/storage/tos/kor/1.8.1/1797486997924/kor/kor_kor_pp.html"
-          },
-          {
-            "x.com.samsung.da.accountInfo": "**REDACTED**",
-            "x.com.samsung.da.termsName": "SamsungLocation",
-            "x.com.samsung.da.termsStatus": "Agreed",
-            "x.com.samsung.da.termsType": "Mandatory",
-            "x.com.samsung.da.termsURL": "https://static.bada.com/contents/legal/kor/kor/locationinfortnc.html"
-          },
-          {
-            "x.com.samsung.da.accountInfo": "**REDACTED**",
-            "x.com.samsung.da.termsName": "FMMPrivacyPolicy",
-            "x.com.samsung.da.termsStatus": "Agreed",
-            "x.com.samsung.da.termsType": "Mandatory",
-            "x.com.samsung.da.termsURL": "https://account.samsung.com/membership/policy/privacy/service/o12ht525e6"
-          },
-          {
-            "x.com.samsung.da.accountInfo": "**REDACTED**",
-            "x.com.samsung.da.termsName": "BixbyPrivacy",
-            "x.com.samsung.da.termsStatus": "NotOnboarding",
-            "x.com.samsung.da.termsType": "Optional",
-            "x.com.samsung.da.termsURL": ""
-          }
         ],
-        "x.com.samsung.da.lastCheckedTime": "1797991568"
-      }
-    },
-    {
-      "href": "/bixbyuservalidate/vs/0",
-      "rep": {
         "x.com.samsung.da.items": [
           {
-            "x.com.samsung.da.loginId": "**REDACTED**",
-            "x.com.samsung.da.isExpired": "false"
+            "x.com.samsung.da.description": "Alarm",
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.code": "DoorA_Opened",
+            "x.com.samsung.da.triggeredTime": "2026-12-23T23:01:54",
+            "x.com.samsung.da.state": "Created",
+            "x.com.samsung.da.id": "9"
+          },
+          {
+            "x.com.samsung.da.description": "Alarm",
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.code": "RinseA_Empty",
+            "x.com.samsung.da.triggeredTime": "2026-12-23T23:01:54",
+            "x.com.samsung.da.state": "Created",
+            "x.com.samsung.da.id": "12"
           }
         ]
       }
@@ -122,37 +322,109 @@
       }
     },
     {
-      "href": "/connectionconfig/vs/0",
+      "href": "/drlc/vs/0",
       "rep": {
-        "autoReconnectionMinVersion": "1.0",
-        "autoReconnection": "true",
-        "autoReconnectionProtocolType": [
-          "helper_hotspot",
-          "ble_ocf"
+        "x.com.samsung.da.drlcLevel": "0",
+        "x.com.samsung.da.start": "0000-00-00T00:00:00Z",
+        "x.com.samsung.da.durationminutes": "0",
+        "x.com.samsung.da.override": "Off",
+        "x.com.samsung.da.realSaving": "Off"
+      }
+    },
+    {
+      "href": "/file/information/vs/0",
+      "rep": {
+        "x.com.samsung.timeoffset": "+00:00",
+        "x.com.samsung.supprtedtype": 1
+      }
+    },
+    {
+      "href": "/kidslock/vs/0",
+      "rep": {
+        "x.com.samsung.da.kidsLock": "Ready"
+      }
+    },
+    {
+      "href": "/power/vs/0",
+      "rep": {
+        "x.com.samsung.da.power": "Off",
+        "rt": [
+          "x.com.samsung.da.operation"
         ],
-        "supportedWiFiAuthType": [
-          "OPEN",
-          "WEP",
-          "WPA-PSK",
-          "WPA2-PSK",
-          "SAE"
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ]
+      }
+    },
+    {
+      "href": "/realtimenotiforclient/vs/0",
+      "rep": {
+        "x.com.samsung.da.timeforshortnoti": "0",
+        "x.com.samsung.da.periodicnotisubscription": "true"
+      }
+    },
+    {
+      "href": "/remotectrl/vs/0",
+      "rep": {
+        "x.com.samsung.da.remoteControlEnabled": "false",
+        "rt": [
+          "x.com.samsung.da.configuration"
         ],
-        "supportedWiFiCryptoType": [
-          "TKIP",
-          "AES",
-          "WEP-64",
-          "WEP-128"
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ]
+      }
+    },
+    {
+      "href": "/setting/vs/0",
+      "rep": {
+        "x.com.samsung.da.supportedSetLanguage": [
+          "en_US",
+          "ko_KR",
+          "fr_CA",
+          "es_MX"
         ],
-        "supportedWiFiFreq": [
-          "2.4G",
-          "5G"
+        "x.com.samsung.da.setLanguage": "ko_KR"
+      }
+    },
+    {
+      "href": "/wm/jobbeginingstatus/vs/0",
+      "rep": {
+        "rt": [
+          "x.com.samsung.da.wm.jobbeginingstatus"
         ],
-        "calmConnectionCare": {
-          "version": "1.0",
-          "role": [
-            "things"
-          ]
-        }
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ]
+      }
+    },
+    {
+      "href": "/water/consumption/vs/0",
+      "rep": {
+        "x.com.samsung.da.cumulativeWater": "4383800"
+      }
+    },
+    {
+      "href": "/wm/setinfo/vs/0",
+      "rep": {
+        "x.com.samsung.da.isModelSettingWithoutSC": "false",
+        "x.com.samsung.da.aiCourse": "false",
+        "x.com.samsung.da.autoDoorOpen": "Door_Open",
+        "x.com.samsung.da.isModelSettingPowerOnOff": "true",
+        "x.com.samsung.da.micType": "External",
+        "x.com.samsung.da.modelCode": "DW90F79F1U01",
+        "x.com.samsung.da.isBixbyEmbedded": "true",
+        "x.com.samsung.da.salesLocation": "10: Asia"
+      }
+    },
+    {
+      "href": "/wm/editcourse/vs/0",
+      "rep": {
+        "x.com.samsung.da.editCourseList": "EditCourseList_0E068E0A070B8314A70F0413800503",
+        "x.com.samsung.da.fixedCourseList": "FixedCourseList_83"
       }
     },
     {
@@ -176,7 +448,7 @@
           "MicSetting_Off",
           "AodSensitivityLevel_OnLev2",
           "AodSensitivitySetting_On",
-          "WashingTimes_0",
+          "WashingTimes_3",
           "DrumCleanProposal_20",
           "DetergentOnce_0",
           "DetergentLeft_0",
@@ -185,12 +457,12 @@
           "DetergentTotal_0",
           "LaundryPlannerMicomSetTime_65535",
           "DeviceType_0811",
-          "Course_06",
+          "Course_0E",
           "GMT_12",
           "OptimalShedulingDelayTime_FFFF",
           "EnergyLevelSet_0502040305050402020303040301010500",
           "SavingModeCondition_010102060E14A70A0F8E0300",
-          "ProgressTimeSet_8208C0B21C20",
+          "ProgressTimeSet_420DDE820C80B206E0",
           "CourseDefaultTempSet_3535373F3C3C414148483C3C37373C3C37373C3C4B4B4444000000004B4B0000",
           "CourseDefaultTimeSet_00C20062003B0061007D00700026002D0045005C00940034000B005200520000",
           "WaterLevelSet_0503040305050202020304010101000300",
@@ -200,123 +472,10 @@
           "UsagesDB_ok",
           "EnergyKW_396",
           "TimeSync_NotSupported",
-          "DrumCleanLog_2026-12-23T02:01:28|2026-12-23T02:02:01|2026-12-23T02:02:36|2026-12-23T02:02:40|2026-12-23T02:03:22|2026-12-23T02:03:56|2026-12-23T02:04:00|2026-12-23T02:04:36|2026-12-23T02:05:18|2026-12-23T02:06:07"
+          "DrumCleanLog_2026-12-23T22:57:14|2026-12-23T22:57:51|2026-12-23T22:58:30|2026-12-23T22:59:02|2026-12-23T22:59:36|2026-12-23T22:59:39|2026-12-23T22:59:43|2026-12-23T23:00:21|2026-12-23T23:01:02|2026-12-23T23:01:36"
         ],
         "x.com.samsung.da.supportedOptions": [
           "38350346102F1020E52346102F1021450346002F002A750346002F0020A50346102F1020F50346002F0020450346002F0021350346002F0028050346000F0028E50346000F0020650006000F1020B50346002F0020550006000F0020350006000F0000750006000F000"
-        ]
-      }
-    },
-    {
-      "href": "/diagnosis/vs/0",
-      "rep": {
-        "x.com.samsung.da.diagnosisStart": "Ready"
-      }
-    },
-    {
-      "href": "/dishwasher/vs/0",
-      "rep": {
-        "x.com.samsung.da.addRinse": "1",
-        "x.com.samsung.da.sanitizingwash": "Off",
-        "x.com.samsung.da.heatedDry": "Off",
-        "x.com.samsung.da.rinseLevel": "4",
-        "x.com.samsung.da.supportedAddRinse": [
-          "0",
-          "1"
-        ],
-        "x.com.samsung.da.supportedSanitizingWash": [
-          "Off",
-          "On"
-        ],
-        "x.com.samsung.da.supportedHeatedDry": [
-          "Off",
-          "Low",
-          "High",
-          "ExtraHigh"
-        ],
-        "x.com.samsung.da.supportedRinseLevel": [
-          "0",
-          "1",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6"
-        ]
-      }
-    },
-    {
-      "href": "/doorled/light/vs/0",
-      "rep": {
-        "supportedBrightness": [
-          "Low",
-          "High"
-        ],
-        "setBrightness": "High",
-        "setNightLight": "On",
-        "setNightLightTimeStart": "21:00",
-        "setNightLightTimeEnd": "06:00",
-        "setNightLightBrightness": "Low"
-      }
-    },
-    {
-      "href": "/drlc/vs/0",
-      "rep": {
-        "x.com.samsung.da.drlcLevel": "0",
-        "x.com.samsung.da.start": "0000-00-00T00:00:00Z",
-        "x.com.samsung.da.durationminutes": "0",
-        "x.com.samsung.da.override": "Off",
-        "x.com.samsung.da.realSaving": "Off"
-      }
-    },
-    {
-      "href": "/energy/consumption/vs/0",
-      "rep": {
-        "x.com.samsung.da.cumulativePower": "427600",
-        "x.com.samsung.da.cumulativeDate": "1798020000",
-        "x.com.samsung.da.cumulativeDateUTC": "1797987600",
-        "x.com.samsung.da.cumulativeSavedPower": "0",
-        "x.com.samsung.da.cumulativeUnit": "Wh",
-        "x.com.samsung.da.instantaneousPower": "-500",
-        "x.com.samsung.da.instantaneousPowerUnit": "W"
-      }
-    },
-    {
-      "href": "/energy/planner/vs/0",
-      "rep": {
-        "plan": "none",
-        "data": [
-          {
-            "start": "0000-00-00T00:00:00.000Z",
-            "end": "0000-00-00T00:00:00.000Z",
-            "interval": 0,
-            "timeWeightRatio": 0,
-            "values": [
-              0
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "href": "/file/information/vs/0",
-      "rep": {
-        "x.com.samsung.timeoffset": "+00:00",
-        "x.com.samsung.supprtedtype": 1
-      }
-    },
-    {
-      "href": "/filter/waterfilter/vs/0",
-      "rep": {
-        "x.com.samsung.da.filterUsage": "24",
-        "x.com.samsung.da.filterUsageResolution": "1",
-        "x.com.samsung.da.filterDesiredUsage": "380",
-        "x.com.samsung.da.filterStatus": "normal",
-        "x.com.samsung.da.filterReset": "00",
-        "x.com.samsung.da.filterCapacity": "380",
-        "x.com.samsung.da.filterCapacityUnit": "Cycle",
-        "x.com.samsung.da.filterResetType": [
-          "replaceable"
         ]
       }
     },
@@ -375,9 +534,120 @@
       }
     },
     {
-      "href": "/kidslock/vs/0",
+      "href": "/diagnosis/vs/0",
       "rep": {
-        "x.com.samsung.da.kidsLock": "Ready"
+        "x.com.samsung.da.diagnosisStart": "Ready"
+      }
+    },
+    {
+      "href": "/energy/consumption/vs/0",
+      "rep": {
+        "x.com.samsung.da.cumulativePower": "431000",
+        "x.com.samsung.da.cumulativeDate": "1798063200",
+        "x.com.samsung.da.cumulativeDateUTC": "1798030800",
+        "x.com.samsung.da.cumulativeSavedPower": "0",
+        "x.com.samsung.da.cumulativeUnit": "Wh",
+        "x.com.samsung.da.instantaneousPower": "-500",
+        "x.com.samsung.da.instantaneousPowerUnit": "W"
+      }
+    },
+    {
+      "href": "/dishwasher/vs/0",
+      "rep": {
+        "x.com.samsung.da.addRinse": "1",
+        "x.com.samsung.da.sanitizingwash": "On",
+        "x.com.samsung.da.heatedDry": "Low",
+        "x.com.samsung.da.rinseLevel": "4",
+        "x.com.samsung.da.supportedAddRinse": [
+          "0",
+          "1"
+        ],
+        "x.com.samsung.da.supportedSanitizingWash": [
+          "Off",
+          "On"
+        ],
+        "x.com.samsung.da.supportedHeatedDry": [
+          "Off",
+          "Low",
+          "High",
+          "ExtraHigh"
+        ],
+        "x.com.samsung.da.supportedRinseLevel": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    },
+    {
+      "href": "/operational/state/vs/0",
+      "rep": {
+        "x.com.samsung.da.state": "Ready",
+        "x.com.samsung.da.supportedProgress": [
+          "None",
+          "Predrain",
+          "Prewash",
+          "Wash",
+          "Rinse",
+          "Drying",
+          "Finish"
+        ],
+        "x.com.samsung.da.remainingTime": "02:22:00",
+        "x.com.samsung.da.progressPercentage": "1",
+        "x.com.samsung.da.progress": "None",
+        "x.com.samsung.da.delayStartTime": "00:00:00",
+        "rt": [
+          "x.com.samsung.da.operation"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ]
+      }
+    },
+    {
+      "href": "/speakersound/vs/0",
+      "rep": {
+        "setSpeakerSound": "Lv_0"
+      }
+    },
+    {
+      "href": "/settings/sound/mode/vs/0",
+      "rep": {
+        "mode": "mute",
+        "supportedModes": [
+          "voice",
+          "tone",
+          "mute"
+        ]
+      }
+    },
+    {
+      "href": "/settings/sound/volume/vs/0",
+      "rep": {
+        "level": "0",
+        "minLevel": "0",
+        "maxLevel": "15",
+        "resolution": "5"
+      }
+    },
+    {
+      "href": "/filter/waterfilter/vs/0",
+      "rep": {
+        "x.com.samsung.da.filterUsage": "24",
+        "x.com.samsung.da.filterUsageResolution": "1",
+        "x.com.samsung.da.filterDesiredUsage": "380",
+        "x.com.samsung.da.filterStatus": "normal",
+        "x.com.samsung.da.filterReset": "00",
+        "x.com.samsung.da.filterCapacity": "380",
+        "x.com.samsung.da.filterCapacityUnit": "Cycle",
+        "x.com.samsung.da.filterResetType": [
+          "replaceable"
+        ]
       }
     },
     {
@@ -387,27 +657,34 @@
       }
     },
     {
-      "href": "/operational/state/vs/0",
+      "href": "/energy/planner/vs/0",
       "rep": {
-        "x.com.samsung.da.state": "Run",
-        "x.com.samsung.da.supportedProgress": [
-          "None",
-          "Predrain",
-          "Rinse",
-          "Drying",
-          "Finish"
-        ],
-        "x.com.samsung.da.remainingTime": "01:58:00",
-        "x.com.samsung.da.progressPercentage": "26",
-        "x.com.samsung.da.progress": "Drying",
-        "x.com.samsung.da.delayStartTime": "00:00:00",
-        "rt": [
-          "x.com.samsung.da.operation"
-        ],
-        "if": [
-          "oic.if.baseline",
-          "oic.if.a"
+        "plan": "none",
+        "data": [
+          {
+            "start": "0000-00-00T00:00:00.000Z",
+            "end": "0000-00-00T00:00:00.000Z",
+            "interval": 0,
+            "timeWeightRatio": 0,
+            "values": [
+              0
+            ]
+          }
         ]
+      }
+    },
+    {
+      "href": "/doorled/light/vs/0",
+      "rep": {
+        "supportedBrightness": [
+          "Low",
+          "High"
+        ],
+        "setBrightness": "High",
+        "setNightLight": "On",
+        "setNightLightTimeStart": "21:00",
+        "setNightLightTimeEnd": "06:00",
+        "setNightLightBrightness": "Low"
       }
     },
     {
@@ -521,16 +798,52 @@
       }
     },
     {
-      "href": "/power/vs/0",
+      "href": "/timezone/vs/0",
       "rep": {
-        "x.com.samsung.da.power": "On",
-        "rt": [
-          "x.com.samsung.da.operation"
+        "timezoneid": "Asia/Seoul",
+        "offset": "+09:00",
+        "DST": "OFF"
+      }
+    },
+    {
+      "href": "/connectionconfig/vs/0",
+      "rep": {
+        "autoReconnectionMinVersion": "1.0",
+        "autoReconnection": "true",
+        "autoReconnectionProtocolType": [
+          "helper_hotspot",
+          "ble_ocf"
         ],
-        "if": [
-          "oic.if.baseline",
-          "oic.if.a"
-        ]
+        "supportedWiFiAuthType": [
+          "OPEN",
+          "WEP",
+          "WPA-PSK",
+          "WPA2-PSK",
+          "SAE"
+        ],
+        "supportedWiFiCryptoType": [
+          "TKIP",
+          "AES",
+          "WEP-64",
+          "WEP-128"
+        ],
+        "supportedWiFiFreq": [
+          "2.4G",
+          "5G"
+        ],
+        "calmConnectionCare": {
+          "version": "1.0",
+          "role": [
+            "things"
+          ]
+        }
+      }
+    },
+    {
+      "href": "/wirelessinfo/vs/0",
+      "rep": {
+        "macaddressWiFi": "**REDACTED**",
+        "macaddressBLE": "**REDACTED**"
       }
     },
     {
@@ -540,23 +853,91 @@
       }
     },
     {
-      "href": "/realtimenotiforclient/vs/0",
+      "href": "/bixbyuservalidate/vs/0",
       "rep": {
-        "x.com.samsung.da.timeforshortnoti": "0",
-        "x.com.samsung.da.periodicnotisubscription": "true"
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.loginId": "**REDACTED**",
+            "x.com.samsung.da.isExpired": "false"
+          }
+        ]
       }
     },
     {
-      "href": "/remotectrl/vs/0",
+      "href": "/bixby/status/vs/0",
       "rep": {
-        "x.com.samsung.da.remoteControlEnabled": "true",
-        "rt": [
-          "x.com.samsung.da.configuration"
+        "x.com.samsung.da.enable": "false"
+      }
+    },
+    {
+      "href": "/bixbyterms/vs/0",
+      "rep": {
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.accountInfo": "**REDACTED**",
+            "x.com.samsung.da.termsName": "AudioReview",
+            "x.com.samsung.da.termsStatus": "Disagreed",
+            "x.com.samsung.da.termsType": "Optional",
+            "x.com.samsung.da.termsURL": "https://d264isyiyrfhr3.cloudfront.net/storage/tos/kor/1.0.1/1773704680415/kor/kor_kor_AudioRecordingReview.html"
+          },
+          {
+            "x.com.samsung.da.accountInfo": "**REDACTED**",
+            "x.com.samsung.da.termsName": "Datasharing",
+            "x.com.samsung.da.termsStatus": "Agreed",
+            "x.com.samsung.da.termsType": "Mandatory",
+            "x.com.samsung.da.termsURL": "https://d264isyiyrfhr3.cloudfront.net/storage/tos/kor/1.0.1/1690269284216/kor/kor_kor_DataSharingAgreement_v3.html"
+          },
+          {
+            "x.com.samsung.da.accountInfo": "**REDACTED**",
+            "x.com.samsung.da.termsName": "Personalization",
+            "x.com.samsung.da.termsStatus": "Disagreed",
+            "x.com.samsung.da.termsType": "Optional",
+            "x.com.samsung.da.termsURL": "https://d264isyiyrfhr3.cloudfront.net/storage/tos/kor/1.0.2/1773644167282/kor/kor_kor_PersonalizationAgreement.html"
+          },
+          {
+            "x.com.samsung.da.accountInfo": "**REDACTED**",
+            "x.com.samsung.da.termsName": "PrivacyNotice",
+            "x.com.samsung.da.termsStatus": "Agreed",
+            "x.com.samsung.da.termsType": "Mandatory",
+            "x.com.samsung.da.termsURL": "https://d264isyiyrfhr3.cloudfront.net/storage/tos/kor/1.0.2/1726806774110/kor/kor_kor_pn.html"
+          },
+          {
+            "x.com.samsung.da.accountInfo": "**REDACTED**",
+            "x.com.samsung.da.termsName": "PrivacyPolicy",
+            "x.com.samsung.da.termsStatus": "Agreed",
+            "x.com.samsung.da.termsType": "Mandatory",
+            "x.com.samsung.da.termsURL": "https://d264isyiyrfhr3.cloudfront.net/storage/tos/kor/1.8.1/1797486997924/kor/kor_kor_pp.html"
+          },
+          {
+            "x.com.samsung.da.accountInfo": "**REDACTED**",
+            "x.com.samsung.da.termsName": "SamsungLocation",
+            "x.com.samsung.da.termsStatus": "Agreed",
+            "x.com.samsung.da.termsType": "Mandatory",
+            "x.com.samsung.da.termsURL": "https://static.bada.com/contents/legal/kor/kor/locationinfortnc.html"
+          },
+          {
+            "x.com.samsung.da.accountInfo": "**REDACTED**",
+            "x.com.samsung.da.termsName": "FMMPrivacyPolicy",
+            "x.com.samsung.da.termsStatus": "Agreed",
+            "x.com.samsung.da.termsType": "Mandatory",
+            "x.com.samsung.da.termsURL": "https://account.samsung.com/membership/policy/privacy/service/o12ht525e6"
+          },
+          {
+            "x.com.samsung.da.accountInfo": "**REDACTED**",
+            "x.com.samsung.da.termsName": "BixbyPrivacy",
+            "x.com.samsung.da.termsStatus": "NotOnboarding",
+            "x.com.samsung.da.termsType": "Optional",
+            "x.com.samsung.da.termsURL": ""
+          }
         ],
-        "if": [
-          "oic.if.baseline",
-          "oic.if.a"
-        ]
+        "x.com.samsung.da.lastCheckedTime": "1798066897"
+      }
+    },
+    {
+      "href": "/bixby/vs/0",
+      "rep": {
+        "x.com.samsung.da.voiceWakeup": "Disable",
+        "x.com.samsung.da.multidevWakeup": "true"
       }
     },
     {
@@ -566,52 +947,6 @@
         "mute": "false",
         "maxVolume": "15",
         "timestamp": "0"
-      }
-    },
-    {
-      "href": "/setting/vs/0",
-      "rep": {
-        "x.com.samsung.da.supportedSetLanguage": [
-          "en_US",
-          "ko_KR",
-          "fr_CA",
-          "es_MX"
-        ],
-        "x.com.samsung.da.setLanguage": "ko_KR"
-      }
-    },
-    {
-      "href": "/settings/sound/mode/vs/0",
-      "rep": {
-        "mode": "mute",
-        "supportedModes": [
-          "voice",
-          "tone",
-          "mute"
-        ]
-      }
-    },
-    {
-      "href": "/settings/sound/volume/vs/0",
-      "rep": {
-        "level": "0",
-        "minLevel": "0",
-        "maxLevel": "15",
-        "resolution": "5"
-      }
-    },
-    {
-      "href": "/speakersound/vs/0",
-      "rep": {
-        "setSpeakerSound": "Lv_0"
-      }
-    },
-    {
-      "href": "/timezone/vs/0",
-      "rep": {
-        "timezoneid": "Asia/Seoul",
-        "offset": "+09:00",
-        "DST": "OFF"
       }
     },
     {
@@ -670,7 +1005,7 @@
           "voice.provisioning.headers.mcc": "450",
           "voice.provisioning.headers.osType": "Tizen Lite",
           "voice.provisioning.headers.osVersion": "Tizen Lite",
-          "voice.provisioning.headers.requestTrackId": "1797991568063",
+          "voice.provisioning.headers.requestTrackId": "1798066897086",
           "voice.provisioning.headers.sspServerUrl": "us-auth2.samsungosp.com",
           "voice.provisioning.headers.storecountry": "KR",
           "voice.provisioning.headers.userType": "COMMERCIAL"
@@ -689,51 +1024,6 @@
           "voice.provisioning.deviceinfo.isSupportedCountry": "true",
           "voice.provisioning.deviceinfo.userid": "**REDACTED**"
         }
-      }
-    },
-    {
-      "href": "/water/consumption/vs/0",
-      "rep": {
-        "x.com.samsung.da.cumulativeWater": "4356400"
-      }
-    },
-    {
-      "href": "/wirelessinfo/vs/0",
-      "rep": {
-        "macaddressWiFi": "**REDACTED**",
-        "macaddressBLE": "**REDACTED**"
-      }
-    },
-    {
-      "href": "/wm/editcourse/vs/0",
-      "rep": {
-        "x.com.samsung.da.editCourseList": "EditCourseList_0E07060A8E830B0380041405A7130F",
-        "x.com.samsung.da.fixedCourseList": "FixedCourseList_83"
-      }
-    },
-    {
-      "href": "/wm/jobbeginingstatus/vs/0",
-      "rep": {
-        "rt": [
-          "x.com.samsung.da.wm.jobbeginingstatus"
-        ],
-        "if": [
-          "oic.if.baseline",
-          "oic.if.a"
-        ]
-      }
-    },
-    {
-      "href": "/wm/setinfo/vs/0",
-      "rep": {
-        "x.com.samsung.da.isModelSettingWithoutSC": "false",
-        "x.com.samsung.da.aiCourse": "true_formobile",
-        "x.com.samsung.da.autoDoorOpen": "Door_Close",
-        "x.com.samsung.da.isModelSettingPowerOnOff": "true",
-        "x.com.samsung.da.micType": "External",
-        "x.com.samsung.da.modelCode": "DW90F79F1U01",
-        "x.com.samsung.da.isBixbyEmbedded": "true",
-        "x.com.samsung.da.salesLocation": "10: Asia"
       }
     }
   ],
@@ -757,21 +1047,6 @@
         }
       ]
     },
-    "/file/transfer/vs/0": {
-      "rt": [
-        "x.com.samsung.file.transfer"
-      ],
-      "if": [
-        "oic.if.baseline",
-        "oic.if.a"
-      ],
-      "x.com.samsung.items": [
-        {
-          "x.com.samsung.name": "/mnt/usage.db",
-          "x.com.samsung.blob": {}
-        }
-      ]
-    }
-  },
-  "probes_note": "Probe-tier hrefs from the same diagnostics download, read outside the /device/0 batch. /file/transfer/vs/0's usage blob emptied."
+    "/file/transfer/vs/0": {}
+  }
 }

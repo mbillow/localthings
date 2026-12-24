@@ -1,4 +1,176 @@
 {
+  "notes": [
+    "NW9300MD wall combo (issue #525): the microwave cavity is the master, the oven cavity an indexed subdevice at /device/2.",
+    "device0 and oic_res are verbatim diagnostics captures (issue #525). The /device/2 seed batch is reconstructed, not captured live: the diagnostics report only carries the subdevice's already-canonicalized resources (subdevices[0].resources), so this reindexes each trailing '.../vs/0' href to '.../vs/2' per subdevices.Subdevice.to_actual's own indexed-sibling rule, rather than recording the raw wire response. /device/1 and /multidevice/vs/0 answered nothing on the device and are left out."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.oven"
+    ],
+    "resources": {
+      "/oic/res": [
+        {
+          "di": "**REDACTED**",
+          "links": [
+            {
+              "href": "/oic/sec/doxm",
+              "rt": [
+                "oic.r.doxm"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49155,
+                "x.org.iotivity.tls": 49153
+              }
+            },
+            {
+              "href": "/oic/sec/pstat",
+              "rt": [
+                "oic.r.pstat"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49155,
+                "x.org.iotivity.tls": 49153
+              }
+            },
+            {
+              "href": "/oic/d",
+              "rt": [
+                "oic.wk.d",
+                "oic.d.oven"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/oic/p",
+              "rt": [
+                "oic.wk.p"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/EasySetupResURI",
+              "rt": [
+                "oic.r.easysetup"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.ll",
+                "oic.if.b"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49155,
+                "x.org.iotivity.tls": 49153
+              }
+            },
+            {
+              "href": "/WiFiConfResURI",
+              "rt": [
+                "oic.wk.wifi"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49155,
+                "x.org.iotivity.tls": 49153
+              }
+            },
+            {
+              "href": "/CoapCloudConfResURI",
+              "rt": [
+                "oic.wk.cloudserver"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49155,
+                "x.org.iotivity.tls": 49153
+              }
+            },
+            {
+              "href": "/DevConfResURI",
+              "rt": [
+                "oic.wk.devconf"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 49155,
+                "x.org.iotivity.tls": 49153
+              }
+            },
+            {
+              "href": "/sec/provisioninginfo",
+              "rt": [
+                "x.com.samsung.provisioninginfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/sec/accesspointlist",
+              "rt": [
+                "x.com.samsung.accesspointlist"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
   "device0": [
     {
       "rt": [
@@ -222,166 +394,6 @@
       }
     }
   ],
-  "oic_res": [
-    {
-      "di": "**REDACTED**",
-      "links": [
-        {
-          "href": "/oic/sec/doxm",
-          "rt": [
-            "oic.r.doxm"
-          ],
-          "if": [
-            "oic.if.baseline"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": true,
-            "port": 49155,
-            "x.org.iotivity.tls": 49153
-          }
-        },
-        {
-          "href": "/oic/sec/pstat",
-          "rt": [
-            "oic.r.pstat"
-          ],
-          "if": [
-            "oic.if.baseline"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": true,
-            "port": 49155,
-            "x.org.iotivity.tls": 49153
-          }
-        },
-        {
-          "href": "/oic/d",
-          "rt": [
-            "oic.wk.d",
-            "oic.d.oven"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.r"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        },
-        {
-          "href": "/oic/p",
-          "rt": [
-            "oic.wk.p"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.r"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        },
-        {
-          "href": "/EasySetupResURI",
-          "rt": [
-            "oic.r.easysetup"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.ll",
-            "oic.if.b"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": true,
-            "port": 49155,
-            "x.org.iotivity.tls": 49153
-          }
-        },
-        {
-          "href": "/WiFiConfResURI",
-          "rt": [
-            "oic.wk.wifi"
-          ],
-          "if": [
-            "oic.if.baseline"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": true,
-            "port": 49155,
-            "x.org.iotivity.tls": 49153
-          }
-        },
-        {
-          "href": "/CoapCloudConfResURI",
-          "rt": [
-            "oic.wk.cloudserver"
-          ],
-          "if": [
-            "oic.if.baseline"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": true,
-            "port": 49155,
-            "x.org.iotivity.tls": 49153
-          }
-        },
-        {
-          "href": "/DevConfResURI",
-          "rt": [
-            "oic.wk.devconf"
-          ],
-          "if": [
-            "oic.if.baseline"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": true,
-            "port": 49155,
-            "x.org.iotivity.tls": 49153
-          }
-        },
-        {
-          "href": "/sec/provisioninginfo",
-          "rt": [
-            "x.com.samsung.provisioninginfo"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.a"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        },
-        {
-          "href": "/sec/accesspointlist",
-          "rt": [
-            "x.com.samsung.accesspointlist"
-          ],
-          "if": [
-            "oic.if.baseline",
-            "oic.if.s"
-          ],
-          "p": {
-            "bm": 1,
-            "sec": false,
-            "x.org.iotivity.tcp": 0
-          }
-        }
-      ]
-    }
-  ],
   "seeds": {
     "/device/2": [
       {
@@ -586,6 +598,5 @@
         }
       }
     ]
-  },
-  "seeds_note": "device0 and oic_res are verbatim diagnostics captures (issue #525). The /device/2 seed batch is reconstructed, not captured live: the diagnostics report only carries the subdevice's already-canonicalized resources (subdevices[0].resources), so this reindexes each trailing '.../vs/0' href to '.../vs/2' per subdevices.Subdevice.to_actual's own indexed-sibling rule, rather than recording the raw wire response. /device/1 and /multidevice/vs/0 answered nothing on the device and are left out."
+  }
 }

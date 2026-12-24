@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP2X_WATERPURIFIER_20K (issue #90) reports no oneUiVersion; resolved via the 'WATERPURIFIER' modelNum/description fallback into a dedicated water_purifier registry (dispense settings, sterilize/filter status, favorite capacity, and the three lock switches)."
+  ],
   "device0": [
     {
       "rt": [

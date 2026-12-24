@@ -640,7 +640,9 @@
           "a8": "Express",
           "8c": "Extra silencieux",
           "88": "Autonettoyage",
-          "87": "Rinçage seul"
+          "87": "Rinçage seul",
+          "01": "Prélavage",
+          "13": "Contenants à boisson"
         }
       },
       "dishwasher_cycle_dw8700b": {
@@ -1400,7 +1402,11 @@
           "ad": "AI OptiWash + séchage",
           "59": "Repassage facile",
           "a8": "Séchage minuté",
-          "aa": "Aération"
+          "aa": "Aération",
+          "92": "Jeans",
+          "91": "Économie d'énergie",
+          "4f": "Nettoyage du tambour Éco",
+          "4d": "Nettoyage du tambour intensif"
         }
       },
       "washer_dry_level": {

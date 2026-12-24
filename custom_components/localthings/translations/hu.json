@@ -640,7 +640,9 @@
           "a8": "Expressz",
           "8c": "Extra csendes",
           "88": "Öntisztítás",
-          "87": "Csak öblítés"
+          "87": "Csak öblítés",
+          "01": "Előmosogatás",
+          "13": "Poharak"
         }
       },
       "dishwasher_cycle_dw8700b": {
@@ -1411,7 +1413,11 @@
           "ad": "AI OptiWash+Szárítás",
           "59": "Könnyen kezelhető",
           "a8": "Szárítási idő",
-          "aa": "Levegős bolyhosítás"
+          "aa": "Levegős bolyhosítás",
+          "92": "Farmer",
+          "91": "Energiatakarékos",
+          "4f": "Eco dobtisztítás",
+          "4d": "Intenzív dobtisztítás"
         }
       },
       "washer_dry_level": {

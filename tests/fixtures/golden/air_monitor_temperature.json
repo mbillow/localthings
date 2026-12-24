@@ -1,19 +1,21 @@
 {
-  "state_keys": [
-    "air_quality_standard",
-    "alarm_code",
-    "battery",
-    "battery_charging",
-    "clean_level",
-    "co2",
-    "current_temperature_c",
-    "dnd",
-    "dnd_end",
-    "dnd_start",
-    "dust",
-    "fine_dust",
-    "humidity",
-    "odor",
-    "super_fine_dust"
-  ]
+  "device_type": "air_monitor",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.battery_charging": {"href": "/energy/battery/vs/0", "value": true},
+    "sensor.air_quality_standard": {"href": "/airqualitystandard/vs/0", "value": "MinistryofEnvironment"},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
+    "sensor.battery": {"href": "/energy/battery/vs/0", "value": 100, "unit": "%"},
+    "sensor.clean_level": {"href": "/sensors/vs/0", "value": 1},
+    "sensor.co2": {"href": "/sensors/vs/0", "value": 1000, "unit": "ppm"},
+    "sensor.current_temperature_c": {"href": "/temperatures/vs/0", "value": 27.0, "unit": "°C"},
+    "sensor.dust": {"href": "/sensors/vs/0", "value": 30, "unit": "μg/m³"},
+    "sensor.fine_dust": {"href": "/sensors/vs/0", "value": 7, "unit": "μg/m³"},
+    "sensor.humidity": {"href": "/humidity/vs/0", "value": 30, "unit": "%"},
+    "sensor.odor": {"href": "/sensors/vs/0", "value": 1},
+    "sensor.super_fine_dust": {"href": "/sensors/vs/0", "value": 6, "unit": "μg/m³"},
+    "switch.dnd": {"href": "/dnd/vs/0", "value": false},
+    "time.dnd_end": {"href": "/dnd/vs/0", "value": "22:00:00"},
+    "time.dnd_start": {"href": "/dnd/vs/0", "value": "14:00:00"}
+  }
 }

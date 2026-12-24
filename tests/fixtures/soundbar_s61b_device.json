@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "AV boards have no /information/vs/0, so /oic/d alone routes them."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.networkaudio"
+    ]
+  },
   "device0": [
     {
       "href": "/CoapCloudConfResURI",

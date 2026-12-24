@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "AVT-WW-TP1-23-AXX500 (issue #190) -- next-gen BESPOKE Cube Air board; reports device_type 'unknown' with empty oneUiVersion because 'VTWW' as a whole token doesn't match this board's 'AVT'/'WW' split. Resolved via the new 'AVT' modelNum board-token fallback into the existing air_purifier registry. Binds cleanly with zero unbound hrefs."
+  ],
   "device0": [
     {
       "rt": [

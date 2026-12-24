@@ -1,270 +1,9 @@
 {
-  "note": "NV9900J Dual Cook Steam oven over 8888 (issue #1189): `bodies` and `device_bodies` are the `transport` block of a LocalThings 0.42.0 diagnostics download, verbatim -- /devices/0 (the whole oven), /devices/1 and /devices/2 (its upper and lower zones), each merged with its linked configuration and information resources. Captured idle. Carries no serial or uuid.",
-  "seeds_note": "device0 and seeds are constructed: each is its `bodies` entry run through legacy_http.with_record_type and to_resources, the sibling hrefs reindexed per Subdevice.to_actual. Apart from the deviceSubType with_record_type adds, they equal the reps the dump recorded, /connected/vs/<n> and the empty /configuration/vs/0 included.",
-  "bodies": {
-    "Alarms": [],
-    "ConfigurationLink": {
-      "href": "/devices/0/configuration"
-    },
-    "Doors": [],
-    "EnergyConsumption": {
-      "saveLocation": "/files/energy_consumption.db"
-    },
-    "InformationLink": {
-      "href": "/devices/0/information"
-    },
-    "Mode": {
-      "modes": [
-        "Convection"
-      ],
-      "options": [
-        "DeviceType_07A0",
-        "Popup_Off",
-        "meatprobe_disconnected",
-        "fastpreheat_off",
-        "crispy_off"
-      ],
-      "supportedModes": [
-        "AutoCook",
-        "Convection",
-        "Conventional",
-        "LargeGrill",
-        "EcoGrill",
-        "FanGrill",
-        "BottomHeat",
-        "TopHeatPluseConvection",
-        "BottomHeatPluseConvection",
-        "EcoConvection",
-        "ProRoasting",
-        "IntensiveCook",
-        "VaporConvection",
-        "VaporTopHeatPluseConvection",
-        "VaporBottomHeatPluseConvection",
-        "KeepWarm",
-        "PlateWarm",
-        "Defrost",
-        "ProveDough",
-        "PizzaCook",
-        "SlowCook",
-        "Drying",
-        "CleanAirPyro",
-        "SteamClean",
-        "Descale"
-      ]
-    },
-    "Operation": {
-      "operationTime": "00:00:00",
-      "power": "On",
-      "remainingTime": "00:00:00",
-      "state": "Ready"
-    },
-    "Oven": {
-      "CustomRecipesLink": {
-        "href": "/devices/0/oven/customrecipes"
-      },
-      "powerLevel": "0",
-      "state": "Ready",
-      "steamLevel": "0",
-      "supportedPowerLevels": [
-        "0"
-      ],
-      "supportedSteamLevels": [
-        "0",
-        "1",
-        "2",
-        "3"
-      ]
-    },
-    "Temperatures": [
-      {
-        "current": 26.0,
-        "desired": 0.0,
-        "id": "0",
-        "unit": "Celsius"
-      }
-    ],
-    "resources": [
-      "Alarms",
-      "Configuration",
-      "EnergyConsumption",
-      "Information",
-      "Mode",
-      "Operation",
-      "Temperatures",
-      "Oven",
-      "Doors"
-    ],
-    "type": "Oven",
-    "Configuration": {
-      "region": "000",
-      "remoteControlEnabled": true
-    },
-    "Information": {
-      "Versions": [
-        {
-          "id": "0",
-          "newVersionAvailable": false,
-          "number": "KS_NV9900J_EU_A1_0264",
-          "type": "Software"
-        }
-      ],
-      "description": "Oven0",
-      "manufacturer": "Samsung Electronics",
-      "modelID": "NV9900J"
-    }
-  },
-  "device_bodies": {
-    "1": {
-      "Alarms": [],
-      "ConfigurationLink": {
-        "href": "/devices/1/configuration"
-      },
-      "EnergyConsumption": {
-        "saveLocation": "/files/energy_consumption.db"
-      },
-      "InformationLink": {
-        "href": "/devices/1/information"
-      },
-      "Mode": {
-        "modes": [
-          "Convection"
-        ],
-        "supportedModes": [
-          "Convection",
-          "TopHeatPluseConvection",
-          "LargeGrill",
-          "FanGrill"
-        ]
-      },
-      "Operation": {
-        "operationTime": "00:00:00",
-        "power": "On",
-        "remainingTime": "00:00:00"
-      },
-      "Oven": {
-        "CustomRecipesLink": {
-          "href": "/devices/1/oven/customrecipes"
-        },
-        "powerLevel": "0",
-        "state": "Ready",
-        "supportedPowerLevels": [
-          "0"
-        ]
-      },
-      "Temperatures": [
-        {
-          "current": 0.0,
-          "desired": 0.0,
-          "id": "0",
-          "unit": "Celsius"
-        }
-      ],
-      "resources": [
-        "Alarms",
-        "Configuration",
-        "EnergyConsumption",
-        "Information",
-        "Mode",
-        "Operation",
-        "Temperatures",
-        "Oven"
-      ],
-      "type": "Oven",
-      "Configuration": {
-        "region": "000",
-        "remoteControlEnabled": true
-      },
-      "Information": {
-        "Versions": [
-          {
-            "id": "0",
-            "newVersionAvailable": false,
-            "number": "KS_NV9900J_EU_A1_0264",
-            "type": "Software"
-          }
-        ],
-        "description": "Oven0",
-        "manufacturer": "Samsung Electronics",
-        "modelID": "NV9900J",
-        "deviceName": "Oven"
-      }
-    },
-    "2": {
-      "Alarms": [],
-      "ConfigurationLink": {
-        "href": "/devices/2/configuration"
-      },
-      "EnergyConsumption": {
-        "saveLocation": "/files/energy_consumption.db"
-      },
-      "InformationLink": {
-        "href": "/devices/2/information"
-      },
-      "Mode": {
-        "modes": [
-          "Convection"
-        ],
-        "supportedModes": [
-          "Convection",
-          "BottomHeat",
-          "BottomHeatPluseConvection"
-        ]
-      },
-      "Operation": {
-        "operationTime": "00:00:00",
-        "power": "On",
-        "remainingTime": "00:00:00",
-        "state": "Ready"
-      },
-      "Oven": {
-        "CustomRecipesLink": {
-          "href": "/devices/2/oven/customrecipes"
-        },
-        "powerLevel": "0",
-        "state": "Ready",
-        "supportedPowerLevels": [
-          "0"
-        ]
-      },
-      "Temperatures": [
-        {
-          "current": 0.0,
-          "desired": 0.0,
-          "id": "0",
-          "unit": "Celsius"
-        }
-      ],
-      "resources": [
-        "Alarms",
-        "Configuration",
-        "EnergyConsumption",
-        "Information",
-        "Mode",
-        "Operation",
-        "Temperatures",
-        "Oven"
-      ],
-      "type": "Oven",
-      "Configuration": {
-        "region": "000",
-        "remoteControlEnabled": true
-      },
-      "Information": {
-        "Versions": [
-          {
-            "id": "0",
-            "newVersionAvailable": false,
-            "number": "KS_NV9900J_EU_A1_0264",
-            "type": "Software"
-          }
-        ],
-        "description": "Oven0",
-        "manufacturer": "Samsung Electronics",
-        "modelID": "NV9900J",
-        "deviceName": "Oven"
-      }
-    }
-  },
+  "notes": [
+    "NV9900J over 8888 (#1189), typed by its record's `type`: the whole oven plus its two zones as subdevices.",
+    "NV9900J Dual Cook Steam oven over 8888 (issue #1189): `bodies` and `device_bodies` are the `transport` block of a LocalThings 0.42.0 diagnostics download, verbatim -- /devices/0 (the whole oven), /devices/1 and /devices/2 (its upper and lower zones), each merged with its linked configuration and information resources. Captured idle. Carries no serial or uuid.",
+    "device0 and seeds are constructed: each is its `bodies` entry run through legacy_http.with_record_type and to_resources, the sibling hrefs reindexed per Subdevice.to_actual. Apart from the deviceSubType with_record_type adds, they equal the reps the dump recorded, /connected/vs/<n> and the empty /configuration/vs/0 included."
+  ],
   "device0": [
     {
       "href": "/operational/state/vs/0",
@@ -581,5 +320,269 @@
         }
       }
     ]
+  },
+  "bodies": {
+    "Alarms": [],
+    "ConfigurationLink": {
+      "href": "/devices/0/configuration"
+    },
+    "Doors": [],
+    "EnergyConsumption": {
+      "saveLocation": "/files/energy_consumption.db"
+    },
+    "InformationLink": {
+      "href": "/devices/0/information"
+    },
+    "Mode": {
+      "modes": [
+        "Convection"
+      ],
+      "options": [
+        "DeviceType_07A0",
+        "Popup_Off",
+        "meatprobe_disconnected",
+        "fastpreheat_off",
+        "crispy_off"
+      ],
+      "supportedModes": [
+        "AutoCook",
+        "Convection",
+        "Conventional",
+        "LargeGrill",
+        "EcoGrill",
+        "FanGrill",
+        "BottomHeat",
+        "TopHeatPluseConvection",
+        "BottomHeatPluseConvection",
+        "EcoConvection",
+        "ProRoasting",
+        "IntensiveCook",
+        "VaporConvection",
+        "VaporTopHeatPluseConvection",
+        "VaporBottomHeatPluseConvection",
+        "KeepWarm",
+        "PlateWarm",
+        "Defrost",
+        "ProveDough",
+        "PizzaCook",
+        "SlowCook",
+        "Drying",
+        "CleanAirPyro",
+        "SteamClean",
+        "Descale"
+      ]
+    },
+    "Operation": {
+      "operationTime": "00:00:00",
+      "power": "On",
+      "remainingTime": "00:00:00",
+      "state": "Ready"
+    },
+    "Oven": {
+      "CustomRecipesLink": {
+        "href": "/devices/0/oven/customrecipes"
+      },
+      "powerLevel": "0",
+      "state": "Ready",
+      "steamLevel": "0",
+      "supportedPowerLevels": [
+        "0"
+      ],
+      "supportedSteamLevels": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "Temperatures": [
+      {
+        "current": 26.0,
+        "desired": 0.0,
+        "id": "0",
+        "unit": "Celsius"
+      }
+    ],
+    "resources": [
+      "Alarms",
+      "Configuration",
+      "EnergyConsumption",
+      "Information",
+      "Mode",
+      "Operation",
+      "Temperatures",
+      "Oven",
+      "Doors"
+    ],
+    "type": "Oven",
+    "Configuration": {
+      "region": "000",
+      "remoteControlEnabled": true
+    },
+    "Information": {
+      "Versions": [
+        {
+          "id": "0",
+          "newVersionAvailable": false,
+          "number": "KS_NV9900J_EU_A1_0264",
+          "type": "Software"
+        }
+      ],
+      "description": "Oven0",
+      "manufacturer": "Samsung Electronics",
+      "modelID": "NV9900J"
+    }
+  },
+  "device_bodies": {
+    "1": {
+      "Alarms": [],
+      "ConfigurationLink": {
+        "href": "/devices/1/configuration"
+      },
+      "EnergyConsumption": {
+        "saveLocation": "/files/energy_consumption.db"
+      },
+      "InformationLink": {
+        "href": "/devices/1/information"
+      },
+      "Mode": {
+        "modes": [
+          "Convection"
+        ],
+        "supportedModes": [
+          "Convection",
+          "TopHeatPluseConvection",
+          "LargeGrill",
+          "FanGrill"
+        ]
+      },
+      "Operation": {
+        "operationTime": "00:00:00",
+        "power": "On",
+        "remainingTime": "00:00:00"
+      },
+      "Oven": {
+        "CustomRecipesLink": {
+          "href": "/devices/1/oven/customrecipes"
+        },
+        "powerLevel": "0",
+        "state": "Ready",
+        "supportedPowerLevels": [
+          "0"
+        ]
+      },
+      "Temperatures": [
+        {
+          "current": 0.0,
+          "desired": 0.0,
+          "id": "0",
+          "unit": "Celsius"
+        }
+      ],
+      "resources": [
+        "Alarms",
+        "Configuration",
+        "EnergyConsumption",
+        "Information",
+        "Mode",
+        "Operation",
+        "Temperatures",
+        "Oven"
+      ],
+      "type": "Oven",
+      "Configuration": {
+        "region": "000",
+        "remoteControlEnabled": true
+      },
+      "Information": {
+        "Versions": [
+          {
+            "id": "0",
+            "newVersionAvailable": false,
+            "number": "KS_NV9900J_EU_A1_0264",
+            "type": "Software"
+          }
+        ],
+        "description": "Oven0",
+        "manufacturer": "Samsung Electronics",
+        "modelID": "NV9900J",
+        "deviceName": "Oven"
+      }
+    },
+    "2": {
+      "Alarms": [],
+      "ConfigurationLink": {
+        "href": "/devices/2/configuration"
+      },
+      "EnergyConsumption": {
+        "saveLocation": "/files/energy_consumption.db"
+      },
+      "InformationLink": {
+        "href": "/devices/2/information"
+      },
+      "Mode": {
+        "modes": [
+          "Convection"
+        ],
+        "supportedModes": [
+          "Convection",
+          "BottomHeat",
+          "BottomHeatPluseConvection"
+        ]
+      },
+      "Operation": {
+        "operationTime": "00:00:00",
+        "power": "On",
+        "remainingTime": "00:00:00",
+        "state": "Ready"
+      },
+      "Oven": {
+        "CustomRecipesLink": {
+          "href": "/devices/2/oven/customrecipes"
+        },
+        "powerLevel": "0",
+        "state": "Ready",
+        "supportedPowerLevels": [
+          "0"
+        ]
+      },
+      "Temperatures": [
+        {
+          "current": 0.0,
+          "desired": 0.0,
+          "id": "0",
+          "unit": "Celsius"
+        }
+      ],
+      "resources": [
+        "Alarms",
+        "Configuration",
+        "EnergyConsumption",
+        "Information",
+        "Mode",
+        "Operation",
+        "Temperatures",
+        "Oven"
+      ],
+      "type": "Oven",
+      "Configuration": {
+        "region": "000",
+        "remoteControlEnabled": true
+      },
+      "Information": {
+        "Versions": [
+          {
+            "id": "0",
+            "newVersionAvailable": false,
+            "number": "KS_NV9900J_EU_A1_0264",
+            "type": "Software"
+          }
+        ],
+        "description": "Oven0",
+        "manufacturer": "Samsung Electronics",
+        "modelID": "NV9900J",
+        "deviceName": "Oven"
+      }
+    }
   }
 }

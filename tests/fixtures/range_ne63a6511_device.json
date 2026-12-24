@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "NE63A6511SS/AA (issue #138) -- reports no /information/vs/0 at all, same shape as issue #74's NE63B8411SS; resolved via the same 'Bake'-in-supportedModes + /cooktopmonitoring/vs/0 signature in for_device_by_resources. Binds cleanly against the existing range registry with zero unbound hrefs."
+  ],
   "device0": [
     {
       "rt": [

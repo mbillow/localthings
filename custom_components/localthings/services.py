@@ -480,9 +480,8 @@ def _admin_only(
 ) -> Callable[[ServiceCall], Coroutine[Any, Any, ServiceResponse]]:
     """Refuse a non-admin user, as HA's async_register_admin_service does.
 
-    Not that helper itself: it only takes supports_response from HA 2025.6,
-    and hacs.json still allows 2025.2. A call with no user, such as the
-    options-flow debug panel's, passes.
+    Not that helper itself: it lets an inactive admin through. A call with
+    no user, such as the options-flow debug panel's, passes.
     """
 
     async def _checked(call: ServiceCall) -> ServiceResponse:

@@ -147,7 +147,20 @@ class TestWrites:
 
         assert path == ["temperatures", "vs", "0"]
         assert to_write([(TEMPERATURES, body)], table_for("Refrigerator")) == {
-            "Device": {"Temperatures": [{"id": "1", "desired": 4}]}
+            "Device": {
+                "Temperatures": [
+                    {
+                        "id": "1",
+                        "name": "Fridge",
+                        "description": "Fridge",
+                        "current": 5.0,
+                        "desired": 4,
+                        "minimum": 1,
+                        "maximum": 7,
+                        "unit": "Celsius",
+                    }
+                ]
+            }
         }
 
     def test_rapid_fridge_writes_the_fridge_wrapper(self):

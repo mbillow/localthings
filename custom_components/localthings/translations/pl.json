@@ -640,7 +640,9 @@
           "a8": "Ekspresowy",
           "8c": "Wyjątkowo cichy",
           "88": "Samoczyszczenie",
-          "87": "Tylko płukanie"
+          "87": "Tylko płukanie",
+          "01": "Płukanie wstępne",
+          "13": "Naczynia do picia"
         }
       },
       "dishwasher_cycle_dw8700b": {
@@ -1400,7 +1402,11 @@
           "ad": "AI OptiWash + suszenie",
           "59": "Tkaniny niemnące",
           "a8": "Suszenie czasowe",
-          "aa": "Napowietrzanie"
+          "aa": "Napowietrzanie",
+          "92": "Jeansy",
+          "91": "Oszczędzanie energii",
+          "4f": "Czyszczenie bębna Eco",
+          "4d": "Intensywne czyszczenie bębna"
         }
       },
       "washer_dry_level": {

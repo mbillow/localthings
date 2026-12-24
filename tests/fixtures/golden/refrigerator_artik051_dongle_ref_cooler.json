@@ -1,17 +1,20 @@
 {
-  "state_keys": [
-    "alarm_code",
-    "cooler_setpoint",
-    "cooler_temperature",
-    "defrost_active",
-    "defrost_delay",
-    "diagnosis_status",
-    "door_cooler_open",
-    "door_onedoorfreezer_open",
-    "firmware_update",
-    "ice_maker_enabled",
-    "rapid_fridge",
-    "sabbath_mode",
-    "vacation_mode"
-  ]
+  "device_type": "refrigerator",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.defrost_active": {"href": "/refrigeration/0", "value": false},
+    "binary_sensor.door_cooler_open": {"href": "/door/cooler/0", "value": false},
+    "binary_sensor.door_onedoorfreezer_open": {"href": "/door/onedoorfreezer/vs/0", "value": false},
+    "binary_sensor.firmware_update": {"href": "/otninformation/vs/0", "value": false},
+    "button.diagnosis_start": {"href": "/diagnosis/vs/0"},
+    "number.cooler_setpoint": {"href": "/temperature/desired/cooler/0", "value": 3.0, "unit": "°C", "range": [1.0, 7.0, null]},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
+    "sensor.cooler_temperature": {"href": "/temperature/current/cooler/0", "value": 3.0, "unit": "°C"},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "switch.defrost_delay": {"href": "/defrost/delay/vs/0", "value": false},
+    "switch.ice_maker_enabled": {"href": "/icemaker/status/vs/0", "value": false},
+    "switch.rapid_fridge": {"href": "/refrigeration/vs/0", "value": false},
+    "switch.sabbath_mode": {"href": "/sabbath/vs/0", "value": false},
+    "switch.vacation_mode": {"href": "/mode/vs/0", "value": false}
+  }
 }

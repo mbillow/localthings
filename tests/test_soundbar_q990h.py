@@ -1,6 +1,5 @@
 """Confirmed HW-Q990H contracts, reconstructed without per-device data."""
 
-import json
 from copy import deepcopy
 from types import SimpleNamespace
 from typing import Any, cast
@@ -13,7 +12,7 @@ from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import resolve
 from custom_components.localthings.registry.discovery import discover
 from custom_components.localthings.registry.entities import SelectDesc, SwitchDesc
-from tests.conftest import FIXTURES, _load_device
+from tests.conftest import _load_device
 
 DEVICE_TYPES = ("oic.wk.d", "oic.d.networkaudio")
 MODERN = "/sec/networkaudio/av/soundsetting"
@@ -141,11 +140,9 @@ def test_unsupported_rear_placement_does_not_create_an_entity(changes):
     assert "rear_speaker_position" not in flatten(_bound(resources), resources)
 
 
-def test_existing_s61b_entities_and_golden_stay_unchanged():
+def test_existing_s61b_entities_stay_unchanged():
     resources = _load_device("soundbar_s61b")
     state = flatten(_bound(resources), resources)
-    golden = json.loads((FIXTURES / "golden/soundbar_s61b.json").read_text())
-    assert sorted(state) == golden["state_keys"]
     assert "rear_speaker_position" not in state
     old = deepcopy(resources)
     old[MODERN] = {}

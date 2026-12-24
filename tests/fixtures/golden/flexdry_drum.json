@@ -1,0 +1,27 @@
+{
+  "device_type": "flexdry",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.child_lock": {"href": "/kidslock/vs/0", "value": true},
+    "binary_sensor.cycle_active": {"href": "/operational/state/vs/0", "value": true},
+    "binary_sensor.remote_control": {"href": "/remotectrl/vs/0", "value": false},
+    "binary_sensor.wrinkle_prevent_active": {"href": "/course/vs/0", "value": false},
+    "button.pause": {"href": "/operational/state/vs/0"},
+    "button.start": {"href": "/operational/state/vs/0"},
+    "button.stop": {"href": "/operational/state/vs/0"},
+    "select.cycle": {"href": "/course/vs/0", "value": "01", "translation_key": "dryer_cycle_table_00", "options": ["01", "9C", "94", "A5", "A2", "27", "A1", "9B", "9E", "A3", "A4", "A0"]},
+    "select.dry_level": {"href": "/washer/vs/0", "value": "Very", "options": ["Damp", "Less", "Normal", "More", "Very"]},
+    "select.dry_time": {"href": "/washer/vs/0", "value": "00:00:00", "options": ["00:00:00"]},
+    "select.dryer_temperature": {"href": "/washer/vs/0", "value": "Medium", "options": ["Medium"]},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
+    "sensor.completion_minutes": {"href": "/operational/state/vs/0", "value": 47, "unit": "min"},
+    "sensor.diagnosis": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.dryer_type": {"href": "/washer/vs/0", "value": "electricity", "options": ["electricity", "gas"]},
+    "sensor.finish_time": {"href": "/operational/state/vs/0", "value": "<datetime>"},
+    "sensor.machine_state": {"href": "/operational/state/vs/0", "value": "active", "options": ["idle", "active", "pause"]},
+    "sensor.progress": {"href": "/operational/state/vs/0", "value": "drying", "options": ["aidrying", "airwashing", "cooling", "delaywash", "drying", "dryingwithdooropen", "finish", "idle", "laundrysensing", "predrain", "prewash", "rinse", "sanitizing", "spin", "steaming", "wash", "weightsensing"]},
+    "sensor.progress_percentage": {"href": "/operational/state/vs/0", "value": 51, "unit": "%"},
+    "switch.damp_alert": {"href": "/course/vs/0", "value": false},
+    "switch.wrinkle_prevent": {"href": "/washer/vs/0", "value": false}
+  }
+}

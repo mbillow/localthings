@@ -1,23 +1,25 @@
 {
-  "state_keys": [
-    "any_burner_active",
-    "burner_0_state",
-    "burner_1_state",
-    "burner_3_state",
-    "burner_4_state",
-    "burner_5_state",
-    "cloud_connected",
-    "cooktop_device_type",
-    "firmware_update",
-    "main_timer_current",
-    "main_timer_set",
-    "main_timer_state",
-    "paired_hood_connected",
-    "paired_hood_fan_speed",
-    "paired_hood_firmware",
-    "paired_hood_light",
-    "paired_hood_model",
-    "paired_hood_power",
-    "power_state"
-  ]
+  "device_type": "cooktop",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.any_burner_active": {"href": "/mode/vs/0", "value": false},
+    "binary_sensor.cloud_connected": {"href": "/connected/vs/0", "value": true},
+    "binary_sensor.firmware_update": {"href": "/otninformation/vs/0", "value": false},
+    "binary_sensor.paired_hood_connected": {"href": "/bluetooth/hood/status/vs/0", "value": false},
+    "binary_sensor.paired_hood_light": {"href": "/bluetooth/hood/status/vs/0", "value": false},
+    "binary_sensor.paired_hood_power": {"href": "/bluetooth/hood/status/vs/0", "value": false},
+    "binary_sensor.power_state": {"href": "/power/vs/0", "value": true},
+    "sensor.burner_0_state": {"href": "/mode/vs/0", "value": "Ready"},
+    "sensor.burner_1_state": {"href": "/mode/vs/0", "value": "Ready"},
+    "sensor.burner_3_state": {"href": "/mode/vs/0", "value": "Ready"},
+    "sensor.burner_4_state": {"href": "/mode/vs/0", "value": "Ready"},
+    "sensor.burner_5_state": {"href": "/mode/vs/0", "value": "Ready"},
+    "sensor.cooktop_device_type": {"href": "/mode/vs/0", "value": "NA9300K-/AA1"},
+    "sensor.main_timer_current": {"href": "/mode/vs/0", "value": 0},
+    "sensor.main_timer_set": {"href": "/mode/vs/0", "value": 0},
+    "sensor.main_timer_state": {"href": "/mode/vs/0", "value": "Ready"},
+    "sensor.paired_hood_fan_speed": {"href": "/bluetooth/hood/status/vs/0", "value": 0},
+    "sensor.paired_hood_firmware": {"href": "/bluetooth/hood/status/vs/0", "value": ""},
+    "sensor.paired_hood_model": {"href": "/bluetooth/hood/status/vs/0", "value": ""}
+  }
 }

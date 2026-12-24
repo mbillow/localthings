@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "Kimchi-refrigerator Auto Door Open variant (issue #328) -- resolves via /oic/d's oic.d.krefrigerator, not modelNum (the board is the same TP1X_REF_21K as the regular fridge, so only the OCF type tells them apart before checking hrefs)."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.krefrigerator"
+    ]
+  },
   "device0": [
     {
       "rt": [

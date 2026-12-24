@@ -640,7 +640,9 @@
           "85": "Schonprogramm",
           "0c": "Express",
           "0d": "Selbstreinigung",
-          "87": "Nur Spülen"
+          "87": "Nur Spülen",
+          "01": "Vorspülen",
+          "13": "Trinkflaschen"
         }
       },
       "dishwasher_cycle_dw8700b": {
@@ -1363,7 +1365,11 @@
           "ad": "AI OptiWash + Trocknen",
           "59": "Pflegeleicht",
           "a8": "Zeittrocknen",
-          "aa": "Lüften"
+          "aa": "Lüften",
+          "92": "Jeans",
+          "91": "Energiesparen",
+          "4f": "Eco Trommelreinigung",
+          "4d": "Intensive Trommelreinigung"
         }
       },
       "washer_dry_level": {

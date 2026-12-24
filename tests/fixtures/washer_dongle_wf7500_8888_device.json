@@ -1,5 +1,8 @@
 {
-  "seeds_note": "Canonical hrefs generated with legacy_http.to_resources from the real issue #762 capture in washer_dongle_wf7500_8888.json; these hrefs are bridge mappings, not appliance-served OCF resources.",
+  "notes": [
+    "WF45K6500AW behind a DONGLE_WF7500 module (#762), typed by its record's `type` since it reports no `deviceSubType`.",
+    "Canonical hrefs generated with legacy_http.to_resources from the real issue #762 capture in washer_dongle_wf7500_8888.json; these hrefs are bridge mappings, not appliance-served OCF resources."
+  ],
   "device0": [
     {
       "href": "/kidslock/vs/0",

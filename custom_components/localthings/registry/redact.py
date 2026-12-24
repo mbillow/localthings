@@ -13,9 +13,27 @@ than only redacting inside hrefs we already recognize.
 
 from __future__ import annotations
 
+import json
 import re
 
 REDACTED = "**REDACTED**"
+
+# wificonf's x.com.samsung.candidateaps lists Wi-Fi networks with their
+# passphrase in the clear (a Jet Bot, #1117). Most of the rest are other
+# names for the same thing, not seen in a dump yet.
+_CREDENTIAL_SUBSTRINGS = (
+    "password",
+    "passphrase",
+    "passwd",
+    "passcode",
+    "passkey",
+    "pwd",
+    "psk",
+    "privatekey",
+    "private_key",
+    "credential",
+    "secret",
+)
 
 _SENSITIVE_SUBSTRINGS = (
     "mac",
@@ -29,8 +47,7 @@ _SENSITIVE_SUBSTRINGS = (
     "uuid",
     "duid",
     "tglogid",
-    "password",
-    "secret",
+    *_CREDENTIAL_SUBSTRINGS,
     # DevConf's x.com.samsung.ssolist: embedded JSON holding the owner's
     # Samsung account e-mail. Its inner keys aren't walked, so drop it whole.
     "ssolist",
@@ -125,6 +142,26 @@ _MAC_VALUE_RE = re.compile(r"\b(?:[0-9a-fA-F]{2}:){3,5}[0-9a-fA-F]{2}\b")
 # version tag like fw@1.0.3 readable.
 _EMAIL_VALUE_RE = re.compile(r"[\w.+-]+@(?:[\w-]+\.)+[A-Za-z]{2,}\b")
 
+# For embedded JSON too malformed (or truncated) to parse.
+_EMBEDDED_CREDENTIAL_RE = re.compile(
+    rf'("[^"]*(?:{"|".join(_CREDENTIAL_SUBSTRINGS)})[^"]*"\s*:\s*)(?:"(?:[^"\\]|\\.)*"?|[^\s",}}\]]+)',
+    re.IGNORECASE,
+)
+
+
+def _redact_text(text: str) -> str:
+    """Embedded JSON by its keys, then anything left by value shape."""
+    if text.lstrip()[:1] in ("{", "["):
+        try:
+            parsed = json.loads(text)
+            redacted = redact_resources(parsed)
+        except (ValueError, RecursionError):
+            text = _EMBEDDED_CREDENTIAL_RE.sub(rf'\g<1>"{REDACTED}"', text)
+        else:
+            if redacted != parsed:
+                text = json.dumps(redacted, ensure_ascii=False, separators=(",", ":"))
+    return _EMAIL_VALUE_RE.sub(REDACTED, _MAC_VALUE_RE.sub(REDACTED, text))
+
 
 def redact_resources(resources):
     """Recursively redact sensitive values, matched by key name or by shape.
@@ -148,5 +185,13 @@ def redact_resources(resources):
     if isinstance(resources, list):
         return [redact_resources(item) for item in resources]
     if isinstance(resources, str):
-        return _EMAIL_VALUE_RE.sub(REDACTED, _MAC_VALUE_RE.sub(REDACTED, resources))
+        return _redact_text(resources)
+    if isinstance(resources, bytes):
+        # A CBOR byte string holding text; kept as bytes when nothing in it is sensitive.
+        try:
+            text = resources.decode()
+        except UnicodeDecodeError:
+            return resources
+        redacted = _redact_text(text)
+        return resources if redacted == text else redacted
     return resources

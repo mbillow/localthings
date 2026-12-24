@@ -1,5 +1,14 @@
 {
-  "seeds_note": "R18_BIXBY_FAC_TIME_23K floor-standing AC (issue #839), verbatim from the reporter's redacted diagnostics. The Bluetooth display name was redacted further. /file/list/vs/0 and /file/transfer/vs/0 are left out: they are probed hrefs, not part of the batch.",
+  "notes": [
+    "Bixby floor-standing AC with a speaker and always-on display (#839).",
+    "R18_BIXBY_FAC_TIME_23K floor-standing AC (issue #839), verbatim from the reporter's redacted diagnostics. The Bluetooth display name was redacted further. /file/list/vs/0 and /file/transfer/vs/0 are left out: they are probed hrefs, not part of the batch."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.airconditioner"
+    ]
+  },
   "device0": [
     {
       "href": "/power/0",

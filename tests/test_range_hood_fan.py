@@ -269,3 +269,11 @@ async def test_hood_control_fan_commands():
     await entity.async_turn_off()
     await entity.async_set_percentage(0)
     assert [payload for _, payload in coordinator.commands] == ["low", "high", "off", "off"]
+
+
+def test_a_microwaves_vent_fan_is_named_and_a_standalone_hoods_is_not():
+    """Under the microwave's own name the vent fan read as missing (#1228)."""
+    vent = _microwave_entity(_load_device("microwave_me7500d"))
+    assert vent.translation_key == "hood_fan"
+    assert not hasattr(vent, "_attr_name")
+    assert _entity(_load_device("range_hood"))._attr_name is None

@@ -48,9 +48,8 @@ async def test_top_level_resources_is_the_master_subdevice_only(
 
     It used to be `last_resources` raw -- the union across every live subdevice,
     keyed by real hrefs -- so a sibling's /mode/vs/1 sat in it alongside the
-    master's /mode/vs/0 with no attribution, contradicting both the module
-    docstring and the adding-device-support skill ("the parsed /device/0
-    snapshot"). Each sibling carries its own canonicalized block instead.
+    master's /mode/vs/0 with no attribution, contradicting the module
+    docstring. Each sibling carries its own canonicalized block instead.
     """
     coordinator = _coordinator(hass)
     await _discover(coordinator, "airconditioner_artik051_dongle_fac_18k")

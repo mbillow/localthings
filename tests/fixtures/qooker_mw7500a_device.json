@@ -1,10 +1,9 @@
 {
-  "meta": {
-    "model": "TP2X_DA-KS-OVEN-01011 (MW7500A-/KO0)",
-    "device_type": "microwave",
-    "source": "local read-only DTLS diagnostics (scrubbed)",
-    "note": "Samsung Bespoke Qooker declares oic.d.oven and carries an OVEN board token, but its verified local surface exposes MicroWave mode and cavity powerLevel. It binds cleanly to the microwave registry."
-  },
+  "notes": [
+    "TP2X_DA-KS-OVEN-01011 (MW7500A-/KO0). local read-only DTLS diagnostics (scrubbed).",
+    "Samsung Bespoke Qooker declares oic.d.oven and carries an OVEN board token, but its verified local surface exposes MicroWave mode and cavity powerLevel. It binds cleanly to the microwave registry.",
+    "Bespoke Qooker MW7500A uses Samsung's OVEN board/type metadata but proves its microwave semantics through MicroWave mode plus cavity powerLevel. The routing correction must expose microwave state keys without the misleading oven_mode/oven_state entities."
+  ],
   "device0": [
     {
       "href": "/configuration/vs/0",

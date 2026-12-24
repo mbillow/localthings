@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "A KR-market WF80H (DA_WM_TP1_21_COMMON, Table_02) captured mid-cycle on a delayed start (issues #437/#438 came from the same reporter, a washer and a dryer of the same board and firmware but two separate appliances -- numofsubdevice 1 on both, no siblings). It is the first dump to report /washer/vs/0's autoDetergentEnabled / autoSoftenerEnabled, and it reports them in opposite states, which is what makes the auto_detergent/auto_softener switches bindable rather than a guess."
+  ],
   "device0": [
     {
       "rt": [

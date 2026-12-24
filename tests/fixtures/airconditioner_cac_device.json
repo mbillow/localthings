@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_DA-AC-CAC-01001_0000 (issue #191) -- fell back to 'unknown' in 0.16.0 when oneUiVersion detection was dropped, since 'CAC' had never been added to the modelNum board-token table. Resolved via the new 'CAC' token onto the existing airconditioner registry. Not fully covered yet -- two hrefs remain unbound (sound-optimization, smart-sensing-cooling), both genuinely new to this board generation and out of scope for the routing fix; see test_airconditioner_cac.py for the documented gap."
+  ],
   "device0": [
     {
       "rt": [

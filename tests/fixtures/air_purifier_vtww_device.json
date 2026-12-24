@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "A-VTWW-TP2-21-COMMON BESPOKE Cube Air (issue #151) -- reports no oneUiVersion; resolved via the '-VTWW-' modelNum token fallback into the existing air_purifier registry. Its fan lives on /wind/strength/vs/0 (air_purifier.WIND_STRENGTH_FAN) rather than the /mode/vs/0 FAN the other two board generations in this registry use. Binds cleanly with zero unbound hrefs."
+  ],
   "device0": [
     {
       "rt": [

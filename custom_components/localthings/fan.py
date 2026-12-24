@@ -123,7 +123,8 @@ class LocalThingsRangeHoodFan(LocalThingsEntity, FanEntity):
 
     def __init__(self, coordinator: LocalThingsCoordinator, bound) -> None:
         super().__init__(coordinator, bound)
-        self._attr_name = None
+        if bound.desc.translation_key is None:
+            self._attr_name = None
 
     def _rep(self, href: str) -> dict:
         return self.coordinator.resource(href) or {}

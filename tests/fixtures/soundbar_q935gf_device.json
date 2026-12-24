@@ -1,5 +1,14 @@
 {
-  "seeds_note": "HW-Q935GF (issue #853), verbatim from the reporter's redacted diagnostics.",
+  "notes": [
+    "2025 bar with settings under /sec/networkaudio/av/ (#853).",
+    "HW-Q935GF (issue #853), verbatim from the reporter's redacted diagnostics."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.networkaudio"
+    ]
+  },
   "device0": [
     {
       "href": "/WiFiConfResURI",

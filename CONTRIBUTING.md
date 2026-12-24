@@ -16,19 +16,40 @@ The `Dockerfile` starts from the official `home-assistant/home-assistant:stable`
 ## Tests and checks
 
 ```sh
-python3.14 -m venv .venv
-.venv/bin/pip install -r requirements-dev.txt
-.venv/bin/ruff format --check custom_components tests
-.venv/bin/ruff check custom_components tests
-.venv/bin/ty check custom_components tests
-.venv/bin/pytest tests/ -q -n auto
+uv sync
+uv run ruff format --check custom_components tests scripts
+uv run ruff check custom_components tests scripts
+uv run ty check custom_components tests scripts
+uv run pytest tests/ -q -n auto
 ```
+
+[uv](https://docs.astral.sh/uv/getting-started/installation/) reads the `dev` group in `pyproject.toml`, installs the exact versions in `uv.lock` and fetches Python 3.14 if you don't have it.
 
 `-n auto` runs the suite on every core through pytest-xdist, which `pytest-homeassistant` already installs. Leave it off when running a single file: each worker pays a few seconds of Home Assistant import before its first test. Tests mustn't wait on real time; patch the delay or the clock, as `tests/test_sensor_sticky.py` does.
 
-CI runs these four checks on Python 3.14. Use Python 3.14.2 or newer locally. On anything older, pip finds no compatible `pytest-homeassistant` and the install fails. `requirements-dev.txt` installs Home Assistant, pytest, ruff and ty at matching versions, and pins `smartthings-local` the same way `manifest.json` does, so the tests run against the published protocol library.
+CI runs these four checks on Python 3.14 with the locked versions, and the test suite again on the oldest supported Home Assistant core. The nightly run ignores the lock and takes the newest release of everything, so it fails first when a new release breaks us.
 
-The suite covers registry composition, discovery, entity descriptors, the coordinator and config flow, and golden-file regression against captured device dumps in `tests/fixtures/`.
+Dependabot opens a pull request when a locked version has an update. To change a dependency yourself, edit `pyproject.toml`, run `uv lock` and commit both files.
+
+The suite covers registry composition, discovery, entity descriptors, the coordinator and config flow, and golden-file regression against captured device dumps in `tests/fixtures/`. Every fixture there must route to a type, bind every resource and match its golden.
+
+## Supported Home Assistant versions
+
+LocalThings supports the Home Assistant cores released in the last 12 months. `hacs.json` declares the oldest one, and CI runs the whole test suite against it.
+
+Raise the minimum when preparing a release, once the declared core is more than 12 months old:
+
+1. Set `homeassistant` in `hacs.json` to the first release of the new oldest month, such as `2026.1.0`.
+2. Point the `min-core` group in `pyproject.toml` at the `pytest-homeassistant-custom-component` release that pins that core, and run `uv lock`. CI fails if the two disagree.
+3. Remove compatibility code the older cores needed. Searching for `hacs.json` in `custom_components/` finds most of it.
+4. Say so in the release notes.
+
+To run the suite against that core locally:
+
+```sh
+UV_PROJECT_ENVIRONMENT=.venv-min uv sync -p 3.13 --no-default-groups --group min-core
+UV_PROJECT_ENVIRONMENT=.venv-min uv run --no-sync pytest tests/ -q -n auto
+```
 
 ## Repo layout
 
@@ -64,8 +85,12 @@ custom_components/localthings/
     redact.py          Removes account and identity data before diagnostics leave Home Assistant
     capabilities/      Shared and per-family Capability definitions
     by_type/           One DeviceRegistry per appliance type, built from capabilities/
+scripts/
+  triage_dump.py       Shows what a diagnostics download produces, and turns it into a fixture
+  device_fixtures.py   Fixture loading, discovery and goldens, shared with the test suite
 tests/                 The test suite, with captured device dumps in fixtures/
-requirements-dev.txt   Test and lint dependencies
+pyproject.toml         Test and lint dependencies, and tool settings
+uv.lock                Their exact versions
 docker-compose.yml, ha_config/
                        The local Home Assistant dev environment
 ```
@@ -80,9 +105,27 @@ docker-compose.yml, ha_config/
    - the OCF device type from `/oic/d`, in `_OIC_TYPE_TO_KEY`. The diagnostics download shows it under `identity.device_types`. Check this first, because an appliance that names its own type needs no other routing.
    - for an 8888 appliance, which serves no `/oic/d`, the `deviceSubType` its record reports, in `_DEVICE_SUBTYPE_TO_KEY`.
    - the board token from `modelNum`, in `_BOARD_TOKEN_TO_KEY`, for example `'VSKR': 'vacuum_station'`. LocalThings upper-cases the model string and splits it on non-alphanumerics, so one row matches every spelling. `TP1X_DA-AC-RAC-01001` and `TP2X_RAC_20K` both match `RAC`. Name the specific type, never the board family. `DA-AC-` covers air conditioners, dehumidifiers and air purifiers alike, so an `AC` row would catch all three. Washers and dryers share the `DA_WM_` board, so they route on the consumer-model prefix in `description`, in `_CONSUMER_PREFIX_TO_KEY`.
-5. Add the dump as a fixture and a golden file in `tests/`.
+5. Add the dump as a fixture with a golden file. This scrubs it and writes both:
 
-You don't need to change the config flow. The registry drives type detection and entity wiring. [`.claude/skills/adding-device-support/SKILL.md`](.claude/skills/adding-device-support/SKILL.md) is the full version of this workflow, covering the entity categories, coverage rules and fixtures.
+   ```sh
+   scripts/triage_dump.py add <download.json> <name> --note "Why this dump matters."
+   ```
+
+   Read the fixture before you commit it. [`tests/fixtures/README.md`](tests/fixtures/README.md) describes the format.
+
+`scripts/triage_dump.py show <download.json>` prints where a dump routes, which resources are still unbound and every entity it produces. It needs only Python 3.13 or later, not Home Assistant. If a change alters existing goldens, run `scripts/triage_dump.py golden` and check in the diff that every changed line is one you meant to change.
+
+You don't need to change the config flow. The registry drives type detection and entity wiring. [`.claude/skills/adding-device-support/SKILL.md`](.claude/skills/adding-device-support/SKILL.md) goes deeper on the judgment calls: entity categories, unconfirmed writes, subdevices and 8888 appliances.
+
+## Don't gate behavior on a model number
+
+Never decide what an entity does, or what a write sends, by checking a model number, board name or `description`. This applies to new code and to what a reviewer asks for. Such a check fixes only the appliance someone reported, leaves every sibling with the same firmware broken until its owner files the same issue, and grows into a list nobody can verify.
+
+- **Decide from what the appliance reports:** the resources it has, its fields and flags, its supported values, its declared interfaces, or how it answers a write.
+- **If one payload works for every shape, send it everywhere.** A quirk confirmed on one model is a reason to fix the shared code path, not to fence that model off. "Nobody has reported this on other boards" isn't a reason to add a model check. Ask owners of other models to test the shared fix instead.
+- **If nothing the appliance reports tells the cases apart, say so in the issue or pull request** and leave the decision to the maintainer. Don't fall back to a model check.
+
+Picking an appliance's registry is the one place model strings belong, through the tables in `registry/by_type/__init__.py` described above. Some capabilities still have model checks from before this rule. They aren't precedent: don't copy, extend or cite them.
 
 ## Code comments
 
@@ -97,7 +140,7 @@ This codebase works out undocumented device APIs, so a comment that records why 
 
 ## Commits
 
-- **The author and committer must be the person accountable for the change.** Never use a tool, bot or AI agent identity, even when an AI coding agent drafted or applied the change. Set both the author and committer to that person's real name and email before committing. This rule is about whose name goes on the change. The identity comes from whoever is responsible for the work in each session, the same as if they had run `git commit` themselves. Don't copy a name from this file.
+- **The author and committer must be the person accountable for the change.** Never use a tool, bot or AI agent identity, even when an AI coding agent drafted or applied the change. Set both the author and committer to that person's real name and email before committing. This rule is about whose name goes on the change. The identity comes from whoever is responsible for the work in each session, the same as if they had run `git commit` themselves. Don't copy a name from this file. Dependabot's own version bumps are the one exception.
 - **No co-author trailers for AI tools or assistants.** Don't add `Co-Authored-By` lines, or any similar attribution, crediting an AI agent, assistant or tool that helped produce the change. The commit belongs entirely to the accountable person.
 
 ## For AI coding agents

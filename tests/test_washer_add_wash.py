@@ -230,7 +230,7 @@ class TestAgainstTheWW6500Dump:
 
     def test_types_only_by_the_description_consumer_prefix(self):
         """A51 is not a board token, so the WW prefix in the description is
-        the only thing routing this device -- see the golden test's docstring.
+        the only thing routing this device -- see the fixture's notes.
         Pinned here so the claim can't quietly stop being true."""
         from custom_components.localthings.registry.by_type import for_device_by_model
 

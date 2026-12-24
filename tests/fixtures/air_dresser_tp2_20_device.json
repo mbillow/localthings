@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "DA_DF_TP2_20_COMMON AirDresser (model DF9500A, issue #157) -- a different board generation than issue #162's DA_DF_A51_20_COMMON, also routed via the '_DF_' modelNum fallback into the same air_dresser registry. Unlike #162's board, this one populates /wm/editcourse/vs/0's editCourseList directly (no supportedOptions fallback needed) and reports two AirDresser-specific resources #162 doesn't have: /st/airdressercourse/vs/0 (course table id, ignored.py) and /airdresseroption/sanitize/vs/0 (air_dresser.AIR_DRESSER_SANITIZE). Binds cleanly with zero unbound hrefs."
+  ],
   "device0": [
     {
       "rt": [

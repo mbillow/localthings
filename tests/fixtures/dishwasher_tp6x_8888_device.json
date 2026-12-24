@@ -1,5 +1,8 @@
 {
-  "seeds_note": "Canonical hrefs generated with legacy_http.to_resources from the real issue #1085 capture in dishwasher_tp6x_dw60m9970ss_8888.json; these hrefs are bridge mappings, not appliance-served OCF resources.",
+  "notes": [
+    "DW60M9970SS over 8888 (#1085), typed by its record's `deviceSubType`.",
+    "Canonical hrefs generated with legacy_http.to_resources from the real issue #1085 capture in dishwasher_tp6x_dw60m9970ss_8888.json; these hrefs are bridge mappings, not appliance-served OCF resources."
+  ],
   "device0": [
     {
       "href": "/operational/state/vs/0",

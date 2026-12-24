@@ -114,13 +114,17 @@ def _op_minutes(op_time):
         return None
 
 
+# Broil's levels, reported in the setpoint field: codes, not degrees.
+_BROIL_LEVELS = (61441, 61442)
+
+
 def _setpoint(desired):
     """An idle oven reports desired='0' (NX60T8311SS/AA, #444), which HA
     renders as -18 °C on a metric install once the unit is Fahrenheit. 0 is
     below every SETPOINT_MIN_* bound, so it gets the same 0-means-unset
     treatment as _finish_time above."""
     v = _int(desired)
-    return None if v == 0 else v
+    return None if v == 0 or v in _BROIL_LEVELS else v
 
 
 # Idle cavity value per unit: ranges floor `current` at Bake's tempMin (175 F
@@ -140,7 +144,7 @@ def _current_temp(rep):
     current = _int(items[0].get("x.com.samsung.da.current"))
     if current is None:
         return None
-    idle = _setpoint(items[0].get("x.com.samsung.da.desired")) is None
+    idle = _int(items[0].get("x.com.samsung.da.desired")) in (None, 0)
     if idle and current <= _IDLE_FLOOR.get(_oven_temp_unit(rep), 0):
         return None
     return current

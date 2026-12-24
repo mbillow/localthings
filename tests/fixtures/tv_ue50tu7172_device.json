@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "UE50TU7172 TV; no /information/vs/0, so typed by /oic/d alone."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.tv"
+    ]
+  },
   "device0": [
     {
       "href": "/CoapCloudConfResURI",

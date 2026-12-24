@@ -1183,7 +1183,9 @@
           "85": "Delicado",
           "0c": "Express",
           "0d": "Autolimpieza",
-          "87": "Solo aclarado"
+          "87": "Solo aclarado",
+          "01": "Prelavado",
+          "13": "Vasos y copas"
         }
       },
       "dishwasher_cycle_dw8700b": {
@@ -1943,7 +1945,11 @@
           "ad": "AI OptiWash + Secado",
           "59": "Planchado fácil",
           "a8": "Secado por tiempo",
-          "aa": "Aireación"
+          "aa": "Aireación",
+          "92": "Vaqueros",
+          "91": "Ahorro de energía",
+          "4f": "Limpieza de Tambor Eco",
+          "4d": "Limpieza de Tambor intensiva"
         }
       },
       "washer_dry_level": {

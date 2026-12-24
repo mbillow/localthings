@@ -1,4 +1,13 @@
 {
+  "notes": [
+    "AILP_DA-AC-FAC-02011_0000 (issue #319) resolves both ways -- modelNum's 'FAC' board token and /oic/d's oic.d.airconditioner type independently agree on the airconditioner registry. Passes device_types through resolve() to exercise that agreement, not because the board token is absent."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.airconditioner"
+    ]
+  },
   "device0": [
     {
       "rt": [
@@ -957,7 +966,7 @@
               "false"
             ],
             "description": [
-              "\ub0c9\uc7a5\uace0 \ubb38 \uc5f4\uc5b4\uc918"
+              "냉장고 문 열어줘"
             ]
           }
         }

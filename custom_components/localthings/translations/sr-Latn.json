@@ -640,7 +640,9 @@
           "a8": "Brzi",
           "8c": "Ekstra tiho",
           "88": "Samočišćenje",
-          "87": "Samo ispiranje"
+          "87": "Samo ispiranje",
+          "01": "Pretpranje",
+          "13": "Posuđe za piće"
         }
       },
       "dishwasher_cycle_dw8700b": {
@@ -1411,7 +1413,11 @@
           "ad": "AI OptiWash+Sušenje",
           "59": "Lako održavanje",
           "a8": "Vremensko sušenje",
-          "aa": "Provetravanje hladnim vazduhom"
+          "aa": "Provetravanje hladnim vazduhom",
+          "92": "Džins",
+          "91": "Ušteda energije",
+          "4f": "Eko čišćenje bubnja",
+          "4d": "Intenzivno čišćenje bubnja"
         }
       },
       "washer_dry_level": {

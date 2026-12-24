@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "A DW5000C dishwasher (issues #113/#123) that advertises four downloaded programs it has never loaded -- CloudExtraCourse_ with no CloudCourse_/OneTimeCloudCourse_ payload alongside it (issue #342). Proves the cloud-cycle machinery is not washer-only and, more usefully, that a device can advertise programs whose payloads have never been seen. It adds no entity of its own either way."
+  ],
   "device0": [
     {
       "rt": [

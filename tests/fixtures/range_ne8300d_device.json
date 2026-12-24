@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_DA-KS-RANGE-0102X (model NE8300D, issue #112) -- reports no oneUiVersion; resolved via the '-RANGE-' modelNum token fallback. Binds cleanly against the existing range registry, including /cooktopmonitoring/vs/0 via range.COOKTOP_MONITORING, with zero unbound hrefs."
+  ],
   "device0": [
     {
       "rt": [

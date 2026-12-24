@@ -1,8 +1,5 @@
 """Issue #1061: an energy recovery ventilator behind a MIM-H04EN."""
 
-import json
-from pathlib import Path
-
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import resolve
 from custom_components.localthings.registry.discovery import discover
@@ -10,7 +7,6 @@ from tests.conftest import _load_device
 
 _NAME = "airconditioner_sac_erv"
 _DEVICE_TYPES = ("oic.wk.d", "oic.d.airconditioner")
-GOLDEN = Path(__file__).parent / "fixtures" / "golden" / f"{_NAME}.json"
 
 
 def _bind(resources):
@@ -61,9 +57,3 @@ def test_a_legacy_ac_keeps_airflow_for_its_climate_entity():
     resources = _load_device("airconditioner_artik051_krac_18k")
     _, bound = _bind(resources)
     assert not any(e.key == "erv_fan_speed" for b in bound for e in b.capability.entities)
-
-
-def test_golden_state_keys():
-    resources = _load_device(_NAME)
-    _, bound = _bind(resources)
-    assert sorted(flatten(bound, resources)) == json.loads(GOLDEN.read_text())["state_keys"]

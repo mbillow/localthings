@@ -1,5 +1,14 @@
 {
-  "seeds_note": "LS32DM702UKXKR Smart Monitor (issue #815), verbatim from the reporter's redacted diagnostics. The appdata x.com.samsung.tv.tvtomobile mailboxes (an account list and a remote token) were redacted and the contentinfo thumbnail PNG emptied. Device types: ['oic.wk.d', 'x.com.st.d.monitor'].",
+  "notes": [
+    "M7 Smart Monitors (#815): a flat Tizen TV board routed by /oic/d alone.",
+    "LS32DM702UKXKR Smart Monitor (issue #815), verbatim from the reporter's redacted diagnostics. The appdata x.com.samsung.tv.tvtomobile mailboxes (an account list and a remote token) were redacted and the contentinfo thumbnail PNG emptied. Device types: ['oic.wk.d', 'x.com.st.d.monitor']."
+  ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "x.com.st.d.monitor"
+    ]
+  },
   "device0": [
     {
       "href": "/WiFiConfResURI",

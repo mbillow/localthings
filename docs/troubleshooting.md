@@ -110,11 +110,22 @@ An occasional handshake warning in the log is normal if the entities keep updati
 
 - **"Remote control is turned off on this device".** Turn on Remote Control or Smart Control at the appliance. Many appliances turn it off again when a cycle ends, the door opens or some time passes. The **Smart Control** sensor shows what the appliance reports.
 - **No power sensor on a washer, dryer or dishwasher.** Most report a fixed placeholder (`-500`) instead of a real reading, so LocalThings creates no sensor ([#1068](https://github.com/mbillow/localthings/issues/1068)).
+- **No power sensor on an air conditioner.** Some boards count energy but never report their current draw. You can [estimate it from the energy sensor](#estimating-power-from-the-energy-sensor).
 - **The energy total doesn't increase.** Some washers and dryers stop counting while they can't reach SmartThings ([#668](https://github.com/mbillow/localthings/issues/668)).
 - **A duplicate or empty device.** Open **Configure > Subdevices** on the entry and untick the one that isn't real.
 - **A cycle shows a code instead of a name, or the wrong name.** Open a [device-support issue](https://github.com/mbillow/localthings/issues/new?template=device-support.yml) with a diagnostics download. List each code with the name that the appliance or SmartThings shows.
 - **"Downloaded cycles not set up" notice.** See [Downloaded cycles](#downloaded-cycles).
 - **"Incomplete capability coverage" notice.** Update LocalThings and restart Home Assistant first. If the notice is still there, open a [device-support issue](https://github.com/mbillow/localthings/issues/new?template=device-support.yml) with a new diagnostics download.
+
+### Estimating power from the energy sensor
+
+LocalThings shows only the power an appliance reports itself. If yours has an energy sensor that rises while it runs but no power sensor, Home Assistant's [Derivative helper](https://www.home-assistant.io/integrations/derivative/) can work out the average power:
+
+1. Go to **Settings > Devices & Services > Helpers** and create a **Derivative sensor** helper.
+2. Choose the appliance's energy sensor as the **Input sensor**.
+3. Set **Time window** to 3 minutes or more and **Time unit** to hours. Leave **Metric prefix** empty.
+
+The result is in kW, and you can switch it to W in the helper's entity settings. Treat it as an estimate: these counters move in uneven steps, so a shorter window makes the value jump ([#1225](https://github.com/mbillow/localthings/issues/1225)). It also takes about one window to drop to 0 after the appliance stops.
 
 ### Downloaded cycles
 

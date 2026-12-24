@@ -1,10 +1,9 @@
 {
-  "meta": {
-    "model": "TP2X_RAC_20K",
-    "device_type": "airconditioner",
-    "source": "issue #37 diagnostics (scrubbed)",
-    "note": "Older/simpler RAC board reporting no oneUiVersion -- resolved via the '_RAC_' modelNum token fallback in for_device_by_model (unlike issue #38's TP1X board, which self-reports oneUiVersion)."
-  },
+  "notes": [
+    "TP2X_RAC_20K. issue #37 diagnostics (scrubbed).",
+    "Older/simpler RAC board reporting no oneUiVersion -- resolved via the '_RAC_' modelNum token fallback in for_device_by_model (unlike issue #38's TP1X board, which self-reports oneUiVersion).",
+    "TP2X_RAC_20K (issue #37) -- reports no oneUiVersion; resolved via the '_RAC_' modelNum token fallback in for_device_by_model."
+  ],
   "device0": [
     {
       "rt": [

@@ -1,5 +1,8 @@
 {
-  "seeds_note": "Sanitized from the current Home Assistant LocalThings diagnostics. Operational, course, and washer fields are retained; device-specific identifiers and unrelated metadata are redacted or omitted. /connected/vs/0 is the upper section's rep from issue #906's diagnostics.",
+  "notes": [
+    "Sanitized from the current Home Assistant LocalThings diagnostics. Operational, course, and washer fields are retained; device-specific identifiers and unrelated metadata are redacted or omitted. /connected/vs/0 is the upper section's rep from issue #906's diagnostics.",
+    "/st/dryercourse/vs/0 is not from the appliance: legacy_http.course_table declares it for this family, as the transport does."
+  ],
   "device0": [
     {
       "rt": [
@@ -107,6 +110,12 @@
       "href": "/washer/vs/0",
       "rep": {
         "x.com.samsung.da.dryerType": "Electricity"
+      }
+    },
+    {
+      "href": "/st/dryercourse/vs/0",
+      "rep": {
+        "x.com.samsung.da.st.courseTable": "Table_00"
       }
     }
   ]

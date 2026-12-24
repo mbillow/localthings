@@ -640,7 +640,9 @@
           "85": "Delicaat",
           "0c": "Express",
           "0d": "Zelfreiniging",
-          "87": "Alleen spoelen"
+          "87": "Alleen spoelen",
+          "01": "Voorspoelen",
+          "13": "Drinkgerei"
         }
       },
       "dishwasher_cycle_dw8700b": {
@@ -1400,7 +1402,11 @@
           "ad": "AI OptiWash+drogen",
           "59": "Strijkvrij",
           "a8": "Tijdprogramma",
-          "aa": "Luchtdrogen"
+          "aa": "Luchtdrogen",
+          "92": "Spijkerbroek",
+          "91": "Energiebesparing",
+          "4f": "Trommel reinigen Eco",
+          "4d": "Trommel intensief reinigen"
         }
       },
       "washer_dry_level": {

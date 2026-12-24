@@ -1,10 +1,12 @@
 {
-  "state_keys": [
-    "alarm_code",
-    "door_open",
-    "fridge_setpoint",
-    "fridge_temperature",
-    "rapid_fridge",
-    "vacation_mode"
-  ]
+  "device_type": "refrigerator",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.door_open": {"href": "/doors/vs/0", "value": false},
+    "number.fridge_setpoint": {"href": "/temperatures/vs/0", "value": 5, "unit": "°C", "range": [1.0, 7.0, 1.0]},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
+    "sensor.fridge_temperature": {"href": "/temperatures/vs/0", "value": 5, "unit": "°C"},
+    "switch.rapid_fridge": {"href": "/refrigeration/vs/0", "value": false},
+    "switch.vacation_mode": {"href": "/mode/vs/0", "value": false}
+  }
 }

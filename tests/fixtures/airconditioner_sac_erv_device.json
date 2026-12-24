@@ -1,14 +1,14 @@
 {
-  "meta": {
-    "model": "SAC_ERV",
-    "device_type": "airconditioner",
-    "source": "issue #1061 diagnostics: the ERV subdevice's canonical resources, verbatim apart from identifiers and the user-given name",
-    "note": "Energy recovery ventilator behind a MIM-H04EN; typed by the master's oic.d.airconditioner."
-  },
-  "oic_device_types": [
-    "oic.wk.d",
-    "oic.d.airconditioner"
+  "notes": [
+    "SAC_ERV. issue #1061 diagnostics: the ERV subdevice's canonical resources, verbatim apart from identifiers and the user-given name.",
+    "Energy recovery ventilator behind a MIM-H04EN; typed by the master's oic.d.airconditioner."
   ],
+  "identity": {
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.airconditioner"
+    ]
+  },
   "device0": [
     {
       "rt": [

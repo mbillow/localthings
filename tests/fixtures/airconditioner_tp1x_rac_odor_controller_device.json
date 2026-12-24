@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "TP1X_DA-AC-RAC-01001_0000 -- reporter's dump: fan (0-4 wind-strength scale) and WindFree (Nano/NanoSleep convenient-mode codes) already bind via the composite climate entity, no code change needed there. The genuine gap was /mode/vs/0's SmartCoolClean_/ProgressSmartClean_ option tokens (the cloud custom.airConditionerOdorController capability), previously unbound to any entity -- now odor_controller_active/ odor_controller_progress."
+  ],
   "device0": [
     {},
     {

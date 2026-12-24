@@ -1,10 +1,23 @@
 {
+  "notes": [
+    "TP1X_REF_21K, US region variant."
+  ],
   "device0": [
     {
-      "rt": ["x.com.samsung.devcol", "oic.wk.col"],
-      "if": ["oic.if.baseline", "oic.if.ll", "oic.if.b"]
+      "rt": [
+        "x.com.samsung.devcol",
+        "oic.wk.col"
+      ],
+      "if": [
+        "oic.if.baseline",
+        "oic.if.ll",
+        "oic.if.b"
+      ]
     },
-    {"href": "/alarms/vs/0", "rep": {}},
+    {
+      "href": "/alarms/vs/0",
+      "rep": {}
+    },
     {
       "href": "/temperatures/vs/0",
       "rep": {
@@ -30,17 +43,61 @@
         ]
       }
     },
-    {"href": "/temperature/current/freezer/0", "rep": {"range": [-8.0, 5.0], "units": "F", "temperature": 0.0}},
-    {"href": "/temperature/desired/freezer/0", "rep": {"range": [-8.0, 5.0], "units": "F", "temperature": 0.0}},
-    {"href": "/temperature/current/cooler/0", "rep": {"range": [34.0, 44.0], "units": "F", "temperature": 39.0}},
-    {"href": "/temperature/desired/cooler/0", "rep": {"range": [34.0, 44.0], "units": "F", "temperature": 39.0}},
+    {
+      "href": "/temperature/current/freezer/0",
+      "rep": {
+        "range": [
+          -8.0,
+          5.0
+        ],
+        "units": "F",
+        "temperature": 0.0
+      }
+    },
+    {
+      "href": "/temperature/desired/freezer/0",
+      "rep": {
+        "range": [
+          -8.0,
+          5.0
+        ],
+        "units": "F",
+        "temperature": 0.0
+      }
+    },
+    {
+      "href": "/temperature/current/cooler/0",
+      "rep": {
+        "range": [
+          34.0,
+          44.0
+        ],
+        "units": "F",
+        "temperature": 39.0
+      }
+    },
+    {
+      "href": "/temperature/desired/cooler/0",
+      "rep": {
+        "range": [
+          34.0,
+          44.0
+        ],
+        "units": "F",
+        "temperature": 39.0
+      }
+    },
     {
       "href": "/selfcheck/vs/0",
       "rep": {
         "x.com.samsung.da.status": "Ready",
         "x.com.samsung.da.result": "Success",
-        "x.com.samsung.da.error": ["DA_ERROR_NONE"],
-        "x.com.samsung.da.supportedActions": ["Start"]
+        "x.com.samsung.da.error": [
+          "DA_ERROR_NONE"
+        ],
+        "x.com.samsung.da.supportedActions": [
+          "Start"
+        ]
       }
     },
     {
@@ -65,7 +122,11 @@
           "18K_REF_OUTDOOR_CONTROL_V2",
           "SUPPORT_SABBATH_CONTROL"
         ],
-        "x.com.samsung.da.modes": ["CVN_CONVERTIBLE_ZONE", "CV_FDR_WINE", "WATERFILTER_DISABLE"],
+        "x.com.samsung.da.modes": [
+          "CVN_CONVERTIBLE_ZONE",
+          "CV_FDR_WINE",
+          "WATERFILTER_DISABLE"
+        ],
         "x.com.samsung.da.supportedOptions": [
           "CV_FDR_WINE",
           "CV_FDR_DELI",
@@ -84,17 +145,31 @@
           "18K_REF_OUTDOOR_CONTROL_V2",
           "SUPPORT_SABBATH_CONTROL"
         ],
-        "modes": ["CVN_CONVERTIBLE_ZONE", "CV_FDR_WINE", "WATERFILTER_DISABLE"]
+        "modes": [
+          "CVN_CONVERTIBLE_ZONE",
+          "CV_FDR_WINE",
+          "WATERFILTER_DISABLE"
+        ]
       }
     },
     {
       "href": "/defrost/block/vs/0",
       "rep": {
-        "x.com.samsung.da.supportedModes": ["DEFROST_BLOCK_ON", "DEFROST_BLOCK_OFF"],
-        "x.com.samsung.da.modes": ["DEFROST_BLOCK_OFF"]
+        "x.com.samsung.da.supportedModes": [
+          "DEFROST_BLOCK_ON",
+          "DEFROST_BLOCK_OFF"
+        ],
+        "x.com.samsung.da.modes": [
+          "DEFROST_BLOCK_OFF"
+        ]
       }
     },
-    {"href": "/sabbath/vs/0", "rep": {"x.com.samsung.da.sabbathMode": "Off"}},
+    {
+      "href": "/sabbath/vs/0",
+      "rep": {
+        "x.com.samsung.da.sabbathMode": "Off"
+      }
+    },
     {
       "href": "/realtimenotiforclient/vs/0",
       "rep": {
@@ -110,7 +185,10 @@
         "x.com.samsung.da.serialNum": "REDACTED",
         "x.com.samsung.da.otnDUID": "REDACTED",
         "x.com.samsung.da.diagProtocolType": "WIFI_HTTPS",
-        "x.com.samsung.da.diagLogType": ["errCode", "dump"],
+        "x.com.samsung.da.diagLogType": [
+          "errCode",
+          "dump"
+        ],
         "x.com.samsung.da.diagDumpType": "file",
         "x.com.samsung.da.diagEndPoint": "SSM",
         "x.com.samsung.da.diagMnid": "0AJT",
@@ -134,23 +212,72 @@
         ]
       }
     },
-    {"href": "/file/information/vs/0", "rep": {"x.com.samsung.timeoffset": "-05:00", "x.com.samsung.supprtedtype": 1}},
+    {
+      "href": "/file/information/vs/0",
+      "rep": {
+        "x.com.samsung.timeoffset": "-05:00",
+        "x.com.samsung.supprtedtype": 1
+      }
+    },
     {
       "href": "/doors/vs/0",
       "rep": {
         "x.com.samsung.da.items": [
-          {"x.com.samsung.da.id": "0", "x.com.samsung.da.description": "Door", "x.com.samsung.da.openState": "Close"},
-          {"x.com.samsung.da.id": "1", "x.com.samsung.da.description": "Door", "x.com.samsung.da.openState": "Close"},
-          {"x.com.samsung.da.id": "2", "x.com.samsung.da.description": "Door", "x.com.samsung.da.openState": "Close"}
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.description": "Door",
+            "x.com.samsung.da.openState": "Close"
+          },
+          {
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.description": "Door",
+            "x.com.samsung.da.openState": "Close"
+          },
+          {
+            "x.com.samsung.da.id": "2",
+            "x.com.samsung.da.description": "Door",
+            "x.com.samsung.da.openState": "Close"
+          }
         ]
       }
     },
-    {"href": "/door/freezer/0", "rep": {"openState": "Close"}},
-    {"href": "/door/cooler/0", "rep": {"openState": "Close"}},
-    {"href": "/door/cvroom/0", "rep": {"openState": "Close"}},
-    {"href": "/configuration/vs/0", "rep": {"x.com.samsung.da.countryCode": "", "x.com.samsung.da.region": ""}},
-    {"href": "/defrost/delay/0", "rep": {"value": false}},
-    {"href": "/defrost/delay/vs/0", "rep": {"x.com.samsung.da.delayDefrost": "Off"}},
+    {
+      "href": "/door/freezer/0",
+      "rep": {
+        "openState": "Close"
+      }
+    },
+    {
+      "href": "/door/cooler/0",
+      "rep": {
+        "openState": "Close"
+      }
+    },
+    {
+      "href": "/door/cvroom/0",
+      "rep": {
+        "openState": "Close"
+      }
+    },
+    {
+      "href": "/configuration/vs/0",
+      "rep": {
+        "x.com.samsung.da.countryCode": "",
+        "x.com.samsung.da.region": ""
+      }
+    },
+    {
+      "href": "/defrost/delay/0",
+      "rep": {
+        "value": false
+      }
+    },
+    {
+      "href": "/defrost/delay/vs/0",
+      "rep": {
+        "x.com.samsung.da.delayDefrost": "Off"
+      }
+    },
     {
       "href": "/defrost/reservation/vs/0",
       "rep": {
@@ -172,14 +299,40 @@
         ]
       }
     },
-    {"href": "/icemaker/status/0", "rep": {"status": "On"}},
-    {"href": "/icemaker/status/vs/0", "rep": {"x.com.samsung.da.iceMaker": "On"}},
-    {"href": "/refrigeration/0", "rep": {"defrost": false, "rapidFreeze": false, "rapidCool": false}},
+    {
+      "href": "/icemaker/status/0",
+      "rep": {
+        "status": "On"
+      }
+    },
+    {
+      "href": "/icemaker/status/vs/0",
+      "rep": {
+        "x.com.samsung.da.iceMaker": "On"
+      }
+    },
+    {
+      "href": "/refrigeration/0",
+      "rep": {
+        "defrost": false,
+        "rapidFreeze": false,
+        "rapidCool": false
+      }
+    },
     {
       "href": "/refrigeration/vs/0",
-      "rep": {"x.com.samsung.da.rapidFridge": "Off", "x.com.samsung.da.rapidFreezing": "Off"}
+      "rep": {
+        "x.com.samsung.da.rapidFridge": "Off",
+        "x.com.samsung.da.rapidFreezing": "Off"
+      }
     },
-    {"href": "/drlc/0", "rep": {"DRLevel": 0, "override": false}},
+    {
+      "href": "/drlc/0",
+      "rep": {
+        "DRLevel": 0,
+        "override": false
+      }
+    },
     {
       "href": "/drlc/vs/0",
       "rep": {
@@ -189,7 +342,12 @@
         "x.com.samsung.da.realSaving": "Off"
       }
     },
-    {"href": "/bespoke/vs/0", "rep": {"x.com.samsung.da.BespokeProduct": "On"}},
+    {
+      "href": "/bespoke/vs/0",
+      "rep": {
+        "x.com.samsung.da.BespokeProduct": "On"
+      }
+    },
     {
       "href": "/otninformation/vs/0",
       "rep": {
@@ -198,8 +356,23 @@
         "otnStatus": "None",
         "flashingProgress": "",
         "otnList": [
-          {"type": "WIFI", "modelId": "A-RFWW-TP1-22-REV1", "versions": ["20250420"], "visVersion": "250420"},
-          {"type": "Micom", "modelId": "024100148241FFFFFFFF", "versions": ["23071923", "FFFFFFFF"], "visVersion": "230719"}
+          {
+            "type": "WIFI",
+            "modelId": "A-RFWW-TP1-22-REV1",
+            "versions": [
+              "20250420"
+            ],
+            "visVersion": "250420"
+          },
+          {
+            "type": "Micom",
+            "modelId": "024100148241FFFFFFFF",
+            "versions": [
+              "23071923",
+              "FFFFFFFF"
+            ],
+            "visVersion": "230719"
+          }
         ]
       }
     },
@@ -209,10 +382,17 @@
         "x.com.samsung.da.filterUsage": "31",
         "x.com.samsung.da.filterUsageResolution": "1",
         "x.com.samsung.da.filterStatus": "normal",
-        "x.com.samsung.da.filterResetType": ["replaceable"]
+        "x.com.samsung.da.filterResetType": [
+          "replaceable"
+        ]
       }
     },
-    {"href": "/autofill/vs/0", "rep": {"x.com.samsung.da.autofill": "Off"}},
+    {
+      "href": "/autofill/vs/0",
+      "rep": {
+        "x.com.samsung.da.autofill": "Off"
+      }
+    },
     {
       "href": "/icemaker/one/vs/0",
       "rep": {
@@ -233,21 +413,68 @@
         "x.com.samsung.da.iceType.desired": "On"
       }
     },
-    {"href": "/energy/ailevel/vs/0", "rep": {"aiLevel": "1", "supportedAiLevel": ["1"]}},
+    {
+      "href": "/energy/ailevel/vs/0",
+      "rep": {
+        "aiLevel": "1",
+        "supportedAiLevel": [
+          "1"
+        ]
+      }
+    },
     {
       "href": "/connectionconfig/vs/0",
       "rep": {
         "autoReconnectionMinVersion": "1.0",
         "autoReconnection": "true",
-        "autoReconnectionProtocolType": ["ble_ocf", null],
-        "supportedWiFiAuthType": ["OPEN", "WEP", "WPA-PSK", "WPA2-PSK", "SAE"],
-        "supportedWiFiCryptoType": ["TKIP", "AES", "WEP-64", "WEP-128"],
-        "supportedWiFiFreq": ["2.4G"],
-        "calmConnectionCare": {"version": "1.0", "role": ["things"]}
+        "autoReconnectionProtocolType": [
+          "ble_ocf",
+          null
+        ],
+        "supportedWiFiAuthType": [
+          "OPEN",
+          "WEP",
+          "WPA-PSK",
+          "WPA2-PSK",
+          "SAE"
+        ],
+        "supportedWiFiCryptoType": [
+          "TKIP",
+          "AES",
+          "WEP-64",
+          "WEP-128"
+        ],
+        "supportedWiFiFreq": [
+          "2.4G"
+        ],
+        "calmConnectionCare": {
+          "version": "1.0",
+          "role": [
+            "things"
+          ]
+        }
       }
     },
-    {"href": "/timezone/vs/0", "rep": {"timezoneid": "America/Chicago", "offset": "-05:00", "DST": "ON"}},
-    {"href": "/wirelessinfo/vs/0", "rep": {"macaddressWiFi": "REDACTED", "macaddressBLE": "REDACTED"}},
-    {"href": "/quickcontrol/info/vs/0", "rep": {"supportedVersion": "1.0"}}
+    {
+      "href": "/timezone/vs/0",
+      "rep": {
+        "timezoneid": "America/Chicago",
+        "offset": "-05:00",
+        "DST": "ON"
+      }
+    },
+    {
+      "href": "/wirelessinfo/vs/0",
+      "rep": {
+        "macaddressWiFi": "REDACTED",
+        "macaddressBLE": "REDACTED"
+      }
+    },
+    {
+      "href": "/quickcontrol/info/vs/0",
+      "rep": {
+        "supportedVersion": "1.0"
+      }
+    }
   ]
 }
