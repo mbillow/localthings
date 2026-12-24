@@ -204,6 +204,16 @@ def _options_rep(mask=None, warming=None):
     return {"x.com.samsung.da.options": options}
 
 
+def _options_rep_value(desc, rep):
+    assert desc.rep_fn is not None
+    return desc.rep_fn(rep)
+
+
+def _options_exists(desc, rep):
+    assert desc.exists_fn is not None
+    return desc.exists_fn(rep, {})
+
+
 def test_options_cooktop_individual_burners():
     """NE59M6850SS/AA: bit 2 is not a burner; four positions are verified."""
     entities = {e.key: e for e in range_caps.OPTIONS_COOKTOP_ENTITIES}
@@ -216,22 +226,22 @@ def test_options_cooktop_individual_burners():
     for active_key, mask in bits.items():
         rep = _options_rep(mask, "Off")
         for key in bits:
-            assert entities[key].rep_fn(rep) is (key == active_key)
-        assert entities["cooktop_active"].rep_fn(rep) is True
+            assert _options_rep_value(entities[key], rep) is (key == active_key)
+        assert _options_rep_value(entities["cooktop_active"], rep) is True
 
     rep = _options_rep(27, "Off")
-    assert all(entities[key].rep_fn(rep) is True for key in bits)
-    assert entities["cooktop_active"].rep_fn(rep) is True
+    assert all(_options_rep_value(entities[key], rep) is True for key in bits)
+    assert _options_rep_value(entities["cooktop_active"], rep) is True
 
 
 def test_options_cooktop_warming_center_and_idle():
     entities = {e.key: e for e in range_caps.OPTIONS_COOKTOP_ENTITIES}
     for level in ("Off", "Low", "Mid", "High"):
         rep = _options_rep(0, level)
-        assert entities["warming_center_level"].rep_fn(rep) == level
-        assert entities["cooktop_active"].rep_fn(rep) is (level != "Off")
+        assert _options_rep_value(entities["warming_center_level"], rep) == level
+        assert _options_rep_value(entities["cooktop_active"], rep) is (level != "Off")
         assert all(
-            entities[key].rep_fn(rep) is False
+            _options_rep_value(entities[key], rep) is False
             for key in (
                 "front_left_burner",
                 "rear_left_burner",
@@ -259,12 +269,12 @@ def test_options_cooktop_invalid_and_missing_data():
             "rear_right_burner",
             "front_right_burner",
         ):
-            assert entities[key].rep_fn(rep) is None
-            assert entities[key].exists_fn(rep, {}) is False
-        assert entities["cooktop_active"].rep_fn(rep) is None
-        assert entities["cooktop_active"].exists_fn(rep, {}) is False
+            assert _options_rep_value(entities[key], rep) is None
+            assert _options_exists(entities[key], rep) is False
+        assert _options_rep_value(entities["cooktop_active"], rep) is None
+        assert _options_exists(entities["cooktop_active"], rep) is False
 
     for rep in (_options_rep(0), _options_rep(0, "Bogus")):
         assert range_caps._options_warming_level(rep) is None
-        assert entities["warming_center_level"].exists_fn(rep, {}) is False
-        assert entities["cooktop_active"].rep_fn(rep) is None
+        assert _options_exists(entities["warming_center_level"], rep) is False
+        assert _options_rep_value(entities["cooktop_active"], rep) is None
