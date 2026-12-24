@@ -156,9 +156,10 @@ def candidate_hrefs(
 
     The full /oic/res comes first. When it didn't arrive, filtered
     `/oic/res?rt=` queries stand in for it, so a board can still show an href
-    the registry doesn't know and the coverage repair keeps working. Registry
-    hrefs and the ones an earlier read found follow, because neither of the
-    first two lists everything.
+    the registry doesn't know and the coverage repair keeps working. The ones
+    an earlier read found and the registry's follow, because neither of the
+    first two lists everything. The registry's are last: most are missing, and
+    waiting on those can spend the read's budget.
     """
     unread = registry.unread_hrefs if registry is not None else frozenset()
     sources: dict[str, str] = {}
@@ -193,27 +194,31 @@ def candidate_hrefs(
                 asked = False
                 continue
             if backoff is not None:
-                backoff.answered(key)
+                if code == 0x84:
+                    # Same delayed 4.04 as in DtlsTransport.read.
+                    backoff.failed(key)
+                else:
+                    backoff.answered(key)
             if code != 0x45 or not body:
                 continue
             for link in _iter_oic_res_hrefs(body):
                 href = link.get("href")
                 if isinstance(href, str) and readable(href) and href not in unread:
                     sources.setdefault(href, SOURCE_RT_QUERY)
+    for href in sorted(remembered):
+        if readable(href) and href not in unread:
+            sources.setdefault(href, SOURCE_REMEMBERED)
     if registry is not None:
         for href in sorted(registry.capabilities.keys() - registry.advertised_only_hrefs):
             if readable(href) and href not in unread:
                 sources.setdefault(href, SOURCE_REGISTRY)
-    for href in sorted(remembered):
-        if readable(href) and href not in unread:
-            sources.setdefault(href, SOURCE_REMEMBERED)
     return sources
 
 
 class HrefBackoff:
-    """Hrefs whose read timed out under a fragment length, skipped for a while.
+    """Hrefs a read under a fragment length waited out, skipped for a while.
 
-    60 s after the first timeout, doubling to an hour, and cleared by an
+    60 s after the first timeout or 4.04, doubling to an hour, and cleared by an
     answer, so nothing is given up for good: a timeout is also what a board
     with its radio asleep looks like. Owned by the coordinator, so it goes
     with the entry.

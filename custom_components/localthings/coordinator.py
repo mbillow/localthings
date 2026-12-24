@@ -127,7 +127,12 @@ from .registry.identity import (
     resolve_model,
     resolve_serial,
 )
-from .registry.mfl import MFL_ENUMERATION_BUDGET_S, HrefBackoff, candidate_hrefs
+from .registry.mfl import (
+    MFL_ENUMERATION_BUDGET_S,
+    SOURCE_REGISTRY,
+    HrefBackoff,
+    candidate_hrefs,
+)
 from .registry.registry import PROBE_HREFS
 from .registry.subdevices import (
     MAIN,
@@ -2257,7 +2262,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     | set(self._mfl_retry_hrefs)
                 )
                 - skip,
-                key=lambda href: (href in self._unconfirmed or href in self._pruned, href),
+                key=lambda href: (
+                    href in self._unconfirmed
+                    or href in self._pruned
+                    or href in self._mfl_retry_hrefs,
+                    href,
+                ),
             )
             if hrefs and results and self._read_per_href_lock:
                 # The awake read answered: the rest follows per href.
@@ -2266,6 +2276,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             if hrefs:
                 if results:
                     sess.pace()
+                unsettled = self._backed_off(self._mfl_retry_hrefs)
                 results.update(
                     iter_resources(
                         sess,
@@ -2275,10 +2286,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         logger=self._log,
                         # async_close drops the session without the lock.
                         stop=lambda: self._session is not sess or _fragment_lost(sess),
+                        unsettled=unsettled,
                     )
                 )
-                if self._mfl_retry_hrefs:
-                    self._mfl_retry_hrefs = self._mfl_still_to_retry(sess, results)
+                self._mfl_retry_hrefs = [
+                    href for href in self._mfl_retry_hrefs if href in unsettled
+                ]
             elif not results:
                 return {}
             self.av.coming_on.full_read_done()
@@ -2305,6 +2318,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # with it; no settle wait while the session lock is held.
             reconnect=lambda: self._reconnect_in_place(sess),
         )
+        unsettled = self._backed_off(self._mfl_sources)
         results = dict(
             iter_resources(
                 sess,
@@ -2313,6 +2327,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 budget=MFL_ENUMERATION_BUDGET_S,
                 logger=self._log,
                 stop=lambda: self._session is not sess or _fragment_lost(sess),
+                unsettled=unsettled,
             )
         )
         if _fragment_lost(sess):
@@ -2320,13 +2335,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 f"{sess.last_fragment_limit_href} didn't fit the fragment length; "
                 "reading again on a new session"
             )
-        backoff = self._href_backoff
-        self._mfl_retry_hrefs = sorted(
-            href
-            for href in self._mfl_sources
-            if href not in results and backoff is not None and backoff.blocked(href)
-        )
-        self.hass.add_job(self._persist_mfl_hrefs, sorted({*results, *self._mfl_retry_hrefs}))
+        self._mfl_retry_hrefs = sorted(unsettled - results.keys())
+        # A registry href is listed on every start anyway; remembering one that
+        # never answered would only move it ahead of those that did.
+        found = {h for h in self._mfl_retry_hrefs if self._mfl_sources[h] != SOURCE_REGISTRY}
+        self.hass.add_job(self._persist_mfl_hrefs, sorted({*results, *found}))
         return results
 
     def _reconnect_in_place(self, sess) -> bool:
@@ -2341,16 +2354,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return False
         return True
 
-    def _mfl_still_to_retry(self, sess, results: dict[str, dict]) -> list[str]:
-        """Retry hrefs a sweep didn't settle: still backed off, or not reached
-        before a reply over the fragment length ended it."""
+    def _backed_off(self, hrefs: Iterable[str]) -> set[str]:
+        """Those of `hrefs` a read would answer without asking the board."""
         backoff = self._href_backoff
-        lost = _fragment_lost(sess)
-        return [
-            href
-            for href in self._mfl_retry_hrefs
-            if href not in results and (lost or (backoff is not None and backoff.blocked(href)))
-        ]
+        return {href for href in hrefs if backoff is not None and backoff.blocked(href)}
 
     def _poll_hrefs_blocking(
         self,

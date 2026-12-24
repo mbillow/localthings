@@ -358,8 +358,12 @@ class DtlsTransport:
             if backoff is not None:
                 backoff.failed(href)
             raise
-        if backoff is not None and _is_success(code):
-            backoff.answered(href)
+        if backoff is not None:
+            if _is_success(code):
+                backoff.answered(href)
+            elif code == 0x84 and self.negotiated_fragment_length is not None:
+                # The library waits out the read before it returns this 4.04.
+                backoff.failed(href)
         return code, body
 
     @staticmethod
