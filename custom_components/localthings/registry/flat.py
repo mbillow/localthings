@@ -200,11 +200,13 @@ def iter_resources(
     logger: logging.Logger,
     budget: float | None = None,
     stop: Callable[[], bool] | None = None,
+    unsettled: set[str] | None = None,
 ) -> Iterator[tuple[str, dict]]:
     """GET each href in turn, tolerating individual failures. Blocking.
 
     A 4.04 or timeout just leaves the href out, and each GET is clamped to
     what is left of `budget`. Once `stop()` is true the rest are skipped.
+    Hrefs that got no answer or were skipped are added to `unsettled`.
     Sequential, because concurrent reads corrupt IoTivity's per-peer
     blockwise state (see probing._discover_advertised_ports).
     """
@@ -212,10 +214,14 @@ def iter_resources(
     first = True
     for index, href in enumerate(hrefs):
         if stop is not None and stop():
+            if unsettled is not None:
+                unsettled.update(hrefs[index:])
             break
         remaining = deadline - time.monotonic() if deadline is not None else timeout
         if remaining <= 0:
             logger.debug("flat read budget spent; skipping %d hrefs", len(hrefs) - index)
+            if unsettled is not None:
+                unsettled.update(hrefs[index:])
             break
         try:
             if not first:
@@ -228,6 +234,8 @@ def iter_resources(
                 logger.debug("flat read %s: answered %d.%02d", href, code >> 5, code & 0x1F)
         except Exception as e:
             logger.debug("flat read %s: %s", href, e)
+            if unsettled is not None and isinstance(e, OSError):  # a timeout or a lost session
+                unsettled.add(href)
 
 
 # The WiFi passphrase (oic.r.wificonf's cd) and the network's identity: its

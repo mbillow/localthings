@@ -18,6 +18,8 @@ import time
 from collections.abc import Callable, Iterable, Iterator
 from typing import TYPE_CHECKING
 
+from smartthings_local.errors import FragmentLimitTimeoutError
+
 from .flat import _SKIP_EXACT, _SKIP_PREFIXES, flat_hrefs
 from .subdevices import _iter_oic_res_hrefs
 
@@ -33,8 +35,8 @@ SOURCE_RT_QUERY = "rt_query"
 SOURCE_REGISTRY = "registry"
 SOURCE_REMEMBERED = "remembered"
 
-# Registry hrefs mostly 4.04 on a given board, which answers at once; the
-# budget only has to cover the ones that time out and cost a reconnect.
+# Most registry hrefs are missing on a given board, and under a fragment length
+# each of those waits out its read before the library returns the 4.04.
 MFL_ENUMERATION_BUDGET_S = 90.0
 _RT_QUERY_TIMEOUT_S = 2.5
 # All filtered queries together: a board that ignores them would otherwise
@@ -154,9 +156,10 @@ def candidate_hrefs(
 
     The full /oic/res comes first. When it didn't arrive, filtered
     `/oic/res?rt=` queries stand in for it, so a board can still show an href
-    the registry doesn't know and the coverage repair keeps working. Registry
-    hrefs and the ones an earlier read found follow, because neither of the
-    first two lists everything.
+    the registry doesn't know and the coverage repair keeps working. The ones
+    an earlier read found and the registry's follow, because neither of the
+    first two lists everything. The registry's are last: most are missing, and
+    waiting on those can spend the read's budget.
     """
     unread = registry.unread_hrefs if registry is not None else frozenset()
     sources: dict[str, str] = {}
@@ -182,36 +185,40 @@ def candidate_hrefs(
                 )
             except Exception as e:
                 logger.debug("%s: %s", key, e)
+                if backoff is not None and isinstance(e, FragmentLimitTimeoutError):
+                    backoff.failed(key)
                 if not transport.fragment_limit_hit:
                     continue
-                if backoff is not None:
-                    backoff.failed(key)
                 if reconnect is None or not reconnect():
                     break
                 asked = False
                 continue
             if backoff is not None:
-                backoff.answered(key)
+                if code == 0x84:
+                    # Same delayed 4.04 as in DtlsTransport.read.
+                    backoff.failed(key)
+                else:
+                    backoff.answered(key)
             if code != 0x45 or not body:
                 continue
             for link in _iter_oic_res_hrefs(body):
                 href = link.get("href")
                 if isinstance(href, str) and readable(href) and href not in unread:
                     sources.setdefault(href, SOURCE_RT_QUERY)
+    for href in sorted(remembered):
+        if readable(href) and href not in unread:
+            sources.setdefault(href, SOURCE_REMEMBERED)
     if registry is not None:
         for href in sorted(registry.capabilities.keys() - registry.advertised_only_hrefs):
             if readable(href) and href not in unread:
                 sources.setdefault(href, SOURCE_REGISTRY)
-    for href in sorted(remembered):
-        if readable(href) and href not in unread:
-            sources.setdefault(href, SOURCE_REMEMBERED)
     return sources
 
 
 class HrefBackoff:
-    """Hrefs whose read timed out under a fragment length, skipped for a while.
+    """Hrefs a read under a fragment length waited out, skipped for a while.
 
-    60 s after the first timeout, doubling to an hour, and cleared by an
+    60 s after the first timeout or 4.04, doubling to an hour, and cleared by an
     answer, so nothing is given up for good: a timeout is also what a board
     with its radio asleep looks like. Owned by the coordinator, so it goes
     with the entry.

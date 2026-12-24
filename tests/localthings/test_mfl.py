@@ -10,6 +10,7 @@ from __future__ import annotations
 import logging
 from typing import Any, cast
 
+import cbor2
 import pytest
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant.common import MockConfigEntry
@@ -314,14 +315,22 @@ def test_entry_fields_for_an_mfl_probe() -> None:
 class _LibrarySession:
     negotiated_fragment_length = 1024
 
-    def __init__(self, too_big=("/course/vs/0",)):
+    def __init__(self, too_big=("/course/vs/0",), survives=False):
         self.too_big = set(too_big)
+        self.survives = survives
+        self.lost = False
         self.gets: list[str] = []
+
+    def pace(self):
+        pass
 
     def get(self, path, query=(), timeout=10.0, **caps):
         href = "/" + "/".join(path)
         self.gets.append(href)
+        if self.lost:
+            raise TimeoutError
         if href in self.too_big:
+            self.lost = not self.survives
             raise FragmentLimitTimeoutError(1024)
         return 0x45, b"\xa0"
 
@@ -341,12 +350,53 @@ def test_the_transport_backs_off_an_href_that_didnt_fit() -> None:
     # The session is gone: nothing more is asked of it.
     with pytest.raises(TimeoutError):
         transport.read(["power", "vs", "0"], timeout=1.0)
-    assert session.gets == ["/power/vs/0", "/course/vs/0"]
+    assert session.gets == ["/power/vs/0", "/course/vs/0", "/oic/d"]
 
     # On the next session the backed-off href answers 4.04 without being asked.
     transport.fragment_limit_hit = False
     assert transport.read(["course", "vs", "0"], timeout=1.0) == (0x84, None)
-    assert session.gets == ["/power/vs/0", "/course/vs/0"]
+    assert session.gets == ["/power/vs/0", "/course/vs/0", "/oic/d"]
+
+
+def test_a_session_that_still_answers_is_kept() -> None:
+    """#1269: a dryer's session outlived the read that got no answer."""
+    backoff = HrefBackoff()
+    transport = DtlsTransport(MOCK_HOST, 49154, auth=cast(Any, object()), href_backoff=backoff)
+    transport._session = cast(Any, _LibrarySession(survives=True))
+
+    with pytest.raises(FragmentLimitTimeoutError):
+        transport.read(["course", "vs", "0"], timeout=1.0)
+    assert not transport.fragment_limit_hit
+    assert backoff.blocked("/course/vs/0")
+    assert transport.read(["power", "vs", "0"], timeout=1.0) == (0x45, {})
+
+
+def test_a_poll_keeps_a_session_that_outlived_device0(hass: HomeAssistant) -> None:
+    coordinator = LocalThingsCoordinator(hass, _mfl_entry(hass))
+    transport = DtlsTransport(MOCK_HOST, 49154, auth=cast(Any, object()))
+    transport._session = cast(Any, _LibrarySession(too_big=["/device/0"], survives=True))
+    coordinator._session = transport
+
+    with pytest.raises(FragmentLimitTimeoutError):
+        coordinator._poll_once()
+    assert coordinator._session is transport
+    assert coordinator._fragment_limit_polls == 1
+
+
+def test_a_filtered_query_the_session_outlived_is_backed_off() -> None:
+    board = _Board({})
+    read = board.read
+
+    def unanswered(path, timeout=None, query=()):
+        if query:
+            raise FragmentLimitTimeoutError(1024)
+        return read(path, timeout, query)
+
+    board.read = cast(Any, unanswered)
+    backoff = HrefBackoff()
+    candidate_hrefs(board, links=[], registry=_WASHER, logger=_LOG, backoff=backoff)
+
+    assert all(backoff.blocked(rt_query_key(rt)) for rt in mfl.registry_rts(_WASHER))
 
 
 def test_a_collection_is_never_backed_off() -> None:
@@ -729,7 +779,99 @@ def test_hrefs_skipped_while_backed_off_are_retried_and_remembered(
 
     # Once its backoff lapses, a sweep reads it and it leaves the retry list.
     backoff.answered("/course/vs/0")
-    assert coordinator._mfl_still_to_retry(board, {}) == []
+    coordinator._discovered = True
+    coordinator._failed_cycles = 1  # a full sweep
+    assert coordinator._poll_flat_blocking(board)["/course/vs/0"] == {"v": 1}
+    assert coordinator._mfl_retry_hrefs == []
+
+
+def _slow_board(monkeypatch, coordinator, resources, *, silent=(), read_s=2.6):
+    """A board whose session outlives everything, on a clock its reads advance:
+    a missing or silent href takes `read_s`, one it serves none."""
+    from types import SimpleNamespace
+
+    from custom_components.localthings.registry import flat
+
+    now = [1000.0]
+    clock = SimpleNamespace(monotonic=lambda: now[0], sleep=lambda _s: None)
+    monkeypatch.setattr(flat, "time", clock)
+    coordinator._href_backoff = HrefBackoff(clock=lambda: now[0])
+
+    class _Slow(_LibrarySession):
+        def get(self, path, query=(), timeout=10.0, **caps):
+            href = "/" + "/".join(path)
+            self.gets.append(href)
+            if href == "/oic/d":
+                return 0x45, b"\xa0"
+            if href in resources:
+                return 0x45, cbor2.dumps(resources[href])
+            now[0] += read_s
+            if href in silent:
+                raise FragmentLimitTimeoutError(1024)
+            return 0x84, b""
+
+    session = _Slow()
+    transport = DtlsTransport(
+        MOCK_HOST, 49154, auth=cast(Any, object()), href_backoff=coordinator._href_backoff
+    )
+    transport._session = cast(Any, session)
+    coordinator._session = transport
+    coordinator.device_type_name = "washer"
+    return transport, session, now
+
+
+def test_discovery_cut_short_by_its_budget_goes_on_in_the_sweeps(
+    hass: HomeAssistant, monkeypatch
+) -> None:
+    coordinator = LocalThingsCoordinator(
+        hass,
+        _mfl_entry(
+            hass,
+            **{CONF_READ_MODE: READ_MODE_MFL_PER_HREF, CONF_MFL_HREFS: ["/washer/vs/0"]},
+        ),
+    )
+    links = [{"href": "/a/silent/vs/0"}, {"href": "/power/vs/0"}]
+    registry_last = sorted(h for h in _WASHER.capabilities if mfl.readable(h))[-1]
+    served = {"/power/vs/0": {"v": 1}, "/washer/vs/0": {"v": 2}, registry_last: {"v": 3}}
+    transport, session, now = _slow_board(
+        monkeypatch, coordinator, served, silent=["/a/silent/vs/0"]
+    )
+    coordinator._last_oic_res = links
+
+    results = coordinator._read_mfl_candidates(transport)
+
+    # What an earlier read found is read before the budget goes on misses.
+    assert {"/power/vs/0", "/washer/vs/0"} <= results.keys()
+    assert registry_last not in results
+    # Its 60 s backoff lapsed during the pass, and it's still retried.
+    assert "/a/silent/vs/0" in coordinator._mfl_retry_hrefs
+    assert registry_last in coordinator._mfl_retry_hrefs
+    # A 4.04 settles an href.
+    missing = next(h for h in session.gets if h not in served and h in _WASHER.capabilities)
+    assert missing not in coordinator._mfl_retry_hrefs
+
+    coordinator._discovered = True
+    coordinator._failed_cycles = 1
+    coordinator._cold_hrefs = ["/power/vs/0"]
+    found: dict[str, dict] = {}
+    for _ in range(20):
+        found.update(coordinator._poll_flat_blocking(transport))
+        now[0] += 120
+    assert found[registry_last] == {"v": 3}
+    assert coordinator._mfl_retry_hrefs == ["/a/silent/vs/0"]
+
+
+def test_a_missing_href_is_backed_off_only_under_a_fragment_length(monkeypatch) -> None:
+    for length, blocked in ((1024, True), (None, False)):
+        backoff = HrefBackoff()
+        transport = DtlsTransport(MOCK_HOST, 49154, auth=cast(Any, object()), href_backoff=backoff)
+        session = _LibrarySession()
+        monkeypatch.setattr(session, "negotiated_fragment_length", length)
+        monkeypatch.setattr(session, "get", lambda *_a, **_k: (0x84, b""))
+        transport._session = cast(Any, session)
+
+        assert transport.read(["nope", "vs", "0"], timeout=1.0)[0] == 0x84
+        assert backoff.blocked("/nope/vs/0") is blocked
 
 
 async def test_discovered_hrefs_are_added_to_the_entry(hass: HomeAssistant) -> None:
