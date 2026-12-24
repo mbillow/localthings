@@ -14,7 +14,7 @@ dev = [
     "pytest-homeassistant[bluetooth]>=2026.12.3",
     # Needed to import the component under test; manifest.json declares the
     # first two as well.
-    "smartthings-local>=0.1.27",
+    "smartthings-local>=0.1.29",
     "cbor2>=5.4.6",
     "pyOpenSSL>=23.0",
     "cryptography>=41.0",
@@ -28,7 +28,7 @@ min-core = [
     "pytest-homeassistant-custom-component==0.13.298",  # core 2025.12.0
     # That core's aiodns fails to import against pycares 5.
     "pycares<5",
-    "smartthings-local>=0.1.27",
+    "smartthings-local>=0.1.29",
     "cbor2>=5.4.6",
 ]
 

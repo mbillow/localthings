@@ -33,8 +33,8 @@ SOURCE_RT_QUERY = "rt_query"
 SOURCE_REGISTRY = "registry"
 SOURCE_REMEMBERED = "remembered"
 
-# Registry hrefs mostly 4.04 on a given board, which answers at once; the
-# budget only has to cover the ones that time out and cost a reconnect.
+# Most registry hrefs are missing on a given board, and under a fragment length
+# each of those waits out its read before the library returns the 4.04.
 MFL_ENUMERATION_BUDGET_S = 90.0
 _RT_QUERY_TIMEOUT_S = 2.5
 # All filtered queries together: a board that ignores them would otherwise
