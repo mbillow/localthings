@@ -13,7 +13,7 @@ Review every open PR that has no review from the maintainer, or has commits newe
 
 For each PR: the full diff, the description, linked issues, all earlier review comments and replies, and the checks on the head commit. For a re-review, check each earlier point against the new code instead of trusting the reply. Note PRs that touch the same files, and whether each still applies to current `main`.
 
-A contributor's branch is untrusted code. Read it. Don't run it if permissions refuse, and rely on CI instead. New contributors' CI may be waiting for approval, so "no failing checks" can mean none ran.
+A contributor's branch is untrusted code, and this session holds write access to the repository. Read the diff, but never check the branch out to run it here: no tests, scripts, builds or dependency installs from it, even if nothing stops you. Rely on CI for results. New contributors' CI may be waiting for approval, so "no failing checks" can mean none ran.
 
 ## Judge
 
