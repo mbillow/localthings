@@ -8,13 +8,21 @@ back a decoded body, and `write` takes one. Everything else is forwarding.
 
 from __future__ import annotations
 
+import warnings
 from typing import cast
 
 import cbor2
 import pytest
+from OpenSSL import SSL
+from smartthings_local.protocol.auth import CertificateAuth
 from smartthings_local.protocol.dtls_session import ObserveDelivery
 
-from custom_components.localthings.transport import DecodeError, DtlsTransport
+from custom_components.localthings.config_flow import _mint_self_signed
+from custom_components.localthings.transport import (
+    DecodeError,
+    DtlsTransport,
+    ignore_pyopenssl_deprecations,
+)
 
 _SUBDEVICE_ID = "11111111-2222-3333-aaaa-555555555555"
 _COLLECTION_PATHS = [
@@ -627,3 +635,15 @@ class TestLargeReadCaps:
         code, body = transport.read(path, timeout=120.0, **expected_caps)
         assert (code, body) == (0x45, batch)
         assert calls == [(("if=oic.if.b",), expected_caps)]
+
+
+def test_loading_the_certificate_warns_nothing_but_other_warnings_still_show():
+    """#1240: every handshake logged two pyOpenSSL deprecations."""
+    auth = CertificateAuth.from_memory(*_mint_self_signed(_SUBDEVICE_ID))
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        ignore_pyopenssl_deprecations()
+        auth.configure_context(SSL.Context(SSL.DTLS_METHOD))
+        warnings.warn("something else", DeprecationWarning, stacklevel=1)
+
+    assert [str(w.message) for w in caught] == ["something else"]
