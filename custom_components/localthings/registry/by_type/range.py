@@ -6,6 +6,8 @@ surface as a standalone oven) and adds the cooktop-specific capabilities
 for the burner half.
 """
 
+from dataclasses import replace
+
 from ..capabilities import air_purifier, common, cooktop, dishwasher, ignored, laundry, oven
 from ..capabilities import range as range_caps
 from ..capability import Capability
@@ -24,7 +26,10 @@ REGISTRY = DeviceRegistry(
             oven.OVEN_TEMP_DESIRED_OCF,
             oven.OVEN_PROBE_CURRENT_OCF,
             oven.OVEN_PROBE_DESIRED_OCF,
-            oven.OVEN_MODE,
+            replace(
+                oven.OVEN_MODE,
+                entities=(*oven.OVEN_MODE.entities, *range_caps.OPTIONS_COOKTOP_ENTITIES),
+            ),
             oven.OVEN_OPERATIONAL_STATE,
             oven.OVEN_DOOR,
             oven.OVEN_CONNECTED,
