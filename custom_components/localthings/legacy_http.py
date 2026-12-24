@@ -391,9 +391,9 @@ def _split_joined(value: Any) -> Any:
 
 # What the bridge answers for `EnergyConsumption.saveLocation`: a SQLite file,
 # base64-encoded. Its `power_usage` is a lifetime counter in tenths of a kWh,
-# one row per hour of use (`date` YYYYMMDDHH): on the DW60M9970SS (#1085) the
-# record's own `EnergyKW_396` is that counter's growth over the year the file
-# keeps, divided by ten, and a wash adds about 1.2 kWh.
+# one row per hour of use (`date` YYYYMMDDHH): on the DW60M9970SS (#1085) a
+# wash adds about 12, or 1.2 kWh. The record's `EnergyKW_396` says nothing
+# about the scale: laundry and dishwasher boards of every kind report that same value.
 #
 # The largest reading, not the newest row: an appliance kept off the internet
 # can have a wrong clock, which would put a stale row last by `date`. For a

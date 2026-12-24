@@ -174,8 +174,8 @@ _CLOCK_PATH = f"{_device_path(0)}/{CLOCK_ENDPOINT}"
 _ENERGY_HREF = "/energy/consumption/vs/0"
 _ENERGY_FIELD = "x.com.samsung.da.cumulativePower"
 _USAGE_INTERVAL_S = 600.0
-# Record types whose usage log scale is measured: the DW60M9970SS (#1085),
-# whose own EnergyKW_ equals a year of the counter over ten. The washer and
+# Record types whose usage log scale is supported by an owner's readings: the
+# DW60M9970SS (#1085), where a wash adds a plausible 1.2 kWh. The washer and
 # dryer name a usage log too, but nobody has checked what their counter
 # counts, and a wrong scale in a total_increasing sensor is never corrected.
 _USAGE_LOG_TYPES = frozenset({"Dishwasher"})
