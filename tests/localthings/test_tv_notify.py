@@ -126,7 +126,7 @@ async def test_cancelled_registration_must_settle_again(hass: HomeAssistant) -> 
             first = asyncio.create_task(av.async_notify(None, "first"))
             await registered.wait()
             assert len(_payloads(session)) == 1
-            assert not av._notify_registered
+            assert av._notify_session is None
             first.cancel()
             with pytest.raises(asyncio.CancelledError):
                 await first
@@ -135,10 +135,10 @@ async def test_cancelled_registration_must_settle_again(hass: HomeAssistant) -> 
             second = asyncio.create_task(av.async_notify(None, "second"))
             await registered.wait()
             assert len(_payloads(session)) == 2
-            assert not av._notify_registered
+            assert av._notify_session is None
             assert not second.done()
             await second
-    assert av._notify_registered
+    assert av._notify_session is session
     register, repeated, message = _payloads(session)
     assert register == repeated
     assert message["x.com.samsung.data"]["x.com.samsung.tv.notification"]["message"] == "second"
@@ -160,3 +160,32 @@ async def test_notify_and_screen_off_exist_only_with_their_resources(
     assert bool(hass.states.async_all("notify")) is advertised
     screen_off = [s for s in hass.states.async_all("button") if s.entity_id.endswith("screen_off")]
     assert bool(screen_off) is advertised
+
+
+async def test_a_reconnected_session_registers_the_service_again(hass: HomeAssistant) -> None:
+    """A TV that rebooted has dropped the registration, so the first message
+    over the session that replaces the lost one registers again (#1246)."""
+    first = await _setup_tv(hass)
+    coordinator = hass.data[DOMAIN][next(iter(hass.data[DOMAIN]))]
+    await _notify(hass, "Washing is done")
+    assert len(_payloads(first)) == 2
+
+    second = test_tv_media_player.FakeTvSession()
+    with (
+        patch(
+            "custom_components.localthings.coordinator.create_transport",
+            return_value=second,
+        ),
+        patch(
+            "custom_components.localthings.coordinator.read_identity",
+            return_value=test_tv_media_player._IDENTITY,
+        ),
+    ):
+        await hass.async_add_executor_job(coordinator._close_session)
+        await _notify(hass, "Dryer is done")
+
+    register, message = _payloads(second)
+    action = register["x.com.samsung.data"]["x.com.samsung.tv.action"]
+    assert action["action_type"] == "service_register"
+    noti = message["x.com.samsung.data"]["x.com.samsung.tv.notification"]
+    assert noti["message"] == "Dryer is done"

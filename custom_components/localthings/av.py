@@ -42,6 +42,7 @@ from .turn_on import TvTurnOn
 
 if TYPE_CHECKING:
     from .coordinator import LocalThingsCoordinator
+    from .transport import Transport
 
 # What in a cast URL lets the TV in without logging in: Home Assistant's
 # signature, or a camera_dash session token (only its start is kept).
@@ -75,7 +76,11 @@ class AVControl:
         self._coordinator = coordinator
         self.hass = coordinator.hass
         self._log = coordinator._log
-        self._notify_registered = False
+        # The session the notification service was registered over: a TV that
+        # rebooted has dropped the registration and answers every later notify
+        # with 0x44, showing nothing (#1246), so a replaced session registers
+        # again first. Holding the object also keeps its id from being reused.
+        self._notify_session: Transport | None = None
         self._notify_lock = asyncio.Lock()
         self._notify_seq = 0
         self._wake_lock = asyncio.Lock()
@@ -322,16 +327,20 @@ class AVControl:
                 translation_domain=DOMAIN,
                 translation_key="notify_message_empty",
             )
-        async with self._notify_lock:  # one registration, however many messages
-            if not self._notify_registered:
+        async with self._notify_lock:  # one registration per session, however many messages
+            session = self._coordinator._session
+            if session is None or session is not self._notify_session:
                 await self._coordinator._async_put(
                     tv_caps.NATIVE_APP_PATH,
                     tv_caps.notify_register_body(),
                     tv_caps.HREF_NATIVE_APP,
                 )
+                # Read after the write, which connects when there is no session
+                # yet; one replaced during the settle is left behind on purpose.
+                registered_on = self._coordinator._session
                 # Each write launches the app; give the registration time to land.
                 await asyncio.sleep(self._NOTIFY_REGISTER_SETTLE_S)
-                self._notify_registered = True
+                self._notify_session = registered_on
         # The app drops an id it has seen: seconds make a restart start past
         # the last one, and +1 keeps two in the same second apart.
         seq = max(int(time.time()), self._notify_seq + 1)
