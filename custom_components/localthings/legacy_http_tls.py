@@ -19,11 +19,11 @@ import os
 import ssl
 import tempfile
 import warnings
-from collections.abc import Iterator
+from collections.abc import Generator
 
 
 @contextlib.contextmanager
-def _pem_files(cert_pem: str, key_pem: str) -> Iterator[tuple[str, str]]:
+def _pem_files(cert_pem: str, key_pem: str) -> Generator[tuple[str, str]]:
     paths = []
     try:
         for content in (cert_pem, key_pem):
