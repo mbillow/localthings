@@ -100,9 +100,9 @@ RESOURCES: tuple[Resource, ...] = (
         start_only=frozenset({"waterTemperature", "rinseCycles", "spinLevel"}),
     ),
     Resource(endpoint="oven", wrapper="Oven", href="/oven/vs/0"),
-    # The DONGLE_0281 fridge's rapid-cool flag (#698), where the CoAP fridges
-    # keep it. The endpoint follows the other wrappers' lowercase spelling;
-    # neither it nor a write is confirmed on hardware yet.
+    # The DONGLE_0281 (#698) and RF28HMELBSR fridges' rapid-cool/freeze flags,
+    # where the CoAP fridges keep them. Aggregate writes for rapidFridge and
+    # rapidFreezing are confirmed on RF28HMELBSR hardware.
     Resource(endpoint="fridge", wrapper="Fridge", href="/refrigeration/vs/0"),
     Resource(
         endpoint="temperatures",

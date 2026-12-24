@@ -2045,6 +2045,12 @@
       "fridge_temperature": {
         "name": "Kühlschranktemperatur"
       },
+      "freezer_target_temperature": {
+        "name": "Gefrierschrank-Zieltemperatur"
+      },
+      "fridge_target_temperature": {
+        "name": "Kühlschrank-Zieltemperatur"
+      },
       "kimchi_ripening_status": {
         "name": "{instance_name} Reifestatus"
       },
@@ -2248,6 +2254,9 @@
           "wash": "Waschen",
           "replace": "Ersetzen"
         }
+      },
+      "water_filter_state": {
+        "name": "Wasserfilterstatus"
       },
       "ice_making_status": {
         "name": "{instance_name} Herstellstatus",
@@ -3611,6 +3620,7 @@
         "door_cooler": "Kühlschranktür",
         "door_fridge": "Kühlschranktür",
         "door_cvroom": "Flex-Zonen-Tür",
+        "door_midroom": "Tür mittleres Fach",
         "door_winecellar": "Weinkühlschranktür",
         "door_onedoorfreezer": "Haupttür",
         "door_onedoorkimchi": "Haupttür",

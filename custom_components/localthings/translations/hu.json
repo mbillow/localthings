@@ -2051,6 +2051,12 @@
       "fridge_temperature": {
         "name": "Hűtőtér hőmérséklete"
       },
+      "freezer_target_temperature": {
+        "name": "Fagyasztó célhőmérséklete"
+      },
+      "fridge_target_temperature": {
+        "name": "Hűtőtér célhőmérséklete"
+      },
       "kimchi_ripening_status": {
         "name": "{instance_name} érlelési állapota"
       },
@@ -2254,6 +2260,9 @@
           "wash": "Mosás szükséges",
           "replace": "Csere szükséges"
         }
+      },
+      "water_filter_state": {
+        "name": "Vízszűrő állapota"
       },
       "ice_making_status": {
         "name": "{instance_name} készítésének állapota",
@@ -3611,6 +3620,7 @@
         "door_cooler": "Hűtőajtó",
         "door_fridge": "Hűtőajtó",
         "door_cvroom": "Flex zóna ajtaja",
+        "door_midroom": "Középső rekesz ajtaja",
         "door_winecellar": "Borhűtő ajtaja",
         "door_onedoorfreezer": "Fő ajtó",
         "door_onedoorkimchi": "Fő ajtó",

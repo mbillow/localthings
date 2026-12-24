@@ -645,6 +645,20 @@ REFRIGERATION = Capability(
             value_fn=lambda v: v == "On",
             write_fn=_refrigeration_write("x.com.samsung.da.iceMaker"),
         ),
+        # Older 8888 fridges (RF28HMELBSR) report an opaque filterState code
+        # here instead of /filter/waterfilter/vs/0. Leave raw until every
+        # value is confirmed on hardware ("2" seen alongside F-Alarm).
+        SensorDesc(
+            key="water_filter_state",
+            field="x.com.samsung.da.filterState",
+            icon="mdi:water-check",
+            entity_category="diagnostic",
+            exists_fn=lambda rep, resources: (
+                "x.com.samsung.da.filterState" in rep
+                and "/filter/waterfilter/vs/0" not in resources
+            ),
+            value_fn=lambda v: str(v) if v is not None else None,
+        ),
     ),
 )
 
@@ -1375,13 +1389,13 @@ def _reporting_doors(items):
 
 
 def _door_slug(item):
-    raw = item.get("x.com.samsung.da.description")
+    raw = item.get("x.com.samsung.da.description") or item.get("x.com.samsung.da.name")
     return re.sub(r"[^a-z0-9]+", "_", raw.lower()).strip("_") if isinstance(raw, str) else ""
 
 
 def _named_doors(items):
-    """{slug: item} when every reporting door has a description of its own,
-    else None: one id-only item (#728's DONGLE_0260) or two alike would
+    """{slug: item} when every reporting door has a description or name of its
+    own, else None: one id-only item (#728's DONGLE_0260) or two alike would
     leave a door without a stable key, so the doors are numbered instead."""
     doors = _reporting_doors(items)
     slugs = [_door_slug(i) for i in doors]
@@ -1485,13 +1499,25 @@ def _any_temperature_generic(resources):
 
 def _temp_item(items, keyword):
     for item in items or []:
-        if keyword.lower() in (item.get("x.com.samsung.da.description") or "").lower():
+        label = item.get("x.com.samsung.da.description") or item.get("x.com.samsung.da.name") or ""
+        if isinstance(label, str) and keyword.lower() in label.lower():
             return item
     return {}
 
 
+def _temp_number(v):
+    """Parse an integer or float temperature, keeping whole numbers as int."""
+    if isinstance(v, bool):
+        return None
+    try:
+        n = float(v)
+    except (TypeError, ValueError):
+        return None
+    return int(n) if n.is_integer() else round(n, 1)
+
+
 def _temp_item_value(items, keyword):
-    return _int(_temp_item(items, keyword).get("x.com.samsung.da.current"))
+    return _temp_number(_temp_item(items, keyword).get("x.com.samsung.da.current"))
 
 
 def _temp_item_unit(items, keyword):
@@ -1526,6 +1552,35 @@ _SETPOINT_FIELDS = (
 )
 
 
+def _temp_item_target_only(keyword):
+    """Read-only target sensor when desired is reported without min/max bounds,
+    so boards that omit limits still expose their setpoint safely."""
+
+    def _exists(rep, resources):
+        if is_stub_rep(rep):
+            return True
+        item = _temp_item(rep.get("x.com.samsung.da.items"), keyword)
+        return item.get("x.com.samsung.da.desired") is not None and not all(
+            item.get(f) is not None for f in _SETPOINT_FIELDS
+        )
+
+    return _exists
+
+
+def _temp_item_target(key, keyword):
+    return SensorDesc(
+        key=key,
+        field="x.com.samsung.da.items",
+        icon="mdi:thermometer",
+        device_class="temperature",
+        unit_fn=lambda rep: _temp_item_unit(rep.get("x.com.samsung.da.items"), keyword),
+        exists_fn=_temp_item_target_only(keyword),
+        value_fn=lambda items: _temp_number(
+            _temp_item(items, keyword).get("x.com.samsung.da.desired")
+        ),
+    )
+
+
 def _temp_item_write(keyword):
     """_temp_setpoint_write's items write, addressed by the compartment's
     own item id rather than the Samsung 0/1 convention."""
@@ -1553,7 +1608,9 @@ def _temp_item_setpoint(key, keyword, default_min, default_max):
         native_max_fn=_temp_item_bound(keyword, "x.com.samsung.da.maximum", default_max),
         unit_fn=lambda rep: _temp_item_unit(rep.get("x.com.samsung.da.items"), keyword),
         exists_fn=_temp_item_reports(keyword, *_SETPOINT_FIELDS),
-        value_fn=lambda items: _int(_temp_item(items, keyword).get("x.com.samsung.da.desired")),
+        value_fn=lambda items: _temp_number(
+            _temp_item(items, keyword).get("x.com.samsung.da.desired")
+        ),
         write_fn=_temp_item_write(keyword),
     )
 
@@ -1588,6 +1645,8 @@ TEMPERATURES_FALLBACK = Capability(
         # Temperatures write, unconfirmed on a fridge yet (#698).
         _temp_item_setpoint("fridge_setpoint", "Fridge", 1.0, 7.0),
         _temp_item_setpoint("freezer_setpoint", "Freezer", -23.0, -15.0),
+        _temp_item_target("fridge_target_temperature", "Fridge"),
+        _temp_item_target("freezer_target_temperature", "Freezer"),
     ),
 )
 
