@@ -18,8 +18,8 @@ from functools import partial
 from typing import TYPE_CHECKING, Any
 
 from homeassistant import config_entries
-from homeassistant.config_entries import SOURCE_REAUTH, ConfigFlowResult
-from homeassistant.core import callback
+from homeassistant.config_entries import SOURCE_DHCP, SOURCE_REAUTH, ConfigFlowResult
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import format_mac
 from homeassistant.helpers.selector import (
@@ -153,7 +153,29 @@ _HYSTERESIS_MINUTES = NumberSelector(
 _CLOUD_WAIT_TIMEOUT_S = 180.0
 _CLOUD_PROBE_INTERVAL_S = 3.0
 
+# How often, and how many times, an address refused as a silent second
+# interface is asked again: a unit that really moved there answers once it is up.
+_SECOND_INTERFACE_RETRY_S = 60.0
+_SECOND_INTERFACE_RETRIES = 10
+
 _LOGGER = logging.getLogger(__name__)
+
+
+async def _follow_once_it_answers(
+    hass: HomeAssistant, entry: config_entries.ConfigEntry, sighting: DhcpServiceInfo
+) -> None:
+    """Hand a refused sighting in again once its address answers: Home
+    Assistant doesn't repeat one, so a real move would strand the entry."""
+    for _ in range(_SECOND_INTERFACE_RETRIES):
+        await asyncio.sleep(_SECOND_INTERFACE_RETRY_S)
+        if entry.data[CONF_HOST] == sighting.ip:
+            return
+        if await hass.async_add_executor_job(probing.answers, sighting.ip):
+            await hass.config_entries.flow.async_init(
+                DOMAIN, context={"source": SOURCE_DHCP}, data=sighting
+            )
+            return
+
 
 # Every form that can show a probe error has to pass these: hassfest rejects a
 # literal URL in a translation, and a missing one replaces the whole message.
@@ -2284,7 +2306,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         await self.async_set_unique_id(entry.unique_id)
         if discovery_info.ip != entry.data.get(CONF_HOST) and await self._second_interface(
-            entry, discovery_info.ip
+            entry, discovery_info
         ):
             return self.async_abort(reason="second_interface")
         # The address the title names moves with the entry; one the user has
@@ -2306,7 +2328,9 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             self.hass.config_entries.async_schedule_reload(entry.entry_id)
         return self.async_abort(reason="already_configured")
 
-    async def _second_interface(self, entry: config_entries.ConfigEntry, sighted: str) -> bool:
+    async def _second_interface(
+        self, entry: config_entries.ConfigEntry, sighting: DhcpServiceInfo
+    ) -> bool:
         """Whether a sighting is another interface of an appliance still at its host.
 
         A dual-radio TV reports the MAC of a Wi-Fi interface its OCF stack
@@ -2316,7 +2340,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         pair is then remembered, because a TV in standby answers at neither
         (issue #1247).
         """
-        current = entry.data[CONF_HOST]
+        current, sighted = entry.data[CONF_HOST], sighting.ip
         sighted_answers, current_answers = await asyncio.gather(
             self.hass.async_add_executor_job(probing.answers, sighted),
             self.hass.async_add_executor_job(probing.answers, current),
@@ -2325,7 +2349,14 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             return False
         pair = [current, sighted]
         if not current_answers:
-            return entry.data.get(CONF_SECOND_INTERFACE) == pair
+            if entry.data.get(CONF_SECOND_INTERFACE) != pair:
+                return False
+            entry.async_create_background_task(
+                self.hass,
+                _follow_once_it_answers(self.hass, entry, sighting),
+                "localthings_second_interface",
+            )
+            return True
         if entry.data.get(CONF_SECOND_INTERFACE) != pair:
             self.hass.config_entries.async_update_entry(
                 entry, data={**entry.data, CONF_SECOND_INTERFACE: pair}

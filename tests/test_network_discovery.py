@@ -359,9 +359,11 @@ async def test_a_known_second_interface_is_refused_in_standby(
     hass: HomeAssistant,
     enable_custom_integrations,
     network: _Network,
+    monkeypatch: pytest.MonkeyPatch,
 ):
     """#1247: a TV in standby answers at neither address, which looked like a
     lease that moved. The address was proven silent while the TV was up."""
+    monkeypatch.setattr(cf, "_SECOND_INTERFACE_RETRY_S", 0)
     entry = _entry(hass, **{CONF_MAC: MAC})
     network.silent.add("10.0.0.77")
     await _dhcp(hass, _sighting("10.0.0.77"))
@@ -369,6 +371,8 @@ async def test_a_known_second_interface_is_refused_in_standby(
 
     network.silent.add("10.0.0.5")
     result = await _dhcp(hass, _sighting("10.0.0.77"))
+    # It is asked again for a while, and gives up on one that stays silent.
+    await hass.async_block_till_done(wait_background_tasks=True)
 
     assert result["reason"] == "second_interface"
     assert entry.data[CONF_HOST] == "10.0.0.5"
@@ -377,6 +381,27 @@ async def test_a_known_second_interface_is_refused_in_standby(
     network.silent.add("10.0.0.88")
     await _dhcp(hass, _sighting("10.0.0.88"))
     assert entry.data[CONF_HOST] == "10.0.0.88"
+
+
+async def test_a_real_move_to_the_second_interface_is_followed_once_it_answers(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+    network: _Network,
+    monkeypatch: pytest.MonkeyPatch,
+):
+    """Home Assistant doesn't repeat the sighting, so the refusal asks again."""
+    monkeypatch.setattr(cf, "_SECOND_INTERFACE_RETRY_S", 0)
+    entry = _entry(hass, **{CONF_MAC: MAC, CONF_SECOND_INTERFACE: ["10.0.0.5", "10.0.0.77"]})
+    network.silent.update(("10.0.0.5", "10.0.0.77"))
+
+    result = await _dhcp(hass, _sighting("10.0.0.77"))
+    assert result["reason"] == "second_interface"
+    assert entry.data[CONF_HOST] == "10.0.0.5"
+
+    network.silent.discard("10.0.0.77")
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert entry.data[CONF_HOST] == "10.0.0.77"
 
 
 async def test_a_known_second_interface_that_answers_is_followed(
