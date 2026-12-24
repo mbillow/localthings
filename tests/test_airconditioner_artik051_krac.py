@@ -644,10 +644,25 @@ async def test_turning_off_with_a_temperature_writes_both():
         ("temperature_ocf", 20),
         ("power", False),
     ]
+    # A refresh in between would leave the unit running until the poll ends.
+    assert coordinator.unrefreshed == [("temperature_ocf", 20)]
+
+
+async def test_a_unit_already_off_ignores_a_refused_setpoint():
+    resources = _load_device(FIXTURE)
+    coordinator = _FakeCoordinator(resources)
+    coordinator.fail_next = [("temperature_ocf", 20)]
+
+    await _climate(resources, coordinator).async_set_temperature(
+        hvac_mode=HVACMode.OFF, temperature=20
+    )
+
+    assert coordinator.commands[-1][1] == ("power", False)
 
 
 async def test_a_refused_setpoint_still_turns_the_unit_off():
     resources = _load_device(FIXTURE)
+    resources["/power/vs/0"]["x.com.samsung.da.power"] = "On"
     coordinator = _FakeCoordinator(resources)
     coordinator.fail_next = [("temperature_ocf", 20)]
 
