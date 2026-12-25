@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import time
 from datetime import datetime, timedelta
-from typing import cast
+from typing import Any, cast
 
 from homeassistant.components.sensor import (
     RestoreSensor,
@@ -110,6 +110,16 @@ class LocalThingsSensor(LocalThingsEntity, SensorEntity):
         if not isinstance(value, str) or value in declared:
             return declared
         return [*declared, value]
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Return entity specific state attributes."""
+        desc = cast(SensorDesc, self._bound.desc)
+        if desc.extra_state_attributes_fn is not None:
+            rep = self.coordinator.entity_rep(self._bound.href or "")
+            resources = self._resources
+            return desc.extra_state_attributes_fn(rep, resources)
+        return None
 
     @property
     def native_value(self):
