@@ -27,14 +27,14 @@
     "select.wash_temperature": {"href": "/washer/vs/0", "value": "Warm", "options": ["Cold", "Cool", "EcoWarm", "Warm", "Hot"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.completion_minutes": {"href": "/operational/state/vs/0", "value": 0, "unit": "min"},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.drum_clean_cycles_remaining": {"href": "/course/vs/0", "value": 2, "unit": "cycles"},
     "sensor.drum_clean_last_cleaned": {"href": "/course/vs/0", "value": "<datetime>"},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 40.5, "unit": "kWh"},
     "sensor.finish_time": {"href": "/operational/state/vs/0", "value": null},
     "sensor.job_beginning_status": {"href": "/wm/jobbeginingstatus/vs/0", "value": "none", "options": ["none"]},
     "sensor.machine_state": {"href": "/operational/state/vs/0", "value": "idle", "options": ["idle", "active", "pause"]},
-    "sensor.progress": {"href": "/operational/state/vs/0", "value": "idle", "options": ["aidrying", "airwashing", "cooling", "delaywash", "drying", "dryingwithdooropen", "finish", "idle", "laundrysensing", "predrain", "prewash", "rinse", "sanitizing", "spin", "steaming", "wash", "weightsensing"]},
+    "sensor.progress": {"href": "/operational/state/vs/0", "value": "idle", "options": ["aidrying", "airwashing", "cleaningfilter", "cooling", "delaywash", "dirtysensing", "drying", "dryingwithdooropen", "finish", "idle", "laundrysensing", "predrain", "prewash", "rinse", "sanitizing", "spin", "steaming", "wash", "weightsensing"]},
     "sensor.progress_percentage": {"href": "/operational/state/vs/0", "value": 0, "unit": "%"},
     "time.delay_finish_at": {"href": "/operational/state/vs/0", "value": null}
   }

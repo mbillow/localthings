@@ -24,7 +24,7 @@
     "sensor.drum_clean_cycles_remaining": {"href": "/course/vs/0", "value": 39, "unit": "cycles"},
     "sensor.finish_time": {"href": "/operational/state/vs/0", "value": null},
     "sensor.machine_state": {"href": "/operational/state/vs/0", "value": "idle", "options": ["idle", "active", "pause"]},
-    "sensor.progress": {"href": "/operational/state/vs/0", "value": "idle", "options": ["aidrying", "airwashing", "cooling", "delaywash", "drying", "dryingwithdooropen", "finish", "idle", "laundrysensing", "predrain", "prewash", "rinse", "sanitizing", "spin", "steaming", "wash", "weightsensing"]},
+    "sensor.progress": {"href": "/operational/state/vs/0", "value": "idle", "options": ["aidrying", "airwashing", "cleaningfilter", "cooling", "delaywash", "dirtysensing", "drying", "dryingwithdooropen", "finish", "idle", "laundrysensing", "predrain", "prewash", "rinse", "sanitizing", "spin", "steaming", "wash", "weightsensing"]},
     "sensor.progress_percentage": {"href": "/operational/state/vs/0", "value": 0, "unit": "%"},
     "switch.bubble_soak": {"href": "/course/vs/0", "value": false},
     "switch.intensive": {"href": "/course/vs/0", "value": false},

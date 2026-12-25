@@ -2003,13 +2003,15 @@
       "diagnosis": {
         "name": "Diagnostyka",
         "state": {
-          "ready": "Gotowe"
+          "ready": "Gotowe",
+          "pause": "Wstrzymane"
         }
       },
       "diagnosis_status": {
         "name": "Stan diagnostyki",
         "state": {
-          "ready": "Gotowe"
+          "ready": "Gotowe",
+          "pause": "Wstrzymane"
         }
       },
       "drum_clean_cycles_remaining": {
@@ -2211,6 +2213,7 @@
           "delaywash": "Opóźniony start",
           "weightsensing": "Ważenie wsadu",
           "laundrysensing": "Wykrywanie załadunku",
+          "dirtysensing": "Wykrywanie zabrudzeń",
           "wash": "Pranie",
           "rinse": "Płukanie",
           "spin": "Wirowanie",
@@ -2218,6 +2221,7 @@
           "steaming": "Para",
           "airwashing": "Air Wash",
           "aidrying": "Suszenie AI",
+          "cleaningfilter": "Czyszczenie filtra",
           "drying": "Suszenie",
           "dryingwithdooropen": "Wentylacja",
           "cooling": "Chłodzenie",

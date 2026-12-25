@@ -1997,13 +1997,15 @@
       "diagnosis": {
         "name": "Diagnose",
         "state": {
-          "ready": "Bereit"
+          "ready": "Bereit",
+          "pause": "Pausiert"
         }
       },
       "diagnosis_status": {
         "name": "Diagnosestatus",
         "state": {
-          "ready": "Bereit"
+          "ready": "Bereit",
+          "pause": "Pausiert"
         }
       },
       "drum_clean_cycles_remaining": {
@@ -2205,6 +2207,7 @@
           "delaywash": "Startverzögerung",
           "weightsensing": "Beladungserkennung",
           "laundrysensing": "Wäscheerkennung",
+          "dirtysensing": "Verschmutzungserkennung",
           "wash": "Waschen",
           "rinse": "Spülen",
           "spin": "Schleudern",
@@ -2212,6 +2215,7 @@
           "steaming": "Dämpfen",
           "airwashing": "Luftreinigung",
           "aidrying": "KI-Trocknen",
+          "cleaningfilter": "Filterreinigung",
           "drying": "Trocknen",
           "dryingwithdooropen": "Lüften",
           "cooling": "Abkühlen",

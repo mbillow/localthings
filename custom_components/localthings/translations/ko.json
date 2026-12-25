@@ -2003,13 +2003,15 @@
       "diagnosis": {
         "name": "진단",
         "state": {
-          "ready": "준비됨"
+          "ready": "준비됨",
+          "pause": "일시 정지"
         }
       },
       "diagnosis_status": {
         "name": "진단 상태",
         "state": {
-          "ready": "준비됨"
+          "ready": "준비됨",
+          "pause": "일시 정지"
         }
       },
       "drum_clean_cycles_remaining": {
@@ -2211,6 +2213,7 @@
           "delaywash": "예약 시작",
           "weightsensing": "무게 감지",
           "laundrysensing": "세탁물 감지",
+          "dirtysensing": "오염 감지",
           "wash": "세탁",
           "rinse": "헹굼",
           "spin": "탈수",
@@ -2218,6 +2221,7 @@
           "steaming": "스팀",
           "airwashing": "에어워시",
           "aidrying": "AI 건조",
+          "cleaningfilter": "필터 청소",
           "drying": "건조",
           "dryingwithdooropen": "환기",
           "cooling": "냉각",

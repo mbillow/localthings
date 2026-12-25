@@ -2003,13 +2003,15 @@
       "diagnosis": {
         "name": "Дијагностика",
         "state": {
-          "ready": "Подготвено"
+          "ready": "Подготвено",
+          "pause": "Паузирано"
         }
       },
       "diagnosis_status": {
         "name": "Состојба на дијагностиката",
         "state": {
-          "ready": "Подготвено"
+          "ready": "Подготвено",
+          "pause": "Паузирано"
         }
       },
       "drum_clean_cycles_remaining": {
@@ -2211,6 +2213,7 @@
           "delaywash": "Одложено започнување",
           "weightsensing": "Мерење на тежината",
           "laundrysensing": "Мерење на алиштата",
+          "dirtysensing": "Мерење на нечистотијата",
           "wash": "Перење",
           "rinse": "Плакнење",
           "spin": "Центрифугирање",
@@ -2218,6 +2221,7 @@
           "steaming": "Парење",
           "airwashing": "Перење со воздух",
           "aidrying": "AI сушење",
+          "cleaningfilter": "Чистење на филтерот",
           "drying": "Сушење",
           "dryingwithdooropen": "Вентилација",
           "cooling": "Ладење",

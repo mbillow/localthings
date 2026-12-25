@@ -2003,13 +2003,15 @@
       "diagnosis": {
         "name": "Diagnosztika",
         "state": {
-          "ready": "Készen áll"
+          "ready": "Készen áll",
+          "pause": "Szüneteltetve"
         }
       },
       "diagnosis_status": {
         "name": "Diagnosztika állapota",
         "state": {
-          "ready": "Készen áll"
+          "ready": "Készen áll",
+          "pause": "Szüneteltetve"
         }
       },
       "drum_clean_cycles_remaining": {
@@ -2211,6 +2213,7 @@
           "delaywash": "Késleltetett indítás",
           "weightsensing": "Súlyérzékelés",
           "laundrysensing": "Ruhanemű érzékelése",
+          "dirtysensing": "Szennyeződés érzékelése",
           "wash": "Mosás",
           "rinse": "Öblítés",
           "spin": "Centrifugálás",
@@ -2218,6 +2221,7 @@
           "steaming": "Gőzölés",
           "airwashing": "Átszellőztetés",
           "aidrying": "AI szárítás",
+          "cleaningfilter": "Szűrőtisztítás",
           "drying": "Szárítás",
           "dryingwithdooropen": "Szellőztetés",
           "cooling": "Hűtés",

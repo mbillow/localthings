@@ -15,7 +15,7 @@
     "select.pantry_zone_mode": {"href": "/status/pantry/one/vs/0", "value": "TTYPE_RF9000A_FRIDGE", "options": ["TTYPE_MEAT_FISH", "TTYPE_RF9000A_FRIDGE"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.cooler_temperature": {"href": "/temperature/current/cooler/0", "value": 36.0, "unit": "°F"},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 3483.604, "unit": "kWh"},
     "sensor.energy_last_month_kwh": {"href": "/energy/consumption/vs/0", "value": 62.3, "unit": "kWh"},
     "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": 0.0, "unit": "kWh"},
