@@ -2054,6 +2054,12 @@
       "fridge_temperature": {
         "name": "Температура холодильной камеры"
       },
+      "freezer_target_temperature": {
+        "name": "Целевая температура морозильной камеры"
+      },
+      "fridge_target_temperature": {
+        "name": "Целевая температура холодильной камеры"
+      },
       "kimchi_ripening_status": {
         "name": "{instance_name}: состояние созревания"
       },
@@ -2257,6 +2263,9 @@
           "wash": "Промыть",
           "replace": "Заменить"
         }
+      },
+      "water_filter_state": {
+        "name": "Состояние водяного фильтра"
       },
       "ice_making_status": {
         "name": "{instance_name}: состояние приготовления",
@@ -3614,6 +3623,7 @@
         "door_cooler": "Дверца холодильника",
         "door_fridge": "Дверца холодильника",
         "door_cvroom": "Дверца гибкой зоны",
+        "door_midroom": "Дверца среднего отсека",
         "door_winecellar": "Дверца винного шкафа",
         "door_onedoorfreezer": "Главная дверца",
         "door_onedoorkimchi": "Главная дверца",

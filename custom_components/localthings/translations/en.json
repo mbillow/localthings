@@ -2054,6 +2054,12 @@
       "fridge_temperature": {
         "name": "Fridge temperature"
       },
+      "freezer_target_temperature": {
+        "name": "Freezer target temperature"
+      },
+      "fridge_target_temperature": {
+        "name": "Fridge target temperature"
+      },
       "kimchi_ripening_status": {
         "name": "{instance_name} ripening status"
       },
@@ -2257,6 +2263,9 @@
           "wash": "Wash",
           "replace": "Replace"
         }
+      },
+      "water_filter_state": {
+        "name": "Water filter state"
       },
       "ice_making_status": {
         "name": "{instance_name} making status",
@@ -3614,6 +3623,7 @@
         "door_cooler": "Fridge door",
         "door_fridge": "Fridge door",
         "door_cvroom": "Flex zone door",
+        "door_midroom": "Middle compartment door",
         "door_winecellar": "Wine cellar door",
         "door_onedoorfreezer": "Main door",
         "door_onedoorkimchi": "Main door",

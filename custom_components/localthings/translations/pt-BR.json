@@ -2054,6 +2054,12 @@
       "fridge_temperature": {
         "name": "Temperatura do refrigerador"
       },
+      "freezer_target_temperature": {
+        "name": "Temperatura desejada do congelador"
+      },
+      "fridge_target_temperature": {
+        "name": "Temperatura desejada do refrigerador"
+      },
       "kimchi_ripening_status": {
         "name": "{instance_name} — estado de maturação"
       },
@@ -2257,6 +2263,9 @@
           "wash": "Lavar",
           "replace": "Substituir"
         }
+      },
+      "water_filter_state": {
+        "name": "Estado do filtro de água"
       },
       "ice_making_status": {
         "name": "{instance_name} — estado de produção",
@@ -3614,6 +3623,7 @@
         "door_cooler": "Porta do refrigerador",
         "door_fridge": "Porta do refrigerador",
         "door_cvroom": "Porta da zona flexível",
+        "door_midroom": "Porta do compartimento intermediário",
         "door_winecellar": "Porta da adega",
         "door_onedoorfreezer": "Porta principal",
         "door_onedoorkimchi": "Porta principal",

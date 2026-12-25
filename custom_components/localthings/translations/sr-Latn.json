@@ -2054,6 +2054,12 @@
       "fridge_temperature": {
         "name": "Temperatura frižidera"
       },
+      "freezer_target_temperature": {
+        "name": "Ciljna temperatura zamrzivača"
+      },
+      "fridge_target_temperature": {
+        "name": "Ciljna temperatura frižidera"
+      },
       "kimchi_ripening_status": {
         "name": "{instance_name} - status sazrevanja"
       },
@@ -2257,6 +2263,9 @@
           "wash": "Operite",
           "replace": "Zamenite"
         }
+      },
+      "water_filter_state": {
+        "name": "Status filtera za vodu"
       },
       "ice_making_status": {
         "name": "{instance_name} - status pravljenja leda",
@@ -3614,6 +3623,7 @@
         "door_cooler": "Vrata frižidera",
         "door_fridge": "Vrata frižidera",
         "door_cvroom": "Vrata fleksibilne zone",
+        "door_midroom": "Vrata srednjeg odeljka",
         "door_winecellar": "Vrata vinskog vitrina",
         "door_onedoorfreezer": "Glavna vrata",
         "door_onedoorkimchi": "Glavna vrata",

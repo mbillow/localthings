@@ -2054,6 +2054,12 @@
       "fridge_temperature": {
         "name": "Temperatura chłodziarki"
       },
+      "freezer_target_temperature": {
+        "name": "Docelowa temperatura zamrażarki"
+      },
+      "fridge_target_temperature": {
+        "name": "Docelowa temperatura chłodziarki"
+      },
       "kimchi_ripening_status": {
         "name": "{instance_name} — stan dojrzewania"
       },
@@ -2257,6 +2263,9 @@
           "wash": "Umyj",
           "replace": "Wymień"
         }
+      },
+      "water_filter_state": {
+        "name": "Stan filtra wody"
       },
       "ice_making_status": {
         "name": "{instance_name} — stan produkcji",
@@ -3614,6 +3623,7 @@
         "door_cooler": "Drzwi chłodziarki",
         "door_fridge": "Drzwi chłodziarki",
         "door_cvroom": "Drzwi strefy Flex",
+        "door_midroom": "Drzwi środkowej komory",
         "door_winecellar": "Drzwi winiarki",
         "door_onedoorfreezer": "Drzwi główne",
         "door_onedoorkimchi": "Drzwi główne",

@@ -1,0 +1,19 @@
+{
+  "device_type": "refrigerator",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.door_freezer_open": {"href": "/doors/vs/0", "value": false},
+    "binary_sensor.door_fridge_open": {"href": "/doors/vs/0", "value": false},
+    "binary_sensor.door_midroom_open": {"href": "/doors/vs/0", "value": false},
+    "binary_sensor.door_open": {"href": "/doors/vs/0", "value": false},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "F-Alarm", "options": ["none"]},
+    "sensor.freezer_target_temperature": {"href": "/temperatures/vs/0", "value": -3, "unit": "°F"},
+    "sensor.freezer_temperature": {"href": "/temperatures/vs/0", "value": -3, "unit": "°F"},
+    "sensor.fridge_target_temperature": {"href": "/temperatures/vs/0", "value": 36, "unit": "°F"},
+    "sensor.fridge_temperature": {"href": "/temperatures/vs/0", "value": 36, "unit": "°F"},
+    "sensor.water_filter_state": {"href": "/refrigeration/vs/0", "value": "2"},
+    "switch.ice_maker_enabled": {"href": "/refrigeration/vs/0", "value": false},
+    "switch.rapid_freezing": {"href": "/refrigeration/vs/0", "value": false},
+    "switch.rapid_fridge": {"href": "/refrigeration/vs/0", "value": false}
+  }
+}

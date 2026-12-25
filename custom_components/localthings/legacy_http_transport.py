@@ -243,7 +243,7 @@ class LegacyHttpTransport:
         if status != 200 or not isinstance(body, dict):
             return http_status_to_coap(status) if status != 200 else 0xA2
         record = unwrap(body)
-        if index and record.get("id") != str(index):
+        if index and (record.get("id") != str(index) or _is_empty_sibling(record)):
             # A bridge echoing device 0 at any index (see _sibling_record).
             return 0x84
         state.device_type = _record_type(record)
@@ -443,8 +443,8 @@ class LegacyHttpTransport:
         """A sibling's own record, from `/devices` while it lists it and from
         `/devices/<n>` otherwise, with the `/devices` list (None when that
         read failed, so whether it is listed is unknown). A record naming
-        another id is refused, so a bridge echoing device 0 at any index
-        can't produce a phantom sibling."""
+        another id or declaring neither type nor resources is refused, so a
+        bridge echoing device 0 at any index can't produce a phantom sibling."""
         _, devices = self._list_devices(_remaining(deadline))
         if devices is None:
             self._state_at(index).listed = None
@@ -458,7 +458,7 @@ class LegacyHttpTransport:
             if status != 200 or not isinstance(body, dict):
                 return http_status_to_coap(status), None, devices
             record = unwrap(body)
-            if record.get("id") != str(index):
+            if record.get("id") != str(index) or _is_empty_sibling(record):
                 return 0x84, None, devices
         return 0x45, record, devices
 
@@ -873,6 +873,13 @@ class LegacyHttpTransport:
 def _record_type(record: Mapping[str, Any]) -> str | None:
     device_type = record.get("type")
     return device_type if isinstance(device_type, str) else None
+
+
+def _is_empty_sibling(record: Mapping[str, Any]) -> bool:
+    """An unlisted `/devices/<n>` record that declares neither type nor
+    resources: 2015 SHP/1.0 fridges echo device 0's payload at `/devices/1`
+    with `id: "1"`, `type: ""` and `resources: []`."""
+    return record.get("type") == "" and record.get("resources") == []
 
 
 def _remaining(deadline: float) -> float:

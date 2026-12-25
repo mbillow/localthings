@@ -2054,6 +2054,12 @@
       "fridge_temperature": {
         "name": "Teplota chladničky"
       },
+      "freezer_target_temperature": {
+        "name": "Cílová teplota mrazáku"
+      },
+      "fridge_target_temperature": {
+        "name": "Cílová teplota chladničky"
+      },
       "kimchi_ripening_status": {
         "name": "{instance_name} – stav zrání"
       },
@@ -2257,6 +2263,9 @@
           "wash": "Umýt",
           "replace": "Vyměnit"
         }
+      },
+      "water_filter_state": {
+        "name": "Stav vodního filtru"
       },
       "ice_making_status": {
         "name": "{instance_name} – stav výroby",
@@ -3614,6 +3623,7 @@
         "door_cooler": "Dvířka chladničky",
         "door_fridge": "Dvířka chladničky",
         "door_cvroom": "Dvířka flexibilní zóny",
+        "door_midroom": "Dvířka středního oddílu",
         "door_winecellar": "Dvířka vinotéky",
         "door_onedoorfreezer": "Hlavní dvířka",
         "door_onedoorkimchi": "Hlavní dvířka",

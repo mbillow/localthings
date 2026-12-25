@@ -1,0 +1,193 @@
+{
+  "notes": [
+    "2015 RF28HMELBSR/AA (SW 1.210, FW 4) over TCP 8888 SHP/1.0: name-only Doors and Temperatures items without min/max bounds, Fridge.filterState, and confirmed rapidFridge/rapidFreezing writes."
+  ],
+  "identity": {
+    "manufacturer": "Samsung",
+    "resources": {
+      "/oic/p": {},
+      "/oic/d": {},
+      "/oic/res": []
+    }
+  },
+  "device0": [
+    {
+      "href": "/refrigeration/vs/0",
+      "rep": {
+        "x.com.samsung.da.filterState": "2",
+        "x.com.samsung.da.iceMaker": "Off",
+        "x.com.samsung.da.rapidFreezing": "Off",
+        "x.com.samsung.da.rapidFridge": "Off"
+      }
+    },
+    {
+      "href": "/temperatures/vs/0",
+      "rep": {
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.current": -3.0,
+            "x.com.samsung.da.desired": -3.0,
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.name": "Freezer",
+            "x.com.samsung.da.unit": "Fahrenheit"
+          },
+          {
+            "x.com.samsung.da.current": 36.0,
+            "x.com.samsung.da.desired": 36.0,
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.name": "Fridge",
+            "x.com.samsung.da.unit": "Fahrenheit"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/doors/vs/0",
+      "rep": {
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.name": "Freezer",
+            "x.com.samsung.da.openState": "Close"
+          },
+          {
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.name": "Fridge",
+            "x.com.samsung.da.openState": "Close"
+          },
+          {
+            "x.com.samsung.da.id": "2",
+            "x.com.samsung.da.name": "Midroom",
+            "x.com.samsung.da.openState": "Close"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/configuration/vs/0",
+      "rep": {
+        "x.com.samsung.da.region": "Couldn't resolve host 'www.googleapis.com'"
+      }
+    },
+    {
+      "href": "/information/vs/0",
+      "rep": {
+        "x.com.samsung.da.Versions": [
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.number": "1.210",
+            "x.com.samsung.da.type": "Software"
+          },
+          {
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.number": "4",
+            "x.com.samsung.da.type": "Firmware"
+          }
+        ],
+        "x.com.samsung.da.description": "Refrigerator",
+        "x.com.samsung.da.manufacturer": "Samsung Electronics",
+        "x.com.samsung.da.modelNum": "RF28HMELBSR/**",
+        "x.com.samsung.da.deviceSubType": "Refrigerator"
+      }
+    },
+    {
+      "href": "/alarms/vs/0",
+      "rep": {
+        "x.com.samsung.da.items": [
+          {
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.code": "F-Alarm",
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.triggeredTime": "2026-12-23T12:14:59"
+          }
+        ]
+      }
+    }
+  ],
+  "bodies": {
+    "Alarms": [
+      {
+        "alarmType": "Device",
+        "code": "F-Alarm",
+        "id": "0",
+        "triggeredTime": "2026-12-23T12:14:59"
+      }
+    ],
+    "ConfigurationLink": {
+      "href": "/devices/0/configuration"
+    },
+    "Doors": [
+      {
+        "id": "0",
+        "name": "Freezer",
+        "openState": "Close"
+      },
+      {
+        "id": "1",
+        "name": "Fridge",
+        "openState": "Close"
+      },
+      {
+        "id": "2",
+        "name": "Midroom",
+        "openState": "Close"
+      }
+    ],
+    "Fridge": {
+      "filterState": "2",
+      "iceMaker": "Off",
+      "rapidFreezing": "Off",
+      "rapidFridge": "Off"
+    },
+    "InformationLink": {
+      "href": "/devices/0/information"
+    },
+    "Temperatures": [
+      {
+        "current": -3.0,
+        "desired": -3.0,
+        "id": "0",
+        "name": "Freezer",
+        "unit": "Fahrenheit"
+      },
+      {
+        "current": 36.0,
+        "desired": 36.0,
+        "id": "1",
+        "name": "Fridge",
+        "unit": "Fahrenheit"
+      }
+    ],
+    "resources": [
+      "Configuration",
+      "Information",
+      "Operation",
+      "Temperatures",
+      "Doors",
+      "Fridge",
+      "Mode",
+      "Alarms"
+    ],
+    "type": "Refrigerator",
+    "Configuration": {
+      "region": "Couldn't resolve host 'www.googleapis.com'"
+    },
+    "Information": {
+      "Versions": [
+        {
+          "id": "0",
+          "number": "1.210",
+          "type": "Software"
+        },
+        {
+          "id": "1",
+          "number": "4",
+          "type": "Firmware"
+        }
+      ],
+      "description": "Refrigerator",
+      "manufacturer": "Samsung Electronics",
+      "modelID": "RF28HMELBSR/**"
+    }
+  }
+}
