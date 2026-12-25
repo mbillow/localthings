@@ -1,7 +1,7 @@
-"""The coordinator's write policy for AV boards, with no platform named.
+"""The coordinator's write policy, with no platform named.
 
-controlResponse refusals inside a 2.04 (HW-Q950T, QN90A), commands that
-must not be resent after a lost reply, and prepared payloads.
+controlResponse refusals inside a 2.04 (HW-Q950T, QN90A, MIM-H04N), commands
+that must not be resent after a lost reply, and prepared payloads.
 """
 
 from typing import cast
@@ -73,8 +73,7 @@ async def test_other_acknowledgements_stay_successful(coordinator, response):
     session.read.assert_not_called()
 
 
-async def test_other_appliances_read_write_responses_as_before(coordinator):
-    """Only a descriptor that declares control_response reads the body."""
+async def test_a_write_outside_an_entity_command_does_not_read_the_body(coordinator):
     coordinator, session = coordinator
     session.write.return_value = (0x44, {"controlResponse": {"result": False}})
     assert await coordinator._async_put(PATH, {"modes": ["pause"]}, HREF) is True
@@ -94,6 +93,64 @@ async def test_an_opted_in_refusal_needs_a_matching_read(coordinator, readback, 
         with pytest.raises(HomeAssistantError, match="refused"):
             await call
     session.read.assert_called_once()
+
+
+async def test_an_entity_command_refused_in_the_body_raises_and_is_read_again(coordinator):
+    """The MIM-H04N echoes the value it refused beside controlResponse."""
+    coordinator, session = coordinator
+    session.write.return_value = (
+        0x44,
+        {"position": 23, "controlResponse": {"result": False, "errorCode": "unavailable"}},
+    )
+    session.read.return_value = (0x45, {"position": 24})
+    coordinator._observe.apply(HREF, {"position": 24}, source="poll")
+    with pytest.raises(HomeAssistantError) as err:
+        await coordinator.async_send_command(_bound(), 23)
+    assert err.value.translation_key == "command_refused"
+    session.write.assert_called_once()
+    coordinator.async_request_refresh.assert_awaited_once()
+    # The assumed value no longer holds back what the appliance reports.
+    coordinator._observe.apply(HREF, {"position": 24}, source="poll")
+    assert coordinator.resource(HREF)["position"] == 24
+
+
+async def test_an_entity_command_refused_for_a_value_already_set_passes(coordinator):
+    coordinator, session = coordinator
+    session.write.return_value = (0x44, {"controlResponse": {"result": False}})
+    session.read.return_value = (0x45, {"position": 23})
+    assert await coordinator.async_send_command(_bound(), 23) is True
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        None,
+        "ok",
+        {},
+        {"result": False},
+        {"controlResponse": None},
+        {"controlResponse": "false"},
+        {"controlResponse": {}},
+        {"controlResponse": {"errorCode": "unavailable"}},
+        {"controlResponse": {"result": "false"}},
+        {"controlResponse": {"result": True, "errorCode": "none"}},
+    ],
+)
+async def test_any_other_body_leaves_an_entity_command_accepted(coordinator, response):
+    coordinator, session = coordinator
+    session.write.return_value = (0x44, response)
+    assert await coordinator.async_send_command(_bound(), 23) is True
+    session.read.assert_not_called()
+
+
+async def test_a_command_with_nothing_to_read_back_is_checked_only_when_declared(coordinator):
+    coordinator, session = coordinator
+    session.write.return_value = (0x44, {"controlResponse": {"result": False}})
+    command = {"command_fn": lambda payload: True}
+    assert await coordinator.async_send_command(_bound(**command), 23) is True
+    with pytest.raises(HomeAssistantError, match="refused"):
+        await coordinator.async_send_command(_bound(**command, control_response=True), 23)
+    session.read.assert_not_called()
 
 
 async def test_a_resend_unsafe_write_is_not_resent_after_a_lost_reply(coordinator, monkeypatch):
