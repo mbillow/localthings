@@ -1890,6 +1890,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         resources = from_json_safe(stored["resources"])
         if not _powered_off(resources):
             return False
+        discovered = self._rehydrate_resources or {}
         # Unhooked so seeding doesn't schedule a push before any entity exists.
         self._cache.set_on_change(lambda _changed, _source: None)
         try:
@@ -1897,6 +1898,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 # /oic/* is never in /device/0, so once saved nothing ever
                 # answers it and it was re-saved at every close (issue #1004).
                 if href.startswith("/oic/"):
+                    continue
+                # Nor does anything answer an href discovery never read: a
+                # refused write's optimistic value, saved by a release that
+                # kept it, still picked the AC's setpoint channel (#1268).
+                if href not in discovered:
                     continue
                 self._cache.apply_rep(href, rep, "restored")
         finally:
@@ -4665,6 +4671,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     }
             return optimistic
 
+        known = self._cache.get(write_href) is not None
         prior = self._cache.get(write_href) or {}
 
         def _arm_settle() -> float:
@@ -4767,6 +4774,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # optimistic value instead of holding it for the settle window.
             if cache_before_send:
                 self._observe.restore_write_pending(write_href, previous_settle, armed_settle)
+                if not known:
+                    self._drop_optimistic(write_href)
             if getattr(err, "translation_key", None) in _APPLIANCE_ANSWERED:
                 await self.async_request_refresh()
             raise
@@ -4784,6 +4793,16 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if refresh and not isinstance(desc, RemoteDesc):
             await self.async_request_refresh()
         return True
+
+    def _drop_optimistic(self, href: str) -> None:
+        """Forget a failed write's value on an href no read has answered: no
+        poll would replace it, and it makes the href look real (#1268)."""
+        with self._cache._lock:
+            if self._cache.source.get(href) != "optimistic":
+                return
+            for held in (self._cache.links, self._cache.last_updated, self._cache.source):
+                held.pop(href, None)
+        self._schedule_push()
 
     def _is_legacy_http(self) -> bool:
         return self._entry.data.get(CONF_TRANSPORT) == TRANSPORT_LEGACY_HTTP

@@ -19,6 +19,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings.const import (
@@ -34,7 +35,7 @@ from custom_components.localthings.registry.capabilities.airconditioner import _
 from custom_components.localthings.registry.capability import Capability
 from custom_components.localthings.registry.discovery import BoundEntity
 from custom_components.localthings.registry.entities import ClimateDesc
-from custom_components.localthings.registry.subdevices import Subdevice
+from custom_components.localthings.registry.subdevices import MAIN, Subdevice
 from custom_components.localthings.transport import Transport
 
 ENTRY_DATA = {
@@ -280,3 +281,23 @@ async def test_indexed_subdevice_climate_write_quantizes_with_its_own_temperatur
     posted_path, posted_body = coordinator._session.post_calls[0]
     assert posted_path == ["temperature", "desired", "1"]
     assert posted_body == {"temperature": 24.5}
+
+
+@pytest.mark.parametrize("answered", [None, {"temperature": 23.0}])
+async def test_refused_write_leaves_no_value_on_an_unread_href(
+    coordinator, monkeypatch, answered
+) -> None:
+    """Issue #1268: the refused setpoint stayed cached on an href the board
+    doesn't have, which made the board look like it had it. An href that has
+    answered a read is kept for the next poll to correct."""
+    href = "/temperature/desired/0"
+    if answered:
+        coordinator._observe.apply(href, answered, source="poll")
+    monkeypatch.setattr(coordinator._session, "write", lambda *a, **kw: (0x84, None))
+
+    with pytest.raises(HomeAssistantError):
+        await coordinator.async_send_command(
+            _climate_bound("/mode/vs/0", MAIN), ("temperature_ocf", 24)
+        )
+
+    assert (href in coordinator.last_resources) is bool(answered)
