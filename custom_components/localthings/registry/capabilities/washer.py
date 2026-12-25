@@ -93,6 +93,7 @@ from .operational import (
 # out of the app (issue #736), and a WW10M86INOA/EN's owner named BD (#798).
 # A WW9000HE's owner named its 22 codes from the panel (#635); none overlap
 # the codes above. A WF13N7510KW/NZ's owner named seven more (#1059).
+# WW22N6850QX adds eight more cycle codes (#464).
 # ---------------------------------------------------------------------------
 
 # /washer/vs/0 -- wash temperature, spin speed, rinse cycle count, soil level.

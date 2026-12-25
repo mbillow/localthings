@@ -750,7 +750,15 @@
           "0b": "Osvěžení vzduchem",
           "0d": "Péče o lůžkoviny vzduchem",
           "0c": "Hygiena vzduchem",
-          "87": "Sušení na roštu"
+          "87": "Sušení na roštu",
+          "0e": "Intenzivní",
+          "15": "Nežehlivé prádlo",
+          "65": "Vlna",
+          "74": "Sportovní oblečení",
+          "7d": "Osvěžení",
+          "7e": "Provětrání",
+          "82": "Malá náplň",
+          "83": "Expresní 40'"
         }
       },
       "dryer_cycle_table_03": {
@@ -1282,7 +1290,15 @@
           "e5": "Ručníky",
           "c3": "Outdoor",
           "c1": "Power Bubble",
-          "3c": "Úspora energie"
+          "3c": "Úspora energie",
+          "0e": "Intenzivní",
+          "15": "Nežehlivé prádlo",
+          "16": "Sportovní oblečení",
+          "21": "Ručníky",
+          "f2": "Hloubková pára",
+          "f3": "Antialergenní",
+          "f4": "Expresní 15'",
+          "f5": "Samočištění+"
         }
       },
       "washer_cycle_table_02": {

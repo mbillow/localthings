@@ -750,7 +750,15 @@
           "0b": "Odświeżanie powietrzem",
           "0d": "Pielęgnacja pościeli powietrzem",
           "0c": "Higiena powietrzem",
-          "87": "Suszenie na półce"
+          "87": "Suszenie na półce",
+          "0e": "Intensywne",
+          "15": "Tkaniny niemnące",
+          "65": "Wełna",
+          "74": "Odzież sportowa",
+          "7d": "Odświeżanie",
+          "7e": "Napowietrzanie",
+          "82": "Mały wsad",
+          "83": "Ekspresowy 40'"
         }
       },
       "dryer_cycle_table_03": {
@@ -1282,7 +1290,15 @@
           "e5": "Ręczniki",
           "c3": "Odzież wierzchnia",
           "c1": "Power Bubble",
-          "3c": "Oszczędzanie energii"
+          "3c": "Oszczędzanie energii",
+          "0e": "Intensywne",
+          "15": "Tkaniny niemnące",
+          "16": "Odzież sportowa",
+          "21": "Ręczniki",
+          "f2": "Głęboka para",
+          "f3": "Antyalergiczny",
+          "f4": "Ekspresowy 15'",
+          "f5": "Samoczyszczenie+"
         }
       },
       "washer_cycle_table_02": {

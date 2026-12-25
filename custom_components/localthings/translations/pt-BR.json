@@ -750,7 +750,15 @@
           "0b": "Renovação com ar",
           "0d": "Cuidado de roupas de cama com ar",
           "0c": "Higienização com ar",
-          "87": "Secagem em rack"
+          "87": "Secagem em rack",
+          "0e": "Secagem intensiva",
+          "15": "Antirrugas",
+          "65": "Lã",
+          "74": "Roupas esportivas",
+          "7d": "Refrescar",
+          "7e": "Arejar sem aquecer",
+          "82": "Carga pequena",
+          "83": "Expresso 40 min"
         }
       },
       "dryer_cycle_table_03": {
@@ -1282,7 +1290,15 @@
           "e5": "Toalhas",
           "c3": "Atividades ao ar livre",
           "c1": "Power Bubble",
-          "3c": "Economia de energia"
+          "3c": "Economia de energia",
+          "0e": "Lavagem pesada",
+          "15": "Antirrugas",
+          "16": "Roupas esportivas",
+          "21": "Toalhas",
+          "f2": "Vapor profundo",
+          "f3": "Antialérgico",
+          "f4": "Expresso 15 min",
+          "f5": "Autolimpeza+"
         }
       },
       "washer_cycle_table_02": {
