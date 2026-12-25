@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Niski poziom środka zmiękczającego"
       },
+      "rinse_aid_empty": {
+        "name": "Brak nabłyszczacza"
+      },
       "add_wash_available": {
         "name": "AddWash dozwolone"
       },

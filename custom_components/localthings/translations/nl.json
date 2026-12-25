@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Wasverzachter bijna op"
       },
+      "rinse_aid_empty": {
+        "name": "Glansspoelmiddel leeg"
+      },
       "add_wash_available": {
         "name": "AddWash toegestaan"
       },

@@ -5,6 +5,7 @@
     "binary_sensor.child_lock": {"href": "/kidslock/vs/0", "value": true},
     "binary_sensor.cycle_active": {"href": "/operational/state/vs/0", "value": false},
     "binary_sensor.remote_control": {"href": "/remotectrl/vs/0", "value": true},
+    "binary_sensor.rinse_aid_empty": {"href": "/alarms/vs/0", "value": false},
     "button.diagnosis_start": {"href": "/diagnosis/vs/0"},
     "button.pause": {"href": "/operational/state/vs/0"},
     "button.start": {"href": "/operational/state/vs/0"},

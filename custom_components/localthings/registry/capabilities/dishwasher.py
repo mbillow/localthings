@@ -7,12 +7,14 @@ washer and dryer in laundry.py; only the dishwasher-specific options (storm
 wash, auto release dry) are read locally here.
 """
 
+import dataclasses
 import re
 
 from ..batch import is_stub_rep
 from ..capability import Capability
-from ..entities import ButtonDesc, SelectDesc, SensorDesc, SwitchDesc
-from .common import diagnosis_status
+from ..entities import BinarySensorDesc, ButtonDesc, SelectDesc, SensorDesc, SwitchDesc
+from . import common
+from .common import active_alarm_codes, diagnosis_status
 from .laundry import (
     bool_option_exists,
     bool_option_switch,
@@ -41,15 +43,44 @@ def _setting_write(field):
 DISHWASHER_SETTINGS = Capability(
     href="/dishwasher/vs/0",
     entities=(
+        # DW8000F-class boards report the same panel option as
+        # sanitizingwash (supportedSanitizingWash: Off/On) instead of
+        # sanitize; read and write whichever field the board reports.
         SwitchDesc(
             key="sanitize",
             field="x.com.samsung.da.sanitize",
             icon="mdi:bacteria",
-            exists_fn=_has("x.com.samsung.da.sanitize"),
-            value_fn=lambda v: v == "On",
+            exists_fn=lambda rep, resources: (
+                is_stub_rep(rep)
+                or "x.com.samsung.da.sanitize" in rep
+                or "x.com.samsung.da.sanitizingwash" in rep
+            ),
+            rep_fn=lambda rep: (
+                rep.get("x.com.samsung.da.sanitizingwash", rep.get("x.com.samsung.da.sanitize"))
+                == "On"
+            ),
             write_fn=lambda p, rep, href=None: (
                 ["dishwasher", "vs", "0"],
-                {"x.com.samsung.da.sanitize": "On" if p == "On" else "Off"},
+                {
+                    (
+                        "x.com.samsung.da.sanitizingwash"
+                        if "x.com.samsung.da.sanitizingwash" in rep
+                        else "x.com.samsung.da.sanitize"
+                    ): "On" if p == "On" else "Off"
+                },
+            ),
+        ),
+        # Rinse Plus: supportedAddRinse is ["0", "1"] on the DW8000F.
+        SwitchDesc(
+            key="add_rinse",
+            field="x.com.samsung.da.addRinse",
+            translation_key="extra_rinse",
+            icon="mdi:water-plus",
+            exists_fn=_has("x.com.samsung.da.addRinse"),
+            value_fn=lambda v: v == "1",
+            write_fn=lambda p, rep, href=None: (
+                ["dishwasher", "vs", "0"],
+                {"x.com.samsung.da.addRinse": "1" if p == "On" else "0"},
             ),
         ),
         SwitchDesc(
@@ -234,6 +265,29 @@ OPERATION_ORIGIN = Capability(
     entities=(
         SensorDesc(
             key="operation_origin", field="origin", icon="mdi:remote", entity_category="diagnostic"
+        ),
+    ),
+)
+
+
+# /alarms/vs/0 -- the shared alarm_code sensor plus a rinse-aid-empty
+# problem sensor. A DW8000F reports RinseA_Empty there when the rinse aid
+# runs out (seen live alongside DoorA_Opened); the code is dishwasher-only,
+# so it rides a dishwasher copy of common.ALARMS rather than the shared
+# capability every family binds. No field gate, same reasoning as
+# alarm_code itself: the items array only lists firing alarms, so there is
+# no always-present marker to gate presence on.
+ALARMS = dataclasses.replace(
+    common.ALARMS,
+    entities=(
+        *common.ALARMS.entities,
+        BinarySensorDesc(
+            key="rinse_aid_empty",
+            device_class="problem",
+            icon="mdi:alert-circle-outline",
+            rep_fn=lambda rep: (
+                "RinseA_Empty" in active_alarm_codes(rep.get("x.com.samsung.da.items"))
+            ),
         ),
     ),
 )

@@ -1,14 +1,15 @@
 """Dishwasher device registry."""
 
 from ..capabilities import common, dishwasher, ignored, laundry, operational
-from ._base import DeviceRegistry, _build
+from ._base import DeviceRegistry, _build, replacing
 
 REGISTRY = DeviceRegistry(
     name="dishwasher",
     capabilities=_build(
         [
             *ignored.IGNORED,
-            *common.UNIVERSAL,
+            # Dishwasher ALARMS adds rinse_aid_empty to the shared alarm_code.
+            *replacing(common.UNIVERSAL, [dishwasher.ALARMS]),
             *common.POWER,
             common.WATER_METER,
             common.WATER_FILTER,

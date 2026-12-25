@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Softener low"
       },
+      "rinse_aid_empty": {
+        "name": "Rinse aid empty"
+      },
       "add_wash_available": {
         "name": "AddWash allowed"
       },

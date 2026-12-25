@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Мало кондиционера"
       },
+      "rinse_aid_empty": {
+        "name": "Нет ополаскивателя"
+      },
       "add_wash_available": {
         "name": "AddWash разрешён"
       },
