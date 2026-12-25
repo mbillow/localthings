@@ -10,7 +10,7 @@
     "select.picture_mode": {"href": "/sec/tv/mode/picture", "value": "modeGen_327705", "options": ["modeIntelligent"]},
     "sensor.channel": {"href": "/sec/tv/channel", "value": null},
     "sensor.illuminance": {"href": "/light/sensor/brightness/vs/0", "value": 481, "unit": "lx"},
-    "sensor.network_connection": {"href": "/WiFiConfResURI", "value": "wifi", "options": ["ethernet", "wifi"]},
+    "sensor.network_connection": {"href": "/sec/tv/networkinfo", "value": "ethernet", "options": ["ethernet", "wifi"]},
     "sensor.now_showing": {"href": "/sec/tv/contentinfo", "value": "**REDACTED**"},
     "sensor.sound_output": {"href": "/sec/tv/mediaOutput", "value": "Arc Ultra(HDMI-eARC)"}
   }

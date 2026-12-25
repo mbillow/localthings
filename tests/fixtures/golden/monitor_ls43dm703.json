@@ -9,7 +9,7 @@
     "select.picture_mode": {"href": "/sec/tv/mode/picture", "value": "modeEco", "options": ["modeDynamic", "modeEco", "modeMovie", "modeStandard"]},
     "sensor.channel": {"href": "/sec/tv/channel", "value": "MBC every1 어서와 한국은 처음이지?"},
     "sensor.illuminance": {"href": "/light/sensor/brightness/vs/0", "value": 118, "unit": "lx"},
-    "sensor.network_connection": {"href": "/WiFiConfResURI", "value": "wifi", "options": ["ethernet", "wifi"]},
+    "sensor.network_connection": {"href": "/sec/tv/networkinfo", "value": "wifi", "options": ["ethernet", "wifi"]},
     "sensor.now_showing": {"href": "/sec/tv/contentinfo", "value": "삼성 TV Plus"},
     "sensor.sound_output": {"href": "/sec/tv/mediaOutput", "value": "스마트 모니터 스피커"}
   }

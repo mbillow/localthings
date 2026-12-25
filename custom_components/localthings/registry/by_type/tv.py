@@ -7,11 +7,12 @@ same board without a tuner.
 
 from ..capabilities import av, common, tv
 from ..capability import Capability
-from ._base import DeviceRegistry, _build, replacing, unpolled
+from ._base import DeviceRegistry, _build, exclude_when, replacing, unpolled
 
 TIZEN_BASE: list[Capability] = [
     *unpolled(av.IGNORED, tv.COVERAGE),
-    av.NETWORK,
+    exclude_when(av.NETWORK, tv.names_uplink),
+    tv.NETWORK_INFO,
     tv.PICTURE_MODE,
     tv.AMBIENT_LIGHT,
     # PROBE_HREFS are read on every appliance (issue #301).
