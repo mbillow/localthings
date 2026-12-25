@@ -161,7 +161,11 @@ class LocalThingsRemote(LocalThingsEntity, RemoteEntity):
         hold_secs = float(kwargs.get("hold_secs", 0.0) or 0.0)
         keys = [self._resolve_key(c) for c in command]
         self.coordinator.note_key()
-        if keys[0] in _POWER_ON_KEYS and await self.coordinator.av.async_known_off():
+        known_off = keys[0] in _POWER_ON_KEYS and await self.coordinator.av.async_known_off()
+        # A TV turned off a moment ago shows off before two failed polls make
+        # it known off. A lone KEY_POWER, as a remote card's power button
+        # sends, then turns it on, as remote.toggle does.
+        if known_off or (keys == ["KEY_POWER"] and self.is_on is False):
             # A power key to a TV that is off turns it on, as remote.turn_on
             # does; KEY_POWER would only toggle it, and the TV takes no keys
             # while off. The keys after it wait for the turn-on.
