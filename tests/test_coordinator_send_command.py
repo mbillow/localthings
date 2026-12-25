@@ -14,6 +14,7 @@ only the minimal body over the wire.
 
 from __future__ import annotations
 
+import asyncio
 from typing import cast
 from unittest.mock import AsyncMock
 
@@ -301,3 +302,49 @@ async def test_refused_write_leaves_no_value_on_an_unread_href(
         )
 
     assert (href in coordinator.last_resources) is bool(answered)
+
+
+async def test_overlapping_writes_to_an_unread_href(coordinator, monkeypatch) -> None:
+    """The value goes once every write there has failed, not while a newer one
+    is still pending."""
+    href = "/temperature/desired/0"
+    bound = _climate_bound("/mode/vs/0", MAIN)
+    answers: list[asyncio.Future] = []
+
+    async def _put(*args, **kwargs):
+        answers.append(asyncio.get_running_loop().create_future())
+        return await answers[-1]
+
+    monkeypatch.setattr(coordinator, "_async_put", _put)
+    writes = []
+    for value in (24, 25):
+        writes.append(
+            asyncio.create_task(coordinator.async_send_command(bound, ("temperature_ocf", value)))
+        )
+        await asyncio.sleep(0)
+
+    for left, answer, write in zip(({"temperature": 25}, {}), answers, writes, strict=True):
+        answer.set_exception(HomeAssistantError("refused"))
+        with pytest.raises(HomeAssistantError):
+            await write
+        assert coordinator.resource(href) == left
+
+
+async def test_pending_write_is_not_banked_as_discovered(coordinator, monkeypatch) -> None:
+    """A poll that ends while the write waits must not take its value for a
+    resource the appliance answered."""
+    grow = AsyncMock(return_value=True)
+    monkeypatch.setattr(coordinator, "_grow", grow)
+
+    async def _put(*args, **kwargs):
+        await coordinator._regrow()
+        raise HomeAssistantError("refused")
+
+    monkeypatch.setattr(coordinator, "_async_put", _put)
+    with pytest.raises(HomeAssistantError):
+        await coordinator.async_send_command(
+            _climate_bound("/mode/vs/0", MAIN), ("temperature_ocf", 24)
+        )
+
+    grow.assert_not_awaited()
+    assert "/temperature/desired/0" not in coordinator._seen_fields

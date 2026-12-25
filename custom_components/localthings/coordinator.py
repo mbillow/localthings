@@ -668,6 +668,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._pruned: set[str] = set()
         # Per href, every field a partition has seen this run -- see _regrow.
         self._seen_fields: dict[str, frozenset[str]] = {}
+        # Hrefs only writes have put in the cache, with how many of those
+        # writes haven't failed -- see _write_value_only.
+        self._write_only_values: dict[str, int] = {}
         self._owner_cycles: dict[str, int] = {}
         self._known_subdevices: list[Subdevice] = []
         # Per owner, what it answered on the read discovery ran on -- see
@@ -1890,7 +1893,6 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         resources = from_json_safe(stored["resources"])
         if not _powered_off(resources):
             return False
-        discovered = self._rehydrate_resources or {}
         # Unhooked so seeding doesn't schedule a push before any entity exists.
         self._cache.set_on_change(lambda _changed, _source: None)
         try:
@@ -1898,11 +1900,6 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 # /oic/* is never in /device/0, so once saved nothing ever
                 # answers it and it was re-saved at every close (issue #1004).
                 if href.startswith("/oic/"):
-                    continue
-                # Nor does anything answer an href discovery never read: a
-                # refused write's optimistic value, saved by a release that
-                # kept it, still picked the AC's setpoint channel (#1268).
-                if href not in discovered:
                     continue
                 self._cache.apply_rep(href, rep, "restored")
         finally:
@@ -3308,7 +3305,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """Bind again over the state cache when it holds something no
         partition saw, and add what that brings (_grow). This is how a run
         that started on a short read catches up without a reload (#807)."""
-        resources = self.last_resources
+        resources = {
+            href: rep
+            for href, rep in self.last_resources.items()
+            if not self._write_value_only(href)
+        }
         grown = self._grown_hrefs(resources)
         if not grown:
             return
@@ -4409,6 +4410,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             sweep_mismatch = self._observe.log_sweep_discrepancies(resources, read_since)
         for href, rep in resources.items():
             self._observe.apply(href, rep, source=source, read_since=read_since)
+        if first_cycle:
+            # What was carried for an appliance that was off ends here. Older
+            # releases saved a refused write's value with it, on an href the
+            # appliance doesn't have, and no read would replace that (#1268).
+            self._drop_cached("restored")
 
         if not first_cycle:
             await self._recover_dormant()
@@ -4671,12 +4677,23 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     }
             return optimistic
 
-        known = self._cache.get(write_href) is not None
         prior = self._cache.get(write_href) or {}
 
         def _arm_settle() -> float:
             echoes = {"prior": prior, "written": body} if desc.settle_yields_to_change else {}
             return self._observe.mark_write_pending(write_href, settle_s=settle_s, **echoes)
+
+        counted = cache_before_send and (
+            self._cache.get(write_href) is None or self._write_value_only(write_href)
+        )
+        if counted:
+            pending = self._write_only_values.get(write_href, 0)
+            self._write_only_values[write_href] = pending + 1
+
+        def _write_failed() -> None:
+            self._observe.restore_write_pending(write_href, previous_settle, armed_settle)
+            if counted:
+                self._forget_failed_write(write_href)
 
         if cache_before_send:
             self._observe.apply(write_href, _optimistic(body), source="optimistic")
@@ -4751,7 +4768,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
             if not sent:
                 if cache_before_send:
-                    self._observe.restore_write_pending(write_href, previous_settle, armed_settle)
+                    _write_failed()
                 return False
             if (
                 remote_control_off
@@ -4773,9 +4790,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # Not known to have landed: let the next poll replace the
             # optimistic value instead of holding it for the settle window.
             if cache_before_send:
-                self._observe.restore_write_pending(write_href, previous_settle, armed_settle)
-                if not known:
-                    self._drop_optimistic(write_href)
+                _write_failed()
             if getattr(err, "translation_key", None) in _APPLIANCE_ANSWERED:
                 await self.async_request_refresh()
             raise
@@ -4794,15 +4809,32 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             await self.async_request_refresh()
         return True
 
-    def _drop_optimistic(self, href: str) -> None:
-        """Forget a failed write's value on an href no read has answered: no
-        poll would replace it, and it makes the href look real (#1268)."""
-        with self._cache._lock:
-            if self._cache.source.get(href) != "optimistic":
-                return
-            for held in (self._cache.links, self._cache.last_updated, self._cache.source):
-                held.pop(href, None)
-        self._schedule_push()
+    def _write_value_only(self, href: str) -> bool:
+        """Whether no read has answered `href` and the cache holds only what
+        a write put there. That makes the href look real (#1268)."""
+        return href in self._write_only_values and self._cache.source.get(href) == "optimistic"
+
+    def _forget_failed_write(self, href: str) -> None:
+        """Drop a failed write's value from an href no read has answered,
+        unless another write there is in flight or was accepted."""
+        pending = self._write_only_values.get(href, 0) - 1
+        if pending > 0:
+            self._write_only_values[href] = pending
+            return
+        if self._write_value_only(href):
+            self._drop_cached("optimistic", href)
+        self._write_only_values.pop(href, None)
+
+    def _drop_cached(self, source: str, href: str | None = None) -> None:
+        """Forget what `source` last wrote to the cache, on `href` or all."""
+        cache = self._cache
+        with cache._lock:
+            hrefs = [h for h, s in cache.source.items() if s == source and href in (None, h)]
+            for gone in hrefs:
+                for held in (cache.links, cache.last_updated, cache.source):
+                    held.pop(gone, None)
+        if hrefs:
+            self._schedule_push()
 
     def _is_legacy_http(self) -> bool:
         return self._entry.data.get(CONF_TRANSPORT) == TRANSPORT_LEGACY_HTTP

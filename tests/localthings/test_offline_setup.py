@@ -687,22 +687,28 @@ async def test_restored_off_state_drops_ocf_identity(
     assert "/oic/p" not in coordinator.last_resources
 
 
-async def test_href_discovery_never_read_is_not_restored(
+async def test_saved_refused_write_goes_once_the_appliance_answers(
     hass: HomeAssistant, mock_entry, hass_storage
 ) -> None:
-    """Issue #1268: a refused write's value saved on an href the appliance
-    doesn't have came back at every restart with it off."""
-    await _setup_online_then_unload(hass, mock_entry, _washer_powered("Off"))
-    key = f"{DOMAIN}.{mock_entry.entry_id}.last_state"
-    hass_storage[key]["data"]["resources"]["/temperature/desired/0"] = {"temperature": 24}
+    """Issue #1268: an older release saved a refused write's value in both
+    stores, on an href the appliance doesn't have. The first live read ends
+    it, and later polls don't bring it back."""
+    resources = _washer_powered("Off")
+    await _setup_online_then_unload(hass, mock_entry, resources)
+    href = "/temperature/desired/0"
+    for key in (f"{DOMAIN}.{mock_entry.entry_id}.last_state", _store_key(mock_entry)):
+        hass_storage[key]["data"]["resources"][href] = {"temperature": 24}
 
-    with _unreachable():
+    with _reachable(resources):
         await hass.config_entries.async_setup(mock_entry.entry_id)
         await hass.async_block_till_done(wait_background_tasks=True)
+        coordinator: LocalThingsCoordinator = hass.data[DOMAIN][mock_entry.entry_id]
+        assert href not in coordinator.last_resources
+        await _tick(hass)
 
-    coordinator: LocalThingsCoordinator = hass.data[DOMAIN][mock_entry.entry_id]
+    assert href not in coordinator.last_resources
+    assert href in coordinator._unconfirmed  # ages out of the snapshot
     assert _power_switch_state(hass, mock_entry) == "off"
-    assert "/temperature/desired/0" not in coordinator.last_resources
 
 
 async def test_powered_on_appliance_still_restarts_unavailable(
