@@ -7,7 +7,7 @@ import pytest
 
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import resolve
-from custom_components.localthings.registry.capabilities import laundry
+from custom_components.localthings.registry.capabilities import laundry, washer
 from custom_components.localthings.registry.discovery import discover
 from custom_components.localthings.registry.entities import NumberDesc, SelectDesc
 from tests.conftest import _load_device
@@ -170,3 +170,37 @@ def _state_plain(name):
     unbound: list[str] = []
     bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=unbound.append)
     return resources, bound, unbound, flatten(bound, resources)
+
+
+@pytest.mark.parametrize(
+    ("course", "level", "expected"),
+    [
+        ("A1", "Normal", ["None", "Damp", "Less", "Normal", "More"]),
+        ("53", "Normal", ["None", "Normal", "More"]),
+        ("58", "Damp", ["None", "Damp"]),
+        # Its mask allows no level at all: only None and the live value.
+        ("A8", "None", ["None"]),
+    ],
+)
+def test_the_dry_levels_follow_the_course(course, level, expected):
+    """No mask allows None on any course, so it is kept on all of them."""
+    resources = _load_device("washer_dryer_awm_m64")
+    resources["/course/vs/0"] = {
+        **resources["/course/vs/0"],
+        "x.com.samsung.da.options": [f"Course_{course}"],
+    }
+    resources["/washer/vs/0"] = {**resources["/washer/vs/0"], "x.com.samsung.da.dryLevel": level}
+    desc = next(e for e in washer.WASHER_SETTINGS.entities if e.key == "dry_level")
+    assert isinstance(desc, SelectDesc) and callable(desc.options)
+
+    assert desc.options(resources) == expected
+
+
+def test_a_combo_without_a_dry_group_keeps_every_dry_level():
+    """The WW6600R's dry dial is group 0xB, which nothing decodes."""
+    resources = _load_device("washer_dryer_combo")
+    desc = next(e for e in washer.WASHER_SETTINGS.entities if e.key == "dry_level")
+    assert isinstance(desc, SelectDesc) and callable(desc.options)
+
+    levels = resources["/washer/vs/0"]["x.com.samsung.da.supportedDryLevel"]
+    assert desc.options(resources) == levels
