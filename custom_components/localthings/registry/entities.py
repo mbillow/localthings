@@ -63,6 +63,9 @@ class SamsungEntityDescription:
     # resources is the coordinator's full href->rep snapshot, for gating
     # presence on a sibling resource (e.g. laundry.cycle_options's source).
     exists_fn: Callable[[dict, dict], bool] | None = None
+    # (rep, resources), as exists_fn: True while the device still serves a
+    # reading that no longer holds. The entity stays and reads unknown.
+    stale_fn: Callable[[dict, dict], bool] | None = None
     # Recheck exists_fn after setup: add when present, unavailable when
     # absent. For presence that follows live state, not the model. Its
     # resource's absence never prunes it from the snapshot.

@@ -19,7 +19,7 @@ def _key(b: BoundEntity) -> str:
 def flatten(bound: list[BoundEntity], resources: dict) -> dict[str, Any]:
     """Map bound entities to their current scalar values.
 
-    `exists_fn(rep, resources)` receives that entity's own subdevice's
+    `exists_fn(rep, resources)` and `stale_fn` receive that entity's own subdevice's
     *canonical* resources view (see subdevices.canonical_view), not the raw
     actual-href snapshot -- an exists_fn that scans the whole resources dict
     for a sibling href (e.g. is_legacy_board) must judge each subdevice on its
@@ -36,12 +36,15 @@ def flatten(bound: list[BoundEntity], resources: dict) -> dict[str, Any]:
 
     for b in bound:
         rep = resources.get(b.href) or {}
-        if b.desc.exists_fn is not None:
+        if b.desc.exists_fn is not None or b.desc.stale_fn is not None:
             view = views.get(b.subdevice)
             if view is None:
                 view = canonical_view(b.subdevice, resources, all_subdevices)
                 views[b.subdevice] = view
-            if not b.desc.exists_fn(rep, view):
+            if b.desc.exists_fn is not None and not b.desc.exists_fn(rep, view):
+                continue
+            if b.desc.stale_fn is not None and b.desc.stale_fn(rep, view):
+                out[_key(b)] = None
                 continue
         if b.desc.rep_fn is not None:
             out[_key(b)] = b.desc.rep_fn(rep)

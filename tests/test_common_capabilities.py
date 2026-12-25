@@ -557,6 +557,46 @@ class TestEnergyMeter:
         assert pw.exists_fn is not None
         assert pw.exists_fn({"x.com.samsung.da.instantaneousPower": "150"}, {}) is True
 
+    @pytest.mark.parametrize(
+        ("reading", "power", "stale"),
+        [
+            ("949", {"/power/vs/0": {"x.com.samsung.da.power": "Off"}}, True),
+            ("949", {"/power/0": {"value": False}}, True),
+            ("949", {"/power/vs/0": {"x.com.samsung.da.power": "On"}}, False),
+            ("949", {"/power/0": {"value": True}}, False),
+            # A true 0 keeps reading 0.
+            ("0", {"/power/vs/0": {"x.com.samsung.da.power": "Off"}}, False),
+            # No power state to go by.
+            ("949", {}, False),
+            ("949", {"/power/vs/0": {}}, False),
+            # A heat pump heating water with its heating zone off.
+            (
+                "1234",
+                {
+                    "/power/vs/0": {"x.com.samsung.da.power": "Off"},
+                    "/power/dhw/vs/0": {"x.com.samsung.da.power": "On"},
+                },
+                False,
+            ),
+        ],
+    )
+    def test_power_kept_while_off_is_stale(self, reading, power, stale):
+        """#1276: some boards keep serving the last wattage after power-off."""
+        pw = next(e for e in common.ENERGY_METER.entities if e.key == "power_watts")
+        assert pw.stale_fn is not None
+        rep = {
+            "x.com.samsung.da.instantaneousPower": reading,
+            "x.com.samsung.da.capacity": "9_3000",
+        }
+        assert pw.stale_fn(rep, power) is stale
+
+    def test_a_standby_reading_while_off_stands(self):
+        """A CAC board, which reports no `capacity`, reads 15 W while off."""
+        pw = next(e for e in common.ENERGY_METER.entities if e.key == "power_watts")
+        assert pw.stale_fn is not None
+        off = {"/power/vs/0": {"x.com.samsung.da.power": "Off"}}
+        assert pw.stale_fn({"x.com.samsung.da.instantaneousPower": "15"}, off) is False
+
     def test_energy_kwh_hidden_when_cumulative_power_absent(self):
         kwh = next(e for e in common.ENERGY_METER.entities if e.key == "energy_kwh")
         assert kwh.exists_fn is not None
