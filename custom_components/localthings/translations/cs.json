@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Málo aviváže"
       },
+      "rinse_aid_empty": {
+        "name": "Chybí leštidlo"
+      },
       "add_wash_available": {
         "name": "AddWash povoleno"
       },
@@ -747,7 +750,15 @@
           "0b": "Osvěžení vzduchem",
           "0d": "Péče o lůžkoviny vzduchem",
           "0c": "Hygiena vzduchem",
-          "87": "Sušení na roštu"
+          "87": "Sušení na roštu",
+          "0e": "Intenzivní",
+          "15": "Nežehlivé prádlo",
+          "65": "Vlna",
+          "74": "Sportovní oblečení",
+          "7d": "Osvěžení",
+          "7e": "Provětrání",
+          "82": "Malá náplň",
+          "83": "Expresní 40'"
         }
       },
       "dryer_cycle_table_03": {
@@ -1279,7 +1290,15 @@
           "e5": "Ručníky",
           "c3": "Outdoor",
           "c1": "Power Bubble",
-          "3c": "Úspora energie"
+          "3c": "Úspora energie",
+          "0e": "Intenzivní",
+          "15": "Nežehlivé prádlo",
+          "16": "Sportovní oblečení",
+          "21": "Ručníky",
+          "f2": "Hloubková pára",
+          "f3": "Antialergenní",
+          "f4": "Expresní 15'",
+          "f5": "Samočištění+"
         }
       },
       "washer_cycle_table_02": {
@@ -2051,6 +2070,12 @@
       "fridge_temperature": {
         "name": "Teplota chladničky"
       },
+      "freezer_target_temperature": {
+        "name": "Cílová teplota mrazáku"
+      },
+      "fridge_target_temperature": {
+        "name": "Cílová teplota chladničky"
+      },
       "kimchi_ripening_status": {
         "name": "{instance_name} – stav zrání"
       },
@@ -2254,6 +2279,9 @@
           "wash": "Umýt",
           "replace": "Vyměnit"
         }
+      },
+      "water_filter_state": {
+        "name": "Stav vodního filtru"
       },
       "ice_making_status": {
         "name": "{instance_name} – stav výroby",
@@ -3614,6 +3642,7 @@
         "door_cooler": "Dvířka chladničky",
         "door_fridge": "Dvířka chladničky",
         "door_cvroom": "Dvířka flexibilní zóny",
+        "door_midroom": "Dvířka středního oddílu",
         "door_winecellar": "Dvířka vinotéky",
         "door_onedoorfreezer": "Hlavní dvířka",
         "door_onedoorkimchi": "Hlavní dvířka",

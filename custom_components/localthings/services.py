@@ -23,6 +23,7 @@ from collections.abc import Callable, Coroutine
 from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING, Any, cast
 
+from homeassistant.auth.models import User
 from homeassistant.auth.permissions.const import POLICY_CONTROL
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
@@ -420,6 +421,38 @@ async def _async_observe_resource(hass: HomeAssistant, call: ServiceCall) -> Ser
     return cast(ServiceResponse, json_safe(result))
 
 
+async def _async_restricted_user(hass: HomeAssistant, call: ServiceCall) -> User | None:
+    """The user whose entity permissions apply to this call, or None for an
+    admin and for a call with no user, such as an automation's."""
+    if not call.context.user_id:
+        return None
+    user = await hass.auth.async_get_user(call.context.user_id)
+    if user is None:
+        raise UnknownUser(context=call.context)
+    if not user.is_active:
+        raise Unauthorized(context=call.context)
+    return None if user.is_admin else user
+
+
+async def _async_resolve_tv(hass: HomeAssistant, call: ServiceCall) -> LocalThingsCoordinator:
+    """The target TV, under the same permission as sending it a remote key."""
+    coordinator, _subdevice, device_id = _resolve_target(hass, call)
+    user = await _async_restricted_user(hass, call)
+    if user is None:
+        return coordinator
+    # From the registry: a TV that is off may have nothing bound yet.
+    for entity in er.async_entries_for_device(
+        er.async_get(hass), device_id, include_disabled_entities=True
+    ):
+        if (
+            entity.domain == "remote"
+            and entity.platform == DOMAIN
+            and user.permissions.check_entity(entity.entity_id, POLICY_CONTROL)
+        ):
+            return coordinator
+    raise Unauthorized(context=call.context, permission=POLICY_CONTROL)
+
+
 async def _async_check_cooking_permission(
     hass: HomeAssistant,
     call: ServiceCall,
@@ -427,14 +460,8 @@ async def _async_check_cooking_permission(
     subdevice: Subdevice,
 ) -> None:
     """Apply the same target permission as pressing this cavity's start button."""
-    if not call.context.user_id:
-        return
-    user = await hass.auth.async_get_user(call.context.user_id)
+    user = await _async_restricted_user(hass, call)
     if user is None:
-        raise UnknownUser(context=call.context)
-    if not user.is_active:
-        raise Unauthorized(context=call.context)
-    if user.is_admin:
         return
     registry = er.async_get(hass)
     for bound in coordinator.bound:
@@ -520,19 +547,19 @@ def async_setup_services(hass: HomeAssistant) -> None:
         await _async_start_cooking(hass, call)
 
     async def _handle_search(call: ServiceCall) -> None:
-        coordinator, _subdevice, _device_id = _resolve_target(hass, call)
+        coordinator = await _async_resolve_tv(hass, call)
         await coordinator.av.async_search(call.data[ATTR_SITE], call.data[ATTR_QUERY])
 
     async def _handle_open_settings(call: ServiceCall) -> None:
-        coordinator, _subdevice, _device_id = _resolve_target(hass, call)
+        coordinator = await _async_resolve_tv(hass, call)
         await coordinator.av.async_show_menu(tv_caps.show_menu_body(call.data[ATTR_PAGE]))
 
     async def _handle_set_sleep_timer(call: ServiceCall) -> None:
-        coordinator, _subdevice, _device_id = _resolve_target(hass, call)
+        coordinator = await _async_resolve_tv(hass, call)
         await coordinator.av.async_show_menu(tv_caps.sleep_timer_body(call.data[ATTR_MINUTES]))
 
     async def _handle_forget_known_apps(call: ServiceCall) -> None:
-        coordinator, _subdevice, _device_id = _resolve_target(hass, call)
+        coordinator = await _async_resolve_tv(hass, call)
         coordinator.forget_known_apps()
 
     # The raw actions are admin-only: a write skips the Remote Control

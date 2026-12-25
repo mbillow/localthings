@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Kevés az öblítő"
       },
+      "rinse_aid_empty": {
+        "name": "Öblítőszer kifogyott"
+      },
       "add_wash_available": {
         "name": "AddWash engedélyezett"
       },
@@ -747,7 +750,15 @@
           "0b": "Levegős felfrissítés",
           "0d": "Levegős ágyneműápolás",
           "0c": "Levegős fertőtlenítés",
-          "87": "Állványos szárítás"
+          "87": "Állványos szárítás",
+          "0e": "Vastag anyagok",
+          "15": "Könnyen kezelhető",
+          "65": "Gyapjú",
+          "74": "Technikai ruházat",
+          "7d": "Felfrissítés",
+          "7e": "Levegős bolyhosítás",
+          "82": "Kis töltet",
+          "83": "40 perces expressz"
         }
       },
       "dryer_cycle_table_03": {
@@ -1290,7 +1301,15 @@
           "e5": "Törölközők",
           "c3": "Kültéri",
           "c1": "Power Bubble",
-          "3c": "Energiatakarékos"
+          "3c": "Energiatakarékos",
+          "0e": "Erősen szennyezett",
+          "15": "Könnyen kezelhető",
+          "16": "Technikai ruházat",
+          "21": "Törölközők",
+          "f2": "Mélytisztító gőz",
+          "f3": "Allergénmentesítés",
+          "f4": "15 perces expressz",
+          "f5": "Öntisztítás+"
         }
       },
       "washer_cycle_table_02": {
@@ -2051,6 +2070,12 @@
       "fridge_temperature": {
         "name": "Hűtőtér hőmérséklete"
       },
+      "freezer_target_temperature": {
+        "name": "Fagyasztó célhőmérséklete"
+      },
+      "fridge_target_temperature": {
+        "name": "Hűtőtér célhőmérséklete"
+      },
       "kimchi_ripening_status": {
         "name": "{instance_name} érlelési állapota"
       },
@@ -2254,6 +2279,9 @@
           "wash": "Mosás szükséges",
           "replace": "Csere szükséges"
         }
+      },
+      "water_filter_state": {
+        "name": "Vízszűrő állapota"
       },
       "ice_making_status": {
         "name": "{instance_name} készítésének állapota",
@@ -3614,6 +3642,7 @@
         "door_cooler": "Hűtőajtó",
         "door_fridge": "Hűtőajtó",
         "door_cvroom": "Flex zóna ajtaja",
+        "door_midroom": "Középső rekesz ajtaja",
         "door_winecellar": "Borhűtő ajtaja",
         "door_onedoorfreezer": "Fő ajtó",
         "door_onedoorkimchi": "Fő ajtó",

@@ -95,6 +95,7 @@ appliance from SmartThings and adding it again.
 | Route | Phone | Root | Re-registration | Reported on | Tooling |
 | --- | --- | --- | --- | --- | --- |
 | [Local iPhone backup](#local-iphone-backup) | iPhone | No | No | `WD11BB944DGBGU` washer, ViewFinity S9 monitor, The Frame 2021 TV, `RS80F64KEFEO` refrigerator | Steps on this page |
+| [Local iPhone backup, re-onboarded](#local-iphone-backup-re-onboarded) | iPhone | No | Yes | `GQ65Q7F2AUXZG` TV | Steps on this page |
 | [Patched Android app (Morphe)](#patched-android-app-morphe) | Android | No | Sometimes | `HW-Q950A`, `HW-Q990C`, `HW-Q850A` soundbars, `S95B` TV, Family Hubs, an EU LCD oven | [smortthings](https://github.com/neoKushan/smortthings), external |
 | [Rooted Android: native credential list](#rooted-android-native-credential-list) | Android | Yes | Not reported | `AF18DX936WFN` air conditioner | Described in [#435](https://github.com/mbillow/localthings/issues/435#issuecomment-6159673363) |
 | [Rooted Android: oven scripts](#rooted-android-oven-scripts) | Android 17 | Yes | See its procedure | A Samsung LCD oven | [Owner's scripts](https://github.com/KRZ303/locathings-oven-psk-retrieval), external |
@@ -138,6 +139,27 @@ On the washer the key completed a handshake and an authenticated
 `GET /oic/sec/acl` returned `2.05 Content`, with no security write. That shows
 local access for one appliance, not that every control works or that every
 SmartThings version stores credentials this way.
+
+### Local iPhone backup, re-onboarded
+
+A device can show up as owned but still have no key to recover. The
+backup holds a second SmartThings file next to the one above,
+`Library/Security/PDM.db`. Its `T_DEVICE_LIST` and `otm` tables list
+every device the phone owns locally, each by its OCF `di`. One
+`GQ65Q7F2AUXZG` TV was in both, marked owned and dated to when it was
+first paired, yet `oic_svr_db_client.dat` held no `cred` for it at all;
+the only pre-shared key in the store belonged to a washer paired later.
+So it is worth checking `PDM.db` against the `cred` entries before
+hunting for a key: a device that is owned there but absent from the
+creds has no key to extract, unlike one that was simply never paired
+locally. Why this TV's key was gone, we could not tell.
+
+Re-pairing brought this TV's key back. Removing it in SmartThings and
+adding it again from the same iPhone wrote a new key under the same `di`
+as before. A fresh encrypted backup then carried that key, and it imported
+as **Owner** on the first try. It doesn't always work: one `WD90F53AVSUS`
+washer still had no key after being re-added (#1223). This is
+re-registration, so the risks above apply.
 
 ### Patched Android app (Morphe)
 

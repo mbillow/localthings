@@ -202,6 +202,30 @@ class TestWasherCourse:
         confirmed = {"01", "70", "55", "71", "72", "77", "57", "73", "74", "75", "78"}
         assert confirmed <= translated_states("select", "washer_cycle_table_00")
 
+    def test_ww22n6850qx_table_00_course_codes_are_translated(self):
+        """All 14 Table_00 courses advertised by WW22N6850QX
+        (DA_WM_A51_20_COMMON) have labels matching documented panel labels and
+        per-course masks (#464)."""
+        from custom_components.localthings.catalog import translated_states
+
+        confirmed = {
+            "01",
+            "0e",
+            "11",
+            "15",
+            "16",
+            "19",
+            "21",
+            "48",
+            "55",
+            "72",
+            "f2",
+            "f3",
+            "f4",
+            "f5",
+        }
+        assert confirmed <= translated_states("select", "washer_cycle_table_00")
+
     def test_ww6500_table_00_course_codes_are_translated(self):
         """A disjoint 5B-6B slice of the same table as the WF45R6300AW
         above, derived from the shipped dump rather than retyped here: a

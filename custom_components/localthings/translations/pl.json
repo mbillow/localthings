@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Niski poziom środka zmiękczającego"
       },
+      "rinse_aid_empty": {
+        "name": "Brak nabłyszczacza"
+      },
       "add_wash_available": {
         "name": "AddWash dozwolone"
       },
@@ -747,7 +750,15 @@
           "0b": "Odświeżanie powietrzem",
           "0d": "Pielęgnacja pościeli powietrzem",
           "0c": "Higiena powietrzem",
-          "87": "Suszenie na półce"
+          "87": "Suszenie na półce",
+          "0e": "Intensywne",
+          "15": "Tkaniny niemnące",
+          "65": "Wełna",
+          "74": "Odzież sportowa",
+          "7d": "Odświeżanie",
+          "7e": "Napowietrzanie",
+          "82": "Mały wsad",
+          "83": "Ekspresowy 40'"
         }
       },
       "dryer_cycle_table_03": {
@@ -1279,7 +1290,15 @@
           "e5": "Ręczniki",
           "c3": "Odzież wierzchnia",
           "c1": "Power Bubble",
-          "3c": "Oszczędzanie energii"
+          "3c": "Oszczędzanie energii",
+          "0e": "Intensywne",
+          "15": "Tkaniny niemnące",
+          "16": "Odzież sportowa",
+          "21": "Ręczniki",
+          "f2": "Głęboka para",
+          "f3": "Antyalergiczny",
+          "f4": "Ekspresowy 15'",
+          "f5": "Samoczyszczenie+"
         }
       },
       "washer_cycle_table_02": {
@@ -2051,6 +2070,12 @@
       "fridge_temperature": {
         "name": "Temperatura chłodziarki"
       },
+      "freezer_target_temperature": {
+        "name": "Docelowa temperatura zamrażarki"
+      },
+      "fridge_target_temperature": {
+        "name": "Docelowa temperatura chłodziarki"
+      },
       "kimchi_ripening_status": {
         "name": "{instance_name} — stan dojrzewania"
       },
@@ -2254,6 +2279,9 @@
           "wash": "Umyj",
           "replace": "Wymień"
         }
+      },
+      "water_filter_state": {
+        "name": "Stan filtra wody"
       },
       "ice_making_status": {
         "name": "{instance_name} — stan produkcji",
@@ -3614,6 +3642,7 @@
         "door_cooler": "Drzwi chłodziarki",
         "door_fridge": "Drzwi chłodziarki",
         "door_cvroom": "Drzwi strefy Flex",
+        "door_midroom": "Drzwi środkowej komory",
         "door_winecellar": "Drzwi winiarki",
         "door_onedoorfreezer": "Drzwi główne",
         "door_onedoorkimchi": "Drzwi główne",

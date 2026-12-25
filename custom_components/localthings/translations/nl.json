@@ -136,6 +136,9 @@
       "softener_low": {
         "name": "Wasverzachter bijna op"
       },
+      "rinse_aid_empty": {
+        "name": "Glansspoelmiddel leeg"
+      },
       "add_wash_available": {
         "name": "AddWash toegestaan"
       },
@@ -747,7 +750,15 @@
           "0b": "Opfrissen met lucht",
           "0d": "Beddengoedverzorging met lucht",
           "0c": "Hygiëne met lucht",
-          "87": "Drogen op rek"
+          "87": "Drogen op rek",
+          "0e": "Intensief",
+          "15": "Strijkvrij",
+          "65": "Wol",
+          "74": "Sportkleding",
+          "7d": "Opfrissen",
+          "7e": "Luchtdrogen",
+          "82": "Kleine lading",
+          "83": "40' Express"
         }
       },
       "dryer_cycle_table_03": {
@@ -1279,7 +1290,15 @@
           "e5": "Handdoeken",
           "c3": "Outdoor",
           "c1": "Power Bubble",
-          "3c": "Energiebesparing"
+          "3c": "Energiebesparing",
+          "0e": "Intensief",
+          "15": "Strijkvrij",
+          "16": "Sport",
+          "21": "Handdoeken",
+          "f2": "Diepe stoom",
+          "f3": "Anti-allergie",
+          "f4": "15' Express",
+          "f5": "Self Clean+"
         }
       },
       "washer_cycle_table_02": {
@@ -2051,6 +2070,12 @@
       "fridge_temperature": {
         "name": "Koelkasttemperatuur"
       },
+      "freezer_target_temperature": {
+        "name": "Doeltemperatuur vriezer"
+      },
+      "fridge_target_temperature": {
+        "name": "Doeltemperatuur koelkast"
+      },
       "kimchi_ripening_status": {
         "name": "{instance_name} rijpingsstatus"
       },
@@ -2254,6 +2279,9 @@
           "wash": "Reinigen",
           "replace": "Vervangen"
         }
+      },
+      "water_filter_state": {
+        "name": "Status waterfilter"
       },
       "ice_making_status": {
         "name": "{instance_name} ijsmaakstatus",
@@ -3614,6 +3642,7 @@
         "door_cooler": "Koelkastdeur",
         "door_fridge": "Koelkastdeur",
         "door_cvroom": "Flexzonedeur",
+        "door_midroom": "Deur middelste vak",
         "door_winecellar": "Wijnkoelerdeur",
         "door_onedoorfreezer": "Hoofddeur",
         "door_onedoorkimchi": "Hoofddeur",
