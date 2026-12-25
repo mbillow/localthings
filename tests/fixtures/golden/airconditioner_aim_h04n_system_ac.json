@@ -8,7 +8,7 @@
     "sensor.air_filter_status": {"href": "/filter/airdustfilter/vs/0", "value": "normal", "options": ["normal", "wash", "replace"]},
     "sensor.air_filter_usage": {"href": "/filter/airdustfilter/vs/0", "value": 0, "unit": "%"},
     "sensor.air_filter_usage_hours": {"href": "/filter/airdustfilter/vs/0", "value": 0.0, "unit": "h"},
-    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "DA_SAC_E_E000", "options": ["none"]},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.current_temperature_c": {"href": "/temperatures/indoor/vs/0", "value": 20.7, "unit": "°C"},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": null, "unit": "kWh"},
     "sensor.outdoor_temperature": {"href": "/temperatures/outside/vs/0", "value": 10.4, "unit": "°C"},
