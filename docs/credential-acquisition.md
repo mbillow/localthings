@@ -154,10 +154,11 @@ hunting for a key: a device that is owned there but absent from the
 creds has no key to extract, unlike one that was simply never paired
 locally. Why this TV's key was gone, we could not tell.
 
-When the key is missing like this, re-pairing brings it back. Removing
-the TV in SmartThings and adding it again from the same iPhone wrote a
-new key under the same `di` as before. A fresh encrypted backup then
-carried that key, and it imported as **Owner** on the first try. This is
+Re-pairing brought this TV's key back. Removing it in SmartThings and
+adding it again from the same iPhone wrote a new key under the same `di`
+as before. A fresh encrypted backup then carried that key, and it imported
+as **Owner** on the first try. It doesn't always work: one `WD90F53AVSUS`
+washer still had no key after being re-added (#1223). This is
 re-registration, so the risks above apply.
 
 ### Patched Android app (Morphe)
