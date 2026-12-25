@@ -2948,6 +2948,9 @@
       "sound_grouping": {
         "name": "Груписање звука"
       },
+      "private_rear_sound": {
+        "name": "Приватни задњи звук"
+      },
       "auto_update": {
         "name": "Аутоматско ажурирање"
       },

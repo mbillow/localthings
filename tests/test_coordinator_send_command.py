@@ -14,11 +14,13 @@ only the minimal body over the wire.
 
 from __future__ import annotations
 
+import asyncio
 from typing import cast
 from unittest.mock import AsyncMock
 
 import pytest
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings.const import (
@@ -34,7 +36,7 @@ from custom_components.localthings.registry.capabilities.airconditioner import _
 from custom_components.localthings.registry.capability import Capability
 from custom_components.localthings.registry.discovery import BoundEntity
 from custom_components.localthings.registry.entities import ClimateDesc
-from custom_components.localthings.registry.subdevices import Subdevice
+from custom_components.localthings.registry.subdevices import MAIN, Subdevice
 from custom_components.localthings.transport import Transport
 
 ENTRY_DATA = {
@@ -280,3 +282,69 @@ async def test_indexed_subdevice_climate_write_quantizes_with_its_own_temperatur
     posted_path, posted_body = coordinator._session.post_calls[0]
     assert posted_path == ["temperature", "desired", "1"]
     assert posted_body == {"temperature": 24.5}
+
+
+@pytest.mark.parametrize("answered", [None, {"temperature": 23.0}])
+async def test_refused_write_leaves_no_value_on_an_unread_href(
+    coordinator, monkeypatch, answered
+) -> None:
+    """Issue #1268: the refused setpoint stayed cached on an href the board
+    doesn't have, which made the board look like it had it. An href that has
+    answered a read is kept for the next poll to correct."""
+    href = "/temperature/desired/0"
+    if answered:
+        coordinator._observe.apply(href, answered, source="poll")
+    monkeypatch.setattr(coordinator._session, "write", lambda *a, **kw: (0x84, None))
+
+    with pytest.raises(HomeAssistantError):
+        await coordinator.async_send_command(
+            _climate_bound("/mode/vs/0", MAIN), ("temperature_ocf", 24)
+        )
+
+    assert (href in coordinator.last_resources) is bool(answered)
+
+
+async def test_overlapping_writes_to_an_unread_href(coordinator, monkeypatch) -> None:
+    """The value goes once every write there has failed, not while a newer one
+    is still pending."""
+    href = "/temperature/desired/0"
+    bound = _climate_bound("/mode/vs/0", MAIN)
+    answers: list[asyncio.Future] = []
+
+    async def _put(*args, **kwargs):
+        answers.append(asyncio.get_running_loop().create_future())
+        return await answers[-1]
+
+    monkeypatch.setattr(coordinator, "_async_put", _put)
+    writes = []
+    for value in (24, 25):
+        writes.append(
+            asyncio.create_task(coordinator.async_send_command(bound, ("temperature_ocf", value)))
+        )
+        await asyncio.sleep(0)
+
+    for left, answer, write in zip(({"temperature": 25}, {}), answers, writes, strict=True):
+        answer.set_exception(HomeAssistantError("refused"))
+        with pytest.raises(HomeAssistantError):
+            await write
+        assert coordinator.resource(href) == left
+
+
+async def test_pending_write_is_not_banked_as_discovered(coordinator, monkeypatch) -> None:
+    """A poll that ends while the write waits must not take its value for a
+    resource the appliance answered."""
+    grow = AsyncMock(return_value=True)
+    monkeypatch.setattr(coordinator, "_grow", grow)
+
+    async def _put(*args, **kwargs):
+        await coordinator._regrow()
+        raise HomeAssistantError("refused")
+
+    monkeypatch.setattr(coordinator, "_async_put", _put)
+    with pytest.raises(HomeAssistantError):
+        await coordinator.async_send_command(
+            _climate_bound("/mode/vs/0", MAIN), ("temperature_ocf", 24)
+        )
+
+    grow.assert_not_awaited()
+    assert "/temperature/desired/0" not in coordinator._seen_fields

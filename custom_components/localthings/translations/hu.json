@@ -2948,6 +2948,9 @@
       "sound_grouping": {
         "name": "Hangcsoportosítás"
       },
+      "private_rear_sound": {
+        "name": "Privát hátsó hang"
+      },
       "auto_update": {
         "name": "Automatikus frissítés"
       },

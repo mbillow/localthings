@@ -44,6 +44,7 @@
     "switch.bass_boost": {"href": "/sec/networkaudio/advancedaudio", "value": false},
     "switch.night_mode": {"href": "/sec/networkaudio/advancedaudio", "value": false},
     "switch.pass_through": {"href": "/sec/networkaudio/passThrough", "value": false},
+    "switch.private_rear_sound": {"href": "/sec/networkaudio/surroundspeaker", "value": false},
     "switch.q_symphony": {"href": "/sec/networkaudio/symphony", "value": false},
     "switch.sound_grouping": {"href": "/sec/networkaudio/surroundspeaker", "value": false},
     "switch.spacefit_sound": {"href": "/sec/networkaudio/spacefitSound", "value": true},

@@ -2948,6 +2948,9 @@
       "sound_grouping": {
         "name": "Geluidsgroepering"
       },
+      "private_rear_sound": {
+        "name": "Privégeluid achter"
+      },
       "auto_update": {
         "name": "Automatisch updaten"
       },

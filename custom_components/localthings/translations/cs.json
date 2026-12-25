@@ -2948,6 +2948,9 @@
       "sound_grouping": {
         "name": "Seskupení zvuku"
       },
+      "private_rear_sound": {
+        "name": "Soukromý zadní zvuk"
+      },
       "auto_update": {
         "name": "Automatická aktualizace"
       },
