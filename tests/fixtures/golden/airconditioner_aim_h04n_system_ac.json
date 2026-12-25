@@ -3,7 +3,6 @@
   "unbound_hrefs": [],
   "entities": {
     "binary_sensor.remote_control": {"href": "/remotectrl/vs/0", "value": true},
-    "button.air_filter_reset": {"href": "/filter/airdustfilter/vs/0"},
     "climate.climate": {"href": "/mode/vs/0", "value": "Cool"},
     "sensor.air_filter_status": {"href": "/filter/airdustfilter/vs/0", "value": "normal", "options": ["normal", "wash", "replace"]},
     "sensor.air_filter_usage": {"href": "/filter/airdustfilter/vs/0", "value": 0, "unit": "%"},

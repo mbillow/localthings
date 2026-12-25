@@ -734,16 +734,20 @@ _RESETTABLE = {"replaceable", "washable"}
 
 
 def _filter_reset_supported(rep, _resources):
-    """Whether this filter resource claims a reset that exists.
+    """Whether this filter resource claims a reset it takes now.
 
     filterResetType names the reset kinds the device supports, and the corpus
     also carries ['notresetable'] -- a bare presence check reads that as a
-    yes. is_stub_rep keeps the stub carve-out an explicit exists_fn would
-    otherwise bypass (same reasoning as ENERGY_METER above).
+    yes. A MIM-H04 kit's heads name one and still answer filterResetable
+    "false" while their usage reads 0. is_stub_rep keeps the stub carve-out
+    an explicit exists_fn would otherwise bypass (same reasoning as
+    ENERGY_METER above).
     """
-    return is_stub_rep(rep) or bool(
-        _RESETTABLE & set(rep.get("x.com.samsung.da.filterResetType") or ())
-    )
+    if is_stub_rep(rep):
+        return True
+    if str(rep.get("x.com.samsung.da.filterResetable")).lower() == "false":
+        return False
+    return bool(_RESETTABLE & set(rep.get("x.com.samsung.da.filterResetType") or ()))
 
 
 def filter_reset_button(key: str, href: str) -> ButtonDesc:
@@ -775,6 +779,7 @@ def filter_reset_button(key: str, href: str) -> ButtonDesc:
         icon="mdi:restart",
         entity_category="config",
         exists_fn=_filter_reset_supported,
+        late_evidence=True,
         write_fn=write,
     )
 
