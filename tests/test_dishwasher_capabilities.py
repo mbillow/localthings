@@ -43,6 +43,15 @@ class TestCycleOptions:
 
         assert key == "dishwasher_cycle_dw8000f"
 
+    def test_the_dw80b7070ap_takes_its_own_labels(self):
+        """Its 90 is a 10-minute, unheated Pre blast by its own time and
+        temperature lists, where the shared labels read Self clean."""
+        desc = self._cycle()
+
+        key = desc.translation_key(self._described("DA_DW_TP1_21_COMMON_DW80B7070AP/DD92-00079A_1"))
+
+        assert key == "dishwasher_cycle_dw80b7070ap"
+
     def test_a_model_without_its_own_labels_keeps_the_shared_ones(self):
         desc = self._cycle()
 

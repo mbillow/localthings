@@ -691,6 +691,21 @@
           "0f": "Notte"
         }
       },
+      "dishwasher_cycle_dw80b7070ap": {
+        "name": "Ciclo",
+        "state": {
+          "82": "Automatico",
+          "83": "Normale",
+          "84": "Intenso",
+          "85": "Delicato",
+          "86": "Express 60",
+          "90": "Prelavaggio intenso",
+          "88": "Autopulizia",
+          "8e": "Plastica",
+          "8d": "Pentole e padelle",
+          "8f": "Bambini"
+        }
+      },
       "dispense_type": {
         "name": "Tipo erogazione"
       },

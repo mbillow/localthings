@@ -691,6 +691,21 @@
           "0f": "Night"
         }
       },
+      "dishwasher_cycle_dw80b7070ap": {
+        "name": "Cycle",
+        "state": {
+          "82": "Auto",
+          "83": "Normal",
+          "84": "Heavy",
+          "85": "Delicate",
+          "86": "Express 60",
+          "90": "Pre blast",
+          "88": "Self Clean",
+          "8e": "Plastic",
+          "8d": "Pots and pans",
+          "8f": "Baby Care"
+        }
+      },
       "dispense_type": {
         "name": "Dispense type"
       },

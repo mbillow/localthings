@@ -691,6 +691,21 @@
           "0f": "Noční"
         }
       },
+      "dishwasher_cycle_dw80b7070ap": {
+        "name": "Cyklus",
+        "state": {
+          "82": "Automatický",
+          "83": "Normální",
+          "84": "Intenzivní",
+          "85": "Jemné",
+          "86": "Express 60",
+          "90": "Předoplach",
+          "88": "Samočištění",
+          "8e": "Plast",
+          "8d": "Hrnce a pánve",
+          "8f": "Dětské potřeby"
+        }
+      },
       "dispense_type": {
         "name": "Typ dávkování"
       },

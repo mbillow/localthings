@@ -691,6 +691,21 @@
           "0f": "Nacht"
         }
       },
+      "dishwasher_cycle_dw80b7070ap": {
+        "name": "Programm",
+        "state": {
+          "82": "Automatik",
+          "83": "Normal",
+          "84": "Intensiv",
+          "85": "Schonprogramm",
+          "86": "Express 60",
+          "90": "Vorspülen",
+          "88": "Selbstreinigung",
+          "8e": "Plastik",
+          "8d": "Töpfe und Pfannen",
+          "8f": "Babypflege"
+        }
+      },
       "dispense_type": {
         "name": "Ausgabetyp"
       },
