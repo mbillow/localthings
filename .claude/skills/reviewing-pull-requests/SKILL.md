@@ -23,6 +23,7 @@ Be critical. Many contributions are written by weaker models: plausible, well de
 - **Project rules** (`CONTRIBUTING.md`): no behavior gated on a model number, every href bound or ignored, no invented units, short comments. For device support, hold it to the `adding-device-support` skill.
 - **Existing users:** changed state keys, removed entities, more polling, or goldens that change on appliances the PR isn't about.
 - **Evidence:** a new write needs a source. Fixtures must be real captures, with constructed parts marked.
+- **Cycle labels:** a PR that only adds cycle names needs no proof of how each code was confirmed. It is ready if no code conflicts with an existing label in the same course table and every language has the names.
 - **Security and privacy:** credentials, tokens and certificates, redaction, new network listeners or hosts, dependencies, workflow changes, and personal data in fixtures.
 - **Languages:** a PR that adds a language must cover strings added to `main` since it branched, placeholders included.
 - **Tests** that would fail without the change.
