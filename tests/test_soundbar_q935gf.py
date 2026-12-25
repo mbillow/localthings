@@ -53,6 +53,19 @@ def test_tv_remote_hidden_when_the_current_value_is_not_advertised():
     assert not exists({"currentRemote": "TV_REMOTE_OFF", "supportedRemote": []}, resources)
 
 
+def test_private_rear_sound_reads_and_writes_personal_listening():
+    """Issue #1262: personalListening is Private Rear Sound, 0 off and 1 on."""
+    bound, resources, _ = _bound()
+    assert flatten(bound, resources)["private_rear_sound"] is False
+    (private,) = [b for b in bound if b.desc.key == "private_rear_sound"]
+    write = private.desc.write_fn
+    assert write is not None
+    field = "x.com.samsung.networkaudio.personalListening"
+    path = ["sec", "networkaudio", "surroundspeaker"]
+    assert write("On", {}, private.href) == (path, {field: 1})
+    assert write("Off", {}, private.href) == (path, {field: 0})
+
+
 def test_sound_grouping_reads_and_writes_party_mode():
     """Issue #1166: partyMode is Sound Grouping, 0 off and 1 on."""
     bound, resources, _ = _bound()

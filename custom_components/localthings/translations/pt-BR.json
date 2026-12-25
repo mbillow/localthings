@@ -2920,6 +2920,9 @@
       "sound_grouping": {
         "name": "Agrupamento de som"
       },
+      "private_rear_sound": {
+        "name": "Som traseiro privado"
+      },
       "auto_update": {
         "name": "Atualização automática"
       },

@@ -462,6 +462,7 @@ AV_SOUND_SETTING = Capability(
 # isSupport is ignored, as for REAR_FAMILY: the current value being one of
 # the advertised options is the evidence (HW-Q990H; the S61B reports none).
 _PARTY_MODE = "x.com.samsung.networkaudio.partyMode"
+_PERSONAL_LISTENING = "x.com.samsung.networkaudio.personalListening"
 
 REAR_SPEAKER_POSITION = Capability(
     href="/sec/networkaudio/surroundspeaker",
@@ -484,6 +485,16 @@ REAR_SPEAKER_POSITION = Capability(
             exists_fn=lambda rep, resources: isinstance(rep.get(_PARTY_MODE), int),
             value_fn=lambda v: v == 1,
             write_fn=_write(_PARTY_MODE, _int_on),
+        ),
+        # SmartThings' Private Rear Sound. 0 off, 1 on; read and written on an
+        # HW-Q935GF, which can read back the old value at first (#1262).
+        SwitchDesc(
+            key="private_rear_sound",
+            field=_PERSONAL_LISTENING,
+            entity_category="config",
+            exists_fn=lambda rep, resources: isinstance(rep.get(_PERSONAL_LISTENING), int),
+            value_fn=lambda v: v == 1,
+            write_fn=_write(_PERSONAL_LISTENING, _int_on),
         ),
     ),
 )

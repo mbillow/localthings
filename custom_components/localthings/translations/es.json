@@ -3472,6 +3472,9 @@
       "sound_grouping": {
         "name": "Agrupación de sonido"
       },
+      "private_rear_sound": {
+        "name": "Sonido trasero privado"
+      },
       "auto_update": {
         "name": "Actualización automática"
       },
