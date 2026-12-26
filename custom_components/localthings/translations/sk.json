@@ -2003,13 +2003,15 @@
       "diagnosis": {
         "name": "Diagnostika",
         "state": {
-          "ready": "Pripravené"
+          "ready": "Pripravené",
+          "pause": "Pozastavené"
         }
       },
       "diagnosis_status": {
         "name": "Stav diagnostiky",
         "state": {
-          "ready": "Pripravené"
+          "ready": "Pripravené",
+          "pause": "Pozastavené"
         }
       },
       "drum_clean_cycles_remaining": {
@@ -2211,6 +2213,7 @@
           "delaywash": "Odložený štart",
           "weightsensing": "Zisťovanie hmotnosti",
           "laundrysensing": "Rozpoznávanie bielizne",
+          "dirtysensing": "Zisťovanie znečistenia",
           "wash": "Pranie",
           "rinse": "Plákanie",
           "spin": "Odstreďovanie",
@@ -2218,6 +2221,7 @@
           "steaming": "Naparovanie",
           "airwashing": "Čistenie vzduchom",
           "aidrying": "Sušenie AI",
+          "cleaningfilter": "Čistenie filtra",
           "drying": "Sušenie",
           "dryingwithdooropen": "Odvetrávanie",
           "cooling": "Chladenie",

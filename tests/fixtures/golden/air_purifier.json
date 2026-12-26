@@ -7,7 +7,7 @@
     "fan.airflow_fan": {"href": "/airflow/0", "value": 0},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "FilterAlarm", "options": ["none"]},
     "sensor.clean_level": {"href": "/sensors/vs/0", "value": 0},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.dust": {"href": "/sensors/vs/0", "value": 11, "unit": "μg/m³"},
     "sensor.fan_direction": {"href": "/airflow/0", "value": "Off"},
     "sensor.filter_progress": {"href": "/consumable/vs/0", "value": 100, "unit": "%"},

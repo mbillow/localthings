@@ -13,7 +13,7 @@
     "select.ai_energy_level": {"href": "/energy/ailevel/vs/0", "value": "1", "options": ["1", "2"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.cooler_temperature": {"href": "/temperature/current/cooler/0", "value": 3.0, "unit": "°C"},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 11.062, "unit": "kWh"},
     "sensor.energy_last_month_kwh": {"href": "/energy/consumption/vs/0", "value": 0.0, "unit": "kWh"},
     "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": 0.0, "unit": "kWh"},

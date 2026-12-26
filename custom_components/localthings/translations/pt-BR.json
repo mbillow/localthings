@@ -2003,13 +2003,15 @@
       "diagnosis": {
         "name": "Diagnóstico",
         "state": {
-          "ready": "Pronto"
+          "ready": "Pronto",
+          "pause": "Pausado"
         }
       },
       "diagnosis_status": {
         "name": "Estado do diagnóstico",
         "state": {
-          "ready": "Pronto"
+          "ready": "Pronto",
+          "pause": "Pausado"
         }
       },
       "drum_clean_cycles_remaining": {
@@ -2211,6 +2213,7 @@
           "delaywash": "Início adiado",
           "weightsensing": "Detecção de peso",
           "laundrysensing": "Detecção de roupas",
+          "dirtysensing": "Detecção de sujeira",
           "wash": "Lavando",
           "rinse": "Enxaguando",
           "spin": "Centrifugando",
@@ -2218,6 +2221,7 @@
           "steaming": "Aplicando vapor",
           "airwashing": "Lavando a ar",
           "aidrying": "Secando com IA",
+          "cleaningfilter": "Limpando o filtro",
           "drying": "Secando",
           "dryingwithdooropen": "Ventilando",
           "cooling": "Resfriando",

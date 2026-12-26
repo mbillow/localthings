@@ -288,7 +288,7 @@ DRYER_DIAGNOSIS = Capability(
             field="x.com.samsung.da.diagnosisStart",
             entity_category="diagnostic",
             device_class="enum",
-            options=("ready",),
+            options=("ready", "pause"),
             value_fn=diagnosis_status,
         ),
         # The washer's button through dishwasher.DIAGNOSIS, on the board where

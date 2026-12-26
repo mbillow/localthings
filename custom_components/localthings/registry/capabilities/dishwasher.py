@@ -242,7 +242,7 @@ DIAGNOSIS = Capability(
             icon="mdi:stethoscope",
             entity_category="diagnostic",
             device_class="enum",
-            options=("ready",),
+            options=("ready", "pause"),
             value_fn=diagnosis_status,
         ),
         ButtonDesc(

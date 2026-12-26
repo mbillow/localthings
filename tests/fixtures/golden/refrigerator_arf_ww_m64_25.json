@@ -20,7 +20,7 @@
     "select.sound_tone": {"href": "/settings/sound/tone/vs/0", "value": "1", "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.cooler_temperature": {"href": "/temperature/current/cooler/0", "value": 3.0, "unit": "°C"},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 461.59, "unit": "kWh"},
     "sensor.energy_last_month_kwh": {"href": "/energy/consumption/vs/0", "value": 25.1, "unit": "kWh"},
     "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": 0.0, "unit": "kWh"},

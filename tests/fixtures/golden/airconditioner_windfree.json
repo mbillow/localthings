@@ -16,7 +16,7 @@
     "sensor.auto_clean_progress": {"href": "/option/autoclean/vs/0", "value": 0, "unit": "%"},
     "sensor.clean_level": {"href": "/sensors/vs/0", "value": 0},
     "sensor.current_temperature_c": {"href": "/temperature/current/0", "value": 27.0, "unit": "°C"},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.dust": {"href": "/sensors/vs/0", "value": 0, "unit": "μg/m³"},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 320.466, "unit": "kWh"},
     "sensor.fine_dust": {"href": "/sensors/vs/0", "value": 0, "unit": "μg/m³"},

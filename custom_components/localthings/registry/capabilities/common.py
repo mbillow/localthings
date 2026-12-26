@@ -348,11 +348,11 @@ def _power_sensor_exists(rep, resources):
 
 
 def diagnosis_status(value):
-    """'Ready' -> the catalog's 'ready'; anything else is left raw.
+    """'Ready' and 'Pause' -> the catalog's keys; anything else is left raw.
 
     Shared by dishwasher and dryer, which report the same field.
     """
-    return "ready" if value == "Ready" else value
+    return value.lower() if value in ("Ready", "Pause") else value
 
 
 def sensor_item_value(items, sensor_type, index=0):

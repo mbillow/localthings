@@ -173,8 +173,9 @@ def test_diagnosis_status_is_a_translatable_enum():
         if e.key == "diagnosis_status" and isinstance(e, SensorDesc)
     )
     assert desc.device_class == "enum"
-    assert desc.options == ("ready",)
+    assert desc.options == ("ready", "pause")
     assert desc.value_fn("Ready") == "ready"
+    assert desc.value_fn("Pause") == "pause"
 
 
 class TestDishwasherSettings:

@@ -16,7 +16,7 @@
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "FilterAlarm", "options": ["none"]},
     "sensor.auto_clean_progress": {"href": "/option/autoclean/vs/0", "value": 0, "unit": "%"},
     "sensor.current_temperature_c": {"href": "/temperature/current/0", "value": 29.0, "unit": "°C"},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": null, "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": null, "options": ["ready", "pause"]},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": null, "unit": "kWh"},
     "sensor.humidity": {"href": "/humidity/vs/0", "value": null, "unit": "%"},
     "switch.auto_clean": {"href": "/option/autoclean/vs/0", "value": false},
