@@ -345,6 +345,7 @@ _DEVICE_SUBTYPE_TO_KEY: dict[str, str] = {
     "Humidifier_Air_Purifier": "air_purifier",
     "Oven": "oven",  # NV9900J, from the record's `type` (#1189)
     "Refrigerator": "refrigerator",  # DONGLE_0281, from the record's `type` (#698)
+    "Robot_Cleaner": "robot_vacuum",  # powerbot_9040_16K, from the record's `type` (#1209)
     "Room_Air_Conditioner": "airconditioner",
     "WallOven": "oven",
     "Washer": "washer",  # TP6X_WASHER, WW6500
