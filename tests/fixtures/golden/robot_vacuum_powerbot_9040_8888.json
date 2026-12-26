@@ -7,7 +7,7 @@
     "binary_sensor.remote_control": {"href": "/remotectrl/vs/0", "value": true},
     "select.cleaning_mode": {"href": "/mode/vs/0", "value": "Stop", "options": ["Auto", "Part", "Repeat", "Manual", "Stop"]},
     "select.robot_sound": {"href": "/mode/vs/0", "value": "Mute", "options": ["SoundEffect", "Mute", "VoiceW", "VoiceM"]},
-    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "4", "options": ["none"]},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.battery": {"href": "/energy/battery/vs/0", "value": 100, "unit": "%"},
     "sensor.robot_movement": {"href": "/movement/vs/0", "value": "Stop"},
     "sensor.robot_status": {"href": "/mode/vs/0", "value": "charging", "options": ["homing", "alarm", "idle", "charging", "reserve", "poweroff", "viewset", "after", "point", "pause", "cleaning"]},
