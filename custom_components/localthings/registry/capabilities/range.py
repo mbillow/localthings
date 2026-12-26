@@ -4,14 +4,8 @@ Cooktop coverage comes from issue #44's TP1X_DA-KS-RANGE-0102X; the
 write-only clock resource was verified on issue #404's
 TP1X_DA-KS-RANGE-0101X.
 
-Not to be confused with registry/capabilities/cooktop.py, which covers an
-unrelated standalone-cooktop product (NA9300K-class) that encodes burner
-state as strings inside /mode/vs/0's options array instead of the
-structured /cooktop/status/vs/0 resource this module reads -- two
-different OCF surfaces that happen to share the English word "cooktop".
-
-Unlike the rest of the OCF surface, these hrefs use plain camelCase field
-names (no `x.com.samsung.da.` prefix).
+Standalone cooktops use cooktop.py. Some ranges also use mode options,
+but report a single mask instead of one operation state per burner.
 
 `/cooktop/status/vs/0` carries every burner's live state in one
 `burnerList` array (indexed by `burnerNumber`), so per-burner entities are
@@ -33,7 +27,7 @@ from ..entities import BinarySensorDesc, ButtonDesc, SelectDesc, SensorDesc, Swi
 from .common import normalize_temp_unit, option_value
 from .microwave import MICROWAVE_SETTINGS, MICROWAVE_STATUS
 from .oven import _IDLE_FLOOR as OVEN_IDLE_FLOOR
-from .oven import OVEN_SETPOINT
+from .oven import OVEN_MODE, OVEN_SETPOINT
 from .oven import _setpoint as oven_setpoint_value
 
 # Observed as high as 4; user-reported hardware with 5 burners exists.
@@ -392,17 +386,39 @@ def _burner_mask(rep):
         return None
 
 
-def _mask_bit_fn(bit):
-    def read(rep):
-        mask = _burner_mask(rep)
-        return None if mask is None else bool(mask >> bit & 1)
+def _mask_entities(read_mask, exists, *, supersedes=()):
+    def count(rep):
+        mask = read_mask(rep)
+        return None if mask is None else mask.bit_count()
 
-    return read
+    def read_bit(bit):
+        def read(rep):
+            mask = read_mask(rep)
+            return None if mask is None else bool(mask >> bit & 1)
 
+        return read
 
-def _active_burners(rep):
-    mask = _burner_mask(rep)
-    return None if mask is None else bin(mask).count("1")
+    return (
+        SensorDesc(
+            key="active_burners",
+            icon="mdi:fire",
+            state_class="measurement",
+            rep_fn=count,
+            exists_fn=exists,
+            supersedes=supersedes,
+        ),
+        *(
+            BinarySensorDesc(
+                key=f"cooktop_burner_{bit + 1}",
+                icon="mdi:gas-burner",
+                translation_key="cooktop_burner",
+                translation_placeholders={"number": str(bit + 1)},
+                rep_fn=read_bit(bit),
+                exists_fn=exists,
+            )
+            for bit in range(_MASK_BURNERS)
+        ),
+    )
 
 
 def _mask_present(rep):
@@ -435,6 +451,53 @@ def _mask_raw_only(rep, resources):
     return _mask_present(rep) and not _mask_decoded(rep, resources)
 
 
+# The NX9006M reports the same five bits on /mode/vs/1, which the indexed
+# subdevice sees as /mode/vs/0. Both left burners together reported Cooktop_3.
+_COOKTOP_MASKS = {f"Cooktop_{n}": n for n in range(1 << _MASK_BURNERS)}
+
+
+def _option_mask(rep):
+    options = rep.get("x.com.samsung.da.options")
+    if not isinstance(options, list):
+        return None
+    tokens = [o for o in options if isinstance(o, str) and o.startswith("Cooktop_")]
+    return _COOKTOP_MASKS.get(tokens[0]) if len(tokens) == 1 else None
+
+
+def _has_option_mask(rep, resources):
+    status = resources.get("/cooktop/status/vs/0") or {}
+    if "/cooktopmonitoring/vs/0" in resources or status.get("burnerList"):
+        return False
+    options = rep.get("x.com.samsung.da.options")
+    return (
+        isinstance(options, list)
+        and "DeviceType_NX9006M-/AA0" in options
+        and option_value(options, "Fuel") in (None, "Gas")
+        and _option_mask(rep) is not None
+    )
+
+
+def _any_burner_active(rep):
+    mask = _option_mask(rep)
+    return None if mask is None else bool(mask)
+
+
+RANGE_MODE = replace(
+    OVEN_MODE,
+    entities=(
+        *OVEN_MODE.entities,
+        *_mask_entities(_option_mask, _has_option_mask),
+        BinarySensorDesc(
+            key="any_burner_active",
+            device_class="running",
+            icon="mdi:fire",
+            rep_fn=_any_burner_active,
+            exists_fn=_has_option_mask,
+        ),
+    ),
+)
+
+
 COOKTOP_MONITORING = Capability(
     href="/cooktopmonitoring/vs/0",
     poll_tier="warm",
@@ -457,24 +520,8 @@ COOKTOP_MONITORING = Capability(
             rep_fn=_burner_mask,
             exists_fn=_mask_raw_only,
         ),
-        SensorDesc(
-            key="active_burners",
-            icon="mdi:fire",
-            state_class="measurement",
-            rep_fn=_active_burners,
-            exists_fn=_mask_decoded,
-            supersedes=(("sensor", "cooktop_monitoring"),),
-        ),
-        *(
-            BinarySensorDesc(
-                key=f"cooktop_burner_{bit + 1}",
-                icon="mdi:gas-burner",
-                translation_key="cooktop_burner",
-                translation_placeholders={"number": str(bit + 1)},
-                rep_fn=_mask_bit_fn(bit),
-                exists_fn=_mask_decoded,
-            )
-            for bit in range(_MASK_BURNERS)
+        *_mask_entities(
+            _burner_mask, _mask_decoded, supersedes=(("sensor", "cooktop_monitoring"),)
         ),
     ),
 )
