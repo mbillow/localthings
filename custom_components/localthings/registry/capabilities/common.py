@@ -606,13 +606,9 @@ def _instantaneous_power_unit(rep):
 
 
 def _power_kept_while_off(rep, resources):
-    """Whether instantaneousPower is left over from the last run (#1276).
-
-    A MIM-H04 kit's heads keep serving the wattage they had when they were
-    switched off, for hours. Only units behind such a kit report `capacity`
-    next to it; other air conditioners report a real standby reading while
-    off (15 W on a CAC board). One /power resource still on (a heat pump's
-    hot water with its heating zone off) can account for a reading."""
+    """A MIM-H04 kit's heads keep serving their last wattage while off (#1276).
+    Only they report `capacity`; other boards' readings while off look like
+    real standby power."""
     if "x.com.samsung.da.capacity" not in rep or not clamp_power(
         rep.get("x.com.samsung.da.instantaneousPower")
     ):
