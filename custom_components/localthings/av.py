@@ -114,12 +114,22 @@ class AVControl:
         """A Wake-on-LAN follow-up is looking for the TV."""
         return self._wake_task is not None and not self._wake_task.done()
 
-    def _wakes_by_packet(self) -> bool:
+    def _family(self) -> str | None:
         # The stored family too: an offline load knows no live one yet.
-        return (
-            self._coordinator.device_type_name
-            or self._coordinator._entry.data.get(CONF_DEVICE_TYPE)
-        ) in WAKE_FAMILIES
+        coordinator = self._coordinator
+        return coordinator.device_type_name or coordinator._entry.data.get(CONF_DEVICE_TYPE)
+
+    def _monitor_supports_turn_on(self) -> bool:
+        """The monitor reports the same turn-on flag separately and in deviceinfo."""
+        coordinator = self._coordinator
+        read = (
+            coordinator.discovery_resources.get if coordinator.rehydrated else coordinator.resource
+        )
+        for href in (tv_caps.HREF_ON_SUPPORT, tv_caps.HREF_DEVICE_INFO):
+            supported = (read(href) or {}).get(tv_caps.PREFIX + "onsupport")
+            if isinstance(supported, bool):
+                return supported
+        return False
 
     def look_up_host_mac(self) -> None:
         """Read the MAC behind the host a session just opened to. Blocking."""
@@ -129,7 +139,7 @@ class AVControl:
     def store_host_mac(self) -> None:
         """Store what look_up_host_mac read, once a poll proved the device."""
         # Kept while the family is unknown, as in a new entry's first poll.
-        if self._host_mac is None or not self._wakes_by_packet():
+        if self._host_mac is None or self._family() not in WAKE_FAMILIES:
             return
         mac, self._host_mac = self._host_mac, None
         entry = self._coordinator._entry
@@ -138,15 +148,19 @@ class AVControl:
         self.hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_HOST_MAC: mac})
 
     def _wake_mac(self) -> str | None:
-        """The MAC a TV's or projector's magic packet goes to, or None for
-        any other family.
+        """The MAC to wake, or None if the device doesn't support turn-on."""
+        family = self._family()
+        if family not in WAKE_FAMILIES:
+            return None
+        if family == "monitor":
+            return normalized_mac(self._known_mac()) if self._monitor_supports_turn_on() else None
+        return self._known_mac()
 
-        The one the user set, the entry's own, the device registry's (a MAC
+    def _known_mac(self) -> str | None:
+        """The one the user set, the entry's own, the device registry's (a MAC
         another source put on this device -- the entry only stores one a poll
         reported), else the one behind the entry's host.
         """
-        if not self._wakes_by_packet():
-            return None
         if mac := self._coordinator._entry.options.get(CONF_WAKE_MAC):
             return mac
         if mac := self._coordinator._entry.data.get(CONF_MAC):
@@ -198,7 +212,7 @@ class AVControl:
         self._registry_mac = None
 
     def wakeable(self) -> bool:
-        """True for a TV or projector with a MAC to wake (async_power_on)."""
+        """True for a supported display with a MAC to wake (async_power_on)."""
         return self._wake_mac() is not None
 
     def _answering(self) -> bool:
@@ -215,7 +229,7 @@ class AVControl:
         return self._coordinator._av_flat and self._coordinator._failed_cycles > 0
 
     def reads_as_off(self) -> bool:
-        """Keep a wakeable, unreachable TV callable by reporting it as off.
+        """Keep a wakeable, unreachable display callable by reporting it as off.
 
         Only failed cycles or handshakes qualify; a reconnect gap does not.
         Ping cannot tell power state because network standby may still answer.
@@ -457,8 +471,8 @@ class AVControl:
             if self._closed or self.hass.is_stopping:
                 return
             self._log.info("sent Wake-on-LAN to %s via %s", ", ".join(macs), ", ".join(targets))
-            # A projector answers in standby on the same session (#1054), so
-            # the regular sub-poll sees its switch turn on; nothing to look for.
+            # Only TVs need the network-standby follow-up. Leave monitors and
+            # projectors on their regular polls, keeping any live session (#1054).
             if not self._coordinator.is_tv():
                 return
             self._woken_macs = macs

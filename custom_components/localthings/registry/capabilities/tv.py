@@ -38,6 +38,7 @@ SUPPORTED_MODES = PREFIX + "supportedModes"
 
 HREF_SWITCH = "/sec/tv/switch/binary"
 HREF_DEVICE_INFO = "/sec/tv/deviceinfo"
+HREF_ON_SUPPORT = "/sec/tv/onsupport"
 HREF_AUDIO = "/sec/tv/audio"
 HREF_INPUT = "/sec/tv/inputsource"
 HREF_PICTURE = "/sec/tv/mode/picture"
@@ -159,7 +160,7 @@ COVERAGE: list[Capability] = [
     Capability(href="/sec/tv/category/frametv"),
     Capability(href="/sec/tv/category/projector"),  # The Premiere, #1054
     Capability(href="/sec/tv/support/features"),
-    Capability(href="/sec/tv/onsupport"),
+    Capability(href=HREF_ON_SUPPORT),
     Capability(href="/sec/tv/tapview"),
     Capability(href="/sec/tv/virtualgamepad/info"),
     Capability(href="/capability/custom.ocfResourceVersion/main/0"),

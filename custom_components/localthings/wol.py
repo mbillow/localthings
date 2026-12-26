@@ -1,4 +1,4 @@
-"""Wake-on-LAN for a TV or projector, whose OCF stack is down while it is off.
+"""Wake-on-LAN for Samsung TVs, projectors and Smart Monitors.
 
 Wi-Fi wake requires Samsung's "Power On with Mobile" setting; WOWLAN is
 reported in /DevConfResURI's `sl`.
