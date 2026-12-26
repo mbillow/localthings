@@ -226,6 +226,34 @@ def test_kit_master_surfaces_no_entities_of_its_own():
     )
 
 
+def test_a_heads_power_goes_unknown_while_that_head_is_off():
+    """A switched-off head keeps serving its last wattage (#1276). Only its own
+    power state decides: the kit's and the other heads' are theirs."""
+    bound, _materialized, _skipped, full = _kit()
+    off, on = (f"/00000000-0000-0000-0000-00000120000{n}" for n in (0, 1))
+    for head, power, reading in ((off, "Off", "0.949000"), (on, "On", "0.603000")):
+        energy = f"{head}/energy/consumption/vs/0"
+        full[f"{head}/power/vs/0"] = {"x.com.samsung.da.power": power}
+        full[energy] = {
+            **full[energy],
+            "x.com.samsung.da.instantaneousPower": reading,
+            "x.com.samsung.da.cumulativePower": "257907.7",
+        }
+
+    state = flatten(bound, full)
+
+    def reading(head, key):
+        return next(
+            state[b.subdevice.key_prefix + key]
+            for b in bound
+            if b.href == f"{head}/energy/consumption/vs/0" and b.desc.key == key
+        )
+
+    assert reading(off, "power_watts") is None
+    assert reading(on, "power_watts") == 0.603
+    assert reading(off, "energy_kwh") == reading(on, "energy_kwh") == 257.908
+
+
 def test_kit_leaves_no_unbound_hrefs():
     """Every resource on the master and on each indoor subdevice binds or is
     covered, so the coverage-gap repair stays clear across the whole kit."""

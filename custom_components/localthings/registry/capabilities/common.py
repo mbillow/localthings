@@ -605,6 +605,26 @@ def _instantaneous_power_unit(rep):
     return "kW" if isinstance(unit, str) and unit.upper() == "KW" else "W"
 
 
+def _power_kept_while_off(rep, resources):
+    """Whether instantaneousPower is left over from the last run (#1276).
+
+    A MIM-H04 kit's heads keep serving the wattage they had when they were
+    switched off, for hours. Only units behind such a kit report `capacity`
+    next to it; other air conditioners report a real standby reading while
+    off (15 W on a CAC board). One /power resource still on (a heat pump's
+    hot water with its heating zone off) can account for a reading."""
+    if "x.com.samsung.da.capacity" not in rep or not clamp_power(
+        rep.get("x.com.samsung.da.instantaneousPower")
+    ):
+        return False
+    off = [
+        r["value"] is False if "value" in r else str(r["x.com.samsung.da.power"]).lower() == "off"
+        for href, r in resources.items()
+        if href.startswith("/power/") and ("value" in r or "x.com.samsung.da.power" in r)
+    ]
+    return bool(off) and all(off)
+
+
 HREF_ENERGY_CONSUMPTION = "/energy/consumption/vs/0"
 
 ENERGY_METER = Capability(
@@ -623,6 +643,7 @@ ENERGY_METER = Capability(
             unit="W",
             unit_fn=_instantaneous_power_unit,
             value_fn=clamp_power,
+            stale_fn=_power_kept_while_off,
             exists_fn=lambda rep, resources: (
                 is_stub_rep(rep)
                 or (
