@@ -691,6 +691,22 @@
           "0f": "Noćno"
         }
       },
+      "dishwasher_cycle_dw80b7070ap": {
+        "name": "Ciklus",
+        "state": {
+          "82": "Automatski",
+          "83": "Normalno",
+          "84": "Intenzivno",
+          "85": "Osetljivo",
+          "86": "Brzi 60",
+          "90": "Prethodno ispiranje pod pritiskom",
+          "88": "Samočišćenje",
+          "8e": "Plastika",
+          "8d": "Šerpe i tiganji",
+          "8f": "Nega beba",
+          "02": "Noćno"
+        }
+      },
       "dispense_type": {
         "name": "Tip doziranja"
       },

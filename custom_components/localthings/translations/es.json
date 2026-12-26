@@ -1243,6 +1243,22 @@
           "0f": "Nocturno"
         }
       },
+      "dishwasher_cycle_dw80b7070ap": {
+        "name": "Ciclo",
+        "state": {
+          "82": "Automático",
+          "83": "Normal",
+          "84": "Intenso",
+          "85": "Delicado",
+          "86": "Express 60",
+          "90": "Prelavado intenso",
+          "88": "Autolimpieza",
+          "8e": "Plástico",
+          "8d": "Ollas y sartenes",
+          "8f": "Cuidado del bebé",
+          "02": "Nocturno"
+        }
+      },
       "dispense_type": {
         "name": "Tipo de dosificación"
       },

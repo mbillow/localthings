@@ -691,6 +691,22 @@
           "0f": "Nuit"
         }
       },
+      "dishwasher_cycle_dw80b7070ap": {
+        "name": "Programme",
+        "state": {
+          "82": "Auto",
+          "83": "Normal",
+          "84": "Intensif",
+          "85": "Délicat",
+          "86": "Express 60",
+          "90": "Prélavage intensif",
+          "88": "Autonettoyage",
+          "8e": "Plastique",
+          "8d": "Casseroles et poêles",
+          "8f": "Spécial bébé",
+          "02": "Nuit"
+        }
+      },
       "dispense_type": {
         "name": "Type de distribution"
       },

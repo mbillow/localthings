@@ -691,6 +691,22 @@
           "0f": "Noturno"
         }
       },
+      "dishwasher_cycle_dw80b7070ap": {
+        "name": "Ciclo",
+        "state": {
+          "82": "Automático",
+          "83": "Normal",
+          "84": "Intensivo",
+          "85": "Delicado",
+          "86": "Expresso 60",
+          "90": "Pré-jato",
+          "88": "Autolimpeza",
+          "8e": "Plástico",
+          "8d": "Panelas e frigideiras",
+          "8f": "Baby Care",
+          "02": "Noturno"
+        }
+      },
       "dispense_type": {
         "name": "Tipo de água a servir"
       },

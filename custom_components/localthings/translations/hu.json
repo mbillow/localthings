@@ -691,6 +691,22 @@
           "0f": "Éjszakai"
         }
       },
+      "dishwasher_cycle_dw80b7070ap": {
+        "name": "Program",
+        "state": {
+          "82": "Automatikus",
+          "83": "Normál",
+          "84": "Erős",
+          "85": "Kényes",
+          "86": "Expressz 60",
+          "90": "Előmosás intenzív sugárral",
+          "88": "Öntisztítás",
+          "8e": "Műanyag",
+          "8d": "Lábasok és serpenyők",
+          "8f": "Babaedények",
+          "02": "Éjszakai"
+        }
+      },
       "dispense_type": {
         "name": "Adagolás típusa"
       },

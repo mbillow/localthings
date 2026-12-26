@@ -691,6 +691,22 @@
           "0f": "Nocny"
         }
       },
+      "dishwasher_cycle_dw80b7070ap": {
+        "name": "Cykl",
+        "state": {
+          "82": "Automatyczny",
+          "83": "Normalny",
+          "84": "Intensywny",
+          "85": "Delikatne",
+          "86": "Express 60",
+          "90": "Wstępne spłukiwanie",
+          "88": "Samoczyszczenie",
+          "8e": "Tworzywa sztuczne",
+          "8d": "Garnki i patelnie",
+          "8f": "Dziecięce",
+          "02": "Nocny"
+        }
+      },
       "dispense_type": {
         "name": "Rodzaj nalewania"
       },

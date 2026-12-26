@@ -691,6 +691,22 @@
           "0f": "Nacht"
         }
       },
+      "dishwasher_cycle_dw80b7070ap": {
+        "name": "Programma",
+        "state": {
+          "82": "Auto",
+          "83": "Normaal",
+          "84": "Intensief",
+          "85": "Delicaat",
+          "86": "Express 60",
+          "90": "Voorspoelen",
+          "88": "Zelfreiniging",
+          "8e": "Kunststof",
+          "8d": "Potten en pannen",
+          "8f": "Babyverzorging",
+          "02": "Nacht"
+        }
+      },
       "dispense_type": {
         "name": "Type dispenser"
       },
