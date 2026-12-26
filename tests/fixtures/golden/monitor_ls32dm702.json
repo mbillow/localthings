@@ -9,7 +9,7 @@
     "select.picture_mode": {"href": "/sec/tv/mode/picture", "value": "modeGen_458775", "options": ["modeStandardPC", "modeEntertainment", "modeGen_458775"]},
     "sensor.channel": {"href": "/sec/tv/channel", "value": null},
     "sensor.illuminance": {"href": "/light/sensor/brightness/vs/0", "value": 602, "unit": "lx"},
-    "sensor.network_connection": {"href": "/WiFiConfResURI", "value": "wifi", "options": ["ethernet", "wifi"]},
+    "sensor.network_connection": {"href": "/sec/tv/networkinfo", "value": "wifi", "options": ["ethernet", "wifi"]},
     "sensor.now_showing": {"href": "/sec/tv/contentinfo", "value": "PC"},
     "sensor.sound_output": {"href": "/sec/tv/mediaOutput", "value": "스마트 모니터 스피커"}
   }

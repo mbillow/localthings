@@ -207,6 +207,32 @@ def test_network_connection_reports_the_class_not_the_ssid():
     assert _connection_kind({}) is None
 
 
+@pytest.mark.parametrize(
+    ("tnn", "link", "state"),
+    [
+        ("", {"connectionType": "eth_connected"}, "ethernet"),
+        ("wifi", {"connectionType": "wifi_connected"}, "wifi"),
+        # Nothing usable in networkinfo: /WiFiConfResURI decides, as before.
+        ("ethernet", {"connectionType": "other"}, "ethernet"),
+        ("wifi", {}, "wifi"),
+        ("wifi", None, "wifi"),
+        ("", {}, None),
+    ],
+)
+def test_network_connection_prefers_the_uplink_the_tv_names(tnn, link, state):
+    """A wired TV can leave tnn empty and still report eth_connected in
+    /sec/tv/networkinfo. Either way there is one sensor."""
+    resources = {"/WiFiConfResURI": {"tnn": tnn}}
+    if link is not None:
+        resources["/sec/tv/networkinfo"] = link
+    reg = registry_for("tv")
+    gaps: list[str] = []
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities, log=gaps.append)
+    assert gaps == []
+    assert [b.desc.key for b in bound] == ["network_connection"]
+    assert flatten(bound, resources) == {"network_connection": state}
+
+
 def test_now_showing_thumbnail_path_emitted_only_when_present():
     desc = next(iter(tv.CONTENT_INFO.entities))
     attrs = desc.extra_state_attributes_fn
