@@ -31,8 +31,8 @@ LocalThings imports a credential that already exists. It doesn't run an
 ownership transfer (OTM), derive keys or write the appliance's `/oic/sec/*`
 security resources ([scope](https://github.com/mbillow/localthings/issues/435#issuecomment-5556562678)).
 Where a credential comes from is outside the integration. This page collects
-what owners have reported so far. [#435](https://github.com/mbillow/localthings/issues/435)
-is the place to report a new route or a result.
+what owners have reported so far. To add a new route or a result, open a pull
+request that updates it.
 
 ## Importing a credential
 
@@ -95,7 +95,7 @@ appliance from SmartThings and adding it again.
 | Route | Phone | Root | Re-registration | Reported on | Tooling |
 | --- | --- | --- | --- | --- | --- |
 | [Local iPhone backup](#local-iphone-backup) | iPhone | No | No | `WD11BB944DGBGU` washer, ViewFinity S9 monitor, The Frame 2021 TV, `RS80F64KEFEO` refrigerator | Steps on this page |
-| [Local iPhone backup, re-onboarded](#local-iphone-backup-re-onboarded) | iPhone | No | Yes | `GQ65Q7F2AUXZG` TV | Steps on this page |
+| [Local iPhone backup, re-onboarded](#local-iphone-backup-re-onboarded) | iPhone | No | Yes | `GQ65Q7F2AUXZG`, `QA77S95FAWXXY`, `QA65Q80TAWXXY` TVs, `HW-Q990F` soundbar | Steps on this page |
 | [Patched Android app (Morphe)](#patched-android-app-morphe) | Android | No | Sometimes | `HW-Q950A`, `HW-Q990C`, `HW-Q850A` soundbars, `S95B` TV, Family Hubs, an EU LCD oven | [smortthings](https://github.com/neoKushan/smortthings), external |
 | [Rooted Android: native credential list](#rooted-android-native-credential-list) | Android | Yes | Not reported | `AF18DX936WFN` air conditioner | Described in [#435](https://github.com/mbillow/localthings/issues/435#issuecomment-6159673363) |
 | [Rooted Android: oven scripts](#rooted-android-oven-scripts) | Android 17 | Yes | See its procedure | A Samsung LCD oven | [Owner's scripts](https://github.com/KRZ303/locathings-oven-psk-retrieval), external |
@@ -160,6 +160,13 @@ as before. A fresh encrypted backup then carried that key, and it imported
 as **Owner** on the first try. It doesn't always work: one `WD90F53AVSUS`
 washer still had no key after being re-added (#1223). This is
 re-registration, so the risks above apply.
+
+Three more devices worked the same way from one iPhone (iOS 27.3, SmartThings
+1.7.53.39): a `HW-Q990F` soundbar, and `QA77S95FAWXXY` and `QA65Q80TAWXXY` TVs.
+Encrypted backups made before they were re-added held no key for any of them.
+The `QA65Q80TAWXXY` had been set up from a different iPhone on the same
+SmartThings account, yet it already reported the `devowneruuid` that its new
+key uses. So a matching owner doesn't show that this phone's backup has the key.
 
 ### Patched Android app (Morphe)
 
