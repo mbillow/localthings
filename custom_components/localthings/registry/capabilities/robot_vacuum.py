@@ -125,11 +125,16 @@ def group_value(rep: dict, group: str) -> str | None:
 def supported_values(rep: dict, group: str) -> list[str]:
     """Every `<group>_` value the robot advertises, in its own order."""
     prefix = group + "_"
-    return [t[len(prefix) :] for t in _tokens(rep, SUPPORTED_MODES_FIELD) if t.startswith(prefix)]
+    values = [t[len(prefix) :] for t in _tokens(rep, SUPPORTED_MODES_FIELD) if t.startswith(prefix)]
+    # A powerbot_9040_16K runs in Turbo_On but lists only Turbo_Off and
+    # Turbo_Silence (#1209). Writing Turbo_On to it is unconfirmed.
+    if group == TURBO and "Off" in values and "On" not in values:
+        values.append("On")
+    return values
 
 
 def supports(rep: dict, group: str, value: str) -> bool:
-    return f"{group}_{value}" in _tokens(rep, SUPPORTED_MODES_FIELD)
+    return value in supported_values(rep, group)
 
 
 def activity(rep: dict) -> str | None:

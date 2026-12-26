@@ -390,6 +390,24 @@ class TestWmSetinfoFlags:
             == "LE"
         )
 
+    @pytest.mark.parametrize(
+        ("extra", "expected"),
+        [
+            ({"x.com.samsung.da.triggeredTime": "0000-00-00T00:00:00"}, "none"),
+            ({"x.com.samsung.da.triggeredTime": "2026-12-25T10:00:00"}, "4"),
+            ({}, "4"),
+            (
+                {
+                    "x.com.samsung.da.triggeredTime": "0000-00-00T00:00:00",
+                    "x.com.samsung.da.state": "Triggered",
+                },
+                "4",
+            ),
+        ],
+    )
+    def test_a_stateless_row_with_a_zero_time_never_fired(self, extra, expected):
+        assert common._active_alarm_codes([{"x.com.samsung.da.code": "4", **extra}]) == expected
+
     def test_off_suffixed_placeholder_codes_filtered(self):
         """issue #166: Samsung pre-populates /alarms/vs/0 with one row per
         supported alarm *type*, each carrying a '<Name>_OFF' placeholder

@@ -132,6 +132,14 @@ def _ml_to_l(v):
     return round(n / 1000.0, 1) if n is not None else None
 
 
+def _never_fired(item):
+    """A POWERbot on 8888 reports no state; docked with no fault, its one row
+    has an all-zero triggeredTime (#1209)."""
+    return "x.com.samsung.da.state" not in item and str(
+        item.get("x.com.samsung.da.triggeredTime", "")
+    ).startswith("0000-00-00")
+
+
 def active_alarm_codes(items):
     """List active alarm codes; skip retained rows Samsung leaves as
     Deleted, and any code ending in '_OFF'.
@@ -147,6 +155,8 @@ def active_alarm_codes(items):
 
     Family Hub fridges (25K_REF_LCD_FHUB10.0) mark those placeholders with
     state 'none' instead; joined, they overflow HA's 255-character state.
+
+    Rows that never fired are skipped too; see _never_fired.
     """
     if not items or not isinstance(items, list):
         return []
@@ -156,6 +166,7 @@ def active_alarm_codes(items):
         if isinstance(i, dict)
         and i.get("x.com.samsung.da.code")
         and str(i.get("x.com.samsung.da.state", "")).lower() not in ("deleted", "none")
+        and not _never_fired(i)
         and not str(i.get("x.com.samsung.da.code", "")).lower().endswith("_off")
     ]
 

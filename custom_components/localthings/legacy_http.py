@@ -173,8 +173,19 @@ _DISHWASHER = (
     Resource(endpoint="washer", wrapper="Washer", href="/dishwasher/vs/0"),
 )
 
-# Resources a device type keeps somewhere else, keyed by the `type` its own
-# record reports.
+# A POWERbot's battery (powerbot_9040_16K, #1209), where the CoAP robots keep it.
+# Both endpoints follow the other wrappers' lowercase spelling, unconfirmed.
+_ROBOT_CLEANER = (
+    Resource(
+        endpoint="energyconsumption",
+        wrapper="EnergyConsumption",
+        href="/energy/battery/vs/0",
+    ),
+    Resource(endpoint="movement", wrapper="Movement", href="/movement/vs/0"),
+)
+
+# Resources a device type keeps somewhere else, or that only it has, keyed by
+# the `type` its own record reports.
 _BY_TYPE: dict[str, tuple[Resource, ...]] = {
     "Washer": _LAUNDRY,
     "Dryer": _LAUNDRY,
@@ -182,6 +193,7 @@ _BY_TYPE: dict[str, tuple[Resource, ...]] = {
     "Air_Conditioner": _REGION_CONFIGURATION,
     "Air_Purifier": _REGION_CONFIGURATION,  # TP6X_VTL_16K (#608)
     "Refrigerator": _REGION_CONFIGURATION,  # DONGLE_0281 (#698)
+    "Robot_Cleaner": _ROBOT_CLEANER,
 }
 
 
@@ -218,7 +230,8 @@ def table_for(device_type: str | None, family: str | None = None) -> tuple[Resou
     overrides.update(
         {resource.wrapper: resource for resource in _BY_FAMILY.get(family_key(family), ())}
     )
-    return tuple(overrides.get(resource.wrapper, resource) for resource in RESOURCES)
+    shared = tuple(overrides.pop(resource.wrapper, resource) for resource in RESOURCES)
+    return (*shared, *overrides.values())
 
 
 _CAPACITY = re.compile(r"_\d+K$")
@@ -326,11 +339,11 @@ def with_cavity_modes(bodies: dict[str, Any], lower: bool, divided: bool | None)
 
 
 # Record types that stand in for a missing `deviceSubType`. The DONGLE_0281
-# fridge (#698), DONGLE_DRY dryer (#761), DONGLE_WM washer (#762) and NV9900J
-# oven (#1189) report only their record's `type`. Other types stay out: a hood
-# slot's record says `Cooktop` (#676), and as a subtype that would outrank the
-# board token that types it.
-_RECORD_TYPE_AS_SUBTYPE = frozenset({"Dryer", "Oven", "Refrigerator", "Washer"})
+# fridge (#698), DONGLE_DRY dryer (#761), DONGLE_WM washer (#762), NV9900J
+# oven (#1189) and POWERbot (#1209) report only their record's `type`. Other
+# types stay out: a hood slot's record says `Cooktop` (#676), and as a subtype
+# that would outrank the board token that types it.
+_RECORD_TYPE_AS_SUBTYPE = frozenset({"Dryer", "Oven", "Refrigerator", "Robot_Cleaner", "Washer"})
 
 
 def with_record_type(bodies: Mapping[str, Any], device_type: str | None) -> dict[str, Any]:
