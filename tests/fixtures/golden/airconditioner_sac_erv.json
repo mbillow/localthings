@@ -9,7 +9,7 @@
     "sensor.air_filter_status": {"href": "/filter/airdustfilter/vs/0", "value": "normal", "options": ["normal", "wash", "replace"]},
     "sensor.air_filter_usage": {"href": "/filter/airdustfilter/vs/0", "value": 0, "unit": "%"},
     "sensor.air_filter_usage_hours": {"href": "/filter/airdustfilter/vs/0", "value": 0.0, "unit": "h"},
-    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "DA_SAC_E_E000", "options": ["none"]},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "switch.erv_power": {"href": "/power/ventilator/vs/0", "value": false}
   }
 }

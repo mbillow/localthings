@@ -7,7 +7,7 @@
     "climate.subdevice_0a1b2c3d000040008000000001200000_zone_climate": {"href": "/0a1b2c3d-0000-4000-8000-000001200000/temperatures/indoor/vs/0", "value": 24.0},
     "number.subdevice_0a1b2c3d000040008000000001200000_zone_target_temperature": {"href": "/0a1b2c3d-0000-4000-8000-000001200000/temperatures/indoor/vs/0", "value": 24.0, "unit": "°C", "range": [5.0, 30.0, 1.0]},
     "select.subdevice_0a1b2c3d000040008000000001200000_zone_mode": {"href": "/0a1b2c3d-0000-4000-8000-000001200000/mode/vs/0", "value": "Auto", "options": ["Auto", "Cool", "Heat"]},
-    "sensor.subdevice_0a1b2c3d000040008000000001200000_alarm_code": {"href": "/0a1b2c3d-0000-4000-8000-000001200000/alarms/vs/0", "value": "DA_SAC_E_E000", "options": ["none"]},
+    "sensor.subdevice_0a1b2c3d000040008000000001200000_alarm_code": {"href": "/0a1b2c3d-0000-4000-8000-000001200000/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.subdevice_0a1b2c3d000040008000000001200000_compressor_frequency": {"href": "/0a1b2c3d-0000-4000-8000-000001200000/ehscycle/vs/0", "value": null, "unit": "Hz"},
     "sensor.subdevice_0a1b2c3d000040008000000001200000_compressor_target_frequency": {"href": "/0a1b2c3d-0000-4000-8000-000001200000/ehscycle/vs/0", "value": null, "unit": "Hz"},
     "sensor.subdevice_0a1b2c3d000040008000000001200000_cycle_flow_rate": {"href": "/0a1b2c3d-0000-4000-8000-000001200000/ehscycle/vs/0", "value": null, "unit": "L/min"},

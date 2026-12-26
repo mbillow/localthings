@@ -452,6 +452,24 @@ class TestWmSetinfoFlags:
             == "FilterAlarm"
         )
 
+    def test_system_ac_error_number_zero_filtered(self):
+        """System air conditioners report DA_SAC_E_E000 as 'Created' all the
+        time. A numbered error and a filter alarm beside it still show."""
+        no_error = {
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.code": "DA_SAC_E_E000",
+            "x.com.samsung.da.state": "Created",
+        }
+        filter_alarm = {
+            "x.com.samsung.da.alarmType": "Device",
+            "x.com.samsung.da.code": "FilterAlarm",
+            "x.com.samsung.da.state": "Created",
+        }
+        numbered = {**no_error, "x.com.samsung.da.code": "DA_SAC_E_E101"}
+        assert common._active_alarm_codes([no_error]) == "none"
+        assert common._active_alarm_codes([no_error, filter_alarm]) == "FilterAlarm"
+        assert common._active_alarm_codes([numbered]) == "DA_SAC_E_E101"
+
     def test_family_hub_none_state_placeholders_filtered(self):
         """Family Hub (25K_REF_LCD_FHUB10.0) placeholders carry state 'none'."""
         none_rows = [
