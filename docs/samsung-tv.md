@@ -21,6 +21,13 @@ its own entities:
   If the TV still doesn't wake, set the MAC yourself under **Configure >
   Wake-on-LAN address**; the packet then goes to that one only. A projector turns on the same
   way; The Premiere woke from its wired MAC with Power On with Mobile on.
+- **Smart Monitors** offer turn-on when `x.com.samsung.tv.onsupport` is `true`
+  and LocalThings knows a MAC address. Enable **Power On with Mobile** for
+  Wi-Fi wake. If you already use a Wake-on-LAN script, you can enter its MAC
+  under **Configure > Wake-on-LAN address**. An unreachable monitor with
+  turn-on support and a known MAC shows `off` instead of `unavailable` so
+  the media player and remote can still wake it. Normal polling resumes
+  when the monitor answers; the TV-specific standby switch write isn't used.
 - **Remote** (`remote.send_command` with `KEY_*` names or aliases; while the TV
   is off (in standby, unreachable, or two polls failed) a key fails at once with
   "The TV is off", unless a turn-on is under way, which it waits for, up to 30
