@@ -120,7 +120,7 @@ If Home Assistant restarts while an appliance is off, LocalThings loads the appl
 
 If the appliance was already reported powered off when Home Assistant stopped, its entities instead keep that last state, showing it off, until it answers. Some washers stop answering on the local network a few minutes after they power themselves off, and stay silent until they are switched on at the machine or from the SmartThings app. Only the state saved when Home Assistant last stopped cleanly is used, and it is discarded as soon as the appliance answers again.
 
-This means a powered-off appliance does not show `unavailable` after a restart until it is next switched on. That includes one that is genuinely unreachable, for example because its IP address changed or its Wi-Fi is down: it shows off, just as an appliance that drops off the network while running keeps showing its last state.
+This means a powered-off appliance does not show `unavailable` after a restart until it is next switched on. That includes one that is genuinely unreachable, for example because its IP address changed or its Wi-Fi is down: it shows off, just as an appliance that drops off the network while running keeps showing its last state. The exception is an appliance that still answers on the network while refusing to open a secure session: it isn't off, so after a few failed checks its entities show `unavailable` rather than a state LocalThings can no longer confirm.
 
 ### When an appliance's IP address changes
 

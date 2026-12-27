@@ -533,8 +533,9 @@ def moved_secure_port(
     *,
     probe_scan: bool = False,
     include_current: bool = False,
-) -> int | None:
-    """A different secure port the device now answers on, if there is one.
+) -> tuple[int | None, bool]:
+    """A different secure port the device now answers on, if there is one,
+    and whether the device advertised its ports at all.
 
     For a reconnect whose handshake failed: ports are kernel-assigned and
     move across a power cycle (WD86 58227 -> 41820, #435), so the stored
@@ -544,6 +545,10 @@ def moved_secure_port(
     answers on any board, and on the S61B it served no PSK session at all
     (#435). With `include_current`, `current` is returned when it is the
     port found: a device that came up during the failed handshake.
+
+    An advertisement also says the appliance is on the network, whatever
+    its secure port does with a handshake, which is the one thing a failed
+    reconnect otherwise can't tell (issue #1298).
 
     When 5683 is answered by a non-appliance stack (#540), its ports are
     not the device's: the responder whose `di` is the entry's `device_id`
@@ -556,25 +561,26 @@ def moved_secure_port(
             from smartthings_local.protocol.ocf_multicast import secure_ports_for_di
 
             advertised = secure_ports_for_di(_ocf_responders(host), device_id)
+    awake = bool(advertised)
     skip = (current, MULTICAST_SECURE_PORT)
     moved = next((port for port in advertised if port not in skip), None)
     if moved is not None:
-        return moved
+        return moved, awake
     if include_current and current in advertised:
-        return current
+        return current, awake
     if not probe_scan:
-        return None
+        return None, awake
     try:
         live = _clienthello_scan(host, _probe_ports(advertised), _preferred_port(advertised))
         for port in live:
             if port not in skip:
                 _LOGGER.debug("port on %s moved via ClientHello probe: %s", host, port)
-                return port
+                return port, awake
         if include_current and current in live:
-            return current
+            return current, awake
     except Exception as exc:
         _LOGGER.debug("ClientHello probe during port rediscovery on %s failed: %s", host, exc)
-    return None
+    return None, awake
 
 
 def answering_secure_ports(host: str, skip: tuple[int, ...]) -> list[int]:

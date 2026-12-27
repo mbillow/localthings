@@ -94,12 +94,13 @@ class _Appliance:
         *,
         probe_scan: bool = False,
         include_current: bool = False,
-    ) -> int | None:
+    ) -> tuple[int | None, bool]:
         self.lookups += 1
         self.include_current.append(include_current)
+        awake = self.live_port is not None
         if self.live_port is None or (self.live_port == current and not include_current):
-            return None
-        return self.live_port
+            return None, awake
+        return self.live_port, awake
 
 
 @pytest.fixture
@@ -177,9 +178,9 @@ def dead_advertisement(appliance, monkeypatch):
     scan: list[int] = []
     scans: list[tuple[int, ...]] = []
 
-    def _lookup(*args, **kwargs) -> int:
+    def _lookup(*args, **kwargs) -> tuple[int, bool]:
         appliance.lookups += 1
-        return DEAD_PORT
+        return DEAD_PORT, True
 
     def _scan(host: str, skip: tuple[int, ...]) -> list[int]:
         scans.append(skip)
@@ -381,21 +382,32 @@ def test_moved_secure_port_skips_the_current_port_and_5684(monkeypatch) -> None:
     advertised = (MULTICAST_SECURE_PORT, OLD_PORT, NEW_PORT)
     monkeypatch.setattr(probing, "_discover_advertised_ports", lambda host: (advertised, 5683))
     # The conftest stub replaces the function itself; call the real one.
-    assert _real_moved_secure_port(HOST, OLD_PORT) == NEW_PORT
+    assert _moved_port(HOST, OLD_PORT) == NEW_PORT
 
     advertised = (MULTICAST_SECURE_PORT, OLD_PORT)
-    assert _real_moved_secure_port(HOST, OLD_PORT) is None
+    assert _moved_port(HOST, OLD_PORT) is None
+
+
+def test_an_advertisement_says_the_appliance_is_on_the_network(monkeypatch) -> None:
+    """Issue #1298: the lookup's other answer. An appliance that advertises
+    its ports is up, even when the port it names is the dead one; silence is
+    the switched-off one."""
+    monkeypatch.setattr(probing, "_discover_advertised_ports", lambda host: ((OLD_PORT,), 5683))
+    assert _real_moved_secure_port(HOST, OLD_PORT) == (None, True)
+
+    monkeypatch.setattr(probing, "_discover_advertised_ports", lambda host: ((), None))
+    assert _real_moved_secure_port(HOST, OLD_PORT) == (None, False)
 
 
 def test_moved_secure_port_reports_a_live_current_port_when_asked(monkeypatch) -> None:
     """A moved port still wins; the current one only when nothing else answers."""
     advertised: tuple[int, ...] = (OLD_PORT, NEW_PORT)
     monkeypatch.setattr(probing, "_discover_advertised_ports", lambda host: (advertised, 5683))
-    assert _real_moved_secure_port(HOST, OLD_PORT, include_current=True) == NEW_PORT
+    assert _moved_port(HOST, OLD_PORT, include_current=True) == NEW_PORT
 
     advertised = (OLD_PORT,)
-    assert _real_moved_secure_port(HOST, OLD_PORT, include_current=True) == OLD_PORT
-    assert _real_moved_secure_port(HOST, OLD_PORT) is None
+    assert _moved_port(HOST, OLD_PORT, include_current=True) == OLD_PORT
+    assert _moved_port(HOST, OLD_PORT) is None
 
 
 @pytest.mark.parametrize(
@@ -408,11 +420,9 @@ def test_the_probe_scan_reports_a_live_current_port_when_asked(
     stored port is a board that came up during the failed handshake."""
     monkeypatch.setattr(probing, "_discover_advertised_ports", lambda host: ((), None))
     monkeypatch.setattr(probing, "_clienthello_scan", lambda host, ports, preferred: live)
-    assert (
-        _real_moved_secure_port(HOST, OLD_PORT, probe_scan=True, include_current=True) == expected
-    )
+    assert _moved_port(HOST, OLD_PORT, probe_scan=True, include_current=True) == expected
     if expected == OLD_PORT:
-        assert _real_moved_secure_port(HOST, OLD_PORT, probe_scan=True) is None
+        assert _moved_port(HOST, OLD_PORT, probe_scan=True) is None
 
 
 async def test_a_tv_that_came_up_during_the_handshake_is_handshaken_again(
@@ -480,6 +490,11 @@ async def test_the_handshake_in_flight_can_be_cancelled(hass: HomeAssistant, mon
 
 
 _real_moved_secure_port = probing.moved_secure_port
+
+
+def _moved_port(*args, **kwargs) -> int | None:
+    """The port half of a lookup, for the tests that are about the port."""
+    return _real_moved_secure_port(*args, **kwargs)[0]
 
 
 class _ScriptedAppliance(_Appliance):
@@ -560,6 +575,7 @@ def test_startup_rediscovery_uses_the_stored_read_mode(hass: HomeAssistant) -> N
 
     def _recorder(host, current, device_id=None, *, probe_scan=False, include_current=False):
         calls.append(probe_scan)
+        return None, False
 
     with patch.object(probing, "moved_secure_port", _recorder):
         _coordinator(hass, **{CONF_DEVICE_TYPE: "washer"})._rediscover_port(40294)
@@ -574,13 +590,11 @@ def test_a_board_proven_to_have_device0_is_not_probe_scanned(hass: HomeAssistant
     coordinator = _coordinator(hass, **{CONF_READ_MODE: READ_MODE_PER_HREF})
     coordinator._flat = False  # its /device/0 answered 2.05 (_device0_answers)
 
-    with patch.object(
-        probing,
-        "moved_secure_port",
-        lambda host, current, device_id=None, *, probe_scan=False, include_current=False: (
-            calls.append(probe_scan)
-        ),
-    ):
+    def _recorder(host, current, device_id=None, *, probe_scan=False, include_current=False):
+        calls.append(probe_scan)
+        return None, False
+
+    with patch.object(probing, "moved_secure_port", _recorder):
         coordinator._rediscover_port(40294)
 
     assert calls == [False]
