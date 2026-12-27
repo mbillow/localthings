@@ -319,3 +319,7 @@ SERVICE_FORGET_KNOWN_APPS = "forget_known_apps"
 SERVICE_SEARCH = "search"
 SERVICE_OPEN_SETTINGS = "open_settings"
 SERVICE_SET_SLEEP_TIMER = "set_sleep_timer"
+
+# How long after a cycle reports Finish a running stage is taken for the old
+# cycle reported again, not a new one (#1160).
+FINISH_SETTLE_S = 60.0
