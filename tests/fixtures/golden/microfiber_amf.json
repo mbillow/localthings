@@ -8,7 +8,7 @@
     "binary_sensor.remote_control": {"href": "/remotectrl/0", "value": false},
     "button.filter_reset": {"href": "/filter/waterfilter/vs/0"},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": null, "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": null, "options": ["ready", "pause"]},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 1.3, "unit": "kWh"},
     "sensor.filter_activity": {"href": "/operational/state/vs/0", "value": "waiting", "options": ["none", "filtering", "bypassing", "waiting", "stopping", "sensing"]},
     "sensor.filter_status": {"href": "/filter/waterfilter/vs/0", "value": "normal", "options": ["normal", "wash", "replace"]},

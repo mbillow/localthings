@@ -14,7 +14,7 @@
     "select.flex_zone_mode": {"href": "/mode/vs/0", "value": "CV_FDR_BEVERAGE", "options": ["CV_FDR_WINE", "CV_FDR_DELI", "CV_FDR_BEVERAGE", "CV_FDR_MEAT"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.cooler_temperature": {"href": "/temperature/current/cooler/0", "value": 37.0, "unit": "°F"},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 1797.027, "unit": "kWh"},
     "sensor.energy_last_month_kwh": {"href": "/energy/consumption/vs/0", "value": 55.4, "unit": "kWh"},
     "sensor.energy_this_month_kwh": {"href": "/energy/consumption/vs/0", "value": 39.737, "unit": "kWh"},

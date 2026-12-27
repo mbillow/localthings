@@ -13,7 +13,7 @@
     "select.pantry_zone_mode": {"href": "/status/pantry/one/vs/0", "value": "FDR_DRINKS", "options": ["FDR_WINE", "FDR_DELI", "FDR_DRINKS"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.cooler_temperature": {"href": "/temperature/current/cooler/0", "value": 2.0, "unit": "°C"},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.energy_last_month_kwh": {"href": "/energy/consumption/vs/0", "value": 86.0, "unit": "kWh"},
     "sensor.energy_this_month_kwh": {"href": "/energy/consumption/vs/0", "value": 64.026, "unit": "kWh"},
     "sensor.filter_status": {"href": "/filter/waterfilter/vs/0", "value": "replace", "options": ["normal", "wash", "replace"]},

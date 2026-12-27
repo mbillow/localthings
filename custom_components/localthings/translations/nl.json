@@ -2003,13 +2003,15 @@
       "diagnosis": {
         "name": "Diagnose",
         "state": {
-          "ready": "Gereed"
+          "ready": "Gereed",
+          "pause": "Gepauzeerd"
         }
       },
       "diagnosis_status": {
         "name": "Diagnosestatus",
         "state": {
-          "ready": "Gereed"
+          "ready": "Gereed",
+          "pause": "Gepauzeerd"
         }
       },
       "drum_clean_cycles_remaining": {
@@ -2211,6 +2213,7 @@
           "delaywash": "Uitgestelde start",
           "weightsensing": "Beladingsdetectie",
           "laundrysensing": "Wasgoeddetectie",
+          "dirtysensing": "Vuildetectie",
           "wash": "Wassen",
           "rinse": "Spoelen",
           "spin": "Centrifugeren",
@@ -2218,6 +2221,7 @@
           "steaming": "Stomen",
           "airwashing": "Luchtreiniging",
           "aidrying": "AI-drogen",
+          "cleaningfilter": "Filterreiniging",
           "drying": "Drogen",
           "dryingwithdooropen": "Ventileren",
           "cooling": "Koelen",

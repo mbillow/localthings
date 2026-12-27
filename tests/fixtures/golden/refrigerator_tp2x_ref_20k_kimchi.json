@@ -13,7 +13,7 @@
     "sensor.bottom_rack_count": {"href": "/status/kimchi/bottom/vs/0", "value": 2},
     "sensor.bottom_ripening_remaining": {"href": "/status/kimchi/bottom/vs/0", "value": 0},
     "sensor.bottom_ripening_status": {"href": "/status/kimchi/bottom/vs/0", "value": "Off"},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 1733.313, "unit": "kWh"},
     "sensor.middle_rack_count": {"href": "/status/kimchi/middle/vs/0", "value": 4},
     "sensor.middle_ripening_remaining": {"href": "/status/kimchi/middle/vs/0", "value": 0},

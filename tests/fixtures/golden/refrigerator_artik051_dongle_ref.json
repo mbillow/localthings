@@ -8,7 +8,7 @@
     "button.diagnosis_start": {"href": "/diagnosis/vs/0"},
     "number.freezer_setpoint": {"href": "/temperature/desired/freezer/0", "value": -20.0, "unit": "°C", "range": [-23.0, -15.0, null]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.freezer_temperature": {"href": "/temperature/current/freezer/0", "value": -20.0, "unit": "°C"},
     "switch.defrost_delay": {"href": "/defrost/delay/vs/0", "value": false},
     "switch.ice_maker_enabled": {"href": "/icemaker/status/vs/0", "value": false},

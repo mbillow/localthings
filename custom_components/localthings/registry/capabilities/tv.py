@@ -10,6 +10,7 @@ contracts follow the SmartThings TV plugin and the device's own reps; mode
 writes carry the mode id, never the localized name.
 """
 
+import dataclasses
 import json
 import re
 from collections import Counter
@@ -42,6 +43,7 @@ HREF_AUDIO = "/sec/tv/audio"
 HREF_INPUT = "/sec/tv/inputsource"
 HREF_PICTURE = "/sec/tv/mode/picture"
 HREF_SOUND = "/sec/tv/mode/sound"
+HREF_NETWORK_INFO = "/sec/tv/networkinfo"
 
 
 def mode_options(rep: dict) -> dict[str, str]:
@@ -98,6 +100,26 @@ def _mode_select(href: str, key: str, icon: str) -> SelectDesc:
         write_fn=_mode_write,
     )
 
+
+_UPLINKS = {"eth_connected": "ethernet", "wifi_connected": "wifi"}
+
+
+def _uplink(rep: dict) -> str | None:
+    return _UPLINKS.get(str(rep.get("connectionType")))
+
+
+def names_uplink(resources: dict) -> bool:
+    return _uplink(resources.get(HREF_NETWORK_INFO) or {}) is not None
+
+
+# The same sensor as av.NETWORK. Not every wired TV fills in the tnn that one
+# reads (#1202), so a TV that names its uplink here is read here instead.
+NETWORK_INFO = Capability(
+    href=HREF_NETWORK_INFO,
+    poll_tier="cold",
+    match_fn=lambda rep, resources: _uplink(rep) is not None,
+    entities=(dataclasses.replace(av.NETWORK.entities[0], rep_fn=_uplink),),
+)
 
 # The write was confirmed on the QN90A (#755).
 PICTURE_MODE = Capability(
@@ -204,7 +226,6 @@ COVERAGE: list[Capability] = [
     Capability(href="/sec/tv/connectioncontrol/info"),
     Capability(href="/sec/tv/tvonwithmobile/enable"),
     Capability(href="/sec/tv/plugin/first_launch"),
-    Capability(href="/sec/tv/networkinfo"),
     Capability(href="/capability/sec.diagnosticsInformation/main/0"),
     Capability(href="/capability/sec.wifiConfiguration/main/0"),
     # Find-node location reporting.

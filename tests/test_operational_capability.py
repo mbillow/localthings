@@ -118,6 +118,19 @@ def test_laundry_sensing_and_ai_drying_are_translated_states(raw, state):
     assert state in desc.options
 
 
+@pytest.mark.parametrize("state", ["cleaningfilter", "dirtysensing"])
+def test_washer_dryer_filter_and_soil_stages_are_translated_states(state):
+    """An AWM washer-dryer reports both, though its supportedProgress lists
+    neither. The raw casing is assumed; the state lowercases it either way."""
+    desc = next(
+        e for e in OPERATIONAL_STATE.entities if e.key == "progress" and isinstance(e, SensorDesc)
+    )
+    assert desc.options is not None and desc.rep_fn is not None
+    rep = {"x.com.samsung.da.state": "Run", "x.com.samsung.da.progress": state.capitalize()}
+    assert desc.rep_fn(rep) == state
+    assert state in desc.options
+
+
 class TestProgressPercentage:
     """issue #9: device firmware leaves progressPercentage stale (e.g. '1')
     after a cycle ends instead of resetting it, so it must be gated on

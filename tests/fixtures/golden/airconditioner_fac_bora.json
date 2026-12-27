@@ -19,7 +19,7 @@
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.auto_clean_progress": {"href": "/option/autoclean/vs/0", "value": 0, "unit": "%"},
     "sensor.current_temperature_c": {"href": "/temperature/current/0", "value": 31.0, "unit": "°C"},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": null, "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": null, "options": ["ready", "pause"]},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 1278.818, "unit": "kWh"},
     "sensor.humidity": {"href": "/humidity/vs/0", "value": 73.0, "unit": "%"},
     "sensor.odor_controller_progress": {"href": "/mode/vs/0", "value": 0, "unit": "%"},
