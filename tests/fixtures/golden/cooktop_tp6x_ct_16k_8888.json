@@ -28,7 +28,7 @@
     "sensor.burner_5_state": {"href": "/mode/vs/0", "value": "Ready"},
     "sensor.cooktop_device_type": {"href": "/mode/vs/0", "value": "NV9300K-/AA2"},
     "sensor.cooktop_flex_coil": {"href": "/mode/vs/0", "value": "0"},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.main_timer_set": {"href": "/mode/vs/0", "value": 0, "unit": "min"},
     "sensor.main_timer_state": {"href": "/mode/vs/0", "value": "Ready"}
   }

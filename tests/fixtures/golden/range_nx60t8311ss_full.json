@@ -23,7 +23,7 @@
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.cooktop_running_state": {"href": "/cooktopmonitoring/vs/0", "value": "Ready"},
     "sensor.current_temp_c": {"href": "/temperatures/vs/0", "value": null, "unit": "°F"},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 939524.096, "unit": "kWh"},
     "sensor.finish_time": {"href": "/operational/state/vs/0", "value": null},
     "sensor.machine_state": {"href": "/operational/state/vs/0", "value": "idle", "options": ["idle", "active", "pause"]},

@@ -2003,13 +2003,15 @@
       "diagnosis": {
         "name": "Diagnosis",
         "state": {
-          "ready": "Ready"
+          "ready": "Ready",
+          "pause": "Paused"
         }
       },
       "diagnosis_status": {
         "name": "Diagnosis status",
         "state": {
-          "ready": "Ready"
+          "ready": "Ready",
+          "pause": "Paused"
         }
       },
       "drum_clean_cycles_remaining": {
@@ -2211,6 +2213,7 @@
           "delaywash": "Delayed start",
           "weightsensing": "Weight sensing",
           "laundrysensing": "Laundry sensing",
+          "dirtysensing": "Soil sensing",
           "wash": "Washing",
           "rinse": "Rinsing",
           "spin": "Spinning",
@@ -2218,6 +2221,7 @@
           "steaming": "Steaming",
           "airwashing": "Air washing",
           "aidrying": "AI drying",
+          "cleaningfilter": "Cleaning filter",
           "drying": "Drying",
           "dryingwithdooropen": "Venting",
           "cooling": "Cooling",
