@@ -11,7 +11,7 @@
     "select.picture_mode": {"href": "/sec/tv/mode/picture", "value": "modeGame", "options": ["modeGame"]},
     "sensor.channel": {"href": "/sec/tv/channel", "value": null},
     "sensor.illuminance": {"href": "/light/sensor/brightness/vs/0", "value": 0, "unit": "lx"},
-    "sensor.network_connection": {"href": "/WiFiConfResURI", "value": "wifi", "options": ["ethernet", "wifi"]},
+    "sensor.network_connection": {"href": "/sec/tv/networkinfo", "value": "wifi", "options": ["ethernet", "wifi"]},
     "sensor.sound_output": {"href": "/sec/tv/mediaOutput", "value": "Haut-parleur de Projector"}
   }
 }
