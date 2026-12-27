@@ -691,6 +691,22 @@
           "0f": "Gece"
         }
       },
+      "dishwasher_cycle_dw80b7070ap": {
+        "name": "Program",
+        "state": {
+          "82": "Otomatik",
+          "83": "Normal",
+          "84": "Yoğun",
+          "85": "Hassas",
+          "86": "Ekspres 60",
+          "90": "Ön püskürtme",
+          "88": "Kendi kendini temizleme",
+          "8e": "Plastik",
+          "8d": "Tencere ve tavalar",
+          "8f": "Bebek bakımı",
+          "02": "Gece"
+        }
+      },
       "dispense_type": {
         "name": "Dolum türü"
       },
@@ -1987,13 +2003,15 @@
       "diagnosis": {
         "name": "Tanılama",
         "state": {
-          "ready": "Hazır"
+          "ready": "Hazır",
+          "pause": "Duraklatıldı"
         }
       },
       "diagnosis_status": {
         "name": "Tanılama durumu",
         "state": {
-          "ready": "Hazır"
+          "ready": "Hazır",
+          "pause": "Duraklatıldı"
         }
       },
       "drum_clean_cycles_remaining": {
@@ -2195,6 +2213,7 @@
           "delaywash": "Gecikmeli başlatma",
           "weightsensing": "Ağırlık algılanıyor",
           "laundrysensing": "Çamaşır algılanıyor",
+          "dirtysensing": "Kir algılanıyor",
           "wash": "Yıkanıyor",
           "rinse": "Durulanıyor",
           "spin": "Sıkılıyor",
@@ -2202,6 +2221,7 @@
           "steaming": "Buhar uygulanıyor",
           "airwashing": "Havayla yıkanıyor",
           "aidrying": "AI ile kurutuluyor",
+          "cleaningfilter": "Filtre temizleniyor",
           "drying": "Kurutuluyor",
           "dryingwithdooropen": "Havalandırılıyor",
           "cooling": "Soğutma",
