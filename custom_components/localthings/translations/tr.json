@@ -1,0 +1,3798 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "compressor": {
+        "name": "Kompresör çalışıyor"
+      },
+      "water_pump": {
+        "name": "Su pompası çalışıyor"
+      },
+      "backup_heater": {
+        "name": "Yedek ısıtıcı çalışıyor"
+      },
+      "dhw_flow": {
+        "name": "Kullanım sıcak suyu akışı"
+      },
+      "zone1_flow": {
+        "name": "1. bölge su akışı"
+      },
+      "auto_clean_running": {
+        "name": "Otomatik temizlik sürüyor"
+      },
+      "after_run_active": {
+        "name": "Kapanma sonrası çalışma etkin"
+      },
+      "any_burner_active": {
+        "name": "En az bir ocak gözü açık"
+      },
+      "automatic_operation": {
+        "name": "Otomatik çalışma"
+      },
+      "battery_charging": {
+        "name": "Şarj oluyor"
+      },
+      "burner_hot_surface": {
+        "name": "{number}. ocak gözü yüzeyi sıcak"
+      },
+      "burner_pan_detected": {
+        "name": "{number}. ocak gözünde tencere algılandı"
+      },
+      "child_lock": {
+        "name": "Çocuk kilidi"
+      },
+      "cloud_connected": {
+        "name": "Buluta bağlı"
+      },
+      "dustbag_full": {
+        "name": "Toz torbası dolu"
+      },
+      "cooktop_power": {
+        "name": "Ocak gücü"
+      },
+      "cooktop_safety_shutoff_enabled": {
+        "name": "Yüzey ısındığında otomatik kapanma etkin"
+      },
+      "current_limit_enabled": {
+        "name": "Akım sınırı etkin"
+      },
+      "overload_protection_active": {
+        "name": "Aşırı yük koruması etkin"
+      },
+      "odor_controller_active": {
+        "name": "Koku kontrolü etkin"
+      },
+      "cycle_active": {
+        "name": "Çalışıyor"
+      },
+      "defrost_active": {
+        "name": "Buz çözme etkin"
+      },
+      "detergent_low": {
+        "name": "Deterjan az"
+      },
+      "device_active": {
+        "name": "Cihaz etkin"
+      },
+      "door_open": {
+        "name": "Kapı"
+      },
+      "door_1_open": {
+        "name": "1. kapı"
+      },
+      "door_2_open": {
+        "name": "2. kapı"
+      },
+      "door_3_open": {
+        "name": "3. kapı"
+      },
+      "door_4_open": {
+        "name": "4. kapı"
+      },
+      "filter_blockage": {
+        "name": "Filtre tıkanıklığı"
+      },
+      "filter_door_status": {
+        "name": "Filtre kapağı"
+      },
+      "firmware_update": {
+        "name": "Ürün yazılımı güncellemesi var"
+      },
+      "instance_open": {
+        "name": "{instance_name} açık"
+      },
+      "paired_hood_connected": {
+        "name": "Eşleştirilmiş davlumbaz bağlı"
+      },
+      "paired_hood_light": {
+        "name": "Eşleştirilmiş davlumbaz ışığı"
+      },
+      "paired_hood_power": {
+        "name": "Eşleştirilmiş davlumbaz gücü"
+      },
+      "pouring": {
+        "name": "Dolum sürüyor"
+      },
+      "alarm_in_mute": {
+        "name": "Alarm sessizde"
+      },
+      "power_state": {
+        "name": "Güç durumu"
+      },
+      "probe_connected": {
+        "name": "Prob bağlı"
+      },
+      "power_switch": {
+        "name": "Güç"
+      },
+      "rapid_freezing": {
+        "name": "Hızlı dondurma"
+      },
+      "rapid_fridge": {
+        "name": "Hızlı soğutma"
+      },
+      "remote_control": {
+        "name": "Smart Control"
+      },
+      "softener_low": {
+        "name": "Yumuşatıcı az"
+      },
+      "rinse_aid_empty": {
+        "name": "Parlatıcı bitti"
+      },
+      "add_wash_available": {
+        "name": "AddWash kullanımına izin veriliyor"
+      },
+      "add_wash_indicator": {
+        "name": "AddWash hazır"
+      },
+      "pre_wash_selected": {
+        "name": "Ön yıkama seçili"
+      },
+      "delay_wash_set": {
+        "name": "Gecikmeli bitiş ayarlandı"
+      },
+      "stick_ble_connected": {
+        "name": "Dikey süpürge BLE ile bağlı"
+      },
+      "cooktop_burner": {
+        "name": "{number}. ocak gözü"
+      },
+      "beep": {
+        "name": "Bip sesi"
+      },
+      "remind_beep": {
+        "name": "Program sonu hatırlatması"
+      },
+      "display_time_auto_sync": {
+        "name": "Ekran saatini otomatik eşitleme"
+      },
+      "grease_filter_alarm": {
+        "name": "Yağ filtresi alarmı"
+      },
+      "front_vent_open": {
+        "name": "Ön havalandırma"
+      },
+      "dual_setpoint_enabled": {
+        "name": "Çift hedef sıcaklık etkin"
+      },
+      "divider": {
+        "name": "Bölme paneli"
+      },
+      "reservoir_open": {
+        "name": "Su haznesi"
+      },
+      "wrinkle_prevent_active": {
+        "name": "Kırışıklık önleme etkin"
+      },
+      "cooktop_sync_control": {
+        "name": "Senkronize kontrol"
+      },
+      "cooktop_paused": {
+        "name": "Duraklatıldı"
+      },
+      "booster_heater": {
+        "name": "Takviye ısıtıcısı"
+      },
+      "bluetooth_pairing": {
+        "name": "Bluetooth eşleştirme"
+      },
+      "rear_speakers": {
+        "name": "Arka hoparlörler"
+      },
+      "woofer_connection": {
+        "name": "Woofer bağlantısı"
+      },
+      "bluetooth_speaker": {
+        "name": "Bluetooth hoparlör"
+      },
+      "ip_control": {
+        "name": "IP üzerinden kontrol"
+      },
+      "lamp": {
+        "name": "Lamba"
+      },
+      "energy_saving": {
+        "name": "Enerji tasarrufu"
+      },
+      "mop_attached": {
+        "name": "Paspas takılı"
+      },
+      "dust_bag_full": {
+        "name": "İstasyonun toz torbası dolu"
+      },
+      "dock_filter": {
+        "name": "İstasyon filtresi"
+      },
+      "motor_filter": {
+        "name": "Motor filtresi"
+      },
+      "do_not_disturb": {
+        "name": "Rahatsız etme"
+      },
+      "clean_water_tank": {
+        "name": "Temiz su haznesi"
+      },
+      "dirty_water_tank": {
+        "name": "Kirli su haznesi"
+      },
+      "station_water_leak": {
+        "name": "İstasyonda su sızıntısı"
+      },
+      "uv_sterilization": {
+        "name": "UV sterilizasyonu"
+      },
+      "energy_saving_active": {
+        "name": "Enerji tasarrufu etkin"
+      }
+    },
+    "button": {
+      "after_run_cancel": {
+        "name": "Kapanma sonrası çalışmayı iptal et"
+      },
+      "diagnosis_start": {
+        "name": "Tanılamayı başlat"
+      },
+      "auto_clean_start": {
+        "name": "Otomatik temizliği başlat"
+      },
+      "auto_clean_stop": {
+        "name": "Otomatik temizliği durdur"
+      },
+      "air_filter_reset": {
+        "name": "Hava filtresini sıfırla"
+      },
+      "air_filter_pm1_reset": {
+        "name": "PM1.0 filtresini sıfırla"
+      },
+      "hepa_filter_reset": {
+        "name": "HEPA filtresini sıfırla"
+      },
+      "deodor_filter_reset": {
+        "name": "Koku giderici filtreyi sıfırla"
+      },
+      "hood_filter_reset": {
+        "name": "Davlumbaz filtresini sıfırla"
+      },
+      "filter_reset": {
+        "name": "Su filtresini sıfırla"
+      },
+      "freeze_wash_start": {
+        "name": "Freeze Wash işlemini başlat"
+      },
+      "filter_time_reset": {
+        "name": "Filtre süresini sıfırla"
+      },
+      "pause": {
+        "name": "Duraklat"
+      },
+      "selfcheck_start": {
+        "name": "Otomatik kontrolü başlat"
+      },
+      "start": {
+        "name": "Başlat"
+      },
+      "sync_clock": {
+        "name": "Saati eşitle"
+      },
+      "stop": {
+        "name": "Durdur"
+      },
+      "start_cooking": {
+        "name": "Pişirmeyi başlat"
+      },
+      "pair_bluetooth": {
+        "name": "Bluetooth ile eşleştir"
+      },
+      "ambient_mode": {
+        "name": "Ambiyans modu"
+      },
+      "screen_off": {
+        "name": "Ekranı kapat"
+      },
+      "empty_dust_bin": {
+        "name": "Toz haznesini boşalt"
+      },
+      "find_robot": {
+        "name": "Robotu bul"
+      }
+    },
+    "climate": {
+      "airconditioner": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "turbo": "Turbo",
+              "max": "Maksimum"
+            }
+          },
+          "preset_mode": {
+            "state": {
+              "ai_comfort": "AI Konfor",
+              "quiet": "Sessiz",
+              "smart": "Akıllı",
+              "speed": "Hızlı",
+              "nano": "WindFree",
+              "sleep": "Uyku",
+              "nanosleep": "WindFree uyku",
+              "longwind": "Uzun menzilli üfleme",
+              "motionindirect": "Harekete göre dolaylı üfleme",
+              "motiondirect": "Harekete göre doğrudan üfleme",
+              "drycomfort": "Konforlu nem alma",
+              "dlightcool": "d'light Cool",
+              "2step": "2 aşamalı"
+            }
+          }
+        }
+      },
+      "zone_climate": {
+        "name": "1. bölge"
+      },
+      "zone2_climate": {
+        "name": "2. bölge"
+      }
+    },
+    "fan": {
+      "air_purifier_fan": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Otomatik",
+              "smart": "Akıllı",
+              "max": "Maksimum",
+              "mid": "Orta",
+              "windfree": "WindFree",
+              "sleep": "Uyku"
+            }
+          }
+        }
+      },
+      "hood_fan": {
+        "name": "Davlumbaz fanı"
+      }
+    },
+    "light": {
+      "lamp": {
+        "name": "Lamba"
+      },
+      "ambient_light": {
+        "name": "Ortam ışığı"
+      },
+      "paired_hood_light": {
+        "name": "Eşleştirilmiş davlumbaz ışığı"
+      },
+      "drum_light": {
+        "name": "Tambur ışığı"
+      },
+      "hood_light": {
+        "name": "Davlumbaz ışığı"
+      }
+    },
+    "number": {
+      "cook_time": {
+        "name": "Pişirme süresi"
+      },
+      "delay_start_hours": {
+        "name": "Gecikmeli başlatma"
+      },
+      "delay_end_hours": {
+        "name": "Gecikmeli bitiş"
+      },
+      "dispense_capacity": {
+        "name": "Dolum miktarı"
+      },
+      "freezer_setpoint": {
+        "name": "Dondurucu sıcaklık ayarı"
+      },
+      "fridge_setpoint": {
+        "name": "Soğutucu sıcaklık ayarı"
+      },
+      "good_sleep": {
+        "name": "İyi uyku"
+      },
+      "instance_setpoint": {
+        "name": "{instance_name} sıcaklık ayarı"
+      },
+      "oven_setpoint": {
+        "name": "Hedef sıcaklık"
+      },
+      "food_probe_target": {
+        "name": "Gıda probu hedef sıcaklığı"
+      },
+      "paired_hood_shutoff_timer": {
+        "name": "Eşleştirilmiş davlumbaz kapanma zamanlayıcısı"
+      },
+      "sensing_interval": {
+        "name": "AI Purify aralığı"
+      },
+      "setpoint": {
+        "name": "Hedef sıcaklık"
+      },
+      "sound_volume": {
+        "name": "Ses düzeyi"
+      },
+      "speaker_volume": {
+        "name": "Hoparlör ses düzeyi"
+      },
+      "target_humidity": {
+        "name": "Hedef nem"
+      },
+      "tropical_night_mode": {
+        "name": "Tropikal gece modu"
+      },
+      "zone_target_temperature": {
+        "name": "Bölge hedef sıcaklığı"
+      },
+      "audio_sync": {
+        "name": "Ses eşitleme"
+      },
+      "bass": {
+        "name": "Bas"
+      },
+      "channel_level_center": {
+        "name": "Merkez kanal düzeyi"
+      },
+      "channel_level_front": {
+        "name": "Ön kanal düzeyi"
+      },
+      "channel_level_front_top": {
+        "name": "Ön üst kanal düzeyi"
+      },
+      "channel_level_rear": {
+        "name": "Arka kanal düzeyi"
+      },
+      "channel_level_rear_side": {
+        "name": "Arka yan kanal düzeyi"
+      },
+      "channel_level_rear_top": {
+        "name": "Arka üst kanal düzeyi"
+      },
+      "channel_level_side": {
+        "name": "Yan kanal düzeyi"
+      },
+      "channel_level_wide": {
+        "name": "Geniş kanal düzeyi"
+      },
+      "eq_band_1": {
+        "name": "EQ 150 Hz"
+      },
+      "eq_band_2": {
+        "name": "EQ 300 Hz"
+      },
+      "eq_band_3": {
+        "name": "EQ 600 Hz"
+      },
+      "eq_band_4": {
+        "name": "EQ 1.2 kHz"
+      },
+      "eq_band_5": {
+        "name": "EQ 2.5 kHz"
+      },
+      "eq_band_6": {
+        "name": "EQ 5 kHz"
+      },
+      "eq_band_7": {
+        "name": "EQ 10 kHz"
+      },
+      "treble": {
+        "name": "Tiz"
+      },
+      "woofer_level": {
+        "name": "Woofer düzeyi"
+      }
+    },
+    "select": {
+      "north_flap": {
+        "name": "Kuzey kanatçığı",
+        "state": {
+          "stop": "Sabit",
+          "vertical": "Salınım"
+        }
+      },
+      "east_flap": {
+        "name": "Doğu kanatçığı",
+        "state": {
+          "stop": "Sabit",
+          "vertical": "Salınım"
+        }
+      },
+      "south_flap": {
+        "name": "Güney kanatçığı",
+        "state": {
+          "stop": "Sabit",
+          "vertical": "Salınım"
+        }
+      },
+      "west_flap": {
+        "name": "Batı kanatçığı",
+        "state": {
+          "stop": "Sabit",
+          "vertical": "Salınım"
+        }
+      },
+      "welcome_lighting_proximity": {
+        "name": "Karşılama aydınlatması algılama mesafesi",
+        "state": {
+          "nearest": "En yakın",
+          "near": "Yakın",
+          "middle": "Orta",
+          "far": "Uzak"
+        }
+      },
+      "ai_energy_level": {
+        "name": "AI Enerji Modu seviyesi"
+      },
+      "air_filter_threshold": {
+        "name": "Filtre alarm eşiği"
+      },
+      "auto_door_timer": {
+        "name": "Otomatik kapı açma zamanlayıcısı"
+      },
+      "auto_door_mode": {
+        "name": "Otomatik kapı açma modu",
+        "state": {
+          "easy_open": "Kolay açma",
+          "wide_open": "Tam açma"
+        }
+      },
+      "beverage_zone_mode": {
+        "name": "İçecek bölmesi modu",
+        "state": {
+          "sp_ttype_beer_drinks": "İçecek",
+          "sp_ttype_wine_dessert": "Şarap ve tatlı"
+        }
+      },
+      "brightness_level": {
+        "name": "Gece parlaklığı",
+        "state": {
+          "33": "Düşük",
+          "66": "Orta",
+          "100": "Yüksek"
+        }
+      },
+      "cooler_temperature_setpoint": {
+        "name": "Soğutucu sıcaklığı"
+      },
+      "day_brightness": {
+        "name": "Dolap içi parlaklık",
+        "state": {
+          "33": "Düşük",
+          "66": "Orta",
+          "100": "Yüksek"
+        }
+      },
+      "buzzer_sound": {
+        "name": "Uyarı sesi",
+        "state": {
+          "off": "Kapalı",
+          "on": "Açık",
+          "volume_off": "Kapalı",
+          "volume_low": "Düşük",
+          "volume_med": "Orta",
+          "volume_high": "Yüksek"
+        }
+      },
+      "discharging_time": {
+        "name": "Boşaltma süresi",
+        "state": {
+          "1": "1 dakika",
+          "3": "3 dakika"
+        }
+      },
+      "cycle": {
+        "name": "Program"
+      },
+      "detergent_quantity": {
+        "name": "Deterjan miktarı",
+        "state": {
+          "00": "Yok",
+          "01": "Düşük",
+          "02": "Orta",
+          "03": "Yüksek"
+        }
+      },
+      "detergent_concentration": {
+        "name": "Deterjan yoğunluğu",
+        "state": {
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
+        }
+      },
+      "dishwasher_cycle": {
+        "name": "Program",
+        "state": {
+          "80": "Hassas",
+          "83": "Normal",
+          "84": "Yoğun",
+          "86": "Ekspres 60",
+          "90": "Kendi kendini temizleme",
+          "0e": "AI Yıkama",
+          "07": "Ön püskürtme",
+          "8d": "Tencere ve tavalar",
+          "85": "Hassas",
+          "0c": "Ekspres",
+          "0d": "Kendi kendini temizleme",
+          "8e": "Plastik",
+          "8f": "Bebek bakımı",
+          "82": "Otomatik",
+          "8a": "Normal",
+          "a7": "Yoğun",
+          "a8": "Ekspres",
+          "8c": "Ekstra sessiz",
+          "88": "Kendi kendini temizleme",
+          "87": "Yalnızca durulama",
+          "01": "Ön yıkama",
+          "13": "Bardaklar"
+        }
+      },
+      "dishwasher_cycle_dw8700b": {
+        "name": "Program",
+        "state": {
+          "80": "Hassas",
+          "83": "Normal",
+          "84": "Yoğun",
+          "86": "Ekspres 60",
+          "90": "Kendi kendini temizleme",
+          "0e": "AI Yıkama",
+          "07": "Ön püskürtme",
+          "8d": "Tencere ve tavalar",
+          "85": "Hassas",
+          "0c": "Ekspres",
+          "0d": "Kendi kendini temizleme",
+          "8e": "Plastik",
+          "8f": "Bebek bakımı",
+          "82": "Otomatik",
+          "8a": "Eko",
+          "a7": "Yoğun",
+          "a8": "Ekspres",
+          "8c": "Ekstra sessiz",
+          "88": "Kendi kendini temizleme",
+          "87": "Yalnızca durulama",
+          "01": "Ön yıkama"
+        }
+      },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Program",
+        "state": {
+          "83": "Normal",
+          "0e": "AI Yıkama",
+          "07": "Kendi kendini temizleme",
+          "06": "Biberon",
+          "0a": "Buharla yumuşatma",
+          "0b": "Durulama ve kurutma",
+          "03": "Yalnızca kurutma",
+          "8e": "Plastik",
+          "80": "Hassas",
+          "04": "Üst sepet ekspres",
+          "14": "Hızlı",
+          "05": "Soğuk durulama",
+          "a7": "Yoğun",
+          "13": "Bardaklar",
+          "0f": "Gece"
+        }
+      },
+      "dispense_type": {
+        "name": "Dolum türü"
+      },
+      "door_alert": {
+        "name": "Kapı alarmı",
+        "state": {
+          "1": "Alarm 1",
+          "2": "Alarm 2",
+          "3": "Alarm 3",
+          "4": "Alarm 4"
+        }
+      },
+      "dryer_cycle_table_00": {
+        "name": "Program",
+        "state": {
+          "01": "Normal",
+          "9c": "Yoğun",
+          "a5": "Nevresim",
+          "9e": "Kolay ütü",
+          "9b": "Buharlı hijyen+",
+          "27": "Tazeleme",
+          "a0": "Isısız havalandırma",
+          "a4": "Zaman ayarlı kurutma",
+          "a6": "Hızlı kurutma",
+          "a3": "Spor giysileri",
+          "a2": "Hassaslar",
+          "9a": "Pamuklu",
+          "ca": "Havayla yıkama",
+          "db": "Süper hızlı",
+          "99": "Karışık çamaşırlar",
+          "93": "Ütü kuruluğu",
+          "b5": "Yünlü",
+          "d7": "Dış giyim bakımı",
+          "96": "Soğuk hava",
+          "97": "Sıcak hava",
+          "7f": "Zaman ayarlı kurutma",
+          "98": "Hızlı kurutma 35",
+          "eb": "Hassaslar",
+          "b6": "Sentetikler",
+          "94": "Havlular",
+          "a1": "Kırışıklık giderme",
+          "ad": "Gömlek ve bluz",
+          "ae": "İç çamaşırı",
+          "af": "Kazak",
+          "b0": "Aksesuar",
+          "92": "Havayla yıkama",
+          "b4": "Dış giyim bakımı",
+          "95": "Zaman ayarlı kurutma",
+          "f1": "Pamuklu",
+          "2c": "Sentetikler",
+          "23": "Hassaslar",
+          "ce": "Nevresim",
+          "56": "Havlular",
+          "24": "Zaman ayarlı kurutma",
+          "25": "Hızlı kurutma",
+          "ec": "Gömlekler",
+          "0b": "Havayla tazeleme",
+          "0d": "Havayla nevresim bakımı",
+          "0c": "Havayla hijyen",
+          "87": "Rafta kurutma",
+          "0e": "Yoğun",
+          "15": "Kolay ütü",
+          "65": "Yünlü",
+          "74": "Spor giysileri",
+          "7d": "Tazeleme",
+          "7e": "Isısız havalandırma",
+          "82": "Az yük",
+          "83": "40 dk. ekspres"
+        }
+      },
+      "dryer_cycle_table_03": {
+        "name": "Program",
+        "state": {
+          "01": "Normal",
+          "06": "Zaman ayarlı kurutma",
+          "16": "Pamuklu",
+          "17": "Süper hızlı",
+          "18": "Sentetikler",
+          "19": "Hassaslar",
+          "20": "Ütü kuruluğu",
+          "21": "Hijyenik bakım",
+          "22": "Sessiz kurutma",
+          "23": "35 dk. hızlı kurutma",
+          "24": "Soğuk hava",
+          "25": "Sıcak hava",
+          "26": "Havayla yıkama",
+          "27": "Zaman ayarlı kurutma",
+          "29": "AI Kurutma",
+          "2a": "Hijyenik bakım+",
+          "1a": "Yünlü",
+          "1b": "Nevresim",
+          "1c": "Gömlekler",
+          "43": "Gömlekler",
+          "1d": "Havlular",
+          "1e": "Dış giyim",
+          "1f": "Karışık çamaşırlar",
+          "2b": "Otomatik kazan kurutma",
+          "4c": "Havayla tazeleme",
+          "51": "Eko pamuklu",
+          "53": "AI Kurutma+",
+          "4e": "Kendi kendine kurutma",
+          "02": "AI Kurutma",
+          "03": "Süper hızlı",
+          "05": "Nevresim",
+          "07": "Hassaslar",
+          "09": "Gömlekler",
+          "0b": "Dolgulu giysi bakımı",
+          "0c": "Su geçirmez dış giyim bakımı",
+          "0e": "Havlular",
+          "0f": "Yünlü",
+          "11": "Soğuk hava",
+          "28": "Sıcak havayla iç hazne hijyeni",
+          "37": "Bluzlar",
+          "38": "Ütü kuruluğu",
+          "39": "Oda nemini alma",
+          "3a": "Hijyenik bakım",
+          "3b": "Nevresim ve toz giderme",
+          "3c": "Spor giysileri",
+          "3d": "Kot",
+          "2f": "Yoğun",
+          "30": "Spor giysileri",
+          "32": "Kolay ütü",
+          "33": "Buharlı hijyen+",
+          "34": "Buharla tazeleme",
+          "35": "Kırışıklık giderme",
+          "36": "Isısız havalandırma",
+          "3e": "Az yük",
+          "2e": "Eko normal",
+          "42": "Tazeleme",
+          "44": "Hızlı kurutma",
+          "47": "Evcil hayvan bakımı (kurutma)"
+        }
+      },
+      "dryer_dry_level": {
+        "name": "Kurutma seviyesi",
+        "state": {
+          "none": "Kapalı",
+          "damp": "Nemli",
+          "less": "Az",
+          "normal": "Normal",
+          "more": "Fazla",
+          "very": "Çok"
+        }
+      },
+      "drying_temperature": {
+        "name": "Isı",
+        "state": {
+          "none": "Isısız",
+          "extra_low": "Çok düşük",
+          "low": "Düşük",
+          "medium_low": "Orta düşük",
+          "medium": "Orta",
+          "high": "Yüksek"
+        }
+      },
+      "favorite_capacity": {
+        "name": "Favori dolum miktarı"
+      },
+      "favorite_hotwater_temperature": {
+        "name": "Favori sıcak su sıcaklığı"
+      },
+      "filter_alarm_time": {
+        "name": "Filtre alarm aralığı",
+        "state": {
+          "180": "180 saat",
+          "300": "300 saat",
+          "500": "500 saat",
+          "700": "700 saat"
+        }
+      },
+      "finish_sound": {
+        "name": "Bitiş sesi",
+        "state": {
+          "off": "Kapalı",
+          "on": "Açık"
+        }
+      },
+      "flex_zone_mode": {
+        "name": "Flex bölmesi modu",
+        "state": {
+          "cv_ttype_rf9000a_fridge": "Soğutucu",
+          "cv_ttype_rf9000a_freeze": "Dondurma",
+          "cv_ttype_rf9000a_softfreeze": "Hafif dondurma",
+          "cv_ttype_rf9000a_meat_fish": "Et ve balık",
+          "cv_ttype_rf9000a_fruit_veggies": "Meyve ve sebze",
+          "cv_ttype_rf9000a_beverage": "İçecek",
+          "cv_fdr_wine": "Şarap",
+          "cv_fdr_deli": "Şarküteri",
+          "cv_fdr_beverage": "İçecek",
+          "cv_fdr_meat": "Et",
+          "cv_fdr_soft_freezer": "Hafif dondurucu",
+          "fconvert_freezer": "Dondurma",
+          "fconvert_fridge": "Soğutucu",
+          "fconvert_off": "Kapalı",
+          "cv_ttype_freezer": "Dondurucu",
+          "cv_ttype_soft_freezer": "Hafif dondurucu",
+          "cv_ttype_chill": "Yoğun soğutma",
+          "cv_ttype_cool": "Soğutma",
+          "cv_ttype_ferment": "Fermantasyon",
+          "cv_ttype_kimchi_warm": "Kimchi, düşük",
+          "cv_ttype_kimchi_normal": "Kimchi",
+          "cv_ttype_kimchi_cold": "Kimchi, yüksek"
+        }
+      },
+      "rinse_aid_dose": {
+        "name": "Parlatıcı dozu",
+        "state": {
+          "0": "Kapalı",
+          "1": "Çok düşük",
+          "2": "Düşük",
+          "3": "Orta düşük",
+          "4": "Orta",
+          "5": "Yüksek",
+          "6": "Çok yüksek"
+        }
+      },
+      "heated_dry": {
+        "name": "Akıllı kurutma",
+        "state": {
+          "off": "Kapalı",
+          "low": "Düşük",
+          "high": "Yüksek",
+          "extra_high": "Ekstra yüksek"
+        }
+      },
+      "hot_water_temperature": {
+        "name": "Sıcak su sıcaklığı"
+      },
+      "ice_type": {
+        "name": "{instance_name} türü",
+        "state": {
+          "off": "Kapalı",
+          "whiskey_iceball_3": "Günde 3 küre",
+          "whiskey_iceball_6": "Günde 6 küre",
+          "whiskey_iceball_9": "Günde 9 küre"
+        }
+      },
+      "led_brightness": {
+        "name": "Kapı LED parlaklığı",
+        "state": {
+          "low": "Düşük",
+          "high": "Yüksek"
+        }
+      },
+      "led_night_brightness": {
+        "name": "Kapı LED gece parlaklığı",
+        "state": {
+          "low": "Düşük",
+          "high": "Yüksek"
+        }
+      },
+      "range_temperature_unit": {
+        "name": "Sıcaklık birimi",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
+      "cooking_mode": {
+        "name": "Pişirme modu",
+        "state": {
+          "no_operation": "İşlem yok",
+          "micro_wave": "Mikrodalga",
+          "micro_wave_grill": "Mikrodalga + ızgara",
+          "micro_wave_convection": "Mikrodalga + fanlı pişirme",
+          "convection": "Fanlı pişirme",
+          "air_fryer": "Sıcak havayla kızartma",
+          "grill": "Izgara",
+          "autocook": "Otomatik pişirme",
+          "autocook_custom": "Otomatik pişirme (özel)",
+          "deodorization": "Koku giderme",
+          "keep_warm": "Sıcak tutma"
+        }
+      },
+      "oven_mode": {
+        "name": "Pişirme modu",
+        "state": {
+          "no_operation": "İşlem yok",
+          "bake": "Fırında pişirme",
+          "broil": "Üst ızgara",
+          "convection": "Fanlı pişirme",
+          "convection_bake": "Fanlı fırında pişirme",
+          "convection_broil": "Fanlı üst ızgara",
+          "frozen_pizza_plus": "Dondurulmuş pizza+",
+          "slow_cook": "Yavaş pişirme",
+          "plate_warm": "Tabak ısıtma",
+          "air_fry": "Sıcak havayla kızartma",
+          "convection_roast": "Fanlı kızartma",
+          "keep_warm": "Sıcak tutma",
+          "bread_proof": "Hamur mayalama",
+          "dehydrate": "Kurutma",
+          "self_clean": "Kendi kendini temizleme",
+          "air_fryer": "Sıcak havayla kızartma",
+          "upper_broil": "Üst bölmede ızgara",
+          "upper_convection_bake": "Üst bölmede fanlı pişirme",
+          "upper_convection_roast": "Üst bölmede fanlı kızartma",
+          "lower_bake": "Alt bölmede pişirme",
+          "lower_convection_bake": "Alt bölmede fanlı pişirme",
+          "steam_bake": "Buharlı pişirme",
+          "steam_roast": "Buharlı kızartma",
+          "upper_steam_bake": "Üst bölmede buharlı pişirme",
+          "descale": "Kireç çözme",
+          "drain": "Su boşaltma",
+          "healthycook1": "Sağlıklı pişirme 1",
+          "healthycook2": "Sağlıklı pişirme 2",
+          "healthycook3": "Sağlıklı pişirme 3",
+          "healthycook4": "Sağlıklı pişirme 4",
+          "healthycook5": "Sağlıklı pişirme 5",
+          "healthycook6": "Sağlıklı pişirme 6",
+          "upper_healthycook1": "Üst bölmede sağlıklı pişirme 1",
+          "upper_healthycook2": "Üst bölmede sağlıklı pişirme 2",
+          "upper_healthycook3": "Üst bölmede sağlıklı pişirme 3",
+          "upper_healthycook4": "Üst bölmede sağlıklı pişirme 4",
+          "lower_healthycook1": "Alt bölmede sağlıklı pişirme 1",
+          "lower_healthycook2": "Alt bölmede sağlıklı pişirme 2",
+          "lower_healthycook3": "Alt bölmede sağlıklı pişirme 3",
+          "lower_healthycook4": "Alt bölmede sağlıklı pişirme 4"
+        }
+      },
+      "operating_mode": {
+        "name": "Çalışma modu"
+      },
+      "kimchi_zone_mode": {
+        "name": "{instance_name} saklama modu",
+        "state": {
+          "off": "Kapalı",
+          "kimchi_storage_normal": "Kimchi",
+          "kimchi_storage_cold": "Kimchi, yüksek",
+          "kimchi_storage_warm": "Kimchi, düşük",
+          "kimchi_storage_low_salt_normal": "Az tuzlu kimchi",
+          "kimchi_storage_low_salt_cold": "Az tuzlu kimchi, yüksek",
+          "kimchi_storage_low_salt_warm": "Az tuzlu kimchi, düşük",
+          "kimchi_storage_crunfch": "Çıtır kimchi",
+          "kimchi_storage_buy": "Hazır kimchi",
+          "storage_fridge_normal": "Soğutucu",
+          "storage_fridge_cold": "Soğutucu, yüksek",
+          "storage_fridge_warm": "Soğutucu, düşük",
+          "storage_fridge": "Soğutucu",
+          "storage_freezer_normal": "Dondurucu",
+          "storage_freezer_cold": "Dondurucu, yüksek",
+          "storage_freezer_warm": "Dondurucu, düşük",
+          "storage_freezer": "Dondurucu",
+          "kimchi_ripe_low_temp": "Düşük sıcaklıkta kimchi olgunlaştırma",
+          "kimchi_ripe_normal_temp": "Oda sıcaklığında kimchi olgunlaştırma",
+          "kimchi_ripe_kkakdugi": "Kkakdugi olgunlaştırma",
+          "kimchi_ripe_dongchimi": "Dongchimi olgunlaştırma",
+          "meat_ripe_normal": "Et dinlendirme",
+          "storage_meat": "Et ve balık",
+          "storage_fridge_vegetables_fruit": "Meyve ve sebze",
+          "storage_fresh_cereal": "Tahıllar",
+          "storage_fridge_drink": "İçecekler",
+          "storage_fresh_wine": "Şarap",
+          "storage_fresh_potato_banana": "Patates ve muz",
+          "newmode_kimchi_0000": "Yeni mod"
+        }
+      },
+      "pantry_zone_mode": {
+        "name": "Kiler bölmesi modu",
+        "state": {
+          "fdr_wine": "Şarap",
+          "fdr_deli": "Şarküteri",
+          "fdr_drinks": "İçecekler",
+          "ttype_meat_fish": "Et ve balık",
+          "ttype_rf9000a_fridge": "Soğutucu"
+        }
+      },
+      "winecellar_pantry_zone_mode": {
+        "name": "Kiler bölmesi modu",
+        "state": {
+          "processed_meat": "İşlenmiş et",
+          "cheese": "Peynir",
+          "nuts": "Kuruyemiş",
+          "fruit": "Meyve",
+          "wine": "Şarap"
+        }
+      },
+      "range_burner_power_level": {
+        "name": "{number}. ocak gözü güç seviyesi",
+        "state": {
+          "0": "Kapalı",
+          "boost": "Güç artırma",
+          "simmer": "Kısık ateşte pişirme"
+        }
+      },
+      "range_hood_lamp_brightness": {
+        "name": "Lamba parlaklığı",
+        "state": {
+          "1": "Seviye 1",
+          "2": "Seviye 2"
+        }
+      },
+      "rinse_cycles": {
+        "name": "Durulama sayısı"
+      },
+      "laundry_out_time": {
+        "name": "Çamaşırları çıkarma hatırlatması",
+        "state": {
+          "0": "Kapalı",
+          "30": "30 dakikada bir",
+          "60": "60 dakikada bir",
+          "90": "90 dakikada bir"
+        }
+      },
+      "sensing_mode": {
+        "name": "AI Purify işlemi",
+        "state": {
+          "off": "Yalnızca algılama",
+          "airpurify": "Otomatik temizlik",
+          "alarm": "Bildirim al"
+        }
+      },
+      "softener_concentration": {
+        "name": "Yumuşatıcı yoğunluğu",
+        "state": {
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
+        }
+      },
+      "softener_quantity": {
+        "name": "Yumuşatıcı miktarı",
+        "state": {
+          "00": "Yok",
+          "01": "Düşük",
+          "02": "Orta",
+          "03": "Yüksek"
+        }
+      },
+      "soil_level": {
+        "name": "Kir seviyesi",
+        "state": {
+          "none": "Yok",
+          "extra_light": "Çok az kirli",
+          "light": "Az kirli",
+          "normal": "Normal",
+          "heavy": "Kirli",
+          "extra_heavy": "Çok kirli"
+        }
+      },
+      "sound_mode": {
+        "name": "Ses modu",
+        "state": {
+          "voice": "Sesli anlatım",
+          "tone": "Ton",
+          "mute": "Sessiz"
+        }
+      },
+      "sound_tone": {
+        "name": "Ses tonu"
+      },
+      "energy_saving_mode": {
+        "name": "Enerji tasarrufu modu"
+      },
+      "air_purifier_sound_mode": {
+        "name": "Ses modu",
+        "state": {
+          "mute": "Sessiz",
+          "buzzer": "Sesli uyarı"
+        }
+      },
+      "water_purifier_sound_mode": {
+        "name": "Ses modu",
+        "state": {
+          "voice": "Sesli anlatım",
+          "fixedtone": "Sabit ton",
+          "mute": "Sessiz"
+        }
+      },
+      "spin_speed": {
+        "name": "Sıkma hızı",
+        "state": {
+          "rinse_hold": "Suda bekletme",
+          "no_spin": "Sıkma yok",
+          "low": "Düşük",
+          "medium": "Orta",
+          "high": "Yüksek",
+          "extra_low": "Çok düşük",
+          "extra_high": "Ekstra yüksek",
+          "400": "400 dev/dk",
+          "600": "600 dev/dk",
+          "800": "800 dev/dk",
+          "1000": "1000 dev/dk",
+          "1200": "1200 dev/dk",
+          "1400": "1400 dev/dk",
+          "1600": "1600 dev/dk"
+        }
+      },
+      "dryer_temperature": {
+        "name": "Sıcaklık",
+        "state": {
+          "none": "Yok",
+          "extra_low": "Çok düşük",
+          "low": "Düşük",
+          "medium_low": "Orta düşük",
+          "medium": "Orta",
+          "high": "Yüksek"
+        }
+      },
+      "wash_temperature": {
+        "name": "Yıkama sıcaklığı",
+        "state": {
+          "none": "Yok",
+          "cold": "Soğuk",
+          "cool": "Soğutma",
+          "warm": "Ilık",
+          "hot": "Sıcak",
+          "extra_hot": "Çok sıcak",
+          "tap_cold": "Soğuk musluk suyu",
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "70": "70 °C",
+          "75": "75 °C",
+          "80": "80 °C",
+          "90": "90 °C",
+          "95": "95 °C"
+        }
+      },
+      "washer_cycle_table_00": {
+        "name": "Program",
+        "state": {
+          "01": "Normal",
+          "11": "Yünlü",
+          "19": "Durulama + sıkma",
+          "1b": "Kaynatmalı yıkama",
+          "1e": "Çocuk giysileri",
+          "1f": "Günlük yıkama",
+          "2c": "Sentetikler",
+          "2f": "Pamuklu",
+          "30": "Kot",
+          "31": "Koyu renkliler",
+          "33": "Eko tambur temizliği",
+          "34": "Süper eko yıkama",
+          "35": "Dış giyim bakımı",
+          "37": "Bebek bakımı",
+          "3a": "Nevresim",
+          "3b": "Yalnızca sıkma",
+          "3e": "Optimum yıkama",
+          "3f": "Kolay ütü eko pamuklu",
+          "41": "Bahçe giysileri",
+          "42": "Spor giysileri",
+          "43": "Hijyen",
+          "47": "Süper hızlı",
+          "48": "Hassaslar",
+          "50": "Pamuklu kurutma",
+          "51": "Sentetik kurutma",
+          "55": "Beyazlar",
+          "57": "Kendi kendini temizleme+",
+          "5b": "Pamuklu",
+          "5c": "Ekstra hızlı",
+          "5d": "Süper eko yıkama",
+          "5e": "Hassaslar",
+          "5f": "Bebek bakımı",
+          "60": "Dış giyim",
+          "61": "Koyu renkliler",
+          "63": "Tambur temizliği",
+          "64": "Durulama + sıkma",
+          "65": "Yünlü",
+          "66": "Nevresim",
+          "67": "Sentetikler",
+          "68": "E pamuklu",
+          "6b": "Yalnızca sıkma",
+          "6c": "Kot",
+          "70": "Yoğun",
+          "71": "Nevresim",
+          "72": "Hijyen",
+          "73": "Durulama + sıkma",
+          "74": "Spor giysileri",
+          "75": "Hassaslar",
+          "77": "Kolay ütü",
+          "78": "Hızlı yıkama",
+          "91": "Kendi kendini temizleme",
+          "94": "Havlular",
+          "9c": "Yoğun",
+          "9d": "Durulama + sıkma",
+          "9e": "Kolay ütü",
+          "9f": "Hızlı yıkama",
+          "a2": "Hassaslar",
+          "a3": "Spor giysileri",
+          "a5": "Nevresim",
+          "a9": "Hijyen",
+          "aa": "Beyazlar",
+          "ab": "Eko soğuk",
+          "b1": "Kendi kendini temizleme+",
+          "ba": "Su boşaltma ve sıkma",
+          "bd": "Otomatik optimum yıkama",
+          "c7": "Eko tambur temizliği",
+          "ca": "Havayla yıkama",
+          "d0": "Pamuklu",
+          "d1": "E pamuklu",
+          "d2": "Sentetikler",
+          "d3": "Hassaslar",
+          "d4": "Durulama + sıkma",
+          "d5": "Tambur temizliği",
+          "d6": "Nevresim",
+          "d7": "Dış giyim bakımı",
+          "d8": "Yünlü",
+          "da": "Süper eko yıkama",
+          "db": "Süper hızlı",
+          "dc": "15 dk. hızlı yıkama",
+          "e3": "Günlük yıkama",
+          "e4": "Alerjen giderme",
+          "e7": "Hızlı yıkama ve kurutma",
+          "be": "Pamuklu",
+          "bf": "Yünlü",
+          "c2": "Bebek bakımı",
+          "e5": "Havlular",
+          "c3": "Dış giyim",
+          "c1": "Güçlü köpük",
+          "3c": "Enerji tasarrufu",
+          "0e": "Yoğun",
+          "15": "Kolay ütü",
+          "16": "Spor giysileri",
+          "21": "Havlular",
+          "f2": "Derinlemesine buhar",
+          "f3": "Alerjen",
+          "f4": "15 dk. ekspres",
+          "f5": "Kendi kendini temizleme+"
+        }
+      },
+      "washer_cycle_table_02": {
+        "name": "Program",
+        "state": {
+          "01": "Normal",
+          "02": "Ekstra yoğun",
+          "03": "Süper eko yıkama",
+          "04": "Hızlı yıkama",
+          "05": "Yünlü ve iç çamaşırı",
+          "06": "Nevresim",
+          "07": "Dış giyim",
+          "08": "Durulama + sıkma",
+          "09": "Tambur temizliği",
+          "0a": "Havlular",
+          "0b": "Kaynatmalı yıkama",
+          "0c": "Bebek bakımı",
+          "0d": "Yalnızca sıkma",
+          "0e": "Bulutlu gün",
+          "0f": "Saf yıkama",
+          "10": "Sıkarak kurutma",
+          "11": "Yazlık nevresim",
+          "12": "Pamuklular",
+          "13": "Siyah pamuklular",
+          "14": "Hassas iç çamaşırları",
+          "15": "Spor giysileri",
+          "16": "Bluzlar",
+          "17": "İndirilen",
+          "18": "Yumuşak köpük",
+          "19": "AI Yıkama",
+          "1a": "Gömlekler",
+          "1b": "Pamuklu",
+          "1c": "Eko 40-60",
+          "1d": "Süper hızlı",
+          "1e": "15 dk. hızlı yıkama",
+          "1f": "Yoğun soğuk yıkama",
+          "20": "Hijyenik buhar",
+          "21": "Renkliler",
+          "22": "Yünlü",
+          "23": "Dış giyim",
+          "24": "Nevresim",
+          "25": "Sentetikler",
+          "26": "Hassaslar",
+          "27": "Durulama + sıkma",
+          "28": "Su boşaltma ve sıkma",
+          "29": "Tambur temizliği+",
+          "2a": "Kot pantolon",
+          "2b": "AI Yıkama",
+          "2d": "Sessiz yıkama",
+          "2e": "Bebek bakımı",
+          "2f": "Spor giysileri",
+          "30": "Bulutlu gün",
+          "32": "Gömlekler",
+          "33": "Havlular",
+          "34": "Karışık",
+          "35": "E pamuklu",
+          "36": "Yıkama ve kurutma",
+          "37": "Havayla yıkama",
+          "38": "Pamuklu kurutma",
+          "39": "Sentetik kurutma",
+          "3a": "Tambur temizliği",
+          "51": "Süper hızlı",
+          "52": "Eko soğuk",
+          "53": "Yoğun",
+          "54": "Havlular",
+          "55": "Spor giysileri",
+          "56": "Nevresim",
+          "57": "Hassaslar",
+          "5a": "Buharlı hijyen",
+          "5b": "Az yük",
+          "5e": "Durulama + sıkma",
+          "60": "Kendi kendini temizleme+",
+          "64": "Buharlı beyazlar",
+          "65": "Renkliler",
+          "66": "Kot",
+          "69": "AI Yıkama",
+          "6a": "Yünlü",
+          "6b": "Kot",
+          "6c": "Bluzlar",
+          "6d": "Hassaslar",
+          "6e": "Spor giysileri",
+          "6f": "Nevresim",
+          "70": "Havlular",
+          "71": "Hızlı yıkama",
+          "72": "Gömlekler",
+          "73": "Hijyen",
+          "74": "Tambur temizliği",
+          "75": "Dış giyim",
+          "76": "Bebek bakımı",
+          "77": "Pamuklular",
+          "78": "Durulama + sıkma",
+          "79": "Yalnızca sıkma",
+          "7c": "Beyazlar",
+          "7d": "Nevresim ve su geçirmez kumaşlar",
+          "7e": "Kendi kendini temizleme",
+          "7f": "Yünlü ve hassas",
+          "85": "Buharlı normal",
+          "86": "Derinlemesine yıkama",
+          "87": "İndir",
+          "88": "Evcil hayvan bakımı",
+          "8b": "Hızlı yıkama",
+          "8c": "AI OptiWash",
+          "8f": "Yoğun soğuk yıkama",
+          "96": "Daha az mikrofiber",
+          "a0": "15 dk. hızlı yıkama",
+          "b0": "Karışık çamaşırlar",
+          "58": "Yünlü",
+          "5c": "Dış giyim",
+          "5d": "Güçlü durulama",
+          "5f": "Yalnızca sıkma",
+          "63": "Güçlü buhar",
+          "67": "Buharla alerjen giderme",
+          "68": "Buharlı hacimli çamaşırlar",
+          "a1": "Normal",
+          "a7": "Ürün bakımı",
+          "a9": "Tide Pod soğuk",
+          "ad": "AI OptiWash+Dry",
+          "59": "Kolay ütü",
+          "a8": "Zaman ayarlı kurutma",
+          "aa": "Isısız havalandırma",
+          "92": "Kot pantolon",
+          "91": "Enerji tasarrufu",
+          "4f": "Eko kazan temizliği",
+          "4d": "Güçlü kazan temizliği"
+        }
+      },
+      "washer_dry_level": {
+        "name": "Kurutma seviyesi",
+        "state": {
+          "30": "30 dk.",
+          "60": "1 saat",
+          "90": "1 saat 30 dk.",
+          "120": "2 saat",
+          "180": "3 saat",
+          "240": "4 saat",
+          "none": "Kapalı",
+          "cupboard": "Dolap kuruluğu",
+          "damp": "Nemli",
+          "less": "Az",
+          "normal": "Normal",
+          "more": "Fazla",
+          "very": "Çok"
+        }
+      },
+      "zone_mode": {
+        "name": "Bölge modu"
+      },
+      "watertank_light_color": {
+        "name": "Su haznesi ışık rengi",
+        "state": {
+          "warmwhite": "Sıcak beyaz",
+          "naturalwhite": "Doğal beyaz",
+          "coolwhite": "Soğuk beyaz",
+          "green": "Yeşil",
+          "purple": "Mor",
+          "blue": "Mavi",
+          "orange": "Turuncu",
+          "pink": "Pembe"
+        }
+      },
+      "watertank_light_brightness": {
+        "name": "Su haznesi ışık parlaklığı"
+      },
+      "air_filter_pm1_threshold": {
+        "name": "PM1 filtresi alarm eşiği"
+      },
+      "freezer_temperature_setpoint": {
+        "name": "Dondurucu sıcaklığı"
+      },
+      "edge_lighting_mode": {
+        "name": "Kenar aydınlatması modu",
+        "state": {
+          "smart": "Akıllı",
+          "high": "Yüksek",
+          "low": "Düşük"
+        }
+      },
+      "edge_lighting_color": {
+        "name": "Kenar aydınlatması rengi",
+        "state": {
+          "3000k": "3000 K",
+          "4000k": "4000 K",
+          "6500k": "6500 K"
+        }
+      },
+      "indicator_light_mode": {
+        "name": "Gösterge ışığı modu",
+        "state": {
+          "smart": "Akıllı",
+          "high": "Yüksek",
+          "low": "Düşük"
+        }
+      },
+      "always_on_display_mode": {
+        "name": "Her zaman açık ekran modu",
+        "state": {
+          "always": "Her zaman",
+          "scheduled": "Zamanlanmış"
+        }
+      },
+      "ventilation_mode": {
+        "name": "Mod",
+        "state": {
+          "purification": "Arıtma",
+          "ventilation": "Havalandırma",
+          "smartventilation": "Akıllı havalandırma",
+          "aicomfort": "AI Konfor",
+          "autoventilation": "Otomatik havalandırma",
+          "freshairintake": "Taze hava girişi",
+          "indoorpurification": "İç ortam havasını arıtma",
+          "indoordehumidification": "İç ortam nemini alma"
+        }
+      },
+      "dry_time": {
+        "name": "Kurutma süresi"
+      },
+      "booster_fan_mode": {
+        "name": "Takviye fanı modu",
+        "state": {
+          "off": "Kapalı",
+          "auto": "Otomatik",
+          "high": "Yüksek",
+          "medium": "Orta"
+        }
+      },
+      "booster_light_color_temperature": {
+        "name": "Takviye ünitesi ışık renk sıcaklığı",
+        "state": {
+          "3000k": "3000 K",
+          "4000k": "4000 K",
+          "6500k": "6500 K"
+        }
+      },
+      "booster_light_brightness": {
+        "name": "Takviye ünitesi ışık parlaklığı",
+        "state": {
+          "smart": "Akıllı",
+          "high": "Yüksek",
+          "low": "Düşük"
+        }
+      },
+      "booster_oscillation_angle": {
+        "name": "Takviye ünitesi salınım açısı",
+        "state": {
+          "normal": "Normal",
+          "circulation": "Hava dolaşımı",
+          "right_narrow": "Sağa dar açı",
+          "right_wide": "Sağa geniş açı",
+          "left_narrow": "Sola dar açı",
+          "left_wide": "Sola geniş açı"
+        }
+      },
+      "ai_motion_wind": {
+        "name": "AI Motion Wind",
+        "state": {
+          "off": "Kapalı",
+          "surround": "Çevresel",
+          "longreach": "Uzun menzil",
+          "down": "Aşağı",
+          "power": "Güçlü",
+          "windfree": "Wind-Free",
+          "aidirect": "AI doğrudan üfleme",
+          "aiindirect": "AI dolaylı üfleme"
+        }
+      },
+      "motion_detect_wind": {
+        "name": "Hareket algılamalı üfleme modu",
+        "state": {
+          "off": "Kapalı",
+          "direct": "Doğrudan",
+          "indirect": "Dolaylı"
+        }
+      },
+      "wash_zone": {
+        "name": "Yıkama bölgesi",
+        "state": {
+          "on_on": "Her iki sepet",
+          "off_on": "Yalnızca alt sepet",
+          "on_off": "Yalnızca üst sepet"
+        }
+      },
+      "lamp_level": {
+        "name": "Lamba seviyesi",
+        "state": {
+          "off": "Kapalı",
+          "low": "Düşük",
+          "high": "Yüksek"
+        }
+      },
+      "ambient_light_color": {
+        "name": "Ortam ışığı rengi",
+        "state": {
+          "natural": "Doğal",
+          "cool": "Soğutma",
+          "warm": "Ilık"
+        }
+      },
+      "audio_prompt_language": {
+        "name": "Sesli yönlendirme dili",
+        "state": {
+          "eng": "İngilizce",
+          "deu": "Almanca",
+          "fra": "Fransızca",
+          "kor": "Korece",
+          "spa": "İspanyolca",
+          "eng_uk": "İngilizce (Birleşik Krallık)",
+          "ita": "İtalyanca"
+        }
+      },
+      "tv_remote": {
+        "name": "TV uzaktan kumandası",
+        "state": {
+          "tv_remote_all": "Tüm kumandalar",
+          "tv_remote_off": "Kapalı",
+          "tv_remote_samsung": "Yalnızca Samsung kumandaları"
+        }
+      },
+      "equalizer": {
+        "name": "Ekolayzır",
+        "state": {
+          "none": "Yok",
+          "pop": "Pop",
+          "jazz": "Caz",
+          "classic": "Klasik",
+          "custom": "Özel"
+        }
+      },
+      "cleaning_mode": {
+        "name": "Temizlik modu",
+        "state": {
+          "auto": "Otomatik",
+          "part": "Noktasal",
+          "repeat": "Tekrarla",
+          "manual": "Manuel",
+          "stop": "Durdur",
+          "map": "Harita",
+          "spot": "Noktasal",
+          "area": "Oda",
+          "object": "Nesne"
+        }
+      },
+      "robot_sound": {
+        "name": "Ses",
+        "state": {
+          "soundeffect": "Ses efektleri",
+          "mute": "Sessiz",
+          "voice": "Sesli anlatım",
+          "voicefeed": "Sesli anlatım"
+        }
+      },
+      "smart_ventilate_mode": {
+        "name": "Akıllı havalandırma modu",
+        "state": {
+          "sensing": "Yalnızca algılama",
+          "alarm": "Bildirim al",
+          "airpurify": "Sessizce havalandır"
+        }
+      },
+      "picture_mode": {
+        "name": "Görüntü modu"
+      },
+      "rear_speaker_position": {
+        "name": "Arka hoparlör konumu",
+        "state": {
+          "front": "Ön",
+          "rear": "Arka"
+        }
+      },
+      "open_app": {
+        "name": "Uygulama aç"
+      },
+      "cleaning_method": {
+        "name": "Temizlik yöntemi",
+        "state": {
+          "vacuum": "Süpürme",
+          "mop": "Paspaslama",
+          "atonce": "Süpürme ve paspaslama",
+          "mopaftervacuum": "Süpürdükten sonra paspaslama"
+        }
+      },
+      "water_level": {
+        "name": "Su seviyesi",
+        "state": {
+          "veryhigh": "Çok yüksek",
+          "high": "Yüksek",
+          "med": "Orta",
+          "low": "Düşük",
+          "verylow": "Çok düşük"
+        }
+      },
+      "cleaning_option": {
+        "name": "Temizlik seçeneği",
+        "state": {
+          "daily": "Günlük",
+          "intensive": "Yoğun",
+          "light": "Hafif"
+        }
+      },
+      "vertical_angle": {
+        "name": "Dikey kanat açısı"
+      },
+      "horizontal_angle": {
+        "name": "Yatay kanat açısı"
+      },
+      "erv_mode": {
+        "name": "Mod",
+        "state": {
+          "auto": "Otomatik",
+          "heatex": "Isı değişimi",
+          "bypass": "Baypas",
+          "sleep": "Uyku"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Fan hızı"
+      },
+      "dryer_cycle_table_03_dv8000ck": {
+        "name": "Program",
+        "state": {
+          "01": "Normal",
+          "06": "Zaman ayarlı kurutma",
+          "16": "Pamuklu",
+          "17": "Süper hızlı",
+          "18": "Sentetikler",
+          "19": "Hassaslar",
+          "20": "Ütü kuruluğu",
+          "21": "Hijyenik bakım",
+          "22": "Sessiz kurutma",
+          "23": "35 dk. hızlı kurutma",
+          "24": "Soğuk hava",
+          "25": "Sıcak hava",
+          "26": "Havayla yıkama",
+          "27": "Zaman ayarlı kurutma",
+          "29": "AI Kurutma",
+          "2a": "Hijyenik bakım+",
+          "1a": "Yünlü",
+          "1b": "Nevresim",
+          "1c": "Gömlekler",
+          "43": "Gömlekler",
+          "1d": "Havlular",
+          "1e": "Dış giyim",
+          "1f": "Karışık çamaşırlar",
+          "2b": "Otomatik kazan kurutma",
+          "4c": "Havayla tazeleme",
+          "51": "Eko pamuklu",
+          "53": "AI Kurutma+",
+          "4e": "Kendi kendine kurutma",
+          "02": "AI Kurutma",
+          "03": "Süper hızlı",
+          "05": "Nevresim",
+          "07": "Hassaslar",
+          "09": "Gömlekler",
+          "0b": "Dolgulu giysi bakımı",
+          "0c": "Su geçirmez dış giyim bakımı",
+          "0e": "Havlular",
+          "0f": "Yünlü",
+          "11": "Soğuk hava",
+          "28": "Sıcak havayla iç hazne hijyeni",
+          "37": "Bluzlar",
+          "38": "Ütü kuruluğu",
+          "39": "Oda nemini alma",
+          "3a": "Hijyenik bakım",
+          "3b": "Nevresim ve toz giderme",
+          "3c": "Spor giysileri",
+          "3d": "Kot",
+          "2f": "Yoğun",
+          "30": "Spor giysileri",
+          "32": "Kolay ütü",
+          "33": "Buharlı hijyen+",
+          "34": "Buharla tazeleme",
+          "35": "Kırışıklık giderme",
+          "36": "Isısız havalandırma",
+          "3e": "Az yük",
+          "2e": "Eko normal",
+          "42": "Tazeleme",
+          "44": "Hızlı kurutma",
+          "47": "Evcil hayvan bakımı (kurutma)",
+          "0d": "Rafta kurutma",
+          "48": "Oda bakımı+"
+        }
+      }
+    },
+    "sensor": {
+      "flow_temperature": {
+        "name": "Su çıkış sıcaklığı"
+      },
+      "return_temperature": {
+        "name": "Su giriş sıcaklığı"
+      },
+      "flow_rate": {
+        "name": "Su debisi"
+      },
+      "water_pressure": {
+        "name": "Su basıncı"
+      },
+      "outdoor_operating_mode": {
+        "name": "Dış ünite çalışma modu",
+        "state": {
+          "heating": "Isıtma"
+        }
+      },
+      "welcome_lighting_sense_level": {
+        "name": "Karşılama aydınlatması algılama seviyesi",
+        "state": {
+          "nearest": "En yakın",
+          "near": "Yakın",
+          "middle": "Orta",
+          "far": "Uzak"
+        }
+      },
+      "auto_clean_progress": {
+        "name": "Otomatik temizlik ilerlemesi"
+      },
+      "after_run_progress": {
+        "name": "Kapanma sonrası çalışma ilerlemesi"
+      },
+      "air_filter_usage": {
+        "name": "Filtre kullanımı"
+      },
+      "air_filter_usage_hours": {
+        "name": "Filtre kullanım süresi (saat)"
+      },
+      "deodor_filter_usage": {
+        "name": "Filtre kullanımı"
+      },
+      "air_quality_standard": {
+        "name": "Hava kalitesi standardı"
+      },
+      "air_sensing_state": {
+        "name": "Hava algılama durumu"
+      },
+      "alarm_code": {
+        "name": "Alarm kodu",
+        "state": {
+          "none": "Yok"
+        }
+      },
+      "auto_ventilation_action": {
+        "name": "Otomatik havalandırma işlemi"
+      },
+      "battery": {
+        "name": "Pil"
+      },
+      "burner_state": {
+        "name": "{number}. ocak gözü durumu"
+      },
+      "burner_power_level": {
+        "name": "{number}. ocak gözü güç seviyesi"
+      },
+      "clean_level": {
+        "name": "Temizlik seviyesi"
+      },
+      "co2": {
+        "name": "CO₂"
+      },
+      "coffee_brew_status": {
+        "name": "Kahve demleme durumu"
+      },
+      "connection_mode": {
+        "name": "Bağlantı modu",
+        "state": {
+          "observe": "Anlık bildirim (Observe)",
+          "partial": "Kısmi anlık bildirim",
+          "poll": "Periyodik sorgulama"
+        }
+      },
+      "last_response": {
+        "name": "Son yanıt"
+      },
+      "filter_activity": {
+        "name": "Filtre etkinliği",
+        "state": {
+          "none": "Boşta",
+          "filtering": "Filtreleniyor",
+          "bypassing": "Baypas ediliyor",
+          "waiting": "Bekliyor",
+          "stopping": "Durduruluyor",
+          "sensing": "Algılanıyor"
+        }
+      },
+      "cooktop_running_state": {
+        "name": "Ocağın çalışma durumu"
+      },
+      "cooktop_state": {
+        "name": "Ocak durumu"
+      },
+      "current_limit_level": {
+        "name": "Akım sınırı seviyesi"
+      },
+      "filter_time": {
+        "name": "Filtre süresi"
+      },
+      "hepa_filter_usage": {
+        "name": "HEPA filtresi kullanımı"
+      },
+      "outdoor_temperature": {
+        "name": "Dış ortam sıcaklığı"
+      },
+      "odor_controller_progress": {
+        "name": "Koku kontrolü ilerlemesi"
+      },
+      "panel_status": {
+        "name": "Panel durumu"
+      },
+      "sound_output": {
+        "name": "Ses çıkışı"
+      },
+      "dustbag_usage": {
+        "name": "Toz torbası kullanımı"
+      },
+      "cleanstation_status": {
+        "name": "Temizlik istasyonu durumu"
+      },
+      "stick_status": {
+        "name": "Dikey süpürge durumu"
+      },
+      "stick_operation_mode": {
+        "name": "Dikey süpürge çalışma modu"
+      },
+      "stick_cleaning_status": {
+        "name": "Dikey süpürge temizlik durumu"
+      },
+      "uvc_operation_time": {
+        "name": "UV-C çalışma süresi"
+      },
+      "uvc_total_operation_time": {
+        "name": "UV-C toplam çalışma süresi"
+      },
+      "uvc_finished_time": {
+        "name": "UV-C bitiş zamanı"
+      },
+      "uvc_emitted_time": {
+        "name": "UV-C ışınım süresi"
+      },
+      "overload_protection_mode": {
+        "name": "Aşırı yük koruma modu",
+        "state": {
+          "alarm": "Alarm",
+          "powersaving": "Güç tasarrufu"
+        }
+      },
+      "absence_power_saving_mode": {
+        "name": "Evde yokken güç tasarrufu modu",
+        "state": {
+          "eco": "Eko",
+          "normal": "Normal",
+          "comfort": "Konfor"
+        }
+      },
+      "motion_detect_wind_mode": {
+        "name": "Hareket algılamalı üfleme modu",
+        "state": {
+          "direct": "Doğrudan",
+          "indirect": "Dolaylı"
+        }
+      },
+      "energy_saving_state": {
+        "name": "Enerji tasarrufu durumu"
+      },
+      "energy_saving_operating_status": {
+        "name": "Enerji tasarrufu çalışma durumu"
+      },
+      "current_temp_c": {
+        "name": "Sıcaklık"
+      },
+      "food_probe_temp": {
+        "name": "Gıda probu"
+      },
+      "food_probe_setpoint": {
+        "name": "Gıda probu hedef sıcaklığı"
+      },
+      "current_temperature_c": {
+        "name": "Sıcaklık"
+      },
+      "diagnosis": {
+        "name": "Tanılama",
+        "state": {
+          "ready": "Hazır"
+        }
+      },
+      "diagnosis_status": {
+        "name": "Tanılama durumu",
+        "state": {
+          "ready": "Hazır"
+        }
+      },
+      "drum_clean_cycles_remaining": {
+        "name": "Tambur temizliğine kalan süre"
+      },
+      "drum_clean_last_cleaned": {
+        "name": "Son tambur temizliği"
+      },
+      "combo_dry_clean_cycles_remaining": {
+        "name": "Tambur temizliğine kalan süre (kurutma)"
+      },
+      "combo_dry_clean_last_cleaned": {
+        "name": "Son tambur temizliği (kurutma)"
+      },
+      "quick_wash": {
+        "name": "Hızlı yıkama",
+        "state": {
+          "off": "Kapalı",
+          "on": "Açık"
+        }
+      },
+      "dryer_type": {
+        "name": "Kurutucu türü",
+        "state": {
+          "electricity": "Elektrik",
+          "gas": "Gaz"
+        }
+      },
+      "dust": {
+        "name": "Toz"
+      },
+      "energy_kwh": {
+        "name": "Enerji"
+      },
+      "usage_runtime_hours": {
+        "name": "Çalışma süresi"
+      },
+      "energy_last_month_kwh": {
+        "name": "Enerji (geçen ay)"
+      },
+      "energy_saved_kwh": {
+        "name": "Tasarruf edilen enerji"
+      },
+      "energy_this_month_kwh": {
+        "name": "Enerji (bu ay)"
+      },
+      "fan_direction": {
+        "name": "Fan yönü"
+      },
+      "fan_speed_level": {
+        "name": "Fan hızı seviyesi"
+      },
+      "filter_clean_remain_time": {
+        "name": "Filtre temizliğine kalan süre"
+      },
+      "filter_progress": {
+        "name": "Filtre ilerlemesi"
+      },
+      "filter_usage": {
+        "name": "Filtre kullanımı"
+      },
+      "fine_dust": {
+        "name": "İnce toz"
+      },
+      "finish_time": {
+        "name": "Tahmini bitiş"
+      },
+      "completion_minutes": {
+        "name": "Tamamlanma zamanı"
+      },
+      "freezer_temperature": {
+        "name": "Dondurucu sıcaklığı"
+      },
+      "fridge_temperature": {
+        "name": "Soğutucu sıcaklığı"
+      },
+      "freezer_target_temperature": {
+        "name": "Dondurucu hedef sıcaklığı"
+      },
+      "fridge_target_temperature": {
+        "name": "Soğutucu hedef sıcaklığı"
+      },
+      "kimchi_ripening_status": {
+        "name": "{instance_name} olgunlaşma durumu"
+      },
+      "kimchi_ripening_remaining": {
+        "name": "{instance_name} kalan olgunlaşma süresi"
+      },
+      "kimchi_rack_count": {
+        "name": "{instance_name} raf sayısı"
+      },
+      "hood_filter_capacity": {
+        "name": "Filtre kapasitesi"
+      },
+      "humidity": {
+        "name": "Nem"
+      },
+      "hood_filter_usage": {
+        "name": "Filtre kullanımı"
+      },
+      "instance_temperature": {
+        "name": "{instance_name} sıcaklığı"
+      },
+      "job_beginning_status": {
+        "name": "İşlem başlangıç durumu",
+        "state": {
+          "none": "Yok"
+        }
+      },
+      "last_air_sensing_level": {
+        "name": "Son hava ölçüm seviyesi"
+      },
+      "last_air_sensing_time": {
+        "name": "Son hava ölçüm zamanı"
+      },
+      "main_timer_current": {
+        "name": "Zamanlayıcının güncel değeri"
+      },
+      "main_timer_state": {
+        "name": "Zamanlayıcı durumu"
+      },
+      "odor": {
+        "name": "Koku"
+      },
+      "operating_mode": {
+        "name": "Çalışma modu"
+      },
+      "operation_origin": {
+        "name": "Son işlem kaynağı"
+      },
+      "operation_time_minutes": {
+        "name": "İşlem süresi"
+      },
+      "oven_state": {
+        "name": "Fırın bölmesi durumu",
+        "state": {
+          "ready": "Hazır",
+          "preheat": "Ön ısıtma",
+          "cooking": "Pişiriliyor",
+          "finish": "Tamamlandı"
+        }
+      },
+      "cavity_state": {
+        "name": "Fırın bölmesi durumu",
+        "state": {
+          "ready": "Hazır",
+          "preheat": "Ön ısıtma",
+          "cooking": "Pişiriliyor",
+          "finish": "Tamamlandı"
+        }
+      },
+      "power_level": {
+        "name": "Güç seviyesi"
+      },
+      "paired_hood_fan_setting": {
+        "name": "Eşleştirilmiş davlumbaz fan ayarı",
+        "state": {
+          "off": "Kapalı",
+          "low": "Düşük",
+          "medium": "Orta",
+          "high": "Yüksek",
+          "boost": "Güç artırma"
+        }
+      },
+      "paired_hood_fan_speed": {
+        "name": "Eşleştirilmiş davlumbaz fan hızı"
+      },
+      "paired_hood_firmware": {
+        "name": "Eşleştirilmiş davlumbaz ürün yazılımı"
+      },
+      "paired_hood_model": {
+        "name": "Eşleştirilmiş davlumbaz modeli"
+      },
+      "paired_hood_shutoff_timer_set": {
+        "name": "Eşleştirilmiş davlumbaz kapanma zamanlayıcısı ayarlandı"
+      },
+      "paired_hood_shutoff_timer_state": {
+        "name": "Eşleştirilmiş davlumbaz kapanma zamanlayıcısı durumu"
+      },
+      "power_energy_kwh": {
+        "name": "Enerji tüketimi"
+      },
+      "power_watts": {
+        "name": "Güç"
+      },
+      "probe_battery": {
+        "name": "Prob pili"
+      },
+      "probe_target_temperature": {
+        "name": "Prob hedef sıcaklığı"
+      },
+      "probe_temperature": {
+        "name": "Prob sıcaklığı"
+      },
+      "progress": {
+        "name": "İlerleme",
+        "state": {
+          "idle": "Boşta",
+          "delaywash": "Gecikmeli başlatma",
+          "weightsensing": "Ağırlık algılanıyor",
+          "laundrysensing": "Çamaşır algılanıyor",
+          "wash": "Yıkanıyor",
+          "rinse": "Durulanıyor",
+          "spin": "Sıkılıyor",
+          "finish": "Tamamlandı",
+          "steaming": "Buhar uygulanıyor",
+          "airwashing": "Havayla yıkanıyor",
+          "aidrying": "AI ile kurutuluyor",
+          "drying": "Kurutuluyor",
+          "dryingwithdooropen": "Havalandırılıyor",
+          "cooling": "Soğutma",
+          "predrain": "Ön su boşaltma",
+          "prewash": "Ön yıkama",
+          "sanitizing": "Dezenfekte ediliyor"
+        }
+      },
+      "progress_percentage": {
+        "name": "İlerleme yüzdesi"
+      },
+      "wash_progress_percentage": {
+        "name": "Yıkama ilerleme yüzdesi"
+      },
+      "dry_progress_percentage": {
+        "name": "Kurutma ilerleme yüzdesi"
+      },
+      "wash_remaining_minutes": {
+        "name": "Kalan yıkama süresi"
+      },
+      "selfcheck_error": {
+        "name": "Otomatik kontrol hatası"
+      },
+      "selfcheck_result": {
+        "name": "Otomatik kontrol sonucu"
+      },
+      "selfcheck_status": {
+        "name": "Otomatik kontrol durumu"
+      },
+      "sterilize_last_time": {
+        "name": "Son sterilizasyon zamanı"
+      },
+      "sterilize_period": {
+        "name": "Sterilizasyon aralığı"
+      },
+      "sterilize_plan_time": {
+        "name": "Planlanan sterilizasyon zamanı"
+      },
+      "sterilize_run_time": {
+        "name": "Sterilizasyon çalışma süresi"
+      },
+      "super_fine_dust": {
+        "name": "Çok ince toz"
+      },
+      "warming_center_state": {
+        "name": "Sıcak tutma bölgesi durumu"
+      },
+      "water_liters": {
+        "name": "Su tüketimi"
+      },
+      "waterpurifier_status": {
+        "name": "Durum"
+      },
+      "cup_state": {
+        "name": "Bardak durumu"
+      },
+      "last_pour_type": {
+        "name": "Son dolum türü"
+      },
+      "last_pour_capacity": {
+        "name": "Son dolum miktarı"
+      },
+      "machine_state": {
+        "name": "Makine durumu",
+        "state": {
+          "idle": "Boşta",
+          "active": "Etkin",
+          "pause": "Duraklatıldı"
+        }
+      },
+      "filter_status": {
+        "name": "Filtre durumu",
+        "state": {
+          "normal": "Normal",
+          "wash": "Yıka",
+          "replace": "Değiştir"
+        }
+      },
+      "water_filter_state": {
+        "name": "Su filtresi durumu"
+      },
+      "ice_making_status": {
+        "name": "{instance_name} üretim durumu",
+        "state": {
+          "icestatus_stop": "Boşta",
+          "icestatus_run": "Buz yapılıyor"
+        }
+      },
+      "zone_temperature": {
+        "name": "Bölge sıcaklığı"
+      },
+      "zone_water_law_offset": {
+        "name": "Bölge ısıtma eğrisi kaydırması"
+      },
+      "zone2_water_law_offset": {
+        "name": "2. bölge ısıtma eğrisi kaydırması"
+      },
+      "fsv_outdoor_curve_cold_point": {
+        "name": "Isıtma eğrisi dış sıcaklığı, soğuk nokta (FSV 2011)"
+      },
+      "fsv_outdoor_curve_warm_point": {
+        "name": "Isıtma eğrisi dış sıcaklığı, sıcak nokta (FSV 2012)"
+      },
+      "fsv_water_law_1_cold_target": {
+        "name": "Düşük dış sıcaklıkta 1. ısıtma eğrisinin hedef sıcaklığı (FSV 2021)"
+      },
+      "fsv_water_law_1_warm_target": {
+        "name": "Yüksek dış sıcaklıkta 1. ısıtma eğrisinin hedef sıcaklığı (FSV 2022)"
+      },
+      "fsv_water_law_2_cold_target": {
+        "name": "Düşük dış sıcaklıkta 2. ısıtma eğrisinin hedef sıcaklığı (FSV 2031)"
+      },
+      "fsv_water_law_2_warm_target": {
+        "name": "Yüksek dış sıcaklıkta 2. ısıtma eğrisinin hedef sıcaklığı (FSV 2032)"
+      },
+      "fsv_dhw_temperature_maximum": {
+        "name": "Kullanım sıcak suyu hedef sıcaklığı üst sınırı (FSV 1051)"
+      },
+      "fsv_dhw_temperature_minimum": {
+        "name": "Kullanım sıcak suyu hedef sıcaklığı alt sınırı (FSV 1052)"
+      },
+      "fsv_dhw_application_mode": {
+        "name": "Kullanım sıcak suyu uygulama modu (FSV 3011)"
+      },
+      "fsv_heating_dhw_priority": {
+        "name": "Isıtma ve kullanım sıcak suyu önceliği (FSV 4011)"
+      },
+      "fsv_heating_dhw_changeover_temperature": {
+        "name": "Isıtma ve kullanım sıcak suyu arasında öncelik değişimi için dış sıcaklık (FSV 4012)"
+      },
+      "fsv_backup_heater_application": {
+        "name": "Yedek ısıtıcı kullanımı (FSV 4021)"
+      },
+      "fsv_heating_outlet_temperature_maximum": {
+        "name": "Isıtma suyu çıkış sıcaklığı üst sınırı (FSV 1031)"
+      },
+      "fsv_heating_outlet_temperature_minimum": {
+        "name": "Isıtma suyu çıkış sıcaklığı alt sınırı (FSV 1032)"
+      },
+      "fsv_zone_control_application": {
+        "name": "Bölge kontrolü kullanımı (FSV 4061)"
+      },
+      "zone2_temperature": {
+        "name": "2. bölge sıcaklığı"
+      },
+      "watertank_full_alarm_status": {
+        "name": "Su haznesi dolu alarmı durumu"
+      },
+      "air_filter_pm1_usage": {
+        "name": "PM1 filtresi kullanımı"
+      },
+      "air_filter_pm1_usage_hours": {
+        "name": "PM1 filtresi kullanım süresi (saat)"
+      },
+      "active_burners": {
+        "name": "Açık ocak gözleri"
+      },
+      "cooktop_monitoring": {
+        "name": "Ocak izleme"
+      },
+      "booster_angle_location": {
+        "name": "Takviye ünitesi açısı"
+      },
+      "cooking_mode": {
+        "name": "Pişirme modu",
+        "state": {
+          "no_operation": "İşlem yok",
+          "micro_wave": "Mikrodalga",
+          "autocook": "Otomatik pişirme",
+          "keep_warm": "Sıcak tutma"
+        }
+      },
+      "cook_time": {
+        "name": "Pişirme süresi"
+      },
+      "cook_time_remaining": {
+        "name": "Kalan pişirme süresi"
+      },
+      "cook_finish_time": {
+        "name": "Pişirme bitiş zamanı"
+      },
+      "sub_operation": {
+        "name": "Ek işlem"
+      },
+      "hood_fan_speed": {
+        "name": "Fan hızı",
+        "state": {
+          "off": "Kapalı",
+          "low": "Düşük",
+          "medium": "Orta",
+          "high": "Yüksek",
+          "boost": "Güç artırma"
+        }
+      },
+      "hood_lamp": {
+        "name": "Lamba",
+        "state": {
+          "off": "Kapalı",
+          "medium": "Orta",
+          "on": "Açık"
+        }
+      },
+      "dual_setpoint_cooling": {
+        "name": "Çift hedef sıcaklık (soğutma)"
+      },
+      "dual_setpoint_heating": {
+        "name": "Çift hedef sıcaklık (ısıtma)"
+      },
+      "auto_changeover_cool_primary_offset": {
+        "name": "Otomatik geçişte birincil soğutma farkı"
+      },
+      "auto_changeover_cool_secondary_offset": {
+        "name": "Otomatik geçişte ikincil soğutma farkı"
+      },
+      "auto_changeover_heat_primary_offset": {
+        "name": "Otomatik geçişte birincil ısıtma farkı"
+      },
+      "auto_changeover_heat_secondary_offset": {
+        "name": "Otomatik geçişte ikincil ısıtma farkı"
+      },
+      "cooktop_device_type": {
+        "name": "Cihaz türü kodu"
+      },
+      "cooktop_flex_coil": {
+        "name": "Flex bobin kodu"
+      },
+      "main_timer_set": {
+        "name": "Ana zamanlayıcı ayarı"
+      },
+      "burner_pan_size": {
+        "name": "{number}. ocak gözündeki tencere boyutu"
+      },
+      "cooktop_timer_remaining": {
+        "name": "Zamanlayıcıda kalan süre"
+      },
+      "cooktop_timer_status": {
+        "name": "Zamanlayıcı durumu"
+      },
+      "cooktop_ring_size": {
+        "name": "{number}. ocak gözü halka boyutu",
+        "state": {
+          "idle": "Boşta",
+          "single": "Tekli",
+          "dual": "İkili",
+          "triple": "Üçlü"
+        }
+      },
+      "heat_generated_kwh": {
+        "name": "Üretilen ısı"
+      },
+      "cycle_flow_temperature": {
+        "name": "Devre gidiş sıcaklığı"
+      },
+      "cycle_return_temperature": {
+        "name": "Devre dönüş sıcaklığı"
+      },
+      "cycle_flow_rate": {
+        "name": "Devre debisi"
+      },
+      "cycle_pump_speed": {
+        "name": "Devre pompası hızı"
+      },
+      "compressor_frequency": {
+        "name": "Kompresör frekansı"
+      },
+      "compressor_target_frequency": {
+        "name": "Kompresör hedef frekansı"
+      },
+      "discharge_temperature": {
+        "name": "Basma sıcaklığı"
+      },
+      "evaporator_saturation_temperature": {
+        "name": "Evaporatör doyma sıcaklığı"
+      },
+      "suction_temperature": {
+        "name": "Emiş sıcaklığı"
+      },
+      "cycle_updated": {
+        "name": "Devre güncelleme zamanı"
+      },
+      "three_way_valve": {
+        "name": "3 yollu vana"
+      },
+      "current_eq_mode": {
+        "name": "Geçerli ekolayzır modu"
+      },
+      "installation_type": {
+        "name": "Kurulum türü"
+      },
+      "bluetooth_connection_type": {
+        "name": "Bluetooth bağlantı türü"
+      },
+      "audio_codec": {
+        "name": "Ses kodeki"
+      },
+      "micom_version": {
+        "name": "Micom sürümü"
+      },
+      "network_connection": {
+        "name": "Bağlantı",
+        "state": {
+          "ethernet": "Ethernet",
+          "wifi": "Wi-Fi"
+        }
+      },
+      "sound_from": {
+        "name": "Ses kaynağı"
+      },
+      "speaker_status": {
+        "name": "Hoparlör durumu"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi sinyali"
+      },
+      "robot_status": {
+        "name": "Robot durumu",
+        "state": {
+          "cleaning": "Temizleniyor",
+          "point": "Noktasal temizlik",
+          "homing": "İstasyona dönüyor",
+          "charging": "Şarj oluyor",
+          "idle": "Boşta",
+          "pause": "Duraklatıldı",
+          "alarm": "Alarm",
+          "reserve": "Zamanlanmış",
+          "poweroff": "Kapalı",
+          "charged": "Şarj oldu"
+        }
+      },
+      "robot_movement": {
+        "name": "Hareket"
+      },
+      "robot_last_clean_start": {
+        "name": "Son temizliğin başlangıcı"
+      },
+      "robot_last_clean_elapsed": {
+        "name": "Son temizlikte geçen süre"
+      },
+      "robot_last_clean_cells": {
+        "name": "Son temizlikte temizlenen hücre sayısı"
+      },
+      "robot_last_clean_type": {
+        "name": "Son temizlik türü"
+      },
+      "robot_last_clean_suction": {
+        "name": "Son temizlikteki emiş gücü"
+      },
+      "robot_last_clean_error": {
+        "name": "Son temizlik hatası"
+      },
+      "robot_voice_feedback_language": {
+        "name": "Sesli geri bildirim dili"
+      },
+      "robot_speaker_level": {
+        "name": "Hoparlör seviyesi"
+      },
+      "oven_setpoint": {
+        "name": "Hedef sıcaklık"
+      },
+      "air_sensing_interval": {
+        "name": "Hava ölçüm aralığı"
+      },
+      "range_hood_pm10_air_quality": {
+        "name": "PM10 hava kalitesi",
+        "state": {
+          "good": "İyi",
+          "normal": "Normal",
+          "poor": "Kötü",
+          "very_poor": "Çok kötü",
+          "processing": "İşleniyor"
+        }
+      },
+      "range_hood_pm25_air_quality": {
+        "name": "PM2.5 hava kalitesi",
+        "state": {
+          "good": "İyi",
+          "normal": "Normal",
+          "poor": "Kötü",
+          "very_poor": "Çok kötü",
+          "processing": "İşleniyor"
+        }
+      },
+      "range_hood_pm1_air_quality": {
+        "name": "PM1.0 hava kalitesi",
+        "state": {
+          "good": "İyi",
+          "normal": "Normal",
+          "poor": "Kötü",
+          "very_poor": "Çok kötü",
+          "processing": "İşleniyor"
+        }
+      },
+      "range_hood_last_air_sensing_level": {
+        "name": "Son hava ölçüm seviyesi",
+        "state": {
+          "good": "İyi",
+          "normal": "Normal",
+          "poor": "Kötü",
+          "very_poor": "Çok kötü"
+        }
+      },
+      "range_hood_clean_level": {
+        "name": "Temizlik seviyesi",
+        "state": {
+          "good": "İyi",
+          "normal": "Normal",
+          "poor": "Kötü",
+          "very_poor": "Çok kötü"
+        }
+      },
+      "illuminance": {
+        "name": "Aydınlık düzeyi"
+      },
+      "channel": {
+        "name": "Kanal"
+      },
+      "now_showing": {
+        "name": "Şu anda oynatılan"
+      },
+      "cast_session": {
+        "name": "Yayın oturumu"
+      },
+      "cast_item": {
+        "name": "Yayınlanan içerik"
+      },
+      "battery_health": {
+        "name": "Pil sağlığı"
+      },
+      "deodorization_filter_usage": {
+        "name": "Koku giderici filtre kullanımı"
+      },
+      "deodorization_filter_status": {
+        "name": "Koku giderici filtre durumu",
+        "state": {
+          "normal": "Normal",
+          "wash": "Yıka",
+          "replace": "Değiştir"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Toz toplama filtresi kullanımı"
+      },
+      "dust_collector_filter_status": {
+        "name": "Toz toplama filtresi durumu",
+        "state": {
+          "normal": "Normal",
+          "wash": "Yıka",
+          "replace": "Değiştir"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "UV sterilizasyon türü"
+      }
+    },
+    "switch": {
+      "night_lighting_schedule": {
+        "name": "Gece aydınlatma programı"
+      },
+      "ai_energy_level": {
+        "name": "AI Enerji Modu"
+      },
+      "air_monitoring": {
+        "name": "Hava izleme"
+      },
+      "air_purify": {
+        "name": "Hava arıtma"
+      },
+      "humidifier": {
+        "name": "Nemlendirici"
+      },
+      "auto_clean": {
+        "name": "Otomatik temizlik"
+      },
+      "absence_power_saving_active": {
+        "name": "Evde yokken güç tasarrufu etkin"
+      },
+      "absence_clean": {
+        "name": "Evde yokken temizlik"
+      },
+      "motion_detect_wind_active": {
+        "name": "Hareket algılandığında doğrudan üflemeyi önleme etkin"
+      },
+      "beep": {
+        "name": "Bip sesi"
+      },
+      "display": {
+        "name": "Ekran"
+      },
+      "periodic_air_sensing": {
+        "name": "AI Purify"
+      },
+      "periodic_sensing_skip_status": {
+        "name": "AI Purify algılamasını atla"
+      },
+      "pet_filter_activation": {
+        "name": "Evcil hayvan filtresini etkinleştir"
+      },
+      "auto_empty": {
+        "name": "Otomatik boşaltma"
+      },
+      "dustbin_auto_close": {
+        "name": "Toz haznesini otomatik kapatma"
+      },
+      "spi": {
+        "name": "Arındırıcı iyon"
+      },
+      "uvc_intensive_mode": {
+        "name": "Yoğun UV-C modu"
+      },
+      "auto_door_opener": {
+        "name": "Otomatik kapı açıcı"
+      },
+      "auto_door_sound_control": {
+        "name": "Otomatik kapı sesi"
+      },
+      "auto_door_voice_control": {
+        "name": "Otomatik kapı sesli kontrolü"
+      },
+      "auto_release_dry": {
+        "name": "Kapıyı otomatik açarak kurutma"
+      },
+      "autofill": {
+        "name": "Otomatik dolan sürahi"
+      },
+      "bubble_soak": {
+        "name": "Köpükte bekletme"
+      },
+      "buzz_lock": {
+        "name": "Uyarı sesi kilidi"
+      },
+      "cabinet_light_dim": {
+        "name": "Parlaklığı kademeli artır"
+      },
+      "cabinet_light_switch": {
+        "name": "Dolap içi ışığı"
+      },
+      "child_lock": {
+        "name": "Çocuk kilidi"
+      },
+      "coldwater_lock": {
+        "name": "Soğuk su kilidi"
+      },
+      "cooktop_child_lock": {
+        "name": "Çocuk kilidi"
+      },
+      "defrost_delay": {
+        "name": "Buz çözme gecikmesi"
+      },
+      "display_light": {
+        "name": "Ekran ışığı"
+      },
+      "dnd": {
+        "name": "Rahatsız etme"
+      },
+      "fast_preheat": {
+        "name": "Hızlı ön ısıtma"
+      },
+      "favorite_capacity_enabled": {
+        "name": "Favori dolum miktarı"
+      },
+      "favorite_coffee_enabled": {
+        "name": "Favori kahve"
+      },
+      "filter_remind": {
+        "name": "Filtre hatırlatması"
+      },
+      "fridge_sound": {
+        "name": "Ses"
+      },
+      "hotwater_lock": {
+        "name": "Sıcak su kilidi"
+      },
+      "ice_maker_enabled": {
+        "name": "Buz yapıcı"
+      },
+      "ice_night_mode": {
+        "name": "Gece sessiz buz yapma modu"
+      },
+      "ai_precise_cooling": {
+        "name": "AI hassas soğutma"
+      },
+      "instance_enabled": {
+        "name": "{instance_name} etkin"
+      },
+      "intensive": {
+        "name": "Yoğun"
+      },
+      "add_wash_alarm": {
+        "name": "AddWash alarmı"
+      },
+      "add_wash_alarm_rinse": {
+        "name": "AddWash durulama"
+      },
+      "add_wash_alarm_final_rinse": {
+        "name": "AddWash son durulama"
+      },
+      "add_wash_alarm_spin": {
+        "name": "AddWash sıkma"
+      },
+      "lamp": {
+        "name": "Lamba"
+      },
+      "ambient_light_follows_power": {
+        "name": "Ortam ışığını cihazla birlikte açıp kapatma"
+      },
+      "led_night_light": {
+        "name": "Kapı LED gece ışığı"
+      },
+      "mute_once": {
+        "name": "Bir kez sessize al"
+      },
+      "natural_steam": {
+        "name": "Doğal buhar"
+      },
+      "energy_saving": {
+        "name": "Enerji tasarrufu"
+      },
+      "cooktop_on_alert": {
+        "name": "Ocak açık uyarısı"
+      },
+      "power_switch": {
+        "name": "Açma/kapama"
+      },
+      "pre_wash": {
+        "name": "Ön yıkama"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
+      },
+      "rapid_freezing": {
+        "name": "Hızlı dondurma"
+      },
+      "rapid_fridge": {
+        "name": "Hızlı soğutma"
+      },
+      "remind_beep": {
+        "name": "Program sonu hatırlatması"
+      },
+      "sabbath_mode": {
+        "name": "Şabat modu"
+      },
+      "sanitize": {
+        "name": "Hijyen"
+      },
+      "sound": {
+        "name": "Ses"
+      },
+      "station_light": {
+        "name": "İstasyon ışığı"
+      },
+      "storm_wash": {
+        "name": "Storm Wash+"
+      },
+      "vacation_mode": {
+        "name": "Tatil modu"
+      },
+      "welcome_lighting": {
+        "name": "Karşılama aydınlatması"
+      },
+      "wrinkle_prevent": {
+        "name": "Kırışıklık önleme"
+      },
+      "zone_power": {
+        "name": "Bölge gücü"
+      },
+      "away_mode": {
+        "name": "Evde yok modu"
+      },
+      "watertank_light": {
+        "name": "Su haznesi ışığı"
+      },
+      "uv_led": {
+        "name": "UV LED"
+      },
+      "ventilation_alarm": {
+        "name": "Havalandırma alarmı"
+      },
+      "edge_lighting": {
+        "name": "Kenar aydınlatması"
+      },
+      "indicator_light": {
+        "name": "Gösterge ışığı"
+      },
+      "always_on_display": {
+        "name": "Her zaman açık ekran"
+      },
+      "bluetooth_discoverable": {
+        "name": "Bluetooth ile bulunabilir"
+      },
+      "windfree": {
+        "name": "Wind-Free modu"
+      },
+      "windsleep": {
+        "name": "Uyku modu"
+      },
+      "auto_detergent": {
+        "name": "Otomatik deterjan dozajı"
+      },
+      "auto_softener": {
+        "name": "Otomatik yumuşatıcı dozajı"
+      },
+      "booster_light": {
+        "name": "Takviye ünitesi ışığı"
+      },
+      "booster_light_manual_brightness": {
+        "name": "Takviye ünitesi manuel parlaklık ayarı"
+      },
+      "booster_oscillation": {
+        "name": "Takviye ünitesi salınımı"
+      },
+      "auto_changeover": {
+        "name": "Otomatik geçiş"
+      },
+      "interlock": {
+        "name": "Kilitleme"
+      },
+      "speed_booster": {
+        "name": "Hız artırıcı"
+      },
+      "hi_temp_wash": {
+        "name": "Yüksek sıcaklıkta yıkama"
+      },
+      "zone_booster": {
+        "name": "Bölgesel güç artırma"
+      },
+      "damp_alert": {
+        "name": "Nem uyarısı"
+      },
+      "stay_connect": {
+        "name": "Bağlantıyı koru"
+      },
+      "extra_rinse": {
+        "name": "Ek durulama"
+      },
+      "active_voice_amplifier": {
+        "name": "Aktif ses yükseltici"
+      },
+      "audio_prompt": {
+        "name": "Sesli yönlendirme"
+      },
+      "auto_power_down": {
+        "name": "Otomatik kapanma"
+      },
+      "sound_grouping": {
+        "name": "Ses gruplama"
+      },
+      "private_rear_sound": {
+        "name": "Özel arka ses"
+      },
+      "auto_update": {
+        "name": "Otomatik güncelleme"
+      },
+      "bass_boost": {
+        "name": "Bas güçlendirme"
+      },
+      "night_mode": {
+        "name": "Gece modu"
+      },
+      "pass_through": {
+        "name": "Doğrudan aktarım"
+      },
+      "q_symphony": {
+        "name": "Q-Symphony"
+      },
+      "spacefit_sound": {
+        "name": "SpaceFit Sound"
+      },
+      "voice_amplifier": {
+        "name": "Ses yükseltici"
+      },
+      "repeated_cleaning": {
+        "name": "Temizliği tekrarla"
+      },
+      "buzzer_sound": {
+        "name": "Uyarı sesi"
+      },
+      "smart_ventilate": {
+        "name": "Akıllı havalandırma"
+      },
+      "hood_do_not_disturb": {
+        "name": "Rahatsız etme"
+      },
+      "robot_lighting": {
+        "name": "Aydınlatma"
+      },
+      "ai_energy_mode": {
+        "name": "AI Enerji Modu"
+      },
+      "erv_power": {
+        "name": "Havalandırma"
+      },
+      "front_vent": {
+        "name": "Ön havalandırma"
+      }
+    },
+    "time": {
+      "delay_finish_at": {
+        "name": "Bitiş saati"
+      },
+      "dnd_end": {
+        "name": "Rahatsız etme bitişi"
+      },
+      "dnd_start": {
+        "name": "Rahatsız etme başlangıcı"
+      },
+      "led_night_end": {
+        "name": "Kapı LED gece modu bitişi"
+      },
+      "led_night_start": {
+        "name": "Kapı LED gece modu başlangıcı"
+      },
+      "ice_night_end": {
+        "name": "Gece sessiz buz yapma modu bitişi"
+      },
+      "ice_night_start": {
+        "name": "Gece sessiz buz yapma modu başlangıcı"
+      },
+      "night_end": {
+        "name": "Gece ışığı bitişi"
+      },
+      "night_start": {
+        "name": "Gece ışığı başlangıcı"
+      },
+      "sensing_skip_end": {
+        "name": "AI Purify algılamasını atlama bitişi"
+      },
+      "always_on_display_start": {
+        "name": "Her zaman açık ekran başlangıcı"
+      },
+      "always_on_display_end": {
+        "name": "Her zaman açık ekran bitişi"
+      },
+      "sensing_skip_start": {
+        "name": "AI Purify algılamasını atlama başlangıcı"
+      },
+      "hood_do_not_disturb_start": {
+        "name": "Rahatsız etme başlangıcı"
+      },
+      "hood_do_not_disturb_end": {
+        "name": "Rahatsız etme bitişi"
+      }
+    },
+    "water_heater": {
+      "dhw": {
+        "name": "Sıcak su"
+      }
+    },
+    "vacuum": {
+      "robot_vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "normal": "Normal",
+              "turbo": "Turbo",
+              "quiet": "Sessiz",
+              "extra_quiet": "Ekstra sessiz",
+              "ultra_quiet": "Ultra sessiz"
+            }
+          }
+        }
+      }
+    },
+    "remote": {
+      "remote": {
+        "name": "Uzaktan kumanda"
+      }
+    },
+    "notify": {
+      "notification": {
+        "name": "Bildirimler"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Samsung cihazı ekle",
+        "description": "Samsung cihazınızın IP adresini girin. LocalThings, kendinden imzalı bir sertifikayla kurulumu otomatik olarak yapar. Çoğu cihaz için başka bir işlem gerekmez.",
+        "data": {
+          "host": "IP adresi",
+          "use_max_fragment_length": "max_fragment_length kullan"
+        },
+        "data_description": {
+          "host": "Samsung cihazınızın yerel IP adresi (ör. 192.168.1.50).",
+          "use_max_fragment_length": "Kurulum sırasında Wi-Fi bağlantısı kesilen cihazlar içindir. El sıkışma zaman aşımına uğrarsa kurulum bu seçeneği otomatik olarak dener. Baştan itibaren kullanmak için işaretleyin."
+        }
+      },
+      "user_reuse": {
+        "title": "Samsung cihazı ekle",
+        "description": "Samsung cihazınızın IP adresini girin. LocalThings'e önceden eklenmiş bir cihazın sertifika yetkilisi (CA) kimlik bilgileri yeniden kullanılacak.",
+        "data": {
+          "host": "IP adresi",
+          "use_max_fragment_length": "max_fragment_length kullan"
+        },
+        "data_description": {
+          "host": "Samsung cihazınızın yerel IP adresi (ör. 192.168.1.50).",
+          "use_max_fragment_length": "Kurulum sırasında Wi-Fi bağlantısı kesilen cihazlar içindir. El sıkışma zaman aşımına uğrarsa kurulum bu seçeneği otomatik olarak dener. Baştan itibaren kullanmak için işaretleyin."
+        }
+      },
+      "credential": {
+        "title": "Sertifika reddedildi",
+        "description": "{host} otomatik sertifikayı reddetti. Şifrelenmemiş güvenlik üst verileri hangi kimlik bilgisini kabul ettiğini belirtmiyor. Bazı cihazlar önceden paylaşılmış anahtar kullanır. LocalThings bu anahtarı kendisi alamaz, elinizdeki anahtarı içe aktarın. Diğer cihazlar sertifikayı Samsung'un AC14K_M sertifika yetkilisine (CA) göre doğrular.\n\nÖnceden paylaşılmış anahtar kullanan cihazların işleyişini hâlâ araştırıyoruz. Bu cihazlarda sorun yaşamanız olasıdır. [Kimlik bilgilerini edinme]({guide_url}) kılavuzunda cihaz sahiplerinin anahtar almak için denediği yöntemler, riskler ve içe aktarmadan önce anahtarın nasıl kontrol edileceği açıklanır.",
+        "menu_options": {
+          "psk_owner": "Cihaz sahibinin önceden paylaşılmış anahtarını içe aktar",
+          "psk_peer": "Eş cihazın önceden paylaşılmış anahtarını içe aktar",
+          "fallback_ca": "AC14K_M CA sertifikasını dene"
+        }
+      },
+      "credential_psk": {
+        "title": "Bu cihaz muhtemelen önceden paylaşılmış anahtar kullanıyor",
+        "description": "{host} otomatik sertifikayı reddetti. Şifrelenmemiş güvenlik üst verilerine göre kimlik doğrulaması için önceden paylaşılmış anahtar kullanıyor. LocalThings bu anahtarı kendisi alamaz. Elinizdeki anahtarı içe aktarın.\n\nÖnceden paylaşılmış anahtar kullanan cihazların işleyişini hâlâ araştırıyoruz. Bu cihazlarda sorun yaşamanız olasıdır. [Kimlik bilgilerini edinme]({guide_url}) kılavuzunda cihaz sahiplerinin anahtar almak için denediği yöntemler, riskler ve içe aktarmadan önce anahtarın nasıl kontrol edileceği açıklanır.",
+        "menu_options": {
+          "psk_owner": "Cihaz sahibinin önceden paylaşılmış anahtarını içe aktar",
+          "psk_peer": "Eş cihazın önceden paylaşılmış anahtarını içe aktar",
+          "fallback_ca": "AC14K_M CA sertifikasını dene"
+        }
+      },
+      "credential_timeout": {
+        "title": "Cihaz yanıt vermeyi durdurdu",
+        "description": "{host} yerel API bağlantı noktasında yanıt verdi ancak yeniden denemeye rağmen sertifika el sıkışması sırasında yanıt vermeyi bıraktı. Bazı cihazlar otomatik sertifika dışında bir kimlik bilgisi gerektirdiğinde böyle davranır. Bazılarında ise eski bağlantı açık kalır ve cihazı yeniden başlatınca kapanır. Cihazı az önce yeniden başlattıysanız tekrar deneyin. Aksi hâlde bir kimlik bilgisi seçin. LocalThings önceden paylaşılmış anahtarı kendisi alamaz. Yalnızca elinizde bir anahtar varsa içe aktarın.\n\nÖnceden paylaşılmış anahtar kullanan cihazların işleyişini hâlâ araştırıyoruz. Bu cihazlarda sorun yaşamanız olasıdır. [Kimlik bilgilerini edinme]({guide_url}) kılavuzunda cihaz sahiplerinin anahtar almak için denediği yöntemler, riskler ve içe aktarmadan önce anahtarın nasıl kontrol edileceği açıklanır.",
+        "menu_options": {
+          "retry_probe": "Tekrar dene",
+          "psk_owner": "Cihaz sahibinin önceden paylaşılmış anahtarını içe aktar",
+          "psk_peer": "Eş cihazın önceden paylaşılmış anahtarını içe aktar",
+          "fallback_ca": "AC14K_M CA sertifikasını dene"
+        }
+      },
+      "ca_rejected": {
+        "title": "Sertifika yine reddedildi",
+        "description": "{host} bu sertifika yetkilisinin imzaladığı sertifikayı da reddetti. AC14K_M CA sertifikasını ve eşleşen anahtarı yapıştırdığınızdan emin olun veya önceden paylaşılmış bir anahtarı içe aktarın. Cihaz bunu kabul edebilir. Uyarının tamamı Home Assistant günlüğündedir.\n\nÖnceden paylaşılmış anahtar kullanan cihazların işleyişini hâlâ araştırıyoruz. Bu cihazlarda sorun yaşamanız olasıdır. [Kimlik bilgilerini edinme]({guide_url}) kılavuzunda cihaz sahiplerinin anahtar almak için denediği yöntemler, riskler ve içe aktarmadan önce anahtarın nasıl kontrol edileceği açıklanır.",
+        "menu_options": {
+          "psk_owner": "Cihaz sahibinin önceden paylaşılmış anahtarını içe aktar",
+          "psk_peer": "Eş cihazın önceden paylaşılmış anahtarını içe aktar",
+          "fallback_ca": "CA bilgilerini yeniden gir"
+        }
+      },
+      "fallback_ca": {
+        "title": "AC14K_M CA sertifikası",
+        "description": "Bazı cihazlar sertifikayı Samsung'un AC14K_M sertifika yetkilisine göre doğrular ve kendinden imzalı otomatik sertifikayı reddeder. AC14K_M CA sertifikasını ve özel anahtarını yapıştırın. LocalThings bunlarla {host} için bir cihaz sertifikası imzalar.",
+        "data": {
+          "ca_cert_pem": "CA sertifikası (PEM)",
+          "ca_key_pem": "CA özel anahtarı (PEM)"
+        },
+        "data_description": {
+          "ca_cert_pem": "PEM biçimindeki AC14K_M CA sertifika zinciri. Tüm BEGIN/END CERTIFICATE blokları dâhil olmak üzere fullchain PEM dosyanızın içeriğinin tamamını yapıştırın.",
+          "ca_key_pem": "PEM biçimindeki AC14K_M özel anahtarı. BEGIN/END PRIVATE KEY başlangıç ve bitiş satırları dâhil tüm içeriği yapıştırın."
+        }
+      },
+      "psk_owner": {
+        "title": "Cihaz sahibinin önceden paylaşılmış anahtarı",
+        "description": "{host} için cihaz sahibinin önceden paylaşılmış anahtarını girin. Kimlik, OCF sahibinin UUID değeridir. Cihaz bu değeri bildirirse alan otomatik doldurulur. LocalThings cihazı eklemeden önce anahtarı cihazda doğrular ve hangi cihazın yanıt verdiğini kaydeder.\n\nÖnceden paylaşılmış anahtar kullanan cihazların işleyişini hâlâ araştırıyoruz. Bu cihazlarda sorun yaşamanız olasıdır. [Kimlik bilgilerini edinme]({guide_url}) kılavuzunda cihaz sahiplerinin anahtar almak için denediği yöntemler, riskler ve içe aktarmadan önce anahtarın nasıl kontrol edileceği açıklanır.",
+        "data": {
+          "psk_identity": "Kimlik (sahip UUID’si)",
+          "psk_key": "Anahtar"
+        },
+        "data_description": {
+          "psk_key": "32 veya 64 onaltılık karakter."
+        }
+      },
+      "psk_peer": {
+        "title": "Eş cihazın önceden paylaşılmış anahtarı",
+        "description": "{host} üzerinde Samsung'un sahiplik bilgileriyle birlikte yüklenen eşe özel kimlik bilgilerini, yükleme aracının bildirdiği şekliyle girin. Kimlik ve anahtar cihazdan okunamaz. LocalThings cihazı eklemeden önce anahtarı cihazda doğrular ve hangi cihazın yanıt verdiğini kaydeder.\n\nÖnceden paylaşılmış anahtar kullanan cihazların işleyişini hâlâ araştırıyoruz. Bu cihazlarda sorun yaşamanız olasıdır. [Kimlik bilgilerini edinme]({guide_url}) kılavuzunda cihaz sahiplerinin anahtar almak için denediği yöntemler, riskler ve içe aktarmadan önce anahtarın nasıl kontrol edileceği açıklanır.",
+        "data": {
+          "psk_identity": "Kimlik (eş UUID’si)",
+          "psk_key": "Anahtar"
+        },
+        "data_description": {
+          "psk_key": "32 veya 64 onaltılık karakter."
+        }
+      },
+      "tv_service_offline": {
+        "title": "TV'nin SmartThings hizmeti kapalı",
+        "description": "TV kapalıysa veya bekleme modundaysa açın ve önce “TV ayarlarını değiştirmeden tekrar kontrol et” seçeneğini belirleyin.\n\n{host} ile bağlantı kuruldu ancak TV kendi SmartThings hizmetinin çevrimdışı olduğunu bildiriyor ve LocalThings ile hiçbir veri paylaşmıyor.\n\nBu hizmet TV yazılımının bir parçasıdır. TV'yi SmartThings uygulamasına bağlar ve yerel ağınızdaki LocalThings isteklerini yanıtlar. Hizmet çevrimdışıyken TV normal çalışıp görüntü verebilir ancak hiçbir isteğe yanıt vermeyebilir.\n\nLocalThings, hizmeti açmak için TV'ye komut gönderebilir. Bu sorunla karşılaştığımız iki modelde (Q60C TV ve Smart Monitor M5) sorun 15 saniye içinde çözüldü.\n\nDevam ederseniz TV, Samsung'un SmartThings bulutuna da yeniden bağlanır. LocalThings bu hizmeti tekrar kapatamaz. Bunu istemiyorsanız TV ayarlarını değiştirmeden bu pencereyi kapatın.\n\nBu işlem birkaç dakika sürebilir.",
+        "menu_options": {
+          "tv_service_enable": "Hizmeti aç ve devam et",
+          "tv_service_retry": "TV ayarlarını değiştirmeden tekrar kontrol et"
+        }
+      },
+      "reconfigure": {
+        "title": "Cihaz adresini değiştir",
+        "description": "Cihazın güncel IP adresini girin. Varlıklar, geçmiş ve otomasyonlar dâhil diğer tüm bilgiler korunur.",
+        "data": {
+          "host": "IP adresi",
+          "use_max_fragment_length": "max_fragment_length kullan"
+        },
+        "data_description": {
+          "host": "Samsung cihazınızın yerel IP adresi (ör. 192.168.1.50).",
+          "use_max_fragment_length": "İşaretliyse her zaman kullanılır. İşaretli değilse önce normal el sıkışma denenir ve yalnızca zaman aşımında max_fragment_length kullanılır."
+        }
+      },
+      "confirm_unknown_type": {
+        "title": "Cihaz türü tanınmadı",
+        "description": "Cihaz, modelini “{model}” olarak bildirdi. LocalThings bu türü henüz tanımıyor. Cihaz eklenecek ancak yalnızca güç ve alarmlar gibi cihazda bulunan ortak özellikler kullanılabilecek. Tam destek sağlanmasına yardımcı olmak için kurulumdan sonra tanılama verilerini indirin (Ayarlar > Cihazlar ve hizmetler > bu cihaz > menü > Tanılama verilerini indir) ve yeni bir sorun bildirimine ekleyin. Cihazı yine de eklemek için gönderin."
+      },
+      "legacy_token": {
+        "title": "Cihaz belirteci",
+        "description": "Bu cihaz ({host}), Samsung'un sertifikaya ek olarak cihaz belirteci gerektiren eski yerel API'sini kullanıyor.\n\nBelirteç istemek için bu alanı boş bırakıp gönderin. Home Assistant beklerken kullanım kılavuzunda açıklandığı gibi modelinizde bulunan Uzaktan Kontrol, Smart Control veya Smart Connect özelliğini açın. Bu işlem 90 saniye kadar sürebilir.\n\nCihazın 8889 bağlantı noktası üzerinden Home Assistant'a erişebildiğinden emin olun. Erişemiyorsa başka bir yolla belirteç alıp buraya yapıştırın.",
+        "data": {
+          "device_token": "Cihaz belirteci (istemek için boş bırakın)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Cihaz belirteci reddedildi",
+        "description": "{host} artık cihaz belirtecini kabul etmiyor. Yenisini istemek için bu alanı boş bırakıp gönderin. Home Assistant beklerken kullanım kılavuzunda açıklandığı gibi modelinizde bulunan Uzaktan Kontrol, Smart Control veya Smart Connect özelliğini açın. Cihazın 8889 bağlantı noktası üzerinden Home Assistant'a erişebildiğinden emin olun. Erişemiyorsa başka bir yolla belirteç alıp buraya yapıştırın.",
+        "data": {
+          "device_token": "Cihaz belirteci (istemek için boş bırakın)"
+        }
+      },
+      "non_appliance_stack": {
+        "title": "Bu adreste cihaz bulunamadı",
+        "description": "{host} adresinde yalnızca yardımcı OCF hizmeti yanıt verdi. Samsung cihazları bu hizmeti kendi hizmetleriyle birlikte çalıştırır. Bazı modeller uyku veya bekleme modundayken yalnızca yardımcı hizmet yanıt verir. LocalThings cihazın kendi hizmetini bulamadı. Bunun genellikle iki nedeni vardır.\n\n- **Cihaz uyku veya bekleme modunda.** TV'yi veya soundbar'ı açın ya da cihazın ekranına veya kontrol paneline dokunun. Ardından bir dakika içinde tekrar deneyin.\n- **Home Assistant cihazın keşif trafiğini göremiyor.** İkisi de aynı alt ağda ve VLAN'da olmalıdır. Docker köprü ağındaki bir Home Assistant kapsayıcısı bu koşulu sağlamaz. Host ağ modunu veya macvlan ağını kullanın.\n\nÖnceden paylaşılmış anahtar burada işe yaramaz. Yardımcı hizmet tüm kimlik bilgilerini reddettiğinden kurulum önce cihazın kendi hizmetine ulaşmalıdır.",
+        "menu_options": {
+          "retry_probe": "Tekrar dene",
+          "user": "Farklı bir adres gir"
+        }
+      }
+    },
+    "error": {
+      "no_response": "Bu IP adresinde cihazın yerel API bağlantı noktalarının (UDP 49152-49160) hiçbirinden yanıt gelmedi. IP adresinin doğru olduğunu, cihazın açık ve Home Assistant ile aynı ağda olduğunu ve güvenlik duvarının cihaza giden UDP trafiğini engellemediğini kontrol edin. [Sorun giderme kılavuzu]({troubleshooting_url})",
+      "ports_closed": "Bu IP adresine erişilebiliyor ancak yerel API aralığındaki (UDP 49152-49160) tüm bağlantılar reddedildi ve keşif kanalından yanıt gelmedi. Büyük olasılıkla bu bir Samsung cihazı değil veya yerel API etkin değil. Adres doğruysa [my.smartthings.com/advanced]({smartthings_url}) sayfasından cihaz türünü kontrol edin. MQTT olarak listelenen cihazlar yalnızca Samsung bulutuna bağlandığından LocalThings tarafından desteklenmez. [Sorun giderme kılavuzu]({troubleshooting_url})",
+      "no_dtls_server": "Bu adresteki yerel API bağlantı noktalarına erişilebiliyor ancak DTLS el sıkışmasına yanıt gelmedi. IP adresinin ağınızdaki başka bir aygıta değil, bu cihaza ait olduğunu kontrol edin. Adres doğruysa [my.smartthings.com/advanced]({smartthings_url}) sayfasından cihaz türünü kontrol edin. MQTT olarak listelenen cihazlar yalnızca Samsung bulutuna bağlandığından LocalThings tarafından desteklenmez. [Sorun giderme kılavuzu]({troubleshooting_url})",
+      "exec_memory_denied": "Home Assistant'ın, DTLS kitaplığının geri çağrılar için ihtiyaç duyduğu yürütülebilir bellek alanını oluşturma izni yok. Bu nedenle el sıkışma başlatılamadı. Sorun Home Assistant'ın çalıştığı sistemin ayarlarından kaynaklanıyor. systemd kullanıyorsanız Home Assistant hizmet biriminde MemoryDenyWriteExecute=no ayarını yapın (veya ilgili satırı kaldırın) ve hizmeti yeniden başlatın. SELinux deny_execmem ayarı ve güçlendirilmiş çekirdekler de buna yol açabilir. Hatanın tamamı Home Assistant günlüğündedir.",
+      "appliance_no_dtls": "Bu adresteki Samsung cihazı şifrelenmemiş keşif kanalında modelini {model}, güvenli bağlantı noktasını {port} olarak bildirdi ancak bu noktada DTLS el sıkışmasını tamamlamadı. Adres doğru. Cihaz panelinde Uzaktan Kontrol veya benzer bir ayarın kapalı olup olmadığını kontrol edin. Hatanın ayrıntıları için Home Assistant günlüğüne bakın.",
+      "non_appliance_stack": "Bu IP adresinde yalnızca yardımcı OCF hizmeti yanıt verdi. Cihaz uyku veya bekleme modundaysa uyandırıp tekrar deneyin. Aksi hâlde Home Assistant'ın cihazla aynı alt ağda ve VLAN'da olduğundan ve Docker köprü ağı kullanmadığından emin olun.",
+      "multiple_appliances": "Bu IP adresinde birden fazla Samsung cihazı yanıt veriyor. LocalThings henüz bunlar arasında seçim yapamıyor. Lütfen LocalThings sorun takip sisteminde bildirim oluşturup Home Assistant günlüğünü ekleyin.",
+      "handshake_timeout": "Cihaz yerel API bağlantı noktasında yanıt verdi ancak yeniden denemeye rağmen DTLS el sıkışmasını tamamlamadı. Tekrar deneyin. Sorun sürerse açık kalan bağlantıları kapatmak için cihazı yeniden başlatın. Hatanın tamamı Home Assistant günlüğündedir. [Sorun giderme kılavuzu]({troubleshooting_url})",
+      "cert_rejected": "Cihaz sertifikayı reddetti. CA sertifikası ve anahtar muhtemelen cihazın güvendiği AC14K_M sertifika yetkilisine ait değil veya birbiriyle eşleşmiyor. Cihazın gönderdiği uyarının tamamı Home Assistant günlüğündedir.",
+      "psk_rejected": "Cihaz önceden paylaşılmış anahtarı reddetti. Kimlik veya anahtar yanlış, başka bir cihaza ya da önceki sahibine ait olabilir. Uyarının tamamı Home Assistant günlüğündedir. [Sorun giderme kılavuzu]({troubleshooting_url})",
+      "identity_unproven": "Anahtar çalıştı ancak cihaz şifreli bağlantı üzerinden OCF cihaz kimliğini bildirmedi. LocalThings anahtarın hangi cihaza ait olduğunu doğrulayamadığı için cihazı eklemeyecek. Cihaz uyanıkken tekrar deneyin. Sorun sürerse [sorun bildirimi oluşturun]({issues_url}) ve Home Assistant günlüğünü ekleyin.",
+      "invalid_psk_identity": "Kimliği UUID biçiminde girin (ör. 12345678-1234-1234-1234-123456789abc).",
+      "psk_identity_zero_byte": "Bu UUID, yüklü aktarım katmanının gönderemediği bir sıfır baytı içeriyor. Elde edilen kimliği değiştirmeyin.",
+      "invalid_psk_key": "Anahtarı 32 veya 64 onaltılık karakter olarak girin.",
+      "handshake_failed": "Cihaz DTLS el sıkışmasını sertifikadan bağımsız bir nedenle reddetti. Büyük olasılıkla protokol veya şifreleme algoritması uyuşmuyor. Cihazın gönderdiği uyarının tamamı Home Assistant günlüğündedir.",
+      "cloud_unreachable": "Cihaz sertifikasını oluşturmak için gereken UUID alınamadı çünkü Samsung bulut ağ geçidine ulaşılamadı. Home Assistant'ın internet erişimini kontrol edip tekrar deneyin.",
+      "unexpected_response": "Cihaza bağlanıldı ancak kullanılabilir bir cihaz açıklaması alınamadı. Bu entegrasyon cihazı desteklemiyor olabilir. Cihazın gönderdiği veriler Home Assistant günlüğündedir.",
+      "tv_in_standby": "TV bekleme modunda. Açıp tekrar deneyin.",
+      "tv_service_offline": "TV'ye bağlanıldı ancak TV'nin SmartThings hizmeti çevrimdışı olduğundan yerel ağda veri paylaşılmıyor. SmartThings uygulamasında TV'nin bağlı olduğunu kontrol edip tekrar deneyin.",
+      "tv_service_not_enabled": "TV'nin SmartThings hizmeti başlatılamadı. TV hâlâ LocalThings ile veri paylaşmıyor. TV'yi kapatıp açın, SmartThings uygulamasında bağlı olduğunu kontrol edip tekrar deneyin. TV'nin yanıtı Home Assistant günlüğündedir.",
+      "cannot_connect": "Cihaza bağlanılamıyor. IP adresinin doğru, cihazın açık ve ağınıza bağlı olduğundan emin olun.",
+      "invalid_ca": "CA sertifikası veya özel anahtar yüklenemedi. PEM içeriğinin doğru olduğunu ve anahtarın sertifikayla eşleştiğini doğrulayın.",
+      "unknown": "Beklenmeyen hata. Ayrıntılar için Home Assistant günlüklerine bakın.",
+      "wrong_device": "Bu adreste yanıt veren Samsung cihazı farklı bir kimlik bildirdi. Adresin bu cihaza ait olduğunu kontrol edin. Diğer cihazı eklemek için “Cihaz ekle” seçeneğini kullanın.",
+      "token_not_received": "Cihaz belirteci alınamadı. Tekrar denemek için alanı boş bırakın. Home Assistant beklerken kullanım kılavuzunda açıklandığı gibi modelinizde bulunan Uzaktan Kontrol, Smart Control veya Smart Connect özelliğini açın. Cihazın 8889 bağlantı noktası üzerinden Home Assistant'a erişebildiğinden emin olun. Erişemiyorsa başka bir yolla belirteç alıp buraya yapıştırın. [Sorun giderme kılavuzu]({troubleshooting_url})",
+      "invalid_token": "Cihaz bu belirteci reddetti. Yenisini istemek için alanı boş bırakın.",
+      "callback_port_in_use": "Home Assistant'ta 8889 bağlantı noktası zaten kullanımda. Genellikle bekleyen bir belirteç isteği buna neden olur. 90 saniye sonra tekrar deneyin.",
+      "callback_cert_rejected": "Cihaz 8889 bağlantı noktasından geri bağlandı ancak Home Assistant'ın kendinden imzalı sertifikasını reddetti. LocalThings'in kabul edilecek bir sertifika imzalayabilmesi için AC14K_M CA sertifikasını ve anahtarını yapıştırın. Belirteç isteği ardından tekrarlanacak.",
+      "callback_ca_rejected": "Cihaz 8889 bağlantı noktasından geri bağlandı ancak AC14K_M imzalı sertifikayı da reddetti. Başka bir yolla aldığınız belirteci yapıştırın ve el sıkışma hatası için Home Assistant günlüğüne bakın.",
+      "ca_refused": "{host} bu sertifika yetkilisinin imzaladığı sertifikayı da reddetti. Güvenlik üst verilerine göre yalnızca sertifika kabul ediyor. AC14K_M CA sertifikasını ve eşleşen anahtarı yapıştırdığınızı kontrol edin. Uyarının tamamı Home Assistant günlüğündedir."
+    },
+    "abort": {
+      "already_configured": "Cihaz zaten yapılandırılmış",
+      "already_in_progress": "Yapılandırma zaten devam ediyor",
+      "reconfigure_successful": "Adres güncellendi",
+      "no_entry_for_mac": "Yapılandırılmış cihazların hiçbirinde bu MAC adresi kayıtlı değil",
+      "second_interface": "Bu, mevcut adresinde hâlâ yanıt veren yapılandırılmış bir cihazın başka bir ağ arayüzü",
+      "reauth_successful": "Yeni cihaz belirteci çalışıyor. Cihaz yeniden bağlanıyor.",
+      "reauth_unsupported": "Bu cihaz için burada yenilenebilecek kimlik bilgisi yok. Yanıt vermeyi bıraktıysa cihazı kaldırıp yeniden ekleyin."
+    },
+    "progress": {
+      "legacy_token": "{host} adresinden Home Assistant'a 8889 bağlantı noktası üzerinden cihaz belirteci gönderilmesi bekleniyor. Home Assistant beklerken kullanım kılavuzunda açıklandığı gibi modelinizde bulunan Uzaktan Kontrol, Smart Control veya Smart Connect özelliğini açın. Bu işlem 90 saniye kadar sürebilir."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "LocalThings seçenekleri",
+        "menu_options": {
+          "settings": "Cihaz ayarları",
+          "subdevices": "Alt cihazlar",
+          "cloud_courses": "Program indir",
+          "forget_learned_modes": "Kaydedilen modları unut",
+          "debug_write": "Hata ayıklama amaçlı kaynağa yazma",
+          "camera_casting": "Kamera yayını",
+          "push_input_changes": "Anlık giriş değişiklikleri",
+          "wake_mac": "Wake-on-LAN adresi"
+        }
+      },
+      "settings": {
+        "title": "Cihaz ayarları",
+        "description": "Bazı cihazlar uzaktan kontrolün kapalı olduğunu bildirse bile belirli yazma işlemlerini kabul eder (örneğin çamaşır makinesinde varsayılan deterjan ve yumuşatıcı dozajı). Cihaz uzaktan kontrolün kapalı olduğunu bildirdiğinde LocalThings varsayılan olarak tüm yazma işlemlerini engeller ve açık bir hata mesajı gösterir. Bu seçeneği yalnızca uzaktan kontrol kapalıyken yazma işlemlerinin bu cihazda çalıştığını doğruladıysanız açın. Aksi hâlde işlem başarısız olduğunda hata mesajı göremeyebilirsiniz.\n\nTahmini bitiş zamanı, kalan sürenin bildirildiği andan itibaren hesaplanır. Saniye bildiren cihazlarda saniye hassasiyeti kullanılır, diğerlerinde en yakın dakikaya yuvarlanır. Geçmişte ve günlükte gereksiz kayıtları azaltmak için kalan sürenin yaklaşık %5’inden küçük değişiklikler, aşağıdaki minimum değişim değerine kadar yok sayılır. Her değişikliği bildirmek için 0 girin.\n\nBazı modeller desteklenen modlar listesinde bulunmayan bir modda çalıştığını bildirir. Örneğin yalnızca Kapalı, Uyku ve Hızlı seçeneklerini sunan bir klima Sessiz modunda olabilir. LocalThings bu modları ilk gördüğünde kaydeder ve daha sonra da seçebilmenizi sağlar. Yalnızca cihazın listelediği modları görmek için bu ayarı kapatın. Daha önce kaydedilenleri silmek için önceki ekranda “Kaydedilen modları unut” seçeneğini kullanın.\n\nBuluttan program indirebilen bir çamaşır makinesi veya kurutucu, Home Assistant'ın henüz sunamadığı bir program bildirdiğinde burada bir hatırlatma görünür. Bazı cihazlar SmartThings uygulamasındaki “Program indir” ekranını hiç açmamış olsanız bile böyle bir program bildirir. Hatırlatmayı durdurmak ve adlandırılmış indirilen programları listeden gizlemek için bu ayarı kapatın. Yapılandırmanız korunur ve ayarı tekrar açtığınızda programlar yeniden görünür.",
+        "data": {
+          "bypass_remote_control_lock": "Uzaktan kontrol kapalı görünse bile yazmaya izin ver",
+          "finish_time_hysteresis_minutes": "Tahmini bitiş için minimum değişim (dakika)",
+          "learn_device_modes": "Cihazın kullandığı ancak destek listesinde göstermediği modları kaydet",
+          "cloud_courses_enabled": "İndirilen programları göster"
+        }
+      },
+      "subdevices": {
+        "title": "Alt cihazlar",
+        "description": "Bazı cihazlar birden fazla alt cihaz sunar. Örneğin çoklu split klimanın her iç ünitesi veya çift bölmeli fırının her bölmesi ayrı görünebilir. Bazıları ise fiziksel karşılığı olmayan ek bir yuva bildirir. Bu yuva yinelenen veya boş bir cihaz olarak görünür. Cihazınızda karşılığı olmayan alt cihazların işaretini kaldırın. İlgili cihaz kaldırılır ve entegrasyon o cihaz olmadan yeniden yüklenir. Geri getirmek için yeniden işaretleyin.",
+        "data": {
+          "enabled_subdevices": "Bu alt cihazları koru"
+        }
+      },
+      "forget_learned_modes": {
+        "title": "Kaydedilen modları unut",
+        "description": "Kayıtlı modlar: {codes}\n\nCihaz bu modları destek listesinde göstermese de bu modlarda çalıştığını bildirdi. Tekrar seçilebilmeleri için kaydedildiler. Hatalı bir mod varsa kayıtlı modları unutun. Cihaz ayarlarında “Cihazın kullandığı ancak destek listesinde göstermediği modları kaydet” seçeneğini de kapatmadığınız sürece cihazın tekrar bildirdiği modlar yeniden kaydedilir."
+      },
+      "debug_write": {
+        "title": "Hata ayıklama amaçlı kaynağa yazma",
+        "description": "Cihaza özgü yazma davranışını incelemek isteyen ileri düzey kullanıcılar içindir. Yazılacak kaynağı (href) seçin veya listede olmayan bir adres girin. Bu araç, uzaktan kontrol kapalıyken uygulanan yazma engelini atlar ve girdiğiniz alanları aynen gönderir. Cihazın yanlış yapılandırılmasına yol açabileceğinden dikkatli kullanın.",
+        "data": {
+          "href": "Kaynak adresi (href)"
+        }
+      },
+      "debug_edit": {
+        "title": "Hata ayıklama için yazma: {href}",
+        "description": "`{href}` kaynağının geçerli değeri:\n```\n{current_value}\n```\nAşağıya YALNIZCA değiştirmek istediğiniz alanları girin. Girişiniz kısmi güncelleme olarak cihaza aynen gönderilir. Yukarıda gösterilen alanlarla BİRLEŞTİRİLMEZ. Bu nedenle değerin tamamını yapıştırmayın. Veri türlerine dikkat edin. \"1\" gibi sayısal bir metnin çift tırnaklarını koruyun. Tırnaksız 1 tam sayı olarak gönderilir ve bazı cihazlar bunu reddeder.",
+        "data": {
+          "payload": "Yazılacak veri"
+        }
+      },
+      "debug_result": {
+        "title": "Hata ayıklama amaçlı yazma sonucu",
+        "description": "Cihaz {code} CoAP kodunu döndürdü. 2.xx yazma işleminin kabul edildiğini, 4.xx veya 5.xx reddedildiğini gösterir. Kaynağın güncel değeri:\n```\n{new_value}\n```\nDeğer değişmediyse cihaz muhtemelen yazma işlemini yok saydı. Sonraki işlemi seçin:",
+        "menu_options": {
+          "debug_write": "Başka bir kaynağa yaz",
+          "finish": "Bitir"
+        }
+      },
+      "cloud_manual": {
+        "title": "Program indir",
+        "description": "Bu cihazda en az {total} indirilmiş program var. Şimdiye kadar {found} tanesi algılandı.\n\nİndirilen bir programın ayarları yalnızca o program yüklüyken görünür. Cihaz program adlarını hiçbir zaman bildirmez. Eksik programları ({pending}) eklemek için cihazın kendi paneli yerine SmartThings uygulamasında bu cihazı açıp “Program indir” satırına dokunun. Bu satır “Program” satırından ayrıdır ve ekranın daha aşağısındadır. İndirilen programları sırayla seçin. LocalThings'in algılayabilmesi için her birinde birkaç saniye bekleyip buraya dönün.\n\nHer programa Home Assistant'ta görmek istediğiniz adı verin. Listede görünmesini istemediğiniz programların adını boş bırakın. Her ad benzersiz olmalıdır.\n\nCihaz, indirilen programları “İndir” programı üzerinden çalıştırır. Bu program otomatik algılanır ancak kullanmadan önce burada doğrulayın. İndirilmiş bir program seçtiğinizde bu programın kodu cihaza yazılır.",
+        "data": {
+          "download_course": "İndirilen programları çalıştıran programın kodu"
+        }
+      },
+      "cloud_courses": {
+        "title": "Program indir",
+        "description": "Adım adım kurulum için cihazın kendi paneli yerine SmartThings uygulamasında bu cihazı açıp “Program indir” satırına dokunun. Bu satır “Program” satırından ayrıdır ve ekranın daha aşağısındadır. Oradan bir program seçin, buraya dönüp algılanan programa ad verin. Her program için işlemi tekrarlayın.\n\n“Adları düzenle” seçeneği o ana kadar bulunan tüm programları birlikte gösterir. Adları daha sonra değiştirmek veya düzeltmek için kullanabilirsiniz. Her iki yöntemle de ad verebilirsiniz. Adlandırılan programlar yalnızca Cihaz ayarlarında “İndirilen programları göster” açıkken seçilebilir.",
+        "menu_options": {
+          "cloud_guided": "Adım adım kurulum",
+          "cloud_manual": "Adları düzenle"
+        }
+      },
+      "cloud_wait": {
+        "title": "Program indir"
+      },
+      "cloud_name": {
+        "title": "Bu programa ad ver",
+        "description": "Cihazın “Program indir” yuvasına yeni bir program yüklendi (yuva {slot}). Bildirilen kalan süre: {remaining}.\n\nHome Assistant'ta görmek istediğiniz adı girin. Ardından SmartThings uygulamasının “Program indir” ekranında “İndirilen” olarak işaretlenmemiş bir sonraki programı seçin. Bu programı listeye eklememek için adı boş bırakın.\n\nŞimdiye kadar adlandırılanlar ({named}/{total}): {named_list}\n\nHer ad benzersiz olmalıdır. Adlar girildikçe kaydedilir. Bu pencereyi istediğiniz zaman kapatabilirsiniz.",
+        "data": {
+          "name": "Ad",
+          "download_course": "İndirilen programları çalıştıran programın kodu"
+        }
+      },
+      "cloud_timeout": {
+        "title": "Program seçilmedi",
+        "description": "Cihazda bir değişiklik olmadı. SmartThings uygulamasında “Program” satırından daha aşağıda yer alan ayrı “Program indir” satırına dokunduğunuzdan, “İndirilen” olarak işaretlenmemiş bir program seçtiğinizden ve “Bitti”ye dokunduğunuzdan emin olun.\n\nŞimdiye kadar adlandırılanlar ({named}/{total}): {named_list}\n\nŞimdiye kadar verdiğiniz tüm adlar kaydedildi.",
+        "menu_options": {
+          "cloud_guided": "Yeniden bekle",
+          "cloud_finish": "Bitir"
+        }
+      },
+      "camera_casting": {
+        "title": "Düşük gecikmeli kamera yayını",
+        "description": "Bu TV'ye kamera görüntüsü aktardığınızda Home Assistant normalde kendi yayınını kullanır. TV bu yayını yaklaşık 20 saniye arabelleğe alır. Bu seçeneği açarsanız LocalThings ffmpeg çalıştırarak görüntüyü doğrudan sunar ve gecikme birkaç saniyeye düşer.\n\nBu özellik Home Assistant web sunucusuna iki uç nokta ekler. TV oturum açamadığı için yayını rastgele oluşturulmuş, tek kullanımlık bir bağlantıyla açar. Yalnızca kamera görüntüsü aktarıyorsanız ve gecikme önemliyse açın. TV'nin diğer işlevleri bunu gerektirmez. ffmpeg ve TV'nin erişebildiği bir Home Assistant URL'si gerekir.",
+        "data": {
+          "camera_casting": "Kameraları LocalThings üzerinden yayınla (ffmpeg)"
+        }
+      },
+      "push_input_changes": {
+        "title": "Anlık giriş değişiklikleri",
+        "description": "Bu seçenek açıkken Home Assistant TV'nin giriş kaynağındaki değişikliği bir sonraki sorguyu beklemeden yaklaşık bir saniye içinde gösterir.\n\nTV bu değişiklikleri yalnızca tek bir dinleyiciye gönderir. Bu seçenek açıkken dinleyici Home Assistant olur. SmartThings uygulaması bu TV'nin giriş kaynağı ve oynatılan içerik değişikliklerini artık almaz. Seçeneği kapattıktan sonra SmartThings uygulamasının değişiklikleri yeniden alması için TV'yi kapatıp açın.",
+        "data": {
+          "push_input_changes": "Giriş değişikliklerini anında Home Assistant'a ilet"
+        }
+      },
+      "wake_mac": {
+        "title": "Wake-on-LAN adresi",
+        "description": "LocalThings cihazı açmak için cihaza ait bilinen tüm MAC adreslerine Wake-on-LAN paketi gönderir. Cihaz uyanmazsa işe yarayan MAC adresini girin. Paket yalnızca bu adrese gönderilir. Otomatik seçim için boş bırakın.",
+        "data": {
+          "wake_mac": "MAC adresi"
+        }
+      }
+    },
+    "error": {
+      "empty_payload": "Yazılacak en az bir alan girin.",
+      "write_failed": "Yazma işlemi başarısız oldu. Ayrıntılar için Home Assistant günlüklerine bakın.",
+      "cloud_course_name_duplicate": "İki programın adı aynı. Her programın adı benzersiz olmalıdır.",
+      "cloud_course_unknown_course": "Cihaz bu programı sunmuyor. Listeden bir program seçin.",
+      "invalid_mac": "12:34:56:78:9a:bc biçiminde bir MAC adresi girin."
+    },
+    "abort": {
+      "not_loaded": "Bu cihaz henüz bağlı değil. Yükleme tamamlandığında tekrar deneyin."
+    },
+    "progress": {
+      "cloud_wait": "Cihazın kendi paneli yerine SmartThings uygulamasında bu cihazı açıp “Program indir” satırına dokunun. Bu satır “Program” satırından ayrıdır ve ekranın daha aşağısındadır. Bu ekranda yalnızca algılanabilen programlar listelenir. “İndirilen” olarak işaretlenmemiş bir program seçip “Bitti”ye dokunun.\n\nCihazın yakınınızda olması veya programı çalıştırması gerekmez. Açık ve bağlı olması yeterlidir.\n\nŞimdiye kadar adlandırılanlar ({named}/{total}): {named_list}\n\nAdlar girildikçe kaydedilir. Bu pencereyi istediğiniz zaman kapatabilirsiniz."
+    }
+  },
+  "issues": {
+    "device_gap": {
+      "title": "{device_name} için bazı özellikler desteklenmiyor",
+      "description": "Cihaz türü tanınmadığı veya cihazın sunduğu bazı kaynaklar henüz modellenmediği için tüm özellikler desteklenmiyor. Desteklenen özellikler çalışmaya devam edecek. Önce LocalThings'i son sürüme güncelleyip Home Assistant'ı yeniden başlatın. Yeni sürüm cihazınızı destekliyor olabilir. Desteğin genişletilmesine yardımcı olmak için Ayarlar > Cihazlar ve hizmetler > {device_name} > menü (sağ üst) > Tanılama verilerini indir yolunu izleyin ve dosyayı bağlantıdaki sorun bildirim şablonuna ekleyin."
+    },
+    "cloud_courses_undiscovered": {
+      "title": "{device_name} için indirilen programlar yapılandırılmadı",
+      "description": "{device_name} için indirilen {total} programdan {pending} tanesi henüz Home Assistant'ta kullanılamıyor. İndirilen programın kullanılabilmesi için SmartThings uygulamasındaki “Program indir” ekranından yüklenmiş hâlde algılanması ve adlandırılması gerekir. Bunun için “Program” ekranı kullanılamaz.\n\nKurulum için Ayarlar > Cihazlar ve hizmetler > LocalThings > {device_name} > Yapılandır > Program indir yolunu izleyin ve ekrandaki talimatları uygulayın.\n\nİndirilen programları kullanmıyor musunuz? Bu hatırlatmayı kalıcı olarak kapatmak için Yapılandır > Cihaz ayarları bölümünde “İndirilen programları göster” seçeneğini kapatın."
+    },
+    "removed_entities": {
+      "title": "{device_name} cihazından varlıklar kaldırıldı",
+      "description": "LocalThings artık sunmadığı varlıkları {device_name} cihazından kaldırdı. Bunun en yaygın nedeni, varlık türünün bu sürümde değişmiş olmasıdır. Aşağıdaki otomasyonlar ve betikler hâlâ bu varlıklara başvuruyor:\n\n{entities}\n\nBunları cihaz sayfasındaki yeni varlıkları kullanacak şekilde güncelleyin ve ardından bu bildirimi kapatın."
+    }
+  },
+  "exceptions": {
+    "range_unit_unavailable": {
+      "message": "Sıcaklık birimini değiştirmeden önce uzaktan kontrolü etkinleştirin ve fırın ile ocağın boşta olmasını bekleyin."
+    },
+    "cleaning_requires_off": {
+      "message": "Temizlik programını başlatmadan önce klimayı kapatın."
+    },
+    "cleaning_power_updating": {
+      "message": "Klimanın güç durumunun güncellenmesini bekleyip tekrar deneyin."
+    },
+    "cleaning_power_unknown": {
+      "message": "Klimanın güç durumu doğrulanamadı. Bağlantısını kontrol edip tekrar deneyin."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Freeze Wash işlemini yeniden başlatmadan önce mevcut işlemin bitmesini bekleyin."
+    },
+    "remote_control_disabled": {
+      "message": "Bu cihazda uzaktan kontrol kapalı. Home Assistant'ın cihazı kontrol edebilmesi için uzaktan kontrolü nasıl etkinleştireceğinizi cihazın kullanım kılavuzundan öğrenin."
+    },
+    "oven_mode_idle_not_selectable": {
+      "message": "NoOperation, fırının boştayken bildirdiği durumdur. Mod olarak seçilemez. Pişirmeyi fırın panelinden iptal edin."
+    },
+    "debug_payload_empty": {
+      "message": "Hata ayıklama için yazılacak veri boş olmayan bir nesne olmalıdır."
+    },
+    "debug_batch_too_many_elements": {
+      "message": "Toplu işlem verisi en az 1, en fazla {max} öğe içermelidir."
+    },
+    "debug_batch_element_invalid": {
+      "message": "Toplu işlemde her öğe href içeren bir nesne olmalıdır. rep alanı varsa o da nesne olmalıdır."
+    },
+    "resource_href_required": {
+      "message": "Kaynak adresi (href) gereklidir."
+    },
+    "write_href_query": {
+      "message": "Yazma işlemi sorgu içeremez. {href} adresindeki sorguyu kaldırıp yalnızca yola yazın."
+    },
+    "bubble_soak_unavailable_for_cycle": {
+      "message": "Seçilen programda köpükte bekletme kullanılamaz."
+    },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "Seçilen programda QuickDrive kullanılamaz."
+    },
+    "pre_wash_unavailable_for_cycle": {
+      "message": "Seçilen programda ön yıkama kullanılamaz."
+    },
+    "intensive_unavailable_for_cycle": {
+      "message": "Seçilen programda yoğun yıkama kullanılamaz."
+    },
+    "command_failed": {
+      "message": "Yeniden bağlanıldıktan sonra bile {href} adresine gönderilen komut başarısız oldu: {error}"
+    },
+    "cook_start_unconfirmed": {
+      "message": "Pişirmenin başladığı doğrulanamadı ve komut tekrarlanmadı. Yeniden denemeden önce cihazı kontrol edin. Ayrıntılar: {error}"
+    },
+    "command_refused": {
+      "message": "Cihaz {href} adresine gönderilen komutu reddetti: {error}"
+    },
+    "command_not_confirmed": {
+      "message": "Komut, uzaktan kontrol kapalıyken {href} adresine gönderildi ancak cihazda henüz görünmüyor. Uygulanmazsa cihazda uzaktan kontrolü açın."
+    },
+    "debug_read_failed": {
+      "message": "{href} adresinden okuma başarısız oldu: {error}"
+    },
+    "observe_duration_out_of_range": {
+      "message": "Süre 0 saniyeden uzun ve en fazla {max} saniye olmalıdır."
+    },
+    "observe_not_supported": {
+      "message": "Bu cihazın arayüzü kaynak izlemeyi desteklemiyor."
+    },
+    "observe_query_while_observed": {
+      "message": "Bu entegrasyon {href} kaynağını zaten izlediği için kaynak bir sorguyla yeniden izlenemez."
+    },
+    "observe_in_progress": {
+      "message": "Başka bir çağrı {href} kaynağını zaten izliyor. Tamamlanmasını bekleyin."
+    },
+    "debug_observe_failed": {
+      "message": "{href} kaynağı izlenemedi: {error}"
+    },
+    "debug_too_many_writes": {
+      "message": "1 ile 10 arasında yazma işlemi belirtin."
+    },
+    "debug_settle_out_of_range": {
+      "message": "settle değeri 0 ile 30 saniye arasında olmalıdır."
+    },
+    "debug_verify_after_out_of_range": {
+      "message": "verify_after değeri 0 ile 60 saniye arasında olmalıdır."
+    },
+    "service_device_target_invalid": {
+      "message": "Bu hizmet için tam olarak bir hedef cihaz gerekir."
+    },
+    "service_device_not_found": {
+      "message": "Bu hedefle eşleşen cihaz bulunamadı."
+    },
+    "service_device_not_loaded": {
+      "message": "Bu cihaz henüz bağlı değil. Yükleme tamamlandığında tekrar deneyin."
+    },
+    "cook_start_not_supported": {
+      "message": "Cihaz uzaktan başlatılabilen bir pişirme modu bildirmediği için Home Assistant üzerinden başlatılamaz."
+    },
+    "cook_start_not_idle": {
+      "message": "Cihaz zaten pişiriyor. Önce pişirmeyi durdurun veya çalışırken hedef sıcaklığı ve pişirme süresini değiştirin."
+    },
+    "cook_mode_required": {
+      "message": "Önce bir pişirme modu seçin. Bu cihazda başlatılabilen modlar: {startable}."
+    },
+    "cook_mode_not_startable": {
+      "message": "Bu cihazda {mode} modu uzaktan başlatılamaz. Başlatılabilen modlar: {startable}."
+    },
+    "cook_mode_unavailable": {
+      "message": "{mode} modu şu anda bu bölmede kullanılamıyor. Başlatılabilen modlar: {startable}."
+    },
+    "cook_temperature_not_supported": {
+      "message": "{mode} modunda sıcaklık ayarlanamaz."
+    },
+    "cook_temperature_required": {
+      "message": "{mode} modu için sıcaklık gereklidir."
+    },
+    "cook_temperature_not_a_choice": {
+      "message": "{mode} modu yalnızca şu değerleri kabul eder: {choices}."
+    },
+    "cook_temperature_out_of_range": {
+      "message": "{mode} modunda sıcaklık {min} ile {max} arasında olmalıdır."
+    },
+    "cook_duration_not_supported": {
+      "message": "{mode} modunda pişirme süresi ayarlanamaz."
+    },
+    "cook_duration_required": {
+      "message": "{mode} modu için pişirme süresi gereklidir."
+    },
+    "cook_duration_out_of_range": {
+      "message": "{mode} modunda pişirme süresi {min} ile {max} arasında olmalıdır."
+    },
+    "extra_rinse_unavailable_for_cycle": {
+      "message": "Seçilen programda ek durulama kullanılamaz."
+    },
+    "paired_hood_fan_off": {
+      "message": "Kapanma zamanlayıcısını ayarlamadan önce davlumbaz fanını açın."
+    },
+    "vacuum_unsupported_fan_speed": {
+      "message": "Bu robot süpürge {fan_speed} fan hızını desteklemiyor."
+    },
+    "vacuum_unsupported_command": {
+      "message": "Bu robot süpürgenin desteklediği komutlar arasında {command} yok."
+    },
+    "vacuum_command_params": {
+      "message": "Robot süpürge komutları parametre kabul etmez."
+    },
+    "media_option_not_supported": {
+      "message": "Bu cihaz şu anda bu seçeneği sunmuyor."
+    },
+    "unknown_remote_command": {
+      "message": "Bilinmeyen uzaktan kumanda komutu: {command}"
+    },
+    "remote_power_unavailable": {
+      "message": "Bu cihazda güç kontrolü kullanılamıyor"
+    },
+    "tv_off": {
+      "message": "TV kapalı. Önce açın."
+    },
+    "wake_on_lan_failed": {
+      "message": "TV'ye Wake-on-LAN paketi gönderilemedi: {error}"
+    },
+    "unsupported_media_type": {
+      "message": "Bu TV {media_type} türünü desteklemiyor. Kanalları, uygulamaları, görüntüleri, video dosyalarını, HLS yayınlarını, kameraları ve YouTube videolarını açabilir (channel, app, image, video, url veya youtube)."
+    },
+    "invalid_channel_number": {
+      "message": "{channel} geçerli bir kanal numarası değil. 5 veya 5-1 gibi bir numara girin."
+    },
+    "invalid_app_id": {
+      "message": "Uygulama kimliğini (ör. kIciSQlYEM.plex) veya TV'de daha önce çalıştırılmış bir uygulamanın adını girin."
+    },
+    "search_unsupported": {
+      "message": "Bu cihaz arama yapamaz. Yalnızca Samsung TV'ler arama yapabilir."
+    },
+    "invalid_media_url": {
+      "message": "{url} geçerli bir görüntü, video dosyası veya HLS yayını http(s) bağlantısı, YouTube bağlantısı ya da video kimliği değil. MJPEG yayınları ve DASH .mpd bildirim dosyaları desteklenmez."
+    },
+    "cast_unsupported": {
+      "message": "Bu cihaz görüntü gösteremez veya YouTube videosu oynatamaz."
+    },
+    "notify_unsupported": {
+      "message": "Bu cihaz bildirim gösteremez."
+    },
+    "notify_message_empty": {
+      "message": "Bildirim mesajı boş."
+    },
+    "audio_notification_unsupported": {
+      "message": "Bu cihaz sesli bildirim oynatamaz."
+    },
+    "audio_notification_media_type": {
+      "message": "Soundbar, {media_type} türünü desteklemiyor. Bildirim olarak yalnızca ses oynatır (music, url veya audio/* türü)."
+    },
+    "audio_notification_invalid_url": {
+      "message": "{url} bir ses dosyasına yönlendiren http(s) bağlantısı değil."
+    },
+    "audio_notification_conversion_failed": {
+      "message": "Ses, soundbar için dönüştürülemedi: {error}"
+    },
+    "audio_notification_no_url": {
+      "message": "Home Assistant'ta soundbar'ın sesi indirebileceği yerel bir URL yok. Ayarlar > Sistem > Ağ bölümünde yerel ağ URL'sini ayarlayın."
+    },
+    "settings_unsupported": {
+      "message": "Bu cihazda kontrol edilebilecek bir TV ayarları menüsü yok."
+    },
+    "apps_unsupported": {
+      "message": "Bu cihaz TV uygulamalarının listesini tutmuyor."
+    },
+    "invalid_ask": {
+      "message": "extra.ask değeri true veya false olmalıdır. Geçersiz değer: {value}."
+    },
+    "camera_timeout": {
+      "message": "{camera} kamerası zamanında yanıt vermedi."
+    },
+    "wake_on_lan_no_route": {
+      "message": "TV'ye Wake-on-LAN paketi gönderilemedi. Şu hedeflere ağ yolu yok: {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "Isı pompası mevcut modda hedef sıcaklık kabul etmiyor. Sıcaklık ayarlamak için bölgeyi Isıtma moduna alın."
+    }
+  },
+  "selector": {
+    "instance_name": {
+      "options": {
+        "freezer": "Dondurucu",
+        "cooler": "Soğutucu",
+        "top": "Üst bölme",
+        "middle": "Orta bölme",
+        "bottom": "Alt bölme",
+        "onedoor": "Kimchi bölmesi",
+        "winecellar_top": "Üst şarap bölmesi",
+        "winecellar_bottom": "Alt şarap bölmesi",
+        "door_freezer": "Dondurucu kapısı",
+        "door_cooler": "Soğutucu kapısı",
+        "door_fridge": "Soğutucu kapısı",
+        "door_cvroom": "Flex bölmesi kapısı",
+        "door_midroom": "Orta bölme kapısı",
+        "door_winecellar": "Şarap dolabı kapısı",
+        "door_onedoorfreezer": "Ana kapı",
+        "door_onedoorkimchi": "Ana kapı",
+        "ice_maker": "Buz yapıcı",
+        "cubed_ice": "Küp buz",
+        "ice_bites": "Küçük buz parçaları",
+        "whiskey_ice_ball": "Küre buz"
+      }
+    }
+  },
+  "services": {
+    "start_cooking": {
+      "name": "Pişirmeyi başlat",
+      "description": "Fırın, fırınlı ocak veya mikrodalgada pişirmeyi başlatır. Yalnızca cihazın uzaktan başlatılabileceğini bildirdiği modlar, o moda ait sıcaklık ve süre sınırları içinde kullanılabilir. Cihazda uzaktan kontrol açık olmalı ve cihaz boşta olmalıdır. Mod, hedef sıcaklık ve pişirme süresi varlıklarındaki mevcut değerleri kullanmak için tüm alanları boş bırakın. En az bir alan doldurulursa boş kalan alanlar için modun varsayılan değerleri kullanılır.",
+      "fields": {
+        "device_id": {
+          "name": "Cihaz",
+          "description": "Başlatılacak fırın, fırınlı ocak veya mikrodalga."
+        },
+        "mode": {
+          "name": "Mod",
+          "description": "Cihazın kullandığı adla pişirme modu (ör. Bake veya ConvectionBake). Belirtilmezse cihazın varsayılan modu kullanılır."
+        },
+        "temperature": {
+          "name": "Sıcaklık",
+          "description": "Home Assistant'ın sıcaklık birimiyle girin. Değer, modun sıcaklık adımına göre yuvarlanır. Belirtilmezse modun varsayılan değeri kullanılır. Sıcaklık ayarı olmayan modlarda boş bırakın."
+        },
+        "duration": {
+          "name": "Pişirme süresi",
+          "description": "Ön ısıtma dâhil pişirme süresi. Belirtilmezse modun varsayılan süresi kullanılır."
+        }
+      }
+    },
+    "write_resource": {
+      "name": "Kaynağa yaz",
+      "description": "Bir veya daha fazla ham kısmi rep yazma işlemini sırayla doğrudan cihazın OCF kaynaklarına gönderir. Adımlar arasında isteğe bağlı bekleme süresi ve işlem sonunda gecikmeli yeniden okuma ayarlanabilir. Günlük kontrol için değil, cihazın yazma kurallarını incelemek için tasarlanmıştır (sorun #300). Uzaktan kontrol kapalıyken uygulanan engeli ve normal bir varlık yazma işlemindeki tüm write_fn/validate_fn işlevlerini atlar. Girdiğiniz alanları aynen gönderdiğinden cihazı yanlış yapılandırabilir. Entegrasyonun zaten desteklediği işlemler için ilgili varlığı veya entegrasyonun Yapılandır menüsündeki “Hata ayıklama amaçlı kaynağa yazma” panelini tercih edin.",
+      "fields": {
+        "device_id": {
+          "name": "Cihaz",
+          "description": "Yazılacak cihaz veya alt cihazlarından biri."
+        },
+        "writes": {
+          "name": "Yazma işlemleri",
+          "description": "Sırayla gerçekleştirilecek 1-10 yazma işlemi. Her öğede href (kaynağın standart yolu, ör. /mode/vs/0) ve payload gerekir. payload, kısmi rep POST isteğiyle aynen gönderilen boş olmayan bir nesne veya href ve isteğe bağlı rep içeren öğelerden oluşan bir liste olabilir. Liste, OCF Collection toplu işlemi olarak aynen gönderilir. Bu biçim /device/0 okunduğunda dönen ve fırında pişirmeyi başlattığı gözlemlenen biçimdir. Öğelerde rep bulunmayabilir. Toplu işlemdeki href değerleri alt cihazlarda bile değiştirilmez. settle, bir sonraki işlemden önce beklenecek saniye sayısıdır (0-30, varsayılan 0). readback (varsayılan true), “after” ve “changed” alanları için kaynağın hemen okunup okunmayacağını belirler. Kart yazmayı kabul edip ardından geri alıyorsa false olarak ayarlayın. Bazı ürün yazılımlarında geri almaya hemen gönderilen GET isteği neden olur. Bu durumda açık bırakmak geri okumayı da deneyin parçası hâline getirir. Kapalıysa “changed” değeri null döner ve tek kontrol verify_after olur."
+        },
+        "hold_session_lock": {
+          "name": "Oturumu tüm işlem dizisi boyunca açık tut",
+          "description": "Bekleme süreleri dâhil tüm işlem dizisi boyunca cihaz oturumunu ayırır. Böylece iki adım arasına rutin sorgu veya başka bir varlığın yazma işlemi giremez ve cihazın hangi işleme tepki verdiği anlaşılır. Varsayılan olarak açıktır. Kapatıldığında oturum her yazma işlemi için ayrı alınır ve bekleme sırasında serbest bırakılır. Böylece uzun işlem dizilerinde varlıklar güncellenmeye devam eder ancak tepkinin hangi işlemden kaynaklandığı belirsizleşebilir."
+        },
+        "verify_after": {
+          "name": "Doğrulama gecikmesi",
+          "description": "İşlem dizisi bittikten sonra kullanılan her href değerini yeniden okumadan önce beklenecek saniye sayısı. Değerlerin korunduğunu veya kart tarafından geri alındığını denetler. 0 (varsayılan) doğrulamayı atlar."
+        }
+      }
+    },
+    "read_resource": {
+      "name": "Kaynağı oku",
+      "description": "Entegrasyonun varlık modelini atlayarak cihazın OCF kaynaklarını doğrudan okur. Bir sorgulama aralığı kadar eski olabilecek önbellek yerine doğrudan cihazdan güncel veri almak için GET isteğine bir href belirtin. Boş bırakırsanız entegrasyonun bu cihazda izlediği tüm kaynakların önbellekteki anlık görüntüsü döner.",
+      "fields": {
+        "device_id": {
+          "name": "Cihaz",
+          "description": "Okunacak cihaz veya alt cihazlarından biri."
+        },
+        "href": {
+          "name": "Kaynak adresi (href)",
+          "description": "Okunacak kaynağın standart href değeri (ör. /mode/vs/0). GET ile sorgu göndermek için ? işaretinden sonra sorguyu ekleyin (ör. /device/1?if=oic.if.b). Parametreleri & ile ayırın. Güncel GET isteği yerine izlenen tüm kaynakların önbellekteki anlık görüntüsünü almak için boş bırakın."
+        },
+        "timeout": {
+          "name": "Zaman aşımı",
+          "description": "Okuma için tanınan süre (saniye). Varsayılan değer 10’dur. Daha uzun süre ayarlamak dosya aktarımı gibi büyük kaynaklar için 64 KB boyut sınırını da kaldırır. Okuma sırasında sorgular ve komutlar bekler."
+        },
+        "save_to_file": {
+          "name": "Dosyaları kaydet",
+          "description": "Okuma sonucunda dönen her dosyayı Home Assistant yapılandırma dizinindeki localthings_downloads klasörüne kaydeder. Yanıtta dosya içerikleri yerine kaydedilen dosyalar listelenir."
+        }
+      }
+    },
+    "observe_resource": {
+      "name": "Kaynağı izle",
+      "description": "Cihazın OCF kaynaklarından birine CoAP OBSERVE ile geçici olarak abone olur. Gönderilen tüm bildirimleri aynı kaynağa yapılan normal bir GET isteğinin sonucuyla birlikte döndürür. Cihazın yalnızca bildirimlerde gönderdiği alanları bulmak içindir. Günlük kullanıma yönelik değildir. Dinleme sırasında sorgulama ve yazma işlemleri devam eder. TCP 8888 kullanan cihazlarda kullanılamaz.",
+      "fields": {
+        "device_id": {
+          "name": "Cihaz",
+          "description": "İzlenecek cihaz veya alt cihazlarından biri."
+        },
+        "href": {
+          "name": "Kaynak adresi (href)",
+          "description": "İzlenecek kaynağın standart href değeri (ör. /energy/consumption/vs/0). “Kaynağı oku” işlemindeki gibi abonelikle birlikte sorgu göndermek için ? işaretinden sonra sorguyu ekleyin."
+        },
+        "duration": {
+          "name": "Süre",
+          "description": "Dinleme süresi (en fazla 120 saniye)."
+        }
+      }
+    },
+    "forget_known_apps": {
+      "name": "Öğrenilen TV uygulamalarını unut",
+      "description": "TV'de çalıştığı algılanan ve “Uygulama aç” seçicisi ile media_player.play_media tarafından adıyla sunulan uygulamaların listesini temizler. Yerleşik ekranlar korunur. Uygulamalar, o anda açık olandan başlayarak TV'de göründükçe yeniden öğrenilir.",
+      "fields": {
+        "device_id": {
+          "name": "Cihaz",
+          "description": "Öğrenilen uygulama listesi temizlenecek TV."
+        }
+      }
+    },
+    "search": {
+      "name": "TV'de ara",
+      "description": "Samsung TV'de arama başlatır. YouTube doğrudan sonuçları gösterir. Diğer siteler TV'nin tarayıcısında açılır.",
+      "fields": {
+        "device_id": {
+          "name": "Cihaz",
+          "description": "Arama yapılacak TV."
+        },
+        "query": {
+          "name": "Arama sorgusu",
+          "description": "Aranacak ifade."
+        },
+        "site": {
+          "name": "Site",
+          "description": "Arama yapılacak site. Varsayılan olarak YouTube kullanılır."
+        }
+      }
+    },
+    "open_settings": {
+      "name": "TV ayarları sayfasını aç",
+      "description": "Samsung TV'nin ayarlar menüsünde bir sayfa açar. Liste Samsung ürün yazılımından alınır. Her sayfa her TV'de bulunmayabilir. Farklı bir sayfa kimliği de girebilirsiniz.",
+      "fields": {
+        "device_id": {
+          "name": "Cihaz",
+          "description": "Sayfanın açılacağı TV."
+        },
+        "page": {
+          "name": "Sayfa",
+          "description": "Açılacak ayarlar sayfası."
+        }
+      }
+    },
+    "set_sleep_timer": {
+      "name": "TV'nin uyku zamanlayıcısını ayarla",
+      "description": "Samsung TV'yi belirtilen dakika sonunda kapatır. 0, uyku zamanlayıcısını kapatır. TV kalan süreyi bildirmez. Süreyi TV menüsünden kontrol edin (Genel > Sistem Yöneticisi > Zaman > Uyku Zamanlayıcısı).",
+      "fields": {
+        "device_id": {
+          "name": "Cihaz",
+          "description": "Uyku zamanlayıcısı ayarlanacak TV."
+        },
+        "minutes": {
+          "name": "Dakika",
+          "description": "TV kapanana kadar geçecek dakika sayısı. 0, uyku zamanlayıcısını kapatır."
+        }
+      }
+    }
+  }
+}
