@@ -111,25 +111,15 @@ class AVControl:
             self._wake_task = None
 
     def wake_running(self) -> bool:
-        """A Wake-on-LAN follow-up is looking for the TV."""
+        """A Wake-on-LAN follow-up is looking for the display."""
         return self._wake_task is not None and not self._wake_task.done()
 
-    def _family(self) -> str | None:
+    def _wakes_by_packet(self) -> bool:
         # The stored family too: an offline load knows no live one yet.
-        coordinator = self._coordinator
-        return coordinator.device_type_name or coordinator._entry.data.get(CONF_DEVICE_TYPE)
-
-    def _monitor_supports_turn_on(self) -> bool:
-        """The monitor reports the same turn-on flag separately and in deviceinfo."""
-        coordinator = self._coordinator
-        read = (
-            coordinator.discovery_resources.get if coordinator.rehydrated else coordinator.resource
-        )
-        for href in (tv_caps.HREF_ON_SUPPORT, tv_caps.HREF_DEVICE_INFO):
-            supported = (read(href) or {}).get(tv_caps.PREFIX + "onsupport")
-            if isinstance(supported, bool):
-                return supported
-        return False
+        return (
+            self._coordinator.device_type_name
+            or self._coordinator._entry.data.get(CONF_DEVICE_TYPE)
+        ) in WAKE_FAMILIES
 
     def look_up_host_mac(self) -> None:
         """Read the MAC behind the host a session just opened to. Blocking."""
@@ -139,7 +129,7 @@ class AVControl:
     def store_host_mac(self) -> None:
         """Store what look_up_host_mac read, once a poll proved the device."""
         # Kept while the family is unknown, as in a new entry's first poll.
-        if self._host_mac is None or self._family() not in WAKE_FAMILIES:
+        if self._host_mac is None or not self._wakes_by_packet():
             return
         mac, self._host_mac = self._host_mac, None
         entry = self._coordinator._entry
@@ -148,19 +138,14 @@ class AVControl:
         self.hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_HOST_MAC: mac})
 
     def _wake_mac(self) -> str | None:
-        """The MAC to wake, or None if the device doesn't support turn-on."""
-        family = self._family()
-        if family not in WAKE_FAMILIES:
-            return None
-        if family == "monitor":
-            return normalized_mac(self._known_mac()) if self._monitor_supports_turn_on() else None
-        return self._known_mac()
+        """The MAC to wake, or None if the device doesn't support turn-on.
 
-    def _known_mac(self) -> str | None:
-        """The one the user set, the entry's own, the device registry's (a MAC
+        The one the user set, the entry's own, the device registry's (a MAC
         another source put on this device -- the entry only stores one a poll
         reported), else the one behind the entry's host.
         """
+        if not self._wakes_by_packet():
+            return None
         if mac := self._coordinator._entry.options.get(CONF_WAKE_MAC):
             return mac
         if mac := self._coordinator._entry.data.get(CONF_MAC):
@@ -471,13 +456,17 @@ class AVControl:
             if self._closed or self.hass.is_stopping:
                 return
             self._log.info("sent Wake-on-LAN to %s via %s", ", ".join(macs), ", ".join(targets))
-            # Only TVs need the network-standby follow-up. Leave monitors and
-            # projectors on their regular polls, keeping any live session (#1054).
-            if not self._coordinator.is_tv():
+            # A projector answers in standby on the same session (#1054), so
+            # the regular sub-poll sees its switch turn on; nothing to look for.
+            monitor = self._coordinator.is_monitor()
+            if not (self._coordinator.is_tv() or monitor):
                 return
             self._woken_macs = macs
+            # The monitor's first poll consults wake_running(), so publish the task first.
             self._wake_task = self.hass.async_create_background_task(
-                self._async_follow_wake(macs, targets), name="localthings_wake"
+                self._async_follow_wake(macs, targets),
+                name="localthings_wake",
+                eager_start=not monitor,
             )
 
     async def _async_send_packet(self, macs: list[str], targets: list[str]) -> None:
@@ -515,14 +504,15 @@ class AVControl:
         return accepted
 
     async def _async_follow_wake(self, macs: list[str], targets: list[str]) -> None:
-        """Look up the woken TV until it answers, or the window closes; it may
-        return on a new port (#435). A TV awake in network standby ignores the
-        packet but takes a switch write (QE85QN95A)."""
+        """Look for the display until it answers, possibly on a new port (#435).
+        In network standby the QE85QN95A and Odyssey G8 ignored the packet
+        but accepted a switch write on the session that read off."""
         coordinator = self._coordinator
         self.coming_on.expect_on()
         coordinator.cancel_connect()
         async with coordinator._session_lock:
-            if coordinator._session is not None and not coordinator._standby_cycle:
+            keep = coordinator._standby_cycle or (coordinator.is_monitor() and self._answering())
+            if coordinator._session is not None and not keep:
                 await self.hass.async_add_executor_job(coordinator._close_session)
             coordinator._consecutive_poll_timeouts = 0
         deadline = time.monotonic() + self._WAKE_WINDOW_S

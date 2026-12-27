@@ -1228,22 +1228,34 @@ async def _setup_projector(hass: HomeAssistant, **extra):
 
 
 async def test_a_monitor_can_wake_after_a_restart_while_off(hass: HomeAssistant, packets) -> None:
-    coordinator, _ = await _setup_display(
+    coordinator, session = await _setup_display(
         hass, "monitor_ls32am702", "LS32AM702", **{CONF_MAC: TV_MAC}
     )
-    await _restart_while_off(hass, coordinator._entry)
+    identity = coordinator._identity
+    entry = coordinator._entry
+    await _restart_while_off(hass, entry)
+    coordinator = hass.data[DOMAIN][entry.entry_id]
 
     player = _state(hass, "media_player")
     assert player.state == "off"
     assert player.attributes["supported_features"] & MediaPlayerEntityFeature.TURN_ON
     assert _state(hass, "remote").state == "off"
-    await hass.services.async_call(
-        "media_player", "turn_on", {"entity_id": player.entity_id}, blocking=True
-    )
+    with (
+        patch("custom_components.localthings.coordinator.create_transport", return_value=session),
+        patch("custom_components.localthings.coordinator.read_identity", return_value=identity),
+    ):
+        await _turn_on(hass, coordinator)
     assert packets == [([TV_MAC], ["255.255.255.255"])]
+    assert _state(hass, "media_player").state == "on"
 
 
-async def test_a_monitor_can_use_a_configured_wake_address(hass: HomeAssistant, packets) -> None:
+@pytest.mark.parametrize(
+    ("live_power", "writable", "expect_write"),
+    [(False, True, True), (True, True, False), (False, False, False)],
+)
+async def test_monitor_switch_write_requires_a_fresh_writable_off_reading(
+    hass: HomeAssistant, packets, live_power: bool, writable: bool, expect_write: bool
+) -> None:
     coordinator, session = await _setup_display(hass, "monitor_ls32am702", "LS32AM702")
     player = next(iter(hass.data["media_player"].entities))
     assert player.supported_features & MediaPlayerEntityFeature.TURN_OFF
@@ -1251,31 +1263,73 @@ async def test_a_monitor_can_use_a_configured_wake_address(hass: HomeAssistant, 
 
     await _enter_wake_mac(hass, coordinator._entry, {CONF_WAKE_MAC: HOST_MAC})
     assert player.supported_features & MediaPlayerEntityFeature.TURN_ON
-    # Simulate a monitor that still answers with its switch off.
-    _push(coordinator, "/sec/tv/switch/binary", {"value": False})
-    await player.async_turn_on()
+    _push(coordinator, _SWITCH, {"value": False})
+    session.resources[_SWITCH]["value"] = live_power
+    if not writable:
+        session.resources[_SWITCH]["if"] = ["oic.if.baseline"]
+    session.reads.clear()
+    await _turn_on(hass, coordinator)
+
     assert packets == [([HOST_MAC], ["255.255.255.255"])]
-    assert _POWER not in session.writes
-    assert coordinator.av._wake_task is None
+    assert coordinator._session is session
+    assert _SWITCH in session.reads
+    assert session.writes == ([_POWER] if expect_write else [])
+    assert player.state == ("on" if live_power or expect_write else "off")
+    assert coordinator._awake_href() is None
 
 
-async def test_a_monitor_needs_a_usable_mac_and_turn_on_support(hass: HomeAssistant) -> None:
-    coordinator, _ = await _setup_display(
-        hass, "monitor_ls32am702", "LS32AM702", **{CONF_MAC: "00:00:00:00:00:00"}
+async def test_a_monitor_that_went_silent_does_not_wait_out_the_reconnect_pause(
+    hass: HomeAssistant, packets, monkeypatch
+) -> None:
+    coordinator, session = await _setup_display(
+        hass, "monitor_ls32am702", "LS32AM702", **{CONF_MAC: TV_MAC}
     )
-    player = next(iter(hass.data["media_player"].entities))
-    assert not player.supported_features & MediaPlayerEntityFeature.TURN_ON
+    _push(coordinator, _SWITCH, {"value": False})
+    monkeypatch.setattr(coordinator.av, "_WAKE_REFRESH_S", 0)
+    monkeypatch.setattr(coordinator, "_RECONNECT_PAUSE_S", 60)
+    stale = FakeSoundbarSession()
+    coordinator._session = stale
+    with (
+        patch.object(stale, "read", side_effect=TimeoutError),
+        patch("custom_components.localthings.coordinator.create_transport", return_value=session),
+    ):
+        await _turn_on(hass, coordinator)
 
-    await _enter_wake_mac(hass, coordinator._entry, {CONF_WAKE_MAC: HOST_MAC})
-    _push(coordinator, "/sec/tv/onsupport", {"x.com.samsung.tv.onsupport": False})
-    assert not player.supported_features & MediaPlayerEntityFeature.TURN_ON
-    # Without a separate answer, use the flag in deviceinfo.
-    _push(coordinator, "/sec/tv/onsupport", {"x.com.samsung.tv.onsupport": None})
-    assert player.supported_features & MediaPlayerEntityFeature.TURN_ON
-    _push(coordinator, "/sec/tv/deviceinfo", {"x.com.samsung.tv.onsupport": None})
-    assert not player.supported_features & MediaPlayerEntityFeature.TURN_ON
+    assert coordinator._session is session
+    assert _state(hass, "media_player").state == "on"
+    assert _POWER not in session.writes
+
+
+async def test_a_silent_monitor_retries_until_it_answers_without_a_switch_write(
+    hass: HomeAssistant, packets, monkeypatch
+) -> None:
+    coordinator, session = await _setup_display(
+        hass, "monitor_ls32am702", "LS32AM702", **{CONF_MAC: TV_MAC}
+    )
     _switch_off(coordinator)
-    assert not player.available
+    _push(coordinator, "/sec/tv/onsupport", {"x.com.samsung.tv.onsupport": False})
+    _push(coordinator, "/sec/tv/deviceinfo", {"x.com.samsung.tv.onsupport": False})
+    monkeypatch.setattr(coordinator.av, "_WAKE_REFRESH_S", 0)
+    player = _state(hass, "media_player")
+    assert player.state == "off"
+    assert player.attributes["supported_features"] & MediaPlayerEntityFeature.TURN_ON
+    with (
+        patch(
+            "custom_components.localthings.coordinator.create_transport",
+            side_effect=[_DarkTransport(), session],
+        ) as create,
+        patch.object(coordinator, "_rediscover_port", return_value=None),
+    ):
+        await _turn_on(hass, coordinator)
+
+    assert create.call_count == 2
+    assert all(
+        call.kwargs["handshake_timeout"] == coordinator.av.coming_on.QUICK_HANDSHAKE_S
+        for call in create.call_args_list
+    )
+    assert packets == [([TV_MAC], ["255.255.255.255"])]
+    assert _POWER not in session.writes
+    assert _state(hass, "media_player").state == "on"
 
 
 async def test_a_projector_in_standby_is_woken_by_wake_on_lan(
