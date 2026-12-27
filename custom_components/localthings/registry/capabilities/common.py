@@ -142,7 +142,7 @@ def _never_fired(item):
 
 def active_alarm_codes(items):
     """List active alarm codes; skip retained rows Samsung leaves as
-    Deleted, and any code ending in '_OFF'.
+    Deleted, and any code ending in '_OFF' or '_E000'.
 
     Laundry boards keep a Deleted ErrorCode row in /alarms/vs/0 after the
     condition clears. Samsung also pre-populates this array with one row
@@ -157,6 +157,10 @@ def active_alarm_codes(items):
     state 'none' instead; joined, they overflow HA's 255-character state.
 
     Rows that never fired are skipped too; see _never_fired.
+
+    System air conditioners fill the error row with DA_SAC_E_E000, state
+    'Created', next to 'FilterAlarm_OFF'. Every unit seen reports it all the
+    time, running or not, so it is read as error number zero: no error.
     """
     if not items or not isinstance(items, list):
         return []
@@ -167,7 +171,7 @@ def active_alarm_codes(items):
         and i.get("x.com.samsung.da.code")
         and str(i.get("x.com.samsung.da.state", "")).lower() not in ("deleted", "none")
         and not _never_fired(i)
-        and not str(i.get("x.com.samsung.da.code", "")).lower().endswith("_off")
+        and not str(i.get("x.com.samsung.da.code", "")).lower().endswith(("_off", "_e000"))
     ]
 
 
