@@ -64,6 +64,9 @@ _SENSITIVE_SUBSTRINGS = (
     # Remote-management PINs (/mot/setting/vs/0's pincode, /rm/pincode/vs/0,
     # and /rm/state/vs/0's rmPincode).
     "pincode",
+    # /sec/mde/mirroring's X.509 certificate, issued to that one TV with its
+    # UUID in the subject (#1284).
+    "devicecert",
 )
 
 # Matched whole, not as substrings: these are bare one/two-letter keys too
