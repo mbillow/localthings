@@ -427,3 +427,13 @@ def test_redacts_remote_management_pincodes_and_devicelog_archive():
         "x.com.samsung.devicelog.file.extension": "zip",
         "x.com.samsung.devicelog.file.data": REDACTED,
     }
+
+
+def test_redacts_a_tvs_own_certificate():
+    """The deviceCert names one TV's UUID; the subCA beside it is Samsung's
+    shared intermediate (#1284)."""
+    field = "x.com.samsung.mde.mirroring.certification"
+    redacted = redact_resources(
+        {"/sec/mde/mirroring": {field: {"deviceCert": "MIICleaf", "subCA": "MIICshared"}}}
+    )
+    assert redacted["/sec/mde/mirroring"][field] == {"deviceCert": REDACTED, "subCA": "MIICshared"}
