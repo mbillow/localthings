@@ -12,11 +12,11 @@
     "select.cycle": {"href": "/course/vs/0", "value": "AD", "translation_key": "dryer_cycle_table_00", "options": ["AD", "AE", "AF", "B0"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.completion_minutes": {"href": "/operational/state/vs/0", "value": 0, "unit": "min"},
-    "sensor.diagnosis": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.dryer_type": {"href": "/washer/vs/0", "value": "electricity", "options": ["electricity", "gas"]},
     "sensor.finish_time": {"href": "/operational/state/vs/0", "value": null},
     "sensor.machine_state": {"href": "/operational/state/vs/0", "value": "idle", "options": ["idle", "active", "pause"]},
-    "sensor.progress": {"href": "/operational/state/vs/0", "value": "idle", "options": ["aidrying", "airwashing", "cooling", "delaywash", "drying", "dryingwithdooropen", "finish", "idle", "laundrysensing", "predrain", "prewash", "rinse", "sanitizing", "spin", "steaming", "wash", "weightsensing"]},
+    "sensor.progress": {"href": "/operational/state/vs/0", "value": "idle", "options": ["aidrying", "airwashing", "cleaningfilter", "cooling", "delaywash", "dirtysensing", "drying", "dryingwithdooropen", "finish", "idle", "laundrysensing", "predrain", "prewash", "rinse", "sanitizing", "spin", "steaming", "wash", "weightsensing"]},
     "sensor.progress_percentage": {"href": "/operational/state/vs/0", "value": 0, "unit": "%"}
   }
 }

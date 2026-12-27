@@ -2003,13 +2003,15 @@
       "diagnosis": {
         "name": "Диагностика",
         "state": {
-          "ready": "Готово"
+          "ready": "Готово",
+          "pause": "Приостановлена"
         }
       },
       "diagnosis_status": {
         "name": "Состояние диагностики",
         "state": {
-          "ready": "Готово"
+          "ready": "Готово",
+          "pause": "Приостановлена"
         }
       },
       "drum_clean_cycles_remaining": {
@@ -2211,6 +2213,7 @@
           "delaywash": "Отложенный старт",
           "weightsensing": "Определение веса",
           "laundrysensing": "Определение белья",
+          "dirtysensing": "Определение загрязнения",
           "wash": "Стирка",
           "rinse": "Полоскание",
           "spin": "Отжим",
@@ -2218,6 +2221,7 @@
           "steaming": "Пар",
           "airwashing": "Воздушная стирка",
           "aidrying": "ИИ-сушка",
+          "cleaningfilter": "Очистка фильтра",
           "drying": "Сушка",
           "dryingwithdooropen": "Проветривание",
           "cooling": "Охлаждение",

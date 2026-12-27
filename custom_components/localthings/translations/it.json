@@ -2003,13 +2003,15 @@
       "diagnosis": {
         "name": "Diagnosi",
         "state": {
-          "ready": "Pronto"
+          "ready": "Pronto",
+          "pause": "In pausa"
         }
       },
       "diagnosis_status": {
         "name": "Stato diagnosi",
         "state": {
-          "ready": "Pronto"
+          "ready": "Pronto",
+          "pause": "In pausa"
         }
       },
       "drum_clean_cycles_remaining": {
@@ -2211,6 +2213,7 @@
           "delaywash": "Ritardo di avvio",
           "weightsensing": "Rilevamento del carico",
           "laundrysensing": "Rilevamento del bucato",
+          "dirtysensing": "Rilevamento dello sporco",
           "wash": "Lavaggio",
           "rinse": "Risciacquo",
           "spin": "Centrifuga",
@@ -2218,6 +2221,7 @@
           "steaming": "Vapore",
           "airwashing": "Lavaggio ad aria",
           "aidrying": "Asciugatura AI",
+          "cleaningfilter": "Pulizia del filtro",
           "drying": "Asciugatura",
           "dryingwithdooropen": "Ventilazione",
           "cooling": "Raffreddamento",

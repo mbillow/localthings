@@ -2552,13 +2552,15 @@
       "diagnosis": {
         "name": "Autodiagnóstico",
         "state": {
-          "ready": "Listo"
+          "ready": "Listo",
+          "pause": "En pausa"
         }
       },
       "diagnosis_status": {
         "name": "Autodiagnóstico",
         "state": {
-          "ready": "Listo"
+          "ready": "Listo",
+          "pause": "En pausa"
         }
       },
       "drum_clean_cycles_remaining": {
@@ -2760,6 +2762,7 @@
           "delaywash": "Inicio diferido",
           "weightsensing": "Detección de carga",
           "laundrysensing": "Detección de ropa",
+          "dirtysensing": "Detección de suciedad",
           "wash": "Lavado",
           "rinse": "Aclarado",
           "spin": "Centrifugado",
@@ -2767,6 +2770,7 @@
           "steaming": "Vaporización",
           "airwashing": "Lavado con aire",
           "aidrying": "Secado IA",
+          "cleaningfilter": "Limpieza del filtro",
           "drying": "Secado",
           "dryingwithdooropen": "Ventilación",
           "cooling": "Enfriamiento",

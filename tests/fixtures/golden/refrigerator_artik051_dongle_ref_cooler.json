@@ -10,7 +10,7 @@
     "number.cooler_setpoint": {"href": "/temperature/desired/cooler/0", "value": 3.0, "unit": "°C", "range": [1.0, 7.0, null]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.cooler_temperature": {"href": "/temperature/current/cooler/0", "value": 3.0, "unit": "°C"},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "switch.defrost_delay": {"href": "/defrost/delay/vs/0", "value": false},
     "switch.ice_maker_enabled": {"href": "/icemaker/status/vs/0", "value": false},
     "switch.rapid_fridge": {"href": "/refrigeration/vs/0", "value": false},
