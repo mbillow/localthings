@@ -82,7 +82,11 @@ class LocalThingsLight(LocalThingsEntity, LightEntity, RestoreEntity):
         return int(value) if value is not None else None
 
     async def async_turn_on(self, **kwargs) -> None:
-        payload = kwargs.get(ATTR_BRIGHTNESS, 255) if self._supports_brightness else True
+        payload: int | bool = True
+        if self._supports_brightness:
+            # No brightness given means "just turn on": a lamp already on
+            # keeps its level.
+            payload = kwargs.get(ATTR_BRIGHTNESS, self.brightness or 255)
         sent = await self.coordinator.async_send_command(self._bound, payload)
         self._assume(sent, True)
 
