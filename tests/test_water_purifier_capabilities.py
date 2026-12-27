@@ -465,3 +465,18 @@ def test_ailite_alarm_in_mute_is_read_only():
     assert isinstance(desc, BinarySensorDesc)
     assert desc.value_fn("true") is True
     assert desc.value_fn("false") is False
+
+
+def test_diagnosis_is_status_only():
+    """/diagnosis/vs/0 binds the cooktop's status-only diagnosis: a sensor,
+    no start button, so it no longer lands in unbound_hrefs."""
+    from custom_components.localthings.registry.capabilities import cooktop
+
+    reg, _ = _water_purifier()
+    assert cooktop.DIAGNOSIS in reg.capabilities["/diagnosis/vs/0"]
+
+    resources = {"/diagnosis/vs/0": {"x.com.samsung.da.diagnosisStart": "Ready"}}
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
+    state = flatten(bound, resources)
+    assert state["diagnosis_status"] == "ready"
+    assert "diagnosis_start" not in state
