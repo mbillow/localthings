@@ -2004,14 +2004,14 @@
         "name": "Диагностика",
         "state": {
           "ready": "Готовност",
-          "pause": "На пауза"
+          "pause": "Пауза"
         }
       },
       "diagnosis_status": {
         "name": "Състояние на диагностиката",
         "state": {
           "ready": "Готовност",
-          "pause": "На пауза"
+          "pause": "Пауза"
         }
       },
       "drum_clean_cycles_remaining": {
@@ -2289,7 +2289,7 @@
         "state": {
           "idle": "Бездействие",
           "active": "Активно",
-          "pause": "На пауза"
+          "pause": "Пауза"
         }
       },
       "filter_status": {
@@ -2544,7 +2544,7 @@
           "homing": "Връщане към базата",
           "charging": "Зареждане",
           "idle": "Бездействие",
-          "pause": "На пауза",
+          "pause": "Пауза",
           "alarm": "Аларма",
           "reserve": "По график",
           "poweroff": "Изключен",
