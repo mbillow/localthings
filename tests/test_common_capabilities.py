@@ -974,6 +974,17 @@ def test_water_filter_reset_needs_a_reset_the_device_says_it_supports():
     assert not _reset_gate({"x.com.samsung.da.filterUsage": "40"})
 
 
+def test_filter_reset_is_offered_only_while_the_device_takes_one():
+    """A MIM-H04 kit's heads name a washable reset and still answer
+    filterResetable false while their usage reads 0. It is live state, so the
+    button comes and goes with it."""
+    washable = {"x.com.samsung.da.filterResetType": ["washable"]}
+    assert _reset_gate({**washable, "x.com.samsung.da.filterResetable": "true"})
+    assert not _reset_gate({**washable, "x.com.samsung.da.filterResetable": "false"})
+    desc = next(e for e in common.WATER_FILTER.entities if e.key == "filter_reset")
+    assert desc.late_evidence
+
+
 def test_water_filter_reset_survives_an_unfetched_stub():
     """An explicit exists_fn bypasses entity._is_included's stub carve-out,
     which would otherwise drop the button for the life of the config entry

@@ -105,7 +105,10 @@ error means you are talking to real code.
 `common.filter_reset_button` is bound to all six filter resources, gated on
 `filterResetType` naming a reset the device claims to support
 (`replaceable`/`washable`; the corpus also carries `notresetable`, which a
-bare presence check would read as a yes).
+bare presence check would read as a yes). A `filterResetable` of `"false"`
+withholds the button while it lasts: air conditioners behind a MIM-H04EN or
+AIM-H04N kit answer it with `filterUsage` 0 and `displaycondition`
+`Disable`, and `"true"` with a usage above 0.
 
 | Resource | Button key | Evidence |
 |---|---|---|

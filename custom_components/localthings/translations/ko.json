@@ -1875,6 +1875,9 @@
       "burner_power_level": {
         "name": "{number}번 화구 화력 단계"
       },
+      "burner_timer_remaining": {
+        "name": "{number}번 화구 타이머 남은 시간"
+      },
       "clean_level": {
         "name": "청정도"
       },

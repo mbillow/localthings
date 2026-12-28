@@ -1,6 +1,8 @@
 """Tests for the TP1X_DA-KS-COOKTOP induction boards (issue #86), which share
 the cooktop registry with the /mode/vs/0 options-array boards."""
 
+import copy
+
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import cooktop, for_device_by_model
 from custom_components.localthings.registry.discovery import discover
@@ -63,6 +65,18 @@ def test_unreported_burners_gated_out():
     range.MAX_BURNERS must not appear as entities."""
     state = _state()
     assert "burner_3_power_level" not in state
+
+
+def test_a_running_burner_timer_reads_its_remaining_seconds():
+    """The readings from issue #1305, on burnerNumber 1."""
+    reg, resources = _cooktop()
+    resources = copy.deepcopy(resources)
+    burner = resources["/cooktop/status/vs/0"]["burnerList"][1]
+    burner["timer"] = {"operationState": "running", "cookingTime": 1080, "remainingTime": 946}
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
+    state = flatten(bound, resources)
+    assert state["burner_1_timer_remaining"] == 946
+    assert state["burner_0_timer_remaining"] == 0
 
 
 def test_recipe_status_href_is_ignored_not_unbound():

@@ -116,6 +116,10 @@ class SamsungEntityDescription:
     # Wire body -> the body to merge into the cache, for a write whose effect
     # the device reports in fields it never accepts. The wire body is unchanged.
     optimistic_fn: Callable[[dict], dict] | None = None
+    # (resources) -> {canonical href: fields}: current settings the board
+    # drops unless they go out with this write. The coordinator sends them
+    # along, through /device/0 and in this order when they span more than one.
+    restate_fn: Callable[[dict[str, dict]], dict[str, dict]] | None = None
     # A write that must not be resent once it may have reached the device:
     # a lost reply can follow one that landed, and a relative seek or a skip
     # would then apply twice. A write that never left is still retried.
@@ -184,6 +188,9 @@ class SensorDesc(SamsungEntityDescription):
 @dataclass(frozen=True, kw_only=True)
 class BinarySensorDesc(SamsungEntityDescription):
     device_class: str | None = None  # value_fn must return bool
+    # Opt-in: once this starts matching the live rep, read off for
+    # FINISH_SETTLE_S whatever rep_fn says -- see binary_sensor.py's is_on.
+    settle_off_fn: Callable[[dict], bool] | None = None
 
 
 @dataclass(frozen=True, kw_only=True)

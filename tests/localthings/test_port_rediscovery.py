@@ -143,10 +143,10 @@ async def test_a_moved_port_is_followed_and_recorded_once_a_poll_lands(
     assert coordinator._entry.data[CONF_PORT] == NEW_PORT
 
 
-async def test_an_unreachable_appliance_is_looked_up_with_backoff(
+async def test_an_unreachable_appliance_is_not_looked_up_on_every_poll(
     hass: HomeAssistant, appliance, monkeypatch
 ) -> None:
-    """Off or asleep: one lookup, then none until the backoff step passes."""
+    """Off or asleep: one lookup, then none until the interval passes."""
     appliance.live_port = None
     coordinator = _coordinator(hass)
     clock = [1000.0]
@@ -157,13 +157,7 @@ async def test_an_unreachable_appliance_is_looked_up_with_backoff(
             coordinator._connect_session()
     assert appliance.lookups == 1
 
-    clock[0] += coordinator._REDISCOVERY_BACKOFF_MIN_S
-    with pytest.raises(TimeoutError):
-        coordinator._connect_session()
-    assert appliance.lookups == 2
-
-    # The step doubled, so the same wait again isn't enough.
-    clock[0] += coordinator._REDISCOVERY_BACKOFF_MIN_S
+    clock[0] += coordinator._REDISCOVERY_INTERVAL_S
     with pytest.raises(TimeoutError):
         coordinator._connect_session()
     assert appliance.lookups == 2
@@ -207,7 +201,7 @@ async def test_a_dead_advertised_port_is_scanned_past(
     assert coordinator._entry.data[CONF_PORT] == NEW_PORT
 
 
-async def test_a_dead_advertised_port_does_not_grow_the_backoff(
+async def test_a_dead_advertised_port_is_looked_up_every_minute(
     hass: HomeAssistant, appliance, dead_advertisement, monkeypatch
 ) -> None:
     coordinator = _coordinator(hass)
@@ -219,7 +213,7 @@ async def test_a_dead_advertised_port_does_not_grow_the_backoff(
             with pytest.raises(TimeoutError):
                 coordinator._connect_session()
         assert appliance.lookups == expected
-        clock[0] += coordinator._REDISCOVERY_BACKOFF_MIN_S
+        clock[0] += coordinator._REDISCOVERY_INTERVAL_S
 
 
 async def test_a_flat_board_is_not_scanned_twice(
@@ -280,46 +274,31 @@ def test_the_answering_port_skips_dead_ports_and_5684(monkeypatch) -> None:
     assert probing.answering_secure_ports(HOST, (OLD_PORT, NEW_PORT)) == []
 
 
-async def test_the_backoff_is_capped(hass: HomeAssistant, appliance, monkeypatch) -> None:
-    appliance.live_port = None
-    coordinator = _coordinator(hass)
-    clock = [0.0]
-    monkeypatch.setattr(coordinator_module.time, "monotonic", lambda: clock[0])
-
-    for _ in range(12):
-        clock[0] += coordinator._REDISCOVERY_BACKOFF_MAX_S
-        with pytest.raises(TimeoutError):
-            coordinator._connect_session()
-    assert coordinator._rediscovery_backoff_s == coordinator._REDISCOVERY_BACKOFF_MAX_S
-
-
-async def test_a_flat_board_off_for_hours_is_looked_up_every_minute(
-    hass: HomeAssistant, appliance, monkeypatch
+@pytest.mark.parametrize("extra", [{}, {CONF_READ_MODE: READ_MODE_PER_HREF}])
+async def test_an_appliance_off_for_hours_is_still_looked_up_every_minute(
+    hass: HomeAssistant, appliance, monkeypatch, extra
 ) -> None:
-    """A flat board's port moves on every power-on, so after a night off the
-    next lookup must not sit 30 minutes out: it would stay unavailable that
-    long after being switched on."""
+    """#1315: a washer switched on after hours off was found up to half an
+    hour late, because the wait between lookups had grown to 30 minutes."""
     appliance.live_port = None
-    coordinator = _coordinator(hass, **{CONF_READ_MODE: READ_MODE_PER_HREF})
-    clock = [0.0]
+    coordinator = _coordinator(hass, **extra)
+    clock = [1000.0]
     monkeypatch.setattr(coordinator_module.time, "monotonic", lambda: clock[0])
 
     for _ in range(12):
-        clock[0] += coordinator._REDISCOVERY_BACKOFF_MAX_S
+        clock[0] += coordinator._REDISCOVERY_INTERVAL_S
         with pytest.raises(TimeoutError):
             coordinator._connect_session()
-    assert coordinator._rediscovery_backoff_s == coordinator._REDISCOVERY_BACKOFF_FLAT_MAX_S
+    assert appliance.lookups == 12
 
     # Switched on: the port moved, and the next lookup is at most a minute out.
-    lookups = appliance.lookups
     appliance.live_port = NEW_PORT
-    clock[0] += coordinator._REDISCOVERY_BACKOFF_FLAT_MAX_S
+    clock[0] += coordinator._REDISCOVERY_INTERVAL_S
     coordinator._connect_session()
-    assert appliance.lookups == lookups + 1
     assert coordinator._moved_port == NEW_PORT
 
 
-async def test_a_successful_connect_resets_the_backoff(
+async def test_a_successful_connect_allows_a_lookup_at_once(
     hass: HomeAssistant, appliance, monkeypatch
 ) -> None:
     appliance.live_port = None
@@ -333,7 +312,7 @@ async def test_a_successful_connect_resets_the_backoff(
     coordinator._connect_session()
     coordinator._close_session()
 
-    # Down again straight away: looked up at once, not after the old step.
+    # Down again straight away: looked up at once, not after the interval.
     appliance.live_port = NEW_PORT
     coordinator._connect_session()
     assert appliance.dialled[-2:] == [OLD_PORT, NEW_PORT]

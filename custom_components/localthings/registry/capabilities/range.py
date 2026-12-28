@@ -179,6 +179,14 @@ def _burner_pan_detection_fn(i):
     return lambda burner_list: bool(_burner_field_fn(i, "panDetection")(burner_list))
 
 
+def _burner_timer(burner_list, i):
+    return (_burner(burner_list, i) or {}).get("timer") or {}
+
+
+def _burner_timer_exists(i):
+    return lambda rep, resources: "remainingTime" in _burner_timer(rep.get("burnerList"), i)
+
+
 def _power_level_options(resources):
     spec = resources.get("/cooktop/spec/vs/0") or {}
     return list(spec.get("supportedPowerLevelList") or [])
@@ -227,6 +235,19 @@ def _burner_entities(i):
             translation_placeholders={"number": str(n)},
             exists_fn=exists,
             value_fn=_burner_field_fn(i, "operationState"),
+        ),
+        # Seconds: an 18-minute timer read cookingTime 1080, and remainingTime
+        # fell by 48 in about 46 s (#1305). It reads 0 with no timer set.
+        SensorDesc(
+            key=f"burner_{i}_timer_remaining",
+            field="burnerList",
+            icon="mdi:timer-sand",
+            device_class="duration",
+            unit="s",
+            translation_key="burner_timer_remaining",
+            translation_placeholders={"number": str(n)},
+            exists_fn=_burner_timer_exists(i),
+            value_fn=lambda burner_list: _burner_timer(burner_list, i).get("remainingTime"),
         ),
         BinarySensorDesc(
             key=f"burner_{i}_hot_surface",

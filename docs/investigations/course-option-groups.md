@@ -67,6 +67,11 @@ different one on Bedding and Delicates, a timed dry instead on Cool Air/Warm
 Air/Time Dry, neither on Quick Dry. It is also the only dump carrying both
 `0xD` and `0xE`, and no course offers both.
 
+On the AWM-US-M64 washer-dryers (`washer_dryer_awm_m64`, `_25`) no `0xD` mask
+has bit 0, `None`, set: not on wash-and-dry courses, and not on course `96`,
+which defaults to index 0. So the mask says nothing about washing without
+drying, and that combo's `dry_level` keeps `None` on every course.
+
 **`0xE`.** Named on that one board, but on the complement rather than on
 "it decodes against `supportedDryTime`" — which on its own is weak, since a
 six-entry list absorbs most masks without complaint. Every one of the

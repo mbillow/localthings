@@ -1875,6 +1875,9 @@
       "burner_power_level": {
         "name": "Niveau de puissance du foyer {number}"
       },
+      "burner_timer_remaining": {
+        "name": "Temps restant du minuteur du foyer {number}"
+      },
       "clean_level": {
         "name": "Niveau de propreté"
       },

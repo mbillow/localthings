@@ -21,6 +21,14 @@ its own entities:
   If the TV still doesn't wake, set the MAC yourself under **Configure >
   Wake-on-LAN address**; the packet then goes to that one only. A projector turns on the same
   way; The Premiere woke from its wired MAC with Power On with Mobile on.
+- **Smart Monitors** offer turn-on when LocalThings knows a MAC address.
+  Enable **Power On with Mobile** for Wi-Fi wake. If you already use a
+  Wake-on-LAN script, you can enter its MAC under **Configure > Wake-on-LAN
+  address**. A wakeable monitor that stops answering shows `off` instead of
+  `unavailable`. After sending the packet, LocalThings checks the power switch
+  without waiting for the next regular poll. The Odyssey OLED G8 also has a
+  standby mode where it still answers but ignores the packet. If a fresh
+  read shows a writable switch set to off, LocalThings switches it on over OCF.
 - **Remote** (`remote.send_command` with `KEY_*` names or aliases; while the TV
   is off (in standby, unreachable, or two polls failed) a key fails at once with
   "The TV is off", unless a turn-on is under way, which it waits for, up to 30
@@ -85,6 +93,10 @@ finding concerned sound mode, not picture mode.
   `KEY_POWER` only toggles: a QN50LS03A (The Frame 2021), tapped or held 3 s,
   and a QN65LS03B (The Frame 2022), tapped, stayed on. The QN65LS03B went to
   Art Mode, where it reads on, with "Art Mode" as the media title.
+- A lone `KEY_POWER` to a TV that shows off turns it on, as `remote.toggle`
+  does, even before two failed polls make it known off. On a QN50LS03A turned
+  off 20 s earlier, it used to time out and leave the TV off; at 90 s it
+  turned it on.
 - After a Wake-on-LAN turn-on, LocalThings cancels a connection attempt still
   waiting on the TV that was off and looks for the TV again. The measured TV
   was on the network 1 to 2 s after the packet.

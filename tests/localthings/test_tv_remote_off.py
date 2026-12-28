@@ -363,6 +363,45 @@ async def test_a_power_key_to_a_tv_that_is_on_turns_it_off(hass: HomeAssistant, 
     assert _keys(session) == []
 
 
+async def test_a_power_key_to_a_tv_turned_off_a_moment_ago_turns_it_on(
+    hass: HomeAssistant,
+) -> None:
+    """One failed poll shows the TV off, but two make it known off. Measured on
+    a QN50LS03A: 20 s after a turn-off, KEY_POWER as a key, then as a
+    turn-off, timed out and the TV stayed off."""
+    coordinator, session = await _setup(hass)
+    coordinator._device_unreachable("poll failed", TimeoutError("timed out"))
+    coordinator.async_update_listeners()
+    await hass.async_block_till_done()
+    assert hass.states.async_all("remote")[0].state == "off"
+    assert not coordinator.is_known_off()
+    writes = len(session.writes)
+
+    with patch.object(coordinator.av, "async_turn_on") as turn_on:
+        async with asyncio.timeout(1):
+            await _press(hass, "KEY_POWER")
+
+    turn_on.assert_awaited_once()
+    assert session.writes[writes:] == []
+
+
+async def test_a_power_key_with_other_keys_to_a_tv_turned_off_a_moment_ago_is_a_turn_off(
+    hass: HomeAssistant,
+) -> None:
+    """Only a lone KEY_POWER: the keys after a turn-on wait for a TV known off."""
+    coordinator, _session = await _setup(hass)
+    coordinator._device_unreachable("poll failed", TimeoutError("timed out"))
+
+    with (
+        patch.object(coordinator.av, "async_turn_on") as turn_on,
+        patch.object(coordinator.av, "async_turn_off") as turn_off,
+    ):
+        await _press(hass, "KEY_POWER", "KEY_HDMI1")
+
+    turn_on.assert_not_awaited()
+    turn_off.assert_awaited_once()
+
+
 async def test_a_power_off_key_to_a_tv_that_is_off_writes_nothing(hass: HomeAssistant) -> None:
     coordinator, session = await _setup(hass)
     await _standby(coordinator, session)

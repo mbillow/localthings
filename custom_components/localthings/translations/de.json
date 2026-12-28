@@ -1875,6 +1875,9 @@
       "burner_power_level": {
         "name": "Brenner {number} Leistungsstufe"
       },
+      "burner_timer_remaining": {
+        "name": "Brenner {number} verbleibende Timerzeit"
+      },
       "clean_level": {
         "name": "Reinigungsstufe"
       },

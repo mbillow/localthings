@@ -17,6 +17,7 @@ from typing import cast
 import pytest
 
 from custom_components.localthings import sensor as sensor_module
+from custom_components.localthings.const import FINISH_SETTLE_S
 from custom_components.localthings.coordinator import LocalThingsCoordinator
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.capabilities.operational import OPERATIONAL_STATE
@@ -186,7 +187,7 @@ def test_a_new_cycle_starting_overrides_the_hold(clock):
     _replace(coordinator, state="Ready")
     assert sensor.native_value == "finish"  # still held
 
-    clock.sleep(sensor_module._STICKY_BYPASS_SETTLE_S)
+    clock.sleep(FINISH_SETTLE_S)
     _replace(coordinator, state="Run", progress="Wash")
     assert sensor.native_value == "wash"
 
@@ -327,7 +328,7 @@ def test_a_finish_after_the_window_closes_does_not_re_arm_it(clock):
 
     # A real cycle in between is what makes it available again, and one
     # can't start until the settle period after the last Finish (#1160).
-    clock.sleep(sensor_module._STICKY_BYPASS_SETTLE_S)
+    clock.sleep(FINISH_SETTLE_S)
     _replace(coordinator, state="Run", progress="Drying")
     assert sensor.native_value == "drying"
     _replace(coordinator, state="Run", progress="Finish")

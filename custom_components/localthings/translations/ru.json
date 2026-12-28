@@ -1875,6 +1875,9 @@
       "burner_power_level": {
         "name": "Уровень мощности конфорки {number}"
       },
+      "burner_timer_remaining": {
+        "name": "Оставшееся время таймера конфорки {number}"
+      },
       "clean_level": {
         "name": "Уровень чистоты"
       },
