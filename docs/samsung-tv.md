@@ -85,6 +85,10 @@ finding concerned sound mode, not picture mode.
   `KEY_POWER` only toggles: a QN50LS03A (The Frame 2021), tapped or held 3 s,
   and a QN65LS03B (The Frame 2022), tapped, stayed on. The QN65LS03B went to
   Art Mode, where it reads on, with "Art Mode" as the media title.
+- A lone `KEY_POWER` to a TV that shows off turns it on, as `remote.toggle`
+  does, even before two failed polls make it known off. On a QN50LS03A turned
+  off 20 s earlier, it used to time out and leave the TV off; at 90 s it
+  turned it on.
 - After a Wake-on-LAN turn-on, LocalThings cancels a connection attempt still
   waiting on the TV that was off and looks for the TV again. The measured TV
   was on the network 1 to 2 s after the packet.
