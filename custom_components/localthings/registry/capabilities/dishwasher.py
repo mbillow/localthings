@@ -22,6 +22,8 @@ from .laundry import (
     bool_option_write,
     cycle_select,
     drum_clean_cycles_remaining,
+    option_value,
+    option_write,
 )
 
 # ---------------------------------------------------------------------------
@@ -36,122 +38,159 @@ def _has(field):
     return lambda rep, resources: is_stub_rep(rep) or field in rep
 
 
+def _offered(field, supported_field):
+    """Bound only where the board also lists values for the field: a DW80B7070AP
+    reports both boosters with no list, and refuses writes to either (#1317)."""
+    return lambda rep, resources: (
+        is_stub_rep(rep) or (field in rep and bool(rep.get(supported_field)))
+    )
+
+
 def _setting_write(field):
     return lambda p, rep, href=None: (["dishwasher", "vs", "0"], {field: p})
 
 
+_HEATED_DRY = "x.com.samsung.da.heatedDry"
+_OPTIONS = "x.com.samsung.da.options"
+
+
+def _drying_and_storm_wash(resources):
+    """The settings a write to another option resets (#1317). On a DW9000F any
+    /dishwasher/vs/0 write turned Storm Wash off, and one without heatedDry
+    turned drying off; a StormWashZone write turned drying off too. Sent
+    together in one /device/0 write, all of them held (6 of 6).
+
+    /dishwasher/vs/0 goes first, as measured, since a write there resets Storm
+    Wash. A board without heatedDry is unmeasured and gets the plain write."""
+    drying = (resources.get("/dishwasher/vs/0") or {}).get(_HEATED_DRY)
+    if drying is None:
+        return {}
+    restated = {"/dishwasher/vs/0": {_HEATED_DRY: drying}}
+    storm = option_value((resources.get("/course/vs/0") or {}).get(_OPTIONS), "StormWashZone")
+    if storm is not None:
+        restated["/course/vs/0"] = {_OPTIONS: option_write("StormWashZone", storm)}
+    return restated
+
+
 DISHWASHER_SETTINGS = Capability(
     href="/dishwasher/vs/0",
-    entities=(
-        # DW8000F-class boards report the same panel option as
-        # sanitizingwash (supportedSanitizingWash: Off/On) instead of
-        # sanitize; read and write whichever field the board reports.
-        SwitchDesc(
-            key="sanitize",
-            field="x.com.samsung.da.sanitize",
-            icon="mdi:bacteria",
-            exists_fn=lambda rep, resources: (
-                is_stub_rep(rep)
-                or "x.com.samsung.da.sanitize" in rep
-                or "x.com.samsung.da.sanitizingwash" in rep
+    entities=tuple(
+        dataclasses.replace(desc, restate_fn=_drying_and_storm_wash)
+        for desc in (
+            # DW8000F-class boards report the same panel option as
+            # sanitizingwash (supportedSanitizingWash: Off/On) instead of
+            # sanitize; read and write whichever field the board reports.
+            SwitchDesc(
+                key="sanitize",
+                field="x.com.samsung.da.sanitize",
+                icon="mdi:bacteria",
+                exists_fn=lambda rep, resources: (
+                    is_stub_rep(rep)
+                    or "x.com.samsung.da.sanitize" in rep
+                    or "x.com.samsung.da.sanitizingwash" in rep
+                ),
+                rep_fn=lambda rep: (
+                    rep.get("x.com.samsung.da.sanitizingwash", rep.get("x.com.samsung.da.sanitize"))
+                    == "On"
+                ),
+                write_fn=lambda p, rep, href=None: (
+                    ["dishwasher", "vs", "0"],
+                    {
+                        (
+                            "x.com.samsung.da.sanitizingwash"
+                            if "x.com.samsung.da.sanitizingwash" in rep
+                            else "x.com.samsung.da.sanitize"
+                        ): "On" if p == "On" else "Off"
+                    },
+                ),
             ),
-            rep_fn=lambda rep: (
-                rep.get("x.com.samsung.da.sanitizingwash", rep.get("x.com.samsung.da.sanitize"))
-                == "On"
+            # Rinse Plus: supportedAddRinse is ["0", "1"] on the DW8000F.
+            SwitchDesc(
+                key="add_rinse",
+                field="x.com.samsung.da.addRinse",
+                translation_key="extra_rinse",
+                icon="mdi:water-plus",
+                exists_fn=_has("x.com.samsung.da.addRinse"),
+                value_fn=lambda v: v == "1",
+                write_fn=lambda p, rep, href=None: (
+                    ["dishwasher", "vs", "0"],
+                    {"x.com.samsung.da.addRinse": "1" if p == "On" else "0"},
+                ),
             ),
-            write_fn=lambda p, rep, href=None: (
-                ["dishwasher", "vs", "0"],
-                {
-                    (
-                        "x.com.samsung.da.sanitizingwash"
-                        if "x.com.samsung.da.sanitizingwash" in rep
-                        else "x.com.samsung.da.sanitize"
-                    ): "On" if p == "On" else "Off"
-                },
+            SwitchDesc(
+                key="speed_booster",
+                field="x.com.samsung.da.speedBooster",
+                icon="mdi:fast-forward",
+                exists_fn=_offered(
+                    "x.com.samsung.da.speedBooster", "x.com.samsung.da.supportedSpeedBooster"
+                ),
+                value_fn=lambda v: v == "On",
+                write_fn=lambda p, rep, href=None: (
+                    ["dishwasher", "vs", "0"],
+                    {"x.com.samsung.da.speedBooster": "On" if p == "On" else "Off"},
+                ),
             ),
-        ),
-        # Rinse Plus: supportedAddRinse is ["0", "1"] on the DW8000F.
-        SwitchDesc(
-            key="add_rinse",
-            field="x.com.samsung.da.addRinse",
-            translation_key="extra_rinse",
-            icon="mdi:water-plus",
-            exists_fn=_has("x.com.samsung.da.addRinse"),
-            value_fn=lambda v: v == "1",
-            write_fn=lambda p, rep, href=None: (
-                ["dishwasher", "vs", "0"],
-                {"x.com.samsung.da.addRinse": "1" if p == "On" else "0"},
+            # highTemperatureDry is the panel's Hi-Temp Wash button, not a dry option. Written both
+            # ways on the DW80R9950 only; the DW5000C reports it too but is untested.
+            SwitchDesc(
+                key="hi_temp_wash",
+                field="x.com.samsung.da.highTemperatureDry",
+                icon="mdi:thermometer-high",
+                exists_fn=_has("x.com.samsung.da.highTemperatureDry"),
+                value_fn=lambda v: v == "On",
+                write_fn=lambda p, rep, href=None: (
+                    ["dishwasher", "vs", "0"],
+                    {"x.com.samsung.da.highTemperatureDry": "On" if p == "On" else "Off"},
+                ),
             ),
-        ),
-        SwitchDesc(
-            key="speed_booster",
-            field="x.com.samsung.da.speedBooster",
-            icon="mdi:fast-forward",
-            exists_fn=_has("x.com.samsung.da.speedBooster"),
-            value_fn=lambda v: v == "On",
-            write_fn=lambda p, rep, href=None: (
-                ["dishwasher", "vs", "0"],
-                {"x.com.samsung.da.speedBooster": "On" if p == "On" else "Off"},
+            # The panel's Zone Booster sets ON_OFF; OFF_ON and ON_ON written locally reverted within
+            # a minute (DW80R9950).
+            SwitchDesc(
+                key="zone_booster",
+                field="x.com.samsung.da.zoneBooster",
+                icon="mdi:water-plus",
+                exists_fn=_offered(
+                    "x.com.samsung.da.zoneBooster", "x.com.samsung.da.supportedZoneBooster"
+                ),
+                value_fn=lambda v: v != "OFF_OFF",
+                write_fn=lambda p, rep, href=None: (
+                    ["dishwasher", "vs", "0"],
+                    {"x.com.samsung.da.zoneBooster": "ON_OFF" if p == "On" else "OFF_OFF"},
+                ),
             ),
-        ),
-        # highTemperatureDry is the panel's Hi-Temp Wash button, not a dry option. Written both
-        # ways on the DW80R9950 only; the DW5000C reports it too but is untested.
-        SwitchDesc(
-            key="hi_temp_wash",
-            field="x.com.samsung.da.highTemperatureDry",
-            icon="mdi:thermometer-high",
-            exists_fn=_has("x.com.samsung.da.highTemperatureDry"),
-            value_fn=lambda v: v == "On",
-            write_fn=lambda p, rep, href=None: (
-                ["dishwasher", "vs", "0"],
-                {"x.com.samsung.da.highTemperatureDry": "On" if p == "On" else "Off"},
+            SelectDesc(
+                key="heated_dry",
+                field="x.com.samsung.da.heatedDry",
+                icon="mdi:heat-wave",
+                options_field="x.com.samsung.da.supportedHeatedDry",
+                exists_fn=_has("x.com.samsung.da.heatedDry"),
+                write_fn=_setting_write("x.com.samsung.da.heatedDry"),
             ),
-        ),
-        # The panel's Zone Booster sets ON_OFF; OFF_ON and ON_ON written locally reverted within
-        # a minute (DW80R9950).
-        SwitchDesc(
-            key="zone_booster",
-            field="x.com.samsung.da.zoneBooster",
-            icon="mdi:water-plus",
-            exists_fn=_has("x.com.samsung.da.zoneBooster"),
-            value_fn=lambda v: v != "OFF_OFF",
-            write_fn=lambda p, rep, href=None: (
-                ["dishwasher", "vs", "0"],
-                {"x.com.samsung.da.zoneBooster": "ON_OFF" if p == "On" else "OFF_OFF"},
+            # How much rinse aid each rinse takes, 0 for none. On a DW90F89P0USRAA
+            # the app lists seven doses and shows the fifth for a reading of 4;
+            # writing 5 moved it to the sixth, with Smart Control off.
+            SelectDesc(
+                key="rinse_aid_dose",
+                field="x.com.samsung.da.rinseLevel",
+                icon="mdi:water-opacity",
+                entity_category="config",
+                options_field="x.com.samsung.da.supportedRinseLevel",
+                exists_fn=_has("x.com.samsung.da.rinseLevel"),
+                write_fn=_setting_write("x.com.samsung.da.rinseLevel"),
             ),
-        ),
-        SelectDesc(
-            key="heated_dry",
-            field="x.com.samsung.da.heatedDry",
-            icon="mdi:heat-wave",
-            options_field="x.com.samsung.da.supportedHeatedDry",
-            exists_fn=_has("x.com.samsung.da.heatedDry"),
-            write_fn=_setting_write("x.com.samsung.da.heatedDry"),
-        ),
-        # How much rinse aid each rinse takes, 0 for none. On a DW90F89P0USRAA
-        # the app lists seven doses and shows the fifth for a reading of 4;
-        # writing 5 moved it to the sixth, with Smart Control off.
-        SelectDesc(
-            key="rinse_aid_dose",
-            field="x.com.samsung.da.rinseLevel",
-            icon="mdi:water-opacity",
-            entity_category="config",
-            options_field="x.com.samsung.da.supportedRinseLevel",
-            exists_fn=_has("x.com.samsung.da.rinseLevel"),
-            write_fn=_setting_write("x.com.samsung.da.rinseLevel"),
-        ),
-        # Which racks wash, as UPPER_LOWER: the DW60BG750 (#538) offers OFF_ON
-        # and ON_ON. The reporter confirmed OFF_ON is the panel's lower-rack-only
-        # zone wash.
-        SelectDesc(
-            key="wash_zone",
-            field="x.com.samsung.da.selectedZone",
-            icon="mdi:dishwasher",
-            translation_key="wash_zone",
-            options_field="x.com.samsung.da.supportedSelectedZone",
-            exists_fn=_has("x.com.samsung.da.selectedZone"),
-            write_fn=_setting_write("x.com.samsung.da.selectedZone"),
-        ),
+            # Which racks wash, as UPPER_LOWER: the DW60BG750 (#538) offers OFF_ON
+            # and ON_ON. The reporter confirmed OFF_ON is the panel's lower-rack-only
+            # zone wash.
+            SelectDesc(
+                key="wash_zone",
+                field="x.com.samsung.da.selectedZone",
+                icon="mdi:dishwasher",
+                translation_key="wash_zone",
+                options_field="x.com.samsung.da.supportedSelectedZone",
+                exists_fn=_has("x.com.samsung.da.selectedZone"),
+                write_fn=_setting_write("x.com.samsung.da.selectedZone"),
+            ),
+        )
     ),
 )
 
@@ -200,7 +239,10 @@ CYCLE_OPTIONS = Capability(
             icon="mdi:dishwasher",
             variant_fn=consumer_model,
         ),
-        bool_option_switch("storm_wash", "mdi:weather-lightning-rainy", "StormWashZone"),
+        dataclasses.replace(
+            bool_option_switch("storm_wash", "mdi:weather-lightning-rainy", "StormWashZone"),
+            restate_fn=_drying_and_storm_wash,
+        ),
         bool_option_switch(
             "auto_release_dry", "mdi:door-open", "AutoDoorRelease", gate_on_presence=True
         ),

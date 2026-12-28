@@ -261,6 +261,21 @@ class TestDishwasherSettings:
             {"x.com.samsung.da.zoneBooster": "OFF_OFF"},
         )
 
+    @pytest.mark.parametrize(
+        ("key", "field", "supported"),
+        [
+            ("speed_booster", "speedBooster", "supportedSpeedBooster"),
+            ("zone_booster", "zoneBooster", "supportedZoneBooster"),
+        ],
+    )
+    def test_a_booster_without_its_value_list_is_not_offered(self, key, field, supported):
+        """#1317: the board reports both fields but answers 4.00 to a write."""
+        desc = self._desc(key)
+        rep = {f"x.com.samsung.da.{field}": "Off"}
+        assert desc.exists_fn(rep, {}) is False
+        assert desc.exists_fn({**rep, f"x.com.samsung.da.{supported}": []}, {}) is False
+        assert desc.exists_fn({**rep, f"x.com.samsung.da.{supported}": ["Off", "On"]}, {}) is True
+
     def test_rinse_aid_dose_reads_and_writes_the_reported_levels(self):
         """A DW90F89P0USRAA reads 4 of 0 to 6, which the app shows as the fifth
         of its seven doses."""

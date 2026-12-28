@@ -250,6 +250,7 @@ _DEBUG_MAX_BATCH_ELEMENTS = 16
 
 
 _MODES_FIELD = "x.com.samsung.da.modes"
+_OPTIONS_FIELD = "x.com.samsung.da.options"
 
 # Row lists a write may send only the changed row of, and the field each row
 # is matched by (common.merge_items_field).
@@ -4751,10 +4752,15 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 if error:
                     raise ServiceValidationError(translation_domain=DOMAIN, translation_key=error)
 
-        try:
-            sent = await self._async_put(
-                path_segs,
-                body,
+        restated = desc.restate_fn(resources) if desc.restate_fn is not None else {}
+        attempts = self._with_restated(
+            bound_entity.subdevice, "/" + "/".join(canonical_path), body, restated
+        )
+
+        async def _send(path: list[str], payload: dict | list) -> bool:
+            return await self._async_put(
+                path,
+                payload,
                 write_href,
                 on_retry=_rearm,
                 retry=retry,
@@ -4763,6 +4769,20 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 control_response=desc.control_response,
                 preflight=_preflight if desc.validation_hrefs else None,
             )
+
+        try:
+            for path, payload_out in attempts[:-1]:
+                try:
+                    sent = await _send(path, payload_out)
+                    break
+                except HomeAssistantError as err:
+                    if err.translation_key != "command_refused":
+                        raise
+                    self._log.debug("combined write to /%s refused; sending less", "/".join(path))
+            else:
+                # With nothing restated, `body` as it is now: a prepared one
+                # replaces it once the session is up.
+                sent = await _send(path_segs, body)
             if not sent:
                 if cache_before_send:
                     _write_failed()
@@ -4805,6 +4825,35 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if refresh and not isinstance(desc, RemoteDesc):
             await self.async_request_refresh()
         return True
+
+    def _with_restated(
+        self, subdevice: Subdevice, href: str, body: dict, restated: dict[str, dict]
+    ) -> list[tuple[list[str], dict | list]]:
+        """What to send, each tried when the board refuses the one before, to
+        write `body` to canonical `href` together with the settings a
+        descriptor's restate_fn returned: one Collection write where they span
+        several hrefs, then those on `href` itself, then `body` alone.
+
+        The Collection keeps restate_fn's order: the board may apply it that
+        way."""
+        reps = dict(restated)
+        written = {**reps.get(href, {}), **body}
+        if _OPTIONS_FIELD in reps.get(href, {}) and _OPTIONS_FIELD in body:
+            written[_OPTIONS_FIELD] = merge_options_field(
+                reps[href][_OPTIONS_FIELD], body[_OPTIONS_FIELD]
+            )
+        reps[href] = written
+        attempts: list[tuple[list[str], dict | list]] = []
+        if len(reps) > 1 and subdevice == MAIN and not self._flat and not self._is_legacy_http():
+            # With the bare marker, as measured (see CookPlan.batch).
+            elements: list[dict] = [{"href": "/devices/0"}]
+            elements += [{"href": h, "rep": rep} for h, rep in reps.items()]
+            attempts.append((list(_SEED_PATH), elements))
+        own_path = _href_to_path_segs(subdevice.to_actual(href))
+        if written != body:
+            attempts.append((own_path, written))
+        attempts.append((own_path, body))
+        return attempts
 
     def _write_value_only(self, href: str) -> bool:
         """Whether no read has answered `href` and the cache holds only what
