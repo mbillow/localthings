@@ -1875,6 +1875,9 @@
       "burner_power_level": {
         "name": "{number}. ocak gözü güç seviyesi"
       },
+      "burner_timer_remaining": {
+        "name": "{number}. ocak gözü zamanlayıcısında kalan süre"
+      },
       "clean_level": {
         "name": "Temizlik seviyesi"
       },

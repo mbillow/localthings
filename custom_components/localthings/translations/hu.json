@@ -1875,6 +1875,9 @@
       "burner_power_level": {
         "name": "{number}. főzőzóna teljesítményszintje"
       },
+      "burner_timer_remaining": {
+        "name": "{number}. főzőzóna időzítőjének hátralévő ideje"
+      },
       "clean_level": {
         "name": "Tisztasági szint"
       },

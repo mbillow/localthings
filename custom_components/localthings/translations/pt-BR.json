@@ -1875,6 +1875,9 @@
       "burner_power_level": {
         "name": "Nível de potência da boca {number}"
       },
+      "burner_timer_remaining": {
+        "name": "Tempo restante do temporizador da boca {number}"
+      },
       "clean_level": {
         "name": "Nível de limpeza"
       },

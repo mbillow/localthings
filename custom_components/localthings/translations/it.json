@@ -1875,6 +1875,9 @@
       "burner_power_level": {
         "name": "Livello di potenza fornello {number}"
       },
+      "burner_timer_remaining": {
+        "name": "Tempo rimanente del timer fornello {number}"
+      },
       "clean_level": {
         "name": "Livello di pulizia"
       },

@@ -1875,6 +1875,9 @@
       "burner_power_level": {
         "name": "Úroveň výkonu hořáku {number}"
       },
+      "burner_timer_remaining": {
+        "name": "Zbývající čas časovače hořáku {number}"
+      },
       "clean_level": {
         "name": "Úroveň čištění"
       },
