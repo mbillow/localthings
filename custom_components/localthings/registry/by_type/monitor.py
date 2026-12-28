@@ -9,8 +9,8 @@ import dataclasses
 from .tv import REGISTRY as TV_REGISTRY
 
 # A Smart Monitor is a tuner-less TV: it binds the TV's media surface. Writes
-# confirmed on an M70A (#936). No monitor has been captured in standby, so
-# awake_href stays unset, and per-href reads wait for a tested monitor.
+# confirmed on an M70A (#936). The G8 can keep answering in standby, so
+# the coordinator checks its switch first only during a requested wake.
 # Push subscriptions are measured on a TV only.
 REGISTRY = dataclasses.replace(
     TV_REGISTRY,

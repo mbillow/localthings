@@ -25,6 +25,7 @@ from .const import (
     CONF_FINISH_TIME_HYSTERESIS_MINUTES,
     DEFAULT_FINISH_TIME_HYSTERESIS_MINUTES,
     DOMAIN,
+    FINISH_SETTLE_S,
 )
 from .coordinator import LocalThingsCoordinator
 from .entity import LocalThingsEntity, async_add_bound_entities
@@ -36,8 +37,6 @@ from .registry.subdevices import MAIN
 # absorbs a seconds board's arrival jitter near the end (#772).
 _DEADBAND_FRACTION = 0.05
 _DEADBAND_FLOOR = timedelta(seconds=2)
-# How long after a sticky hold arms its bypass is ignored (see _settling).
-_STICKY_BYPASS_SETTLE_S = 60.0
 
 
 async def async_setup_entry(
@@ -187,7 +186,7 @@ class LocalThingsSensor(LocalThingsEntity, SensorEntity):
         honoured then released the hold and announced Finish twice. Nobody
         unloads, reloads and starts an appliance within this window."""
         armed = self._sticky_armed_at
-        return armed is not None and now - armed < _STICKY_BYPASS_SETTLE_S
+        return armed is not None and now - armed < FINISH_SETTLE_S
 
     def _apply_hysteresis(self, raw):
         """Hold the last value this entity actually reported until a new one

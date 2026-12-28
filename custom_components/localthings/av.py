@@ -111,7 +111,7 @@ class AVControl:
             self._wake_task = None
 
     def wake_running(self) -> bool:
-        """A Wake-on-LAN follow-up is looking for the TV."""
+        """A Wake-on-LAN follow-up is looking for the display."""
         return self._wake_task is not None and not self._wake_task.done()
 
     def _wakes_by_packet(self) -> bool:
@@ -138,8 +138,7 @@ class AVControl:
         self.hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_HOST_MAC: mac})
 
     def _wake_mac(self) -> str | None:
-        """The MAC a TV's or projector's magic packet goes to, or None for
-        any other family.
+        """The MAC to wake, or None if the device doesn't support turn-on.
 
         The one the user set, the entry's own, the device registry's (a MAC
         another source put on this device -- the entry only stores one a poll
@@ -198,7 +197,7 @@ class AVControl:
         self._registry_mac = None
 
     def wakeable(self) -> bool:
-        """True for a TV or projector with a MAC to wake (async_power_on)."""
+        """True for a supported display with a MAC to wake (async_power_on)."""
         return self._wake_mac() is not None
 
     def _answering(self) -> bool:
@@ -215,7 +214,7 @@ class AVControl:
         return self._coordinator._av_flat and self._coordinator._failed_cycles > 0
 
     def reads_as_off(self) -> bool:
-        """Keep a wakeable, unreachable TV callable by reporting it as off.
+        """Keep a wakeable, unreachable display callable by reporting it as off.
 
         Only failed cycles or handshakes qualify; a reconnect gap does not.
         Ping cannot tell power state because network standby may still answer.
@@ -459,11 +458,15 @@ class AVControl:
             self._log.info("sent Wake-on-LAN to %s via %s", ", ".join(macs), ", ".join(targets))
             # A projector answers in standby on the same session (#1054), so
             # the regular sub-poll sees its switch turn on; nothing to look for.
-            if not self._coordinator.is_tv():
+            monitor = self._coordinator.is_monitor()
+            if not (self._coordinator.is_tv() or monitor):
                 return
             self._woken_macs = macs
+            # The monitor's first poll consults wake_running(), so publish the task first.
             self._wake_task = self.hass.async_create_background_task(
-                self._async_follow_wake(macs, targets), name="localthings_wake"
+                self._async_follow_wake(macs, targets),
+                name="localthings_wake",
+                eager_start=not monitor,
             )
 
     async def _async_send_packet(self, macs: list[str], targets: list[str]) -> None:
@@ -501,14 +504,15 @@ class AVControl:
         return accepted
 
     async def _async_follow_wake(self, macs: list[str], targets: list[str]) -> None:
-        """Look up the woken TV until it answers, or the window closes; it may
-        return on a new port (#435). A TV awake in network standby ignores the
-        packet but takes a switch write (QE85QN95A)."""
+        """Look for the display until it answers, possibly on a new port (#435).
+        In network standby the QE85QN95A and Odyssey G8 ignored the packet
+        but accepted a switch write on the session that read off."""
         coordinator = self._coordinator
         self.coming_on.expect_on()
         coordinator.cancel_connect()
         async with coordinator._session_lock:
-            if coordinator._session is not None and not coordinator._standby_cycle:
+            keep = coordinator._standby_cycle or (coordinator.is_monitor() and self._answering())
+            if coordinator._session is not None and not keep:
                 await self.hass.async_add_executor_job(coordinator._close_session)
             coordinator._consecutive_poll_timeouts = 0
         deadline = time.monotonic() + self._WAKE_WINDOW_S

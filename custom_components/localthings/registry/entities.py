@@ -184,6 +184,9 @@ class SensorDesc(SamsungEntityDescription):
 @dataclass(frozen=True, kw_only=True)
 class BinarySensorDesc(SamsungEntityDescription):
     device_class: str | None = None  # value_fn must return bool
+    # Opt-in: once this starts matching the live rep, read off for
+    # FINISH_SETTLE_S whatever rep_fn says -- see binary_sensor.py's is_on.
+    settle_off_fn: Callable[[dict], bool] | None = None
 
 
 @dataclass(frozen=True, kw_only=True)
