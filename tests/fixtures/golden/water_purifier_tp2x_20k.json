@@ -9,7 +9,7 @@
     "select.dispense_type": {"href": "/setting/waterpurifier/vs/0", "value": "ambientwater", "options": ["ambientwater", "coldwater", "hotwater"]},
     "select.hot_water_temperature": {"href": "/setting/waterpurifier/vs/0", "value": "40", "options": ["40", "75", "85"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
-    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready"]},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.filter_clean_remain_time": {"href": "/status/waterpurifier/vs/0", "value": "0"},
     "sensor.filter_status": {"href": "/filter/waterfilter/vs/0", "value": "normal", "options": ["normal", "wash", "replace"]},
     "sensor.filter_usage": {"href": "/filter/waterfilter/vs/0", "value": "49", "unit": "%"},
