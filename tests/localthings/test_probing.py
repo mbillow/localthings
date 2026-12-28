@@ -828,6 +828,7 @@ def test_look_still_dials_a_typeless_stack_when_no_appliance_is_found(monkeypatc
     from custom_components.localthings import probing
 
     _patch_stacks(monkeypatch, {5683: _identity(("oic.wk.d",))}, responders=(_TYPELESS,))
+    monkeypatch.setattr(probing, "scan_dtls_ports", lambda host: [])
     monkeypatch.setattr(probing, "_clienthello_scan", lambda host, ports, preferred=None: [41000])
 
     probe = probing.look("10.0.0.1")
