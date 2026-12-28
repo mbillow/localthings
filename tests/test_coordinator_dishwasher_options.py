@@ -8,6 +8,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings.const import CONF_BYPASS_REMOTE_CONTROL, DOMAIN
@@ -22,12 +23,11 @@ DA = "x.com.samsung.da."
 
 
 class _Session(_FakeSession):
-    refuse_batch = False
+    refusals = 0  # how many writes to refuse first
 
     def write(self, path_segs, body, timeout=None):
         super().write(path_segs, body, timeout)
-        refused = self.refuse_batch and list(path_segs) == ["device", "0"]
-        return (0x80 if refused else 0x44), None
+        return (0x80 if len(self.post_calls) <= self.refusals else 0x44), None
 
 
 @pytest.fixture
@@ -50,18 +50,12 @@ def make(hass: HomeAssistant):
     return _make
 
 
-def _batch(dishwasher: dict, storm_wash: str) -> tuple[list[str], dict[str, dict]]:
-    return ["device", "0"], {
-        DISHWASHER: {f"{DA}{field}": value for field, value in dishwasher.items()},
-        COURSE: {f"{DA}options": [f"StormWashZone_{storm_wash}"]},
-    }
-
-
-def _sent(post) -> tuple[list[str], dict[str, dict]]:
-    """A Collection write as {href: rep}, once its leading marker checks out."""
-    path, body = post
-    assert body[0] == {"href": "/devices/0"}
-    return path, {element["href"]: element["rep"] for element in body[1:]}
+def _batch(dishwasher: dict, storm_wash: str) -> tuple[list[str], list[dict]]:
+    return ["device", "0"], [
+        {"href": "/devices/0"},
+        {"href": DISHWASHER, "rep": {f"{DA}{field}": v for field, v in dishwasher.items()}},
+        {"href": COURSE, "rep": {f"{DA}options": [f"StormWashZone_{storm_wash}"]}},
+    ]
 
 
 @pytest.mark.parametrize(
@@ -69,6 +63,7 @@ def _sent(post) -> tuple[list[str], dict[str, dict]]:
     [
         # The payloads a DW9000F held, 3 of 3 each.
         ("sanitize", "Off", _batch({"sanitize": "Off", "heatedDry": "High"}, "On")),
+        # /dishwasher/vs/0 first: a write there turns Storm Wash off.
         ("storm_wash", "Off", _batch({"heatedDry": "High"}, "Off")),
         # Its own field is the one being written, not the one kept.
         ("heated_dry", "Low", _batch({"heatedDry": "Low"}, "On")),
@@ -77,22 +72,42 @@ def _sent(post) -> tuple[list[str], dict[str, dict]]:
 async def test_an_option_goes_out_with_drying_and_storm_wash(make, key, payload, expected) -> None:
     coord, session = make("dishwasher")
     await coord.async_send_command(_entity(coord, key), payload)
-    assert [_sent(post) for post in session.post_calls] == [expected]
+    assert session.post_calls == [expected]
 
 
 async def test_a_second_option_keeps_the_first_change(make) -> None:
     coord, session = make("dishwasher")
     await coord.async_send_command(_entity(coord, "heated_dry"), "Low")
     await coord.async_send_command(_entity(coord, "sanitize"), "Off")
-    assert _sent(session.post_calls[1]) == _batch({"sanitize": "Off", "heatedDry": "Low"}, "On")
+    assert session.post_calls[1] == _batch({"sanitize": "Off", "heatedDry": "Low"}, "On")
 
 
-async def test_a_refused_batch_falls_back_to_the_plain_write(make) -> None:
+PLAIN = (["dishwasher", "vs", "0"], {f"{DA}sanitize": "Off"})
+WITH_DRYING = (["dishwasher", "vs", "0"], {f"{DA}sanitize": "Off", f"{DA}heatedDry": "High"})
+
+
+@pytest.mark.parametrize("refusals", [1, 2])
+async def test_a_refused_write_is_sent_again_with_less(make, refusals) -> None:
+    """Drying still fits beside the option once /device/0 is refused."""
     coord, session = make("dishwasher")
-    session.refuse_batch = True
+    session.refusals = refusals
     await coord.async_send_command(_entity(coord, "sanitize"), "Off")
-    assert [path for path, _ in session.post_calls] == [["device", "0"], ["dishwasher", "vs", "0"]]
-    assert session.post_calls[1][1] == {f"{DA}sanitize": "Off"}
+    assert session.post_calls[1:] == [WITH_DRYING, PLAIN][:refusals]
+
+
+async def test_an_option_refused_alone_as_well_is_an_error(make) -> None:
+    coord, session = make("dishwasher")
+    session.refusals = 3
+    with pytest.raises(HomeAssistantError):
+        await coord.async_send_command(_entity(coord, "sanitize"), "Off")
+    assert len(session.post_calls) == 3
+
+
+async def test_a_board_that_refuses_drying_still_takes_the_option(make) -> None:
+    coord, session = make("dishwasher_dw90f79f1u01")
+    session.refusals = 1
+    await coord.async_send_command(_entity(coord, "sanitize"), "Off")
+    assert session.post_calls[1] == (["dishwasher", "vs", "0"], {f"{DA}sanitizingwash": "Off"})
 
 
 async def test_a_per_href_board_gets_no_batch(make) -> None:
@@ -100,9 +115,7 @@ async def test_a_per_href_board_gets_no_batch(make) -> None:
     coord, session = make("dishwasher")
     coord._flat = True
     await coord.async_send_command(_entity(coord, "sanitize"), "Off")
-    assert session.post_calls == [
-        (["dishwasher", "vs", "0"], {f"{DA}sanitize": "Off", f"{DA}heatedDry": "High"})
-    ]
+    assert session.post_calls == [WITH_DRYING]
 
 
 async def test_drying_alone_stays_in_the_same_resource(make) -> None:
@@ -114,8 +127,10 @@ async def test_drying_alone_stays_in_the_same_resource(make) -> None:
     ]
 
 
-async def test_a_board_with_neither_setting_writes_as_before(make) -> None:
-    coord, session = make("dishwasher_dw60bg750")
+@pytest.mark.parametrize("fixture", ["dishwasher_dw60bg750", "dishwasher_dw5000c_cloud"])
+async def test_a_board_without_heated_dry_writes_as_before(make, fixture) -> None:
+    """The DW5000C does report StormWashZone, but nobody has measured one."""
+    coord, session = make(fixture)
     await coord.async_send_command(_entity(coord, "wash_zone"), "OFF_ON")
     assert session.post_calls == [(["dishwasher", "vs", "0"], {f"{DA}selectedZone": "OFF_ON"})]
 

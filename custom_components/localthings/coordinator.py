@@ -4753,7 +4753,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     raise ServiceValidationError(translation_domain=DOMAIN, translation_key=error)
 
         restated = desc.restate_fn(resources) if desc.restate_fn is not None else {}
-        wire_path, wire_body = self._with_restated(
+        attempts = self._with_restated(
             bound_entity.subdevice, "/" + "/".join(canonical_path), body, restated
         )
 
@@ -4771,12 +4771,17 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
 
         try:
-            try:
-                sent = await _send(wire_path, wire_body)
-            except HomeAssistantError as err:
-                if wire_path == path_segs or err.translation_key != "command_refused":
-                    raise
-                self._log.debug("combined write refused; sending %s alone", write_href)
+            for path, payload_out in attempts[:-1]:
+                try:
+                    sent = await _send(path, payload_out)
+                    break
+                except HomeAssistantError as err:
+                    if err.translation_key != "command_refused":
+                        raise
+                    self._log.debug("combined write to /%s refused; sending less", "/".join(path))
+            else:
+                # With nothing restated, `body` as it is now: a prepared one
+                # replaces it once the session is up.
                 sent = await _send(path_segs, body)
             if not sent:
                 if cache_before_send:
@@ -4823,27 +4828,32 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     def _with_restated(
         self, subdevice: Subdevice, href: str, body: dict, restated: dict[str, dict]
-    ) -> tuple[list[str], dict | list]:
-        """The path and payload that send `body` to canonical `href` together
-        with the settings a descriptor's restate_fn returned.
+    ) -> list[tuple[list[str], dict | list]]:
+        """What to send, each tried when the board refuses the one before, to
+        write `body` to canonical `href` together with the settings a
+        descriptor's restate_fn returned: one Collection write where they span
+        several hrefs, then those on `href` itself, then `body` alone.
 
-        One href keeps its own path. Several go out as one Collection write,
-        where the board has a collection to take it."""
-        reps = {href: body}
-        for other, fields in restated.items():
-            written = reps.get(other, {})
-            merged = {**fields, **written}
-            if _OPTIONS_FIELD in fields and _OPTIONS_FIELD in written:
-                merged[_OPTIONS_FIELD] = merge_options_field(
-                    fields[_OPTIONS_FIELD], written[_OPTIONS_FIELD]
-                )
-            reps[other] = merged
+        The Collection keeps restate_fn's order: the board may apply it that
+        way."""
+        reps = dict(restated)
+        written = {**reps.get(href, {}), **body}
+        if _OPTIONS_FIELD in reps.get(href, {}) and _OPTIONS_FIELD in body:
+            written[_OPTIONS_FIELD] = merge_options_field(
+                reps[href][_OPTIONS_FIELD], body[_OPTIONS_FIELD]
+            )
+        reps[href] = written
+        attempts: list[tuple[list[str], dict | list]] = []
         if len(reps) > 1 and subdevice == MAIN and not self._flat and not self._is_legacy_http():
             # With the bare marker, as measured (see CookPlan.batch).
             elements: list[dict] = [{"href": "/devices/0"}]
             elements += [{"href": h, "rep": rep} for h, rep in reps.items()]
-            return list(_SEED_PATH), elements
-        return _href_to_path_segs(subdevice.to_actual(href)), reps[href]
+            attempts.append((list(_SEED_PATH), elements))
+        own_path = _href_to_path_segs(subdevice.to_actual(href))
+        if written != body:
+            attempts.append((own_path, written))
+        attempts.append((own_path, body))
+        return attempts
 
     def _write_value_only(self, href: str) -> bool:
         """Whether no read has answered `href` and the cache holds only what

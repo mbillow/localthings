@@ -58,11 +58,14 @@ def _drying_and_storm_wash(resources):
     """The settings a write to another option resets (#1317). On a DW9000F any
     /dishwasher/vs/0 write turned Storm Wash off, and one without heatedDry
     turned drying off; a StormWashZone write turned drying off too. Sent
-    together in one /device/0 write, all of them held (6 of 6)."""
-    restated = {}
+    together in one /device/0 write, all of them held (6 of 6).
+
+    /dishwasher/vs/0 goes first, as measured, since a write there resets Storm
+    Wash. A board without heatedDry is unmeasured and gets the plain write."""
     drying = (resources.get("/dishwasher/vs/0") or {}).get(_HEATED_DRY)
-    if drying is not None:
-        restated["/dishwasher/vs/0"] = {_HEATED_DRY: drying}
+    if drying is None:
+        return {}
+    restated = {"/dishwasher/vs/0": {_HEATED_DRY: drying}}
     storm = option_value((resources.get("/course/vs/0") or {}).get(_OPTIONS), "StormWashZone")
     if storm is not None:
         restated["/course/vs/0"] = {_OPTIONS: option_write("StormWashZone", storm)}
