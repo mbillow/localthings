@@ -527,7 +527,7 @@ def course_option_mask(resources, kind, course=None):
     return None
 
 
-def course_narrowed_options(kind, field, options_field, href="/washer/vs/0"):
+def course_narrowed_options(kind, field, options_field, href="/washer/vs/0", always=()):
     """Build a SelectDesc `options` callable that narrows a supported<Option>
     list to what the *selected course* actually accepts.
 
@@ -539,7 +539,8 @@ def course_narrowed_options(kind, field, options_field, href="/washer/vs/0"):
 
     `kind` is one of the OPTION_KIND_* nibbles above; `field` and
     `options_field` are this entity's live value and its full supported list
-    on `href`.
+    on `href`. `always` names values this kind's mask never speaks about, kept
+    on every course that supports them.
 
     Three rules, none of which the mask decides on its own:
 
@@ -601,6 +602,7 @@ def course_narrowed_options(kind, field, options_field, href="/washer/vs/0"):
         # absence from it is not a refusal either.
         keep = {supported[i] for i in allowed if i < len(supported)}
         keep.update(supported[MASK_ADDRESSABLE:])
+        keep.update(always)
         if isinstance(live, str):
             keep.add(live)
 
