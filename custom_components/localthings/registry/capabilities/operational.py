@@ -239,6 +239,7 @@ OPERATIONAL_STATE = Capability(
             key="cycle_active",
             device_class="running",
             rep_fn=_is_active,
+            settle_off_fn=_just_finished,
         ),
         # sticky_* (issue #345): once progress reads 'Finish', keep
         # showing Finish/100 for a grace window even after machine_state
