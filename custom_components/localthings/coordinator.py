@@ -536,14 +536,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     _KEY_QUIET_S: float = 6.0
     _OBSERVE_GRACE_PERIOD_S: float = GRACE_PERIOD_S
     _RECONNECT_PAUSE_S: float = 5.0
-    # Between plaintext lookups of a moved secure port, doubling from the
-    # first to the cap while the device stays unreachable.
-    _REDISCOVERY_BACKOFF_MIN_S: float = 60.0
-    _REDISCOVERY_BACKOFF_MAX_S: float = 1800.0
-    # Flat boards (the soundbar) are often switched off for hours and move
-    # their port on every power-on; at the general cap, one turned back on
-    # would wait up to 30 minutes for the next lookup.
-    _REDISCOVERY_BACKOFF_FLAT_MAX_S: float = 60.0
+    # Between lookups of a moved secure port while the device stays
+    # unreachable. It doesn't grow: a washer or soundbar switched on after
+    # hours off can be on a new port, and only a lookup finds it (#1315).
+    _REDISCOVERY_INTERVAL_S: float = 60.0
     # Cap of the doubling poll interval of a dark TV whose SSDP announcements
     # reach Home Assistant; its power-on announcement finds it (async_device_announced).
     _DARK_POLL_MAX_S: float = 120.0
@@ -797,10 +793,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # session to tear down and re-establish -- see _async_update_data.
         self._handshake_failed = False
         # Secure-port rediscovery after a failed handshake (see
-        # _connect_session): the next lookup's earliest time, the current
-        # backoff step, and a port followed but not yet written to the entry.
+        # _connect_session): the next lookup's earliest time, and a
+        # port followed but not yet written to the entry.
         self._next_rediscovery_ts = 0.0
-        self._rediscovery_backoff_s = 0.0
         self._moved_port: int | None = None
         self._other_hosts: list[str] = []
         self._note_other_hosts()
@@ -1514,10 +1509,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         A handshake that met silence or an unreachable port asks the device
         which secure port it now advertises (over plaintext; flat boards,
         which advertise nothing, by a ClientHello probe), and tries that one
-        instead (#435: laundry ports move across a power cycle). Backed off, so an
-        appliance that is simply off or asleep costs one lookup per backoff
-        step, not one per poll. The new port is written to the entry by
-        `_persist_moved_port` once a poll has come through on it.
+        instead (#435: laundry ports move across a power cycle). An appliance
+        that is simply off or asleep costs one lookup a minute, not one per
+        poll. The new port is written to the entry by `_persist_moved_port`
+        once a poll has come through on it.
         """
         # A poll or write still in flight when async_close runs would
         # otherwise reconnect on its retry path, leaving a session that
@@ -1553,7 +1548,6 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 except (TimeoutError, EndpointError) as dead:
                     moved = self._open_unadvertised_port(port, moved, dead)
                 self._moved_port = moved
-        self._rediscovery_backoff_s = 0.0
         self._next_rediscovery_ts = 0.0
         self.av.look_up_host_mac()
 
@@ -1563,10 +1557,6 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         raises `dead`. Blocking."""
         if self._av_flat:
             raise dead  # its "advertised" port came from the same scan
-        # The device answered the lookup, so it is up: keep asking at the
-        # shortest step instead of backing off as for one that is switched off.
-        self._rediscovery_backoff_s = 0.0
-        self._next_rediscovery_ts = time.monotonic() + self._REDISCOVERY_BACKOFF_MIN_S
         for port in probing.answering_secure_ports(
             self._entry.data[CONF_HOST], (stored, advertised)
         ):
@@ -1623,7 +1613,6 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             if self._session is not None and not self._standby_cycle:
                 await self.hass.async_add_executor_job(self._close_session)
             self._consecutive_poll_timeouts = 0
-        self._rediscovery_backoff_s = 0.0
         self._next_rediscovery_ts = 0.0
         await self.async_refresh()
 
@@ -1635,13 +1624,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         now = time.monotonic()
         if now < self._next_rediscovery_ts:
             return None
-        self._rediscovery_backoff_s = min(
-            max(self._rediscovery_backoff_s * 2, self._REDISCOVERY_BACKOFF_MIN_S),
-            self._REDISCOVERY_BACKOFF_FLAT_MAX_S
-            if self._av_flat
-            else self._REDISCOVERY_BACKOFF_MAX_S,
-        )
-        self._next_rediscovery_ts = now + self._rediscovery_backoff_s
+        self._next_rediscovery_ts = now + self._REDISCOVERY_INTERVAL_S
         try:
             return probing.moved_secure_port(
                 self._entry.data[CONF_HOST],
