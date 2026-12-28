@@ -2974,6 +2974,15 @@
       "private_rear_sound": {
         "name": "Súkromný zadný zvuk"
       },
+      "virtual_sound": {
+        "name": "Virtuálny zvuk"
+      },
+      "moderate_bass": {
+        "name": "Mierne basy"
+      },
+      "sound_elevation": {
+        "name": "Zdvihnutie zvuku"
+      },
       "auto_update": {
         "name": "Automatická aktualizácia"
       },

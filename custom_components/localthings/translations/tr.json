@@ -2974,6 +2974,15 @@
       "private_rear_sound": {
         "name": "Özel arka ses"
       },
+      "virtual_sound": {
+        "name": "Sanal ses"
+      },
+      "moderate_bass": {
+        "name": "Ölçülü bas"
+      },
+      "sound_elevation": {
+        "name": "Ses yükseltme"
+      },
       "auto_update": {
         "name": "Otomatik güncelleme"
       },

@@ -2974,6 +2974,15 @@
       "private_rear_sound": {
         "name": "Приватни задњи звук"
       },
+      "virtual_sound": {
+        "name": "Виртуелни звук"
+      },
+      "moderate_bass": {
+        "name": "Умерени бас"
+      },
+      "sound_elevation": {
+        "name": "Подизање звука"
+      },
       "auto_update": {
         "name": "Аутоматско ажурирање"
       },

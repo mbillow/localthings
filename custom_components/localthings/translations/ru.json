@@ -2974,6 +2974,15 @@
       "private_rear_sound": {
         "name": "Личный звук тыловых колонок"
       },
+      "virtual_sound": {
+        "name": "Виртуальный звук"
+      },
+      "moderate_bass": {
+        "name": "Умеренный бас"
+      },
+      "sound_elevation": {
+        "name": "Подъём звука"
+      },
       "auto_update": {
         "name": "Автообновление"
       },

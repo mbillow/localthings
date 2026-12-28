@@ -1,0 +1,2811 @@
+{
+  "notes": [
+    "HW-Q935GH (2026): reports Sound Elevation on advancedaudio."
+  ],
+  "identity": {
+    "manufacturer": "Samsung Electronics",
+    "model": "HW-Q935GH",
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.networkaudio"
+    ],
+    "resources": {
+      "/oic/p": {
+        "rt": [
+          "oic.wk.p"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.r"
+        ],
+        "st": "2026-12-25T16:59:59Z",
+        "mnsl": "",
+        "mnfv": "SAT-MT8532DHWWC-0100-1071.1",
+        "mnhw": "",
+        "mnos": "Tizen",
+        "mnpv": "10.0",
+        "mndt": "2026-01-01",
+        "mnmo": "HW-Q935GH",
+        "mnml": "",
+        "mnmn": "Samsung Electronics",
+        "pi": "00000000-0000-0000-0000-000000000001",
+        "vid": "VD-SBAR-2026"
+      },
+      "/oic/d": {
+        "rt": [
+          "oic.wk.d",
+          "oic.d.networkaudio"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.r"
+        ],
+        "di": "00000000-0000-0000-0000-000000000001",
+        "mnmc": "HW-Q935GH",
+        "dmv": "res.1.1.0,sh.1.1.0",
+        "icv": "core.1.1.0",
+        "n": "**REDACTED**"
+      },
+      "/oic/res": [
+        {
+          "di": "00000000-0000-0000-0000-000000000001",
+          "links": [
+            {
+              "href": "/oic/sec/doxm",
+              "rt": [
+                "oic.r.doxm"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/oic/sec/pstat",
+              "rt": [
+                "oic.r.pstat"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/oic/d",
+              "rt": [
+                "oic.wk.d",
+                "oic.d.networkaudio"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/oic/p",
+              "rt": [
+                "oic.wk.p"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/EasySetupResURI",
+              "rt": [
+                "oic.r.easysetup",
+                "oic.wk.col"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.ll",
+                "oic.if.b"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/WiFiConfResURI",
+              "rt": [
+                "oic.r.wificonf"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/CoapCloudConfResURI",
+              "rt": [
+                "oic.r.coapcloudconf"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/DevConfResURI",
+              "rt": [
+                "oic.r.devconf"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/accesspointlist",
+              "rt": [
+                "x.com.samsung.accesspointlist"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/provisioninginfo",
+              "rt": [
+                "x.com.samsung.provisioninginfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/sec/languagelist",
+              "rt": [
+                "x.com.samsung.languagelist"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/autoreconnect/ap",
+              "rt": [
+                "x.com.samsung.autoreconnect.ap"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/ownership/vs/0",
+              "rt": [
+                "x.com.samsung.ownershiptransfer",
+                "x.com.samsung.ownershiptransfer.aac"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/selfhealing/session",
+              "rt": [
+                "x.com.samsung.selfhealing.session"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/devicelog/connectioninfo",
+              "rt": [
+                "x.com.samsung.devicelog"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/devicelog/dump",
+              "rt": [
+                "x.com.samsung.devicelog.dump"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/calmconnection/command",
+              "rt": [
+                "x.com.samsung.calmconnection.command"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/capability/sec.diagnosticsInformation/main/0",
+              "rt": [
+                "x.com.st.r.sec.diagnosticsInformation"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/capability/sec.wifiConfiguration/main/0",
+              "rt": [
+                "x.com.st.r.sec.wifiConfiguration"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/capability/sec.calmConnectionCare/main/0",
+              "rt": [
+                "x.com.st.r.sec.calmConnectionCare"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/devicelog/file",
+              "rt": [
+                "x.com.samsung.devicelog.file"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/sec/alexa/avsInitDone",
+              "rt": [
+                "x.com.samsung.alexa.avsInitDone"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/alexa/avsAuthStatus",
+              "rt": [
+                "x.com.samsung.alexa.avsAuthStatus"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/alexa/avsInitAuth",
+              "rt": [
+                "x.com.samsung.alexa.avsAuthInit"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/alexa/avsCancelAuth",
+              "rt": [
+                "x.com.samsung.alexa.avsCancelAuth"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/alexa/avsSignOut",
+              "rt": [
+                "x.com.samsung.alexa.avsSignOut"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/alexa/alexa_settings",
+              "rt": [
+                "x.com.samsung.alexa.alexa_settings"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/alexa/aisettingpopup",
+              "rt": [
+                "x.com.samsung.alexa.aisettingpopup"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/channelVolume",
+              "rt": [
+                "x.com.samsung.networkaudio.channelVolume"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/soundmode",
+              "rt": [
+                "x.com.samsung.networkaudio.soundmode"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/woofer",
+              "rt": [
+                "x.com.samsung.networkaudio.woofer"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/currentEQMode",
+              "rt": [
+                "x.com.samsung.networkaudio.currentEQMode"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/tone",
+              "rt": [
+                "x.com.samsung.networkaudio.tone"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/eq",
+              "rt": [
+                "x.com.samsung.networkaudio.eq"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/installationType",
+              "rt": [
+                "x.com.samsung.networkaudio.installationType"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/audiosync",
+              "rt": [
+                "x.com.samsung.networkaudio.audiosync"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/advancedaudio",
+              "rt": [
+                "x.com.samsung.networkaudio.advancedaudio"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/surroundspeaker",
+              "rt": [
+                "x.com.samsung.networkaudio.surroundspeaker"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/playerinfo",
+              "rt": [
+                "x.com.samsung.networkaudio.playerinfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/soundsetting",
+              "rt": [
+                "x.com.samsung.networkaudio.av.soundsetting"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/switch/binary",
+              "rt": [
+                "oic.r.switch.binary"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/audio",
+              "rt": [
+                "oic.r.audio"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/volumeUpDown",
+              "rt": [
+                "x.com.samsung.networkaudio.volumeUpDown"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/versionInfo",
+              "rt": [
+                "x.com.samsung.networkaudio.versionInfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/btPairingMode",
+              "rt": [
+                "x.com.samsung.networkaudio.btPairingMode"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/speakerStatus",
+              "rt": [
+                "x.com.samsung.networkaudio.speakerStatus"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/lastConnections",
+              "rt": [
+                "x.com.samsung.networkaudio.lastConnections"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/soundFrom",
+              "rt": [
+                "x.com.samsung.networkaudio.soundFrom"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/autoPowerDown",
+              "rt": [
+                "x.com.samsung.networkaudio.autoPowerDown"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/groupconf",
+              "rt": [
+                "x.com.samsung.networkaudio.av.groupconf"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/groupdiscovery",
+              "rt": [
+                "x.com.samsung.networkaudio.av.groupdiscovery"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/groupinfo",
+              "rt": [
+                "x.com.samsung.networkaudio.av.groupinfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/autoUpdate",
+              "rt": [
+                "x.com.samsung.networkaudio.autoUpdate"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/audioPrompt",
+              "rt": [
+                "x.com.samsung.networkaudio.audioPrompt"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/swUpdate",
+              "rt": [
+                "x.com.samsung.networkaudio.swUpdate"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/audioTrackData",
+              "rt": [
+                "x.com.st.audiotrackdata"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/mediaPlayback",
+              "rt": [
+                "x.com.st.mediaplayer"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/mediaTrackControl",
+              "rt": [
+                "x.com.st.mediatrackcontrol"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/mediaPlaybackShuffle",
+              "rt": [
+                "x.com.st.mediashuffle"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/mediaPlaybackRepeat",
+              "rt": [
+                "x.com.st.mediarepeat"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/musicinfo",
+              "rt": [
+                "x.com.samsung.networkaudio.musicinfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/playback",
+              "rt": [
+                "x.com.samsung.networkaudio.playback"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/contentPanel/support",
+              "rt": [
+                "x.com.samsung.contentpanel.support"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/x.com.samsung/notification/receiver",
+              "rt": [
+                "x.com.samsung.audionotification"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/ipcontrol/state",
+              "rt": [
+                "x.com.samsung.networkaudio.ipcontrol.state"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/edgeclient/operation/vs/0",
+              "rt": [
+                "x.com.samsung.edgeclient.operation"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/edgeclient/info/vs/0",
+              "rt": [
+                "x.com.samsung.edgeclient.info"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/feature",
+              "rt": [
+                "x.com.samsung.networkaudio.feature"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/mode",
+              "rt": [
+                "oic.r.mode"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/networkInfo",
+              "rt": [
+                "x.com.samsung.networkaudio.networkInfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/vfd",
+              "rt": [
+                "x.com.samsung.networkaudio.vfd"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/deviceinfo",
+              "rt": [
+                "x.com.samsung.networkaudio.deviceinfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/vasupport",
+              "rt": [
+                "x.com.samsung.networkaudio.vasupport"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/mic",
+              "rt": [
+                "x.com.samsung.networkaudio.mic"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/bixbysettings",
+              "rt": [
+                "x.com.samsung.networkaudio.bixbysettings"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/bixbyonboarding",
+              "rt": [
+                "x.com.samsung.networkaudio.bixbyonboarding"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/googlesupport",
+              "rt": [
+                "x.com.samsung.networkaudio.googlesupport"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/mde",
+              "rt": [
+                "x.com.samsung.mde"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/passThrough",
+              "rt": [
+                "x.com.samsung.networkaudio.passThrough"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/downloadableApp",
+              "rt": [
+                "x.com.samsung.networkaudio.downloadableApp"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/infoLink",
+              "rt": [
+                "x.com.samsung.networkaudio.infoLink"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/sesInfo",
+              "rt": [
+                "x.com.samsung.networkaudio.sesInfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/support",
+              "rt": [
+                "x.com.samsung.networkaudio.av.support"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/remotecontrol",
+              "rt": [
+                "x.com.samsung.networkaudio.remotecontrol"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/tvremote",
+              "rt": [
+                "x.com.samsung.networkaudio.tvremote"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/logTrigger",
+              "rt": [
+                "x.com.samsung.networkaudio.logTrigger"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/symphony",
+              "rt": [
+                "x.com.samsung.networkaudio.symphony"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            },
+            {
+              "href": "/sec/networkaudio/av/customstereo",
+              "rt": [
+                "x.com.samsung.networkaudio.av.customstereo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.rw"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 37227,
+                "x.org.iotivity.tls": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "device0": [
+    {
+      "href": "/WiFiConfResURI",
+      "rep": {
+        "rt": [
+          "oic.r.wificonf"
+        ],
+        "if": [
+          "oic.if.baseline"
+        ],
+        "swmt": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "swa": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "swf": 2,
+        "tnn": "**REDACTED**",
+        "wat": 0,
+        "wet": 0,
+        "x.com.samsung.chn": 0,
+        "swb": [
+          "2.4G",
+          "5G"
+        ]
+      }
+    },
+    {
+      "href": "/calmconnection/command",
+      "rep": {
+        "rt": [
+          "x.com.samsung.calmconnection.command"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.calmconnection.supportcommands": [
+          "restartThing",
+          "updateWifi"
+        ]
+      }
+    },
+    {
+      "href": "/capability/sec.calmConnectionCare/main/0",
+      "rep": {
+        "rt": [
+          "x.com.st.r.sec.calmConnectionCare"
+        ],
+        "if": [
+          "oic.if.s",
+          "oic.if.baseline"
+        ],
+        "version": "2.0",
+        "role": [
+          "things"
+        ],
+        "protocols": [
+          "ble_ocf"
+        ]
+      }
+    },
+    {
+      "href": "/capability/sec.diagnosticsInformation/main/0",
+      "rep": {
+        "rt": [
+          "x.com.st.r.sec.diagnosticsInformation"
+        ],
+        "if": [
+          "oic.if.s",
+          "oic.if.baseline"
+        ],
+        "logType": [
+          "errCode",
+          "dump"
+        ],
+        "endpoint": "PIPER",
+        "minVersion": "3.0",
+        "setupId": "301",
+        "protocolType": "ble_ocf",
+        "mnId": "0AJK",
+        "dumpType": "file",
+        "tsId": "VD02"
+      }
+    },
+    {
+      "href": "/capability/sec.wifiConfiguration/main/0",
+      "rep": {
+        "rt": [
+          "x.com.st.r.sec.wifiConfiguration"
+        ],
+        "if": [
+          "oic.if.s",
+          "oic.if.baseline"
+        ],
+        "minVersion": "1.0",
+        "autoReconnection": true,
+        "protocolType": [
+          "ble_ocf"
+        ],
+        "supportedAuthType": [
+          "OPEN",
+          "WEP",
+          "WPA-PSK",
+          "WPA2-PSK",
+          "EAP",
+          "SAE",
+          "OWE",
+          "FT-PSK"
+        ],
+        "supportedWiFiFreq": [
+          "2.4G",
+          "5G"
+        ]
+      }
+    },
+    {
+      "href": "/devicelog/connectioninfo",
+      "rep": {
+        "rt": [
+          "x.com.samsung.devicelog"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.devicelog.version": "1.0",
+        "x.com.samsung.devicelog.connectioninfo": "**REDACTED**"
+      }
+    },
+    {
+      "href": "/devicelog/dump",
+      "rep": {
+        "rt": [
+          "x.com.samsung.devicelog.dump"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.devicelog.dump.timestamp": "",
+        "x.com.samsung.devicelog.dump.logid": ""
+      }
+    },
+    {
+      "href": "/sec/alexa/aisettingpopup",
+      "rep": {
+        "rt": [
+          "x.com.samsung.alexa.aisettingpopup"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.alexa.aisettingpopup": 0,
+        "x.com.samsung.alexa.login_method": "**REDACTED**"
+      }
+    },
+    {
+      "href": "/sec/alexa/alexa_settings",
+      "rep": {
+        "rt": [
+          "x.com.samsung.alexa.alexa_settings"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.alexa.AlexaVersion": "26.26.11170",
+        "x.com.samsung.alexa.userprofile": "**REDACTED**",
+        "x.com.samsung.alexa.locale": "English (US)",
+        "x.com.samsung.alexa.MSPDeepLinkURL": "https://alexa.amazon.com/music"
+      }
+    },
+    {
+      "href": "/sec/alexa/avsInitDone",
+      "rep": {
+        "rt": [
+          "x.com.samsung.alexa.avsInitDone"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.alexa.avsInitDone": 1
+      }
+    },
+    {
+      "href": "/sec/contentPanel/support",
+      "rep": {
+        "rt": [
+          "x.com.samsung.contentpanel.support"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "isSupport": 1
+      }
+    },
+    {
+      "href": "/sec/mde",
+      "rep": {
+        "rt": [
+          "x.com.samsung.mde"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ]
+      }
+    },
+    {
+      "href": "/sec/networkaudio/advancedaudio",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.advancedaudio"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.voiceamplifier": 0,
+        "x.com.samsung.networkaudio.bassboost": 0,
+        "x.com.samsung.networkaudio.nightmode": 0,
+        "x.com.samsung.networkaudio.virtual": 0,
+        "x.com.samsung.networkaudio.moderatebass": 0,
+        "x.com.samsung.networkaudio.soundelevation": 1
+      }
+    },
+    {
+      "href": "/sec/networkaudio/audio",
+      "rep": {
+        "rt": [
+          "oic.r.audio"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "mute": false,
+        "volume": 8
+      }
+    },
+    {
+      "href": "/sec/networkaudio/audioPrompt",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.audioPrompt"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.supportedList": [
+          "ENG",
+          "DEU",
+          "FRA",
+          "KOR",
+          "SPA",
+          "ENG_UK",
+          "ITA"
+        ],
+        "x.com.samsung.networkaudio.language": "DEU",
+        "x.com.samsung.networkaudio.audioPrompt": false
+      }
+    },
+    {
+      "href": "/sec/networkaudio/audiosync",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.audiosync"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.isSupported": 1,
+        "x.com.samsung.networkaudio.audiosync": 0
+      }
+    },
+    {
+      "href": "/sec/networkaudio/autoUpdate",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.autoUpdate"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.autoUpdate": "on"
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/audioTrackData",
+      "rep": {
+        "rt": [
+          "x.com.st.audiotrackdata"
+        ],
+        "if": [
+          "oic.if.s",
+          "oic.if.baseline"
+        ],
+        "station": "",
+        "title": "",
+        "artist": "",
+        "album": "",
+        "trackNumber": 0,
+        "trackUri": "",
+        "trackDescription": "",
+        "thumbnail": "",
+        "source": "",
+        "appId": "",
+        "appName": "",
+        "capsuleId": "",
+        "duration": 0,
+        "isAdult": false
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/autoPowerDown",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.autoPowerDown"
+        ],
+        "if": [
+          "oic.if.rw"
+        ],
+        "x.com.samsung.networkaudio.autoPowerDown": true
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/groupconf",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.av.groupconf"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "slaveCount": 0,
+        "groupName": "**REDACTED**",
+        "status": "noValue",
+        "masterDi": "**REDACTED**"
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/groupdiscovery",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.av.groupdiscovery"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "candidateCount": 1,
+        "candidateList": [
+          {
+            "di": "**REDACTED**",
+            "mac": "**REDACTED**",
+            "stereoType": "A",
+            "role": "single",
+            "nick": "**REDACTED**",
+            "model": "SPK-6500",
+            "deviceType": "",
+            "frequency": "",
+            "rssi": 0
+          }
+        ]
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/groupinfo",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.av.groupinfo"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "isSupported": false,
+        "slaveCount": 0,
+        "maxGroupSize": 12,
+        "stereoBalance": 0,
+        "masterName": "**REDACTED**",
+        "status": "single",
+        "stereoType": "",
+        "role": "none",
+        "channel": "all",
+        "configuration": "SINGLESPK",
+        "capability": [
+          "single",
+          "group",
+          "directAudio"
+        ],
+        "groupName": "**REDACTED**"
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/logTrigger",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.logTrigger"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "logState": "idle",
+        "logRequestState": "idle"
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/mediaPlayback",
+      "rep": {
+        "rt": [
+          "x.com.st.mediaplayer"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.s",
+          "oic.if.baseline"
+        ],
+        "modes": [
+          "play"
+        ],
+        "supportedModes": [
+          "play",
+          "pause",
+          "stop"
+        ],
+        "position": 0,
+        "trackIndex": "",
+        "index": 0
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/mediaPlaybackRepeat",
+      "rep": {
+        "rt": [
+          "x.com.st.mediarepeat"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.s",
+          "oic.if.baseline"
+        ],
+        "supportedModes": [
+          "enabled",
+          "disabled"
+        ]
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/mediaPlaybackShuffle",
+      "rep": {
+        "rt": [
+          "x.com.st.mediashuffle"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.s",
+          "oic.if.baseline"
+        ],
+        "mode": "disabled",
+        "supportedModes": [
+          "enabled",
+          "disabled"
+        ]
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/mediaTrackControl",
+      "rep": {
+        "rt": [
+          "x.com.st.mediatrackcontrol"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.s",
+          "oic.if.baseline"
+        ],
+        "supportedModes": [
+          "next",
+          "previous"
+        ]
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/playerinfo",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.playerinfo"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "codecinfo": "WIFI"
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/remotecontrol",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.remotecontrol"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.version": 1
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/soundsetting",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.av.soundsetting"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "activevoiceamplifier": 1,
+        "spacefitsound": 1,
+        "autovolume": 0,
+        "ambientsound": -2
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/support",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.av.support"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.wifiUpdateSupport": true,
+        "roonReady": "{\"available\":\"true\",\"version\":\"1.0.0\",\"data\":\"none\"}",
+        "quickControl": {
+          "qcSupported": false,
+          "version": "1.0"
+        },
+        "soundApp": {
+          "isSupported": true
+        }
+      }
+    },
+    {
+      "href": "/sec/networkaudio/av/tvremote",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.tvremote"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "currentRemote": "TV_REMOTE_OFF",
+        "supportedRemote": [
+          "TV_REMOTE_ALL",
+          "TV_REMOTE_OFF",
+          "TV_REMOTE_SAMSUNG"
+        ]
+      }
+    },
+    {
+      "href": "/sec/networkaudio/bixbyonboarding",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.bixbyonboarding"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.onboarding": false,
+        "x.com.samsung.networkaudio.provisioning": ""
+      }
+    },
+    {
+      "href": "/sec/networkaudio/bixbysettings",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.bixbysettings"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.bixbyLanguage": "noValue",
+        "x.com.samsung.networkaudio.bixbyResponse": "noValue",
+        "x.com.samsung.networkaudio.wakeupWord": "noValue",
+        "x.com.samsung.networkaudio.sensitivity": "noValue",
+        "x.com.samsung.networkaudio.mdw": true,
+        "x.com.samsung.networkaudio.farfieldBOS": true,
+        "x.com.samsung.networkaudio.farfieldEOS": true
+      }
+    },
+    {
+      "href": "/sec/networkaudio/btPairingMode",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.btPairingMode"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.pairingMode": false,
+        "x.com.samsung.networkaudio.btAppReady": true
+      }
+    },
+    {
+      "href": "/sec/networkaudio/channelVolume",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.channelVolume"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.isSupported": 1,
+        "x.com.samsung.networkaudio.channelVolume": [
+          {
+            "name": "Spk_Center",
+            "value": 0,
+            "status": 1
+          },
+          {
+            "name": "Spk_Side",
+            "value": 0,
+            "status": 1
+          },
+          {
+            "name": "Spk_Wide",
+            "value": 0,
+            "status": 1
+          },
+          {
+            "name": "Spk_Front_Top",
+            "value": 0,
+            "status": 1
+          },
+          {
+            "name": "Spk_Rear",
+            "value": 0,
+            "status": 1
+          },
+          {
+            "name": "Spk_Rear_Top",
+            "value": 0,
+            "status": 1
+          },
+          {
+            "name": "Spk_Rear_Side",
+            "value": 0,
+            "status": -1
+          },
+          {
+            "name": "Spk_woofer",
+            "value": 0,
+            "status": 0
+          }
+        ]
+      }
+    },
+    {
+      "href": "/sec/networkaudio/currentEQMode",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.currentEQMode"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.currentEQMode": "tone"
+      }
+    },
+    {
+      "href": "/sec/networkaudio/deviceinfo",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.deviceinfo"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.wifimac": "**REDACTED**",
+        "x.com.samsung.networkaudio.ptopmac": "**REDACTED**",
+        "x.com.samsung.networkaudio.bluetoothmac": "**REDACTED**",
+        "x.com.samsung.networkaudio.blemac": "**REDACTED**",
+        "x.com.samsung.networkaudio.uniquedevicenumber": "",
+        "x.com.samsung.networkaudio.hwduid": "**REDACTED**",
+        "x.com.samsung.networkaudio.serialnumber": "**REDACTED**",
+        "x.com.samsung.networkaudio.buyercode": "ZG",
+        "x.com.samsung.networkaudio.wirelessaudiofw": ""
+      }
+    },
+    {
+      "href": "/sec/networkaudio/downloadableApp",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.downloadableApp"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.isSupported": 1,
+        "x.com.samsung.networkaudio.appDetail": [
+          {
+            "appId": "com.samsung.audio.roon-ready",
+            "appName": "roon-ready",
+            "appVersion": "26.26.01080"
+          },
+          {
+            "appId": "com.samsung.tizen.samsung-cloud",
+            "appName": "samsungcloud",
+            "appVersion": "5.0.8"
+          },
+          {
+            "appId": "com.samsung.tizen.samsung-service-manager",
+            "appName": "samsung-service-manager",
+            "appVersion": "5.0.20"
+          },
+          {
+            "appId": "com.samsung.tizen.smartthings-client",
+            "appName": "smartthings-client",
+            "appVersion": "5.0.320"
+          },
+          {
+            "appId": "com.samsung.tizen.smartthings-thing",
+            "appName": "smartthings-thing",
+            "appVersion": "5.0.47"
+          }
+        ],
+        "x.com.samsung.networkaudio.appUpgrade": true
+      }
+    },
+    {
+      "href": "/sec/networkaudio/eq",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.eq"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.supportedList": [
+          "NONE",
+          "POP",
+          "JAZZ",
+          "CLASSIC"
+        ],
+        "x.com.samsung.networkaudio.EQname": "NONE",
+        "x.com.samsung.networkaudio.action": "setEQmode",
+        "x.com.samsung.networkaudio.EQband": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "href": "/sec/networkaudio/feature",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.feature"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.wifi": "111-111",
+        "x.com.samsung.networkaudio.bt": "111-111",
+        "x.com.samsung.networkaudio.aux": "000-000",
+        "x.com.samsung.networkaudio.hdmi": "111-111",
+        "x.com.samsung.networkaudio.optical": "111-111",
+        "x.com.samsung.networkaudio.coaxial": "000-000",
+        "x.com.samsung.networkaudio.usb": "000-000",
+        "x.com.samsung.networkaudio.installationType": 0,
+        "x.com.samsung.networkaudio.dialController": 1,
+        "x.com.samsung.networkaudio.numOfHdmi": 1,
+        "x.com.samsung.networkaudio.woofer": 0,
+        "x.com.samsung.networkaudio.audioPrompt": 1,
+        "x.com.samsung.networkaudio.tap": false
+      }
+    },
+    {
+      "href": "/sec/networkaudio/googlesupport",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.googlesupport"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.chromecastsupport": 1,
+        "x.com.samsung.networkaudio.googletosagreement": 1,
+        "x.com.samsung.networkaudio.chromecastversion": 2,
+        "x.com.samsung.networkaudio.googleusagereport": 0
+      }
+    },
+    {
+      "href": "/sec/networkaudio/infoLink",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.infoLink"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.isSupported": 1,
+        "x.com.samsung.networkaudio.infoLinkVersion": "T-INFOLINK2026-1001",
+        "x.com.samsung.networkaudio.infoLinkServer": "Operating",
+        "x.com.samsung.networkaudio.infoLinkServerList": [
+          "Developing",
+          "Development",
+          "Operating"
+        ],
+        "otnServer": {
+          "currentserver": "OFF",
+          "serverlist": [
+            "OFF",
+            "A_Zone",
+            "B_Zone",
+            "C_Zone",
+            "D_Zone",
+            "E_Zone"
+          ]
+        },
+        "serialLogSetting": "**REDACTED**",
+        "hyperUARTSetting": {
+          "currentsetting": "OFF",
+          "supportedList": [
+            "OFF",
+            "HyperUart 1",
+            "HyperUart 2",
+            "HyperUart 3",
+            "HyperUart 4",
+            "HyperUart 5",
+            "AT-HUB 1",
+            "AT-HUB 2",
+            "AT-HUB 3",
+            "AT-HUB 4",
+            "AT-HUB 5"
+          ]
+        }
+      }
+    },
+    {
+      "href": "/sec/networkaudio/installationType",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.installationType"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.installationType": "Table"
+      }
+    },
+    {
+      "href": "/sec/networkaudio/ipcontrol/state",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.ipcontrol.state"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "value": false
+      }
+    },
+    {
+      "href": "/sec/networkaudio/lastConnections",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.lastConnections"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.lastConnections": [
+          {
+            "connectionType": "D-IN",
+            "deviceType": 4,
+            "di": "",
+            "duid": "**REDACTED**",
+            "groupName": "**REDACTED**",
+            "ip": "**REDACTED**",
+            "mac": "**REDACTED**",
+            "name": "**REDACTED**",
+            "sbMode": 1,
+            "status": 0
+          },
+          {
+            "connectionType": "TV ARC/eARC",
+            "deviceType": 4,
+            "di": "",
+            "duid": "**REDACTED**",
+            "groupName": "**REDACTED**",
+            "ip": "**REDACTED**",
+            "mac": "**REDACTED**",
+            "name": "**REDACTED**",
+            "sbMode": 10,
+            "status": 0
+          },
+          {
+            "connectionType": "HDMI",
+            "deviceType": 4,
+            "di": "",
+            "duid": "**REDACTED**",
+            "groupName": "**REDACTED**",
+            "ip": "**REDACTED**",
+            "mac": "**REDACTED**",
+            "name": "**REDACTED**",
+            "sbMode": 3,
+            "status": 1
+          },
+          {
+            "connectionType": "WIFI",
+            "deviceType": 2,
+            "di": "",
+            "duid": "**REDACTED**",
+            "groupName": "**REDACTED**",
+            "ip": "**REDACTED**",
+            "mac": "**REDACTED**",
+            "name": "**REDACTED**",
+            "sbMode": 27,
+            "status": 1
+          },
+          {
+            "connectionType": "WIFI",
+            "deviceType": 7,
+            "di": "",
+            "duid": "**REDACTED**",
+            "groupName": "**REDACTED**",
+            "ip": "**REDACTED**",
+            "mac": "**REDACTED**",
+            "name": "**REDACTED**",
+            "sbMode": 29,
+            "status": 0
+          },
+          {
+            "connectionType": "WIFI",
+            "deviceType": 8,
+            "di": "",
+            "duid": "**REDACTED**",
+            "groupName": "**REDACTED**",
+            "ip": "**REDACTED**",
+            "mac": "**REDACTED**",
+            "name": "**REDACTED**",
+            "sbMode": 30,
+            "status": 0
+          }
+        ]
+      }
+    },
+    {
+      "href": "/sec/networkaudio/mic",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.mic"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.micsupport": 1
+      }
+    },
+    {
+      "href": "/sec/networkaudio/mode",
+      "rep": {
+        "rt": [
+          "oic.r.mode"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "supportedModes": [
+          "optical",
+          "hdmi1",
+          "bt",
+          "arc",
+          "wifiidle"
+        ],
+        "mode": ""
+      }
+    },
+    {
+      "href": "/sec/networkaudio/musicinfo",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.musicinfo"
+        ],
+        "if": [
+          "oic.if.s",
+          "oic.if.baseline"
+        ],
+        "control": {
+          "play": "enabled",
+          "next": "enabled",
+          "prev": "enabled",
+          "skip_forward": "disabled",
+          "skip_backward": "disabled",
+          "shuffle": "disabled",
+          "repeat": "disabled",
+          "loop": "disabled",
+          "thumbs_up": "disabled",
+          "thumbs_down": "disabled"
+        },
+        "contentProvider": {
+          "name": "",
+          "logo": ""
+        }
+      }
+    },
+    {
+      "href": "/sec/networkaudio/networkInfo",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.networkInfo"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ]
+      }
+    },
+    {
+      "href": "/sec/networkaudio/passThrough",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.passThrough"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.isSupported": 1,
+        "x.com.samsung.networkaudio.passThruEnable": false,
+        "x.com.samsung.networkaudio.tvyear": 0
+      }
+    },
+    {
+      "href": "/sec/networkaudio/playback",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.playback"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.s",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.status": "PLAYING"
+      }
+    },
+    {
+      "href": "/sec/networkaudio/sesInfo",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.sesInfo"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.isSupported": 1,
+        "x.com.samsung.networkaudio.sesUpdateServerType": 2,
+        "x.com.samsung.networkaudio.sesVersion": "5.0.287",
+        "x.com.samsung.networkaudio.sesApiLevel": "17",
+        "x.com.samsung.networkaudio.updateStatus": "UPDATED"
+      }
+    },
+    {
+      "href": "/sec/networkaudio/soundFrom",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.soundFrom"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.soundFrom": {
+          "connectionType": "WIFI",
+          "deviceType": 7,
+          "di": "",
+          "duid": "**REDACTED**",
+          "groupName": "**REDACTED**",
+          "ip": "**REDACTED**",
+          "mac": "**REDACTED**",
+          "name": "**REDACTED**",
+          "sbMode": 29,
+          "status": 1
+        },
+        "x.com.samsung.networkaudio.sbMode": 29,
+        "x.com.samsung.networkaudio.name": "**REDACTED**"
+      }
+    },
+    {
+      "href": "/sec/networkaudio/soundmode",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.soundmode"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.soundmode": "AI adaptive sound",
+        "x.com.samsung.networkaudio.supportedSoundmode": [
+          "standard",
+          "surround",
+          "game pro",
+          "AI adaptive sound"
+        ],
+        "x.com.samsung.networkaudio.displayStatus": "SHOW"
+      }
+    },
+    {
+      "href": "/sec/networkaudio/speakerStatus",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.speakerStatus"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.speakerStatus": "normal"
+      }
+    },
+    {
+      "href": "/sec/networkaudio/surroundspeaker",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.surroundspeaker"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.isSupport": 1,
+        "x.com.samsung.networkaudio.currentRearPosition": "Rear",
+        "x.com.samsung.networkaudio.rearPositionList": [
+          "Rear",
+          "Front"
+        ],
+        "x.com.samsung.networkaudio.isGuide": 0,
+        "x.com.samsung.networkaudio.partyMode": 0,
+        "x.com.samsung.networkaudio.personalListening": 0
+      }
+    },
+    {
+      "href": "/sec/networkaudio/swUpdate",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.swUpdate"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.updateStatus": "",
+        "x.com.samsung.networkaudio.updateVersion": "0",
+        "x.com.samsung.networkaudio.updateProgress": 0,
+        "x.com.samsung.networkaudio.updateErrorEvent": "",
+        "x.com.samsung.networkaudio.updateAvailable": ""
+      }
+    },
+    {
+      "href": "/sec/networkaudio/switch/binary",
+      "rep": {
+        "rt": [
+          "oic.r.switch.binary"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "value": true
+      }
+    },
+    {
+      "href": "/sec/networkaudio/symphony",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.symphony"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.isSupported": 1,
+        "x.com.samsung.networkaudio.symphonyConfiguration": {
+          "FC": "none",
+          "FL": "none",
+          "FR": "none",
+          "RC": "none",
+          "RL": "none",
+          "RR": "none",
+          "status": "off"
+        }
+      }
+    },
+    {
+      "href": "/sec/networkaudio/tone",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.tone"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.bass": 0,
+        "x.com.samsung.networkaudio.treble": 0
+      }
+    },
+    {
+      "href": "/sec/networkaudio/vasupport",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.vasupport"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.vasupport": 1,
+        "x.com.samsung.networkaudio.supportedVA": [
+          "alexa"
+        ],
+        "x.com.samsung.networkaudio.defaultVA": "alexa"
+      }
+    },
+    {
+      "href": "/sec/networkaudio/versionInfo",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.versionInfo"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.micomVersion": "27",
+        "x.com.samsung.networkaudio.dialVersion": "none"
+      }
+    },
+    {
+      "href": "/sec/networkaudio/vfd",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.vfd"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.vfd.support": true
+      }
+    },
+    {
+      "href": "/sec/networkaudio/volumeUpDown",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.volumeUpDown"
+        ],
+        "if": [
+          "oic.if.rw",
+          "oic.if.baseline"
+        ]
+      }
+    },
+    {
+      "href": "/sec/networkaudio/woofer",
+      "rep": {
+        "rt": [
+          "x.com.samsung.networkaudio.woofer"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.networkaudio.woofer": 0,
+        "x.com.samsung.networkaudio.connection": "on",
+        "x.com.samsung.networkaudio.idset": "complete",
+        "x.com.samsung.networkaudio.idsetSupported": [
+          "start",
+          "reset"
+        ]
+      }
+    },
+    {
+      "href": "/selfhealing/session",
+      "rep": {
+        "x.com.samsung.selfhealing.session.expirytime": 0
+      }
+    },
+    {
+      "href": "/x.com.samsung/notification/receiver",
+      "rep": {
+        "rt": [
+          "x.com.samsung.audionotification"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.version": "0.6.0",
+        "x.com.samsung.language": "ko_KR"
+      }
+    }
+  ]
+}

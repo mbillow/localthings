@@ -3526,6 +3526,15 @@
       "private_rear_sound": {
         "name": "Sonido trasero privado"
       },
+      "virtual_sound": {
+        "name": "Sonido virtual"
+      },
+      "moderate_bass": {
+        "name": "Graves moderados"
+      },
+      "sound_elevation": {
+        "name": "Elevación del sonido"
+      },
       "auto_update": {
         "name": "Actualización automática"
       },
