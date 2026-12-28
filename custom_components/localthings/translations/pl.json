@@ -1875,6 +1875,9 @@
       "burner_power_level": {
         "name": "Pole grzejne {number} — poziom mocy"
       },
+      "burner_timer_remaining": {
+        "name": "Pole grzejne {number} — pozostały czas minutnika"
+      },
       "clean_level": {
         "name": "Poziom czyszczenia"
       },

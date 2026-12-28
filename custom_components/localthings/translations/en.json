@@ -1875,6 +1875,9 @@
       "burner_power_level": {
         "name": "Burner {number} power level"
       },
+      "burner_timer_remaining": {
+        "name": "Burner {number} timer remaining"
+      },
       "clean_level": {
         "name": "Clean level"
       },

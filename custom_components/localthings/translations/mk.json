@@ -1875,6 +1875,9 @@
       "burner_power_level": {
         "name": "Ниво на моќност на горилникот {number}"
       },
+      "burner_timer_remaining": {
+        "name": "Преостанато време на тајмерот на горилникот {number}"
+      },
       "clean_level": {
         "name": "Ниво на чистење"
       },

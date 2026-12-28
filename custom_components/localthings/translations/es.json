@@ -2424,6 +2424,9 @@
       "burner_power_level": {
         "name": "Nivel de potencia del fuego {number}"
       },
+      "burner_timer_remaining": {
+        "name": "Tiempo restante del temporizador del fuego {number}"
+      },
       "clean_level": {
         "name": "Nivel de limpieza"
       },

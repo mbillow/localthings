@@ -518,7 +518,6 @@ class AVControl:
         deadline = time.monotonic() + self._WAKE_WINDOW_S
         written = seen_standby = False
         while (started := time.monotonic()) < deadline:
-            coordinator._rediscovery_backoff_s = 0.0
             coordinator._next_rediscovery_ts = 0.0
             await coordinator.async_refresh()
             if self._answering():

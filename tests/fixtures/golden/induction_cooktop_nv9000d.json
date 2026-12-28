@@ -16,8 +16,11 @@
     "select.burner_2_power_level": {"href": "/cooktop/status/vs/0", "value": "0", "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "boost", "0"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.burner_0_state": {"href": "/cooktop/status/vs/0", "value": "ready"},
+    "sensor.burner_0_timer_remaining": {"href": "/cooktop/status/vs/0", "value": 0, "unit": "s"},
     "sensor.burner_1_state": {"href": "/cooktop/status/vs/0", "value": "ready"},
+    "sensor.burner_1_timer_remaining": {"href": "/cooktop/status/vs/0", "value": 0, "unit": "s"},
     "sensor.burner_2_state": {"href": "/cooktop/status/vs/0", "value": "ready"},
+    "sensor.burner_2_timer_remaining": {"href": "/cooktop/status/vs/0", "value": 0, "unit": "s"},
     "sensor.cooktop_state": {"href": "/cooktop/status/vs/0", "value": "ready"},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 218.6, "unit": "kWh"},
     "switch.cooktop_child_lock": {"href": "/cooktop/status/vs/0", "value": false}

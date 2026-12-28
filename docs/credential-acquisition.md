@@ -62,7 +62,7 @@ retry ahead of the same credentials (#822).
 
 The secure port can change when the appliance restarts. When a handshake on
 the stored port fails, LocalThings asks the appliance which port it now
-advertises and reconnects there, waiting longer between lookups while it stays
+advertises and reconnects there, looking again every minute while it stays
 unreachable.
 
 ## Where the credential lives

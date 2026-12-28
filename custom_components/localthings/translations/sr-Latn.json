@@ -1875,6 +1875,9 @@
       "burner_power_level": {
         "name": "Nivo snage gorionika {number}"
       },
+      "burner_timer_remaining": {
+        "name": "Preostalo vreme na tajmeru gorionika {number}"
+      },
       "clean_level": {
         "name": "Nivo čistoće"
       },
