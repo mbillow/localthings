@@ -1875,6 +1875,9 @@
       "burner_power_level": {
         "name": "Котлон {number} – степен на мощност"
       },
+      "burner_timer_remaining": {
+        "name": "Котлон {number} – оставащо време на таймера"
+      },
       "clean_level": {
         "name": "Ниво на чистота"
       },
