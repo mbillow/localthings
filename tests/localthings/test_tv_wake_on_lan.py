@@ -1216,7 +1216,13 @@ async def _setup_display(hass: HomeAssistant, fixture_name: str, model: str, **e
     ):
         await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()
-    return hass.data[DOMAIN][entry.entry_id], session
+    coordinator = hass.data[DOMAIN][entry.entry_id]
+    # One still running would undo the readings these tests push.
+    task, coordinator._subpoll_task = coordinator._subpoll_task, None
+    if task is not None:
+        task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+    return coordinator, session
 
 
 async def _setup_projector(hass: HomeAssistant, **extra):
