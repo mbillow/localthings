@@ -197,7 +197,7 @@ DEFAULT_PUSH_INPUT_CHANGES = False
 
 # Families turned on by Wake-on-LAN. The Premiere wakes from its wired MAC
 # with Power On with Mobile on (#1054).
-WAKE_FAMILIES = frozenset({"tv", "projector"})
+WAKE_FAMILIES = frozenset({"tv", "projector", "monitor"})
 
 # Options-flow key (WAKE_FAMILIES): the one MAC the magic packet goes to,
 # instead of every MAC LocalThings knows. Absent means automatic.

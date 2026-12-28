@@ -46,7 +46,7 @@ class TvTurnOn:
         """A TV is coming on (a wake sent, or it announced itself): short
         handshakes for a while, so one that missed it is retried instead of
         waited out."""
-        if self._coordinator.is_tv():
+        if self._coordinator.is_tv() or self._coordinator.is_monitor():
             self._quick_until = time.monotonic() + self.WINDOW_S
 
     def handshake_timeout(self) -> float | None:

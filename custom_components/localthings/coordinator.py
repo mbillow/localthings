@@ -94,7 +94,7 @@ from .registry.adapter import flatten
 from .registry.batch import is_stub_rep, parse_device0_batch
 from .registry.by_type import WRITE_ONLY_PROBES, registry_for
 from .registry.by_type import resolve as resolve_registry
-from .registry.capabilities import cook, range_hood
+from .registry.capabilities import cook, range_hood, tv
 from .registry.capabilities.common import (
     REMOTE_CONTROL_HREFS,
     merge_items_field,
@@ -2151,6 +2151,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """True for the TV family, the live one or the one the entry stored."""
         return (self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)) == "tv"
 
+    def is_monitor(self) -> bool:
+        return (self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)) == "monitor"
+
+    def _waking_monitor(self) -> bool:
+        return self.is_monitor() and self.av.wake_running()
+
     def _unread_hrefs(self) -> frozenset[str]:
         """The family's advertised hrefs that discovery doesn't read."""
         family = self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)
@@ -2191,6 +2197,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         to it (before discovery, read_all checks it against /oic/res)."""
         family = self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)
         href = registry_for(family).awake_href
+        # Check the monitor's switch first only during a requested wake.
+        # Otherwise a reachable monitor stays available even when off.
+        if self._discovered and self._waking_monitor():
+            href = tv.HREF_SWITCH
         if href is None or not self._discovered:
             return href
         return href if any(bound.href == href for bound in self.bound) else None
@@ -2239,6 +2249,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         f"flat poll: liveness read of {awake} got no answer (network standby)"
                     )
                 if reads_off(results[awake]):
+                    if self.is_monitor() and "oic.if.a" not in (results[awake].get("if") or ()):
+                        return results
                     with contextlib.suppress(Exception):
                         self._observe.apply(
                             awake, results[awake], source="poll", read_since=read_since
@@ -4148,7 +4160,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # last state isn't carried on as an appliance's is. A TV switched
             # off is still not a failed update: its entities read unavailable
             # through av.unreachable(), and no error is logged.
-            if not self._av_flat or (self.is_tv() and self.last_update_success):
+            if not self._av_flat or (
+                self.last_update_success and (self.is_tv() or self._waking_monitor())
+            ):
                 return flatten(self.bound, self.entity_resources())
         raise UpdateFailed(f"{what}: {e}") from e
 
