@@ -18,7 +18,6 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
-from .portscan import scan_dtls_ports
 from .const import (
     CLIENTHELLO_PROBE_RETRIES,
     CLIENTHELLO_PROBE_TIMEOUT_S,
@@ -33,6 +32,7 @@ from .const import (
     PREFERRED_PROBE_PORTS,
     PROBE_PORT_RANGE,
 )
+from .portscan import scan_dtls_ports
 from .registry.identity import device_types_of
 
 _LOGGER = logging.getLogger(__name__)
