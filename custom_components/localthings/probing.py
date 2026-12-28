@@ -18,6 +18,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
+from .portscan import scan_dtls_ports
 from .const import (
     CLIENTHELLO_PROBE_RETRIES,
     CLIENTHELLO_PROBE_TIMEOUT_S,
@@ -344,6 +345,9 @@ def look(host: str) -> HostProbe:
             # would otherwise never be reached. Only a failure is reported
             # as the other stack's.
             typeless_stack = True
+            found = tuple(p for p in scan_dtls_ports(host) if p not in advertised)
+            _LOGGER.debug("Unicast port scan of %s found %s", host, found)
+            advertised = found or advertised
 
     if legacy_http and plaintext_port is None and not advertised:
         # Nothing to scan for: this lineage serves no CoAP at all.
@@ -555,7 +559,10 @@ def moved_secure_port(
         if identity is not None and declares_no_appliance(identity.device_types):
             from smartthings_local.protocol.ocf_multicast import secure_ports_for_di
 
-            advertised = secure_ports_for_di(_ocf_responders(host), device_id)
+            aux = advertised
+            advertised = secure_ports_for_di(_ocf_responders(host), device_id) or tuple(
+                p for p in scan_dtls_ports(host) if p not in aux
+            )
     skip = (current, MULTICAST_SECURE_PORT)
     moved = next((port for port in advertised if port not in skip), None)
     if moved is not None:
