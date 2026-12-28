@@ -36,6 +36,14 @@ def _has(field):
     return lambda rep, resources: is_stub_rep(rep) or field in rep
 
 
+def _offered(field, supported_field):
+    """Bound only where the board also lists values for the field: a DW80B7070AP
+    reports both boosters with no list, and refuses writes to either (#1317)."""
+    return lambda rep, resources: (
+        is_stub_rep(rep) or (field in rep and bool(rep.get(supported_field)))
+    )
+
+
 def _setting_write(field):
     return lambda p, rep, href=None: (["dishwasher", "vs", "0"], {field: p})
 
@@ -87,7 +95,9 @@ DISHWASHER_SETTINGS = Capability(
             key="speed_booster",
             field="x.com.samsung.da.speedBooster",
             icon="mdi:fast-forward",
-            exists_fn=_has("x.com.samsung.da.speedBooster"),
+            exists_fn=_offered(
+                "x.com.samsung.da.speedBooster", "x.com.samsung.da.supportedSpeedBooster"
+            ),
             value_fn=lambda v: v == "On",
             write_fn=lambda p, rep, href=None: (
                 ["dishwasher", "vs", "0"],
@@ -113,7 +123,9 @@ DISHWASHER_SETTINGS = Capability(
             key="zone_booster",
             field="x.com.samsung.da.zoneBooster",
             icon="mdi:water-plus",
-            exists_fn=_has("x.com.samsung.da.zoneBooster"),
+            exists_fn=_offered(
+                "x.com.samsung.da.zoneBooster", "x.com.samsung.da.supportedZoneBooster"
+            ),
             value_fn=lambda v: v != "OFF_OFF",
             write_fn=lambda p, rep, href=None: (
                 ["dishwasher", "vs", "0"],
