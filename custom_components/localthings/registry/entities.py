@@ -116,6 +116,10 @@ class SamsungEntityDescription:
     # Wire body -> the body to merge into the cache, for a write whose effect
     # the device reports in fields it never accepts. The wire body is unchanged.
     optimistic_fn: Callable[[dict], dict] | None = None
+    # (resources) -> {canonical href: fields}: current settings the board
+    # drops unless they go out with this write. The coordinator sends them
+    # along, through /device/0 when they span more than one href.
+    restate_fn: Callable[[dict[str, dict]], dict[str, dict]] | None = None
     # A write that must not be resent once it may have reached the device:
     # a lost reply can follow one that landed, and a relative seek or a skip
     # would then apply twice. A write that never left is still retried.
