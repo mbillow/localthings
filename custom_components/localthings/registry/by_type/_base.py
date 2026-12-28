@@ -6,6 +6,7 @@ import dataclasses
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 
+from ..capabilities.ignored import ADVERTISED_ONLY_HREFS
 from ..capability import Capability
 from ..entities import BinarySensorDesc, SensorDesc
 
@@ -31,7 +32,7 @@ class DeviceRegistry:
     unread_hrefs: frozenset[str] = frozenset()
     # Coverage-only hrefs an MFL read (registry/mfl.py) asks for only when the
     # board lists them: each one it doesn't have can cost a full read timeout.
-    advertised_only_hrefs: frozenset[str] = frozenset()
+    advertised_only_hrefs: frozenset[str] = ADVERTISED_ONLY_HREFS
     # Flat reads take the session lock per href, so a write waits for one read
     # rather than a whole pass (a board whose keys and writes must stay prompt).
     read_per_href_lock: bool = False

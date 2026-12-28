@@ -26,7 +26,18 @@ surfaces as a gap for a human to look at.
 
 from ..capability import Capability
 
+# Platform plumbing an appliance of any type can list in /oic/res, whatever its
+# /device/0 batch carries: a sub-unit count, a Wi-Fi and cloud connection log,
+# and a restart/Wi-Fi command hook. Read at most once, at discovery.
+ADVERTISED_PLUMBING: tuple[Capability, ...] = (
+    Capability(href="/multidevice/vs/0", poll_tier="never"),
+    Capability(href="/devicelog/connectioninfo", poll_tier="never"),
+    Capability(href="/calmconnection/command", poll_tier="never"),
+)
+ADVERTISED_ONLY_HREFS = frozenset(cap.href for cap in ADVERTISED_PLUMBING if cap.href)
+
 IGNORED: list[Capability] = [
+    *ADVERTISED_PLUMBING,
     # Device serial/model is read directly by the coordinator for HA device
     # identity, not modeled as an entity capability.
     Capability(href="/information/vs/0"),
