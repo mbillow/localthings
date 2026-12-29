@@ -37,7 +37,7 @@ from smartthings_local.errors import (
 )
 from smartthings_local.ocf.state_cache import StateCache
 
-from . import cloudcourse, finish, freezerdoor, powerscale, probing, tvapps
+from . import cloudcourse, finish, freezerdoor, port_search, powerscale, probing, tvapps
 from .av import AVControl
 from .cleanup import async_notify_removed, async_reconcile_entities
 from .cloudcourse import CloudCourses
@@ -825,6 +825,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # Set by the last lookup that ran: the device advertised its secure
         # ports, so it is on the network however its handshake went.
         self._answered_lookup = False
+        # Whether a lookup that found nothing justifies a port search (#977),
+        # checked off the session lock.
+        self._search_gate = port_search.ReconnectGate()
+        self._search_gate_task: asyncio.Task | None = None
         # The last values were dropped this outage, so they stay dropped until
         # the device answers again.
         self._stopped_carrying = False
@@ -1855,7 +1859,25 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         except Exception as e:
             self._log.debug("secure port lookup failed: %s", e)
             return None
+        if moved is None and not self._answered_lookup:
+            self.hass.add_job(self._start_search_gate, current)
         return moved
+
+    @callback
+    def _start_search_gate(self, stored_port: int) -> None:
+        if self._closed or (
+            self._search_gate_task is not None and not self._search_gate_task.done()
+        ):
+            return
+        self._search_gate_task = self.hass.async_create_background_task(
+            self._async_search_gate(stored_port), name="localthings_search_gate"
+        )
+
+    async def _async_search_gate(self, stored_port: int) -> None:
+        # Only logged until the search behind the gate lands (#977).
+        await self.hass.async_add_executor_job(
+            self._search_gate.warranted, self._entry.data[CONF_HOST], stored_port, time.monotonic()
+        )
 
     def fragment_length_diagnostics(self) -> dict[str, Any]:
         """An MFL entry's engine state, for the diagnostics download."""
@@ -2052,6 +2074,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._announce_task is not None:
             self._announce_task.cancel()
             self._announce_task = None
+        if self._search_gate_task is not None:
+            self._search_gate_task.cancel()
+            self._search_gate_task = None
         if self._freezer_door_recheck is not None:
             self._freezer_door_recheck.cancel()
             self._freezer_door_recheck = None

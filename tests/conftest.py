@@ -32,6 +32,18 @@ def _no_live_port_rediscovery(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _no_live_search_gate(monkeypatch):
+    """The gate in front of a port search asks the host over the real network
+    whether it is up; tests that reach it get a host that answers nothing."""
+    monkeypatch.setattr(
+        "custom_components.localthings.port_search._refused", lambda host, ports: frozenset()
+    )
+    monkeypatch.setattr(
+        "custom_components.localthings.port_search._answers_tcp", lambda host: False
+    )
+
+
+@pytest.fixture(autouse=True)
 def _no_write_delays(monkeypatch):
     """Real-time waits around a write: the read-back of one sent with Remote
     Control off (coordinator._took_effect), and the WindFree one below."""

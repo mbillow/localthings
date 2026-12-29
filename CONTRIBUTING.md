@@ -59,6 +59,7 @@ custom_components/localthings/
   __init__.py          Config entry setup and unload
   config_flow.py       Setup, reconfigure and reauth steps, certificate minting, identity resolution
   probing.py           Discovery before authentication: which port and which API a host serves
+  port_search.py       When a search for a moved or unadvertised endpoint is justified
   transport.py         The Transport interface, with CoAP over DTLS behind it
   legacy_http*.py      The 8888/HTTPS appliance family: translation, transport, TLS, token exchange
   coordinator.py       Polling and push updates, restoring state for an offline appliance, writes
