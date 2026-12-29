@@ -564,6 +564,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     # SessionClosedError the moment a dead reader thread is confirmed, and
     # _defer_reconnect_for never defers that.
     _POLL_TIMEOUT_LIMIT: int = 3
+    # Failed cycles an appliance that answers its port lookup keeps its last
+    # values for before it reads unavailable; a lone outage is routine
+    # (README's "Known device behavior"), hours of one are not (issue #1298).
+    _AWAKE_CARRY_CYCLES: int = 3
     # Consecutive /device/0 polls that didn't fit the fragment length before
     # an MFL entry is read per href instead (#504); one can be a board busy.
     _MFL_SWITCH_AFTER: int = 2
@@ -799,6 +803,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # port followed but not yet written to the entry.
         self._next_rediscovery_ts = 0.0
         self._moved_port: int | None = None
+        # Set by the last lookup that ran: the device advertised its secure
+        # ports, so it is on the network however its handshake went.
+        self._answered_lookup = False
         self._other_hosts: list[str] = []
         self._note_other_hosts()
         # The transport whose handshake is in flight (cancel_connect), and the
@@ -1628,7 +1635,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return None
         self._next_rediscovery_ts = now + self._REDISCOVERY_INTERVAL_S
         try:
-            return probing.moved_secure_port(
+            moved, self._answered_lookup = probing.moved_secure_port(
                 self._entry.data[CONF_HOST],
                 current,
                 self._entry.data.get(CONF_OCF_DEVICE_ID),
@@ -1642,6 +1649,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         except Exception as e:
             self._log.debug("secure port lookup failed: %s", e)
             return None
+        return moved
 
     def fragment_length_diagnostics(self) -> dict[str, Any]:
         """An MFL entry's engine state, for the diagnostics download."""
@@ -4091,6 +4099,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._persist_read_mode()
         self.av.store_host_mac()
         self._consecutive_poll_timeouts = 0
+        self._answered_lookup = False
         if self._last_state_discard is None and not self._av_flat:
             # Only the most recent close may be restored. Once the appliance
             # answers live, a state saved at an earlier close is stale: if HA
@@ -4145,11 +4154,26 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # last state isn't carried on as an appliance's is. A TV switched
             # off is still not a failed update: its entities read unavailable
             # through av.unreachable(), and no error is logged.
-            if not self._av_flat or (
+            if (not self._av_flat and self._carries_last_values()) or (
                 self.last_update_success and (self.is_tv() or self._waking_monitor())
             ):
                 return flatten(self.bound, self.entity_resources())
         raise UpdateFailed(f"{what}: {e}") from e
+
+    def _carries_last_values(self) -> bool:
+        """Whether this cycle may stand the appliance's last values in for
+        live ones.
+
+        An appliance that stops answering is normally switched off, and off
+        is what its last values read, so they carry on until it answers --
+        the same state a restart restores (async_restore_off_state). One
+        that still advertises its secure port is not off, though, so past
+        `_AWAKE_CARRY_CYCLES` its entities go unavailable rather than keep
+        reporting state nothing can confirm: a dryer whose DTLS port wedged
+        after a router reboot ran a full load while its entities read idle
+        (issue #1298).
+        """
+        return self._failed_cycles <= self._AWAKE_CARRY_CYCLES or not self._answered_lookup
 
     def _pace_dark_polls(self, e: Exception) -> None:
         """Poll a dark TV whose announcements reach HA less often. A refused

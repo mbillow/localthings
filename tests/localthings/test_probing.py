@@ -750,6 +750,13 @@ from custom_components.localthings.probing import (  # noqa: E402
     moved_secure_port as _real_moved_secure_port,
 )
 
+
+def _moved_port(*args, **kwargs) -> int | None:
+    """The port half of a lookup; what it says about the device answering
+    at all has its own tests (test_port_rediscovery)."""
+    return _real_moved_secure_port(*args, **kwargs)[0]
+
+
 _AC_DI = "e5e61a70-4d70-be3c-6864-0df78cc1d1eb"
 
 
@@ -874,15 +881,15 @@ def test_moved_secure_port_follows_the_stored_di_past_a_typeless_stack(monkeypat
 
     _patch_stacks(monkeypatch, {5683: _identity(("oic.wk.d",))}, responders=(_TYPELESS, _AC))
 
-    assert _real_moved_secure_port("10.0.0.1", 59999, _AC_DI) == 60912
-    assert _real_moved_secure_port("10.0.0.1", 60912, _AC_DI) is None
+    assert _moved_port("10.0.0.1", 59999, _AC_DI) == 60912
+    assert _moved_port("10.0.0.1", 60912, _AC_DI) is None
 
 
 def test_moved_secure_port_keeps_an_appliance_stacks_own_advertisement(monkeypatch) -> None:
 
     _patch_stacks(monkeypatch, {5683: _identity(("oic.wk.d", "oic.d.washer"))})
 
-    assert _real_moved_secure_port("10.0.0.1", 59999, _AC_DI) == 41000
+    assert _moved_port("10.0.0.1", 59999, _AC_DI) == 41000
 
 
 def test_credential_hint_reads_only_the_given_port(monkeypatch) -> None:
@@ -917,7 +924,7 @@ def test_moved_secure_port_prefers_the_advertised_answer(monkeypatch) -> None:
 
     monkeypatch.setattr(probing, "_discover_advertised_ports", lambda host: ((49160,), 49160))
     _patch_scan(monkeypatch, 49154)
-    assert _real_moved_secure_port("10.0.0.1", 40294, probe_scan=True) == 49160
+    assert _moved_port("10.0.0.1", 40294, probe_scan=True) == 49160
 
 
 def test_moved_secure_port_falls_back_to_the_clienthello_probe(monkeypatch) -> None:
@@ -926,7 +933,7 @@ def test_moved_secure_port_falls_back_to_the_clienthello_probe(monkeypatch) -> N
 
     monkeypatch.setattr(probing, "_discover_advertised_ports", lambda host: ((), None))
     _patch_scan(monkeypatch, 48729)
-    assert _real_moved_secure_port("10.0.0.1", 40294, probe_scan=True) == 48729
+    assert _moved_port("10.0.0.1", 40294, probe_scan=True) == 48729
 
 
 def test_moved_secure_port_never_returns_the_wildcard_multicast_port(
@@ -937,7 +944,7 @@ def test_moved_secure_port_never_returns_the_wildcard_multicast_port(
 
     monkeypatch.setattr(probing, "_discover_advertised_ports", lambda host: ((), None))
     _patch_scan(monkeypatch, 5684)
-    assert _real_moved_secure_port("10.0.0.1", 40294, probe_scan=True) is None
+    assert _moved_port("10.0.0.1", 40294, probe_scan=True) is None
 
 
 def test_moved_secure_port_reports_no_move_on_same_port_or_no_answer(
@@ -947,9 +954,9 @@ def test_moved_secure_port_reports_no_move_on_same_port_or_no_answer(
 
     monkeypatch.setattr(probing, "_discover_advertised_ports", lambda host: ((), None))
     _patch_scan(monkeypatch, 40294)
-    assert _real_moved_secure_port("10.0.0.1", 40294, probe_scan=True) is None
+    assert _moved_port("10.0.0.1", 40294, probe_scan=True) is None
     _patch_scan(monkeypatch, None)
-    assert _real_moved_secure_port("10.0.0.1", 40294, probe_scan=True) is None
+    assert _moved_port("10.0.0.1", 40294, probe_scan=True) is None
 
 
 def test_ocf_responders_resolves_a_hostname_first(monkeypatch) -> None:
