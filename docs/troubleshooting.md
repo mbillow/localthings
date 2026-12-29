@@ -84,7 +84,7 @@ LocalThings can't get this key for you, and there's no official way to get it. [
 
 - **Use the owner's UUID as the identity**, not the appliance's. Setup fills it in when the appliance reports it. The credential store has it as `rowneruuid`. If the two differ, try the key with the filled-in one first, then with the other.
 - **Read the key again if the appliance has been re-added to SmartThings.** Adding it again can change the key and the owner, and only the phone that added it holds the new one. Owner UUIDs that don't match aren't proof of that: in [#1185](https://github.com/mbillow/localthings/issues/1185#issuecomment-7891337842) they still didn't match after the refrigerator was added again, and its new key worked. If the key is refused with both UUIDs, add the appliance to SmartThings again from the phone you're reading, then read the key again.
-- **Some 2019 TVs refuse a key that looks correct.** This is still open in [#1009](https://github.com/mbillow/localthings/issues/1009).
+- **Some 2018 and 2019 TVs refuse a key that looks correct.** On two of them, the key opened only the TV's setup service, which has no controls. One had a separate service for the controls, with no owner, and it refused the key. We don't know of a way to get a key for that service ([#1009](https://github.com/mbillow/localthings/issues/1009)).
 
 ## Device tokens
 
