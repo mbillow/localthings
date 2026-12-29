@@ -321,8 +321,9 @@ class _PrepareFailed(Exception):
 
 
 def _control_refused(response: Any) -> bool:
-    """AV boards can answer 2.04 to a command they refused, saying so in
-    controlResponse (HW-Q950T, QN90A; #719, #755)."""
+    """AV boards and air conditioners can answer 2.04 to a command they
+    refused, saying so in controlResponse (HW-Q950T, QN90A, MIM-H04N; #719,
+    #755, #939). The body can echo the value it refused."""
     control = response.get("controlResponse") if isinstance(response, dict) else None
     return isinstance(control, dict) and control.get("result") is False
 
@@ -4766,7 +4767,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 retry=retry,
                 prepare_body=_prepare_body if prepare_payload is not None else None,
                 confirm_on_refusal=desc.confirm_on_refusal and not write_only,
-                control_response=desc.control_response,
+                control_response=desc.control_response or not write_only,
+                confirm_control_refusal=not (write_only or desc.control_response),
                 preflight=_preflight if desc.validation_hrefs else None,
             )
 
@@ -4951,6 +4953,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         prepare_body: Callable[[], dict | None] | None = None,
         confirm_on_refusal: bool = False,
         control_response: bool = False,
+        confirm_control_refusal: bool = False,
         preflight: Callable[[Transport], None] | None = None,
     ) -> bool:
         """PUT `body`, reconnecting and retrying once on a dead session.
@@ -4963,7 +4966,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         prepare_body, when given, replaces `body` once the session is up, and
         again before a retry; None means the command no longer applies, and
-        nothing is sent (returns False)."""
+        nothing is sent (returns False).
+
+        control_response reads a refusal inside a 2.04. With
+        confirm_control_refusal that refusal stands only if a live GET
+        doesn't show the value, since a value already set can be refused too
+        (#607, #834)."""
         sent = False
 
         def _do_put():
@@ -5070,11 +5078,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # An opted-in control may apply a write while replying 4.00 (#714).
         # A failed GET cannot overturn an explicit refusal.
         control_refused = control_response and _coap_accepted(code) and _control_refused(response)
-        if (
-            (code == _COAP_BAD_REQUEST or control_refused)
-            and confirm_on_refusal
-            and await self._took_effect(path_segs, body, strict=True)
-        ):
+        confirm = (
+            confirm_on_refusal or confirm_control_refusal
+            if control_refused
+            else confirm_on_refusal and code == _COAP_BAD_REQUEST
+        )
+        if confirm and await self._took_effect(path_segs, body, strict=True):
             self._log.debug("PUT %s refused, but confirmed by live GET", write_href)
             return True
 

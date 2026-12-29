@@ -132,7 +132,10 @@ class SamsungEntityDescription:
     # href aren't held back.
     command_fn: PayloadPredicate = None
     # The device can refuse a command inside a 2.04 and say so in the body,
-    # {"controlResponse": {"result": false}} (AV boards).
+    # {"controlResponse": {"result": false}}. A write that can be read back is
+    # always checked for it, and fails only if a live GET doesn't show the
+    # value. True also checks a command with nothing to read back, and leaves
+    # the live GET to confirm_on_refusal (AV boards).
     control_response: bool = False
     # Overrides the family's write-settle window, for a resource the board
     # reads back at once; None keeps the family's.

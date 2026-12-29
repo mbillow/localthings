@@ -861,8 +861,7 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         if hvac_mode is not None:
             await self.async_set_hvac_mode(hvac_mode)
         if temp is not None:
-            kind = await self._prepare_setpoint(temp)
-            await self.coordinator.async_send_command(self._bound, (kind, temp))
+            await self._write_setpoint(temp)
 
     async def _turn_off_with_setpoint(self, temp) -> None:
         """Write the setpoint, then switch off (#964).
@@ -874,8 +873,7 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         """
         was_on = self._is_on()
         try:
-            kind = await self._prepare_setpoint(temp)
-            await self.coordinator.async_send_command(self._bound, (kind, temp), refresh=False)
+            await self._write_setpoint(temp, refresh=False)
         except HomeAssistantError as err:
             if was_on:
                 raise
@@ -883,21 +881,30 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         finally:
             await self.async_set_hvac_mode(HVACMode.OFF)
 
-    async def _prepare_setpoint(self, temp) -> str:
-        """The command kind that writes the setpoint, after any write that has
-        to go out ahead of it."""
+    async def _write_setpoint(self, temp, **send_options) -> None:
+        """Write the setpoint, after any write that has to go out ahead of it."""
         # OCF-pair boards write /temperature/desired/0; vendor boards write
         # /temperatures/vs/0 (see airconditioner._climate_write).
+        kind = "temperature"
+        ocf_accepted = False
         if self._ocf_temp_authoritative():
-            return "temperature_ocf"
-        if self._uses_indoor_vendor():
-            await self._write_ocf_setpoint_first(temp)
-            return "temperature_indoor"
-        return "temperature"
+            kind = "temperature_ocf"
+        elif self._uses_indoor_vendor():
+            ocf_accepted = await self._write_ocf_setpoint_first(temp)
+            kind = "temperature_indoor"
+        try:
+            await self.coordinator.async_send_command(self._bound, (kind, temp), **send_options)
+        except HomeAssistantError as err:
+            # On the kits that drop the vendor write the OCF one is the setpoint,
+            # so a refusal here isn't a failed command.
+            if not ocf_accepted or err.translation_key != "command_refused":
+                raise
+            _LOGGER.warning("Vendor setpoint refused after the OCF one was accepted: %s", err)
 
-    async def _write_ocf_setpoint_first(self, temp) -> None:
+    async def _write_ocf_setpoint_first(self, temp) -> bool:
         """Also write the setpoint to an indoor unit's OCF
-        /temperature/desired/0 when the kit advertises it.
+        /temperature/desired/0 when the kit advertises it. True when the kit
+        accepted it.
 
         Kits on firmware 20260320.1 acknowledge the vendor
         /temperatures/indoor/vs/0 write and drop it, while the OCF write
@@ -907,14 +914,15 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         """
         href = self._bound.subdevice.to_actual(TEMP_DESIRED_HREF)
         if not self.coordinator.has_href(href):
-            return
+            return False
         try:
-            await self.coordinator.async_send_command(
+            return await self.coordinator.async_send_command(
                 self._bound, ("temperature_ocf", temp), refresh=False
             )
         except HomeAssistantError as err:
             # On the kits that drop the vendor write this one is the setpoint.
             _LOGGER.warning("OCF setpoint write to %s failed: %s", href, err)
+            return False
 
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
         if hvac_mode == HVACMode.OFF:

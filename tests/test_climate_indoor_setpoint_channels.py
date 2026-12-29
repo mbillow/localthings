@@ -8,10 +8,19 @@ import pytest
 from homeassistant.exceptions import HomeAssistantError
 
 from custom_components.localthings.climate import LocalThingsClimate
+from custom_components.localthings.const import DOMAIN
 from custom_components.localthings.registry.entities import ClimateDesc
 from tests.test_subdevice_discovery import _coordinator, _discover
 
 _AC = ("oic.wk.d", "oic.d.airconditioner")
+
+
+def _refused(href: str) -> HomeAssistantError:
+    return HomeAssistantError(
+        translation_domain=DOMAIN,
+        translation_key="command_refused",
+        translation_placeholders={"href": href, "error": "unavailable"},
+    )
 
 
 async def _climate(hass, advertised: bool):
@@ -58,5 +67,32 @@ async def test_a_failed_ocf_write_is_logged_and_still_sends_the_vendor_one(hass,
 async def test_a_failed_vendor_write_still_raises(hass):
     entity, send = await _climate(hass, advertised=True)
     send.side_effect = [True, HomeAssistantError("timed out")]
+    with pytest.raises(HomeAssistantError):
+        await entity.async_set_temperature(temperature=23)
+
+
+async def test_a_vendor_write_refused_after_an_accepted_ocf_one_is_only_logged(hass, caplog):
+    """#1310: a kit can refuse the vendor write inside a 2.04 and still hold the
+    setpoint the OCF write gave it."""
+    entity, send = await _climate(hass, advertised=True)
+    send.side_effect = [True, _refused("/temperatures/indoor/vs/0")]
+    await entity.async_set_temperature(temperature=23)
+    assert send.await_count == 2
+    assert any(
+        r.levelname == "WARNING" and "Vendor setpoint refused" in r.getMessage()
+        for r in caplog.records
+    )
+
+
+async def test_a_setpoint_refused_on_both_channels_raises(hass):
+    entity, send = await _climate(hass, advertised=True)
+    send.side_effect = [_refused("/temperature/desired/0"), _refused("/temperatures/indoor/vs/0")]
+    with pytest.raises(HomeAssistantError):
+        await entity.async_set_temperature(temperature=23)
+
+
+async def test_a_refused_vendor_write_raises_where_there_is_no_ocf_setpoint(hass):
+    entity, send = await _climate(hass, advertised=False)
+    send.side_effect = [_refused("/temperatures/indoor/vs/0")]
     with pytest.raises(HomeAssistantError):
         await entity.async_set_temperature(temperature=23)
