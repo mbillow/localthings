@@ -2974,6 +2974,15 @@
       "private_rear_sound": {
         "name": "Privater Rear-Sound"
       },
+      "virtual_sound": {
+        "name": "Virtueller Sound"
+      },
+      "moderate_bass": {
+        "name": "Gemäßigter Bass"
+      },
+      "sound_elevation": {
+        "name": "Tonanhebung"
+      },
       "auto_update": {
         "name": "Automatische Aktualisierung"
       },
@@ -2993,7 +3002,7 @@
         "name": "SpaceFit Sound"
       },
       "voice_amplifier": {
-        "name": "Stimmverstärker"
+        "name": "Sprachverstärkung"
       },
       "repeated_cleaning": {
         "name": "Reinigung wiederholen"

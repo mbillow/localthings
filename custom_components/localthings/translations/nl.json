@@ -2974,6 +2974,15 @@
       "private_rear_sound": {
         "name": "Privégeluid achter"
       },
+      "virtual_sound": {
+        "name": "Virtueel geluid"
+      },
+      "moderate_bass": {
+        "name": "Gematigde bas"
+      },
+      "sound_elevation": {
+        "name": "Geluidsverhoging"
+      },
       "auto_update": {
         "name": "Automatisch updaten"
       },

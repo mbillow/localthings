@@ -2974,6 +2974,15 @@
       "private_rear_sound": {
         "name": "프라이빗 리어 사운드"
       },
+      "virtual_sound": {
+        "name": "가상 사운드"
+      },
+      "moderate_bass": {
+        "name": "적당한 저음"
+      },
+      "sound_elevation": {
+        "name": "사운드 엘리베이션"
+      },
       "auto_update": {
         "name": "자동 업데이트"
       },

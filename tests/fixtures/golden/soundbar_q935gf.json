@@ -42,12 +42,14 @@
     "switch.auto_power_down": {"href": "/sec/networkaudio/av/autoPowerDown", "value": true},
     "switch.auto_update": {"href": "/sec/networkaudio/autoUpdate", "value": false},
     "switch.bass_boost": {"href": "/sec/networkaudio/advancedaudio", "value": false},
+    "switch.moderate_bass": {"href": "/sec/networkaudio/advancedaudio", "value": false},
     "switch.night_mode": {"href": "/sec/networkaudio/advancedaudio", "value": false},
     "switch.pass_through": {"href": "/sec/networkaudio/passThrough", "value": false},
     "switch.private_rear_sound": {"href": "/sec/networkaudio/surroundspeaker", "value": false},
     "switch.q_symphony": {"href": "/sec/networkaudio/symphony", "value": false},
     "switch.sound_grouping": {"href": "/sec/networkaudio/surroundspeaker", "value": false},
     "switch.spacefit_sound": {"href": "/sec/networkaudio/spacefitSound", "value": true},
+    "switch.virtual_sound": {"href": "/sec/networkaudio/advancedaudio", "value": false},
     "switch.voice_amplifier": {"href": "/sec/networkaudio/advancedaudio", "value": false}
   }
 }

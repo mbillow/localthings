@@ -2974,6 +2974,15 @@
       "private_rear_sound": {
         "name": "Privát hátsó hang"
       },
+      "virtual_sound": {
+        "name": "Virtuális hangzás"
+      },
+      "moderate_bass": {
+        "name": "Mérsékelt mélyhang"
+      },
+      "sound_elevation": {
+        "name": "Hangemelés"
+      },
       "auto_update": {
         "name": "Automatikus frissítés"
       },

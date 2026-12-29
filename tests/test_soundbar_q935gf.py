@@ -1,6 +1,10 @@
 """HW-Q935GF soundbar (#853): a 2025 bar that serves auto power down, the TV
 remote setting and the player info under /sec/networkaudio/av/."""
 
+from typing import Any
+
+import pytest
+
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import resolve
 from custom_components.localthings.registry.discovery import discover
@@ -64,6 +68,36 @@ def test_private_rear_sound_reads_and_writes_personal_listening():
     path = ["sec", "networkaudio", "surroundspeaker"]
     assert write("On", {}, private.href) == (path, {field: 1})
     assert write("Off", {}, private.href) == (path, {field: 0})
+
+
+@pytest.mark.parametrize(
+    ("key", "name"),
+    [
+        ("night_mode", "nightmode"),
+        ("voice_amplifier", "voiceamplifier"),
+        ("bass_boost", "bassboost"),
+        ("virtual_sound", "virtual"),
+        ("moderate_bass", "moderatebass"),
+    ],
+)
+def test_advanced_audio_switch_reads_and_writes(key, name):
+    """The dump has them all off, so turn each on to read it."""
+    bound, resources, _ = _bound()
+    href = "/sec/networkaudio/advancedaudio"
+    field = f"x.com.samsung.networkaudio.{name}"
+    assert flatten(bound, resources)[key] is False
+    resources[href] = {**resources[href], field: 1}
+    assert flatten(bound, resources)[key] is True
+    (switch,) = [b for b in bound if b.desc.key == key]
+    desc: Any = switch.desc
+    write = desc.write_fn
+    path = ["sec", "networkaudio", "advancedaudio"]
+    assert write("On", {}, switch.href) == (path, {field: 1})
+    assert write("Off", {}, switch.href) == (path, {field: 0})
+
+    exists = desc.exists_fn
+    assert not exists({}, resources)
+    assert not exists({field: -1}, resources)
 
 
 def test_sound_grouping_reads_and_writes_party_mode():
