@@ -1101,6 +1101,14 @@
       "rinse_cycles": {
         "name": "Risciacquo"
       },
+      "extra_care": {
+        "name": "Cura extra",
+        "state": {
+          "off": "Spento",
+          "custom": "Personalizzato",
+          "geolocation": "Cura in base alla posizione"
+        }
+      },
       "laundry_out_time": {
         "name": "Promemoria bucato nel cestello",
         "state": {
@@ -2952,6 +2960,9 @@
       },
       "damp_alert": {
         "name": "Avviso di umidità"
+      },
+      "keep_tumbling": {
+        "name": "Mantieni il bucato in movimento"
       },
       "stay_connect": {
         "name": "Resta connesso"

@@ -22,13 +22,16 @@ from datetime import UTC, datetime, timedelta
 from ..capability import Capability
 from ..entities import BinarySensorDesc, SelectDesc, SensorDesc, SwitchDesc
 from .laundry import (
-    LAUNDRY_OUT_TIME,
+    EXTRA_CARE,
+    KEEP_TUMBLING,
     OPTION_KIND_DRY,
     OPTION_KIND_RINSE,
     OPTION_KIND_SOIL,
     OPTION_KIND_SPIN,
     OPTION_KIND_WATER_TEMPERATURE,
     QUICK_DRIVE,
+    STAY_CONNECT,
+    WASHER_LAUNDRY_OUT_TIME,
     _is_hex,
     bool_option_exists,
     bool_option_light,
@@ -865,7 +868,10 @@ WASHER_COURSE = Capability(
             exists_fn=bool_option_exists("AddWashIndicator"),
             rep_fn=_add_wash_indicator,
         ),
-        LAUNDRY_OUT_TIME,
+        EXTRA_CARE,
+        WASHER_LAUNDRY_OUT_TIME,
+        KEEP_TUMBLING,
+        STAY_CONNECT,
         SensorDesc(
             key="quick_wash",
             icon="mdi:timer-fast-outline",

@@ -1101,6 +1101,14 @@
       "rinse_cycles": {
         "name": "Nombre de rinçages"
       },
+      "extra_care": {
+        "name": "Entretien supplémentaire",
+        "state": {
+          "off": "Désactivé",
+          "custom": "Autosélection de l'entretien",
+          "geolocation": "Soins localisation"
+        }
+      },
       "laundry_out_time": {
         "name": "Rappel de sortie du linge",
         "state": {
@@ -2952,6 +2960,9 @@
       },
       "damp_alert": {
         "name": "Alerte linge humide"
+      },
+      "keep_tumbling": {
+        "name": "Maintien de la rotation du linge"
       },
       "stay_connect": {
         "name": "Rester connecté"

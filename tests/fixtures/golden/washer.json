@@ -16,7 +16,7 @@
     "button.stop": {"href": "/operational/state/vs/0"},
     "number.delay_start_hours": {"href": "/operational/state/vs/0", "value": 0.0, "translation_key": "delay_end_hours", "unit": "h", "range": [0, 24, 1]},
     "select.cycle": {"href": "/course/vs/0", "value": "1C", "translation_key": "washer_cycle_table_02", "options": ["1C", "1D", "21", "1B", "1E", "29", "24", "33", "28", "26", "27", "22", "20", "23", "25", "32", "2F", "2E", "30", "66", "2D", "8F", "96"]},
-    "select.laundry_out_time": {"href": "/course/vs/0", "value": "0", "options": ["0", "30", "60", "90"]},
+    "select.extra_care": {"href": "/course/vs/0", "value": "Off", "options": ["Off", "Custom", "GeoLocation"]},
     "select.rinse_cycles": {"href": "/washer/vs/0", "value": "2", "options": ["0", "1", "2", "3", "4", "5"]},
     "select.spin_speed": {"href": "/washer/vs/0", "value": "1400", "options": ["RinseHold", "NoSpin", "400", "800", "1000", "1200", "1400"]},
     "select.wash_temperature": {"href": "/washer/vs/0", "value": "40", "options": ["40"]},

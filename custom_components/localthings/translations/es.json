@@ -1716,6 +1716,14 @@
       "rinse_cycles": {
         "name": "Aclarados"
       },
+      "extra_care": {
+        "name": "Cuidado adicional",
+        "state": {
+          "off": "Apagado",
+          "custom": "Personalizado",
+          "geolocation": "Cuidado según la ubicación"
+        }
+      },
       "laundry_out_time": {
         "name": "Aviso de colada sin recoger",
         "state": {
@@ -3567,6 +3575,9 @@
       },
       "damp_alert": {
         "name": "Alerta de humedad"
+      },
+      "keep_tumbling": {
+        "name": "Mantener la colada en movimiento"
       },
       "stay_connect": {
         "name": "Permanecer conectado"

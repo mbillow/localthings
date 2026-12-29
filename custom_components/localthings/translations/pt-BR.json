@@ -1101,6 +1101,14 @@
       "rinse_cycles": {
         "name": "Ciclos de enxágue"
       },
+      "extra_care": {
+        "name": "Cuidado extra",
+        "state": {
+          "off": "Desligado",
+          "custom": "Personalizado",
+          "geolocation": "Cuidado por localização"
+        }
+      },
       "laundry_out_time": {
         "name": "Lembrete para retirar a roupa",
         "state": {
@@ -2952,6 +2960,9 @@
       },
       "damp_alert": {
         "name": "Alerta de umidade"
+      },
+      "keep_tumbling": {
+        "name": "Manter a roupa em movimento"
       },
       "stay_connect": {
         "name": "Manter conectado"
