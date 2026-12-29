@@ -2974,6 +2974,15 @@
       "private_rear_sound": {
         "name": "Son arrière privé"
       },
+      "virtual_sound": {
+        "name": "Son virtuel"
+      },
+      "moderate_bass": {
+        "name": "Basses modérées"
+      },
+      "sound_elevation": {
+        "name": "Élévation du son"
+      },
       "auto_update": {
         "name": "Mise à jour automatique"
       },
@@ -3284,6 +3293,7 @@
       "reauth_unsupported": "Cet appareil n'a aucun identifiant à renouveler ici. S'il ne répond plus, supprimez-le puis ajoutez-le à nouveau."
     },
     "progress": {
+      "probing": "Connexion à {host}. Cela peut prendre quelques minutes si l'appareil est lent à répondre.",
       "legacy_token": "En attente de l'envoi d'un jeton d'appareil par {host} à Home Assistant sur le port 8889. Pendant que Home Assistant attend, activez Remote Control, Smart Control ou Smart Connect selon votre modèle, en suivant les instructions du manuel. Cela prend jusqu'à une minute et demie."
     }
   },

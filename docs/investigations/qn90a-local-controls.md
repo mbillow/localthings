@@ -64,6 +64,13 @@ only if a fresh authenticated GET contains the requested field and value.
 An optimistic cache entry, a timeout or a different live value is not success.
 An explicit refusal is not resent.
 
+Air conditioners answer the same way: an indoor unit behind a MIM-H04N
+returned `2.04` with `result=false` and `errorCode` `unavailable` for a
+setpoint in fan only, and for WindFree and a fan speed in auto, and kept its
+old values. Every entity write that can be read back is therefore checked,
+and is refused only if a fresh GET doesn't show the requested value. The AV
+descriptors keep their own choice between the two.
+
 ## Findings for the media-player and remote follow-ups
 
 The following checks were performed on the same hardware using a local

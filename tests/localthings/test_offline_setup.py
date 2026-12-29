@@ -31,6 +31,7 @@ from homeassistant.util import dt as dt_util
 from pytest_homeassistant.common import async_fire_time_changed
 from smartthings_local.errors import SessionTimeoutError
 
+from custom_components.localthings import probing
 from custom_components.localthings.const import DOMAIN, SUMMARY_INTERVAL_S
 from custom_components.localthings.coordinator import (
     LocalThingsCoordinator,
@@ -778,6 +779,122 @@ async def test_last_state_discarded_once_the_appliance_answers(
         await hass.async_block_till_done(wait_background_tasks=True)
 
     assert all(s.state == "unavailable" for s in hass.states.async_all())
+
+
+# ---------------------------------------------------------------------------
+# An appliance that answers in plaintext but opens no session (issue #1298)
+# ---------------------------------------------------------------------------
+
+
+@contextmanager
+def _wedged(*, answers_plaintext: bool):
+    """The secure port stops answering while the plaintext stack does or
+    doesn't -- the DA_WM_TP1_21_COMMON washer and dryer of issue #1298 after
+    a router reboot. `_connect_session` runs for real, so the port lookup it
+    makes on a failed handshake is the one under test. Each cycle counts as
+    a failed one here: a handshake timeout is otherwise deferred
+    `_POLL_TIMEOUT_LIMIT` times first (see _defer_reconnect_for)."""
+
+    def _lookup(host, current, device_id=None, *, probe_scan=False, include_current=False):
+        return None, answers_plaintext
+
+    with (
+        patch.object(probing, "moved_secure_port", _lookup),
+        patch.object(LocalThingsCoordinator, "_POLL_TIMEOUT_LIMIT", 1),
+        patch(f"{_COORD}._open_session", side_effect=SessionTimeoutError()),
+        patch(f"{_COORD}._close_session"),
+    ):
+        yield
+
+
+async def test_an_appliance_that_answers_in_plaintext_stops_carrying_its_state(
+    hass: HomeAssistant, mock_entry
+) -> None:
+    """Issue #1298: a dryer whose secure port wedged kept reporting the last
+    values it had, off, for two hours while it ran a full load. An appliance
+    whose own stack answers the port lookup isn't the switched-off one that
+    carrying is for, so its entities go unavailable once a brief outage
+    (README, "Brief disconnects are normal") is ruled out."""
+    with _reachable(_washer_powered("Off")):
+        await hass.config_entries.async_setup(mock_entry.entry_id)
+        await hass.async_block_till_done()
+    assert _power_switch_state(hass, mock_entry) == "off"
+
+    coordinator: LocalThingsCoordinator = hass.data[DOMAIN][mock_entry.entry_id]
+    with _wedged(answers_plaintext=True):
+        await _tick(hass)
+        assert _power_switch_state(hass, mock_entry) == "off"
+        for _ in range(coordinator._AWAKE_CARRY_CYCLES):
+            await _tick(hass)
+
+    assert not coordinator.last_update_success
+    assert _power_switch_state(hass, mock_entry) == "unavailable"
+
+
+async def test_values_dropped_while_awake_stay_dropped_once_it_goes_silent(
+    hass: HomeAssistant, mock_entry
+) -> None:
+    """Cutting a wedged appliance at the breaker must not bring back the values
+    it was wedged with; only an answer ends the outage."""
+    with _reachable(_washer_powered("Off")):
+        await hass.config_entries.async_setup(mock_entry.entry_id)
+        await hass.async_block_till_done()
+
+    coordinator: LocalThingsCoordinator = hass.data[DOMAIN][mock_entry.entry_id]
+    with _wedged(answers_plaintext=True):
+        for _ in range(coordinator._AWAKE_CARRY_CYCLES + 1):
+            await _tick(hass)
+    assert _power_switch_state(hass, mock_entry) == "unavailable"
+
+    # The next lookup is due a minute after the last one.
+    coordinator._next_rediscovery_ts = 0.0
+    with _wedged(answers_plaintext=False):
+        await _tick(hass)
+    assert not coordinator._answered_lookup
+    assert _power_switch_state(hass, mock_entry) == "unavailable"
+
+    with _reachable(_washer_powered("Off")):
+        await _tick(hass)
+    assert _power_switch_state(hass, mock_entry) == "off"
+
+
+async def test_one_answered_lookup_while_switching_off_keeps_the_values(
+    hass: HomeAssistant, mock_entry
+) -> None:
+    """An appliance can answer one lookup on its way off, which must not count
+    against it once it is dark."""
+    with _reachable(_washer_powered("Off")):
+        await hass.config_entries.async_setup(mock_entry.entry_id)
+        await hass.async_block_till_done()
+
+    coordinator: LocalThingsCoordinator = hass.data[DOMAIN][mock_entry.entry_id]
+    with _wedged(answers_plaintext=True):
+        await _tick(hass)
+    assert coordinator._answered_lookup
+    coordinator._next_rediscovery_ts = 0.0
+    with _wedged(answers_plaintext=False):
+        for _ in range(coordinator._AWAKE_CARRY_CYCLES + 1):
+            await _tick(hass)
+    assert _power_switch_state(hass, mock_entry) == "off"
+
+
+async def test_a_silent_appliance_still_carries_its_powered_off_state(
+    hass: HomeAssistant, mock_entry
+) -> None:
+    """The counterpart: an appliance that answers nothing at all is the one
+    that powered itself off, and keeps showing off for as long as it stays
+    dark (README, "Restarting while an appliance is powered off")."""
+    with _reachable(_washer_powered("Off")):
+        await hass.config_entries.async_setup(mock_entry.entry_id)
+        await hass.async_block_till_done()
+
+    coordinator: LocalThingsCoordinator = hass.data[DOMAIN][mock_entry.entry_id]
+    with _wedged(answers_plaintext=False):
+        for _ in range(coordinator._AWAKE_CARRY_CYCLES + 2):
+            await _tick(hass)
+
+    assert coordinator.last_update_success
+    assert _power_switch_state(hass, mock_entry) == "off"
 
 
 # ---------------------------------------------------------------------------

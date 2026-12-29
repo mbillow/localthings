@@ -32,7 +32,7 @@ Find the message that setup showed. The Home Assistant log usually has the code 
 | "The appliance refused the pre-shared key" | `psk_rejected` | See [The key is refused](#the-key-is-refused). |
 | "Appliance not found behind this address" | `non_appliance_stack` | Wake the appliance, then check that [multicast](#network-requirements) reaches Home Assistant. |
 | "No device token arrived" | `token_not_received` | See [Device tokens](#device-tokens). |
-| "Unknown error occurred", with nothing in the log | none | Open Home Assistant by its local IP address and port, not through a reverse proxy or tunnel. Setup can take longer than the proxy allows ([#742](https://github.com/mbillow/localthings/issues/742)). |
+| "Unknown error occurred", with nothing in the log | none | Update LocalThings. In 0.44.0 and earlier, setup could take longer than a reverse proxy or tunnel allows ([#742](https://github.com/mbillow/localthings/issues/742)). If you can't update, open Home Assistant by its local IP address and port. |
 
 ### Appliances with no local connection
 
@@ -82,8 +82,8 @@ LocalThings can't get this key for you, and there's no official way to get it. [
 
 ### The key is refused
 
-- **Use the owner's UUID as the identity**, not the appliance's. In the credential record it's `rowneruuid`.
-- **Read the key again if the appliance has been re-added to SmartThings.** Adding it again can change the key and the owner, and only the phone that added it holds the new one. If the owner UUIDs don't match, add the appliance to SmartThings again from the phone you're reading, then read the key again ([#1185](https://github.com/mbillow/localthings/issues/1185)).
+- **Use the owner's UUID as the identity**, not the appliance's. Setup fills it in when the appliance reports it. The credential store has it as `rowneruuid`. If the two differ, try the key with the filled-in one first, then with the other.
+- **Read the key again if the appliance has been re-added to SmartThings.** Adding it again can change the key and the owner, and only the phone that added it holds the new one. Owner UUIDs that don't match aren't proof of that: in [#1185](https://github.com/mbillow/localthings/issues/1185#issuecomment-7891337842) they still didn't match after the refrigerator was added again, and its new key worked. If the key is refused with both UUIDs, add the appliance to SmartThings again from the phone you're reading, then read the key again.
 - **Some 2019 TVs refuse a key that looks correct.** This is still open in [#1009](https://github.com/mbillow/localthings/issues/1009).
 
 ## Device tokens

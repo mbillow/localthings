@@ -41,5 +41,6 @@ REGISTRY = DeviceRegistry(
     ),
     # Holds the Wi-Fi password in the clear (#1117), and nothing here needs it.
     unread_hrefs=frozenset({"/WiFiConfResURI"}),
-    advertised_only_hrefs=frozenset(cap.href for cap in _PER_HREF_COVERAGE if cap.href),
+    advertised_only_hrefs=ignored.ADVERTISED_ONLY_HREFS
+    | {cap.href for cap in _PER_HREF_COVERAGE if cap.href},
 )

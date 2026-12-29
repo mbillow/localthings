@@ -2974,6 +2974,15 @@
       "private_rear_sound": {
         "name": "Privater Rear-Sound"
       },
+      "virtual_sound": {
+        "name": "Virtueller Sound"
+      },
+      "moderate_bass": {
+        "name": "Gemäßigter Bass"
+      },
+      "sound_elevation": {
+        "name": "Tonanhebung"
+      },
       "auto_update": {
         "name": "Automatische Aktualisierung"
       },
@@ -2993,7 +3002,7 @@
         "name": "SpaceFit Sound"
       },
       "voice_amplifier": {
-        "name": "Stimmverstärker"
+        "name": "Sprachverstärkung"
       },
       "repeated_cleaning": {
         "name": "Reinigung wiederholen"
@@ -3284,6 +3293,7 @@
       "reauth_unsupported": "Für dieses Gerät gibt es hier keine Zugangsdaten zu erneuern. Wenn es nicht mehr antwortet, entfernen Sie es und fügen Sie es erneut hinzu."
     },
     "progress": {
+      "probing": "Verbindung zu {host} wird hergestellt. Das kann einige Minuten dauern, wenn das Gerät langsam antwortet.",
       "legacy_token": "Warte darauf, dass {host} ein Gerätetoken an Home Assistant auf Port 8889 sendet. Schalten Sie, während Home Assistant wartet, je nach Modell Remote Control, Smart Control oder Smart Connect ein. Folgen Sie dazu der Anleitung Ihres Geräts. Das dauert bis zu anderthalb Minuten."
     }
   },

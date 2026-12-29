@@ -321,8 +321,9 @@ class _PrepareFailed(Exception):
 
 
 def _control_refused(response: Any) -> bool:
-    """AV boards can answer 2.04 to a command they refused, saying so in
-    controlResponse (HW-Q950T, QN90A; #719, #755)."""
+    """AV boards and air conditioners can answer 2.04 to a command they
+    refused, saying so in controlResponse (HW-Q950T, QN90A, MIM-H04N; #719,
+    #755, #939). The body can echo the value it refused."""
     control = response.get("controlResponse") if isinstance(response, dict) else None
     return isinstance(control, dict) and control.get("result") is False
 
@@ -563,6 +564,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     # SessionClosedError the moment a dead reader thread is confirmed, and
     # _defer_reconnect_for never defers that.
     _POLL_TIMEOUT_LIMIT: int = 3
+    # Failed cycles an appliance that answers its port lookup keeps its last
+    # values for before it reads unavailable; a lone outage is routine
+    # (README's "Known device behavior"), hours of one are not (issue #1298).
+    _AWAKE_CARRY_CYCLES: int = 3
     # Consecutive /device/0 polls that didn't fit the fragment length before
     # an MFL entry is read per href instead (#504); one can be a board busy.
     _MFL_SWITCH_AFTER: int = 2
@@ -798,6 +803,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # port followed but not yet written to the entry.
         self._next_rediscovery_ts = 0.0
         self._moved_port: int | None = None
+        # Set by the last lookup that ran: the device advertised its secure
+        # ports, so it is on the network however its handshake went.
+        self._answered_lookup = False
+        # The last values were dropped this outage, so they stay dropped until
+        # the device answers again.
+        self._stopped_carrying = False
         self._other_hosts: list[str] = []
         self._note_other_hosts()
         # The transport whose handshake is in flight (cancel_connect), and the
@@ -1627,7 +1638,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return None
         self._next_rediscovery_ts = now + self._REDISCOVERY_INTERVAL_S
         try:
-            return probing.moved_secure_port(
+            moved, self._answered_lookup = probing.moved_secure_port(
                 self._entry.data[CONF_HOST],
                 current,
                 self._entry.data.get(CONF_OCF_DEVICE_ID),
@@ -1641,6 +1652,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         except Exception as e:
             self._log.debug("secure port lookup failed: %s", e)
             return None
+        return moved
 
     def fragment_length_diagnostics(self) -> dict[str, Any]:
         """An MFL entry's engine state, for the diagnostics download."""
@@ -4090,6 +4102,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._persist_read_mode()
         self.av.store_host_mac()
         self._consecutive_poll_timeouts = 0
+        self._answered_lookup = False
+        self._stopped_carrying = False
         if self._last_state_discard is None and not self._av_flat:
             # Only the most recent close may be restored. Once the appliance
             # answers live, a state saved at an earlier close is stale: if HA
@@ -4144,11 +4158,28 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # last state isn't carried on as an appliance's is. A TV switched
             # off is still not a failed update: its entities read unavailable
             # through av.unreachable(), and no error is logged.
-            if not self._av_flat or (
+            if (not self._av_flat and self._carries_last_values()) or (
                 self.last_update_success and (self.is_tv() or self._waking_monitor())
             ):
                 return flatten(self.bound, self.entity_resources())
         raise UpdateFailed(f"{what}: {e}") from e
+
+    def _carries_last_values(self) -> bool:
+        """Whether this cycle may stand the appliance's last values in for
+        live ones.
+
+        An appliance that stops answering is normally switched off, and off
+        is what its last values read, so they carry on until it answers --
+        the same state a restart restores (async_restore_off_state). One
+        that still advertises its secure port is not off, though, so past
+        `_AWAKE_CARRY_CYCLES` its entities go unavailable rather than keep
+        reporting state nothing can confirm: a dryer whose DTLS port wedged
+        after a router reboot ran a full load while its entities read idle
+        (issue #1298). A later unanswered lookup doesn't bring them back.
+        """
+        if self._answered_lookup and self._failed_cycles > self._AWAKE_CARRY_CYCLES:
+            self._stopped_carrying = True
+        return not self._stopped_carrying
 
     def _pace_dark_polls(self, e: Exception) -> None:
         """Poll a dark TV whose announcements reach HA less often. A refused
@@ -4766,7 +4797,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 retry=retry,
                 prepare_body=_prepare_body if prepare_payload is not None else None,
                 confirm_on_refusal=desc.confirm_on_refusal and not write_only,
-                control_response=desc.control_response,
+                control_response=desc.control_response or not write_only,
+                confirm_control_refusal=not (write_only or desc.control_response),
                 preflight=_preflight if desc.validation_hrefs else None,
             )
 
@@ -4951,6 +4983,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         prepare_body: Callable[[], dict | None] | None = None,
         confirm_on_refusal: bool = False,
         control_response: bool = False,
+        confirm_control_refusal: bool = False,
         preflight: Callable[[Transport], None] | None = None,
     ) -> bool:
         """PUT `body`, reconnecting and retrying once on a dead session.
@@ -4963,7 +4996,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         prepare_body, when given, replaces `body` once the session is up, and
         again before a retry; None means the command no longer applies, and
-        nothing is sent (returns False)."""
+        nothing is sent (returns False).
+
+        control_response reads a refusal inside a 2.04. With
+        confirm_control_refusal that refusal stands only if a live GET
+        doesn't show the value, since a value already set can be refused too
+        (#607, #834)."""
         sent = False
 
         def _do_put():
@@ -5070,11 +5108,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # An opted-in control may apply a write while replying 4.00 (#714).
         # A failed GET cannot overturn an explicit refusal.
         control_refused = control_response and _coap_accepted(code) and _control_refused(response)
-        if (
-            (code == _COAP_BAD_REQUEST or control_refused)
-            and confirm_on_refusal
-            and await self._took_effect(path_segs, body, strict=True)
-        ):
+        confirm = (
+            confirm_on_refusal or confirm_control_refusal
+            if control_refused
+            else confirm_on_refusal and code == _COAP_BAD_REQUEST
+        )
+        if confirm and await self._took_effect(path_segs, body, strict=True):
             self._log.debug("PUT %s refused, but confirmed by live GET", write_href)
             return True
 

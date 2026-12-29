@@ -74,11 +74,22 @@ none creates one.
   appliance added from another phone, or a cloud-only one, has no OwnerPSK on
   this phone. That is why some routes remove the appliance and add it again
   from the phone being read, with the risks in the warning above.
-- **The identity is the owner UUID, not the appliance's.** Import the record's
-  `rowneruuid` (which matches the appliance's `devowneruuid`) as the identity.
-  The appliance's own UUID is `subjectuuid`, and it equals the OCF `di` and,
-  for these devices, the SmartThings cloud `deviceId`. Use it to pick the right
-  record, never as the identity.
+- **A new iPhone can inherit it.** One `WD53DBA900HZA1` washer-dryer was set up
+  on an older iPhone, and the new one, restored from iCloud, still had a working
+  key. [Another owner](https://github.com/mbillow/localthings/issues/435#issuecomment-7830260077)
+  of the same model found no key on their newer iPhone. So check the new
+  phone's backup before adding an appliance again.
+- **The identity is the owner UUID, not the appliance's.** Setup fills it in
+  from the appliance's `devowneruuid`. The store's `rowneruuid` is usually the
+  same UUID, but a key can work when it isn't. For a `WD53DBA900HZA1`
+  washer-dryer and an
+  [`RF65DG9H0EB1EF` refrigerator](https://github.com/mbillow/localthings/issues/1185#issuecomment-7891337842)
+  the filled-in one worked, and one owner added a
+  [`MIM-H04N` kit](https://github.com/mbillow/localthings/issues/435#issuecomment-7814277068)
+  with `rowneruuid` instead. So a mismatch doesn't show that a key is out of
+  date. The appliance's own UUID is `subjectuuid`, and it equals the OCF `di`
+  and, for these devices, the SmartThings cloud `deviceId`. Use it to pick the
+  right record, never as the identity.
 - **The store differs by platform.** On Android (SmartThings 1.8.52.23) the PSK
   was in an encrypted, account-specific `<UUID>.datenc` IoTivity store; the
   plaintext SVR stores inspected held certificates only. On iOS it was in
@@ -94,7 +105,7 @@ appliance from SmartThings and adding it again.
 
 | Route | Phone | Root | Re-registration | Reported on | Tooling |
 | --- | --- | --- | --- | --- | --- |
-| [Local iPhone backup](#local-iphone-backup) | iPhone | No | No | `WD11BB944DGBGU` washer, ViewFinity S9 monitor, The Frame 2021 TV, `RS80F64KEFEO` refrigerator | Steps on this page |
+| [Local iPhone backup](#local-iphone-backup) | iPhone | No | No | `WD11BB944DGBGU` washer, ViewFinity S9 monitor, The Frame 2021 TV, `RS80F64KEFEO` refrigerator, `WD53DBA900HZA1` washer-dryer | Steps on this page |
 | [Local iPhone backup, re-onboarded](#local-iphone-backup-re-onboarded) | iPhone | No | Yes | `GQ65Q7F2AUXZG`, `QA77S95FAWXXY`, `QA65Q80TAWXXY` TVs, `HW-Q990F`, `HW-Q930F`, `HW-S801B` soundbars | Steps on this page |
 | [Patched Android app (Morphe)](#patched-android-app-morphe) | Android | No | Sometimes | `HW-Q950A`, `HW-Q990C`, `HW-Q850A` soundbars, `S95B` TV, Family Hubs, an EU LCD oven | [smortthings](https://github.com/neoKushan/smortthings), external |
 | [Rooted Android: native credential list](#rooted-android-native-credential-list) | Android | Yes | Not reported | `AF18DX936WFN` air conditioner | Described in [#435](https://github.com/mbillow/localthings/issues/435#issuecomment-6159673363) |
@@ -129,11 +140,13 @@ afterwards.
    doesn't include this private app store.
 2. Decode the file as CBOR. The `cred` section may itself be CBOR-encoded
    bytes; inspect its `creds` array. Select exactly one PSK record whose
-   `subjectuuid` matches the appliance's OCF device UUID. Decode its
-   `privatedata.data` according to its `encoding` (raw bytes or base64).
+   `subjectuuid` matches the appliance's OCF device UUID, which
+   [my.smartthings.com/advanced](https://my.smartthings.com/advanced) shows as
+   its **Device ID**. Decode its `privatedata.data` according to its `encoding`
+   (raw bytes or base64).
 3. Convert the 16- or 32-byte key to 32 or 64 hex characters and import it as
-   **Owner**, with `cred.rowneruuid` as the identity. Then
-   [verify it](#verifying-a-credential).
+   **Owner**. Keep the identity that setup fills in. If it's empty, or the key
+   is refused, use `cred.rowneruuid`. Then [verify it](#verifying-a-credential).
 
 On the washer the key completed a handshake and an authenticated
 `GET /oic/sec/acl` returned `2.05 Content`, with no security write. That shows

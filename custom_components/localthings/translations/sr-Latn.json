@@ -2974,6 +2974,15 @@
       "private_rear_sound": {
         "name": "Privatni zadnji zvuk"
       },
+      "virtual_sound": {
+        "name": "Virtuelni zvuk"
+      },
+      "moderate_bass": {
+        "name": "Umereni bas"
+      },
+      "sound_elevation": {
+        "name": "Podizanje zvuka"
+      },
       "auto_update": {
         "name": "Automatsko ažuriranje"
       },
@@ -3284,6 +3293,7 @@
       "reauth_unsupported": "Ovaj uređaj nema kredencijal koji se ovde može obnoviti. Ako je prestao da odgovara, uklonite ga i ponovo ga dodajte."
     },
     "progress": {
+      "probing": "Povezivanje sa {host}. Ovo može da potraje nekoliko minuta ako uređaj sporo odgovara.",
       "legacy_token": "Čeka se da {host} pošalje token uređaja u Home Assistant na port 8889. Dok Home Assistant čeka, uključite Remote Control, Smart Control ili Smart Connect prema uputstvu za vaš model. Ovo traje do minut i po."
     }
   },

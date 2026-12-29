@@ -475,7 +475,7 @@ def enumerate_subdevices(
     # (x.com.samsung.da.numofsubdevice), confirmed read-only (a write
     # attempt returned CoAP 4.00) -- captured for diagnostics only, folded
     # into the merged resources dict like any other href (see
-    # airconditioner._AC_IGNORED, which is what keeps it from surfacing as
+    # ignored.ADVERTISED_PLUMBING, which is what keeps it from surfacing as
     # an unbound-href gap). NOT a gate: discover_partitioned's entity-level
     # liveness check decides materialization correctly without it, and only
     # this one board family is known to expose it at all. Whether it agrees

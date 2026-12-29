@@ -2974,6 +2974,15 @@
       "private_rear_sound": {
         "name": "Prywatny dźwięk tylny"
       },
+      "virtual_sound": {
+        "name": "Dźwięk wirtualny"
+      },
+      "moderate_bass": {
+        "name": "Umiarkowany bas"
+      },
+      "sound_elevation": {
+        "name": "Uniesienie dźwięku"
+      },
       "auto_update": {
         "name": "Automatyczna aktualizacja"
       },
@@ -3284,6 +3293,7 @@
       "reauth_unsupported": "To urządzenie nie ma tutaj poświadczeń do odnowienia. Jeśli przestało odpowiadać, usuń je i dodaj ponownie."
     },
     "progress": {
+      "probing": "Łączenie z {host}. Może to potrwać kilka minut, jeśli urządzenie odpowiada powoli.",
       "legacy_token": "Oczekiwanie, aż {host} wyśle token urządzenia do Home Assistant na porcie 8889. Gdy Home Assistant czeka, włącz funkcję Remote Control, Smart Control lub Smart Connect zgodnie z instrukcją obsługi Twojego modelu. Może to potrwać do półtorej minuty."
     }
   },
