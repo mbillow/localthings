@@ -978,7 +978,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return {
             "decoding": self._freezer_door_xor(),
             "option": self._entry.options.get(CONF_FREEZER_DOOR_XOR),
-            "coupled_openings": self._xor_detector.openings,
+            "coupling_score": self._xor_detector.score,
         }
 
     def _detect_freezer_door_xor(self, href: str, rep: dict, source: str) -> None:

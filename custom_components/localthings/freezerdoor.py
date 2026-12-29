@@ -28,7 +28,8 @@ FIELD = "x.localthings.freezer_open"
 # The pair lands about 1 s apart (#1091's logs); margin for a slow push.
 SETTLE_S = 2.0
 
-# Coupled fridge openings in a row before the owner is asked (#1322).
+# XorDetector's score at which the owner is asked, and below zero the one that
+# withdraws the question (#1322).
 SUSPECT_OPENINGS = 5
 
 # One live read of the doors: the cooler rep, then the freezer rep.
@@ -149,6 +150,9 @@ class XorDetector:
     pushes don't matter. A polled state must also be read twice: a single
     sample can fall between the two resources changing. This only raises the
     question, because a Family Hub couples its doors the same way (both_open_verdict).
+
+    It keeps a score, because no single change is proof: an encoded freezer
+    reading stays put when both doors move together.
     """
 
     def __init__(self) -> None:
@@ -157,11 +161,11 @@ class XorDetector:
         self._changed_at = float("-inf")
         self._unconfirmed: set[str] = set()
         self._held: tuple[bool, bool] | None = None
-        self.openings = 0
+        self.score = 0
 
     def observe(self, href: str, rep: dict, pushed: bool, now: float) -> bool | None:
-        """True once enough openings in a row were coupled, False when a
-        fridge-door change left the freezer reading alone, else None."""
+        """True when coupled openings raise the score to SUSPECT_OPENINGS, False
+        when separate fridge-door changes lower it to the negative, else None."""
         if href not in (COOLER_HREF, FREEZER_HREF) or (value := _open(rep)) is None:
             return None
         with self._lock:
@@ -184,11 +188,14 @@ class XorDetector:
         if before is None or before[0] == held[0]:
             return None
         if before[1] == held[1]:
-            self.openings = 0
-            return False
+            return self._scored(-1)
         # Counted only from both closed: with the freezer already open, a
         # normal fridge looks the same if it closes as the fridge opens.
         if before != (False, False):
             return None
-        self.openings += 1
-        return True if self.openings == SUSPECT_OPENINGS else None
+        return self._scored(1)
+
+    def _scored(self, change: int) -> bool | None:
+        score = max(-SUSPECT_OPENINGS, min(SUSPECT_OPENINGS, self.score + change))
+        moved, self.score = score != self.score, score
+        return score > 0 if moved and abs(score) == SUSPECT_OPENINGS else None

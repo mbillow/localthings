@@ -62,16 +62,38 @@ def test_five_coupled_openings_raise_the_question_once():
     assert fridge.results == [True]
 
 
-def test_an_opening_the_freezer_does_not_follow_starts_the_count_over():
+def test_both_doors_moving_together_does_not_undo_the_question():
+    """On an encoded fridge the freezer reading then stays put, as it does on
+    an ordinary one."""
     fridge = Fridge()
-    for _ in range(SUSPECT_OPENINGS - 1):
+    for _ in range(SUSPECT_OPENINGS):
         fridge.coupled_opening()
     fridge.push(COOLER_HREF, True, 60)
     fridge.push(COOLER_HREF, False, 20)
-    for _ in range(SUSPECT_OPENINGS - 1):
+    fridge.poll(False, False)
+    assert fridge.results == [True]
+
+
+def test_an_encoded_fridge_often_opened_with_both_doors_is_still_asked():
+    fridge = Fridge()
+    for _ in range(SUSPECT_OPENINGS):
+        for _ in range(3):
+            fridge.coupled_opening()
+        fridge.push(COOLER_HREF, True, 60)
+        fridge.push(COOLER_HREF, False, 20)
+    assert True in fridge.results
+    assert False not in fridge.results
+
+
+def test_separate_doors_withdraw_the_question_in_the_end():
+    fridge = Fridge()
+    for _ in range(SUSPECT_OPENINGS):
         fridge.coupled_opening()
-    assert True not in fridge.results
-    assert False in fridge.results
+    for _ in range(SUSPECT_OPENINGS):
+        fridge.push(COOLER_HREF, True, 60)
+        fridge.push(COOLER_HREF, False, 20)
+    fridge.poll(False, False)
+    assert fridge.results == [True, False]
 
 
 def test_a_freezer_that_never_reports_open_is_not_flagged():
@@ -81,19 +103,7 @@ def test_a_freezer_that_never_reports_open_is_not_flagged():
         fridge.push(COOLER_HREF, True, 60)
         fridge.push(COOLER_HREF, False, 20)
     fridge.poll(False, False)
-    assert set(fridge.results) == {False}
-
-
-def test_a_family_hub_opened_with_the_freezer_open_is_withdrawn():
-    """#1171: an upper door forces Open, so an open freezer stays Open."""
-    fridge = Fridge()
-    for _ in range(SUSPECT_OPENINGS):
-        fridge.coupled_opening()
-    fridge.push(FREEZER_HREF, True, 60)
-    assert fridge.results == [True]
-    fridge.push(COOLER_HREF, True, 30)
-    fridge.poll(True, True)
-    assert fridge.results == [True, False]
+    assert fridge.results == [False]
 
 
 def test_the_freezer_door_alone_counts_for_nothing():
@@ -103,7 +113,7 @@ def test_the_freezer_door_alone_counts_for_nothing():
         fridge.push(FREEZER_HREF, False, 20)
     fridge.poll(False, False)
     assert fridge.results == []
-    assert fridge.detector.openings == 0
+    assert fridge.detector.score == 0
 
 
 def test_a_freezer_closed_as_the_fridge_opens_is_not_an_opening():

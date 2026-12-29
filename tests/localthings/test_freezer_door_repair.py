@@ -189,19 +189,21 @@ async def test_not_asked_while_already_decoding(hass: HomeAssistant, mock_entry)
     assert _issue(hass, mock_entry) is None
 
 
-async def test_a_separate_opening_withdraws_an_unanswered_repair_only(
+async def test_separate_openings_withdraw_an_unanswered_repair_only(
     hass: HomeAssistant, mock_entry
 ):
     coordinator = await _load(hass, mock_entry)
     await _openings(hass, coordinator, 5)
     assert _issue(hass, mock_entry) is not None
     await _openings(hass, coordinator, 1, coupled=False)
+    assert _issue(hass, mock_entry) is not None
+    await _openings(hass, coordinator, 6, coupled=False)
     assert _issue(hass, mock_entry) is None
 
-    await _openings(hass, coordinator, 6)
+    await _openings(hass, coordinator, 11)
     ir.async_ignore_issue(hass, DOMAIN, _issue(hass, mock_entry).issue_id, True)
-    await _openings(hass, coordinator, 1, coupled=False)
-    await _openings(hass, coordinator, 6)
+    await _openings(hass, coordinator, 6, coupled=False)
+    await _openings(hass, coordinator, 11)
     assert _issue(hass, mock_entry).dismissed_version is not None
 
 
