@@ -3309,7 +3309,9 @@
           "debug_write": "Debug: scrivi su una risorsa",
           "camera_casting": "Trasmissione telecamere",
           "push_input_changes": "Cambi di ingresso immediati",
-          "wake_mac": "Indirizzo Wake-on-LAN"
+          "wake_mac": "Indirizzo Wake-on-LAN",
+          "freezer_door": "Sportello congelatore",
+          "power_correction": "Correzione della potenza"
         }
       },
       "settings": {
@@ -3409,6 +3411,21 @@
         "data": {
           "wake_mac": "Indirizzo MAC"
         }
+      },
+      "freezer_door": {
+        "title": "Sportello congelatore",
+        "description": "Attiva questa opzione solo se lo sportello del congelatore risulta aperto quando è aperto solo quello del frigorifero e chiuso quando sono aperti entrambi. LocalThings ricava allora lo stato reale dello sportello del congelatore dalle due letture. Lo stato si aggiorna circa 2 secondi più tardi.",
+        "data": {
+          "freezer_door_xor": "Ricava lo sportello del congelatore dalle letture di entrambi gli sportelli"
+        }
+      },
+      "power_correction": {
+        "title": "Correzione della potenza",
+        "description": "Alcuni frigoriferi segnalano circa 15 volte più potenza di quella che consumano. LocalThings confronta la potenza con il contatore di energia, operazione che richiede almeno un giorno, e chiede conferma prima di correggere qualsiasi valore.\n\nFattore in uso: {factor}\n\nAttivare o disattivare la correzione provoca un salto nella cronologia della potenza. Una nuova misurazione elimina il fattore e mostra la potenza non corretta finché non ne accetti uno nuovo.",
+        "data": {
+          "power_correction": "Correggi la potenza quando risulta troppo alta",
+          "restart_power_calibration": "Elimina il fattore e misura di nuovo"
+        }
       }
     },
     "error": {
@@ -3437,6 +3454,51 @@
     "removed_entities": {
       "title": "Entità rimosse da {device_name}",
       "description": "LocalThings ha rimosso da {device_name} entità che non fornisce più, di solito perché in questa versione sono diventate un altro tipo di entità. Queste automazioni e questi script vi fanno ancora riferimento:\n\n{entities}\n\nAggiornali per usare le entità sostitutive nella pagina del dispositivo, quindi ignora questo avviso."
+    },
+    "freezer_door_encoded": {
+      "title": "Lo sportello del congelatore di {device_name} potrebbe essere errato",
+      "fix_flow": {
+        "step": {
+          "freezer_open": {
+            "title": "Controlla lo sportello del congelatore di {device_name}",
+            "description": "Ogni volta che lo sportello del frigorifero si apre o si chiude, in Home Assistant cambia anche quello del congelatore. Alcuni frigoriferi segnalano gli sportelli in questo modo e LocalThings può ricavarne lo stato reale dello sportello del congelatore.\n\nUn breve test mostra se il tuo è uno di questi. Apri solo lo sportello del congelatore, lascialo aperto e continua. Il controllo richiede alcuni secondi."
+          },
+          "both_open": {
+            "title": "Controlla lo sportello del congelatore di {device_name}",
+            "description": "Lascia aperto lo sportello del congelatore, apri anche quello del frigorifero e continua."
+          }
+        },
+        "error": {
+          "fridge_open": "Lo sportello del frigorifero risulta aperto. Chiudilo, lascia aperto quello del congelatore e riprova.",
+          "freezer_closed": "Lo sportello del congelatore non risulta ancora aperto. Aprilo e riprova.",
+          "fridge_closed": "Lo sportello del frigorifero non risulta ancora aperto. Tieni aperti entrambi gli sportelli e riprova.",
+          "unsettled": "Gli sportelli sono cambiati durante il test. Lasciali come sono e riprova.",
+          "cannot_read": "LocalThings non è riuscito a leggere gli sportelli. Controlla che il frigorifero sia connesso e riprova."
+        },
+        "abort": {
+          "not_encoded": "Lo sportello del congelatore risulta aperto mentre entrambi gli sportelli sono aperti, quindi questo frigorifero non li segnala in quel modo. Non è stato modificato nulla e LocalThings non lo chiederà più.\n\nPuoi comunque modificare questa opzione per {device_name} in Configura > Sportello congelatore.",
+          "not_loaded": "Questo dispositivo non è ancora connesso. Riprova dopo il caricamento."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "La potenza di {device_name} risulta troppo alta",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Correggere la potenza di {device_name}?",
+            "description": "Questo frigorifero segnala circa {factor} volte più potenza di quanto risulta dal suo contatore di energia. In media ha segnalato {reported} W, mentre il contatore indica circa {counted} W.\n\nLocalThings può dividere la potenza per questo fattore. La cronologia della potenza mostrerà allora un calo improvviso, perché i valori già registrati non cambiano. Il totale di energia resta invariato.\n\nLocalThings continua a perfezionare il fattore per alcuni giorni, poi non lo modifica più. Puoi disattivare la correzione in Configura > Correzione della potenza.",
+            "menu_options": {
+              "apply": "Correggi la potenza",
+              "decline": "Lascia così e non chiedere più"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "Dalle ultime letture la potenza non risulta più troppo alta, quindi non è stato modificato nulla.",
+          "not_loaded": "Questo dispositivo non è ancora connesso. Riprova dopo il caricamento."
+        }
+      }
     }
   },
   "exceptions": {

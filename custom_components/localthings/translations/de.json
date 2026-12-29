@@ -3309,7 +3309,9 @@
           "forget_learned_modes": "Gemerkte Modi vergessen",
           "camera_casting": "Kamera-Übertragung",
           "push_input_changes": "Sofortige Eingangswechsel",
-          "wake_mac": "Wake-on-LAN-Adresse"
+          "wake_mac": "Wake-on-LAN-Adresse",
+          "freezer_door": "Gefrierschranktür",
+          "power_correction": "Leistungskorrektur"
         }
       },
       "settings": {
@@ -3409,6 +3411,21 @@
         "data": {
           "wake_mac": "MAC-Adresse"
         }
+      },
+      "freezer_door": {
+        "title": "Gefrierschranktür",
+        "description": "Schalten Sie dies nur ein, wenn die Gefrierschranktür als offen angezeigt wird, obwohl nur die Kühlschranktür offen ist, und als geschlossen, wenn beide Türen offen sind. LocalThings ermittelt dann aus beiden Werten den tatsächlichen Zustand der Gefrierschranktür. Er wird dadurch etwa 2 Sekunden später aktualisiert.",
+        "data": {
+          "freezer_door_xor": "Gefrierschranktür aus beiden Türwerten ermitteln"
+        }
+      },
+      "power_correction": {
+        "title": "Leistungskorrektur",
+        "description": "Manche Kühlschränke melden etwa 15-mal so viel Leistung, wie sie verbrauchen. LocalThings vergleicht die Leistung mit dem Energiezähler, was mindestens einen Tag dauert, und fragt Sie, bevor etwas korrigiert wird.\n\nVerwendeter Faktor: {factor}\n\nWenn Sie die Korrektur ein- oder ausschalten, springt der Leistungsverlauf. Bei einer neuen Messung wird der Faktor verworfen und die Leistung unkorrigiert angezeigt, bis Sie einen neuen annehmen.",
+        "data": {
+          "power_correction": "Leistung korrigieren, wenn sie zu hoch angezeigt wird",
+          "restart_power_calibration": "Faktor verwerfen und neu messen"
+        }
       }
     },
     "error": {
@@ -3437,6 +3454,51 @@
     "removed_entities": {
       "title": "Entitäten von {device_name} entfernt",
       "description": "LocalThings hat Entitäten von {device_name} entfernt, die es nicht mehr bereitstellt, meist weil sie in dieser Version zu einer anderen Art von Entität geworden sind. Diese Automationen und Skripte verweisen noch auf sie:\n\n{entities}\n\nStelle sie auf die Ersatzentitäten auf der Geräteseite um und schließe dann diesen Hinweis."
+    },
+    "freezer_door_encoded": {
+      "title": "Gefrierschranktür von {device_name} wird eventuell falsch angezeigt",
+      "fix_flow": {
+        "step": {
+          "freezer_open": {
+            "title": "Gefrierschranktür von {device_name} prüfen",
+            "description": "Jedes Mal, wenn die Kühlschranktür geöffnet oder geschlossen wird, ändert sich in Home Assistant auch die Gefrierschranktür. Manche Kühlschränke melden ihre Türen auf diese Weise, und LocalThings kann daraus den tatsächlichen Zustand der Gefrierschranktür ermitteln.\n\nEin kurzer Test zeigt, ob Ihrer dazugehört. Öffnen Sie nur die Gefrierschranktür, lassen Sie sie offen und fahren Sie dann fort. Die Prüfung dauert einige Sekunden."
+          },
+          "both_open": {
+            "title": "Gefrierschranktür von {device_name} prüfen",
+            "description": "Lassen Sie die Gefrierschranktür offen, öffnen Sie zusätzlich die Kühlschranktür und fahren Sie dann fort."
+          }
+        },
+        "error": {
+          "fridge_open": "Die Kühlschranktür wird als offen gemeldet. Schließen Sie sie, lassen Sie die Gefrierschranktür offen und versuchen Sie es erneut.",
+          "freezer_closed": "Die Gefrierschranktür wird noch nicht als offen gemeldet. Öffnen Sie sie und versuchen Sie es erneut.",
+          "fridge_closed": "Die Kühlschranktür wird noch nicht als offen gemeldet. Lassen Sie beide Türen offen und versuchen Sie es erneut.",
+          "unsettled": "Die Türen haben sich während des Tests geändert. Lassen Sie sie so, wie sie sind, und versuchen Sie es erneut.",
+          "cannot_read": "LocalThings konnte die Türen nicht auslesen. Prüfen Sie, ob der Kühlschrank verbunden ist, und versuchen Sie es erneut."
+        },
+        "abort": {
+          "not_encoded": "Die Gefrierschranktür wird als offen gemeldet, während beide Türen offen sind. Dieser Kühlschrank meldet seine Türen also nicht auf diese Weise. Es wurde nichts geändert, und LocalThings fragt nicht noch einmal.\n\nSie können dies für {device_name} weiterhin unter Konfigurieren > Gefrierschranktür ändern.",
+          "not_loaded": "Dieses Gerät ist noch nicht verbunden. Versuchen Sie es erneut, sobald es geladen wurde."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "Leistung von {device_name} wird zu hoch angezeigt",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Leistung von {device_name} korrigieren?",
+            "description": "Dieser Kühlschrank meldet etwa {factor}-mal so viel Leistung, wie sein eigener Energiezähler ergibt. Im Durchschnitt hat er {reported} W gemeldet, laut Zähler sind es etwa {counted} W.\n\nLocalThings kann die Leistung durch diesen Faktor teilen. Im Leistungsverlauf erscheint dann ein plötzlicher Abfall, weil bereits aufgezeichnete Werte unverändert bleiben. Der Energiezähler ändert sich nicht.\n\nLocalThings verbessert den Faktor noch einige Tage lang und lässt ihn danach unverändert. Sie können die Korrektur unter Konfigurieren > Leistungskorrektur ausschalten.",
+            "menu_options": {
+              "apply": "Leistung korrigieren",
+              "decline": "Unverändert lassen und nicht mehr fragen"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "Nach den neuesten Messwerten ist die Leistung nicht mehr zu hoch, daher wurde nichts geändert.",
+          "not_loaded": "Dieses Gerät ist noch nicht verbunden. Versuchen Sie es erneut, sobald es geladen wurde."
+        }
+      }
     }
   },
   "exceptions": {

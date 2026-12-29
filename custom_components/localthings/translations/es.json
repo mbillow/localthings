@@ -201,7 +201,9 @@
           "debug_write": "Depuración: escribir en un recurso",
           "camera_casting": "Transmisión de cámaras",
           "push_input_changes": "Cambios de entrada al instante",
-          "wake_mac": "Dirección Wake-on-LAN"
+          "wake_mac": "Dirección Wake-on-LAN",
+          "freezer_door": "Puerta del congelador",
+          "power_correction": "Corrección de potencia"
         }
       },
       "settings": {
@@ -301,6 +303,21 @@
         "data": {
           "wake_mac": "Dirección MAC"
         }
+      },
+      "freezer_door": {
+        "title": "Puerta del congelador",
+        "description": "Activa esta opción solo si la puerta del congelador aparece como abierta cuando solo está abierta la del frigorífico, y como cerrada cuando ambas están abiertas. LocalThings deduce entonces el estado real de la puerta del congelador a partir de las dos lecturas. Ese estado se actualiza unos 2 segundos más tarde.",
+        "data": {
+          "freezer_door_xor": "Deducir la puerta del congelador a partir de las lecturas de ambas puertas"
+        }
+      },
+      "power_correction": {
+        "title": "Corrección de potencia",
+        "description": "Algunos frigoríficos indican unas 15 veces más potencia de la que consumen. LocalThings compara la potencia con el contador de energía, lo que tarda al menos un día, y te pregunta antes de corregir nada.\n\nFactor en uso: {factor}\n\nActivar o desactivar la corrección provoca un salto en el historial de potencia. Al medir de nuevo se olvida el factor y se muestra la potencia sin corregir hasta que aceptes uno nuevo.",
+        "data": {
+          "power_correction": "Corregir la potencia cuando aparece demasiado alta",
+          "restart_power_calibration": "Olvidar el factor y medir de nuevo"
+        }
       }
     },
     "error": {
@@ -329,6 +346,51 @@
     "removed_entities": {
       "title": "Entidades eliminadas de {device_name}",
       "description": "LocalThings ha eliminado de {device_name} entidades que ya no proporciona, normalmente porque en esta versión pasaron a ser otro tipo de entidad. Estas automatizaciones y scripts aún hacen referencia a ellas:\n\n{entities}\n\nActualízalos para usar las entidades de reemplazo de la página del dispositivo y luego descarta este aviso."
+    },
+    "freezer_door_encoded": {
+      "title": "La puerta del congelador de {device_name} podría mostrarse mal",
+      "fix_flow": {
+        "step": {
+          "freezer_open": {
+            "title": "Comprobar la puerta del congelador de {device_name}",
+            "description": "Cada vez que se abre o se cierra la puerta del frigorífico, en Home Assistant también cambia la del congelador. Algunos frigoríficos informan de sus puertas de esta forma, y LocalThings puede deducir a partir de ello el estado real de la puerta del congelador.\n\nUna prueba breve muestra si el tuyo es uno de ellos. Abre solo la puerta del congelador, déjala abierta y continúa. La comprobación tarda unos segundos."
+          },
+          "both_open": {
+            "title": "Comprobar la puerta del congelador de {device_name}",
+            "description": "Deja abierta la puerta del congelador, abre también la del frigorífico y continúa."
+          }
+        },
+        "error": {
+          "fridge_open": "La puerta del frigorífico aparece como abierta. Ciérrala, deja abierta la del congelador e inténtalo de nuevo.",
+          "freezer_closed": "La puerta del congelador aún no aparece como abierta. Ábrela e inténtalo de nuevo.",
+          "fridge_closed": "La puerta del frigorífico aún no aparece como abierta. Mantén ambas puertas abiertas e inténtalo de nuevo.",
+          "unsettled": "Las puertas cambiaron durante la prueba. Déjalas como están e inténtalo de nuevo.",
+          "cannot_read": "LocalThings no pudo leer las puertas. Comprueba que el frigorífico esté conectado e inténtalo de nuevo."
+        },
+        "abort": {
+          "not_encoded": "La puerta del congelador aparece como abierta con ambas puertas abiertas, así que este frigorífico no informa de sus puertas de esa forma. No se ha cambiado nada y LocalThings no volverá a preguntar.\n\nAún puedes cambiar esto para {device_name} en Configurar > Puerta del congelador.",
+          "not_loaded": "Este dispositivo aún no está conectado. Inténtalo de nuevo cuando se haya cargado."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "La potencia de {device_name} aparece demasiado alta",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "¿Corregir la potencia de {device_name}?",
+            "description": "Este frigorífico indica unas {factor} veces más potencia de la que resulta de su propio contador de energía. De media indicó {reported} W, mientras que el contador muestra unos {counted} W.\n\nLocalThings puede dividir la potencia por este factor. El historial de potencia mostrará entonces una bajada brusca, porque los valores ya registrados no cambian. El total de energía sigue igual.\n\nLocalThings sigue afinando el factor durante unos días y después ya no lo cambia. Puedes desactivar la corrección en Configurar > Corrección de potencia.",
+            "menu_options": {
+              "apply": "Corregir la potencia",
+              "decline": "Dejarla como está y no volver a preguntar"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "Las últimas lecturas ya no muestran una potencia demasiado alta, así que no se ha cambiado nada.",
+          "not_loaded": "Este dispositivo aún no está conectado. Inténtalo de nuevo cuando se haya cargado."
+        }
+      }
     }
   },
   "exceptions": {

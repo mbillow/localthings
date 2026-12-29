@@ -200,6 +200,16 @@ async def async_get_config_entry_diagnostics(
                 ),
                 **cloud_courses,
             },
+            # Whether the freezer door is decoded (freezerdoor.py, #1322), and
+            # how strongly its openings look like it needs to be.
+            "freezer_door": coordinator.freezer_door_diagnostics()
+            if coordinator.has_freezer_door_pair
+            else None,
+            # What the power is divided by, and what that was measured from
+            # (powerscale.py, #1156). `resources` keeps the reported power.
+            "power_correction": coordinator.power_correction_diagnostics()
+            if coordinator.can_correct_power
+            else None,
             "integration_version": integration.version,
             "smartthings_local_version": stl_version,
             "observe_mode": coordinator.observe_mode,

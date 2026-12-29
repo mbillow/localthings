@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import inspect
 import json
+import time
+from types import SimpleNamespace
 from typing import ClassVar
 
 import pytest
@@ -218,7 +220,11 @@ async def test_a_full_read_that_outlasts_the_wait_gets_a_second_try(
     hass: HomeAssistant, tv, monkeypatch
 ) -> None:
     clock = [1000.0]
-    monkeypatch.setattr(config_flow.time, "monotonic", lambda: clock[0])
+    # A stand-in for the module's `time`, not the shared one: asyncio runs its
+    # timeouts on that, and the jump below would expire the flow's own wait.
+    monkeypatch.setattr(
+        config_flow, "time", SimpleNamespace(monotonic=lambda: clock[0], sleep=time.sleep)
+    )
     tv.half_started = 1
     real = tv.read
 

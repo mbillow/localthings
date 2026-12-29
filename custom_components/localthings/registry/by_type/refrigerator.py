@@ -86,6 +86,7 @@ _OVEN_TEMPLATE = (
 
 REGISTRY = DeviceRegistry(
     name="refrigerator",
+    calibrates_power=True,
     capabilities=_build(
         [
             *ignored.IGNORED,

@@ -3309,7 +3309,9 @@
           "debug_write": "Ladění: zápis do prostředku",
           "camera_casting": "Přenos kamer",
           "push_input_changes": "Okamžité změny vstupu",
-          "wake_mac": "Adresa Wake-on-LAN"
+          "wake_mac": "Adresa Wake-on-LAN",
+          "freezer_door": "Dvířka mrazáku",
+          "power_correction": "Oprava výkonu"
         }
       },
       "settings": {
@@ -3409,6 +3411,21 @@
         "data": {
           "wake_mac": "Adresa MAC"
         }
+      },
+      "freezer_door": {
+        "title": "Dvířka mrazáku",
+        "description": "Zapněte jen tehdy, když se dvířka mrazáku zobrazují jako otevřená, i když jsou otevřená pouze dvířka chladničky, a jako zavřená, když jsou otevřená obojí. LocalThings pak zjistí skutečný stav dvířek mrazáku z obou údajů. Stav dvířek mrazáku se pak aktualizuje asi o 2 sekundy později.",
+        "data": {
+          "freezer_door_xor": "Zjišťovat dvířka mrazáku z údajů obou dvířek"
+        }
+      },
+      "power_correction": {
+        "title": "Oprava výkonu",
+        "description": "Některé chladničky hlásí asi 15krát vyšší výkon, než skutečně odebírají. LocalThings porovnává výkon s počítadlem energie, což trvá alespoň den, a před jakoukoli opravou se vás zeptá.\n\nPoužívaný koeficient: {factor}\n\nZapnutí nebo vypnutí opravy způsobí skok v historii výkonu. Nové měření koeficient zapomene a výkon se zobrazuje bez opravy, dokud nepřijmete nový.",
+        "data": {
+          "power_correction": "Opravovat výkon, když se zobrazuje příliš vysoký",
+          "restart_power_calibration": "Zapomenout koeficient a měřit znovu"
+        }
       }
     },
     "error": {
@@ -3437,6 +3454,51 @@
     "removed_entities": {
       "title": "Z {device_name} byly odebrány entity",
       "description": "LocalThings odebral z {device_name} entity, které už neposkytuje, obvykle proto, že se v této verzi změnily na jiný druh entity. Tyto automatizace a skripty na ně stále odkazují:\n\n{entities}\n\nUpravte je tak, aby používaly náhradní entity na stránce zařízení, a pak toto upozornění zavřete."
+    },
+    "freezer_door_encoded": {
+      "title": "Dvířka mrazáku u {device_name} se možná zobrazují chybně",
+      "fix_flow": {
+        "step": {
+          "freezer_open": {
+            "title": "Kontrola dvířek mrazáku u {device_name}",
+            "description": "Při každém otevření nebo zavření dvířek chladničky se v Home Assistant změní i dvířka mrazáku. Některé chladničky hlásí dvířka tímto způsobem a LocalThings z toho dokáže zjistit skutečný stav dvířek mrazáku.\n\nKrátký test ukáže, zda k nim patří i ta vaše. Otevřete jen dvířka mrazáku, nechte je otevřená a pokračujte. Kontrola trvá několik sekund."
+          },
+          "both_open": {
+            "title": "Kontrola dvířek mrazáku u {device_name}",
+            "description": "Nechte dvířka mrazáku otevřená, otevřete i dvířka chladničky a pokračujte."
+          }
+        },
+        "error": {
+          "fridge_open": "Dvířka chladničky se hlásí jako otevřená. Zavřete je, dvířka mrazáku nechte otevřená a zkuste to znovu.",
+          "freezer_closed": "Dvířka mrazáku se zatím nehlásí jako otevřená. Otevřete je a zkuste to znovu.",
+          "fridge_closed": "Dvířka chladničky se zatím nehlásí jako otevřená. Nechte obojí dvířka otevřená a zkuste to znovu.",
+          "unsettled": "Stav dvířek se během testu změnil. Nechte je tak, jak jsou, a zkuste to znovu.",
+          "cannot_read": "LocalThings nedokázal stav dvířek načíst. Zkontrolujte, zda je chladnička připojená, a zkuste to znovu."
+        },
+        "abort": {
+          "not_encoded": "Dvířka mrazáku se hlásí jako otevřená, když jsou otevřená obojí dvířka, takže tato chladnička dvířka tímto způsobem nehlásí. Nic se nezměnilo a LocalThings se už nebude ptát.\n\nPro {device_name} to můžete kdykoli změnit v Konfigurovat > Dvířka mrazáku.",
+          "not_loaded": "Toto zařízení ještě není připojeno. Zkuste to znovu, až se načte."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "Výkon zařízení {device_name} se zobrazuje příliš vysoký",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Opravit výkon zařízení {device_name}?",
+            "description": "Tato chladnička hlásí asi {factor}krát vyšší výkon, než odpovídá jejímu vlastnímu počítadlu energie. V průměru hlásila {reported} W, zatímco podle počítadla je to asi {counted} W.\n\nLocalThings může výkon tímto koeficientem vydělit. V historii výkonu se pak objeví náhlý pokles, protože už zaznamenané hodnoty se nezmění. Celková energie zůstane stejná.\n\nLocalThings bude koeficient ještě několik dní zpřesňovat a pak už ho nezmění. Opravu můžete vypnout v Konfigurovat > Oprava výkonu.",
+            "menu_options": {
+              "apply": "Opravit výkon",
+              "decline": "Nechat beze změny a už se neptat"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "Podle posledních údajů už výkon není příliš vysoký, takže se nic nezměnilo.",
+          "not_loaded": "Toto zařízení ještě není připojeno. Zkuste to znovu, až se načte."
+        }
+      }
     }
   },
   "exceptions": {

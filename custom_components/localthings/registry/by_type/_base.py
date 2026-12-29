@@ -41,6 +41,10 @@ class DeviceRegistry:
     # each session subscribes to them, and polling goes on as before. A read
     # that finds one of those fields changed without a push subscribes again.
     pushed_hrefs: Mapping[str, frozenset[str]] = field(default_factory=dict)
+    # Whether power_watts is checked against the energy counter for a reading
+    # many times too high (powerscale.py). Only a family that always runs, and
+    # whose real average draw is known to be small.
+    calibrates_power: bool = False
 
 
 def unpolled(*groups: Iterable[Capability]) -> list[Capability]:

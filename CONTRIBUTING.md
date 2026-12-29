@@ -63,6 +63,8 @@ custom_components/localthings/
   legacy_http*.py      The 8888/HTTPS appliance family: translation, transport, TLS, token exchange
   coordinator.py       Polling and push updates, restoring state for an offline appliance, writes
   observe.py           CoAP Observe push updates on top of the coordinator
+  powerscale.py        Measures by how much a refrigerator's power reads too high
+  repairs.py           Fix flows for the repairs a user can act on
   diagnostics.py       The redacted diagnostics download
   services.py          The read_resource and write_resource actions
   services.yaml        Selectors and descriptions for those actions

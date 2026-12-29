@@ -3309,7 +3309,9 @@
           "debug_write": "Débogage : écrire dans une ressource",
           "camera_casting": "Diffusion des caméras",
           "push_input_changes": "Changements d'entrée instantanés",
-          "wake_mac": "Adresse Wake-on-LAN"
+          "wake_mac": "Adresse Wake-on-LAN",
+          "freezer_door": "Porte du congélateur",
+          "power_correction": "Correction de la puissance"
         }
       },
       "settings": {
@@ -3409,6 +3411,21 @@
         "data": {
           "wake_mac": "Adresse MAC"
         }
+      },
+      "freezer_door": {
+        "title": "Porte du congélateur",
+        "description": "Activez ce réglage uniquement si la porte du congélateur s'affiche comme ouverte quand seule celle du réfrigérateur est ouverte, et comme fermée quand les deux sont ouvertes. LocalThings déduit alors l'état réel de la porte du congélateur des deux lectures. Cet état est mis à jour environ 2 secondes plus tard.",
+        "data": {
+          "freezer_door_xor": "Déduire la porte du congélateur des lectures des deux portes"
+        }
+      },
+      "power_correction": {
+        "title": "Correction de la puissance",
+        "description": "Certains réfrigérateurs indiquent environ 15 fois plus de puissance qu'ils n'en consomment. LocalThings compare la puissance au compteur d'énergie, ce qui prend au moins un jour, et vous demande votre accord avant toute correction.\n\nFacteur utilisé : {factor}\n\nActiver ou désactiver la correction provoque un saut dans l'historique de puissance. Une nouvelle mesure oublie le facteur et affiche la puissance non corrigée jusqu'à ce que vous en acceptiez un nouveau.",
+        "data": {
+          "power_correction": "Corriger la puissance quand elle est trop élevée",
+          "restart_power_calibration": "Oublier le facteur et mesurer à nouveau"
+        }
       }
     },
     "error": {
@@ -3437,6 +3454,51 @@
     "removed_entities": {
       "title": "Entités supprimées de {device_name}",
       "description": "LocalThings a supprimé de {device_name} des entités qu'il ne fournit plus, généralement parce qu'elles sont devenues un autre type d'entité dans cette version. Ces automatisations et scripts y font encore référence :\n\n{entities}\n\nMettez-les à jour pour utiliser les entités de remplacement de la page de l'appareil, puis ignorez cet avis."
+    },
+    "freezer_door_encoded": {
+      "title": "La porte du congélateur de {device_name} est peut-être mal affichée",
+      "fix_flow": {
+        "step": {
+          "freezer_open": {
+            "title": "Vérifier la porte du congélateur de {device_name}",
+            "description": "Chaque fois que la porte du réfrigérateur s'ouvre ou se ferme, celle du congélateur change aussi dans Home Assistant. Certains réfrigérateurs signalent leurs portes de cette façon, et LocalThings peut en déduire l'état réel de la porte du congélateur.\n\nUn court test montre si le vôtre en fait partie. Ouvrez uniquement la porte du congélateur, laissez-la ouverte, puis continuez. La vérification dure quelques secondes."
+          },
+          "both_open": {
+            "title": "Vérifier la porte du congélateur de {device_name}",
+            "description": "Laissez la porte du congélateur ouverte, ouvrez aussi celle du réfrigérateur, puis continuez."
+          }
+        },
+        "error": {
+          "fridge_open": "La porte du réfrigérateur est signalée comme ouverte. Fermez-la, laissez celle du congélateur ouverte et réessayez.",
+          "freezer_closed": "La porte du congélateur n'est pas encore signalée comme ouverte. Ouvrez-la et réessayez.",
+          "fridge_closed": "La porte du réfrigérateur n'est pas encore signalée comme ouverte. Laissez les deux portes ouvertes et réessayez.",
+          "unsettled": "L'état des portes a changé pendant le test. Laissez-les telles quelles et réessayez.",
+          "cannot_read": "LocalThings n'a pas pu lire l'état des portes. Vérifiez que le réfrigérateur est connecté, puis réessayez."
+        },
+        "abort": {
+          "not_encoded": "La porte du congélateur est signalée comme ouverte quand les deux portes sont ouvertes : ce réfrigérateur ne signale donc pas ses portes de cette façon. Rien n'a été modifié et LocalThings ne posera plus la question.\n\nVous pouvez toujours modifier ce réglage pour {device_name} dans Configurer > Porte du congélateur.",
+          "not_loaded": "Cet appareil n'est pas encore connecté. Réessayez une fois qu'il est chargé."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "La puissance de {device_name} affichée est trop élevée",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Corriger la puissance de {device_name} ?",
+            "description": "Ce réfrigérateur indique environ {factor} fois plus de puissance que ce que donne son propre compteur d'énergie. Il a indiqué {reported} W en moyenne, alors que le compteur donne environ {counted} W.\n\nLocalThings peut diviser la puissance par ce facteur. L'historique de puissance montrera alors une chute soudaine, car les valeurs déjà enregistrées ne changent pas. Le total d'énergie reste le même.\n\nLocalThings continue d'affiner le facteur pendant quelques jours, puis n'y touche plus. Vous pouvez désactiver la correction dans Configurer > Correction de la puissance.",
+            "menu_options": {
+              "apply": "Corriger la puissance",
+              "decline": "Laisser tel quel et ne plus demander"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "D'après les dernières lectures, la puissance n'est plus trop élevée : rien n'a été modifié.",
+          "not_loaded": "Cet appareil n'est pas encore connecté. Réessayez une fois qu'il est chargé."
+        }
+      }
     }
   },
   "exceptions": {

@@ -3309,7 +3309,9 @@
           "debug_write": "Debug: write to a resource",
           "camera_casting": "Camera casting",
           "push_input_changes": "Instant input changes",
-          "wake_mac": "Wake-on-LAN address"
+          "wake_mac": "Wake-on-LAN address",
+          "freezer_door": "Freezer door",
+          "power_correction": "Power correction"
         }
       },
       "settings": {
@@ -3409,6 +3411,21 @@
         "data": {
           "wake_mac": "MAC address"
         }
+      },
+      "freezer_door": {
+        "title": "Freezer door",
+        "description": "Turn this on only if the freezer door shows as open when just the fridge door is open, and as closed when both doors are open. LocalThings then works out the real freezer door from both readings. The freezer door then updates about 2 seconds later.",
+        "data": {
+          "freezer_door_xor": "Work out the freezer door from both door readings"
+        }
+      },
+      "power_correction": {
+        "title": "Power correction",
+        "description": "Some refrigerators report about 15 times more power than they use. LocalThings compares the power with the energy counter, which takes at least a day, and asks you before it corrects anything.\n\nFactor in use: {factor}\n\nTurning the correction on or off makes the power history jump. Measuring again forgets the factor and shows the uncorrected power until you accept a new one.",
+        "data": {
+          "power_correction": "Correct the power when it reads too high",
+          "restart_power_calibration": "Forget the factor and measure again"
+        }
       }
     },
     "error": {
@@ -3437,6 +3454,51 @@
     "removed_entities": {
       "title": "Entities removed from {device_name}",
       "description": "LocalThings removed entities from {device_name} that it no longer provides, usually because they became a different kind of entity in this release. These automations and scripts still refer to them:\n\n{entities}\n\nUpdate them to use the replacement entities on the device page, then dismiss this notice."
+    },
+    "freezer_door_encoded": {
+      "title": "Freezer door of {device_name} may read wrong",
+      "fix_flow": {
+        "step": {
+          "freezer_open": {
+            "title": "Check the freezer door of {device_name}",
+            "description": "Each time the fridge door opens or closes, the freezer door changes in Home Assistant too. Some fridges report their doors this way, and LocalThings can work out the real freezer door from it.\n\nA short test shows whether yours is one of them. Open only the freezer door, leave it open, then continue. The check takes a few seconds."
+          },
+          "both_open": {
+            "title": "Check the freezer door of {device_name}",
+            "description": "Leave the freezer door open and open the fridge door too, then continue."
+          }
+        },
+        "error": {
+          "fridge_open": "The fridge door reads as open. Close it, leave the freezer door open and try again.",
+          "freezer_closed": "The freezer door doesn't read as open yet. Open it and try again.",
+          "fridge_closed": "The fridge door doesn't read as open yet. Keep both doors open and try again.",
+          "unsettled": "The doors changed during the test. Leave them as they are and try again.",
+          "cannot_read": "LocalThings couldn't read the doors. Check that the fridge is connected, then try again."
+        },
+        "abort": {
+          "not_encoded": "The freezer door reads as open while both doors are open, so this fridge doesn't report its doors that way. Nothing was changed, and LocalThings won't ask again.\n\nYou can still change this for {device_name} under Configure > Freezer door.",
+          "not_loaded": "This device isn't connected yet. Try again once it has loaded."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "Power of {device_name} reads too high",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Correct the power of {device_name}?",
+            "description": "This refrigerator reports about {factor} times more power than its own energy counter adds up to. It reported {reported} W on average, while the counter shows about {counted} W.\n\nLocalThings can divide the power by this factor. Your power history will then show a sudden drop, because values that are already recorded don't change. The energy total stays as it is.\n\nLocalThings keeps improving the factor for some days and then leaves it alone. You can turn the correction off under Configure > Power correction.",
+            "menu_options": {
+              "apply": "Correct the power",
+              "decline": "Leave it as it is and don't ask again"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "The latest readings no longer show that the power is too high, so nothing was changed.",
+          "not_loaded": "This device isn't connected yet. Try again once it has loaded."
+        }
+      }
     }
   },
   "exceptions": {
