@@ -911,6 +911,44 @@ FIRMWARE_UPDATE = Capability(
     ),
 )
 
+
+def _accessibility_value(v):
+    if not isinstance(v, dict):
+        return None
+    value = v.get("value")
+    if value == "on":
+        return True
+    if value == "off":
+        return False
+    return None
+
+
+def _accessibility_sensor(key, field, icon):
+    return BinarySensorDesc(
+        key=key,
+        field=field,
+        icon=icon,
+        entity_category="diagnostic",
+        enabled_default=False,
+        value_fn=_accessibility_value,
+        exists_fn=lambda rep, resources, f=field: isinstance(rep.get(f), dict),
+    )
+
+
+# Shared by Family Hub fridges, washers and dryers. Each setting nests
+# {value: "on"/"off", supportedValues: [...]}; writes timed out live on a
+# 24K_REF_LCD_FHUB9.0, so these stay read-only (issue #823).
+ACCESSIBILITY = Capability(
+    href="/accessibility/vs/0",
+    poll_tier="cold",
+    entities=(
+        _accessibility_sensor("voice_guide", "voiceguide", "mdi:account-voice"),
+        _accessibility_sensor("grayscale_display", "grayscale", "mdi:invert-colors"),
+        _accessibility_sensor("color_inversion", "colorinversion", "mdi:contrast-circle"),
+    ),
+)
+
+
 SELF_CHECK = Capability(
     href="/selfcheck/vs/0",
     poll_tier="cold",

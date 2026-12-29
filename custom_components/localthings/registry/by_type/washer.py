@@ -11,6 +11,7 @@ REGISTRY = DeviceRegistry(
             *ignored.without(washer.HREF_DRLC),
             *common.UNIVERSAL,
             *common.POWER,
+            common.ACCESSIBILITY,
             laundry.SOUND_MODE,
             *AWM_M64_SOUND,
             *AWM_M64_IGNORED,

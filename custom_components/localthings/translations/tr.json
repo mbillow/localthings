@@ -243,6 +243,15 @@
       },
       "energy_saving_active": {
         "name": "Enerji tasarrufu etkin"
+      },
+      "voice_guide": {
+        "name": "Sesli rehber"
+      },
+      "grayscale_display": {
+        "name": "Gri tonlamalı ekran"
+      },
+      "color_inversion": {
+        "name": "Renk ters çevirme"
       }
     },
     "button": {
@@ -2677,6 +2686,12 @@
       },
       "uv_sterilization_type": {
         "name": "UV sterilizasyon türü"
+      },
+      "family_board_image_count": {
+        "name": "Family Board görselleri"
+      },
+      "family_board_updated": {
+        "name": "Family Board güncellendi"
       }
     },
     "switch": {

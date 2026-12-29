@@ -65,6 +65,18 @@ def test_key_fridge_readings():
     assert state["energy_this_month_kwh"] == 11.062
 
 
+def test_family_hub_screen_readings():
+    # Accessibility nests {value, supportedValues}; writes timed out live
+    # on a 24K_REF_LCD_FHUB9.0, so these are read-only. The UDO capture
+    # carries no contents list, only the update time.
+    state = _state()
+    assert state["voice_guide"] is False
+    assert state["grayscale_display"] is False
+    assert state["color_inversion"] is False
+    assert state["family_board_image_count"] == 0
+    assert state["family_board_updated"] is not None
+
+
 def _setpoint_write():
     desc = next(e for e in fridge.TEMP_SETPOINT.entities if isinstance(e, NumberDesc))
     assert desc.write_fn is not None

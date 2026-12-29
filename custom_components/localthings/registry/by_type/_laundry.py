@@ -17,10 +17,6 @@ AWM_M64_IGNORED = (
     # supportedVoices are opaque voice-pack IDs ("102"/"103"); same reasoning
     # as airconditioner.py's ignore of this href.
     Capability(href="/settings/sound/voice/vs/0"),
-    # Panel display accessibility (voice guide, grayscale, high contrast,
-    # font size) in a nested {value, supportedValues} shape with no write
-    # contract seen on any board yet.
-    Capability(href="/accessibility/vs/0"),
     # Reports no fields on the AWM-EU-M64-24-WD80 washer (#952), so no
     # sibling ids to follow; registry/subdevices.py reads it where it lists some.
     Capability(href="/subdevices/vs/0"),
