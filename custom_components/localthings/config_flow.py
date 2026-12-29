@@ -1279,6 +1279,20 @@ def _stack_failure(host: str, scan: probing.HostProbe, err: CannotConnect) -> Ca
     return err
 
 
+def _scan_for(host: str, forced_port: int | None = None) -> probing.HostProbe:
+    """Discovery scan, or the one port the user explicitly gave as host:port."""
+    if forced_port is None:
+        return probing.look(host)
+    if forced_port == LEGACY_HTTP_PORT:
+        return probing.HostProbe(host=host, candidates=[], confirmed=[], legacy_http=True)
+    return probing.HostProbe(
+        host=host,
+        candidates=[forced_port],
+        confirmed=[],
+        swept=probing.SweepResult(live=[forced_port], refused=[], unreachable=[]),
+    )
+
+
 def _probe_and_validate(
     host: str,
     ca_cert_pem: str = "",
@@ -1286,6 +1300,7 @@ def _probe_and_validate(
     existing_leaf: tuple[str, str] | None = None,
     local_port: int | None = None,
     mfl: bool = False,
+    forced_port: int | None = None,
     enable_tv_service_for: str | None = None,
 ) -> dict:
     """Find the device's port, authenticate to it, and resolve its identity.
@@ -1315,7 +1330,7 @@ def _probe_and_validate(
     handshake that times out on a confirmed port is tried once more with it
     (_mfl_fallback), and only that success marks the entry for it.
     """
-    scan = probing.look(host)
+    scan = _scan_for(host, forced_port)
     if scan.legacy_http and not scan.candidates:
         raise LegacyHttpFamily(f"{host} serves the legacy bridge on TCP 8888")
 
@@ -1418,6 +1433,7 @@ def _probe_psk(
     identity: str,
     key: str,
     local_port: int | None = None,
+    forced_port: int | None = None,
     enable_tv_service_for: str | None = None,
 ) -> dict:
     """Authenticate with an imported pre-shared key and resolve the device.
@@ -1428,7 +1444,7 @@ def _probe_psk(
     one would have nothing for the coordinator's check to compare against
     (#435).
     """
-    scan = probing.look(host)
+    scan = _scan_for(host, forced_port)
     auth = psk_provider(identity, key)
     # None when no fixed port was attempted (same-host reconfigure), False when
     # the fixed port succeeded, True when it timed out and ephemeral succeeded.
@@ -1484,6 +1500,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     def __init__(self) -> None:
         self._host: str = ""
+        self._host_input: str = ""
+        self._forced_port: int | None = None
         self._ca_cert_pem: str = ""
         self._ca_key_pem: str = ""
         self._pending_info: dict | None = None
@@ -1641,10 +1659,17 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         assert self._probe_task is not None
         return await self._shown(self._probe_task.result())
 
+    def _parse_host_input(self, raw: str) -> str:
+        self._host_input = raw.strip()
+        self._host, self._forced_port = probing.split_host_port(self._host_input)
+        return self._host
+
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if user_input is None:
             return await self._shown(await self._user_step(None))
-        return await self._in_background(user_input[CONF_HOST].strip(), self._user_step(user_input))
+        return await self._in_background(
+            self._parse_host_input(user_input[CONF_HOST]), self._user_step(user_input)
+        )
 
     async def _user_step(self, user_input: dict[str, Any] | None) -> _Outcome:
         existing = self.hass.config_entries.async_entries(DOMAIN)
@@ -1660,7 +1685,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            self._host = user_input[CONF_HOST].strip()
+            self._host = self._parse_host_input(user_input[CONF_HOST])
             self._use_mfl = bool(user_input.get(CONF_USE_MFL, self._use_mfl))
             existing_leaf = None
             if has_creds:
@@ -1698,6 +1723,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     existing_leaf,
                     self._setup_source_port(self._host),
                     self._use_mfl,
+                    self._forced_port,
                     self._enable_tv_service_for,
                 )
             except LegacyHttpFamily:
@@ -1859,6 +1885,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         None,
                         self._setup_source_port(self._host),
                         self._use_mfl,
+                        self._forced_port,
                         self._enable_tv_service_for,
                     )
                 except TvServiceCanBeEnabled as exc:
@@ -1980,7 +2007,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Probe the same address again, as resubmitting the address form would."""
-        return await self.async_step_user({CONF_HOST: self._host})
+        return await self.async_step_user({CONF_HOST: self._host_input or self._host})
 
     async def _offer_new_tv_service(
         self, exc: TvServiceCanBeEnabled, retry: Callable[[], Awaitable[_Outcome]]
@@ -2127,6 +2154,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         identity,
                         key,
                         self._setup_source_port(self._host),
+                        self._forced_port,
                         self._enable_tv_service_for,
                     )
                 except TvServiceCanBeEnabled as exc:
@@ -2485,16 +2513,15 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """
         if user_input is None:
             return await self._shown(await self._reconfigure_step(None))
-        return await self._in_background(
-            user_input[CONF_HOST].strip(), self._reconfigure_step(user_input)
-        )
+        host, _ = probing.split_host_port(user_input[CONF_HOST])
+        return await self._in_background(host, self._reconfigure_step(user_input))
 
     async def _reconfigure_step(self, user_input: dict[str, Any] | None) -> _Outcome:
         entry = self._get_reconfigure_entry()
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            host = user_input[CONF_HOST].strip()
+            host, forced_port = probing.split_host_port(user_input[CONF_HOST])
             leaf_cert = entry.data.get(CONF_LEAF_CERT_PEM)
             leaf_key = entry.data.get(CONF_LEAF_KEY_PEM)
             info: dict[str, Any]
@@ -2505,6 +2532,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         host,
                         *psk_credentials(entry.data),
                         self._setup_source_port(host, entry),
+                        forced_port,
                         self._enable_tv_service_for,
                     )
                 elif entry.data.get(CONF_TRANSPORT) == TRANSPORT_LEGACY_HTTP:
@@ -2526,6 +2554,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         (leaf_cert, leaf_key) if leaf_cert and leaf_key else None,
                         self._setup_source_port(host),
                         bool(user_input.get(CONF_USE_MFL, False)),
+                        forced_port,
                         self._enable_tv_service_for,
                     )
             except (LegacyHttpFamily, AuthRejected):

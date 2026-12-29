@@ -57,6 +57,7 @@ The simplest setup has Home Assistant and the appliance on the same subnet. Othe
 - **Firewall between VLANs.** Allow UDP from the appliance, on any source port, to Home Assistant, on any port. A rule that allows only return traffic isn't enough, because an appliance can reply from a different port than the one LocalThings contacted ([#574](https://github.com/mbillow/localthings/issues/574)). Also allow UDP from Home Assistant to any port on the appliance, because some appliances pick a random port.
 - **Docker.** Use host networking or a macvlan network. Docker's default bridge network drops the multicast replies that some appliances need for discovery ([#520](https://github.com/mbillow/localthings/issues/520), [#535](https://github.com/mbillow/localthings/issues/535)).
 - **Older appliances on TCP 8888.** Home Assistant must reach the appliance on TCP 8888, and the appliance must reach Home Assistant on TCP 8889.
+- **A secure port outside the usual range.** Some appliances answer only on an ephemeral port (for example a soundbar or a Family Hub behind a router). If the port is known, enter `address:port` in the setup or Reconfigure address field to skip discovery for that attempt.
 
 A successful ping doesn't rule out any of these. Neither does another appliance that works on the same network, because models use different ports.
 

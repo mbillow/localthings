@@ -161,6 +161,29 @@ def order_candidates(ports: list[int]) -> list[int]:
     return preferred + rest + trailing
 
 
+def split_host_port(value: str) -> tuple[str, int | None]:
+    """Split `host:port` into its parts; a bare host has no forced port.
+
+    Bracketed IPv6 is accepted (`[::1]:49154`). A malformed or out-of-range
+    suffix is left on the host so the failed probe names what was typed.
+    """
+    value = value.strip()
+    if value.startswith("["):
+        host, sep, rest = value[1:].partition("]")
+        if sep and rest.startswith(":") and rest[1:].isdigit():
+            port = int(rest[1:])
+            if host and 1 <= port <= 65535:
+                return host, port
+        return value, None
+    if value.count(":") == 1:
+        host, port_text = value.rsplit(":", 1)
+        if host and port_text.isdigit():
+            port = int(port_text)
+            if 1 <= port <= 65535:
+                return host, port
+    return value, None
+
+
 @dataclass(frozen=True)
 class HostProbe:
     """What one bounded look at `host` established.
