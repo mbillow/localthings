@@ -124,12 +124,16 @@ S9 monitor (#891) and The Frame 2021 TV (#868) the same way. An
 An encrypted backup works too, and is the safer choice: #1075's owner read
 the same file from one with
 [iphone-backup-decrypt](https://github.com/jsharkey13/iphone_backup_decrypt).
-On macOS the terminal reading the backup needs Full Disk Access.
+On macOS the terminal reading the backup needs Full Disk Access. On Windows
+the same library reads the backup without extra permissions; Apple Devices
+or iTunes puts the backup folder under
+`%APPDATA%\Apple Computer\MobileSync\Backup\<device-hash>` or
+`%USERPROFILE%\Apple\MobileSync\Backup\<device-hash>`.
 
 An unencrypted backup is readable by anyone with access to the computer, and
 it holds far more than the SmartThings key. Make one only for this, keep it
-private, and delete it once the key is imported. Turning Finder's **Encrypt
-local backup** off applies to every later backup too, so turn it back on
+private, and delete it once the key is imported. Turning **Encrypt local
+backup** off applies to every later backup too, so turn it back on
 afterwards.
 
 1. In the backup's `Manifest.db`, query `Files` for
@@ -137,7 +141,7 @@ afterwards.
    `relativePath = 'Library/Security/oic_svr_db_client.dat'`. Require exactly
    one match. Its `fileID` names the file at
    `<backup>/<first two fileID characters>/<fileID>`. Finder's *Files* export
-   doesn't include this private app store.
+   on macOS doesn't include this private app store.
 2. Decode the file as CBOR. The `cred` section may itself be CBOR-encoded
    bytes; inspect its `creds` array. Select exactly one PSK record whose
    `subjectuuid` matches the appliance's OCF device UUID, which
