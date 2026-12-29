@@ -81,9 +81,9 @@ def _rep_diff(cached: dict, sweep: dict) -> dict:
 
 SUCCESS_FRACTION = 0.8
 
-# Consecutive sweeps that find a subscribed href's cached rep out of date
-# before it goes back on the sub-poll cadence. Two, so one missed notify
-# doesn't demote an href that otherwise pushes fine.
+# Changes the sweep finds first before an href goes back on the sub-poll
+# cadence. Two, so one missed notify doesn't demote an href that otherwise
+# pushes fine; an href that never pushed a change of its own gets one.
 STALE_SWEEPS_TO_FALLBACK = 2
 
 
@@ -182,6 +182,9 @@ class ObserveManager:
         # #1091). Per field because a push can be partial (#579). Guarded by
         # _cache_lock.
         self._pushed_at: dict[str, dict[str, float]] = {}
+        # Hrefs whose last push the settle guard dropped, so the change the
+        # next sweep finds there wasn't missed. Guarded by _cache_lock.
+        self._dropped_push: set[str] = set()
         self.subscribed_hrefs: set[str] = set()
         # Partial mode: the relations held on _partial_session; see
         # enter_partial_mode.
@@ -194,12 +197,16 @@ class ObserveManager:
         self._partial_missed: set[str] = set()
         self._partial_reheld_at: dict[str, float] = {}
         self._notified: set[str] = set()
-        # Whether the appliance has pushed a change since the last subscribe
-        # burst, not only replied to it. Guarded by _notify_cond.
+        # Whether the appliance has pushed a change of its own since the last
+        # subscribe burst; see on_notification. Guarded by _notify_cond.
         self._pushes = False
-        # Per subscribed href, how many sweeps in a row found it stale; see
-        # log_sweep_discrepancies. Guarded by _notify_cond like fallback_hrefs.
+        # Per href, how many sweeps found it stale since it last pushed a
+        # change of its own, and the hrefs that ever have; see
+        # log_sweep_discrepancies. Both outlive the session: which hrefs a
+        # board pushes is its firmware's doing. Guarded by _notify_cond like
+        # fallback_hrefs.
         self._stale_sweeps: dict[str, int] = {}
+        self._pushed_own: set[str] = set()
         # Wakes try_enter_observe_mode's grace wait early once enough hrefs
         # have notified. Guards `_notified` mutations, the `wait_for`, and
         # fallback_hrefs (enter_observe_mode assignment, on_notification
@@ -208,10 +215,10 @@ class ObserveManager:
         # Idle while polling, except after downgrade_to_poll (every href
         # that was subscribed). While in observe mode this is the set of
         # subscribed hrefs that have not yet notified (issue #92), or all of
-        # them until the appliance pushes a first change, plus any
-        # the sweep keeps finding stale (issue #507) -- they stay on the
-        # hot/warm sub-poll cadence. on_notification discards an href once
-        # it pushes, so a late notify self-corrects.
+        # them until the appliance pushes a first change, plus any the sweep
+        # has shown to miss changes (issue #507) -- they stay on the hot/warm
+        # sub-poll cadence. on_notification discards an href once it pushes
+        # a change of its own, so a late notify self-corrects.
         self.fallback_hrefs: set[str] = set()
         self._on_applied: Callable[[str, dict, str], None] | None = None
         self._refresh_task: ObserveRefreshTask | None = None
@@ -324,6 +331,24 @@ class ObserveManager:
             del self._settle_echoes[href]
             return True
 
+    def _echoes_write(self, href: str, rep: dict) -> bool:
+        """Whether a push of `rep` may only repeat a write still settling."""
+        return self._is_settling(href) and not self._changed_at_appliance(href, rep, None)
+
+    def _note_miss(self, href: str) -> None:
+        with self._notify_cond:
+            misses = self._stale_sweeps.get(href, 0) + 1
+            self._stale_sweeps[href] = misses
+            if self._misses_changes(href) and href not in self.fallback_hrefs:
+                self.fallback_hrefs.add(href)
+                self.log.debug("%s stale on %d sweeps; sub-polling it again", href, misses)
+
+    def _misses_changes(self, href: str) -> bool:
+        """Whether the sweep has shown that push doesn't cover `href`. Call
+        under _notify_cond."""
+        allowed = STALE_SWEEPS_TO_FALLBACK if href in self._pushed_own else 1
+        return self._stale_sweeps.get(href, 0) >= allowed
+
     def settle_deadline(self, href: str) -> float | None:
         with self._settle_lock:
             return self._settle_until.get(href)
@@ -414,6 +439,9 @@ class ObserveManager:
             and not self._changed_at_appliance(href, rep, read_since)
         ):
             self.log.debug("dropping %s update for %s (settling)", source, href)
+            if source == "observe":
+                with self._cache_lock:
+                    self._dropped_push.add(href)
             return False
         with self._cache_lock:
             if read_since is not None:
@@ -429,6 +457,7 @@ class ObserveManager:
                 pushed = self._pushed_at.setdefault(href, {})
                 for field_name in rep:
                     pushed[field_name] = now
+            self._dropped_push.discard(href)
             prior = self.cache.get(href) or {}
             # Only held hrefs have pushed fields: every other apply skips the
             # comparison.
@@ -479,8 +508,11 @@ class ObserveManager:
         `registration` marks the reply to the subscription itself. It counts
         toward entering observe mode, but doesn't show that the appliance
         pushes: a range with no internet access answered every subscription
-        and then pushed nothing. So replies take hrefs off fallback only once
-        some href has pushed a change.
+        and then pushed nothing. The echo of our own write shows no more: a
+        microwave pushes the fan speed Home Assistant sets, but not one set
+        on its panel (#1146). So both take an href off fallback only once
+        some href has pushed a change of its own, and never one the sweep has
+        shown to miss changes.
         """
         try:
             rep = cbor2.loads(payload)
@@ -505,28 +537,30 @@ class ObserveManager:
             return
         if self._resource_type_mismatch(href, rep):
             return
+        own_change = not registration and not self._echoes_write(href, rep)
         with self._notify_cond:
             self._notified.add(href)
             if not registration:
                 # The push came after a read that found the change first. A
                 # registration reply is no push, so it leaves the mark.
                 self._partial_missed.discard(href)
-            if not registration and not self._pushes:
-                self._pushes = True
-                # The replies so far count from now on, except where the sweep
-                # has already shown that push misses changes.
-                self.fallback_hrefs = {
-                    h
-                    for h in self.fallback_hrefs
-                    if h not in self._notified
-                    or self._stale_sweeps.get(h, 0) >= STALE_SWEEPS_TO_FALLBACK
-                }
-            if self._pushes:
+            if own_change:
+                self._pushed_own.add(href)
+                self._stale_sweeps.pop(href, None)
+                if not self._pushes:
+                    self._pushes = True
+                    # The replies so far count from now on, except where the
+                    # sweep has already shown that push misses changes.
+                    self.fallback_hrefs = {
+                        h
+                        for h in self.fallback_hrefs
+                        if h not in self._notified or self._misses_changes(h)
+                    }
+            if self._pushes and not self._misses_changes(href):
                 # Snapshot in enter_observe_mode is at the 80% quorum, not the
                 # full grace period -- a late first push (blockwise refetch)
                 # must drop the href so we don't keep GET-polling a live one.
                 self.fallback_hrefs.discard(href)
-                self._stale_sweeps.pop(href, None)
             self._notify_cond.notify_all()
         self.log.debug("observe %s: %s", "subscribed" if registration else "notify", href)
         self.apply(href, rep, source="observe")
@@ -626,8 +660,10 @@ class ObserveManager:
         # Same lock as on_notification's discard so a notify in this window
         # cannot land on a set object that is about to be replaced.
         with self._notify_cond:
-            self.fallback_hrefs = set(subscribed) - (self._notified if self._pushes else set())
-            self._stale_sweeps.clear()
+            covered = self._notified if self._pushes else set()
+            self.fallback_hrefs = {
+                h for h in subscribed if h not in covered or self._misses_changes(h)
+            }
             self._attempting = set()
         self._set_mode(MODE_OBSERVE)
         self.start_refresh_task(session)
@@ -776,10 +812,12 @@ class ObserveManager:
         for why only shared fields count). Returns True if any
         discrepancy was found (False if not in observe mode).
 
-        An href found stale on `STALE_SWEEPS_TO_FALLBACK` sweeps in a row
-        joins `fallback_hrefs`, the same as one that never pushed (issue
-        #92): it pushed once and has since gone quiet, like a range's
-        /temperatures/vs/0 through a preheat (issue #507).
+        An href found stale `STALE_SWEEPS_TO_FALLBACK` times since it last
+        pushed a change of its own joins `fallback_hrefs`, the same as one
+        that never pushed (issue #92): it has gone quiet, like a range's
+        /temperatures/vs/0 through a preheat (issue #507). A clean sweep in
+        between doesn't restart the count. It only says nothing changed, and
+        a value that changes once a minute gives one every other time (#406).
 
         This never changes mode or subscriptions. The sweep already
         re-applies the full /device/0 result to the cache every cycle
@@ -825,15 +863,12 @@ class ObserveManager:
             if _is_alarms_href(href):
                 cached, swept = _without_alarm_times(cached), _without_alarm_times(swept)
             diff = _rep_diff(cached, swept)
-            with self._notify_cond:
-                if not diff:
-                    self._stale_sweeps.pop(href, None)
-                    continue
-                misses = self._stale_sweeps.get(href, 0) + 1
-                self._stale_sweeps[href] = misses
-                if misses >= STALE_SWEEPS_TO_FALLBACK and href not in self.fallback_hrefs:
-                    self.fallback_hrefs.add(href)
-                    self.log.debug("%s stale on %d sweeps; sub-polling it again", href, misses)
+            if not diff:
+                continue
+            with self._cache_lock:
+                dropped = href in self._dropped_push
+            if not dropped:
+                self._note_miss(href)
             found = True
             self.log.debug(
                 "observe missed a change on %s (sweep disagrees with cache): %s",
@@ -844,7 +879,6 @@ class ObserveManager:
 
     def downgrade_to_poll(self) -> None:
         self.fallback_hrefs = set(self.subscribed_hrefs)
-        self._stale_sweeps.clear()
         self.subscribed_hrefs = set()
         self._stop_refresh_task()
         self._set_mode(MODE_POLL)

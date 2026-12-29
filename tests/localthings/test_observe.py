@@ -645,15 +645,154 @@ def test_href_the_sweep_keeps_finding_stale_goes_back_on_fallback():
         mgr.close()
 
 
-def test_a_fresh_sweep_resets_the_stale_count():
-    """Only consecutive stale sweeps count, so an href that misses one
-    change now and then stays push-covered."""
+def test_a_clean_sweep_between_misses_does_not_restart_the_count():
+    """A dryer's remaining time ticks once a minute, so every other sweep
+    finds nothing new (#406). Those sweeps don't show that push covers it."""
+    mgr = _manager()
+    href = "/operational/state/vs/0"
+    _observing(mgr, [href])
+    try:
+        for t in range(1, STALE_SWEEPS_TO_FALLBACK + 1):
+            assert mgr.fallback_hrefs == set()
+            _sweep(mgr, {href: {"t": t}})
+            _sweep(mgr, {href: {"t": t}})
+        assert mgr.fallback_hrefs == {href}
+    finally:
+        mgr.close()
+
+
+def test_a_push_between_misses_restarts_the_count():
+    """An href that misses a change now and then stays push-covered."""
     mgr = _manager()
     href = "/temperatures/vs/0"
     _observing(mgr, [href])
     try:
         for t in range(1, STALE_SWEEPS_TO_FALLBACK * 2):
             _sweep(mgr, {href: {"t": t}})
+            mgr.on_notification(href, cbor2.dumps({"t": t + 0.5}))
+        assert mgr.fallback_hrefs == set()
+    finally:
+        mgr.close()
+
+
+FAN = "/hood/fanspeed/vs/0"
+
+
+def _microwave(mgr: ObserveManager) -> _AnsweringSession:
+    """Observe mode on a microwave that pushes its door and the fan speeds
+    Home Assistant sets, but not a speed set on its panel (#1146)."""
+    session = _AnsweringSession(mgr)
+    assert mgr.try_enter_observe_mode(session, ["/doors/vs/0", FAN], grace_period_s=0)
+    session.deliver("/doors/vs/0", {"x": 1})
+    assert mgr.fallback_hrefs == set()
+    return session
+
+
+def _write_fan(mgr: ObserveManager, session: _AnsweringSession, speed: int) -> None:
+    """A Home Assistant write, its echo and the end of its settle window."""
+    prior = dict(mgr.cache.get(FAN) or {})
+    mgr.apply(FAN, {"x": speed}, source="optimistic")
+    armed = mgr.mark_write_pending(FAN, settle_s=30.0, prior=prior, written={"x": speed})
+    mgr.write_acknowledged(FAN, armed)
+    session.deliver(FAN, {"x": speed})
+    mgr.restore_write_pending(FAN, None, armed)
+
+
+def test_one_miss_is_enough_for_an_href_that_never_pushed_its_own_change():
+    mgr = _manager()
+    try:
+        _microwave(mgr)
+        _sweep(mgr, {FAN: {"x": 3}})
+        assert mgr.fallback_hrefs == {FAN}
+    finally:
+        mgr.close()
+
+
+def test_the_echo_of_a_write_does_not_take_a_missed_href_off_fallback():
+    mgr = _manager()
+    try:
+        session = _microwave(mgr)
+        _write_fan(mgr, session, 2)
+        _sweep(mgr, {FAN: {"x": 2}})
+        assert mgr.fallback_hrefs == set()
+
+        # The echo was no push of its own either, so one miss still counts.
+        _sweep(mgr, {FAN: {"x": 0}})
+        assert mgr.fallback_hrefs == {FAN}
+
+        _write_fan(mgr, session, 2)
+        assert mgr.fallback_hrefs == {FAN}
+    finally:
+        mgr.close()
+
+
+def test_the_echo_of_a_write_is_no_evidence_that_the_appliance_pushes():
+    """One fan speed set from Home Assistant took a microwave's door and
+    every other href off the sub-polls, before it had pushed anything."""
+    mgr = _manager()
+    session = _AnsweringSession(mgr)
+    hrefs = ["/doors/vs/0", FAN]
+    try:
+        mgr.try_enter_observe_mode(session, hrefs, grace_period_s=0)
+        _write_fan(mgr, session, 2)
+        assert mgr.fallback_hrefs == set(hrefs)
+    finally:
+        mgr.close()
+
+
+def test_a_subscription_reply_does_not_take_a_missed_href_off_fallback():
+    """The 6-hourly refresh registers again."""
+    mgr = _manager()
+    try:
+        session = _microwave(mgr)
+        _sweep(mgr, {FAN: {"x": 3}})
+        session.deliver(FAN, {"x": 3}, registration=True)
+        assert mgr.fallback_hrefs == {FAN}
+    finally:
+        mgr.close()
+
+
+def test_a_change_pushed_while_a_write_settles_counts_as_a_push():
+    """No echo of the write reads that way, so it was made at the appliance."""
+    mgr = _manager()
+    try:
+        session = _microwave(mgr)
+        _sweep(mgr, {FAN: {"x": 3}})
+        armed = mgr.mark_write_pending(FAN, settle_s=30.0, prior={"x": 3}, written={"x": 2})
+        mgr.write_acknowledged(FAN, armed)
+
+        session.deliver(FAN, {"x": 4})
+        assert mgr.cache.get(FAN) == {"x": 4}
+        assert mgr.fallback_hrefs == set()
+    finally:
+        mgr.close()
+
+
+def test_a_missed_href_stays_on_fallback_after_a_reconnect():
+    mgr = _manager()
+    try:
+        session = _microwave(mgr)
+        _sweep(mgr, {FAN: {"x": 3}})
+        mgr.downgrade_to_poll()
+        mgr.try_enter_observe_mode(session, ["/doors/vs/0", FAN], grace_period_s=0)
+        session.deliver("/doors/vs/0", {"x": 0})
+        assert mgr.fallback_hrefs == {FAN}
+    finally:
+        mgr.close()
+
+
+def test_a_push_the_settle_guard_dropped_is_not_a_miss():
+    """A write that changes more than it sets is pushed in full, but dropped
+    while it settles, so the sweep finds the rest first."""
+    mgr = _manager()
+    href = "/course/vs/0"
+    _observing(mgr, [href])
+    try:
+        for t in range(1, STALE_SWEEPS_TO_FALLBACK + 2):
+            armed = mgr.mark_write_pending(href, settle_s=30.0)
+            mgr.on_notification(href, cbor2.dumps({"t": t}))
+            assert mgr.cache.get(href) != {"t": t}
+            mgr.restore_write_pending(href, None, armed)
             _sweep(mgr, {href: {"t": t}})
         assert mgr.fallback_hrefs == set()
     finally:
