@@ -1,0 +1,9 @@
+{
+  "device_type": "smart_plug",
+  "unbound_hrefs": [],
+  "entities": {
+    "sensor.energy_kwh": {"href": "/capability/energyMeter/main/0", "value": 0.0, "unit": "kWh"},
+    "sensor.power_watts": {"href": "/capability/powerMeter/main/0", "value": 0.0, "unit": "W"},
+    "switch.power_switch": {"href": "/capability/switch/main/0", "value": false}
+  }
+}
