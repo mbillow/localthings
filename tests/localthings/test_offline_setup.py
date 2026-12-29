@@ -831,6 +831,53 @@ async def test_an_appliance_that_answers_in_plaintext_stops_carrying_its_state(
     assert _power_switch_state(hass, mock_entry) == "unavailable"
 
 
+async def test_values_dropped_while_awake_stay_dropped_once_it_goes_silent(
+    hass: HomeAssistant, mock_entry
+) -> None:
+    """Cutting a wedged appliance at the breaker must not bring back the values
+    it was wedged with; only an answer ends the outage."""
+    with _reachable(_washer_powered("Off")):
+        await hass.config_entries.async_setup(mock_entry.entry_id)
+        await hass.async_block_till_done()
+
+    coordinator: LocalThingsCoordinator = hass.data[DOMAIN][mock_entry.entry_id]
+    with _wedged(answers_plaintext=True):
+        for _ in range(coordinator._AWAKE_CARRY_CYCLES + 1):
+            await _tick(hass)
+    assert _power_switch_state(hass, mock_entry) == "unavailable"
+
+    # The next lookup is due a minute after the last one.
+    coordinator._next_rediscovery_ts = 0.0
+    with _wedged(answers_plaintext=False):
+        await _tick(hass)
+    assert not coordinator._answered_lookup
+    assert _power_switch_state(hass, mock_entry) == "unavailable"
+
+    with _reachable(_washer_powered("Off")):
+        await _tick(hass)
+    assert _power_switch_state(hass, mock_entry) == "off"
+
+
+async def test_one_answered_lookup_while_switching_off_keeps_the_values(
+    hass: HomeAssistant, mock_entry
+) -> None:
+    """An appliance can answer one lookup on its way off, which must not count
+    against it once it is dark."""
+    with _reachable(_washer_powered("Off")):
+        await hass.config_entries.async_setup(mock_entry.entry_id)
+        await hass.async_block_till_done()
+
+    coordinator: LocalThingsCoordinator = hass.data[DOMAIN][mock_entry.entry_id]
+    with _wedged(answers_plaintext=True):
+        await _tick(hass)
+    assert coordinator._answered_lookup
+    coordinator._next_rediscovery_ts = 0.0
+    with _wedged(answers_plaintext=False):
+        for _ in range(coordinator._AWAKE_CARRY_CYCLES + 1):
+            await _tick(hass)
+    assert _power_switch_state(hass, mock_entry) == "off"
+
+
 async def test_a_silent_appliance_still_carries_its_powered_off_state(
     hass: HomeAssistant, mock_entry
 ) -> None:

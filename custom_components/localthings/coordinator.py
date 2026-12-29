@@ -806,6 +806,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # Set by the last lookup that ran: the device advertised its secure
         # ports, so it is on the network however its handshake went.
         self._answered_lookup = False
+        # The last values were dropped this outage, so they stay dropped until
+        # the device answers again.
+        self._stopped_carrying = False
         self._other_hosts: list[str] = []
         self._note_other_hosts()
         # The transport whose handshake is in flight (cancel_connect), and the
@@ -4100,6 +4103,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.av.store_host_mac()
         self._consecutive_poll_timeouts = 0
         self._answered_lookup = False
+        self._stopped_carrying = False
         if self._last_state_discard is None and not self._av_flat:
             # Only the most recent close may be restored. Once the appliance
             # answers live, a state saved at an earlier close is stale: if HA
@@ -4171,9 +4175,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         `_AWAKE_CARRY_CYCLES` its entities go unavailable rather than keep
         reporting state nothing can confirm: a dryer whose DTLS port wedged
         after a router reboot ran a full load while its entities read idle
-        (issue #1298).
+        (issue #1298). A later unanswered lookup doesn't bring them back.
         """
-        return self._failed_cycles <= self._AWAKE_CARRY_CYCLES or not self._answered_lookup
+        if self._answered_lookup and self._failed_cycles > self._AWAKE_CARRY_CYCLES:
+            self._stopped_carrying = True
+        return not self._stopped_carrying
 
     def _pace_dark_polls(self, e: Exception) -> None:
         """Poll a dark TV whose announcements reach HA less often. A refused
