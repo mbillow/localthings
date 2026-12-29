@@ -22,7 +22,12 @@ from custom_components.localthings.config_flow import (
     NonApplianceStack,
     TvServiceCanBeEnabled,
 )
-from custom_components.localthings.const import CONF_DEVICE_TOKEN, CONF_HOST, DOMAIN
+from custom_components.localthings.const import (
+    CONF_DEVICE_KEY,
+    CONF_DEVICE_TOKEN,
+    CONF_HOST,
+    DOMAIN,
+)
 
 from .conftest import MOCK_HOST, _probe_result
 from .test_legacy_flow import LEGACY_DEVICE, _legacy_entry, legacy_bridge  # noqa: F401
@@ -192,9 +197,63 @@ async def test_a_slow_reauth_reloads_only_once_its_result_is_shown(
     assert result["type"] is FlowResultType.SHOW_PROGRESS
     release.set()
     await hass.async_block_till_done()
-    assert entry.data[CONF_DEVICE_TOKEN] == "old-token"
+    # Saved even if the browser never comes back for the result.
+    assert entry.data[CONF_DEVICE_TOKEN] == "new-token"
+    assert hass.config_entries.flow.async_progress()
 
     result = await hass.config_entries.flow.async_configure(result["flow_id"])
     await hass.async_block_till_done()
     assert result["reason"] == "reauth_successful"
-    assert entry.data[CONF_DEVICE_TOKEN] == "new-token"
+
+
+async def test_a_lost_browser_does_not_block_adding_the_appliance_again(hass: HomeAssistant):
+    """The first flow still waits for someone to collect its result."""
+    with _held_probe(PROBE_INFO, PROBE_INFO) as (release, _):
+        await _submit(hass)
+        release.set()
+        await hass.async_block_till_done()
+        assert not hass.config_entries.async_entries(DOMAIN)
+
+        result = await _finish(hass, await _submit(hass), release)
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+
+
+async def test_a_lost_browser_does_not_lose_a_reconfigured_address(hass: HomeAssistant):
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={CONF_HOST: "10.0.0.9", CONF_DEVICE_KEY: PROBE_INFO["device_key"]},
+        unique_id=f"localthings_{PROBE_INFO['device_key']}",
+        version=4,
+    )
+    entry.add_to_hass(hass)
+    with _held_probe(PROBE_INFO) as (release, _):
+        result = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": SOURCE_RECONFIGURE, "entry_id": entry.entry_id}
+        )
+        await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_HOST: MOCK_HOST})
+        release.set()
+        await hass.async_block_till_done()
+        assert entry.data[CONF_HOST] == MOCK_HOST
+
+        result = await hass.config_entries.flow.async_configure(result["flow_id"])
+    assert result["reason"] == "reconfigure_successful"
+
+
+async def test_a_second_submission_joins_the_probe_already_running(
+    hass: HomeAssistant, monkeypatch
+):
+    """Two windows on one flow, both submitted before the first gives up waiting."""
+    monkeypatch.setattr(config_flow, "_SUBMIT_WAIT_S", 5)
+    with _held_probe(CannotConnect("nothing there")) as (release, calls):
+        flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+        first = hass.async_create_task(
+            hass.config_entries.flow.async_configure(flow["flow_id"], {CONF_HOST: MOCK_HOST})
+        )
+        second = await hass.config_entries.flow.async_configure(
+            flow["flow_id"], {CONF_HOST: MOCK_HOST}
+        )
+        assert second["type"] is FlowResultType.SHOW_PROGRESS
+        release.set()
+        assert (await first)["errors"] == {"base": CannotConnect.error_key}
+        await hass.async_block_till_done()
+    assert len(calls) == 1

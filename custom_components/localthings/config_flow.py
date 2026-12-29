@@ -15,7 +15,7 @@ import ssl
 import time
 from collections.abc import Awaitable, Callable, Coroutine, Mapping
 from functools import partial
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from homeassistant import config_entries
 from homeassistant.config_entries import SOURCE_DHCP, SOURCE_REAUTH, ConfigFlowResult
@@ -1465,6 +1465,11 @@ def _probe_psk(
 # proxies often drop a request after 60 s, and a probe can take longer (#1302).
 _SUBMIT_WAIT_S = 5.0
 
+# What a submitted step ends in: a result, or a call that makes one as it is
+# shown. Claiming a unique ID needs the second: a browser that went away during
+# the progress screen never collects the result, and its flow would hold the ID.
+type _Outcome = ConfigFlowResult | Callable[[], Awaitable[ConfigFlowResult]]
+
 
 class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     # v3 relabels the particulate sensors' recorded statistics; a freshly
@@ -1491,11 +1496,9 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._legacy_step: str = "legacy_token"
         self._legacy_cert_rejected = False
         self._token_task: asyncio.Task[str | None] | None = None
-        # A submitted step still probing, and the address it is probing.
-        self._probe_task: asyncio.Task[ConfigFlowResult] | None = None
+        # The last submitted step, and the address it probes.
+        self._probe_task: asyncio.Task[_Outcome] | None = None
         self._probe_host = ""
-        # What the finished step still has to change, done as its result shows.
-        self._apply_update: Callable[[], None] | None = None
         # Set only on the PSK branch: the imported credential as it is
         # stored, and what plaintext doxm hinted before the menu.
         self._psk: dict[str, str] | None = None
@@ -1508,7 +1511,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         # met it, and the device that run may turn the service on for (#1186).
         self._tv_host = ""
         self._tv_device_id: str | None = None
-        self._tv_retry: Callable[[], Awaitable[ConfigFlowResult]] | None = None
+        self._tv_retry: Callable[[], Awaitable[_Outcome]] | None = None
         self._enable_tv_service_for: str | None = None
 
     def _setup_source_port(
@@ -1593,19 +1596,29 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
 
     async def _in_background(
-        self, host: str, step: Coroutine[Any, Any, ConfigFlowResult]
+        self, host: str, step: Coroutine[Any, Any, _Outcome]
     ) -> ConfigFlowResult:
         """Run the rest of a submitted step without holding its request open.
 
-        `step` returns the next form, menu or entry. One that takes longer than
-        `_SUBMIT_WAIT_S` goes behind a progress screen, and closing the dialog
-        cancels it. `step` must not call this again."""
+        One that takes longer than `_SUBMIT_WAIT_S` goes behind a progress
+        screen, and closing the dialog cancels it. A second submission of the
+        same flow meanwhile joins the one running. `step` must not call this
+        again."""
+        if self._probe_task is not None and not self._probe_task.done():
+            step.close()
+            return await self.async_step_probing()
         self._probe_host = host
         self._probe_task = task = self.hass.async_create_task(step)
         await asyncio.wait({task}, timeout=_SUBMIT_WAIT_S)
         if task.done():
             return await self.async_step_probed()
         return await self.async_step_probing()
+
+    @staticmethod
+    async def _shown(outcome: _Outcome) -> ConfigFlowResult:
+        if callable(outcome):
+            return await cast(Callable[[], Awaitable[ConfigFlowResult]], outcome)()
+        return outcome
 
     async def async_step_probing(
         self, user_input: dict[str, Any] | None = None
@@ -1621,20 +1634,17 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return self.async_show_progress_done(next_step_id="probed")
 
     async def async_step_probed(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Show what the finished step returned, or raise its abort."""
-        task, self._probe_task = self._probe_task, None
-        assert task is not None
-        result = task.result()
-        if self._apply_update is not None:
-            self._apply_update()
-        return result
+        """Show what the finished step returned, or raise its abort. The task is
+        kept, since another window on the same flow can ask again."""
+        assert self._probe_task is not None
+        return await self._shown(self._probe_task.result())
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if user_input is None:
-            return await self._user_step(None)
+            return await self._shown(await self._user_step(None))
         return await self._in_background(user_input[CONF_HOST].strip(), self._user_step(user_input))
 
-    async def _user_step(self, user_input: dict[str, Any] | None) -> ConfigFlowResult:
+    async def _user_step(self, user_input: dict[str, Any] | None) -> _Outcome:
         existing = self.hass.config_entries.async_entries(DOMAIN)
         # Only certificate entries have a leaf and CA to reuse; a PSK is
         # per-appliance and says nothing about the next one.
@@ -1706,10 +1716,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     return await self.async_step_legacy_token()
             except TvServiceCanBeEnabled as exc:
                 _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
-                await self.async_set_unique_id(f"localthings_{exc.device_key}")
-                self._abort_if_unique_id_configured()
-                return await self._offer_tv_service(
-                    self._host, exc, partial(self._user_step, user_input)
+                return partial(
+                    self._offer_new_tv_service, exc, partial(self._user_step, user_input)
                 )
             except CertRejected as exc:
                 self._plaintext_port = exc.plaintext_port
@@ -1750,7 +1758,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 _LOGGER.exception("Unexpected error during device probe")
                 errors["base"] = "unknown"
             else:
-                return await self._finish_probe(info, existing)
+                return partial(self._finish_probe, info)
 
         # Both the first device and every later one now ask only for the host:
         # the first tries self-signed, later ones reuse the stored leaf. The
@@ -1772,9 +1780,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             },
         )
 
-    async def _finish_probe(
-        self, info: dict, existing: list[config_entries.ConfigEntry]
-    ) -> ConfigFlowResult:
+    async def _finish_probe(self, info: dict) -> ConfigFlowResult:
         """Turn a successful probe into an entry (or a confirm/abort).
 
         Shared by async_step_user and async_step_fallback_ca so the identity
@@ -1797,7 +1803,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             other.unique_id == legacy_unique_id
             and other.data.get(CONF_HOST) == self._host
             and CONF_DEVICE_KEY not in other.data
-            for other in existing
+            for other in self.hass.config_entries.async_entries(DOMAIN)
         ):
             return self.async_abort(reason="already_configured")
         # Keyed on the OCF device UUID rather than the serialNum (issue #381):
@@ -1825,11 +1831,10 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         PSK appliance refuses every CA, unless doxm said certificate-only.
         """
         if user_input is None:
-            return await self._fallback_ca_step(None)
+            return await self._shown(await self._fallback_ca_step(None))
         return await self._in_background(self._host, self._fallback_ca_step(user_input))
 
-    async def _fallback_ca_step(self, user_input: dict[str, Any] | None) -> ConfigFlowResult:
-        existing = self.hass.config_entries.async_entries(DOMAIN)
+    async def _fallback_ca_step(self, user_input: dict[str, Any] | None) -> _Outcome:
         errors: dict[str, str] = {}
         if user_input is None and self._legacy_cert_rejected:
             errors["base"] = "callback_cert_rejected"
@@ -1856,10 +1861,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     )
                 except TvServiceCanBeEnabled as exc:
                     _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
-                    await self.async_set_unique_id(f"localthings_{exc.device_key}")
-                    self._abort_if_unique_id_configured()
-                    return await self._offer_tv_service(
-                        self._host, exc, partial(self._fallback_ca_step, user_input)
+                    return partial(
+                        self._offer_new_tv_service, exc, partial(self._fallback_ca_step, user_input)
                     )
                 except CertRejected as exc:
                     _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
@@ -1876,7 +1879,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     _LOGGER.exception("Unexpected error during device probe")
                     errors["base"] = "unknown"
                 else:
-                    return await self._finish_probe(info, existing)
+                    return partial(self._finish_probe, info)
 
         schema = vol.Schema(
             {
@@ -1977,11 +1980,18 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Probe the same address again, as resubmitting the address form would."""
         return await self.async_step_user({CONF_HOST: self._host})
 
+    async def _offer_new_tv_service(
+        self, exc: TvServiceCanBeEnabled, retry: Callable[[], Awaitable[_Outcome]]
+    ) -> ConfigFlowResult:
+        await self.async_set_unique_id(f"localthings_{exc.device_key}")
+        self._abort_if_unique_id_configured()
+        return await self._offer_tv_service(self._host, exc, retry)
+
     async def _offer_tv_service(
         self,
         host: str,
         exc: TvServiceCanBeEnabled,
-        retry: Callable[[], Awaitable[ConfigFlowResult]],
+        retry: Callable[[], Awaitable[_Outcome]],
     ) -> ConfigFlowResult:
         self._tv_host, self._tv_device_id, self._tv_retry = host, exc.ocf_device_id, retry
         return await self.async_step_tv_service_offline()
@@ -2006,7 +2016,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Run the step again, turning the TV's service on along the way."""
         return await self._in_background(self._tv_host, self._retry_enabling_tv_service())
 
-    async def _retry_enabling_tv_service(self) -> ConfigFlowResult:
+    async def _retry_enabling_tv_service(self) -> _Outcome:
         assert self._tv_retry is not None  # only reachable from the menu
         self._enable_tv_service_for = self._tv_device_id
         try:
@@ -2020,7 +2030,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Run the step again as it was, for a service turned on elsewhere."""
         return await self._in_background(self._tv_host, self._retry_tv_step())
 
-    async def _retry_tv_step(self) -> ConfigFlowResult:
+    async def _retry_tv_step(self) -> _Outcome:
         assert self._tv_retry is not None  # only reachable from the menu
         return await self._tv_retry()
 
@@ -2082,10 +2092,10 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self, profile: str, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
         if user_input is None:
-            return await self._psk_step(profile, None)
+            return await self._shown(await self._psk_step(profile, None))
         return await self._in_background(self._host, self._psk_step(profile, user_input))
 
-    async def _psk_step(self, profile: str, user_input: dict[str, Any] | None) -> ConfigFlowResult:
+    async def _psk_step(self, profile: str, user_input: dict[str, Any] | None) -> _Outcome:
         """Validate an imported identity and key against the appliance.
 
         Acquisition happens outside LocalThings (#435, decision 1); this only
@@ -2119,10 +2129,10 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     )
                 except TvServiceCanBeEnabled as exc:
                     _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
-                    await self.async_set_unique_id(f"localthings_{exc.device_key}")
-                    self._abort_if_unique_id_configured()
-                    return await self._offer_tv_service(
-                        self._host, exc, partial(self._psk_step, profile, user_input)
+                    return partial(
+                        self._offer_new_tv_service,
+                        exc,
+                        partial(self._psk_step, profile, user_input),
                     )
                 except CannotConnect as exc:
                     _LOGGER.warning(
@@ -2140,9 +2150,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         CONF_PSK_IDENTITY: identity,
                         CONF_PSK_KEY: key,
                     }
-                    return await self._finish_probe(
-                        info, self.hass.config_entries.async_entries(DOMAIN)
-                    )
+                    return partial(self._finish_probe, info)
 
         suggested: dict[str, Any] = {}
         if user_input is not None:
@@ -2274,7 +2282,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Read the appliance with `token`, then add it or update its entry."""
         return await self._in_background(self._host, self._finish_legacy_step(token))
 
-    async def _finish_legacy_step(self, token: str) -> ConfigFlowResult:
+    async def _finish_legacy_step(self, token: str) -> _Outcome:
         assert self._legacy_leaf is not None
         cert_pem, key_pem = self._legacy_leaf
         try:
@@ -2306,7 +2314,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             )
         self._legacy_token = token
         info = {**info, "leaf_cert_pem": cert_pem, "leaf_key_pem": key_pem}
-        return await self._finish_probe(info, self.hass.config_entries.async_entries(DOMAIN))
+        return partial(self._finish_probe, info)
 
     @callback
     def _update_reload_and_abort(
@@ -2316,27 +2324,28 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         data_updates: dict[str, Any],
         title: str | None = None,
         drop: tuple[str, ...] = (),
-    ) -> ConfigFlowResult:
+    ) -> _Outcome:
         """async_update_reload_and_abort without its reload, which Core
         2026.12 stops making for an entry with an update listener (issue
         #647); ours refreshes cloud courses on an options change. `drop`
         names keys to remove from the entry. A `title` of None keeps the
         entry's own.
 
-        Both wait for async_step_probed: a reload ends the entry's reauth
-        flows, this one included if the dialog still shows progress."""
-
-        def _apply() -> None:
-            data = {k: v for k, v in entry.data.items() if k not in drop}
-            self.hass.config_entries.async_update_entry(
-                entry, title=entry.title if title is None else title, data={**data, **data_updates}
-            )
-            self.hass.config_entries.async_schedule_reload(entry.entry_id)
-
-        self._apply_update = _apply
+        A reload ends the entry's reauth flows, so one waits until this flow's
+        result is shown."""
+        data = {k: v for k, v in entry.data.items() if k not in drop}
+        self.hass.config_entries.async_update_entry(
+            entry, title=entry.title if title is None else title, data={**data, **data_updates}
+        )
         if self.source == config_entries.SOURCE_RECONFIGURE:
+            self.hass.config_entries.async_schedule_reload(entry.entry_id)
             return self.async_abort(reason="reconfigure_successful")
-        return self.async_abort(reason="reauth_successful")
+
+        async def _reload_and_abort() -> ConfigFlowResult:
+            self.hass.config_entries.async_schedule_reload(entry.entry_id)
+            return self.async_abort(reason="reauth_successful")
+
+        return _reload_and_abort
 
     def _legacy_token_form(self, errors: dict[str, str] | None = None) -> ConfigFlowResult:
         return self.async_show_form(
@@ -2473,12 +2482,12 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         own answer, refreshed by the probe below.
         """
         if user_input is None:
-            return await self._reconfigure_step(None)
+            return await self._shown(await self._reconfigure_step(None))
         return await self._in_background(
             user_input[CONF_HOST].strip(), self._reconfigure_step(user_input)
         )
 
-    async def _reconfigure_step(self, user_input: dict[str, Any] | None) -> ConfigFlowResult:
+    async def _reconfigure_step(self, user_input: dict[str, Any] | None) -> _Outcome:
         entry = self._get_reconfigure_entry()
         errors: dict[str, str] = {}
 
