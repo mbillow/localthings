@@ -10,8 +10,15 @@ collides with a real capability declared elsewhere for the same family.
 import json
 from pathlib import Path
 
+import pytest
+
 from custom_components.localthings.registry.batch import parse_device0_batch
-from custom_components.localthings.registry.by_type import dishwasher, refrigerator, washer
+from custom_components.localthings.registry.by_type import (
+    _REGISTRY_BY_KEY,
+    dishwasher,
+    refrigerator,
+    washer,
+)
 from custom_components.localthings.registry.capabilities.ignored import IGNORED
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -82,3 +89,29 @@ def test_misspelled_remote_control_href_is_not_a_gap():
     resources = _load("washer_device.json")
     resources["/remotectrl/vsvs"] = {"x.com.samsung.da.remoteControlEnabled": "true"}
     assert "/remotectrl/vsvs" not in _unbound_hrefs(resources, washer.REGISTRY)
+
+
+# Read off a washer and a dryer on DA_WM_TP1_21_COMMON (20313441 / 20313541,
+# firmware 260716). Many other types list the same hrefs in /oic/res.
+_ADVERTISED = {
+    "/multidevice/vs/0": {"x.com.samsung.da.numofsubdevice": "1"},
+    "/devicelog/connectioninfo": {
+        "x.com.samsung.devicelog.version": "1.0",
+        "x.com.samsung.devicelog.connectioninfo": "**REDACTED**",
+    },
+    "/calmconnection/command": {
+        "x.com.samsung.calmconnection.supportcommands": ["restartThing", "updateWifi"]
+    },
+}
+
+
+@pytest.mark.parametrize("name", sorted(_REGISTRY_BY_KEY))
+def test_advertised_plumbing_is_covered_on_every_type(name):
+    """Any appliance can serve these, so none may report them as a gap, poll
+    them, or ask for them unlisted on a max_fragment_length board."""
+    registry = _REGISTRY_BY_KEY[name]
+    assert not set(_ADVERTISED) & set(_unbound_hrefs(_ADVERTISED, registry))
+    assert {cap.poll_tier for href in _ADVERTISED for cap in registry.capabilities[href]} == {
+        "never"
+    }
+    assert set(_ADVERTISED) <= registry.advertised_only_hrefs

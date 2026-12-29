@@ -9,6 +9,7 @@ from dataclasses import dataclass
 
 from ..capability import Capability
 from ..entities import SensorDesc
+from .ignored import ADVERTISED_PLUMBING
 
 
 @dataclass(frozen=True)
@@ -154,10 +155,8 @@ ONBOARDING_HREFS = (
 # Tizen OCF plumbing shared by flat AV boards (TVs, monitors, soundbars) and
 # per-href Family Hub refrigerators (#1137).
 TIZEN_PLUMBING: tuple[Capability, ...] = (
-    Capability(href="/calmconnection/command"),
     Capability(href="/capability/bixby/main/0"),
     Capability(href="/capability/bixbyCommand/main/0"),
-    Capability(href="/devicelog/connectioninfo"),
     # Samsung device-to-device/mirroring negotiation.
     Capability(href="/sec/mde"),
     Capability(href="/sec/mde/mirroring"),
@@ -170,6 +169,7 @@ IGNORED: list[Capability] = [
     *(Capability(href=href) for href in ONBOARDING_HREFS),
     Capability(href="/sec/languagelist"),
     *TIZEN_PLUMBING,
+    *ADVERTISED_PLUMBING,
     # Samsung Content Panel (art-store style frame content) support flags.
     Capability(href="/sec/contentPanel/support"),
     Capability(href="/sec/contentPanel/info"),

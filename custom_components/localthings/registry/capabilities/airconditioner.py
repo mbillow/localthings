@@ -2149,11 +2149,6 @@ _AC_IGNORED = [
     # indoor subdevice when it's populated -- see that module's Pattern B.
     "/subdevices/vs/0",
     "/runn/vs/0",  # undocumented single int (runningMode: always 0 seen)
-    # 2-in-1/multi-indoor-subdevice systems (issue #177): confirmed read-only
-    # subdevice count. Fetched separately by
-    # registry.subdevices.enumerate_subdevices, hence the entry here rather
-    # than a coverage gap.
-    "/multidevice/vs/0",
     # TP1X_DA-AC-FAC-class-only (issue #319) -- scoped here rather than
     # promoted to the global ignore list since it'd collide with families
     # that do bind some of these. Only /dnd/autosleep/vs/0 has a precedent
