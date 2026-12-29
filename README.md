@@ -32,24 +32,49 @@ LocalThings connects Home Assistant to Samsung washers, dryers, refrigerators, a
 - **Your data stays home.** LocalThings sends nothing to Samsung. The appliance itself still keeps its own connection to Samsung, and LocalThings doesn't change that.
 - **Setup needs an IP address.** For most appliances, you enter the address and LocalThings works out the type and model, then creates matching controls and sensors.
 
+## Install
+
+In [Marketplace]([https://hacs.xyz/](https://www.home-assistant.io/integrations/marketplace/)), search for **LocalThings**, and select **Download**.
+
+Or, click the link below to go there directly:
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mbillow&repository=localthings&category=integration)
+
+## Add an appliance
+
+1. Go to **Settings > Devices & Services > Add Integration > LocalThings**.
+2. Enter the appliance's IP address. For most appliances, that's the whole setup.
+3. LocalThings connects, reads the appliance's type and model, and adds one Home Assistant device for it.
+
+When you add your first appliance, LocalThings contacts Samsung's servers once to read a public identifier. It uses no account or login. Later appliances reuse that identifier, so adding them needs only an IP address and no internet access.
+
+A few appliances need one more step:
+
+- **Some appliances refuse the automatic certificate.** Setup reads which credential the appliance reports it takes. One that takes a pre-shared key gets a form to import one, which LocalThings can't obtain for you. [Credential acquisition](docs/credential-acquisition.md) records what owners have tried; none of it is a supported process yet, and some routes mean re-registering the appliance. One that takes certificates is asked for the public `AC14K_M` CA certificate, which the `smartthings-local` project's [`setup_cert.py --fallback`](https://github.com/QuiteYellow/SmartThings-Local/blob/main/setup_cert.py) shows how to get. An appliance that doesn't say gets both options.
+- **Older appliances on TCP 8888 ask for a device token.** See [Older appliances on TCP 8888](#older-appliances-on-tcp-8888).
+
+You can rename devices. LocalThings identifies each appliance by its OCF device ID, not by its name or serial number.
+
 ## What it supports
-
-| Appliance | Appliance |
-|---|---|
-| Air conditioner, including multi-unit systems | Microwave |
-| Air dresser | Oven |
-| Air monitor | Range and range hood |
-| Air purifier | Refrigerator, kimchi refrigerator, wine cellar |
-| Cooktop, gas, radiant electric and induction; some models read-only | Robot vacuum, early support |
-| Dehumidifier | Soundbar, media player, [audio notifications](docs/soundbar-audio-notification.md), settings and status |
-| Dishwasher | Vacuum clean station |
-| Dryer | Washer and washer-dryer |
-| EHS heat pump | Water purifier |
-
-[Samsung TV support](docs/samsung-tv.md) provides a TV media player (volume,
-mute, input, sound mode, channel and now-showing, casting), Wake-on-LAN turn-on,
-a remote, on-screen notifications, an app launcher and a picture-mode setting.
-An existing OCF credential is required; most owners cannot acquire one yet.
+- Air conditioners (including multi-unit systems)
+- Air dresser
+- Air monitors
+- Air purifiers
+- Cooktops (gas, electric and induction)
+- Dehumidifiers
+- Dishwashers
+- EHS heat pumps
+- Microwaves
+- Ovens
+- Projectors
+- Ranges (and hoods)
+- Refrigerators
+- Robot vacuums and Vacuum clean stations
+- Smart Displays / Monitors
+- Soundbars
+- Televisions
+- Washers, Dryers, and Combo-Laundry units
+- Water purifier
 
 What you see depends on what each appliance reports. Typical controls and sensors include power, program or mode selection, start, pause and stop, temperatures and setpoints, time remaining and finish time, door and child-lock state, energy use, filter status and alarms.
 
@@ -66,32 +91,6 @@ LocalThings uses the standards the appliances implement:
 - **Home Assistant's own patterns.** Setup, reconfigure and reauthentication run in the UI config flow. A data-update coordinator combines push and polling. DHCP discovery follows an appliance to a new IP address. Repairs notices report gaps. LocalThings redacts diagnostics downloads and translates entity names into fourteen languages.
 - **Declarative appliance maps.** Each appliance type is a table that maps the resources an appliance reports to Home Assistant entities. Tests check the tables against 90+ captures from real appliances, so a new model usually needs a table entry and no protocol code.
 
----
-
-## Install
-
-1. In [HACS](https://hacs.xyz/), go to **Integrations**, search for **LocalThings**, and select **Download**. LocalThings is in HACS's default list, so you don't need to add a custom repository.
-
-   [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mbillow&repository=localthings&category=integration)
-
-   Without HACS, copy `custom_components/localthings/` into the `custom_components/` folder of your Home Assistant config.
-2. Restart Home Assistant.
-
-## Add an appliance
-
-1. Go to **Settings > Devices & Services > Add Integration > LocalThings**.
-2. Enter the appliance's IP address. For most appliances, that's the whole setup.
-3. LocalThings connects, reads the appliance's type and model, and adds one Home Assistant device for it.
-
-When you add your first appliance, LocalThings contacts Samsung's servers once to read a public identifier. It uses no account or login. Later appliances reuse that identifier, so adding them needs only an IP address and no internet access.
-
-A few appliances need one more step:
-
-- **Some appliances refuse the automatic certificate.** Setup reads which credential the appliance reports it takes. One that takes a pre-shared key gets a form to import one, which LocalThings can't obtain for you. [Credential acquisition](docs/credential-acquisition.md) records what owners have tried; none of it is a supported process yet, and some routes mean re-registering the appliance. One that takes certificates is asked for the public `AC14K_M` CA certificate, which the `smartthings-local` project's [`setup_cert.py --fallback`](https://github.com/QuiteYellow/SmartThings-Local/blob/main/setup_cert.py) shows how to get. An appliance that doesn't say gets both options.
-- **Older appliances on TCP 8888 ask for a device token.** See [Older appliances on TCP 8888](#older-appliances-on-tcp-8888).
-
-You can rename devices. LocalThings identifies each appliance by its OCF device ID, not by its name or serial number. Some models ship the same serial number on every unit.
-
 ## Per-device settings
 
 Each appliance has a **Configure** option in **Settings > Devices & Services**, with these settings under **Device settings**:
@@ -105,8 +104,6 @@ A refrigerator with a fridge and a freezer door also gets **Freezer door** in th
 A refrigerator with a power reading gets **Power correction** in the same menu. Some models report about 15 times more power than they use. LocalThings measures the factor against the energy counter, which takes at least a day, and asks before it corrects anything. Here you can turn that off or measure again.
 
 An appliance that exposes more than one device, such as each indoor unit of a multi-split system or each cavity of a dual oven, also gets **Subdevices** in the same menu. Some appliances report an extra slot that isn't real hardware, which shows up as a duplicate or empty device. Untick it there: LocalThings removes that device and stops reading it. Tick it again to bring it back.
-
----
 
 ## Known device behavior
 
@@ -149,8 +146,6 @@ Each appliance reports which of its modes a remote may start, and the temperatur
 ### Multi-unit air conditioners
 
 Some installations run several indoor units from one outdoor unit, all at one IP address. LocalThings finds the extra units after its first connection. Each unit gets its own Home Assistant device and climate card, linked to the main unit. LocalThings skips the unused slots some systems report. If a unit you expect is missing, attach a diagnostics download to an issue.
-
----
 
 ## Troubleshooting
 
