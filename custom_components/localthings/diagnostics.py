@@ -200,6 +200,11 @@ async def async_get_config_entry_diagnostics(
                 ),
                 **cloud_courses,
             },
+            # Whether the freezer door is decoded (freezerdoor.py, #1322), and
+            # how many openings in a row looked like it needs to be.
+            "freezer_door": coordinator.freezer_door_diagnostics()
+            if coordinator.has_freezer_door_pair
+            else None,
             "integration_version": integration.version,
             "smartthings_local_version": stl_version,
             "observe_mode": coordinator.observe_mode,

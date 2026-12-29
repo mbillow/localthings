@@ -58,6 +58,7 @@ from .const import (
     CONF_DTLS_ENGINE,
     CONF_EPHEMERAL_SOURCE_PORT,
     CONF_FINISH_TIME_HYSTERESIS_MINUTES,
+    CONF_FREEZER_DOOR_XOR,
     CONF_HOST,
     CONF_LEAF_CERT_PEM,
     CONF_LEAF_KEY_PEM,
@@ -2761,11 +2762,34 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
         family = (coord.device_type_name if coord is not None else None) or (
             self.config_entry.data.get(CONF_DEVICE_TYPE)
         )
+        if coord is not None and coord.has_freezer_door_pair:
+            menu.insert(1, "freezer_door")
         if registry_for(family).pushed_hrefs:
             menu.insert(1, "push_input_changes")
         if family in WAKE_FAMILIES:
             menu.insert(1, "wake_mac")
         return self.async_show_menu(step_id="init", menu_options=menu)
+
+    async def async_step_freezer_door(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """CONF_FREEZER_DOOR_XOR: see its comment."""
+        coord = self._coordinator()
+        if coord is None:
+            return self.async_abort(reason="not_loaded")
+        if user_input is not None:
+            return self.async_create_entry(data={**self.config_entry.options, **user_input})
+        return self.async_show_form(
+            step_id="freezer_door",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        CONF_FREEZER_DOOR_XOR,
+                        default=coord.freezer_door_diagnostics()["decoding"],
+                    ): bool,
+                }
+            ),
+        )
 
     async def async_step_push_input_changes(
         self, user_input: dict[str, Any] | None = None

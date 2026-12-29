@@ -3309,7 +3309,8 @@
           "debug_write": "Hata ayıklama amaçlı kaynağa yazma",
           "camera_casting": "Kamera yayını",
           "push_input_changes": "Anlık giriş değişiklikleri",
-          "wake_mac": "Wake-on-LAN adresi"
+          "wake_mac": "Wake-on-LAN adresi",
+          "freezer_door": "Dondurucu kapısı"
         }
       },
       "settings": {
@@ -3409,6 +3410,13 @@
         "data": {
           "wake_mac": "MAC adresi"
         }
+      },
+      "freezer_door": {
+        "title": "Dondurucu kapısı",
+        "description": "Bunu yalnızca dondurucu kapısı, sadece soğutucu kapısı açıkken açık; iki kapı da açıkken kapalı görünüyorsa açın. LocalThings bu durumda dondurucu kapısının gerçek durumunu iki değerden bulur. Dondurucu kapısı yaklaşık 2 saniye daha geç güncellenir.",
+        "data": {
+          "freezer_door_xor": "Dondurucu kapısını iki kapının değerlerinden bul"
+        }
       }
     },
     "error": {
@@ -3437,6 +3445,32 @@
     "removed_entities": {
       "title": "{device_name} cihazından varlıklar kaldırıldı",
       "description": "LocalThings artık sunmadığı varlıkları {device_name} cihazından kaldırdı. Bunun en yaygın nedeni, varlık türünün bu sürümde değişmiş olmasıdır. Aşağıdaki otomasyonlar ve betikler hâlâ bu varlıklara başvuruyor:\n\n{entities}\n\nBunları cihaz sayfasındaki yeni varlıkları kullanacak şekilde güncelleyin ve ardından bu bildirimi kapatın."
+    },
+    "freezer_door_encoded": {
+      "title": "{device_name} cihazının dondurucu kapısı yanlış gösteriliyor olabilir",
+      "fix_flow": {
+        "step": {
+          "freezer_open": {
+            "title": "{device_name} cihazının dondurucu kapısını kontrol edin",
+            "description": "Soğutucu kapısı her açılıp kapandığında Home Assistant'ta dondurucu kapısı da değişiyor. Bazı buzdolapları kapılarını bu şekilde bildirir ve LocalThings buradan dondurucu kapısının gerçek durumunu bulabilir.\n\nKısa bir test, sizinkinin bunlardan biri olup olmadığını gösterir. Yalnızca dondurucu kapısını açın, açık bırakıp devam edin. Kontrol birkaç saniye sürer."
+          },
+          "both_open": {
+            "title": "{device_name} cihazının dondurucu kapısını kontrol edin",
+            "description": "Dondurucu kapısını açık bırakın, soğutucu kapısını da açıp devam edin."
+          }
+        },
+        "error": {
+          "fridge_open": "Soğutucu kapısı açık görünüyor. Onu kapatın, dondurucu kapısını açık bırakıp tekrar deneyin.",
+          "freezer_closed": "Dondurucu kapısı henüz açık görünmüyor. Kapıyı açıp tekrar deneyin.",
+          "fridge_closed": "Soğutucu kapısı henüz açık görünmüyor. İki kapıyı da açık tutup tekrar deneyin.",
+          "unsettled": "Test sırasında kapıların durumu değişti. Kapıları olduğu gibi bırakıp tekrar deneyin.",
+          "cannot_read": "LocalThings kapıların durumunu okuyamadı. Buzdolabının bağlı olduğunu kontrol edip tekrar deneyin."
+        },
+        "abort": {
+          "not_encoded": "İki kapı da açıkken dondurucu kapısı açık görünüyor, yani bu buzdolabı kapılarını o şekilde bildirmiyor. Hiçbir şey değiştirilmedi ve LocalThings bunu tekrar sormayacak.\n\nBu ayarı {device_name} için Yapılandır > Dondurucu kapısı bölümünden yine de değiştirebilirsiniz.",
+          "not_loaded": "Bu cihaz henüz bağlı değil. Yükleme tamamlandığında tekrar deneyin."
+        }
+      }
     }
   },
   "exceptions": {

@@ -3309,7 +3309,8 @@
           "debug_write": "Debug: scrivi su una risorsa",
           "camera_casting": "Trasmissione telecamere",
           "push_input_changes": "Cambi di ingresso immediati",
-          "wake_mac": "Indirizzo Wake-on-LAN"
+          "wake_mac": "Indirizzo Wake-on-LAN",
+          "freezer_door": "Sportello congelatore"
         }
       },
       "settings": {
@@ -3409,6 +3410,13 @@
         "data": {
           "wake_mac": "Indirizzo MAC"
         }
+      },
+      "freezer_door": {
+        "title": "Sportello congelatore",
+        "description": "Attiva questa opzione solo se lo sportello del congelatore risulta aperto quando è aperto solo quello del frigorifero e chiuso quando sono aperti entrambi. LocalThings ricava allora lo stato reale dello sportello del congelatore dalle due letture. Lo stato si aggiorna circa 2 secondi più tardi.",
+        "data": {
+          "freezer_door_xor": "Ricava lo sportello del congelatore dalle letture di entrambi gli sportelli"
+        }
       }
     },
     "error": {
@@ -3437,6 +3445,32 @@
     "removed_entities": {
       "title": "Entità rimosse da {device_name}",
       "description": "LocalThings ha rimosso da {device_name} entità che non fornisce più, di solito perché in questa versione sono diventate un altro tipo di entità. Queste automazioni e questi script vi fanno ancora riferimento:\n\n{entities}\n\nAggiornali per usare le entità sostitutive nella pagina del dispositivo, quindi ignora questo avviso."
+    },
+    "freezer_door_encoded": {
+      "title": "Lo sportello del congelatore di {device_name} potrebbe essere errato",
+      "fix_flow": {
+        "step": {
+          "freezer_open": {
+            "title": "Controlla lo sportello del congelatore di {device_name}",
+            "description": "Ogni volta che lo sportello del frigorifero si apre o si chiude, in Home Assistant cambia anche quello del congelatore. Alcuni frigoriferi segnalano gli sportelli in questo modo e LocalThings può ricavarne lo stato reale dello sportello del congelatore.\n\nUn breve test mostra se il tuo è uno di questi. Apri solo lo sportello del congelatore, lascialo aperto e continua. Il controllo richiede alcuni secondi."
+          },
+          "both_open": {
+            "title": "Controlla lo sportello del congelatore di {device_name}",
+            "description": "Lascia aperto lo sportello del congelatore, apri anche quello del frigorifero e continua."
+          }
+        },
+        "error": {
+          "fridge_open": "Lo sportello del frigorifero risulta aperto. Chiudilo, lascia aperto quello del congelatore e riprova.",
+          "freezer_closed": "Lo sportello del congelatore non risulta ancora aperto. Aprilo e riprova.",
+          "fridge_closed": "Lo sportello del frigorifero non risulta ancora aperto. Tieni aperti entrambi gli sportelli e riprova.",
+          "unsettled": "Gli sportelli sono cambiati durante il test. Lasciali come sono e riprova.",
+          "cannot_read": "LocalThings non è riuscito a leggere gli sportelli. Controlla che il frigorifero sia connesso e riprova."
+        },
+        "abort": {
+          "not_encoded": "Lo sportello del congelatore risulta aperto mentre entrambi gli sportelli sono aperti, quindi questo frigorifero non li segnala in quel modo. Non è stato modificato nulla e LocalThings non lo chiederà più.\n\nPuoi comunque modificare questa opzione per {device_name} in Configura > Sportello congelatore.",
+          "not_loaded": "Questo dispositivo non è ancora connesso. Riprova dopo il caricamento."
+        }
+      }
     }
   },
   "exceptions": {

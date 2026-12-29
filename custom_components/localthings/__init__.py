@@ -388,6 +388,7 @@ async def _async_options_updated(hass: HomeAssistant, entry: ConfigEntry) -> Non
         # Ends a camera this TV is casting; the views refuse it from now on.
         await coordinator.playback.async_close()
     await coordinator.async_release_pushed_hrefs()
+    coordinator.async_clear_answered_issues()
     coordinator._on_cloud_courses_changed()
 
 

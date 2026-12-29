@@ -3309,7 +3309,8 @@
           "debug_write": "Otklanjanje grešaka: upisivanje u resurs",
           "camera_casting": "Prenos kamera",
           "push_input_changes": "Trenutne promene ulaza",
-          "wake_mac": "Wake-on-LAN adresa"
+          "wake_mac": "Wake-on-LAN adresa",
+          "freezer_door": "Vrata zamrzivača"
         }
       },
       "settings": {
@@ -3409,6 +3410,13 @@
         "data": {
           "wake_mac": "MAC adresa"
         }
+      },
+      "freezer_door": {
+        "title": "Vrata zamrzivača",
+        "description": "Uključite ovo samo ako se vrata zamrzivača prikazuju kao otvorena kada su otvorena samo vrata frižidera, a kao zatvorena kada su otvorena oba. LocalThings tada iz oba očitavanja utvrđuje stvarno stanje vrata zamrzivača. Ono se ažurira oko 2 sekunde kasnije.",
+        "data": {
+          "freezer_door_xor": "Utvrdi vrata zamrzivača iz očitavanja oba vrata"
+        }
       }
     },
     "error": {
@@ -3437,6 +3445,32 @@
     "removed_entities": {
       "title": "Entiteti uklonjeni sa {device_name}",
       "description": "LocalThings je sa {device_name} uklonio entitete koje više ne pruža, obično zato što su u ovoj verziji postali druga vrsta entiteta. Ove automatizacije i skripte i dalje upućuju na njih:\n\n{entities}\n\nAžurirajte ih da koriste zamenske entitete sa stranice uređaja, a zatim odbacite ovo obaveštenje."
+    },
+    "freezer_door_encoded": {
+      "title": "Vrata zamrzivača na {device_name} možda se prikazuju pogrešno",
+      "fix_flow": {
+        "step": {
+          "freezer_open": {
+            "title": "Provera vrata zamrzivača na {device_name}",
+            "description": "Svaki put kada se vrata frižidera otvore ili zatvore, u Home Assistant-u se menjaju i vrata zamrzivača. Neki frižideri prijavljuju vrata na ovaj način i LocalThings iz toga može da utvrdi stvarno stanje vrata zamrzivača.\n\nKratak test pokazuje da li je vaš jedan od njih. Otvorite samo vrata zamrzivača, ostavite ih otvorena, pa nastavite. Provera traje nekoliko sekundi."
+          },
+          "both_open": {
+            "title": "Provera vrata zamrzivača na {device_name}",
+            "description": "Ostavite vrata zamrzivača otvorena, otvorite i vrata frižidera, pa nastavite."
+          }
+        },
+        "error": {
+          "fridge_open": "Vrata frižidera se prikazuju kao otvorena. Zatvorite ih, ostavite vrata zamrzivača otvorena i pokušajte ponovo.",
+          "freezer_closed": "Vrata zamrzivača se još ne prikazuju kao otvorena. Otvorite ih i pokušajte ponovo.",
+          "fridge_closed": "Vrata frižidera se još ne prikazuju kao otvorena. Držite oba vrata otvorena i pokušajte ponovo.",
+          "unsettled": "Vrata su se promenila tokom testa. Ostavite ih kako jesu i pokušajte ponovo.",
+          "cannot_read": "LocalThings nije mogao da očita vrata. Proverite da li je frižider povezan i pokušajte ponovo."
+        },
+        "abort": {
+          "not_encoded": "Vrata zamrzivača se prikazuju kao otvorena dok su oba vrata otvorena, pa ovaj frižider ne prijavljuje vrata na taj način. Ništa nije promenjeno i LocalThings neće ponovo pitati.\n\nOvo i dalje možete promeniti za {device_name} u Konfiguriši > Vrata zamrzivača.",
+          "not_loaded": "Ovaj uređaj još uvek nije povezan. Pokušajte ponovo kada se učita."
+        }
+      }
     }
   },
   "exceptions": {

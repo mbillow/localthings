@@ -209,6 +209,12 @@ CONF_WAKE_MAC = "wake_mac"
 # absent means every discovered subdevice is kept.
 CONF_DISABLED_SUBDEVICES = "disabled_subdevices"
 
+# Options-flow key (refrigerators): decode the freezer door as fridge XOR
+# freezer (freezerdoor.py, #1322). Absent means nobody has answered, so the
+# built-in default applies and the repair may ask; False also keeps it quiet.
+CONF_FREEZER_DOOR_XOR = "freezer_door_xor"
+FREEZER_DOOR_ISSUE = "freezer_door_encoded"
+
 # Options-flow key (entry.options, not entry.data): lets a user override
 # the device-wide remote-control-off write block for a specific device
 # (issue #54). Some devices accept certain writes even while reporting

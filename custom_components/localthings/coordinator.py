@@ -52,6 +52,7 @@ from .const import (
     CONF_DISABLED_SUBDEVICES,
     CONF_DTLS_ENGINE,
     CONF_EPHEMERAL_SOURCE_PORT,
+    CONF_FREEZER_DOOR_XOR,
     CONF_HOST,
     CONF_KNOWN_APPS,
     CONF_LEARN_MODES,
@@ -72,6 +73,7 @@ from .const import (
     DEFAULT_PUSH_INPUT_CHANGES,
     DEVICE_SUPPORT_ISSUE_URL,
     DOMAIN,
+    FREEZER_DOOR_ISSUE,
     READ_MODE_MFL_PER_HREF,
     READ_MODE_PER_HREF,
     SUMMARY_INTERVAL_S,
@@ -751,6 +753,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # (issue #1091); see freezerdoor.py.
         self._freezer_door = freezerdoor.FreezerDoor()
         self._freezer_door_recheck: asyncio.TimerHandle | None = None
+        self._xor_detector = freezerdoor.XorDetector()
         # Apps a TV has been seen running, launchable by name; see tvapps.py.
         self._apps = tvapps.KnownApps(entry.data.get(CONF_KNOWN_APPS))
         # An oven cavity's mode/setpoint/cook time chosen while idle, held
@@ -941,7 +944,86 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return snapshot
 
     def _freezer_door_xor(self) -> bool:
-        return freezerdoor.xor_encoded(self.resource(freezerdoor.INFO_HREF))
+        chosen = self._entry.options.get(CONF_FREEZER_DOOR_XOR)
+        if chosen is None:
+            return freezerdoor.xor_encoded(self.resource(freezerdoor.INFO_HREF))
+        return bool(chosen)
+
+    @property
+    def has_freezer_door_pair(self) -> bool:
+        """Whether this appliance reports the two doors CONF_FREEZER_DOOR_XOR
+        is about."""
+        resources = self.discovery_resources
+        return freezerdoor.COOLER_HREF in resources and freezerdoor.FREEZER_HREF in resources
+
+    def freezer_door_diagnostics(self) -> dict[str, Any]:
+        return {
+            "decoding": self._freezer_door_xor(),
+            "option": self._entry.options.get(CONF_FREEZER_DOOR_XOR),
+            "coupled_openings": self._xor_detector.openings,
+        }
+
+    def _detect_freezer_door_xor(self, href: str, rep: dict, source: str) -> None:
+        """Runs from _on_rep_applied, on whichever thread applied `rep`."""
+        coupled = self._xor_detector.observe(
+            href, rep, source == "observe", self._freezer_door.clock()
+        )
+        if coupled is not None:
+            self.hass.add_job(self._update_freezer_door_issue, coupled)
+
+    @callback
+    def _update_freezer_door_issue(self, coupled: bool) -> None:
+        if self._closed:
+            return
+        issue_id = f"{FREEZER_DOOR_ISSUE}_{self._entry.entry_id}"
+        if not coupled:
+            self._withdraw_issue(issue_id)
+        elif CONF_FREEZER_DOOR_XOR not in self._entry.options and not self._freezer_door_xor():
+            ir.async_create_issue(
+                self.hass,
+                DOMAIN,
+                issue_id,
+                data={"entry_id": self._entry.entry_id},
+                is_fixable=True,
+                # The openings behind it aren't counted again after a restart.
+                is_persistent=True,
+                severity=ir.IssueSeverity.WARNING,
+                translation_key=FREEZER_DOOR_ISSUE,
+                translation_placeholders={"device_name": self._entry.title},
+            )
+
+    @callback
+    def _withdraw_issue(self, issue_id: str) -> None:
+        """Delete a repair that no longer applies, unless the user ignored it:
+        deleting that would forget the choice and let it be raised again."""
+        issue = ir.async_get(self.hass).async_get_issue(DOMAIN, issue_id)
+        if issue is not None and issue.dismissed_version is None:
+            ir.async_delete_issue(self.hass, DOMAIN, issue_id)
+
+    @callback
+    def async_clear_answered_issues(self) -> None:
+        """Drop the repairs whose question the saved options now answer."""
+        if CONF_FREEZER_DOOR_XOR in self._entry.options:
+            ir.async_delete_issue(self.hass, DOMAIN, f"{FREEZER_DOOR_ISSUE}_{self._entry.entry_id}")
+
+    async def async_test_freezer_door(
+        self, judge: Callable[[freezerdoor.DoorReps, freezerdoor.DoorReps], str]
+    ) -> str:
+        """`judge`, one of freezerdoor's verdicts, on two live reads of both
+        doors."""
+        try:
+            first = await self._async_read_doors()
+            await asyncio.sleep(freezerdoor.SETTLE_S)
+            return judge(first, await self._async_read_doors())
+        except HomeAssistantError:
+            return "cannot_read"
+
+    async def _async_read_doors(self) -> freezerdoor.DoorReps:
+        reps = []
+        for href in (freezerdoor.COOLER_HREF, freezerdoor.FREEZER_HREF):
+            code, rep, _body = await self.async_raw_read(href)
+            reps.append(rep if _coap_accepted(code) else {})
+        return reps[0], reps[1]
 
     def _with_freezer_door(self, rep: dict) -> dict:
         return {**rep, freezerdoor.FIELD: self._freezer_door.value(self._freezer_door.clock())}
@@ -1182,6 +1264,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             and self._freezer_door_xor()
         ):
             self.hass.add_job(self._recheck_freezer_door)
+        self._detect_freezer_door_xor(href, rep, source)
         if (
             href.endswith("/airlevelcheck/vs/0")
             and rep.get("x.com.samsung.da.autoExeState") == "Sensing"

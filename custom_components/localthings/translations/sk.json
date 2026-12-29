@@ -3309,7 +3309,8 @@
           "debug_write": "Ladenie: zápis do prostriedku",
           "camera_casting": "Prenos kamier",
           "push_input_changes": "Okamžité zmeny vstupu",
-          "wake_mac": "Adresa Wake-on-LAN"
+          "wake_mac": "Adresa Wake-on-LAN",
+          "freezer_door": "Dvierka mrazničky"
         }
       },
       "settings": {
@@ -3409,6 +3410,13 @@
         "data": {
           "wake_mac": "Adresa MAC"
         }
+      },
+      "freezer_door": {
+        "title": "Dvierka mrazničky",
+        "description": "Zapnite iba vtedy, keď sa dvierka mrazničky zobrazujú ako otvorené, hoci sú otvorené len dvierka chladničky, a ako zatvorené, keď sú otvorené oboje. LocalThings potom zistí skutočný stav dvierok mrazničky z oboch údajov. Stav dvierok mrazničky sa potom aktualizuje asi o 2 sekundy neskôr.",
+        "data": {
+          "freezer_door_xor": "Zisťovať dvierka mrazničky z údajov oboch dvierok"
+        }
       }
     },
     "error": {
@@ -3437,6 +3445,32 @@
     "removed_entities": {
       "title": "Z {device_name} boli odstránené entity",
       "description": "LocalThings odstránil z {device_name} entity, ktoré už neposkytuje, zvyčajne preto, že sa v tejto verzii zmenili na iný druh entity. Tieto automatizácie a skripty na ne stále odkazujú:\n\n{entities}\n\nUpravte ich tak, aby používali náhradné entity na stránke zariadenia, a potom toto upozornenie zavrite."
+    },
+    "freezer_door_encoded": {
+      "title": "Dvierka mrazničky na {device_name} sa možno zobrazujú nesprávne",
+      "fix_flow": {
+        "step": {
+          "freezer_open": {
+            "title": "Kontrola dvierok mrazničky na {device_name}",
+            "description": "Pri každom otvorení alebo zatvorení dvierok chladničky sa v Home Assistant zmenia aj dvierka mrazničky. Niektoré chladničky hlásia dvierka týmto spôsobom a LocalThings z toho dokáže zistiť skutočný stav dvierok mrazničky.\n\nKrátky test ukáže, či k nim patrí aj tá vaša. Otvorte iba dvierka mrazničky, nechajte ich otvorené a pokračujte. Kontrola trvá niekoľko sekúnd."
+          },
+          "both_open": {
+            "title": "Kontrola dvierok mrazničky na {device_name}",
+            "description": "Nechajte dvierka mrazničky otvorené, otvorte aj dvierka chladničky a pokračujte."
+          }
+        },
+        "error": {
+          "fridge_open": "Dvierka chladničky sa hlásia ako otvorené. Zatvorte ich, dvierka mrazničky nechajte otvorené a skúste to znova.",
+          "freezer_closed": "Dvierka mrazničky sa zatiaľ nehlásia ako otvorené. Otvorte ich a skúste to znova.",
+          "fridge_closed": "Dvierka chladničky sa zatiaľ nehlásia ako otvorené. Nechajte oboje dvierka otvorené a skúste to znova.",
+          "unsettled": "Stav dvierok sa počas testu zmenil. Nechajte ich tak, ako sú, a skúste to znova.",
+          "cannot_read": "LocalThings nedokázal načítať stav dvierok. Skontrolujte, či je chladnička pripojená, a skúste to znova."
+        },
+        "abort": {
+          "not_encoded": "Dvierka mrazničky sa hlásia ako otvorené, keď sú otvorené oboje dvierka, takže táto chladnička dvierka týmto spôsobom nehlási. Nič sa nezmenilo a LocalThings sa už nebude pýtať.\n\nPre {device_name} to môžete kedykoľvek zmeniť v Konfigurovať > Dvierka mrazničky.",
+          "not_loaded": "Toto zariadenie ešte nie je pripojené. Skúste to znova, keď sa načíta."
+        }
+      }
     }
   },
   "exceptions": {

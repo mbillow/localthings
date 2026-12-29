@@ -12,6 +12,7 @@ import cbor2
 import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
+from homeassistant.setup import async_setup_component
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings import config_flow
@@ -333,3 +334,27 @@ def legacy_entry(hass):
     )
     entry.add_to_hass(hass)
     return entry
+
+
+@pytest.fixture
+async def fix_flow(hass, hass_client):
+    """Drive a repair's fix flow through the views the frontend uses:
+    `await fix_flow(issue_id)` starts it, `await fix_flow(flow_id=..., ...)`
+    answers a step."""
+    assert await async_setup_component(hass, "repairs", {})
+    clients = []
+
+    async def _step(issue_id: str | None = None, *, flow_id: str = "", **answer) -> dict:
+        # Started once the entry is loaded: older cores can't add views later.
+        if not clients:
+            clients.append(await hass_client())
+        client = clients[0]
+        path = "/api/repairs/issues/fix"
+        if issue_id is None:
+            response = await client.post(f"{path}/{flow_id}", json=answer)
+        else:
+            response = await client.post(path, json={"handler": DOMAIN, "issue_id": issue_id})
+        assert response.status == 200, await response.text()
+        return await response.json()
+
+    return _step

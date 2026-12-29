@@ -3309,7 +3309,8 @@
           "debug_write": "Hibakeresés: írás egy erőforrásba",
           "camera_casting": "Kameraképek átküldése",
           "push_input_changes": "Azonnali bemenetváltás",
-          "wake_mac": "Wake-on-LAN-cím"
+          "wake_mac": "Wake-on-LAN-cím",
+          "freezer_door": "Fagyasztóajtó"
         }
       },
       "settings": {
@@ -3409,6 +3410,13 @@
         "data": {
           "wake_mac": "MAC-cím"
         }
+      },
+      "freezer_door": {
+        "title": "Fagyasztóajtó",
+        "description": "Csak akkor kapcsolja be, ha a fagyasztóajtó nyitottnak látszik, amikor csak a hűtőajtó van nyitva, és zártnak, amikor mindkét ajtó nyitva van. A LocalThings ekkor a két értékből következteti ki a fagyasztóajtó valódi állapotát, amely így körülbelül 2 másodperccel később frissül.",
+        "data": {
+          "freezer_door_xor": "A fagyasztóajtó állapotának kikövetkeztetése a két ajtó értékéből"
+        }
       }
     },
     "error": {
@@ -3437,6 +3445,32 @@
     "removed_entities": {
       "title": "Eltávolított entitások: {device_name}",
       "description": "A LocalThings olyan entitásokat távolított el a(z) {device_name} eszközről, amelyeket már nem biztosít, általában azért, mert ebben a kiadásban más típusú entitássá váltak. Ezek az automatizmusok és szkriptek még hivatkoznak rájuk:\n\n{entities}\n\nMódosítsa őket úgy, hogy az eszköz oldalán található új entitásokat használják, majd zárja be ezt az értesítést."
+    },
+    "freezer_door_encoded": {
+      "title": "Lehet, hogy a fagyasztóajtó állapota hibás: {device_name}",
+      "fix_flow": {
+        "step": {
+          "freezer_open": {
+            "title": "A fagyasztóajtó ellenőrzése: {device_name}",
+            "description": "A hűtőajtó minden nyitásakor és zárásakor a fagyasztóajtó állapota is megváltozik a Home Assistantban. Egyes hűtőszekrények így jelentik az ajtóikat, és a LocalThings ebből ki tudja következtetni a fagyasztóajtó valódi állapotát.\n\nEgy rövid teszt megmutatja, hogy az Öné is ilyen-e. Csak a fagyasztóajtót nyissa ki, hagyja nyitva, majd folytassa. Az ellenőrzés néhány másodpercig tart."
+          },
+          "both_open": {
+            "title": "A fagyasztóajtó ellenőrzése: {device_name}",
+            "description": "Hagyja nyitva a fagyasztóajtót, nyissa ki a hűtőajtót is, majd folytassa."
+          }
+        },
+        "error": {
+          "fridge_open": "A hűtőajtó nyitottnak látszik. Csukja be, a fagyasztóajtót hagyja nyitva, és próbálja újra.",
+          "freezer_closed": "A fagyasztóajtó még nem látszik nyitottnak. Nyissa ki, és próbálja újra.",
+          "fridge_closed": "A hűtőajtó még nem látszik nyitottnak. Tartsa nyitva mindkét ajtót, és próbálja újra.",
+          "unsettled": "Az ajtók állapota megváltozott a teszt közben. Hagyja őket úgy, ahogy vannak, és próbálja újra.",
+          "cannot_read": "A LocalThings nem tudta kiolvasni az ajtók állapotát. Ellenőrizze, hogy a hűtőszekrény csatlakozik-e, majd próbálja újra."
+        },
+        "abort": {
+          "not_encoded": "A fagyasztóajtó nyitottnak látszik, miközben mindkét ajtó nyitva van, tehát ez a hűtőszekrény nem így jelenti az ajtóit. Semmi sem változott, és a LocalThings nem kérdezi meg újra.\n\nEzt a(z) {device_name} eszköznél továbbra is módosíthatja a Konfigurálás > Fagyasztóajtó pontban.",
+          "not_loaded": "Ez az eszköz még nem csatlakozik. Próbálja újra, ha már betöltődött."
+        }
+      }
     }
   },
   "exceptions": {

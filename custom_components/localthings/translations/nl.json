@@ -3309,7 +3309,8 @@
           "debug_write": "Foutopsporing: naar een resource schrijven",
           "camera_casting": "Camera casten",
           "push_input_changes": "Directe ingangswijzigingen",
-          "wake_mac": "Wake-on-LAN-adres"
+          "wake_mac": "Wake-on-LAN-adres",
+          "freezer_door": "Vriezerdeur"
         }
       },
       "settings": {
@@ -3409,6 +3410,13 @@
         "data": {
           "wake_mac": "MAC-adres"
         }
+      },
+      "freezer_door": {
+        "title": "Vriezerdeur",
+        "description": "Zet dit alleen aan als de vriezerdeur als open wordt weergegeven wanneer alleen de koelkastdeur openstaat, en als dicht wanneer beide deuren openstaan. LocalThings leidt de echte stand van de vriezerdeur dan af uit beide waarden. Die wordt daardoor ongeveer 2 seconden later bijgewerkt.",
+        "data": {
+          "freezer_door_xor": "Vriezerdeur afleiden uit de waarden van beide deuren"
+        }
       }
     },
     "error": {
@@ -3437,6 +3445,32 @@
     "removed_entities": {
       "title": "Entiteiten verwijderd van {device_name}",
       "description": "LocalThings heeft entiteiten van {device_name} verwijderd die het niet meer levert, meestal omdat ze in deze versie een ander soort entiteit zijn geworden. Deze automatiseringen en scripts verwijzen er nog naar:\n\n{entities}\n\nWerk ze bij zodat ze de vervangende entiteiten op de apparaatpagina gebruiken en sluit daarna deze melding."
+    },
+    "freezer_door_encoded": {
+      "title": "Vriezerdeur van {device_name} wordt mogelijk verkeerd weergegeven",
+      "fix_flow": {
+        "step": {
+          "freezer_open": {
+            "title": "Vriezerdeur van {device_name} controleren",
+            "description": "Telkens als de koelkastdeur opengaat of sluit, verandert in Home Assistant ook de vriezerdeur. Sommige koelkasten melden hun deuren zo, en LocalThings kan daaruit de echte stand van de vriezerdeur afleiden.\n\nEen korte test laat zien of dat ook voor jouw koelkast geldt. Open alleen de vriezerdeur, laat hem open en ga dan verder. De controle duurt een paar seconden."
+          },
+          "both_open": {
+            "title": "Vriezerdeur van {device_name} controleren",
+            "description": "Laat de vriezerdeur open, open ook de koelkastdeur en ga dan verder."
+          }
+        },
+        "error": {
+          "fridge_open": "De koelkastdeur wordt als open gemeld. Sluit hem, laat de vriezerdeur open en probeer het opnieuw.",
+          "freezer_closed": "De vriezerdeur wordt nog niet als open gemeld. Open hem en probeer het opnieuw.",
+          "fridge_closed": "De koelkastdeur wordt nog niet als open gemeld. Houd beide deuren open en probeer het opnieuw.",
+          "unsettled": "De deuren zijn tijdens de test veranderd. Laat ze zoals ze zijn en probeer het opnieuw.",
+          "cannot_read": "LocalThings kon de deuren niet uitlezen. Controleer of de koelkast verbonden is en probeer het opnieuw."
+        },
+        "abort": {
+          "not_encoded": "De vriezerdeur wordt als open gemeld terwijl beide deuren openstaan, dus deze koelkast meldt zijn deuren niet op die manier. Er is niets gewijzigd en LocalThings vraagt het niet opnieuw.\n\nJe kunt dit voor {device_name} nog altijd wijzigen onder Configureren > Vriezerdeur.",
+          "not_loaded": "Dit apparaat is nog niet verbonden. Probeer het opnieuw zodra het is geladen."
+        }
+      }
     }
   },
   "exceptions": {
