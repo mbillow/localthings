@@ -102,6 +102,8 @@ Each appliance has a **Configure** option in **Settings > Devices & Services**, 
 
 A refrigerator with a fridge and a freezer door also gets **Freezer door** in the same menu, for models that mark the freezer door open whenever the fridge door is. LocalThings suggests it when it notices this ([troubleshooting](docs/troubleshooting.md#entities-and-values)).
 
+A refrigerator with a power reading gets **Power correction** in the same menu. Some models report about 15 times more power than they use. LocalThings measures the factor against the energy counter, which takes at least a day, and asks before it corrects anything. Here you can turn that off or measure again.
+
 An appliance that exposes more than one device, such as each indoor unit of a multi-split system or each cavity of a dual oven, also gets **Subdevices** in the same menu. Some appliances report an extra slot that isn't real hardware, which shows up as a duplicate or empty device. Untick it there: LocalThings removes that device and stops reading it. Tick it again to bring it back.
 
 ---

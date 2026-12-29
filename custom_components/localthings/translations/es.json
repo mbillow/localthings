@@ -202,7 +202,8 @@
           "camera_casting": "Transmisión de cámaras",
           "push_input_changes": "Cambios de entrada al instante",
           "wake_mac": "Dirección Wake-on-LAN",
-          "freezer_door": "Puerta del congelador"
+          "freezer_door": "Puerta del congelador",
+          "power_correction": "Corrección de potencia"
         }
       },
       "settings": {
@@ -309,6 +310,14 @@
         "data": {
           "freezer_door_xor": "Deducir la puerta del congelador a partir de las lecturas de ambas puertas"
         }
+      },
+      "power_correction": {
+        "title": "Corrección de potencia",
+        "description": "Algunos frigoríficos indican unas 15 veces más potencia de la que consumen. LocalThings compara la potencia con el contador de energía, lo que tarda al menos un día, y te pregunta antes de corregir nada.\n\nFactor en uso: {factor}\n\nActivar o desactivar la corrección provoca un salto en el historial de potencia. Al medir de nuevo se olvida el factor y se muestra la potencia sin corregir hasta que aceptes uno nuevo.",
+        "data": {
+          "power_correction": "Corregir la potencia cuando aparece demasiado alta",
+          "restart_power_calibration": "Olvidar el factor y medir de nuevo"
+        }
       }
     },
     "error": {
@@ -360,6 +369,25 @@
         },
         "abort": {
           "not_encoded": "La puerta del congelador aparece como abierta con ambas puertas abiertas, así que este frigorífico no informa de sus puertas de esa forma. No se ha cambiado nada y LocalThings no volverá a preguntar.\n\nAún puedes cambiar esto para {device_name} en Configurar > Puerta del congelador.",
+          "not_loaded": "Este dispositivo aún no está conectado. Inténtalo de nuevo cuando se haya cargado."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "La potencia de {device_name} aparece demasiado alta",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "¿Corregir la potencia de {device_name}?",
+            "description": "Este frigorífico indica unas {factor} veces más potencia de la que resulta de su propio contador de energía. De media indicó {reported} W, mientras que el contador muestra unos {counted} W.\n\nLocalThings puede dividir la potencia por este factor. El historial de potencia mostrará entonces una bajada brusca, porque los valores ya registrados no cambian. El total de energía sigue igual.\n\nLocalThings sigue afinando el factor durante unos días y después ya no lo cambia. Puedes desactivar la corrección en Configurar > Corrección de potencia.",
+            "menu_options": {
+              "apply": "Corregir la potencia",
+              "decline": "Dejarla como está y no volver a preguntar"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "Las últimas lecturas ya no muestran una potencia demasiado alta, así que no se ha cambiado nada.",
           "not_loaded": "Este dispositivo aún no está conectado. Inténtalo de nuevo cuando se haya cargado."
         }
       }

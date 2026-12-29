@@ -9,7 +9,13 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 
 from . import freezerdoor
-from .const import CONF_FREEZER_DOOR_XOR, DOMAIN, FREEZER_DOOR_ISSUE
+from .const import (
+    CONF_FREEZER_DOOR_XOR,
+    CONF_POWER_CORRECTION,
+    DOMAIN,
+    FREEZER_DOOR_ISSUE,
+    POWER_ISSUE,
+)
 from .coordinator import LocalThingsCoordinator
 
 if TYPE_CHECKING:
@@ -84,10 +90,46 @@ class FreezerDoorRepairFlow(_EntryRepairFlow):
         )
 
 
+class PowerRepairFlow(_EntryRepairFlow):
+    """Apply the measured power factor, or stop asking (powerscale.py)."""
+
+    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> RepairsFlowResult:
+        coordinator = self._coordinator()
+        if coordinator is None:
+            return self.async_abort(reason="not_loaded")
+        measured = coordinator.power_correction_diagnostics()
+        return self.async_show_menu(
+            step_id="init",
+            menu_options=["apply", "decline"],
+            description_placeholders={
+                **self._placeholders(),
+                "factor": f"{measured['measured_ratio'] or 0:.1f}",
+                "reported": f"{measured['reported_average_w'] or 0:.0f}",
+                "counted": f"{measured['counter_average_w'] or 0:.0f}",
+            },
+        )
+
+    async def async_step_apply(self, user_input: dict[str, Any] | None = None) -> RepairsFlowResult:
+        coordinator = self._coordinator()
+        if coordinator is None:
+            return self.async_abort(reason="not_loaded")
+        if not await coordinator.async_accept_power_factor():
+            return self.async_abort(reason="not_needed")
+        return self.async_create_entry(data={})
+
+    async def async_step_decline(
+        self, user_input: dict[str, Any] | None = None
+    ) -> RepairsFlowResult:
+        self._save_option(CONF_POWER_CORRECTION, False)
+        return self.async_create_entry(data={})
+
+
 async def async_create_fix_flow(
     hass: HomeAssistant, issue_id: str, data: dict[str, str | int | float | None] | None
 ) -> RepairsFlow:
     entry_id = str((data or {}).get("entry_id"))
     if issue_id.startswith(FREEZER_DOOR_ISSUE):
         return FreezerDoorRepairFlow(entry_id)
+    if issue_id.startswith(POWER_ISSUE):
+        return PowerRepairFlow(entry_id)
     return ConfirmRepairFlow()

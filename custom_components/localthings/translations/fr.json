@@ -3310,7 +3310,8 @@
           "camera_casting": "Diffusion des caméras",
           "push_input_changes": "Changements d'entrée instantanés",
           "wake_mac": "Adresse Wake-on-LAN",
-          "freezer_door": "Porte du congélateur"
+          "freezer_door": "Porte du congélateur",
+          "power_correction": "Correction de la puissance"
         }
       },
       "settings": {
@@ -3417,6 +3418,14 @@
         "data": {
           "freezer_door_xor": "Déduire la porte du congélateur des lectures des deux portes"
         }
+      },
+      "power_correction": {
+        "title": "Correction de la puissance",
+        "description": "Certains réfrigérateurs indiquent environ 15 fois plus de puissance qu'ils n'en consomment. LocalThings compare la puissance au compteur d'énergie, ce qui prend au moins un jour, et vous demande votre accord avant toute correction.\n\nFacteur utilisé : {factor}\n\nActiver ou désactiver la correction provoque un saut dans l'historique de puissance. Une nouvelle mesure oublie le facteur et affiche la puissance non corrigée jusqu'à ce que vous en acceptiez un nouveau.",
+        "data": {
+          "power_correction": "Corriger la puissance quand elle est trop élevée",
+          "restart_power_calibration": "Oublier le facteur et mesurer à nouveau"
+        }
       }
     },
     "error": {
@@ -3468,6 +3477,25 @@
         },
         "abort": {
           "not_encoded": "La porte du congélateur est signalée comme ouverte quand les deux portes sont ouvertes : ce réfrigérateur ne signale donc pas ses portes de cette façon. Rien n'a été modifié et LocalThings ne posera plus la question.\n\nVous pouvez toujours modifier ce réglage pour {device_name} dans Configurer > Porte du congélateur.",
+          "not_loaded": "Cet appareil n'est pas encore connecté. Réessayez une fois qu'il est chargé."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "La puissance de {device_name} affichée est trop élevée",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Corriger la puissance de {device_name} ?",
+            "description": "Ce réfrigérateur indique environ {factor} fois plus de puissance que ce que donne son propre compteur d'énergie. Il a indiqué {reported} W en moyenne, alors que le compteur donne environ {counted} W.\n\nLocalThings peut diviser la puissance par ce facteur. L'historique de puissance montrera alors une chute soudaine, car les valeurs déjà enregistrées ne changent pas. Le total d'énergie reste le même.\n\nLocalThings continue d'affiner le facteur pendant quelques jours, puis n'y touche plus. Vous pouvez désactiver la correction dans Configurer > Correction de la puissance.",
+            "menu_options": {
+              "apply": "Corriger la puissance",
+              "decline": "Laisser tel quel et ne plus demander"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "D'après les dernières lectures, la puissance n'est plus trop élevée : rien n'a été modifié.",
           "not_loaded": "Cet appareil n'est pas encore connecté. Réessayez une fois qu'il est chargé."
         }
       }

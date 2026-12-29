@@ -3310,7 +3310,8 @@
           "camera_casting": "Prenos kamera",
           "push_input_changes": "Trenutne promene ulaza",
           "wake_mac": "Wake-on-LAN adresa",
-          "freezer_door": "Vrata zamrzivača"
+          "freezer_door": "Vrata zamrzivača",
+          "power_correction": "Ispravka snage"
         }
       },
       "settings": {
@@ -3417,6 +3418,14 @@
         "data": {
           "freezer_door_xor": "Utvrdi vrata zamrzivača iz očitavanja oba vrata"
         }
+      },
+      "power_correction": {
+        "title": "Ispravka snage",
+        "description": "Neki frižideri prijavljuju oko 15 puta veću snagu nego što troše. LocalThings poredi snagu sa brojačem energije, što traje najmanje jedan dan, i pita vas pre nego što bilo šta ispravi.\n\nFaktor u upotrebi: {factor}\n\nUključivanje ili isključivanje ispravke izaziva skok u istoriji snage. Ponovno merenje zaboravlja faktor i prikazuje neispravljenu snagu dok ne prihvatite novi.",
+        "data": {
+          "power_correction": "Ispravi snagu kada se prikazuje previsoko",
+          "restart_power_calibration": "Zaboravi faktor i meri ponovo"
+        }
       }
     },
     "error": {
@@ -3468,6 +3477,25 @@
         },
         "abort": {
           "not_encoded": "Vrata zamrzivača se prikazuju kao otvorena dok su oba vrata otvorena, pa ovaj frižider ne prijavljuje vrata na taj način. Ništa nije promenjeno i LocalThings neće ponovo pitati.\n\nOvo i dalje možete promeniti za {device_name} u Konfiguriši > Vrata zamrzivača.",
+          "not_loaded": "Ovaj uređaj još uvek nije povezan. Pokušajte ponovo kada se učita."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "Snaga za {device_name} prikazuje se previsoko",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Ispraviti snagu za {device_name}?",
+            "description": "Ovaj frižider prijavljuje oko {factor} puta veću snagu nego što proizlazi iz njegovog brojača energije. U proseku je prijavio {reported} W, a prema brojaču je to oko {counted} W.\n\nLocalThings može da podeli snagu ovim faktorom. U istoriji snage će se tada pojaviti nagli pad, jer se već zabeležene vrednosti ne menjaju. Ukupna energija ostaje ista.\n\nLocalThings još nekoliko dana poboljšava faktor, a zatim ga više ne menja. Ispravku možete isključiti u Konfiguriši > Ispravka snage.",
+            "menu_options": {
+              "apply": "Ispravi snagu",
+              "decline": "Ostavi kako jeste i ne pitaj ponovo"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "Prema najnovijim očitavanjima snaga više nije previsoka, pa ništa nije promenjeno.",
           "not_loaded": "Ovaj uređaj još uvek nije povezan. Pokušajte ponovo kada se učita."
         }
       }

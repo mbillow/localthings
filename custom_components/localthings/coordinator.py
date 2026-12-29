@@ -37,7 +37,7 @@ from smartthings_local.errors import (
 )
 from smartthings_local.ocf.state_cache import StateCache
 
-from . import cloudcourse, finish, freezerdoor, probing, tvapps
+from . import cloudcourse, finish, freezerdoor, powerscale, probing, tvapps
 from .av import AVControl
 from .cleanup import async_notify_removed, async_reconcile_entities
 from .cloudcourse import CloudCourses
@@ -63,6 +63,7 @@ from .const import (
     CONF_MODEL,
     CONF_OCF_DEVICE_ID,
     CONF_PORT,
+    CONF_POWER_CORRECTION,
     CONF_PUSH_INPUT_CHANGES,
     CONF_READ_MODE,
     CONF_SERIAL,
@@ -70,10 +71,12 @@ from .const import (
     DEFAULT_CAMERA_CASTING,
     DEFAULT_CLOUD_COURSES_ENABLED,
     DEFAULT_LEARN_MODES,
+    DEFAULT_POWER_CORRECTION,
     DEFAULT_PUSH_INPUT_CHANGES,
     DEVICE_SUPPORT_ISSUE_URL,
     DOMAIN,
     FREEZER_DOOR_ISSUE,
+    POWER_ISSUE,
     READ_MODE_MFL_PER_HREF,
     READ_MODE_PER_HREF,
     SUMMARY_INTERVAL_S,
@@ -205,6 +208,14 @@ def last_state_store(hass: HomeAssistant, entry: ConfigEntry) -> Store[dict[str,
     """The live state as it stood when this entry last closed; see
     LocalThingsCoordinator.async_restore_off_state."""
     return Store(hass, _LAST_STATE_VERSION, f"{DOMAIN}.{entry.entry_id}.last_state")
+
+
+_POWER_SCALE_VERSION = 1
+
+
+def power_scale_store(hass: HomeAssistant, entry: ConfigEntry) -> Store[dict[str, Any]]:
+    """What powerscale.PowerCalibrator has measured so far (#1156)."""
+    return Store(hass, _POWER_SCALE_VERSION, f"{DOMAIN}.{entry.entry_id}.power_scale")
 
 
 def _powered_off(resources: dict[str, dict]) -> bool:
@@ -688,6 +699,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._snapshot_store = snapshot_store(hass, entry)
         self._mode_spec_store = mode_spec_store(hass, entry)
         self._last_state_store = last_state_store(hass, entry)
+        self._power_scale_store = power_scale_store(hass, entry)
+        # Restored by async_load_power_scale before the first refresh.
+        self._power_scale = powerscale.PowerCalibrator()
+        self._power_scale_dirty = False
+        self._power_scale_saved_at = time.monotonic()
         # Set by async_restore_off_state: the cache holds the state saved at
         # the last close, carried through outages as a discovered device's is.
         self._carrying_off_state = False
@@ -931,6 +947,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 snapshot[href] = {**rep, range_hood.SENSING_OBSERVED: True}
         if (rep := snapshot.get(freezerdoor.FREEZER_HREF)) and self._freezer_door_xor():
             snapshot[freezerdoor.FREEZER_HREF] = self._with_freezer_door(rep)
+        if rep := snapshot.get(powerscale.HREF):
+            snapshot[powerscale.HREF] = self._with_corrected_power(rep)
         launch_rep = snapshot.get(tvapps.LAUNCH_HREF)
         if launch_rep is not None:
             snapshot[tvapps.LAUNCH_HREF] = self._with_known_apps(launch_rep)
@@ -1003,6 +1021,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     @callback
     def async_clear_answered_issues(self) -> None:
         """Drop the repairs whose question the saved options now answer."""
+        self._refresh_power_issue()
         if CONF_FREEZER_DOOR_XOR in self._entry.options:
             ir.async_delete_issue(self.hass, DOMAIN, f"{FREEZER_DOOR_ISSUE}_{self._entry.entry_id}")
 
@@ -1024,6 +1043,98 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             code, rep, _body = await self.async_raw_read(href)
             reps.append(rep if _coap_accepted(code) else {})
         return reps[0], reps[1]
+
+    # ------------------------------------------------------------------
+    # Power correction (issue #1156) -- see powerscale.py
+    # ------------------------------------------------------------------
+
+    @property
+    def can_correct_power(self) -> bool:
+        family = self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)
+        return registry_for(family).calibrates_power and powerscale.HREF in self.discovery_resources
+
+    @property
+    def _power_correction_enabled(self) -> bool:
+        return bool(self._entry.options.get(CONF_POWER_CORRECTION, DEFAULT_POWER_CORRECTION))
+
+    def _with_corrected_power(self, rep: dict) -> dict:
+        factor = self._power_scale.factor if self._power_correction_enabled else None
+        return powerscale.corrected(rep, factor) if factor is not None else rep
+
+    def power_correction_diagnostics(self) -> dict[str, Any]:
+        return {"enabled": self._power_correction_enabled, **self._power_scale.diagnostics()}
+
+    async def async_load_power_scale(self) -> None:
+        try:
+            stored = await self._power_scale_store.async_load()
+        except Exception as e:  # corrupt or unreadable store
+            self._log.warning("could not read the power calibration: %s", e)
+            return
+        self._power_scale = powerscale.PowerCalibrator(stored)
+        self._refresh_power_issue()
+
+    # A crash loses at most this much measuring; a clean stop loses none.
+    _POWER_SCALE_SAVE_S = 3600.0
+
+    @callback
+    def _on_power_measured(self) -> None:
+        """More power and energy was matched, which may have moved the factor."""
+        if self._closed:
+            return
+        self._power_scale_dirty = True
+        self._canonical_cache.clear()
+        self._refresh_power_issue()
+        if time.monotonic() - self._power_scale_saved_at >= self._POWER_SCALE_SAVE_S:
+            # Tracked by the entry, for the same reason as the modeSpec save.
+            self._entry.async_create_background_task(
+                self.hass, self._async_save_power_scale(), "localthings_save_power_scale"
+            )
+
+    async def _async_save_power_scale(self) -> None:
+        self._power_scale_saved_at = time.monotonic()
+        self._power_scale_dirty = False
+        try:
+            await self._power_scale_store.async_save(self._power_scale.snapshot())
+        except Exception as e:
+            self._power_scale_dirty = True
+            self._log.warning("could not write the power calibration: %s", e)
+
+    @callback
+    def _refresh_power_issue(self) -> None:
+        issue_id = f"{POWER_ISSUE}_{self._entry.entry_id}"
+        if not self._power_correction_enabled:
+            ir.async_delete_issue(self.hass, DOMAIN, issue_id)
+        elif self._power_scale.offerable:
+            ir.async_create_issue(
+                self.hass,
+                DOMAIN,
+                issue_id,
+                data={"entry_id": self._entry.entry_id},
+                is_fixable=True,
+                severity=ir.IssueSeverity.WARNING,
+                translation_key=POWER_ISSUE,
+                translation_placeholders={"device_name": self._entry.title},
+            )
+        else:
+            self._withdraw_issue(issue_id)
+
+    async def async_accept_power_factor(self) -> bool:
+        """Start dividing the power by the measured factor, as the user asked;
+        False if the readings no longer support one."""
+        accepted = self._power_scale.accept()
+        await self._async_power_scale_changed()
+        return accepted
+
+    async def async_restart_power_calibration(self) -> None:
+        """Forget the factor and everything measured for it."""
+        self._power_scale.reset()
+        await self._async_power_scale_changed()
+
+    async def _async_power_scale_changed(self) -> None:
+        await self._async_save_power_scale()
+        ir.async_delete_issue(self.hass, DOMAIN, f"{POWER_ISSUE}_{self._entry.entry_id}")
+        self._canonical_cache.clear()
+        self._push_cache_snapshot()
 
     def _with_freezer_door(self, rep: dict) -> dict:
         return {**rep, freezerdoor.FIELD: self._freezer_door.value(self._freezer_door.clock())}
@@ -1068,6 +1179,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             rep = {**rep, range_hood.SENSING_OBSERVED: True}
         if href == freezerdoor.FREEZER_HREF and rep and self._freezer_door_xor():
             rep = self._with_freezer_door(rep)
+        if href == powerscale.HREF and rep:
+            rep = self._with_corrected_power(rep)
         if href == tvapps.LAUNCH_HREF and rep:
             rep = self._with_known_apps(rep)
         if href != cloudcourse.COURSE_HREF or not rep:
@@ -1265,6 +1378,13 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         ):
             self.hass.add_job(self._recheck_freezer_door)
         self._detect_freezer_door_xor(href, rep, source)
+        if (
+            href == powerscale.HREF
+            and self.can_correct_power
+            and self._power_correction_enabled
+            and self._power_scale.observe(rep, self._power_scale.clock())
+        ):
+            self.hass.add_job(self._on_power_measured)
         if (
             href.endswith("/airlevelcheck/vs/0")
             and rep.get("x.com.samsung.da.autoExeState") == "Sensing"
@@ -1923,6 +2043,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def async_close(self) -> None:
         await self._async_save_last_state()
+        if self._power_scale_dirty:
+            await self._async_save_power_scale()
         self._closed = True
         if self._subpoll_task is not None:
             self._subpoll_task.cancel()
@@ -4215,6 +4337,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         `_defer_reconnect_for` (issue #254).
         """
         self._failed_cycles += 1
+        self._power_scale.interrupt()
         self._pace_dark_polls(e)
         if self._failed_cycles == 1:
             self._log.info("%s: %s", what, e)

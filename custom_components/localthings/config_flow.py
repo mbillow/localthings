@@ -70,6 +70,7 @@ from .const import (
     CONF_MODEL,
     CONF_OCF_DEVICE_ID,
     CONF_PORT,
+    CONF_POWER_CORRECTION,
     CONF_PSK_IDENTITY,
     CONF_PSK_KEY,
     CONF_PSK_PROFILE,
@@ -2709,6 +2710,9 @@ def _followed_title(entry: config_entries.ConfigEntry, host: str) -> str:
 # The subdevices form field; saved inverted, as CONF_DISABLED_SUBDEVICES.
 _ENABLED_SUBDEVICES = "enabled_subdevices"
 
+# The power correction field that acts once instead of being saved.
+_RESTART_POWER_CALIBRATION = "restart_power_calibration"
+
 
 def _subdevice_order(key: str) -> tuple[bool, int, str]:
     """Indexed slots in numeric order ('2' before '10'), then the rest."""
@@ -2764,6 +2768,8 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
         )
         if coord is not None and coord.has_freezer_door_pair:
             menu.insert(1, "freezer_door")
+        if coord is not None and coord.can_correct_power:
+            menu.insert(1, "power_correction")
         if registry_for(family).pushed_hrefs:
             menu.insert(1, "push_input_changes")
         if family in WAKE_FAMILIES:
@@ -2789,6 +2795,31 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
                     ): bool,
                 }
             ),
+        )
+
+    async def async_step_power_correction(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """CONF_POWER_CORRECTION: see its comment."""
+        coord = self._coordinator()
+        if coord is None:
+            return self.async_abort(reason="not_loaded")
+        if user_input is not None:
+            options = dict(user_input)
+            if options.pop(_RESTART_POWER_CALIBRATION, False):
+                await coord.async_restart_power_calibration()
+            return self.async_create_entry(data={**self.config_entry.options, **options})
+        current = coord.power_correction_diagnostics()
+        factor = current["factor"]
+        return self.async_show_form(
+            step_id="power_correction",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_POWER_CORRECTION, default=current["enabled"]): bool,
+                    vol.Required(_RESTART_POWER_CALIBRATION, default=False): bool,
+                }
+            ),
+            description_placeholders={"factor": f"{factor:.1f}" if factor is not None else "-"},
         )
 
     async def async_step_push_input_changes(

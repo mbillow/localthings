@@ -3310,7 +3310,8 @@
           "camera_casting": "Kamera-Übertragung",
           "push_input_changes": "Sofortige Eingangswechsel",
           "wake_mac": "Wake-on-LAN-Adresse",
-          "freezer_door": "Gefrierschranktür"
+          "freezer_door": "Gefrierschranktür",
+          "power_correction": "Leistungskorrektur"
         }
       },
       "settings": {
@@ -3417,6 +3418,14 @@
         "data": {
           "freezer_door_xor": "Gefrierschranktür aus beiden Türwerten ermitteln"
         }
+      },
+      "power_correction": {
+        "title": "Leistungskorrektur",
+        "description": "Manche Kühlschränke melden etwa 15-mal so viel Leistung, wie sie verbrauchen. LocalThings vergleicht die Leistung mit dem Energiezähler, was mindestens einen Tag dauert, und fragt Sie, bevor etwas korrigiert wird.\n\nVerwendeter Faktor: {factor}\n\nWenn Sie die Korrektur ein- oder ausschalten, springt der Leistungsverlauf. Bei einer neuen Messung wird der Faktor verworfen und die Leistung unkorrigiert angezeigt, bis Sie einen neuen annehmen.",
+        "data": {
+          "power_correction": "Leistung korrigieren, wenn sie zu hoch angezeigt wird",
+          "restart_power_calibration": "Faktor verwerfen und neu messen"
+        }
       }
     },
     "error": {
@@ -3468,6 +3477,25 @@
         },
         "abort": {
           "not_encoded": "Die Gefrierschranktür wird als offen gemeldet, während beide Türen offen sind. Dieser Kühlschrank meldet seine Türen also nicht auf diese Weise. Es wurde nichts geändert, und LocalThings fragt nicht noch einmal.\n\nSie können dies für {device_name} weiterhin unter Konfigurieren > Gefrierschranktür ändern.",
+          "not_loaded": "Dieses Gerät ist noch nicht verbunden. Versuchen Sie es erneut, sobald es geladen wurde."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "Leistung von {device_name} wird zu hoch angezeigt",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Leistung von {device_name} korrigieren?",
+            "description": "Dieser Kühlschrank meldet etwa {factor}-mal so viel Leistung, wie sein eigener Energiezähler ergibt. Im Durchschnitt hat er {reported} W gemeldet, laut Zähler sind es etwa {counted} W.\n\nLocalThings kann die Leistung durch diesen Faktor teilen. Im Leistungsverlauf erscheint dann ein plötzlicher Abfall, weil bereits aufgezeichnete Werte unverändert bleiben. Der Energiezähler ändert sich nicht.\n\nLocalThings verbessert den Faktor noch einige Tage lang und lässt ihn danach unverändert. Sie können die Korrektur unter Konfigurieren > Leistungskorrektur ausschalten.",
+            "menu_options": {
+              "apply": "Leistung korrigieren",
+              "decline": "Unverändert lassen und nicht mehr fragen"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "Nach den neuesten Messwerten ist die Leistung nicht mehr zu hoch, daher wurde nichts geändert.",
           "not_loaded": "Dieses Gerät ist noch nicht verbunden. Versuchen Sie es erneut, sobald es geladen wurde."
         }
       }

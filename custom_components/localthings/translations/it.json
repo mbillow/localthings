@@ -3310,7 +3310,8 @@
           "camera_casting": "Trasmissione telecamere",
           "push_input_changes": "Cambi di ingresso immediati",
           "wake_mac": "Indirizzo Wake-on-LAN",
-          "freezer_door": "Sportello congelatore"
+          "freezer_door": "Sportello congelatore",
+          "power_correction": "Correzione della potenza"
         }
       },
       "settings": {
@@ -3417,6 +3418,14 @@
         "data": {
           "freezer_door_xor": "Ricava lo sportello del congelatore dalle letture di entrambi gli sportelli"
         }
+      },
+      "power_correction": {
+        "title": "Correzione della potenza",
+        "description": "Alcuni frigoriferi segnalano circa 15 volte più potenza di quella che consumano. LocalThings confronta la potenza con il contatore di energia, operazione che richiede almeno un giorno, e chiede conferma prima di correggere qualsiasi valore.\n\nFattore in uso: {factor}\n\nAttivare o disattivare la correzione provoca un salto nella cronologia della potenza. Una nuova misurazione elimina il fattore e mostra la potenza non corretta finché non ne accetti uno nuovo.",
+        "data": {
+          "power_correction": "Correggi la potenza quando risulta troppo alta",
+          "restart_power_calibration": "Elimina il fattore e misura di nuovo"
+        }
       }
     },
     "error": {
@@ -3468,6 +3477,25 @@
         },
         "abort": {
           "not_encoded": "Lo sportello del congelatore risulta aperto mentre entrambi gli sportelli sono aperti, quindi questo frigorifero non li segnala in quel modo. Non è stato modificato nulla e LocalThings non lo chiederà più.\n\nPuoi comunque modificare questa opzione per {device_name} in Configura > Sportello congelatore.",
+          "not_loaded": "Questo dispositivo non è ancora connesso. Riprova dopo il caricamento."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "La potenza di {device_name} risulta troppo alta",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Correggere la potenza di {device_name}?",
+            "description": "Questo frigorifero segnala circa {factor} volte più potenza di quanto risulta dal suo contatore di energia. In media ha segnalato {reported} W, mentre il contatore indica circa {counted} W.\n\nLocalThings può dividere la potenza per questo fattore. La cronologia della potenza mostrerà allora un calo improvviso, perché i valori già registrati non cambiano. Il totale di energia resta invariato.\n\nLocalThings continua a perfezionare il fattore per alcuni giorni, poi non lo modifica più. Puoi disattivare la correzione in Configura > Correzione della potenza.",
+            "menu_options": {
+              "apply": "Correggi la potenza",
+              "decline": "Lascia così e non chiedere più"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "Dalle ultime letture la potenza non risulta più troppo alta, quindi non è stato modificato nulla.",
           "not_loaded": "Questo dispositivo non è ancora connesso. Riprova dopo il caricamento."
         }
       }

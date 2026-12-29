@@ -215,6 +215,13 @@ CONF_DISABLED_SUBDEVICES = "disabled_subdevices"
 CONF_FREEZER_DOOR_XOR = "freezer_door_xor"
 FREEZER_DOOR_ISSUE = "freezer_door_encoded"
 
+# Options-flow key (families with calibrates_power, the refrigerator): measure
+# whether the power reads too high and, once the user agreed, divide it by the
+# measured factor (powerscale.py, #1156). Off also keeps the repair quiet.
+CONF_POWER_CORRECTION = "power_correction"
+DEFAULT_POWER_CORRECTION = True
+POWER_ISSUE = "power_too_high"
+
 # Options-flow key (entry.options, not entry.data): lets a user override
 # the device-wide remote-control-off write block for a specific device
 # (issue #54). Some devices accept certain writes even while reporting

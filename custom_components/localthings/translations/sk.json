@@ -3310,7 +3310,8 @@
           "camera_casting": "Prenos kamier",
           "push_input_changes": "Okamžité zmeny vstupu",
           "wake_mac": "Adresa Wake-on-LAN",
-          "freezer_door": "Dvierka mrazničky"
+          "freezer_door": "Dvierka mrazničky",
+          "power_correction": "Oprava výkonu"
         }
       },
       "settings": {
@@ -3417,6 +3418,14 @@
         "data": {
           "freezer_door_xor": "Zisťovať dvierka mrazničky z údajov oboch dvierok"
         }
+      },
+      "power_correction": {
+        "title": "Oprava výkonu",
+        "description": "Niektoré chladničky hlásia asi 15-krát vyšší výkon, než skutočne odoberajú. LocalThings porovnáva výkon s počítadlom energie, čo trvá aspoň deň, a pred akoukoľvek opravou sa vás opýta.\n\nPoužívaný koeficient: {factor}\n\nZapnutie alebo vypnutie opravy spôsobí skok v histórii výkonu. Nové meranie koeficient zabudne a výkon sa zobrazuje bez opravy, kým neprijmete nový.",
+        "data": {
+          "power_correction": "Opravovať výkon, keď sa zobrazuje príliš vysoký",
+          "restart_power_calibration": "Zabudnúť koeficient a merať znova"
+        }
       }
     },
     "error": {
@@ -3468,6 +3477,25 @@
         },
         "abort": {
           "not_encoded": "Dvierka mrazničky sa hlásia ako otvorené, keď sú otvorené oboje dvierka, takže táto chladnička dvierka týmto spôsobom nehlási. Nič sa nezmenilo a LocalThings sa už nebude pýtať.\n\nPre {device_name} to môžete kedykoľvek zmeniť v Konfigurovať > Dvierka mrazničky.",
+          "not_loaded": "Toto zariadenie ešte nie je pripojené. Skúste to znova, keď sa načíta."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "Výkon zariadenia {device_name} sa zobrazuje príliš vysoký",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Opraviť výkon zariadenia {device_name}?",
+            "description": "Táto chladnička hlási asi {factor}-krát vyšší výkon, než zodpovedá jej vlastnému počítadlu energie. V priemere hlásila {reported} W, kým podľa počítadla je to asi {counted} W.\n\nLocalThings môže výkon týmto koeficientom vydeliť. V histórii výkonu sa potom objaví náhly pokles, pretože už zaznamenané hodnoty sa nezmenia. Celková energia zostane rovnaká.\n\nLocalThings bude koeficient ešte niekoľko dní spresňovať a potom ho už nezmení. Opravu môžete vypnúť v Konfigurovať > Oprava výkonu.",
+            "menu_options": {
+              "apply": "Opraviť výkon",
+              "decline": "Ponechať bez zmeny a už sa nepýtať"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "Podľa posledných údajov už výkon nie je príliš vysoký, takže sa nič nezmenilo.",
           "not_loaded": "Toto zariadenie ešte nie je pripojené. Skúste to znova, keď sa načíta."
         }
       }

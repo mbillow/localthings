@@ -24,6 +24,7 @@ from .coordinator import (
     disabled_subdevice_keys,
     last_state_store,
     mode_spec_store,
+    power_scale_store,
     snapshot_store,
 )
 from .devices import device_info_get
@@ -285,6 +286,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # Without this the entry loads once and never polls again (issue #295).
     entry.async_on_unload(coordinator.async_add_listener(lambda: None))
     await coordinator.async_load_mode_specs()
+    await coordinator.async_load_power_scale()
 
     # An entry that has polled before comes up straight from its discovery
     # snapshot and makes its first connection in the background. Waiting
@@ -426,8 +428,8 @@ async def async_remove_config_entry_device(
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Delete the discovery snapshot (issue #295), remembered modeSpecs (#600)
-    and Repairs this entry accumulated.
+    """Delete the discovery snapshot (issue #295), remembered modeSpecs (#600),
+    power calibration (#1156) and Repairs this entry accumulated.
 
     Nothing else would: the store is keyed on entry_id, so re-adding the same
     appliance mints a new one and the old file would linger in .storage
@@ -436,6 +438,7 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     await snapshot_store(hass, entry).async_remove()
     await mode_spec_store(hass, entry).async_remove()
     await last_state_store(hass, entry).async_remove()
+    await power_scale_store(hass, entry).async_remove()
     async_delete_entry_issues(hass, entry)
 
 

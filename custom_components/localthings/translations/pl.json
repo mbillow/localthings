@@ -3310,7 +3310,8 @@
           "camera_casting": "Przesyłanie kamer",
           "push_input_changes": "Natychmiastowe zmiany wejścia",
           "wake_mac": "Adres Wake-on-LAN",
-          "freezer_door": "Drzwi zamrażarki"
+          "freezer_door": "Drzwi zamrażarki",
+          "power_correction": "Korekta mocy"
         }
       },
       "settings": {
@@ -3417,6 +3418,14 @@
         "data": {
           "freezer_door_xor": "Ustalaj stan drzwi zamrażarki na podstawie odczytów obu drzwi"
         }
+      },
+      "power_correction": {
+        "title": "Korekta mocy",
+        "description": "Niektóre lodówki zgłaszają moc około 15 razy większą, niż pobierają. LocalThings porównuje moc z licznikiem energii, co trwa co najmniej dobę, i pyta o zgodę, zanim cokolwiek skoryguje.\n\nUżywany współczynnik: {factor}\n\nWłączenie lub wyłączenie korekty powoduje skok w historii mocy. Ponowny pomiar usuwa współczynnik i pokazuje moc bez korekty, dopóki nie zaakceptujesz nowego.",
+        "data": {
+          "power_correction": "Koryguj moc, gdy jest pokazywana jako zbyt wysoka",
+          "restart_power_calibration": "Usuń współczynnik i zmierz ponownie"
+        }
       }
     },
     "error": {
@@ -3468,6 +3477,25 @@
         },
         "abort": {
           "not_encoded": "Drzwi zamrażarki są zgłaszane jako otwarte, gdy otwarte są jedne i drugie drzwi, więc ta lodówka nie zgłasza drzwi w ten sposób. Nic nie zostało zmienione, a LocalThings nie zapyta ponownie.\n\nNadal możesz to zmienić dla {device_name} w Konfiguruj > Drzwi zamrażarki.",
+          "not_loaded": "To urządzenie nie jest jeszcze połączone. Spróbuj ponownie, gdy się wczyta."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "Moc {device_name} jest pokazywana jako zbyt wysoka",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Skorygować moc {device_name}?",
+            "description": "Ta lodówka zgłasza moc około {factor} razy większą, niż wynika z jej własnego licznika energii. Średnio zgłaszała {reported} W, a według licznika jest to około {counted} W.\n\nLocalThings może podzielić moc przez ten współczynnik. W historii mocy pojawi się wtedy nagły spadek, ponieważ zapisane już wartości się nie zmienią. Suma energii pozostanie bez zmian.\n\nLocalThings będzie jeszcze przez kilka dni poprawiać współczynnik, a potem już go nie zmieni. Korektę można wyłączyć w Konfiguruj > Korekta mocy.",
+            "menu_options": {
+              "apply": "Skoryguj moc",
+              "decline": "Pozostaw bez zmian i nie pytaj ponownie"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "Najnowsze odczyty nie wskazują już na zbyt wysoką moc, więc nic nie zostało zmienione.",
           "not_loaded": "To urządzenie nie jest jeszcze połączone. Spróbuj ponownie, gdy się wczyta."
         }
       }

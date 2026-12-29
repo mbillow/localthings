@@ -3310,7 +3310,8 @@
           "camera_casting": "Kamera yayını",
           "push_input_changes": "Anlık giriş değişiklikleri",
           "wake_mac": "Wake-on-LAN adresi",
-          "freezer_door": "Dondurucu kapısı"
+          "freezer_door": "Dondurucu kapısı",
+          "power_correction": "Güç düzeltmesi"
         }
       },
       "settings": {
@@ -3417,6 +3418,14 @@
         "data": {
           "freezer_door_xor": "Dondurucu kapısını iki kapının değerlerinden bul"
         }
+      },
+      "power_correction": {
+        "title": "Güç düzeltmesi",
+        "description": "Bazı buzdolapları kullandıklarının yaklaşık 15 katı güç bildirir. LocalThings gücü enerji sayacıyla karşılaştırır, bu en az bir gün sürer ve herhangi bir düzeltme yapmadan önce size sorar.\n\nKullanılan katsayı: {factor}\n\nDüzeltmeyi açmak veya kapatmak güç geçmişinde sıçramaya neden olur. Yeniden ölçüm katsayıyı siler ve siz yenisini kabul edene kadar düzeltilmemiş güç gösterilir.",
+        "data": {
+          "power_correction": "Güç çok yüksek gösterildiğinde düzelt",
+          "restart_power_calibration": "Katsayıyı sil ve yeniden ölç"
+        }
       }
     },
     "error": {
@@ -3468,6 +3477,25 @@
         },
         "abort": {
           "not_encoded": "İki kapı da açıkken dondurucu kapısı açık görünüyor, yani bu buzdolabı kapılarını o şekilde bildirmiyor. Hiçbir şey değiştirilmedi ve LocalThings bunu tekrar sormayacak.\n\nBu ayarı {device_name} için Yapılandır > Dondurucu kapısı bölümünden yine de değiştirebilirsiniz.",
+          "not_loaded": "Bu cihaz henüz bağlı değil. Yükleme tamamlandığında tekrar deneyin."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "{device_name} cihazının gücü çok yüksek gösteriliyor",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "{device_name} cihazının gücü düzeltilsin mi?",
+            "description": "Bu buzdolabı, kendi enerji sayacından hesaplanan değerin yaklaşık {factor} katı güç bildiriyor. Ortalama {reported} W bildirdi, sayaca göre ise bu yaklaşık {counted} W.\n\nLocalThings gücü bu katsayıya bölebilir. Önceden kaydedilen değerler değişmediği için güç geçmişinde ani bir düşüş görünür. Toplam enerji aynı kalır.\n\nLocalThings katsayıyı birkaç gün daha iyileştirir, sonra bir daha değiştirmez. Düzeltmeyi Yapılandır > Güç düzeltmesi bölümünden kapatabilirsiniz.",
+            "menu_options": {
+              "apply": "Gücü düzelt",
+              "decline": "Olduğu gibi bırak ve bir daha sorma"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "Son değerlere göre güç artık çok yüksek değil, bu yüzden hiçbir şey değiştirilmedi.",
           "not_loaded": "Bu cihaz henüz bağlı değil. Yükleme tamamlandığında tekrar deneyin."
         }
       }
