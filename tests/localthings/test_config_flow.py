@@ -2280,14 +2280,16 @@ async def test_setup_source_port_matches_the_coordinator_for_a_reconfigured_entr
 
 
 @pytest.mark.parametrize(
-    ("alert", "credential_offered"), [("handshake_failure", True), ("protocol_version", False)]
+    ("alert", "credential_offered"),
+    [("handshake_failure", True), ("decode_error", True), ("protocol_version", False)],
 )
-async def test_a_handshake_failure_to_the_certificate_offers_the_credential_step(
+async def test_a_refusal_of_the_certificate_offers_the_credential_step(
     hass: HomeAssistant, monkeypatch, fake_dtls, alert, credential_offered
 ) -> None:
     """Issue #1151: a PSK-only TV answered the certificate offer with
     handshake_failure, no cipher suite in common, and setup stopped on an
-    error instead of offering the pre-shared key. Other refusals still do."""
+    error instead of offering the pre-shared key. A 7A-PL-W-A1 smart plug
+    answers decode_error. Other refusals still stop on the error."""
     from custom_components.localthings import config_flow
 
     def _refuse(*args, **kwargs):

@@ -582,6 +582,11 @@ _CERT_ALERTS = frozenset(
     }
 )
 
+# What a PSK-only appliance can answer a certificate offer with, before any
+# certificate is sent: handshake_failure from a TV on another subnet (#1151),
+# decode_error from a 7A-PL-W-A1 smart plug.
+_CERT_OFFER_ALERTS = frozenset({"handshake_failure", "decode_error"})
+
 # What a PSK handshake draws when the identity is unknown or the key is
 # wrong (the Finished MAC fails). decrypt_error is here as well as above
 # because which carrier was offered decides what it means.
@@ -1742,10 +1747,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 self._plaintext_port = None
                 return await self.async_step_credential_timeout()
             except (CannotConnect, InvalidCA) as exc:
-                if isinstance(exc, HandshakeFailed) and exc.alert == "handshake_failure":
-                    # No cipher suite in common with a certificate offer, as a
-                    # PSK-only TV answered from another subnet (#1151): the
-                    # same choice a refused certificate gets, not a dead end.
+                if isinstance(exc, HandshakeFailed) and exc.alert in _CERT_OFFER_ALERTS:
+                    # The same choice a refused certificate gets, not a dead end.
                     _LOGGER.warning(
                         "Probe of %s: %s; offering the credential step", self._host, exc
                     )
