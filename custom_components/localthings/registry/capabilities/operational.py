@@ -218,6 +218,31 @@ STOP_BUTTON = ButtonDesc(
     ),
 )
 
+
+def _finished_but_active(rep):
+    return _state_is_active(rep) and rep.get("x.com.samsung.da.progress") == "Finish"
+
+
+def _start_write(p, rep, href=None):
+    """Stop first when a finished cycle stays active, then restart it.
+
+    A dryer that keeps state='Run' after progress='Finish' ignores another
+    Run (#463). Stop then Start restarts it; its optimistic Ready state
+    triggers the follow-up below.
+    """
+    state = "Ready" if _finished_but_active(rep) else p
+    return ["operational", "state", "vs", "0"], {"x.com.samsung.da.state": state}
+
+
+def _start_follow_up(payload, rep, resources):
+    if (
+        rep.get("x.com.samsung.da.state") == "Ready"
+        and rep.get("x.com.samsung.da.progress") == "Finish"
+    ):
+        return ["operational", "state", "vs", "0"], {"x.com.samsung.da.state": "Run"}
+    return None
+
+
 OPERATIONAL_STATE = Capability(
     href="/operational/state/vs/0",
     poll_tier="hot",
@@ -327,10 +352,8 @@ OPERATIONAL_STATE = Capability(
             field="",
             payload="Run",
             icon="mdi:play",
-            write_fn=lambda p, rep, href=None: (
-                ["operational", "state", "vs", "0"],
-                {"x.com.samsung.da.state": p},
-            ),
+            write_fn=_start_write,
+            follow_up_fn=_start_follow_up,
         ),
         ButtonDesc(
             key="pause",

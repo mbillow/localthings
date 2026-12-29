@@ -16,6 +16,42 @@ def test_start_button_writes_run():
     )
 
 
+def test_start_button_restarts_a_finished_active_cycle():
+    """A dryer stuck at state=Run after Finish ignores another Run (#463)."""
+    btn = next(
+        e for e in OPERATIONAL_STATE.entities if e.key == "start" and isinstance(e, ButtonDesc)
+    )
+    rep = {
+        "x.com.samsung.da.state": "Run",
+        "x.com.samsung.da.progress": "Finish",
+    }
+    assert btn.write_fn is not None
+    assert btn.follow_up_fn is not None
+    assert btn.write_fn("Run", rep) == (
+        ["operational", "state", "vs", "0"],
+        {"x.com.samsung.da.state": "Ready"},
+    )
+    assert btn.follow_up_fn("Run", {**rep, "x.com.samsung.da.state": "Ready"}, {}) == (
+        ["operational", "state", "vs", "0"],
+        {"x.com.samsung.da.state": "Run"},
+    )
+
+
+def test_start_button_does_not_send_extra_run_for_an_idle_cycle():
+    btn = next(
+        e for e in OPERATIONAL_STATE.entities if e.key == "start" and isinstance(e, ButtonDesc)
+    )
+    assert btn.follow_up_fn is not None
+    assert (
+        btn.follow_up_fn(
+            "Run",
+            {"x.com.samsung.da.state": "Run", "x.com.samsung.da.progress": "Finish"},
+            {},
+        )
+        is None
+    )
+
+
 def test_pause_button_writes_pause():
     btn = next(
         e for e in OPERATIONAL_STATE.entities if e.key == "pause" and isinstance(e, ButtonDesc)
