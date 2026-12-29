@@ -1323,9 +1323,7 @@ def _probe_and_validate(
     handshake that times out on a confirmed port is tried once more with it
     (_mfl_fallback), and only that success marks the entry for it.
     """
-    scan = probing.look(host)
-    # Only logged until the search behind the gate lands (#977).
-    port_search.warranted_at_setup(scan)
+    scan = _look(host)
     if scan.legacy_http and not scan.candidates:
         raise LegacyHttpFamily(f"{host} serves the legacy bridge on TCP 8888")
 
@@ -1385,6 +1383,15 @@ def _probe_and_validate(
     return {**info, "leaf_cert_pem": cert_pem, "leaf_key_pem": key_pem}
 
 
+def _look(host: str) -> probing.HostProbe:
+    """`probing.look`, then a search for the appliance's plaintext port when
+    nothing named it and the host is up (#977)."""
+    scan = probing.look(host)
+    if port_search.warranted_at_setup(scan) and (found := port_search.search(host)):
+        return probing.look_at(host, found.plaintext_port)
+    return scan
+
+
 # The boards that need max_fragment_length leave Wi-Fi for several seconds
 # when a plain handshake fails, and are back after about ten (#504).
 MFL_FALLBACK_SETTLE_S = 15.0
@@ -1438,8 +1445,7 @@ def _probe_psk(
     one would have nothing for the coordinator's check to compare against
     (#435).
     """
-    scan = probing.look(host)
-    port_search.warranted_at_setup(scan)
+    scan = _look(host)
     auth = psk_provider(identity, key)
     # None when no fixed port was attempted (same-host reconfigure), False when
     # the fixed port succeeded, True when it timed out and ephemeral succeeded.

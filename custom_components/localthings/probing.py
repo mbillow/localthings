@@ -15,6 +15,7 @@ import logging
 import selectors
 import socket
 import time
+from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
@@ -306,7 +307,20 @@ def look(host: str) -> HostProbe:
             )
             advertised, plaintext_port = (), None
         legacy_http = legacy_future.result()
+    return _look_from(host, advertised, plaintext_port, legacy_http)
 
+
+def look_at(host: str, plaintext_port: int) -> HostProbe:
+    """`look`, asking the plaintext port a search found (port_search.search)
+    instead of the conventional ones."""
+    advertised, answered = _discover_advertised_ports(host, (plaintext_port,))
+    return _look_from(host, advertised, answered, legacy_http=False)
+
+
+def _look_from(
+    host: str, advertised: tuple[int, ...], plaintext_port: int | None, legacy_http: bool
+) -> HostProbe:
+    """The rest of `look`, from what the plaintext tier and 8888 said."""
     plaintext = None
     if plaintext_port is not None:
         try:
@@ -491,7 +505,9 @@ def _appliance_responders(host: str) -> list:
     ]
 
 
-def _discover_advertised_ports(host: str) -> tuple[tuple[int, ...], int | None]:
+def _discover_advertised_ports(
+    host: str, candidates: Sequence[int] = PLAINTEXT_DISCOVERY_PORTS
+) -> tuple[tuple[int, ...], int | None]:
     """Secure ports the device advertises, and the plaintext port that answered.
 
     Candidates go out one at a time, stopping at the first port that
@@ -508,7 +524,7 @@ def _discover_advertised_ports(host: str) -> tuple[tuple[int, ...], int | None]:
 
     ports: list[int] = []
     answered: int | None = None
-    for port in PLAINTEXT_DISCOVERY_PORTS:
+    for port in candidates:
         result = discover_ocf_secure_ports(
             host,
             discovery_port=port,
