@@ -97,6 +97,9 @@ REGISTRY = DeviceRegistry(
             # A kimchi fridge's list of racks it can scan barcodes into
             # (issue #1008), static and with no scan state.
             Capability(href="/barcode/kimchi/vs/0"),
+            # A misspelled copy of common.SELFCHECK's resource, whose own href
+            # field reads "/selfcheck/vs/0" (issue #1324).
+            Capability(href="/selfcheheck/vs"),
             *common.UNIVERSAL,
             *common.POWER,
             fridge.STATUS_LOCK,

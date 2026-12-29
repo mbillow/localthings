@@ -1,0 +1,27 @@
+{
+  "device_type": "refrigerator",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.door_cooler_open": {"href": "/door/cooler/0", "value": false},
+    "binary_sensor.door_freezer_open": {"href": "/door/freezer/0", "value": false},
+    "binary_sensor.firmware_update": {"href": "/otninformation/vs/0", "value": false},
+    "button.selfcheck_start": {"href": "/selfcheck/vs/0"},
+    "number.cooler_setpoint": {"href": "/temperature/desired/cooler/0", "value": 3.0, "unit": "°C", "range": [1.0, 7.0, null]},
+    "number.freezer_setpoint": {"href": "/temperature/desired/freezer/0", "value": -19.0, "unit": "°C", "range": [-23.0, -15.0, null]},
+    "select.ai_energy_level": {"href": "/energy/ailevel/vs/0", "value": "1", "options": ["1", "2"]},
+    "select.door_alert": {"href": "/settings/sound/alert/door/vs/0", "value": "2", "options": ["1", "2", "3", "4"]},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
+    "sensor.cooler_temperature": {"href": "/temperature/current/cooler/0", "value": 3.0, "unit": "°C"},
+    "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 132.189, "unit": "kWh"},
+    "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": 0.0, "unit": "kWh"},
+    "sensor.freezer_temperature": {"href": "/temperature/current/freezer/0", "value": -19.0, "unit": "°C"},
+    "sensor.power_energy_kwh": {"href": "/energy/consumption/vs/0", "value": 80.139, "unit": "kWh"},
+    "sensor.power_watts": {"href": "/energy/consumption/vs/0", "value": 1.0, "unit": "W"},
+    "sensor.selfcheck_error": {"href": "/selfcheck/vs/0", "value": "ErrorCode_None"},
+    "sensor.selfcheck_result": {"href": "/selfcheck/vs/0", "value": "Success"},
+    "sensor.selfcheck_status": {"href": "/selfcheck/vs/0", "value": "Ready"},
+    "switch.fridge_sound": {"href": "/status/lock/vs/0", "value": true},
+    "switch.rapid_freezing": {"href": "/refrigeration/vs/0", "value": false},
+    "switch.rapid_fridge": {"href": "/refrigeration/vs/0", "value": false}
+  }
+}
