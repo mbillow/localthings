@@ -32,7 +32,7 @@ Find the message that setup showed. The Home Assistant log usually has the code 
 | "The appliance refused the pre-shared key" | `psk_rejected` | See [The key is refused](#the-key-is-refused). |
 | "Appliance not found behind this address" | `non_appliance_stack` | Wake the appliance, then check that [multicast](#network-requirements) reaches Home Assistant. |
 | "No device token arrived" | `token_not_received` | See [Device tokens](#device-tokens). |
-| "Unknown error occurred", with nothing in the log | none | Open Home Assistant by its local IP address and port, not through a reverse proxy or tunnel. Setup can take longer than the proxy allows ([#742](https://github.com/mbillow/localthings/issues/742)). |
+| "Unknown error occurred", with nothing in the log | none | Update LocalThings. In 0.44.0 and earlier, setup could take longer than a reverse proxy or tunnel allows ([#742](https://github.com/mbillow/localthings/issues/742)). If you can't update, open Home Assistant by its local IP address and port. |
 
 ### Appliances with no local connection
 

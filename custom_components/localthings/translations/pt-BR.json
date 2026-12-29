@@ -3293,6 +3293,7 @@
       "reauth_unsupported": "Este aparelho não tem uma credencial para renovar aqui. Se ele parou de responder, remova-o e adicione-o novamente."
     },
     "progress": {
+      "probing": "Conectando a {host}. Isso pode levar alguns minutos se o aparelho demorar a responder.",
       "legacy_token": "Aguardando {host} enviar um token de dispositivo ao Home Assistant pela porta 8889. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Isso leva até um minuto e meio."
     }
   },

@@ -3293,6 +3293,7 @@
       "reauth_unsupported": "Bu cihaz için burada yenilenebilecek kimlik bilgisi yok. Yanıt vermeyi bıraktıysa cihazı kaldırıp yeniden ekleyin."
     },
     "progress": {
+      "probing": "{host} adresine bağlanılıyor. Cihaz yavaş yanıt verirse bu işlem birkaç dakika sürebilir.",
       "legacy_token": "{host} adresinden Home Assistant'a 8889 bağlantı noktası üzerinden cihaz belirteci gönderilmesi bekleniyor. Home Assistant beklerken kullanım kılavuzunda açıklandığı gibi modelinizde bulunan Uzaktan Kontrol, Smart Control veya Smart Connect özelliğini açın. Bu işlem 90 saniye kadar sürebilir."
     }
   },

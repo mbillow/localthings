@@ -3293,6 +3293,7 @@
       "reauth_unsupported": "Dit apparaat heeft hier geen inloggegevens om te vernieuwen. Reageert het niet meer, verwijder het dan en voeg het opnieuw toe."
     },
     "progress": {
+      "probing": "Verbinding maken met {host}. Dit kan een paar minuten duren als het apparaat traag antwoordt.",
       "legacy_token": "Wachten tot {host} een apparaattoken naar Home Assistant stuurt op poort 8889. Schakel terwijl Home Assistant wacht de functie Remote Control, Smart Control of Smart Connect in volgens de handleiding van je model. Dit duurt tot anderhalve minuut."
     }
   },
