@@ -3293,6 +3293,7 @@
       "reauth_unsupported": "This appliance has no credential to renew here. If it stopped answering, remove and re-add it."
     },
     "progress": {
+      "probing": "Connecting to {host}. This can take a couple of minutes if the appliance is slow to answer.",
       "legacy_token": "Waiting for {host} to send a device token to Home Assistant on port 8889. While Home Assistant waits, switch on Remote Control, Smart Control or Smart Connect, whichever your model has, as its manual describes. This takes up to a minute and a half."
     }
   },

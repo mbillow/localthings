@@ -3293,6 +3293,7 @@
       "reauth_unsupported": "Tento spotřebič tu nemá žádné přihlašovací údaje k obnovení. Pokud přestal odpovídat, odeberte ho a přidejte znovu."
     },
     "progress": {
+      "probing": "Připojování k {host}. Pokud spotřebič odpovídá pomalu, může to trvat několik minut.",
       "legacy_token": "Čeká se, až {host} pošle token zařízení do Home Assistant na port 8889. Zatímco Home Assistant čeká, zapněte podle návodu k vašemu modelu funkci Remote Control, Smart Control nebo Smart Connect. Trvá to až minutu a půl."
     }
   },
