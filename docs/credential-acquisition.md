@@ -128,7 +128,9 @@ On macOS the terminal reading the backup needs Full Disk Access. On Windows
 the same library reads the backup without extra permissions; Apple Devices
 or iTunes puts the backup folder under
 `%APPDATA%\Apple Computer\MobileSync\Backup\<device-hash>` or
-`%USERPROFILE%\Apple\MobileSync\Backup\<device-hash>`.
+`%USERPROFILE%\Apple\MobileSync\Backup\<device-hash>`. On Linux, copy the
+backup folder to the machine and point the library at it; no extra permission
+is needed.
 
 An unencrypted backup is readable by anyone with access to the computer, and
 it holds far more than the SmartThings key. Make one only for this, keep it
