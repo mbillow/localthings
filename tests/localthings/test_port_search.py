@@ -3,6 +3,7 @@ known endpoint is gone, and failed searches back off."""
 
 from __future__ import annotations
 
+import select
 import socket
 import threading
 from dataclasses import replace
@@ -260,7 +261,8 @@ async def test_a_find_is_followed_on_the_next_connect(hass: HomeAssistant, power
     await hass.async_add_executor_job(coordinator._connect_session)
 
     assert searches == [HOST]
-    assert dialled == [STORED_PORT, MOVED_PORT]
+    # The stored port was proven gone before the search, so it isn't dialled.
+    assert dialled == [MOVED_PORT]
     assert coordinator._moved_port == MOVED_PORT
     # The session proved the find, so the back-off is clear.
     assert not coordinator._search_unproven
@@ -344,7 +346,6 @@ class _Stacks:
         self.socks = [socket.socket(socket.AF_INET, socket.SOCK_DGRAM) for _ in range(count)]
         for sock in self.socks:
             sock.bind(("127.0.0.1", 0))
-            sock.settimeout(0.05)
         self.ports = [sock.getsockname()[1] for sock in self.socks]
         self.impostors: set[int] = set()
         self.asked: list[int] = []
@@ -363,11 +364,9 @@ class _Stacks:
 
     def _serve(self) -> None:
         while not self._stop.is_set():
-            for sock, port in zip(self.socks, self.ports, strict=True):
-                try:
-                    data, peer = sock.recvfrom(2048)
-                except OSError:
-                    continue
+            for sock in select.select(self.socks, [], [], 0.05)[0]:
+                data, peer = sock.recvfrom(2048)
+                port = sock.getsockname()[1]
                 self.asked.append(port)
                 _kind, _code, mid, token, _options, _payload = parse_coap(data)
                 if port in self.impostors:
@@ -403,10 +402,13 @@ def stacks(monkeypatch, socket_enabled):
         yield running, identities, read
 
 
-def test_the_search_passes_over_a_helper_stack_and_an_impostor(stacks) -> None:
-    """#1336: a helper stack declaring no appliance type shares the address."""
+def test_the_search_passes_over_a_helper_stack_and_an_impostor(stacks, monkeypatch) -> None:
+    """#1336: a helper stack declaring no appliance type shares the address.
+    Both answer in the slow pass, which ends before the appliance is asked."""
     running, identities, read = stacks
     impostor, helper, appliance = running.ports
+    monkeypatch.setattr(port_search, "SEARCH_USUAL_PORTS", [impostor, helper])
+    monkeypatch.setattr(port_search, "SEARCH_RANGE", [appliance])
     running.impostors.add(impostor)
     identities[helper] = (("oic.wk.d",), "helper")
     identities[appliance] = (("oic.wk.d", "oic.d.networkaudio"), DEVICE_ID)
@@ -434,10 +436,11 @@ def test_the_usual_ports_spare_the_full_range(stacks, monkeypatch) -> None:
     assert set(running.asked) == {usual}
 
 
-def test_the_last_find_is_asked_before_any_search(stacks) -> None:
+def test_the_last_find_is_asked_before_any_search(stacks, monkeypatch) -> None:
     running, identities, read = stacks
     appliance = running.ports[2]
     identities[appliance] = (("oic.d.networkaudio",), None)
+    monkeypatch.setattr(port_search, "SEARCH_RANGE", [appliance])
     assert _REAL_SEARCH("127.0.0.1") is not None
     running.asked.clear()
     read.clear()

@@ -1769,7 +1769,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         instead (#435: laundry ports move across a power cycle). An appliance
         that is simply off or asleep costs one lookup a minute, not one per
         poll. The new port is written to the entry by `_persist_moved_port`
-        once a poll has come through on it.
+        once a poll has come through on it. A port a search found is dialled
+        straight away: the search only ran because the stored one was refused.
         """
         # A poll or write still in flight when async_close runs would
         # otherwise reconnect on its retry path, leaving a session that
@@ -1777,13 +1778,23 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._closed:
             raise RuntimeError("coordinator closed")
         port = self._entry.data[CONF_PORT]
+        found, self._found_by_search = self._found_by_search, None
+        if found is not None:
+            self._follow_moved_port(port, found, "found by a port search")
+        else:
+            self._connect_stored_port(port)
+        self._next_rediscovery_ts = 0.0
+        if self._search_unproven:
+            self._search_unproven = False
+            self._search_gate.record(self._entry.data[CONF_HOST], True, time.monotonic())
+        self.av.look_up_host_mac()
+
+    def _connect_stored_port(self, port: int) -> None:
         try:
             self._open_session_retrying_collision(port)
             # The stored port answered, so a port followed earlier but never
-            # proven by a poll must not be written over it, nor one a search
-            # found since.
+            # proven by a poll must not be written over it.
             self._moved_port = None
-            self._found_by_search = None
         except (TimeoutError, EndpointError) as e:
             # Only silence or an unreachable endpoint suggests the port moved;
             # an appliance that answered with an alert is still on this one.
@@ -1796,22 +1807,15 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self._open_session_retrying_collision(port)
                 self._moved_port = None
             else:
-                self._log.info(
-                    "secure port moved from %d to %d after %s; reconnecting there",
-                    port,
-                    moved,
-                    type(e).__name__,
-                )
-                try:
-                    self._open_session_retrying_collision(moved)
-                except (TimeoutError, EndpointError) as dead:
-                    moved = self._open_unadvertised_port(port, moved, dead)
-                self._moved_port = moved
-        self._next_rediscovery_ts = 0.0
-        if self._search_unproven:
-            self._search_unproven = False
-            self._search_gate.record(self._entry.data[CONF_HOST], True, time.monotonic())
-        self.av.look_up_host_mac()
+                self._follow_moved_port(port, moved, f"after {type(e).__name__}")
+
+    def _follow_moved_port(self, stored: int, moved: int, why: str) -> None:
+        self._log.info("secure port moved from %d to %d %s; reconnecting there", stored, moved, why)
+        try:
+            self._open_session_retrying_collision(moved)
+        except (TimeoutError, EndpointError) as dead:
+            moved = self._open_unadvertised_port(stored, moved, dead)
+        self._moved_port = moved
 
     def _open_unadvertised_port(self, stored: int, advertised: int, dead: Exception) -> int:
         """Open a session on whichever port answers a ClientHello, for a device
@@ -1887,9 +1891,6 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         probing.moved_secure_port). Blocking."""
         if self._entry.data.get(CONF_TRANSPORT) == TRANSPORT_LEGACY_HTTP:
             return None
-        if self._found_by_search is not None:
-            found, self._found_by_search = self._found_by_search, None
-            return found
         now = time.monotonic()
         if now < self._next_rediscovery_ts:
             return None
