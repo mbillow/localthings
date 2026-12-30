@@ -31,6 +31,8 @@ CI runs these four checks on Python 3.14 with the locked versions, and the test 
 
 Dependabot opens a pull request when a locked version has an update. To change a dependency yourself, edit `pyproject.toml`, run `uv lock` and commit both files.
 
+`manifest.json` and the `Dockerfile` pin the exact `smartthings-local` version in `uv.lock`, so every install of a release runs the version it was tested with. Change all of them together: `tests/test_manifest.py` fails when they differ.
+
 The suite covers registry composition, discovery, entity descriptors, the coordinator and config flow, and golden-file regression against captured device dumps in `tests/fixtures/`. Every fixture there must route to a type, bind every resource and match its golden.
 
 ## Supported Home Assistant versions
