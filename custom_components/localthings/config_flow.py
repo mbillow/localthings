@@ -2068,11 +2068,18 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
 
     def _credential_options(self) -> list[str]:
-        """The credential menu entries the doxm hint leaves open."""
+        """The credential menu entries the doxm hint leaves open.
+
+        The `sct` bit orders the menu but is never proof (see CredentialHint),
+        so a certificate hint puts the CA first yet must not drop PSK: a
+        DA_DW_TP1_21_COMMON dishwasher reports certificate-only and still
+        authenticates with its OwnerPSK (#1389). Hiding PSK left that working
+        credential unreachable from the timeout menu, so setup could not finish.
+        """
         if self._credential_hint.suggests_psk:
             return ["psk_owner", "psk_peer"]
         if self._credential_hint.suggests_certificate:
-            return ["fallback_ca"]
+            return ["fallback_ca", "psk_owner", "psk_peer"]
         return ["psk_owner", "psk_peer", "fallback_ca"]
 
     def _psk_placeholders(self) -> dict[str, str]:
