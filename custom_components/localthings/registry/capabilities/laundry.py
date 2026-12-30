@@ -953,10 +953,9 @@ def _laundry_out_time_write(p, rep, href=None):
     # A new interval keeps the tumbling choice; off is always a plain 0.
     raw = _laundry_out_raw(rep) or 0
     minutes = int(p) | (raw & _LAUNDRY_OUT_NO_TUMBLE) if p != "0" else 0
-    tokens = [("LaundryOutTime", str(minutes))]
-    if minutes and _extra_care(rep) is not None and _stay_connect(rep):
-        tokens.append(("SeamlessControl", "Disable"))
-    return ["course", "vs", "0"], {"x.com.samsung.da.options": option_tokens(*tokens)}
+    return ["course", "vs", "0"], {
+        "x.com.samsung.da.options": option_write("LaundryOutTime", str(minutes)),
+    }
 
 
 LAUNDRY_OUT_TIME = SelectDesc(
@@ -976,12 +975,26 @@ def _own_choice(rep):
     return _extra_care(rep) not in ("Off", "GeoLocation")
 
 
+def _washer_laundry_out_time_write(p, rep, href=None):
+    """Picking an interval also ends Stay connected (see STAY_CONNECT), which
+    no dryer has been seen to need."""
+    result = _laundry_out_time_write(p, rep, href)
+    if result is None or p == "0" or _extra_care(rep) is None or not _stay_connect(rep):
+        return result
+    path, body = result
+    options = body["x.com.samsung.da.options"]
+    return path, {
+        "x.com.samsung.da.options": [*options, *option_write("SeamlessControl", "Disable")]
+    }
+
+
 # A washer's reminder, unavailable while Extra care overrides it, as
 # SmartThings hides it then. Dryers offer no Extra care to turn back on.
 WASHER_LAUNDRY_OUT_TIME = replace(
     LAUNDRY_OUT_TIME,
     exists_fn=lambda rep, resources: _laundry_out_time(rep) is not None and _own_choice(rep),
     dynamic_presence=True,
+    write_fn=_washer_laundry_out_time_write,
 )
 
 
