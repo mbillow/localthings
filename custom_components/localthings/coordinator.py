@@ -162,6 +162,7 @@ from .transport import (
     earlier_hosts,
 )
 from .transport import local_source_port as _local_source_port
+from .transport import spare_source_port as _spare_source_port
 
 
 def _fragment_lost(sess) -> bool:
@@ -841,6 +842,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # look a device announcing itself started (async_device_announced).
         self._connecting: Transport | None = None
         self._announce_task: asyncio.Task | None = None
+        # The next handshake leaves from the spare source port: the last one was
+        # cut, and a TV may still be answering it (spare_source_port).
+        self._use_spare_port = False
         # This device's SSDP announcements reach Home Assistant.
         self._announces = False
         # The last cycle found the board in network standby, session open.
@@ -1827,7 +1831,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return
         self._log.debug("device announced itself; looking now")
         self.av.coming_on.expect_on()
-        self.cancel_connect()
+        if not self.av.wake_running():
+            # A wake's own handshakes are short, and the TV may be answering one.
+            self.cancel_connect()
         self._announce_task = self.hass.async_create_background_task(
             self.av.coming_on.async_announced_look(), name="localthings_announced"
         )
@@ -1964,7 +1970,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         local_port = (
             None
             if self._entry.data.get(CONF_EPHEMERAL_SOURCE_PORT)
-            else _local_source_port(host, self._other_hosts)
+            else (_spare_source_port if self._use_spare_port else _local_source_port)(
+                host, self._other_hosts
+            )
         )
 
         # Which credential this entry uses is decided from the entry
@@ -1981,6 +1989,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._connecting = sess
         try:
             sess.connect()
+        except (TimeoutError, SessionClosedError):
+            self._use_spare_port = self.is_tv() and not self._use_spare_port
+            raise
         finally:
             self._connecting = None
         identity = None
