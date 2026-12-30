@@ -98,6 +98,19 @@ learned whatever its slot, and the counts use the advertised slots plus the
 learned ones (`cloudcourse.known_slots`). That means the "of N" total only
 grows as programs are seen; the device gives no way to know the real total.
 
+### Two programs can share a slot (issue #1357)
+
+The same model's owner read `CloudCourse_` after downloading each program:
+
+```
+00 1C 59 04 …  Perm Press      00 13 86 04 …  Eco Cold
+00 1F 59 04 …  Denim           00 16 86 04 …  Power Rinse
+```
+
+So the slot alone doesn't name a program; bytes 1 and 2 together do.
+`cloudcourse.program_key` files the first program seen in a slot under the slot
+and any other under both bytes, so names given before this keep working.
+
 ## Writing: the two-token rule
 
 Confirmed on hardware by the issue #342 reporter. Writing

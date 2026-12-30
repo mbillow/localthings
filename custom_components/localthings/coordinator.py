@@ -1526,7 +1526,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return self.resource(cloudcourse.COURSE_HREF)
 
     async def async_probe_cloud_courses(self) -> str | None:
-        """Live-read /course/vs/0, apply it, and report which slot is loaded.
+        """Live-read /course/vs/0, apply it, and report which program is loaded.
 
         /course/vs/0 is cold-tier, so passively a program selection can take
         a whole poll interval to show up -- far too slow for the guided setup
@@ -1547,7 +1547,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if not _coap_accepted(code) or not rep:
             return None
         self._observe.apply(cloudcourse.COURSE_HREF, rep, source="poll", read_since=read_since)
-        return cloudcourse.loaded_slot(rep)
+        return self._cloud.loaded_key(rep)
 
     def apply_cloud_courses(self, names: dict[str, str], download_course: object = _KEEP) -> None:
         """The one mutation path for the cloud-program store (issue #342).

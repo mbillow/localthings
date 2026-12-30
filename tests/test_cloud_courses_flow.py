@@ -210,7 +210,10 @@ async def test_a_repair_is_raised_until_every_program_is_named(hass: HomeAssista
     assert issue.learn_more_url == f"{TROUBLESHOOTING_URL}#downloaded-cycles"
 
     for slot in cloudcourse.advertised_slots(coordinator.cloud_course_rep()):
-        # Only two are learned; name every advertised slot to close the gap.
+        # Only two are learned; learn the rest and name every one.
+        if slot in coordinator.cloud_courses.snapshot()["slots"]:
+            coordinator.apply_cloud_courses({slot: f"Program {slot}"}, "87")
+            continue
         coordinator.cloud_courses.observe(
             {
                 "x.com.samsung.da.options": [
@@ -949,6 +952,24 @@ async def test_guided_names_a_program_the_device_does_not_advertise(hass: HomeAs
     await _flush(hass)
     assert coordinator.cloud_courses.named()["86"] == "Eco Cold"
     assert "cloud:86" in _cycle_options(coordinator)
+
+
+async def test_guided_offers_a_program_that_shares_a_named_slot(hass: HomeAssistant):
+    """Issue #1357: loading Denim after naming Perm Press must ask for a new
+    name, not prefill and overwrite Perm Press."""
+    coordinator = await _coordinator(hass)
+    _observe_program_load(coordinator, "001C590449164D114A224C2037F0")
+    coordinator.apply_cloud_courses({"59": "Perm Press"}, "87")
+    handler = await _options_handler(hass, coordinator)
+    await handler.async_step_cloud_guided()
+    assert handler._cloud_baseline == "59"
+
+    _observe_program_load(coordinator, "001F590449124D114A224C2037F0")
+    _stub_probe(coordinator, [coordinator.cloud_courses.loaded_key(coordinator.cloud_course_rep())])
+    assert (await _run_wait(handler))["step_id"] == "cloud_name"
+    await handler.async_step_cloud_name({"name": "Denim"})
+    await _flush(hass)
+    assert coordinator.cloud_courses.named() == {"59": "Perm Press", "1F59": "Denim"}
 
 
 async def test_the_manual_form_gives_an_unadvertised_program_a_row(hass: HomeAssistant):

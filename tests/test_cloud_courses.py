@@ -28,6 +28,11 @@ TOWELS = "00040A0449404D134AB84C0035F004F005F0AC00"
 # Issue #780 (WA54CG7150): its downloaded Eco Cold, a slot CloudExtraCourse_
 # doesn't list.
 WA54_ECO_COLD = "0013860449124D114A224C2037F0"
+# Issue #1357: the same model's other programs. Denim shares slot 59 with Perm
+# Press, Power Rinse shares 86 with Eco Cold.
+WA54_PERM_PRESS = "001C590449164D114A224C2037F0"
+WA54_DENIM = "001F590449124D114A224C2037F0"
+WA54_POWER_RINSE = "00168604491A4D124A224C2037F0"
 
 
 def _cycle_desc():
@@ -332,6 +337,63 @@ class TestStoreRules:
     )
     def test_a_hand_edited_entry_cannot_crash_setup(self, junk):
         assert cloudcourse.CloudCourses(junk).snapshot()["slots"] == {}
+
+
+class TestProgramsSharingASlot:
+    """Issue #1357: two programs with one slot byte are two programs."""
+
+    def _store(self):
+        store = cloudcourse.CloudCourses()
+        for blob, name in (
+            (WA54_PERM_PRESS, "Perm Press"),
+            (WA54_DENIM, "Denim"),
+            (WA54_ECO_COLD, "Eco Cold"),
+            (WA54_POWER_RINSE, "Power Rinse"),
+        ):
+            rep = _rep(["CloudExtraCourse_5958", "Course_17", f"CloudCourse_{blob}"])
+            assert store.observe(rep) is True
+            key = store.loaded_key(rep)
+            assert key is not None
+            store.set_name(key, name)
+        store.set_download_course("17")
+        return store
+
+    def test_each_program_keeps_its_own_name_and_payload(self):
+        assert self._store().view()["programs"] == {
+            "59": {"blob": WA54_PERM_PRESS, "name": "Perm Press"},
+            "1F59": {"blob": WA54_DENIM, "name": "Denim"},
+            "86": {"blob": WA54_ECO_COLD, "name": "Eco Cold"},
+            "1686": {"blob": WA54_POWER_RINSE, "name": "Power Rinse"},
+        }
+
+    def test_loading_one_again_changes_nothing(self):
+        store = self._store()
+        before = store.snapshot()
+        for blob in (WA54_DENIM, WA54_PERM_PRESS):
+            assert store.observe(_rep([f"CloudCourse_{blob}"])) is False
+        assert store.snapshot() == before
+
+    def test_they_survive_a_restart(self):
+        store = self._store()
+        assert cloudcourse.CloudCourses(store.snapshot()).snapshot() == store.snapshot()
+
+    def test_the_cycle_select_tells_them_apart(self):
+        desc = _cycle_desc()
+        view = self._store().view()
+        rep = _rep(["Course_17", f"CloudCourse_{WA54_DENIM}"], view)
+        assert desc.rep_fn(rep) == "cloud:1F59"
+        assert desc.display_fn("cloud:1F59", {"/course/vs/0": rep}) == "Denim"
+        _, body = desc.write_fn("cloud:1F59", rep)
+        assert body["x.com.samsung.da.options"][1] == f"OneTimeCloudCourse_{WA54_DENIM}"
+
+    def test_an_unnamed_program_does_not_show_as_its_slot_mate(self):
+        store = cloudcourse.CloudCourses()
+        store.observe(_rep([f"CloudCourse_{WA54_PERM_PRESS}"]))
+        store.set_name("59", "Perm Press")
+        store.set_download_course("17")
+        rep = _rep(["Course_17", f"CloudCourse_{WA54_DENIM}"])
+        store.observe(rep)
+        assert _cycle_desc().rep_fn({**rep, cloudcourse.FIELD: store.view()}) != "cloud:59"
 
 
 class TestCycleSelectIntegration:

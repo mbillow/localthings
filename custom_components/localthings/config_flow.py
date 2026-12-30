@@ -3069,7 +3069,7 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
         # Baseline: whatever is loaded right now. The round completes when
         # the appliance moves off it, so the program the user has *already*
         # selected can't immediately re-trigger and loop the flow.
-        self._cloud_baseline = cloudcourse.loaded_slot(coord.cloud_course_rep())
+        self._cloud_baseline = coord.cloud_courses.loaded_key(coord.cloud_course_rep())
         return await self.async_step_cloud_wait()
 
     async def async_step_cloud_wait(
