@@ -2693,6 +2693,9 @@
       "illuminance": {
         "name": "조도"
       },
+      "ambient_light_level": {
+        "name": "주변광 수준"
+      },
       "channel": {
         "name": "채널"
       },

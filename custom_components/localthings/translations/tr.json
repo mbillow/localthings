@@ -2693,6 +2693,9 @@
       "illuminance": {
         "name": "Aydınlık düzeyi"
       },
+      "ambient_light_level": {
+        "name": "Ortam ışığı seviyesi"
+      },
       "channel": {
         "name": "Kanal"
       },

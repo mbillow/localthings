@@ -47,6 +47,7 @@ def test_routes_on_oic_d_alone():
             {
                 "network_connection": "wifi",
                 "illuminance": 602,
+                "ambient_light_level": 4,
                 "picture_mode": "modeGen_458775",
                 "media_player": "on",
                 "now_showing": "PC",
@@ -60,6 +61,7 @@ def test_routes_on_oic_d_alone():
             {
                 "network_connection": "wifi",
                 "illuminance": 118,
+                "ambient_light_level": 3,
                 "picture_mode": "modeEco",
                 "media_player": "on",
                 "now_showing": "삼성 TV Plus",

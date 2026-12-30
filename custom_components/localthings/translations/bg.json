@@ -2693,6 +2693,9 @@
       "illuminance": {
         "name": "Осветеност"
       },
+      "ambient_light_level": {
+        "name": "Ниво на околната светлина"
+      },
       "channel": {
         "name": "Канал"
       },

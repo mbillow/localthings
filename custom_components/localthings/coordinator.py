@@ -18,7 +18,7 @@ from typing import Any, cast
 from urllib.parse import unquote, urlsplit
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant, callback
+from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.exceptions import (
     ConfigEntryAuthFailed,
     HomeAssistantError,
@@ -26,6 +26,7 @@ from homeassistant.exceptions import (
 )
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC, DeviceInfo
+from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
@@ -120,13 +121,16 @@ from .registry.capabilities.common import (
 )
 from .registry.capabilities.laundry import cycle_options, with_reencoded_course
 from .registry.capabilities.washer import ai_energy_renewal_due
-from .registry.discovery import BoundEntity
+from .registry.discovery import BoundEntity, bound_from
 from .registry.encode import from_json_safe, json_safe
 from .registry.entities import ClimateDesc, RemoteDesc
 from .registry.flat import (
     FLAT_ENUMERATION_BUDGET_S,
     FLAT_TIMEOUT_S,
     BoardInStandby,
+    _link_meta,
+    _with_link_meta,
+    _without_secrets,
     flat_hrefs,
     iter_resources,
     read_all,
@@ -335,6 +339,10 @@ def _coap_accepted(code: int) -> bool:
 
 class DeviceSilent(RuntimeError):
     """The device stopped answering: switched off, asleep or gone."""
+
+
+class _TvPowerSilent(DeviceSilent):
+    """An open TV session gave no usable power response."""
 
 
 # How a device that is off, asleep or refusing shows: no traceback for these.
@@ -880,6 +888,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._announces = False
         # The last cycle found the board in network standby, session open.
         self._standby_cycle = False
+        self._ambient_light_confirmed = False
+        self._standby_light: tuple[Transport, frozenset[str], float] | None = None
+        self._cancel_standby_light_expiry: CALLBACK_TYPE | None = None
         # True while the poll holds the session lock (_poll_lock).
         self._polling = False
         # The last non-empty /oic/res answer: kept across a reconnect whose
@@ -1470,6 +1481,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         one the device reported, so there is nothing to learn from it."""
         if source == "optimistic":
             return
+        if (
+            href == tv.HREF_AMBIENT_LIGHT
+            and source in ("poll", "sweep", "observe")
+            and tv.ambient_light_readings(rep)
+        ):
+            self._ambient_light_confirmed = True
         if self._finish.observe(href, rep, source, dt_util.utcnow()):
             # The cache-change push may already have run without it.
             self._schedule_push()
@@ -2278,6 +2295,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             await self._async_save_power_scale()
         self._closed = True
         self._withdraw_issue(f"{STUCK_ISSUE}_{self._entry.entry_id}")
+        self._clear_standby_light()
         if self._subpoll_task is not None:
             self._subpoll_task.cancel()
             self._subpoll_task = None
@@ -2356,6 +2374,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if source == "observe":
             # A notification is the device answering too (issue #648).
             self.last_response = dt_util.utcnow()
+        if source == "standby":
+            # The poll publishes the reading together with its availability.
+            self._canonical_cache.clear()
+            return
         if changed:
             self._schedule_push()
 
@@ -2686,6 +2708,39 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             raise BoardInStandby(f"{awake} reads off")
         return first
 
+    def _can_poll_standby_light(self) -> bool:
+        return (
+            self._flat
+            and self._discovered
+            and self.is_tv()
+            and self._ambient_light_confirmed
+            and any(
+                bound.href == tv.HREF_AMBIENT_LIGHT and bound_from(bound, tv.AMBIENT_LIGHT)
+                for bound in self.bound
+            )
+        )
+
+    def _read_power_blocking(self, sess: Transport, href: str) -> dict | None:
+        links = self._oic_res() if self._av_flat else None
+        if not self._can_poll_standby_light():
+            return dict(
+                iter_resources(
+                    sess, [href], timeout=self._FLAT_TIMEOUT_S, logger=self._log, links=links
+                )
+            ).get(href)
+        # A timeout or 4.04 is how some TVs report off (#1313). A refused
+        # or broken session must still go through the regular recovery path.
+        try:
+            code, rep = sess.read(href.strip("/").split("/"), timeout=self._FLAT_TIMEOUT_S)
+        except TimeoutError:
+            code, rep = 0x84, None
+        if code == 0x84:
+            raise _TvPowerSilent(f"flat poll: liveness read of {href} got no answer")
+        if code == 0x45 and isinstance(rep, dict):
+            return _with_link_meta(href, _without_secrets(rep), _link_meta(links))
+        self._log.debug("flat read %s: answered %d.%02d", href, code >> 5, code & 0x1F)
+        return None
+
     def _poll_flat_blocking(self, sess) -> dict[str, dict]:
         """Poll a flat board (self._flat) one href at a time. Blocking.
 
@@ -2747,19 +2802,12 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             results = {}
             if awake is not None:
                 read_since = time.monotonic()
-                results = dict(
-                    iter_resources(
-                        sess,
-                        [awake],
-                        timeout=self._FLAT_TIMEOUT_S,
-                        logger=self._log,
-                        links=self._oic_res() if self._av_flat else None,
-                    )
-                )
-                if awake not in results:
+                power = self._read_power_blocking(sess, awake)
+                if power is None:
                     raise DeviceSilent(
                         f"flat poll: liveness read of {awake} got no answer (network standby)"
                     )
+                results[awake] = power
                 if reads_off(results[awake]):
                     if self.is_monitor() and "oic.if.a" not in (results[awake].get("if") or ()):
                         return results
@@ -3506,6 +3554,20 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def provides(self, bound: BoundEntity, ident: tuple[str, str, str] | None = None) -> bool:
         """Whether a registered entity has anything to show this run."""
         return self.registration.provides(bound, lambda: is_included(bound, self, live=True), ident)
+
+    def has_standby_light_reading(self, bound: BoundEntity) -> bool:
+        """Whether this entity has a current reading on the standby session."""
+        if self._closed or not self._standby_cycle or self._standby_light is None:
+            return False
+        session, fields, deadline = self._standby_light
+        return (
+            bound.href == tv.HREF_AMBIENT_LIGHT
+            and bound.desc.field in fields
+            and bound_from(bound, tv.AMBIENT_LIGHT)
+            and self._session is session
+            and time.monotonic() < deadline
+            and bound.desc.field in tv.ambient_light_readings(self.resource(bound.href))
+        )
 
     def evidence_canonical(self, evidence: dict[str, dict], subdevice: Subdevice) -> dict:
         """`subdevice`'s canonical view of a discovery's evidence."""
@@ -4798,6 +4860,85 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             async with self._session_lock:
                 pass
 
+    async def _async_read_standby_light(self) -> tuple[Transport, frozenset[str]] | None:
+        session = self._session
+        if self._closed or session is None:
+            return None
+
+        href = tv.HREF_AMBIENT_LIGHT
+
+        def read():
+            session.pace()
+            return session.read(href.strip("/").split("/"), timeout=self._FLAT_TIMEOUT_S)
+
+        read_since = time.monotonic()
+        try:
+            code, rep = await self.hass.async_add_executor_job(read)
+        except (TimeoutError, DecodeError) as e:
+            if _fragment_lost(session) and self._session is session:
+                await self.hass.async_add_executor_job(self._close_session)
+            self._log.debug("standby ambient light read failed: %s", e)
+            return None
+        if self._closed or self._session is not session:
+            return None
+        if code != 0x45 or not isinstance(rep, dict):
+            self._log.debug("standby ambient light: no valid reading (CoAP %#04x)", code)
+            return None
+        readings = tv.ambient_light_readings(rep)
+        accepted: set[str] = set()
+        self._observe.apply(
+            href,
+            readings,
+            source="standby",
+            read_since=read_since,
+            accepted_fields=accepted,
+        )
+        # An omitted level can clear the cache, and Observe can supersede
+        # either field independently. Only accepted readings are fresh.
+        fields = frozenset(accepted.intersection(readings))
+        if tv.AMBIENT_LUX_FIELD in fields:
+            self._log.debug("standby illuminance: %s lx", readings[tv.AMBIENT_LUX_FIELD])
+        if tv.AMBIENT_LEVEL_FIELD in fields:
+            self._log.debug("standby ambient light level: %s", readings[tv.AMBIENT_LEVEL_FIELD])
+        return (session, fields) if fields else None
+
+    @callback
+    def _clear_standby_light(self, *, notify: bool = True) -> None:
+        had_reading = self._standby_light is not None
+        self._standby_light = None
+        if self._cancel_standby_light_expiry is not None:
+            self._cancel_standby_light_expiry()
+            self._cancel_standby_light_expiry = None
+        if notify and had_reading and not self._closed and not self.last_update_success:
+            self.hass.loop.call_soon(self.async_update_listeners)
+
+    @callback
+    def _expire_standby_light(self, _now: datetime) -> None:
+        self._standby_light = None
+        self._cancel_standby_light_expiry = None
+        self.async_update_listeners()
+
+    def _finish_standby(
+        self, error: BoardInStandby, reading: tuple[Transport, frozenset[str]] | None
+    ) -> dict[str, Any]:
+        self._standby_cycle = True
+        had_reading = self._standby_light is not None
+        self._clear_standby_light(notify=False)
+        try:
+            return self._device_unreachable("device in standby", error)
+        finally:
+            if reading is not None and not self._closed:
+                session, fields = reading
+                assert self.update_interval is not None
+                # Allow the next scheduled poll its power and light reads.
+                lifetime = self.update_interval.total_seconds() + 3 * self._FLAT_TIMEOUT_S
+                self._standby_light = (session, fields, time.monotonic() + lifetime)
+                self._cancel_standby_light_expiry = async_call_later(
+                    self.hass, lifetime, self._expire_standby_light
+                )
+            if (reading is not None or had_reading) and not self.last_update_success:
+                self.hass.loop.call_soon(self._publish_data)
+
     async def _async_update_data(self) -> dict[str, Any]:
         # Stop any in-flight sub-poll before taking the session lock.
         if self._subpoll_task is not None:
@@ -4806,13 +4947,29 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._note_other_hosts()
 
         async with self._poll_lock():
+            read_standby_light = self._can_poll_standby_light()
+            standby_reading: tuple[Transport, frozenset[str]] | None = None
+
+            async def poll() -> dict[str, dict]:
+                nonlocal read_standby_light, standby_reading
+                try:
+                    return await self.hass.async_add_executor_job(self._poll_once)
+                except (BoardInStandby, _TvPowerSilent) as e:
+                    if read_standby_light:
+                        read_standby_light = False
+                        standby_reading = await self._async_read_standby_light()
+                        if standby_reading is not None and isinstance(e, _TvPowerSilent):
+                            raise BoardInStandby("power read silent; ambient light answered") from e
+                    raise
+
             # Before the read: a push after this is newer than what the
             # sweep returns for that href (issue #1091).
             read_since = time.monotonic()
             # _standby_cycle keeps the last cycle's outcome until this one ends:
             # a key sent during the poll is judged by it (av._known_off).
             try:
-                resources = await self.hass.async_add_executor_job(self._poll_once)
+                resources = await poll()
+                self._clear_standby_light()
                 self._standby_cycle = False
                 self._mark_device_answered()
                 # Not in a cycle ending a failed update: a push would publish
@@ -4820,15 +4977,14 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 if self.last_update_success and self._family_pushed_hrefs():
                     await self.hass.async_add_executor_job(self._hold_pushed_hrefs)
             except AuthRejected as e:
+                self._clear_standby_light()
                 self._standby_cycle = False
                 await self.hass.async_add_executor_job(self._close_session)
                 raise ConfigEntryAuthFailed(str(e)) from e
             except BoardInStandby as e:
-                # The session answers; the board is off. Kept open, so the
-                # next cycle's awake read is the whole poll.
-                self._standby_cycle = True
-                return self._device_unreachable("device in standby", e)
+                return self._finish_standby(e, standby_reading)
             except Exception as e:
+                self._clear_standby_light()
                 self._standby_cycle = False
                 if self._closed:
                     # async_close closed the session under this read: nothing
@@ -4879,10 +5035,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 await asyncio.sleep(self._RECONNECT_PAUSE_S)
                 read_since = time.monotonic()
                 try:
-                    resources = await self.hass.async_add_executor_job(self._poll_once)
+                    resources = await poll()
                 except BoardInStandby as e2:
-                    self._standby_cycle = True
-                    return self._device_unreachable("device in standby", e2)
+                    return self._finish_standby(e2, standby_reading)
                 except Exception as e2:
                     return self._device_unreachable("poll failed after reconnect", e2)
                 else:

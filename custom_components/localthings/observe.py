@@ -25,6 +25,7 @@ from smartthings_local.protocol.dtls_session import ObserveDelivery
 
 from .registry.batch import is_stub_rep
 from .registry.capabilities.common import merge_options_field
+from .registry.capabilities.tv import AMBIENT_LEVEL_FIELD, HREF_AMBIENT_LIGHT
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -411,13 +412,24 @@ class ObserveManager:
                 return False
             return True
 
-    def apply(self, href: str, rep: dict, source: str, *, read_since: float | None = None) -> bool:
+    def apply(
+        self,
+        href: str,
+        rep: dict,
+        source: str,
+        *,
+        read_since: float | None = None,
+        accepted_fields: set[str] | None = None,
+    ) -> bool:
         """Gate a StateCache.apply_rep call through the write-settle guard.
 
         `read_since` is when the read that returned `rep` started. A field a
         notify has carried since then is newer than the read's, so it is left
         out and the rest applied: a door closed mid-sweep otherwise read open
         again until the next sweep (issue #1091).
+
+        `accepted_fields` records the incoming fields written to the cache,
+        including values that repeat a previous reading.
 
         Merges the incoming rep onto whatever's already cached for this
         href rather than handing it to StateCache.apply_rep verbatim --
@@ -480,6 +492,15 @@ class ObserveManager:
                     self._dropped_push.add(href)
             return False
         with self._cache_lock:
+            prior = self.cache.get(href) or {}
+            if (
+                href == HREF_AMBIENT_LIGHT
+                and source in ("poll", "sweep", "standby")
+                and prior.get(AMBIENT_LEVEL_FIELD) is not None
+                and AMBIENT_LEVEL_FIELD not in rep
+            ):
+                # A GET omitting the optional level leaves no new reading.
+                rep = {**rep, AMBIENT_LEVEL_FIELD: None}
             if read_since is not None:
                 unpushed = self._unpushed(href, rep, read_since)
                 if unpushed is None:
@@ -494,7 +515,6 @@ class ObserveManager:
                 for field_name in rep:
                     pushed[field_name] = now
             self._dropped_push.discard(href)
-            prior = self.cache.get(href) or {}
             # Only held hrefs have pushed fields: every other apply skips the
             # comparison.
             fields = self._partial_fields.get(href)
@@ -521,6 +541,8 @@ class ObserveManager:
                     prior[_OPTIONS_FIELD], rep[_OPTIONS_FIELD]
                 )
             changed = self.cache.apply_rep(href, merged, source=source)
+            if accepted_fields is not None:
+                accepted_fields.update(rep)
         if unpushed:
             # A mark left by a session dropped meanwhile is cleared when the
             # next one is held.

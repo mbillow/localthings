@@ -2693,6 +2693,9 @@
       "illuminance": {
         "name": "Natężenie oświetlenia"
       },
+      "ambient_light_level": {
+        "name": "Poziom światła otoczenia"
+      },
       "channel": {
         "name": "Kanał"
       },

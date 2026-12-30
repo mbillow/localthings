@@ -2693,6 +2693,9 @@
       "illuminance": {
         "name": "Megvilágítás"
       },
+      "ambient_light_level": {
+        "name": "Környezeti fény szintje"
+      },
       "channel": {
         "name": "Csatorna"
       },

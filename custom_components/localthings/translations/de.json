@@ -2693,6 +2693,9 @@
       "illuminance": {
         "name": "Beleuchtungsstärke"
       },
+      "ambient_light_level": {
+        "name": "Umgebungslichtpegel"
+      },
       "channel": {
         "name": "Kanal"
       },
