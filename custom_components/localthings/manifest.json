@@ -12,7 +12,7 @@
   "loggers": ["smartthings_local"],
   "requirements": [
     "cbor2>=5.4.6",
-    "smartthings-local>=0.1.30"
+    "smartthings-local>=0.1.31"
   ],
   "version": "0.44.0"
 }
