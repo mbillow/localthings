@@ -3433,9 +3433,9 @@
       },
       "freezer_door": {
         "title": "Drzwi zamrażarki",
-        "description": "Włącz to tylko wtedy, gdy drzwi zamrażarki są pokazywane jako otwarte przy otwartych samych drzwiach chłodziarki, a jako zamknięte, gdy otwarte są jedne i drugie. LocalThings ustala wtedy rzeczywisty stan drzwi zamrażarki na podstawie obu odczytów. Stan ten aktualizuje się około 2 sekundy później.",
+        "description": "Użyj obu odczytów tylko wtedy, gdy zamrażarka zgłasza otwarcie, gdy otwarte są tylko drzwi lodówki, a zamknięcie, gdy otwarte są obie pary drzwi. Aktualizacja trwa wtedy około 2 sekund.\n\nJeśli zamrażarka zawsze zgłasza zamknięcie, wybierz stan „Nieznany” i podczas zapisywania pozostaw otwarte tylko drzwi zamrażarki. LocalThings dwukrotnie sprawdzi obie pary drzwi. Bez sygnału nie można wywołać ostrzeżenia o otwartych drzwiach.",
         "data": {
-          "freezer_door_xor": "Ustalaj stan drzwi zamrażarki na podstawie odczytów obu drzwi"
+          "freezer_door_mode": "Odczyt stanu drzwi"
         }
       },
       "power_correction": {
@@ -3452,6 +3452,10 @@
       "write_failed": "Zapis nie powiódł się. Szczegóły znajdziesz w dziennikach Home Assistant.",
       "cloud_course_name_duplicate": "Dwa cykle mają tę samą nazwę. Nazwy muszą być unikalne.",
       "cloud_course_unknown_course": "To urządzenie nie oferuje takiego programu. Wybierz jeden z listy.",
+      "freezer_open": "Zamrażarka zgłasza otwarcie drzwi. Nadal korzystaj z jej odczytu.",
+      "fridge_open": "Drzwi chłodziarki są zgłaszane jako otwarte. Zamknij je, zostaw drzwi zamrażarki otwarte i spróbuj ponownie.",
+      "unsettled": "Stan drzwi zmienił się podczas testu. Zostaw je tak, jak są, i spróbuj ponownie.",
+      "cannot_read": "LocalThings nie mógł odczytać stanu drzwi. Sprawdź, czy lodówka jest połączona, i spróbuj ponownie.",
       "invalid_mac": "Podaj adres MAC, na przykład 12:34:56:78:9a:bc."
     },
     "abort": {
@@ -3742,6 +3746,13 @@
     }
   },
   "selector": {
+    "freezer_door_mode": {
+      "options": {
+        "direct": "Użyj odczytu z zamrażarki",
+        "xor": "Określ stan na podstawie obu odczytów",
+        "unreported": "Pokazuj stan „Nieznany” przy odczycie „Zamknięte”"
+      }
+    },
     "instance_name": {
       "options": {
         "freezer": "Zamrażarka",

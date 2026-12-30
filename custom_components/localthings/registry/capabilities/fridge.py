@@ -1242,18 +1242,10 @@ FLEX_ZONE = Capability(
 
 
 def _door_open_state(rep):
-    """Most /door/* resources report bare `openState`, but the
-    ARTIK051_DONGLE_REF family's /door/onedoorfreezer/vs/0 (issues #77,
-    #83) reports `x.com.samsung.da.openState` instead -- check both.
-
-    A freezer door decoded from the XOR encoding (freezerdoor.py, issue
-    #1091) rides on the rep and wins; None there is unknown."""
+    """A freezer door override wins even when it says the state is unknown."""
     if freezerdoor.FIELD in rep:
         return rep[freezerdoor.FIELD]
-    v = rep.get("openState")
-    if v is None:
-        v = rep.get("x.com.samsung.da.openState")
-    return v == "Open"
+    return freezerdoor.open_state(rep)
 
 
 DOOR_GENERIC = Capability(

@@ -3433,9 +3433,9 @@
       },
       "freezer_door": {
         "title": "Porte du congélateur",
-        "description": "Activez ce réglage uniquement si la porte du congélateur s'affiche comme ouverte quand seule celle du réfrigérateur est ouverte, et comme fermée quand les deux sont ouvertes. LocalThings déduit alors l'état réel de la porte du congélateur des deux lectures. Cet état est mis à jour environ 2 secondes plus tard.",
+        "description": "Utilisez les deux relevés uniquement si la porte du congélateur s’affiche comme ouverte quand seule celle du réfrigérateur est ouverte et comme fermée quand les deux sont ouvertes. Les mises à jour prennent alors environ 2 secondes.\n\nSi la porte du congélateur s’affiche toujours comme fermée, choisissez « Inconnu » et laissez uniquement cette porte ouverte lors de l’enregistrement. LocalThings vérifie les deux portes deux fois. Sans signal, aucune alerte de porte ne peut se déclencher.",
         "data": {
-          "freezer_door_xor": "Déduire la porte du congélateur des lectures des deux portes"
+          "freezer_door_mode": "État de la porte"
         }
       },
       "power_correction": {
@@ -3452,6 +3452,10 @@
       "write_failed": "L'écriture a échoué. Consultez les journaux de Home Assistant pour plus de détails.",
       "cloud_course_name_duplicate": "Deux programmes portent le même nom. Les noms doivent être uniques.",
       "cloud_course_unknown_course": "Ce programme ne fait pas partie de ceux que propose cet appareil. Choisissez-en un dans la liste.",
+      "freezer_open": "Le congélateur indique que sa porte est ouverte. Continuez à utiliser son relevé.",
+      "fridge_open": "La porte du réfrigérateur est signalée comme ouverte. Fermez-la, laissez celle du congélateur ouverte et réessayez.",
+      "unsettled": "L'état des portes a changé pendant le test. Laissez-les telles quelles et réessayez.",
+      "cannot_read": "LocalThings n'a pas pu lire l'état des portes. Vérifiez que le réfrigérateur est connecté, puis réessayez.",
       "invalid_mac": "Saisissez une adresse MAC telle que 12:34:56:78:9a:bc."
     },
     "abort": {
@@ -3742,6 +3746,13 @@
     }
   },
   "selector": {
+    "freezer_door_mode": {
+      "options": {
+        "direct": "Utiliser le relevé du congélateur",
+        "xor": "Déduire l’état à partir des deux portes",
+        "unreported": "Afficher « Inconnu » à la place de « Fermé »"
+      }
+    },
     "instance_name": {
       "options": {
         "freezer": "Congélateur",

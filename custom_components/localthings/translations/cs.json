@@ -3433,9 +3433,9 @@
       },
       "freezer_door": {
         "title": "Dvířka mrazáku",
-        "description": "Zapněte jen tehdy, když se dvířka mrazáku zobrazují jako otevřená, i když jsou otevřená pouze dvířka chladničky, a jako zavřená, když jsou otevřená obojí. LocalThings pak zjistí skutečný stav dvířek mrazáku z obou údajů. Stav dvířek mrazáku se pak aktualizuje asi o 2 sekundy později.",
+        "description": "Údaje z obou dveří použijte jen tehdy, když mrazák hlásí otevřeno při otevřených dveřích samotné chladničky a zavřeno při otevřených obou dveřích. Aktualizace pak trvá asi 2 sekundy.\n\nPokud mrazák stále hlásí zavřeno, vyberte možnost „Neznámý“ a při ukládání nechte otevřené jen dveře mrazáku. LocalThings dvakrát zkontroluje oboje dveře. Bez signálu nelze spustit upozornění na otevřené dveře.",
         "data": {
-          "freezer_door_xor": "Zjišťovat dvířka mrazáku z údajů obou dvířek"
+          "freezer_door_mode": "Údaj o dveřích"
         }
       },
       "power_correction": {
@@ -3452,6 +3452,10 @@
       "write_failed": "Zápis se nezdařil. Podrobnosti najdete v protokolech Home Assistant.",
       "cloud_course_name_duplicate": "Dva cykly mají stejný název. Názvy musí být jedinečné.",
       "cloud_course_unknown_course": "Tento program zařízení nenabízí. Vyberte jej ze seznamu.",
+      "freezer_open": "Mrazák hlásí otevřeno. Nadále používejte jeho údaj.",
+      "fridge_open": "Dvířka chladničky se hlásí jako otevřená. Zavřete je, dvířka mrazáku nechte otevřená a zkuste to znovu.",
+      "unsettled": "Stav dvířek se během testu změnil. Nechte je tak, jak jsou, a zkuste to znovu.",
+      "cannot_read": "LocalThings nedokázal stav dvířek načíst. Zkontrolujte, zda je chladnička připojená, a zkuste to znovu.",
       "invalid_mac": "Zadejte adresu MAC, například 12:34:56:78:9a:bc."
     },
     "abort": {
@@ -3742,6 +3746,13 @@
     }
   },
   "selector": {
+    "freezer_door_mode": {
+      "options": {
+        "direct": "Použít údaj z mrazáku",
+        "xor": "Určit stav podle obou dveří",
+        "unreported": "Při hlášení „Zavřeno“ zobrazit stav „Neznámý“"
+      }
+    },
     "instance_name": {
       "options": {
         "freezer": "Mrazák",

@@ -3433,9 +3433,9 @@
       },
       "freezer_door": {
         "title": "Dondurucu kapısı",
-        "description": "Bunu yalnızca dondurucu kapısı, sadece soğutucu kapısı açıkken açık; iki kapı da açıkken kapalı görünüyorsa açın. LocalThings bu durumda dondurucu kapısının gerçek durumunu iki değerden bulur. Dondurucu kapısı yaklaşık 2 saniye daha geç güncellenir.",
+        "description": "Yalnızca soğutucu kapısı açıkken dondurucu kapısı açık, her iki kapı da açıkken kapalı görünüyorsa iki kapının verilerini birlikte kullanın. Bu durumda güncellemeler yaklaşık 2 saniye sürer.\n\nDondurucu kapısı her zaman kapalı görünüyorsa “Bilinmiyor” seçeneğini belirleyin ve kaydederken yalnızca dondurucu kapısını açık bırakın. LocalThings her iki kapıyı da iki kez kontrol eder. Sinyal yoksa kapı uyarısı tetiklenemez.",
         "data": {
-          "freezer_door_xor": "Dondurucu kapısını iki kapının değerlerinden bul"
+          "freezer_door_mode": "Kapı durumu okuma yöntemi"
         }
       },
       "power_correction": {
@@ -3452,6 +3452,10 @@
       "write_failed": "Yazma işlemi başarısız oldu. Ayrıntılar için Home Assistant günlüklerine bakın.",
       "cloud_course_name_duplicate": "İki programın adı aynı. Her programın adı benzersiz olmalıdır.",
       "cloud_course_unknown_course": "Cihaz bu programı sunmuyor. Listeden bir program seçin.",
+      "freezer_open": "Dondurucu, kapısının açık olduğunu bildiriyor. Bildirdiği durumu kullanmaya devam edin.",
+      "fridge_open": "Soğutucu kapısı açık görünüyor. Onu kapatın, dondurucu kapısını açık bırakıp tekrar deneyin.",
+      "unsettled": "Test sırasında kapıların durumu değişti. Kapıları olduğu gibi bırakıp tekrar deneyin.",
+      "cannot_read": "LocalThings kapıların durumunu okuyamadı. Buzdolabının bağlı olduğunu kontrol edip tekrar deneyin.",
       "invalid_mac": "12:34:56:78:9a:bc biçiminde bir MAC adresi girin."
     },
     "abort": {
@@ -3742,6 +3746,13 @@
     }
   },
   "selector": {
+    "freezer_door_mode": {
+      "options": {
+        "direct": "Dondurucunun bildirdiği durumu kullan",
+        "xor": "Durumu iki kapının verilerinden hesapla",
+        "unreported": "“Kapalı” yerine “Bilinmiyor” göster"
+      }
+    },
     "instance_name": {
       "options": {
         "freezer": "Dondurucu",

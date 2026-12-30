@@ -3433,9 +3433,9 @@
       },
       "freezer_door": {
         "title": "Vriezerdeur",
-        "description": "Zet dit alleen aan als de vriezerdeur als open wordt weergegeven wanneer alleen de koelkastdeur openstaat, en als dicht wanneer beide deuren openstaan. LocalThings leidt de echte stand van de vriezerdeur dan af uit beide waarden. Die wordt daardoor ongeveer 2 seconden later bijgewerkt.",
+        "description": "Gebruik beide metingen alleen als de vriezer ‘open’ aangeeft wanneer alleen de koelkastdeur open is en ‘dicht’ wanneer beide deuren open zijn. Een wijziging is dan na ongeveer 2 seconden zichtbaar.\n\nGeeft de vriezer altijd ‘dicht’ aan? Kies dan ‘Onbekend’ en laat tijdens het opslaan alleen de vriezerdeur open. LocalThings leest beide deuren twee keer uit. Zonder signaal krijg je geen melding als de deur openstaat.",
         "data": {
-          "freezer_door_xor": "Vriezerdeur afleiden uit de waarden van beide deuren"
+          "freezer_door_mode": "Deurstatus"
         }
       },
       "power_correction": {
@@ -3452,6 +3452,10 @@
       "write_failed": "De schrijfbewerking is mislukt. Raadpleeg de Home Assistant-logboeken voor meer informatie.",
       "cloud_course_name_duplicate": "Twee programma's hebben dezelfde naam. Namen moeten uniek zijn.",
       "cloud_course_unknown_course": "Dat programma biedt dit apparaat niet aan. Kies er een uit de lijst.",
+      "freezer_open": "De vriezer meldt dat de deur open is. Blijf de meting van de vriezer gebruiken.",
+      "fridge_open": "De koelkastdeur wordt als open gemeld. Sluit hem, laat de vriezerdeur open en probeer het opnieuw.",
+      "unsettled": "De deuren zijn tijdens de test veranderd. Laat ze zoals ze zijn en probeer het opnieuw.",
+      "cannot_read": "LocalThings kon de deuren niet uitlezen. Controleer of de koelkast verbonden is en probeer het opnieuw.",
       "invalid_mac": "Voer een MAC-adres in, zoals 12:34:56:78:9a:bc."
     },
     "abort": {
@@ -3742,6 +3746,13 @@
     }
   },
   "selector": {
+    "freezer_door_mode": {
+      "options": {
+        "direct": "De status van de vriezer gebruiken",
+        "xor": "De status afleiden uit beide deuren",
+        "unreported": "‘Onbekend’ tonen als de vriezer ‘dicht’ meldt"
+      }
+    },
     "instance_name": {
       "options": {
         "freezer": "Vriezer",

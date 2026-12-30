@@ -3433,9 +3433,9 @@
       },
       "freezer_door": {
         "title": "Fagyasztóajtó",
-        "description": "Csak akkor kapcsolja be, ha a fagyasztóajtó nyitottnak látszik, amikor csak a hűtőajtó van nyitva, és zártnak, amikor mindkét ajtó nyitva van. A LocalThings ekkor a két értékből következteti ki a fagyasztóajtó valódi állapotát, amely így körülbelül 2 másodperccel később frissül.",
+        "description": "Csak akkor használd mindkét ajtó jelzését, ha a fagyasztó ajtaja nyitottnak látszik, amikor csak a hűtő ajtaja van nyitva, és zártnak, amikor mindkettő nyitva van. A frissítés ekkor körülbelül 2 másodpercet vesz igénybe.\n\nHa a fagyasztó ajtaja mindig zártnak látszik, válaszd az „Ismeretlen” lehetőséget, és mentéskor csak a fagyasztó ajtaját hagyd nyitva. A LocalThings kétszer ellenőrzi mindkét ajtót. Jel nélkül nem aktiválható az ajtóriasztás.",
         "data": {
-          "freezer_door_xor": "A fagyasztóajtó állapotának kikövetkeztetése a két ajtó értékéből"
+          "freezer_door_mode": "Ajtó állapotjelzése"
         }
       },
       "power_correction": {
@@ -3452,6 +3452,10 @@
       "write_failed": "Az írás nem sikerült. A részleteket a Home Assistant naplójában találja.",
       "cloud_course_name_duplicate": "Két programnak azonos a neve. A neveknek egyedinek kell lenniük.",
       "cloud_course_unknown_course": "Ezt a programot a készülék nem kínálja. Válasszon egyet a listából.",
+      "freezer_open": "A fagyasztó nyitott ajtót jelez. Használd továbbra is ezt a jelzést.",
+      "fridge_open": "A hűtőajtó nyitottnak látszik. Csukja be, a fagyasztóajtót hagyja nyitva, és próbálja újra.",
+      "unsettled": "Az ajtók állapota megváltozott a teszt közben. Hagyja őket úgy, ahogy vannak, és próbálja újra.",
+      "cannot_read": "A LocalThings nem tudta kiolvasni az ajtók állapotát. Ellenőrizze, hogy a hűtőszekrény csatlakozik-e, majd próbálja újra.",
       "invalid_mac": "Adjon meg egy MAC-címet, például 12:34:56:78:9a:bc."
     },
     "abort": {
@@ -3742,6 +3746,13 @@
     }
   },
   "selector": {
+    "freezer_door_mode": {
+      "options": {
+        "direct": "A fagyasztó jelzésének használata",
+        "xor": "Az állapot meghatározása mindkét ajtó jelzése alapján",
+        "unreported": "A „Zárva” helyett „Ismeretlen” megjelenítése"
+      }
+    },
     "instance_name": {
       "options": {
         "freezer": "Fagyasztó",

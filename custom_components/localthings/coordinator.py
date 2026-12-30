@@ -53,6 +53,7 @@ from .const import (
     CONF_DISABLED_SUBDEVICES,
     CONF_DTLS_ENGINE,
     CONF_EPHEMERAL_SOURCE_PORT,
+    CONF_FREEZER_DOOR_UNREPORTED,
     CONF_FREEZER_DOOR_XOR,
     CONF_HOST,
     CONF_KNOWN_APPS,
@@ -953,7 +954,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         for href in tuple(self._observed_sensing):
             if rep := snapshot.get(href):
                 snapshot[href] = {**rep, range_hood.SENSING_OBSERVED: True}
-        if (rep := snapshot.get(freezerdoor.FREEZER_HREF)) and self._freezer_door_xor():
+        if rep := snapshot.get(freezerdoor.FREEZER_HREF):
             snapshot[freezerdoor.FREEZER_HREF] = self._with_freezer_door(rep)
         if rep := snapshot.get(powerscale.HREF):
             snapshot[powerscale.HREF] = self._with_corrected_power(rep)
@@ -969,11 +970,15 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         snapshot[cloudcourse.COURSE_HREF] = {**rep, cloudcourse.FIELD: view}
         return snapshot
 
-    def _freezer_door_xor(self) -> bool:
+    @property
+    def freezer_door_mode(self) -> freezerdoor.Mode:
+        """A door test can rule out a closed reading even on a known model."""
+        if self._entry.options.get(CONF_FREEZER_DOOR_UNREPORTED):
+            return freezerdoor.Mode.UNREPORTED
         chosen = self._entry.options.get(CONF_FREEZER_DOOR_XOR)
         if chosen is None:
-            return freezerdoor.xor_encoded(self.resource(freezerdoor.INFO_HREF))
-        return bool(chosen)
+            chosen = freezerdoor.xor_encoded(self.resource(freezerdoor.INFO_HREF))
+        return freezerdoor.Mode.XOR if chosen else freezerdoor.Mode.DIRECT
 
     @property
     def has_freezer_door_pair(self) -> bool:
@@ -983,8 +988,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return freezerdoor.COOLER_HREF in resources and freezerdoor.FREEZER_HREF in resources
 
     def freezer_door_diagnostics(self) -> dict[str, Any]:
+        mode = self.freezer_door_mode
         return {
-            "decoding": self._freezer_door_xor(),
+            "mode": mode.value,
+            "decoding": mode is freezerdoor.Mode.XOR,
             "option": self._entry.options.get(CONF_FREEZER_DOOR_XOR),
             "coupling_score": self._xor_detector.score,
         }
@@ -1004,7 +1011,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         issue_id = f"{FREEZER_DOOR_ISSUE}_{self._entry.entry_id}"
         if not coupled:
             self._withdraw_issue(issue_id)
-        elif CONF_FREEZER_DOOR_XOR not in self._entry.options and not self._freezer_door_xor():
+        elif (
+            CONF_FREEZER_DOOR_XOR not in self._entry.options
+            and self.freezer_door_mode is freezerdoor.Mode.DIRECT
+        ):
             ir.async_create_issue(
                 self.hass,
                 DOMAIN,
@@ -1145,6 +1155,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._push_cache_snapshot()
 
     def _with_freezer_door(self, rep: dict) -> dict:
+        mode = self.freezer_door_mode
+        if mode is freezerdoor.Mode.DIRECT:
+            return rep
+        if mode is freezerdoor.Mode.UNREPORTED:
+            return {**rep, freezerdoor.FIELD: True if freezerdoor.open_state(rep) else None}
         return {**rep, freezerdoor.FIELD: self._freezer_door.value(self._freezer_door.clock())}
 
     @callback
@@ -1185,7 +1200,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             rep = {**rep, finish.FIELD: field}
         if href in self._observed_sensing and rep:
             rep = {**rep, range_hood.SENSING_OBSERVED: True}
-        if href == freezerdoor.FREEZER_HREF and rep and self._freezer_door_xor():
+        if href == freezerdoor.FREEZER_HREF and rep:
             rep = self._with_freezer_door(rep)
         if href == powerscale.HREF and rep:
             rep = self._with_corrected_power(rep)
@@ -1382,7 +1397,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._schedule_push()
         if (
             self._freezer_door.observe(href, rep, self._freezer_door.clock())
-            and self._freezer_door_xor()
+            and self.freezer_door_mode is freezerdoor.Mode.XOR
         ):
             self.hass.add_job(self._recheck_freezer_door)
         self._detect_freezer_door_xor(href, rep, source)

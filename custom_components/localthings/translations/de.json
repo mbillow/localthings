@@ -3433,9 +3433,9 @@
       },
       "freezer_door": {
         "title": "Gefrierschranktür",
-        "description": "Schalten Sie dies nur ein, wenn die Gefrierschranktür als offen angezeigt wird, obwohl nur die Kühlschranktür offen ist, und als geschlossen, wenn beide Türen offen sind. LocalThings ermittelt dann aus beiden Werten den tatsächlichen Zustand der Gefrierschranktür. Er wird dadurch etwa 2 Sekunden später aktualisiert.",
+        "description": "Verwende beide Werte nur, wenn die Gefrierfachtür bei allein geöffneter Kühlschranktür als offen und bei beiden geöffneten Türen als geschlossen angezeigt wird. Aktualisierungen dauern dann etwa 2 Sekunden.\n\nWenn die Gefrierfachtür immer als geschlossen angezeigt wird, wähle „Unbekannt“ und lass beim Speichern nur die Gefrierfachtür offen. LocalThings prüft beide Türen zweimal. Ohne Signal kann keine Türwarnung ausgelöst werden.",
         "data": {
-          "freezer_door_xor": "Gefrierschranktür aus beiden Türwerten ermitteln"
+          "freezer_door_mode": "Türstatus"
         }
       },
       "power_correction": {
@@ -3452,6 +3452,10 @@
       "write_failed": "Der Schreibvorgang ist fehlgeschlagen. Weitere Details finden Sie im Home-Assistant-Protokoll.",
       "cloud_course_name_duplicate": "Zwei Programme haben denselben Namen. Namen müssen eindeutig sein.",
       "cloud_course_unknown_course": "Dieses Programm wird von diesem Gerät nicht angeboten. Wählen Sie eines aus der Liste.",
+      "freezer_open": "Die Gefrierfachtür meldet „Offen“. Verwende weiterhin diesen Wert.",
+      "fridge_open": "Die Kühlschranktür wird als offen gemeldet. Schließen Sie sie, lassen Sie die Gefrierschranktür offen und versuchen Sie es erneut.",
+      "unsettled": "Die Türen haben sich während des Tests geändert. Lassen Sie sie so, wie sie sind, und versuchen Sie es erneut.",
+      "cannot_read": "LocalThings konnte die Türen nicht auslesen. Prüfen Sie, ob der Kühlschrank verbunden ist, und versuchen Sie es erneut.",
       "invalid_mac": "Geben Sie eine MAC-Adresse wie 12:34:56:78:9a:bc ein."
     },
     "abort": {
@@ -3742,6 +3746,13 @@
     }
   },
   "selector": {
+    "freezer_door_mode": {
+      "options": {
+        "direct": "Wert der Gefrierfachtür verwenden",
+        "xor": "Status aus beiden Türwerten ermitteln",
+        "unreported": "Bei „Geschlossen“ stattdessen „Unbekannt“ anzeigen"
+      }
+    },
     "instance_name": {
       "options": {
         "freezer": "Gefrierschrank",

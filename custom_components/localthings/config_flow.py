@@ -39,7 +39,7 @@ from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 from smartthings_local.errors import FragmentLimitTimeoutError, PeerInitiatedHandshakeError
 from smartthings_local.protocol.auth import AuthenticationProvider, PskAuth
 
-from . import cloudcourse, port_search, probing
+from . import cloudcourse, freezerdoor, port_search, probing
 from .const import (
     AUTH_CERTIFICATE,
     AUTH_PSK,
@@ -58,6 +58,7 @@ from .const import (
     CONF_DTLS_ENGINE,
     CONF_EPHEMERAL_SOURCE_PORT,
     CONF_FINISH_TIME_HYSTERESIS_MINUTES,
+    CONF_FREEZER_DOOR_UNREPORTED,
     CONF_FREEZER_DOOR_XOR,
     CONF_HOST,
     CONF_LEAF_CERT_PEM,
@@ -2717,6 +2718,7 @@ _ENABLED_SUBDEVICES = "enabled_subdevices"
 
 # The power correction field that acts once instead of being saved.
 _RESTART_POWER_CALIBRATION = "restart_power_calibration"
+_FREEZER_DOOR_MODE = "freezer_door_mode"
 
 
 def _subdevice_order(key: str) -> tuple[bool, int, str]:
@@ -2786,22 +2788,41 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
     async def async_step_freezer_door(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """CONF_FREEZER_DOOR_XOR: see its comment."""
+        """Only the owner can tell a missing signal from a freezer that stayed shut."""
         coord = self._coordinator()
         if coord is None:
             return self.async_abort(reason="not_loaded")
+        mode = coord.freezer_door_mode
+        errors = {}
         if user_input is not None:
-            return self.async_create_entry(data={**self.config_entry.options, **user_input})
+            selected = freezerdoor.Mode(user_input[_FREEZER_DOOR_MODE])
+            if selected is freezerdoor.Mode.UNREPORTED and selected is not mode:
+                verdict = await coord.async_test_freezer_door(freezerdoor.freezer_open_verdict)
+                if verdict != "freezer_closed":
+                    errors["base"] = verdict
+            if not errors:
+                options = dict(self.config_entry.options)
+                options[CONF_FREEZER_DOOR_XOR] = selected is freezerdoor.Mode.XOR
+                if selected is freezerdoor.Mode.UNREPORTED:
+                    options[CONF_FREEZER_DOOR_UNREPORTED] = True
+                else:
+                    options.pop(CONF_FREEZER_DOOR_UNREPORTED, None)
+                return self.async_create_entry(data=options)
+            mode = selected
         return self.async_show_form(
             step_id="freezer_door",
             data_schema=vol.Schema(
                 {
-                    vol.Required(
-                        CONF_FREEZER_DOOR_XOR,
-                        default=coord.freezer_door_diagnostics()["decoding"],
-                    ): bool,
+                    vol.Required(_FREEZER_DOOR_MODE, default=mode.value): SelectSelector(
+                        SelectSelectorConfig(
+                            options=[m.value for m in freezerdoor.Mode],
+                            mode=SelectSelectorMode.LIST,
+                            translation_key=_FREEZER_DOOR_MODE,
+                        )
+                    ),
                 }
             ),
+            errors=errors,
         )
 
     async def async_step_power_correction(

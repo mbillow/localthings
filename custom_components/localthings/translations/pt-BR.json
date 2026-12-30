@@ -3433,9 +3433,9 @@
       },
       "freezer_door": {
         "title": "Porta do congelador",
-        "description": "Ative somente se a porta do congelador aparecer como aberta quando só a do refrigerador está aberta, e como fechada quando as duas estão abertas. O LocalThings então descobre o estado real da porta do congelador a partir das duas leituras. Esse estado passa a ser atualizado cerca de 2 segundos depois.",
+        "description": "Use as duas leituras somente se a porta do congelador aparecer como aberta quando apenas a da geladeira estiver aberta e como fechada quando ambas estiverem abertas. As atualizações levarão cerca de 2 segundos.\n\nSe a porta do congelador sempre aparecer como fechada, escolha “Desconhecido” e deixe apenas a porta do congelador aberta ao salvar. O LocalThings verifica as duas portas duas vezes. Sem sinal, não é possível acionar um alerta de porta aberta.",
         "data": {
-          "freezer_door_xor": "Descobrir a porta do congelador pelas leituras das duas portas"
+          "freezer_door_mode": "Leitura da porta"
         }
       },
       "power_correction": {
@@ -3452,6 +3452,10 @@
       "write_failed": "A gravação falhou. Consulte os logs do Home Assistant para obter detalhes.",
       "cloud_course_name_duplicate": "Dois ciclos têm o mesmo nome. Os nomes devem ser únicos.",
       "cloud_course_unknown_course": "Esse programa não está entre os oferecidos por este aparelho. Escolha um da lista.",
+      "freezer_open": "O congelador indica que a porta está aberta. Continue usando essa leitura.",
+      "fridge_open": "A porta do refrigerador aparece como aberta. Feche-a, deixe a do congelador aberta e tente novamente.",
+      "unsettled": "As portas mudaram durante o teste. Deixe-as como estão e tente novamente.",
+      "cannot_read": "O LocalThings não conseguiu ler as portas. Verifique se o refrigerador está conectado e tente novamente.",
       "invalid_mac": "Insira um endereço MAC como 12:34:56:78:9a:bc."
     },
     "abort": {
@@ -3742,6 +3746,13 @@
     }
   },
   "selector": {
+    "freezer_door_mode": {
+      "options": {
+        "direct": "Usar a leitura do congelador",
+        "xor": "Calcular o estado com base nas duas portas",
+        "unreported": "Mostrar “Desconhecido” no lugar de “Fechado”"
+      }
+    },
     "instance_name": {
       "options": {
         "freezer": "Congelador",

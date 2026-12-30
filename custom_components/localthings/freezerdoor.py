@@ -1,14 +1,9 @@
-"""The freezer door on fridges whose /door/freezer/0 reports fridge XOR freezer.
+"""Freezer door readings and the tests that distinguish them.
 
-On these models /door/freezer/0 reads Open when exactly one door is open, so
-it is Open with only the fridge open and Close with both open; /door/cooler/0
-is the fridge door as usual (issue #1091, RL34C652CSA live reads covering all
-four combinations). The freezer door is therefore freezer_raw XOR cooler.
-
-A fridge-door change pushes both hrefs about 1 s apart, in opposite order on
-open and close, so decoding each push as it lands would flash the freezer open
-on every fridge open and close. The decoded state only moves once both hrefs
-have held still for SETTLE_S; until then it keeps its last value.
+On some fridges /door/freezer/0 reads Open when exactly one door is open.
+XOR with /door/cooler/0 recovers the freezer state (#1091). Other fridges
+report Close in all four positions (#440). Only the owner can confirm that
+the freezer was open during a pair of closed readings.
 """
 
 from __future__ import annotations
@@ -16,6 +11,7 @@ from __future__ import annotations
 import threading
 import time
 from collections.abc import Callable
+from enum import StrEnum
 
 COOLER_HREF = "/door/cooler/0"
 FREEZER_HREF = "/door/freezer/0"
@@ -25,7 +21,8 @@ INFO_HREF = "/information/vs/0"
 # device, or part of a diagnostics dump.
 FIELD = "x.localthings.freezer_open"
 
-# The pair lands about 1 s apart (#1091's logs); margin for a slow push.
+# The two pushes land about 1 s apart (#1091). Decoding the first one
+# immediately would flash the freezer open on each fridge-door change.
 SETTLE_S = 2.0
 
 # XorDetector's score at which the owner is asked, and below zero the one that
@@ -42,6 +39,12 @@ DoorReps = tuple[dict, dict]
 _XOR_MODELS = frozenset({("TP1X_REF_21K", "70687341")})
 
 
+class Mode(StrEnum):
+    DIRECT = "direct"
+    XOR = "xor"
+    UNREPORTED = "unreported"
+
+
 def xor_encoded(info: dict | None) -> bool:
     """Whether /information/vs/0 names a model with the XOR encoding."""
     parts = str((info or {}).get("x.com.samsung.da.modelNum", "")).split("|")
@@ -50,7 +53,7 @@ def xor_encoded(info: dict | None) -> bool:
 
 def _held_state(first: DoorReps, second: DoorReps) -> tuple[bool, bool] | str:
     """The doors (cooler, freezer) if both reads agree, or why to try again."""
-    states = [(_open(cooler), _open(freezer)) for cooler, freezer in (first, second)]
+    states = [(open_state(cooler), open_state(freezer)) for cooler, freezer in (first, second)]
     cooler, freezer = states[1]
     if None in states[0] or cooler is None or freezer is None:
         return "cannot_read"
@@ -87,9 +90,13 @@ def both_open_verdict(first: DoorReps, second: DoorReps) -> str:
     return "not_encoded" if freezer else "encoded"
 
 
-def _open(rep: dict) -> bool | None:
+def open_state(rep: dict) -> bool | None:
+    """Some fridges report Closed instead of Close. The ARTIK dongles
+    prefix the field (#77, #83)."""
     v = rep.get("openState")
-    return None if v is None else v == "Open"
+    if v is None:
+        v = rep.get("x.com.samsung.da.openState")
+    return v == "Open" if v in ("Open", "Close", "Closed") else None
 
 
 class FreezerDoor:
@@ -112,7 +119,7 @@ class FreezerDoor:
         starts a new settle window."""
         if href not in (COOLER_HREF, FREEZER_HREF):
             return False
-        value = _open(rep)
+        value = open_state(rep)
         if value is None:
             return False
         with self._lock:
@@ -166,7 +173,7 @@ class XorDetector:
     def observe(self, href: str, rep: dict, pushed: bool, now: float) -> bool | None:
         """True when coupled openings raise the score to SUSPECT_OPENINGS, False
         when separate fridge-door changes lower it to the negative, else None."""
-        if href not in (COOLER_HREF, FREEZER_HREF) or (value := _open(rep)) is None:
+        if href not in (COOLER_HREF, FREEZER_HREF) or (value := open_state(rep)) is None:
             return None
         with self._lock:
             unchanged = self._raw.get(href) == value

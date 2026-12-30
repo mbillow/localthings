@@ -50,6 +50,13 @@ class TestDoorGeneric:
         assert desc.rep_fn is not None
         assert desc.rep_fn({"openState": "Open"}) is True
         assert desc.rep_fn({"openState": "Close"}) is False
+        assert desc.rep_fn({"openState": "Closed"}) is False
+
+    def test_missing_or_unrecognized_readings_leave_the_door_unknown(self):
+        desc = fridge.DOOR_GENERIC.entities[0]
+        assert desc.rep_fn is not None
+        assert desc.rep_fn({}) is None
+        assert desc.rep_fn({"openState": "Unknown"}) is None
 
     def test_reads_vendor_prefixed_open_state(self):
         desc = fridge.DOOR_GENERIC.entities[0]

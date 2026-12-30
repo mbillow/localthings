@@ -3433,9 +3433,9 @@
       },
       "freezer_door": {
         "title": "Dvierka mrazničky",
-        "description": "Zapnite iba vtedy, keď sa dvierka mrazničky zobrazujú ako otvorené, hoci sú otvorené len dvierka chladničky, a ako zatvorené, keď sú otvorené oboje. LocalThings potom zistí skutočný stav dvierok mrazničky z oboch údajov. Stav dvierok mrazničky sa potom aktualizuje asi o 2 sekundy neskôr.",
+        "description": "Údaje z oboch dverí použite len vtedy, keď mraznička hlási otvorené, ak sú otvorené iba dvere chladničky, a zatvorené, ak sú otvorené oboje dvere. Aktualizácia potom trvá približne 2 sekundy.\n\nAk mraznička stále hlási zatvorené, vyberte možnosť „Neznáme“ a pri ukladaní nechajte otvorené iba dvere mrazničky. LocalThings dvakrát skontroluje oboje dvere. Bez signálu sa upozornenie na otvorené dvere nespustí.",
         "data": {
-          "freezer_door_xor": "Zisťovať dvierka mrazničky z údajov oboch dvierok"
+          "freezer_door_mode": "Údaj o dverách"
         }
       },
       "power_correction": {
@@ -3452,6 +3452,10 @@
       "write_failed": "Zápis zlyhal. Podrobnosti nájdete v protokoloch Home Assistant.",
       "cloud_course_name_duplicate": "Dva cykly majú rovnaký názov. Názvy musia byť jedinečné.",
       "cloud_course_unknown_course": "Tento program spotrebič neponúka. Vyberte program zo zoznamu.",
+      "freezer_open": "Mraznička hlási otvorené dvere. Naďalej používajte jej údaj.",
+      "fridge_open": "Dvierka chladničky sa hlásia ako otvorené. Zatvorte ich, dvierka mrazničky nechajte otvorené a skúste to znova.",
+      "unsettled": "Stav dvierok sa počas testu zmenil. Nechajte ich tak, ako sú, a skúste to znova.",
+      "cannot_read": "LocalThings nedokázal načítať stav dvierok. Skontrolujte, či je chladnička pripojená, a skúste to znova.",
       "invalid_mac": "Zadajte adresu MAC, napríklad 12:34:56:78:9a:bc."
     },
     "abort": {
@@ -3742,6 +3746,13 @@
     }
   },
   "selector": {
+    "freezer_door_mode": {
+      "options": {
+        "direct": "Použiť údaj z mrazničky",
+        "xor": "Určiť stav podľa oboch dverí",
+        "unreported": "Pri hlásení „Zatvorené“ zobraziť „Neznáme“"
+      }
+    },
     "instance_name": {
       "options": {
         "freezer": "Mraznička",

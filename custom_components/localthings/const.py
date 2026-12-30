@@ -220,6 +220,9 @@ CONF_DISABLED_SUBDEVICES = "disabled_subdevices"
 # freezer (freezerdoor.py, #1322). Absent means nobody has answered, so the
 # built-in default applies and the repair may ask; False also keeps it quiet.
 CONF_FREEZER_DOOR_XOR = "freezer_door_xor"
+# The owner saw Close with just the freezer open (#440). Keep reporting
+# Open if it arrives, but a Close on this fridge proves nothing.
+CONF_FREEZER_DOOR_UNREPORTED = "freezer_door_unreported"
 FREEZER_DOOR_ISSUE = "freezer_door_encoded"
 
 # Options-flow key (families with calibrates_power, the refrigerator): measure

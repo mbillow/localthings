@@ -6,8 +6,10 @@ import asyncio
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 
 from custom_components.localthings import freezerdoor
@@ -217,15 +219,21 @@ async def test_an_unanswered_repair_survives_a_reload(hass: HomeAssistant, mock_
     assert _issue(hass, mock_entry) is not None
 
 
+async def _door_options(hass: HomeAssistant, entry):
+    options = hass.config_entries.options
+    menu = await options.async_init(entry.entry_id)
+    assert "freezer_door" in menu["menu_options"]
+    return await options.async_configure(menu["flow_id"], {"next_step_id": "freezer_door"})
+
+
 async def test_the_option_turns_decoding_on_and_off(hass: HomeAssistant, mock_entry):
     coordinator = await _load(hass, mock_entry)
     await _openings(hass, coordinator, 5)
     options = hass.config_entries.options
     for chosen, shown in ((True, False), (False, True)):
-        menu = await options.async_init(mock_entry.entry_id)
-        assert "freezer_door" in menu["menu_options"]
-        form = await options.async_configure(menu["flow_id"], {"next_step_id": "freezer_door"})
-        await options.async_configure(form["flow_id"], {CONF_FREEZER_DOOR_XOR: chosen})
+        form = await _door_options(hass, mock_entry)
+        mode = "xor" if chosen else "direct"
+        await options.async_configure(form["flow_id"], {"freezer_door_mode": mode})
         await hass.async_block_till_done()
         assert mock_entry.options[CONF_FREEZER_DOOR_XOR] is chosen
         assert _freezer_state(coordinator) is shown
@@ -238,3 +246,92 @@ async def test_the_option_overrides_the_built_in_default(hass: HomeAssistant, mo
     with patch.object(freezerdoor, "xor_encoded", return_value=True):
         coordinator = await _load(hass, mock_entry)
         assert coordinator.freezer_door_diagnostics()["decoding"] is False
+
+
+async def test_unreported_freezer_keeps_the_entity_and_its_raw_readings(hass, mock_entry):
+    """#440: opening just the freezer still reads Close on both doors."""
+    coordinator = await _load(hass, mock_entry)
+    await _openings(hass, coordinator, 6, coupled=False)
+    entities = er.async_entries_for_config_entry(er.async_get(hass), mock_entry.entry_id)
+    (freezer,) = (e.entity_id for e in entities if e.unique_id.endswith("_door_freezer_open"))
+    (cooler,) = (e.entity_id for e in entities if e.unique_id.endswith("_door_cooler_open"))
+    assert hass.states.get(freezer).state == STATE_OFF
+    assert _issue(hass, mock_entry) is None
+    raw = coordinator.last_resources[FREEZER_HREF].copy()
+    assert raw["openState"] == "Close"
+
+    options = hass.config_entries.options
+    form = await _door_options(hass, mock_entry)
+    with _reads((False, False), (False, False)) as read:
+        result = await options.async_configure(form["flow_id"], {"freezer_door_mode": "unreported"})
+    assert result["type"] == "create_entry"
+    assert [call.args[0] for call in read.await_args_list] == [COOLER_HREF, FREEZER_HREF] * 2
+    await hass.async_block_till_done()
+    assert hass.states.get(freezer).state == STATE_UNKNOWN
+    assert hass.states.get(cooler).state == STATE_ON
+    assert coordinator.entity_rep(FREEZER_HREF)[freezerdoor.FIELD] is None
+    assert coordinator.entity_resources()[FREEZER_HREF][freezerdoor.FIELD] is None
+    assert coordinator.last_resources[FREEZER_HREF] == raw
+
+    await hass.config_entries.async_reload(mock_entry.entry_id)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    coordinator = hass.data[DOMAIN][mock_entry.entry_id]
+    assert hass.states.get(freezer).state == STATE_UNKNOWN
+    await _openings(hass, coordinator, 6)
+    assert _issue(hass, mock_entry) is None
+    assert hass.states.get(freezer).state == STATE_ON
+    await _openings(hass, coordinator, 1, coupled=False)
+    assert hass.states.get(freezer).state == STATE_UNKNOWN
+
+    form = await _door_options(hass, mock_entry)
+    assert form["data_schema"]({}) == {"freezer_door_mode": "unreported"}
+    await options.async_configure(form["flow_id"], {"freezer_door_mode": "direct"})
+    await hass.async_block_till_done()
+    assert hass.states.get(freezer).state == STATE_OFF
+    assert freezerdoor.FIELD not in coordinator.entity_rep(FREEZER_HREF)
+
+
+@pytest.mark.parametrize(
+    ("pairs", "error"),
+    [
+        (((False, True), (False, True)), "freezer_open"),
+        (((True, False), (True, False)), "fridge_open"),
+        (((False, False), (False, True)), "unsettled"),
+    ],
+)
+async def test_unreported_requires_two_closed_readings(hass, mock_entry, pairs, error):
+    await _load(hass, mock_entry)
+    form = await _door_options(hass, mock_entry)
+    with _reads(*pairs):
+        result = await hass.config_entries.options.async_configure(
+            form["flow_id"], {"freezer_door_mode": "unreported"}
+        )
+    assert result["step_id"] == "freezer_door"
+    assert result["errors"] == {"base": error}
+    assert not mock_entry.options
+
+
+async def test_a_failed_check_leaves_the_previous_choice_until_a_successful_retry(hass, mock_entry):
+    prior = {CONF_FREEZER_DOOR_XOR: True, "other_option": True}
+    hass.config_entries.async_update_entry(mock_entry, options=prior)
+    coordinator = await _load(hass, mock_entry)
+    options = hass.config_entries.options
+    form = await _door_options(hass, mock_entry)
+    assert form["data_schema"]({}) == {"freezer_door_mode": "xor"}
+    choice = {"freezer_door_mode": "unreported"}
+    with patch.object(LocalThingsCoordinator, "async_raw_read", side_effect=HomeAssistantError):
+        response = await options.async_configure(form["flow_id"], choice)
+    assert response["errors"] == {"base": "cannot_read"}
+    assert response["data_schema"]({}) == choice
+    assert mock_entry.options == prior
+
+    with _reads((False, False), (False, False)):
+        await options.async_configure(response["flow_id"], choice)
+    await hass.async_block_till_done()
+    assert coordinator.freezer_door_diagnostics()["mode"] == "unreported"
+    assert mock_entry.options[CONF_FREEZER_DOOR_XOR] is False
+    assert mock_entry.options["other_option"] is True
+    with _reads() as read:
+        form = await _door_options(hass, mock_entry)
+        await options.async_configure(form["flow_id"], choice)
+        read.assert_not_awaited()

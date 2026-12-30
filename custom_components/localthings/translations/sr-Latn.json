@@ -3433,9 +3433,9 @@
       },
       "freezer_door": {
         "title": "Vrata zamrzivača",
-        "description": "Uključite ovo samo ako se vrata zamrzivača prikazuju kao otvorena kada su otvorena samo vrata frižidera, a kao zatvorena kada su otvorena oba. LocalThings tada iz oba očitavanja utvrđuje stvarno stanje vrata zamrzivača. Ono se ažurira oko 2 sekunde kasnije.",
+        "description": "Koristite oba očitavanja samo ako zamrzivač prikazuje „Otvoreno“ kada su otvorena samo vrata frižidera i „Zatvoreno“ kada su otvorena i jedna i druga vrata. Ažuriranje tada traje oko 2 sekunde.\n\nAko zamrzivač uvek prikazuje „Zatvoreno“, izaberite „Nepoznato“ i tokom čuvanja ostavite otvorena samo vrata zamrzivača. LocalThings dvaput proverava i jedna i druga vrata. Bez signala se ne može pokrenuti upozorenje o otvorenim vratima.",
         "data": {
-          "freezer_door_xor": "Utvrdi vrata zamrzivača iz očitavanja oba vrata"
+          "freezer_door_mode": "Očitavanje stanja vrata"
         }
       },
       "power_correction": {
@@ -3452,6 +3452,10 @@
       "write_failed": "Upis nije uspeo. Proverite dnevnike (logs) Home Assistant-a za više detalja.",
       "cloud_course_name_duplicate": "Dva ciklusa imaju isto ime. Imena moraju biti jedinstvena.",
       "cloud_course_unknown_course": "Taj program nije među onima koje ovaj aparat nudi. Izaberite neki sa liste.",
+      "freezer_open": "Zamrzivač prijavljuje da su vrata otvorena. Nastavite da koristite njegovo očitavanje.",
+      "fridge_open": "Vrata frižidera se prikazuju kao otvorena. Zatvorite ih, ostavite vrata zamrzivača otvorena i pokušajte ponovo.",
+      "unsettled": "Vrata su se promenila tokom testa. Ostavite ih kako jesu i pokušajte ponovo.",
+      "cannot_read": "LocalThings nije mogao da očita vrata. Proverite da li je frižider povezan i pokušajte ponovo.",
       "invalid_mac": "Unesite MAC adresu, na primer 12:34:56:78:9a:bc."
     },
     "abort": {
@@ -3742,6 +3746,13 @@
     }
   },
   "selector": {
+    "freezer_door_mode": {
+      "options": {
+        "direct": "Koristi očitavanje zamrzivača",
+        "xor": "Odredi stanje na osnovu oba očitavanja",
+        "unreported": "Prikaži „Nepoznato“ kada je očitavanje „Zatvoreno“"
+      }
+    },
     "instance_name": {
       "options": {
         "freezer": "Zamrzivač",

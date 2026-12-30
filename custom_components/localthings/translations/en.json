@@ -3433,9 +3433,9 @@
       },
       "freezer_door": {
         "title": "Freezer door",
-        "description": "Turn this on only if the freezer door shows as open when just the fridge door is open, and as closed when both doors are open. LocalThings then works out the real freezer door from both readings. The freezer door then updates about 2 seconds later.",
+        "description": "Use both readings only if the freezer shows open when just the fridge is open and closed when both doors are open. Updates then take about 2 seconds.\n\nIf the freezer always shows closed, choose Unknown and leave only the freezer door open while saving. LocalThings checks both doors twice. A missing signal cannot trigger a door alert.",
         "data": {
-          "freezer_door_xor": "Work out the freezer door from both door readings"
+          "freezer_door_mode": "Door reading"
         }
       },
       "power_correction": {
@@ -3452,6 +3452,10 @@
       "write_failed": "The write failed. Check the Home Assistant logs for details.",
       "cloud_course_name_duplicate": "Two cycles have the same name. Names must be unique.",
       "cloud_course_unknown_course": "That course isn't one this appliance offers. Pick one from the list.",
+      "freezer_open": "The freezer reports open. Keep using its reading.",
+      "fridge_open": "The fridge door reads as open. Close it, leave the freezer door open and try again.",
+      "unsettled": "The doors changed during the test. Leave them as they are and try again.",
+      "cannot_read": "LocalThings couldn't read the doors. Check that the fridge is connected, then try again.",
       "invalid_mac": "Enter a MAC address such as 12:34:56:78:9a:bc."
     },
     "abort": {
@@ -3742,6 +3746,13 @@
     }
   },
   "selector": {
+    "freezer_door_mode": {
+      "options": {
+        "direct": "Use the freezer reading",
+        "xor": "Work out the state from both doors",
+        "unreported": "Show Unknown for closed readings"
+      }
+    },
     "instance_name": {
       "options": {
         "freezer": "Freezer",
