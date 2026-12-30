@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 
 @dataclass(frozen=True)
@@ -249,6 +249,39 @@ def read_identity(transport, serial: str | None) -> DeviceIdentity:
         # will turn out to identify a device type.
         raw={"/oic/p": p, "/oic/d": d, "/oic/res": res},
     )
+
+
+def reread_device(transport, known: DeviceIdentity) -> DeviceIdentity:
+    """`known` with a fresh /oic/d, the one read that proves which device
+    answers; the rest is kept as it was."""
+    d = _get(transport, ["oic", "d"])
+    return replace(
+        known,
+        name=d.get("n") or known.name,
+        device_id=d.get("di") if isinstance(d.get("di"), str) else None,
+        device_types=device_types_of(d) or known.device_types,
+        raw={**known.raw, "/oic/d": d},
+    )
+
+
+def reread_platform(transport, known: DeviceIdentity) -> DeviceIdentity:
+    """`known` with a fresh /oic/p, or `known` itself when it doesn't answer."""
+    p = _get(transport, ["oic", "p"])
+    if not p:
+        return known
+    return replace(
+        known,
+        manufacturer=p.get("mnmn") or known.manufacturer,
+        model=p.get("mnmo") or known.model,
+        platform_id=p.get("pi") if isinstance(p.get("pi"), str) else known.platform_id,
+        raw={**known.raw, "/oic/p": p},
+    )
+
+
+def reread_links(transport, known: DeviceIdentity) -> DeviceIdentity:
+    """`known` with a fresh /oic/res, or `known` itself when it doesn't answer."""
+    links = _get_links(transport, ["oic", "res"])
+    return replace(known, raw={**known.raw, "/oic/res": links}) if links else known
 
 
 WIRELESS_INFO_HREF = "/wirelessinfo/vs/0"
