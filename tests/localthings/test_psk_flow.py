@@ -796,7 +796,9 @@ async def test_a_waiting_prompt_shows_the_owner_the_appliance_has_now(
 
     result = await hass.config_entries.flow.async_configure(result["flow_id"])
 
-    identity = next(k for k in result["data_schema"].schema if k == CONF_PSK_IDENTITY)
+    schema = result["data_schema"]
+    assert schema is not None
+    identity = next(k for k in schema.schema if k == CONF_PSK_IDENTITY)
     assert identity.description == {"suggested_value": readded}
 
 
