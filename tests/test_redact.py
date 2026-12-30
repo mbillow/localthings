@@ -366,6 +366,30 @@ def test_the_alexa_user_profile_and_embedded_emails_are_redacted():
     assert redacted["/sec/other"]["x.com.samsung.blob"] == f'{{"owner":"{REDACTED}","count":1}}'
 
 
+def test_the_alexa_sign_in_link_is_redacted_but_not_its_status():
+    """HW-QS90H (#1379): /sec/alexa/avsInitAuth holds a sign-in link with a
+    session token, a pairing code and the serial number in its query."""
+    link = "https://alexa.example/splash?deviceSerialNumber=5XYZ&stsToken=ASIAX&cbl-code=ABCDEF"
+    redacted = redact_resources(
+        {
+            "/sec/alexa/avsInitAuth": {
+                "rt": ["x.com.samsung.alexa.avsAuthInit"],
+                "x.com.samsung.alexa.avsAuthInitStatus": 0,
+                "x.com.samsung.alexa.avsAuthInfo": {"LaunchURL": link},
+            },
+            "/sec/alexa/avsAuthStatus": {"x.com.samsung.alexa.avsAuthStatus": "UNAUTHORIZED"},
+        }
+    )
+    assert redacted["/sec/alexa/avsInitAuth"] == {
+        "rt": ["x.com.samsung.alexa.avsAuthInit"],
+        "x.com.samsung.alexa.avsAuthInitStatus": 0,
+        "x.com.samsung.alexa.avsAuthInfo": REDACTED,
+    }
+    assert redacted["/sec/alexa/avsAuthStatus"] == {
+        "x.com.samsung.alexa.avsAuthStatus": "UNAUTHORIZED"
+    }
+
+
 def test_a_version_tag_shaped_like_an_address_is_kept():
     redacted = redact_resources({"/sec/fw": {"x.com.samsung.build": "fw@1.0.3"}})
     assert redacted["/sec/fw"]["x.com.samsung.build"] == "fw@1.0.3"

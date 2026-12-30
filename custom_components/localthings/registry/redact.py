@@ -89,6 +89,8 @@ _SENSITIVE_SUBSTRINGS = (
 # speakers' owner-set names and ids (HW-Q700C, #796); code_challenge is the
 # Alexa sign-in's PKCE challenge, and userprofile the signed-in Amazon
 # account's name, e-mail and postal code as embedded JSON (HW-Q850A, #877).
+# avsAuthInfo is the Alexa sign-in link, with a session token, pairing code
+# and serial number in its query (HW-QS90H, #1379).
 _SENSITIVE_EXACT = frozenset(
     {
         "n",
@@ -98,6 +100,7 @@ _SENSITIVE_EXACT = frozenset(
         "groupname",
         "mastername",
         "masterdi",
+        "x.com.samsung.alexa.avsauthinfo",
         "x.com.samsung.alexa.code_challenge",
         "x.com.samsung.alexa.userprofile",
         "x.com.samsung.networkaudio.name",
