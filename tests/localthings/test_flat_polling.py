@@ -60,6 +60,11 @@ _RESOURCES = {
     "/sec/audio": {"volume": 11, "mute": False},
     "/capability/mediaPlayback/main/0": {"modes": ["stop"]},
 }
+_RESOURCES_WITH_META = {
+    "/sec/switch/binary": {"rt": ["oic.r.switch.binary"], "value": True},
+    "/sec/audio": {"rt": ["oic.r.audio"], "if": ["oic.if.a"], "volume": 11, "mute": False},
+    "/capability/mediaPlayback/main/0": {"rt": ["x.com.st.mediaplayer"], "modes": ["stop"]},
+}
 
 
 def _identity(links=_LINKS, device_types=("oic.wk.d", "oic.d.networkaudio")) -> DeviceIdentity:
@@ -172,7 +177,7 @@ def test_a_per_href_board_reads_what_oic_res_advertises(hass: HomeAssistant, moc
     resources = coordinator._poll_once()
 
     assert coordinator._flat is True
-    assert resources == _RESOURCES
+    assert resources == _RESOURCES_WITH_META
     # /device/0 was asked exactly once (test_flat_detection.py); every later
     # poll goes straight to the per-href reads.
     coordinator._poll_once()
@@ -746,6 +751,11 @@ _TV_LINKS = [
 # What a TV dozing in network standby answers: everything but its switch.
 _TV_STANDBY = {"/sec/tv/audio": {"volume": 9}, "/sec/tv/channel": {"name": "One"}}
 _TV_ON = {**_TV_STANDBY, _TV_SWITCH: {"value": True}}
+_TV_STANDBY_META = {
+    "/sec/tv/audio": {"rt": ["oic.r.audio"], "volume": 9},
+    "/sec/tv/channel": {"rt": ["x.com.samsung.tv.channel"], "name": "One"},
+}
+_TV_ON_META = {**_TV_STANDBY_META, _TV_SWITCH: {"rt": ["oic.r.switch.binary"], "value": True}}
 
 
 def _tv(hass: HomeAssistant, mock_entry, resources: dict) -> LocalThingsCoordinator:
@@ -778,20 +788,20 @@ def test_a_tv_in_network_standby_is_not_discovered(hass: HomeAssistant, mock_ent
         coordinator._poll_once()
 
     coordinator._session = cast(Any, FakeFlatSession(resources=_TV_ON, links=_TV_LINKS))
-    assert coordinator._poll_once() == _TV_ON
+    assert coordinator._poll_once() == _TV_ON_META
 
 
 def test_a_family_without_an_awake_href_needs_only_half(hass: HomeAssistant, mock_entry) -> None:
     coordinator = _tv(hass, mock_entry, _TV_STANDBY)
     coordinator.device_type_name = "soundbar"
-    assert coordinator._poll_once() == _TV_STANDBY
+    assert coordinator._poll_once() == _TV_STANDBY_META
 
 
 def test_the_liveness_read_of_a_tv_is_its_switch(hass: HomeAssistant, mock_entry) -> None:
     """Off the full-sweep cadence the switch is the one GET, and its answer is
     kept; a TV answering /oic/d but not it is in standby, so off."""
     coordinator = _discovered_tv(hass, mock_entry, _TV_ON)
-    assert coordinator._poll_once() == {_TV_SWITCH: {"value": True}}
+    assert coordinator._poll_once() == {_TV_SWITCH: {"rt": ["oic.r.switch.binary"], "value": True}}
     sess = cast(FakeFlatSession, coordinator._session)
     assert sess.reads == [_TV_SWITCH]
 
@@ -810,11 +820,11 @@ def test_a_full_sweep_without_the_switch_fails(hass: HomeAssistant, mock_entry) 
         coordinator._poll_once()
 
     coordinator._session = cast(Any, FakeFlatSession(resources=_TV_ON, links=_TV_LINKS))
-    assert coordinator._poll_once() == {_TV_SWITCH: {"value": True}}
+    assert coordinator._poll_once() == {_TV_SWITCH: {"rt": ["oic.r.switch.binary"], "value": True}}
     coordinator._failed_cycles = 0  # as _mark_device_answered leaves it
     # The rest of a TV's sweep is read after the poll, one href per lock hold.
     polled = coordinator._poll_once()
-    assert polled == {_TV_SWITCH: {"value": True}}
+    assert polled == {_TV_SWITCH: {"rt": ["oic.r.switch.binary"], "value": True}}
     assert isinstance(polled, _Polled)
     assert polled.deferred == ["/sec/tv/audio"]
 
@@ -827,7 +837,7 @@ def test_the_switch_is_not_required_once_nothing_is_bound_to_it(
     coordinator = _discovered_tv(hass, mock_entry, _TV_STANDBY)
     coordinator.bound = cast(Any, [SimpleNamespace(href="/sec/tv/audio")])
     coordinator._failed_cycles = 1
-    assert coordinator._poll_once() == {"/sec/tv/audio": {"volume": 9}}
+    assert coordinator._poll_once() == {"/sec/tv/audio": {"rt": ["oic.r.audio"], "volume": 9}}
 
 
 def test_setup_probe_of_a_tv_in_network_standby_is_unusable() -> None:
@@ -906,7 +916,7 @@ def test_a_tv_whose_switch_reads_off_is_in_standby(
 
     sess = cast(FakeFlatSession, coordinator._session)
     assert sess.reads == [_TV_SWITCH]
-    assert coordinator.resource(_TV_SWITCH) == {"value": False}
+    assert coordinator.resource(_TV_SWITCH) == {"rt": ["oic.r.switch.binary"], "value": False}
 
 
 def test_a_tv_whose_switch_reads_off_is_not_discovered(hass: HomeAssistant, mock_entry) -> None:
@@ -1056,11 +1066,97 @@ def test_a_tv_discovery_skips_its_unread_hrefs(hass: HomeAssistant, mock_entry) 
     coordinator._identity = _identity(links, ("oic.wk.d", "oic.d.tv"))
     coordinator._session = cast(Any, FakeFlatSession(resources=_TV_ON, links=links))
 
-    assert coordinator._poll_once() == _TV_ON
+    assert coordinator._poll_once() == _TV_ON_META
 
     sess = cast(FakeFlatSession, coordinator._session)
     assert "/sec/tv/remotecontrol" not in sess.reads
     assert coordinator.has_href("/sec/tv/remotecontrol")
+
+
+def test_read_all_backfills_missing_rt_if_and_empty_command_anchors() -> None:
+    """OIC 1.1 TVs omit rt/if on default GETs and return empty 2.05 bodies on
+    command anchors; /oic/res metadata restores both without overriding fields
+    reported by the board itself or accepting empty state resources."""
+    links = [
+        {"href": "/sec/tv/switch/binary", "rt": ["oic.r.switch.binary"], "if": ["oic.if.a"]},
+        {"href": "/sec/tv/audio", "rt": ["oic.r.audio"], "if": ["oic.if.a"]},
+        {"href": "/sec/tv/audio", "rt": ["x.extra.audio"], "if": ["oic.if.baseline"]},
+        {"href": "/sec/tv/mode/sound", "rt": ["x.com.samsung.tv.mode"], "if": ["oic.if.a"]},
+        {"href": "/sec/tv/uicontrol", "rt": ["x.com.samsung.tv.uicontrol"], "if": ["oic.if.a"]},
+        {"href": "/sec/tv/channel", "rt": ["x.com.samsung.tv.channel"], "if": ["oic.if.a"]},
+        {"href": "/sec/tv/launchapp", "rt": [], "if": [""]},
+    ]
+
+    class _Oic11Board(FakeFlatSession):
+        def read(self, path, timeout=None, query=()):
+            href = "/" + "/".join(path)
+            if href in ("/sec/tv/uicontrol", "/sec/tv/channel", "/sec/tv/launchapp"):
+                return 0x45, None
+            return super().read(path, timeout, query=query)
+
+    board = _Oic11Board(
+        resources={
+            "/sec/tv/switch/binary": {"value": True},
+            # Explicit baseline-only `if` (Smart Monitor standby) and explicit `rt` are preserved.
+            "/sec/tv/audio": {"if": ["oic.if.baseline"], "volume": 10},
+            "/sec/tv/mode/sound": {"rt": ["custom.rt"], "x.com.samsung.tv.currentMode": "Standard"},
+        },
+        links=links,
+    )
+    tv_reg = registry_for("tv")
+    found = read_all(
+        board,
+        links,
+        logger=logging.getLogger(__name__),
+        awake="/sec/tv/switch/binary",
+        empty_ok=tv_reg.empty_hrefs,
+    )
+    assert found["/sec/tv/switch/binary"] == {
+        "rt": ["oic.r.switch.binary"],
+        "if": ["oic.if.a"],
+        "value": True,
+    }
+    assert found["/sec/tv/audio"] == {
+        "rt": ["oic.r.audio", "x.extra.audio"],
+        "if": ["oic.if.baseline"],
+        "volume": 10,
+    }
+    assert found["/sec/tv/mode/sound"] == {
+        "rt": ["custom.rt"],
+        "if": ["oic.if.a"],
+        "x.com.samsung.tv.currentMode": "Standard",
+    }
+    assert found["/sec/tv/uicontrol"] == {
+        "rt": ["x.com.samsung.tv.uicontrol"],
+        "if": ["oic.if.a"],
+    }
+    # State resources and malformed metadata (even on an empty_ok href) are never synthesized.
+    assert "/sec/tv/channel" not in found
+    assert "/sec/tv/launchapp" not in found
+
+
+def test_empty_205_on_awake_switch_never_establishes_liveness() -> None:
+    """An empty 2.05 on the awake href must fail discovery even if listed in empty_ok."""
+    links = [
+        {"href": _TV_SWITCH, "rt": ["oic.r.switch.binary"], "if": ["oic.if.a"]},
+        {"href": "/sec/tv/audio", "rt": ["oic.r.audio"], "if": ["oic.if.a"]},
+    ]
+
+    class _EmptySwitch(FakeFlatSession):
+        def read(self, path, timeout=None, query=()):
+            if "/" + "/".join(path) == _TV_SWITCH:
+                return 0x45, None
+            return super().read(path, timeout, query=query)
+
+    board = _EmptySwitch(resources={"/sec/tv/audio": {"volume": 10}}, links=links)
+    found = read_all(
+        board,
+        links,
+        logger=logging.getLogger(__name__),
+        awake=_TV_SWITCH,
+        empty_ok=frozenset({_TV_SWITCH}),
+    )
+    assert found == {}
 
 
 def test_a_tv_known_only_from_its_entry_skips_its_unread_hrefs(

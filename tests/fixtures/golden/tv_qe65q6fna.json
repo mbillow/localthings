@@ -1,0 +1,14 @@
+{
+  "device_type": "tv",
+  "unbound_hrefs": [],
+  "entities": {
+    "button.screen_off": {"href": "/sec/tv/uicontrol"},
+    "media_player.media_player": {"href": "/sec/tv/switch/binary", "value": "on"},
+    "notify.notification": {"href": "/sec/tv/uicontrol"},
+    "remote.remote": {"href": "/sec/tv/uicontrol"},
+    "select.open_app": {"href": "/sec/tv/launchapp", "value": null, "options": []},
+    "select.picture_mode": {"href": "/sec/tv/mode/picture", "value": "modeSDRPlus", "options": ["modeSDRPlus"]},
+    "sensor.channel": {"href": "/sec/tv/channel", "value": ""},
+    "sensor.now_showing": {"href": "/sec/tv/contentinfo", "value": "Unknown"}
+  }
+}

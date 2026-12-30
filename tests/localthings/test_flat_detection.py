@@ -24,7 +24,7 @@ from custom_components.localthings.const import (
 )
 from custom_components.localthings.coordinator import LocalThingsCoordinator
 
-from .test_flat_polling import _AV_LINKS, _RESOURCES, FakeFlatSession, _identity
+from .test_flat_polling import _AV_LINKS, _RESOURCES_WITH_META, FakeFlatSession, _identity
 
 _PER_HREF = {CONF_READ_MODE: READ_MODE_PER_HREF}
 
@@ -93,7 +93,7 @@ async def test_a_per_href_entry_stays_so_without_proof(hass: HomeAssistant, sess
     sess = session(links=_AV_LINKS)
     coordinator._session = cast(Any, sess)
 
-    assert coordinator._poll_once() == _RESOURCES
+    assert coordinator._poll_once() == _RESOURCES_WITH_META
     coordinator._mark_device_answered()
     coordinator._poll_once()
 
