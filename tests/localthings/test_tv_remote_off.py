@@ -10,6 +10,7 @@ import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 
+from custom_components.localthings import probing
 from custom_components.localthings.const import DOMAIN
 from tests.localthings.test_tv_announce import _entry
 from tests.localthings.test_tv_media_player_tu7172 import FakeTvSession, _setup_tv
@@ -208,8 +209,12 @@ async def test_a_refused_session_ends_the_standby_read(hass: HomeAssistant) -> N
     def _refused():
         raise AuthRejected("401")
 
-    with patch.object(coordinator, "_poll_once", _refused):
+    with (
+        patch.object(coordinator, "_poll_once", _refused),
+        patch.object(probing, "read_credential_hint", return_value=probing.CredentialHint()),
+    ):
         await coordinator.async_refresh()
+        await hass.async_block_till_done()
 
     assert isinstance(coordinator.last_exception, ConfigEntryAuthFailed)
 

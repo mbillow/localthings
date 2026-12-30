@@ -226,10 +226,12 @@ async def test_a_dark_tv_is_polled_less_often_once_it_announces_itself(
     assert coordinator._announce_task is None
     seen = []
 
-    for _ in intervals:
-        coordinator._device_unreachable("device unreachable", error)
-        seen.append(coordinator.update_interval.total_seconds())
-    coordinator._mark_device_answered()
+    with patch.object(coordinator, "_refusal_alert", return_value=None):
+        for _ in intervals:
+            coordinator._device_unreachable("device unreachable", error)
+            seen.append(coordinator.update_interval.total_seconds())
+        coordinator._mark_device_answered()
+        await hass.async_block_till_done(wait_background_tasks=True)
 
     assert seen == intervals
     assert coordinator.update_interval.total_seconds() == 30
