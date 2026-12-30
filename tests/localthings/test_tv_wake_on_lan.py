@@ -1390,3 +1390,45 @@ async def test_a_woken_projector_keeps_its_session_and_polls_on(
     await hass.async_block_till_done()
     assert "/sec/tv/switch/binary" in session.reads
     assert _state(hass, "media_player").state != "off"
+
+
+@pytest.fixture
+async def loaded_off(hass: HomeAssistant):
+    entry = _tv_entry(hass, **{CONF_MAC: TV_MAC})
+    await _load_while_off(hass, entry)
+    return hass.data[DOMAIN][entry.entry_id]
+
+
+async def _asked_twice(coordinator, elapsed: float) -> tuple[list, float]:
+    """Two turn-ons `elapsed` seconds apart, the TV silent throughout."""
+    sent = []
+    macs = [TV_MAC]
+    with (
+        patch.object(wol, "send_magic_packet", side_effect=lambda *a: sent.append(a) or 1),
+        patch.object(wol, "async_targets", AsyncMock(return_value=["255.255.255.255"])),
+        patch.object(coordinator, "async_refresh", AsyncMock()),
+        patch.object(coordinator.av, "_WAKE_REFRESH_S", 0.01),
+    ):
+        await coordinator.av._async_wake_on_lan(macs)
+        task = coordinator.av._wake_task
+        coordinator.av._woken_at = first = time.monotonic() - elapsed
+        await coordinator.av._async_wake_on_lan(macs)
+        await asyncio.sleep(0.05)
+        assert coordinator.av._wake_task is task
+        assert not task.done()
+        task.cancel()
+    return sent, coordinator.av._woken_at - first
+
+
+async def test_a_turn_on_asked_again_sends_another_packet(loaded_off) -> None:
+    sent, extended = await _asked_twice(loaded_off, 15)
+
+    assert len(sent) == 2
+    assert extended == pytest.approx(15, abs=1)
+
+
+async def test_turn_ons_asked_together_share_one_packet(loaded_off) -> None:
+    sent, extended = await _asked_twice(loaded_off, 1)
+
+    assert len(sent) == 1
+    assert extended == 0
