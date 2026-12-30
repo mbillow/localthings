@@ -1101,6 +1101,14 @@
       "rinse_cycles": {
         "name": "Durulama sayısı"
       },
+      "extra_care": {
+        "name": "Ekstra bakım",
+        "state": {
+          "off": "Kapalı",
+          "custom": "Özel",
+          "geolocation": "Konuma göre bakım"
+        }
+      },
       "laundry_out_time": {
         "name": "Çamaşırları çıkarma hatırlatması",
         "state": {
@@ -2952,6 +2960,9 @@
       },
       "damp_alert": {
         "name": "Nem uyarısı"
+      },
+      "keep_tumbling": {
+        "name": "Çamaşırları döndürmeye devam et"
       },
       "stay_connect": {
         "name": "Bağlantıyı koru"

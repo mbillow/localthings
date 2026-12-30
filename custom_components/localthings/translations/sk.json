@@ -1101,6 +1101,14 @@
       "rinse_cycles": {
         "name": "Počet plákaní"
       },
+      "extra_care": {
+        "name": "Extra starostlivosť",
+        "state": {
+          "off": "Vypnuté",
+          "custom": "Vlastné",
+          "geolocation": "Starostlivosť podľa polohy"
+        }
+      },
       "laundry_out_time": {
         "name": "Pripomienka vybratia bielizne",
         "state": {
@@ -2952,6 +2960,9 @@
       },
       "damp_alert": {
         "name": "Upozornenie na vlhké prádlo"
+      },
+      "keep_tumbling": {
+        "name": "Udržiavať bielizeň v pohybe"
       },
       "stay_connect": {
         "name": "Zostať pripojený"

@@ -1101,6 +1101,14 @@
       "rinse_cycles": {
         "name": "Rinse cycles"
       },
+      "extra_care": {
+        "name": "Extra care",
+        "state": {
+          "off": "Off",
+          "custom": "Custom",
+          "geolocation": "Location care"
+        }
+      },
       "laundry_out_time": {
         "name": "Laundry-out reminder",
         "state": {
@@ -2952,6 +2960,9 @@
       },
       "damp_alert": {
         "name": "Damp alert"
+      },
+      "keep_tumbling": {
+        "name": "Keep laundry tumbling"
       },
       "stay_connect": {
         "name": "Stay connected"

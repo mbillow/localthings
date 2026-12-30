@@ -284,6 +284,20 @@ PLAINTEXT_DISCOVERY_TIMEOUT_S = 2.5
 PLAINTEXT_READ_TIMEOUT_S = 1.5
 PLAINTEXT_DISCOVERY_RETRIES = 2
 
+# The gate in front of a port search (port_search.py, #977). After a power
+# cycle the network answers before the OCF stack runs; IoTivity binds UDP 5683
+# when the stack starts (HW-Q990B, HW-Q800C), so a reconnect search waits for
+# that, or SEARCH_BOOT_FALLBACK_S on a board that never binds it. The HW-Q990B
+# refuses TCP on 5683 with a RST while on, which is what setup checks for.
+SEARCH_STACK_PORT = 5683
+SEARCH_BOOT_FALLBACK_S = 300.0
+SEARCH_GATE_ATTEMPTS = 2
+# A failed search waits 300 s, doubling per further failure; after 5 in a row
+# the entry isn't searched again until it is set up anew or Home Assistant
+# restarts.
+SEARCH_RETRY_INTERVAL_S = 300.0
+SEARCH_MAX_FAILURES = 5
+
 # IoTivity classic's multicast secure socket, bound to INADDR_ANY, so a
 # ClientHello to it draws a first flight on any board in this family (issue
 # #482). It does serve a full session -- measured byte-identical to the

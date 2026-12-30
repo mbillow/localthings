@@ -39,7 +39,7 @@ from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 from smartthings_local.errors import FragmentLimitTimeoutError, PeerInitiatedHandshakeError
 from smartthings_local.protocol.auth import AuthenticationProvider, PskAuth
 
-from . import cloudcourse, probing
+from . import cloudcourse, port_search, probing
 from .const import (
     AUTH_CERTIFICATE,
     AUTH_PSK,
@@ -1316,6 +1316,8 @@ def _probe_and_validate(
     (_mfl_fallback), and only that success marks the entry for it.
     """
     scan = probing.look(host)
+    # Only logged until the search behind the gate lands (#977).
+    port_search.warranted_at_setup(scan)
     if scan.legacy_http and not scan.candidates:
         raise LegacyHttpFamily(f"{host} serves the legacy bridge on TCP 8888")
 
@@ -1429,6 +1431,7 @@ def _probe_psk(
     (#435).
     """
     scan = probing.look(host)
+    port_search.warranted_at_setup(scan)
     auth = psk_provider(identity, key)
     # None when no fixed port was attempted (same-host reconfigure), False when
     # the fixed port succeeded, True when it timed out and ephemeral succeeded.

@@ -493,6 +493,17 @@ def test_the_tp6x_dryer_exposes_both_course_controls():
     assert not reminder.exists_fn({"x.com.samsung.da.options": ["LaundryOutTime_45"]}, {})
 
 
+def test_a_dryers_reminder_leaves_stay_connected_alone():
+    """Only washers are known to keep the two exclusive (#1359)."""
+    options = ["LaundryManageFinish_Custom", "LaundryOutTime_0", "SeamlessControl_Enable"]
+    reminder = _course_entity("laundry_out_time")
+    assert reminder.write_fn is not None
+    assert reminder.write_fn("30", {"x.com.samsung.da.options": options}) == (
+        ["course", "vs", "0"],
+        {"x.com.samsung.da.options": ["LaundryOutTime_30"]},
+    )
+
+
 def test_awm_m64_dryer_binds_its_sound_and_panel_resources():
     """The AWM-M64 dryers (DV90F53AESAC here; a DV90F09F4SU3 reports the
     same hrefs) bind the sound settings the washer-dryer binds and leave no

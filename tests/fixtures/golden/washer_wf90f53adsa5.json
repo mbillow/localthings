@@ -22,6 +22,7 @@
     "select.cycle": {"href": "/course/vs/0", "value": "01", "translation_key": "washer_cycle_table_02", "options": ["01", "B6", "51", "53", "5B", "A9", "57", "64", "5A", "85", "0A", "06", "5C", "55", "66", "58", "65", "59", "52", "67", "5D", "96", "08", "5F", "29"]},
     "select.detergent_quantity": {"href": "/course/vs/0", "value": "02", "options": ["00", "01", "02", "03"]},
     "select.detergent_water_hardness": {"href": "/course/vs/0", "value": "01", "options": ["01", "02", "03"]},
+    "select.extra_care": {"href": "/course/vs/0", "value": "Custom", "options": ["Off", "Custom", "GeoLocation"]},
     "select.laundry_out_time": {"href": "/course/vs/0", "value": "0", "options": ["0", "30", "60", "90"]},
     "select.softener_concentration": {"href": "/course/vs/0", "value": "01", "options": ["01", "02", "03"]},
     "select.softener_quantity": {"href": "/course/vs/0", "value": "02", "options": ["00", "01", "02", "03"]},
@@ -48,6 +49,7 @@
     "switch.bubble_soak": {"href": "/course/vs/0", "value": false},
     "switch.extra_rinse": {"href": "/course/vs/0", "value": false},
     "switch.power_switch": {"href": "/power/vs/0", "value": true},
+    "switch.stay_connect": {"href": "/course/vs/0", "value": false},
     "time.delay_finish_at": {"href": "/operational/state/vs/0", "value": null}
   }
 }
