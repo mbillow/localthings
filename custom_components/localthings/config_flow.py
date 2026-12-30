@@ -106,6 +106,7 @@ from .const import (
     WAKE_FAMILIES,
 )
 from .credentials import (
+    PSK_ALERTS,
     DeviceBinding,
     InvalidCredentialConfig,
     PskIdentityZeroByte,
@@ -584,11 +585,6 @@ _CERT_ALERTS = frozenset(
     }
 )
 
-# What a PSK handshake draws when the identity is unknown or the key is
-# wrong (the Finished MAC fails). decrypt_error is here as well as above
-# because which carrier was offered decides what it means.
-_PSK_ALERTS = frozenset({"unknown_psk_identity", "decrypt_error", "bad_record_mac"})
-
 # Older smartthings-local (< 0.1.3) rendered a received fatal alert straight
 # into the handshake exception's text, e.g. "tlsv1 alert unknown ca" wrapped
 # in a ConnectionError -- reading it back told us what the appliance
@@ -726,7 +722,7 @@ def _classify_handshake_failure(
         resolved.setdefault(port, _alert_name(exc))
     alert_names = [name for name in resolved.values() if name]
     if psk:
-        psk_alerts = [name for name in alert_names if name in _PSK_ALERTS]
+        psk_alerts = [name for name in alert_names if name in PSK_ALERTS]
         if psk_alerts:
             return PskRejected(f"{host} rejected our pre-shared key (alert {psk_alerts[0]})")
     cert_alerts = [name for name in alert_names if name in _CERT_ALERTS]
@@ -1509,6 +1505,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         # Set only on the PSK branch: the imported credential as it is
         # stored, and what plaintext doxm hinted before the menu.
         self._psk: dict[str, str] | None = None
+        # The entry a new key is being entered for (reauth, reconfigure).
+        self._new_key_entry: config_entries.ConfigEntry | None = None
         # The appliance's plaintext port from the probe the certificate was
         # refused on, for reading its doxm (#540).
         self._plaintext_port: int | None = None
@@ -2136,11 +2134,19 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     )
                 except TvServiceCanBeEnabled as exc:
                     _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
-                    return partial(
-                        self._offer_new_tv_service,
-                        exc,
-                        partial(self._psk_step, profile, user_input),
-                    )
+                    if self._new_key_entry is None:
+                        return partial(
+                            self._offer_new_tv_service,
+                            exc,
+                            partial(self._psk_step, profile, user_input),
+                        )
+                    if _is_entrys_appliance(
+                        self._new_key_entry, _answered(exc, self._host), self._host
+                    ):
+                        return await self._offer_tv_service(
+                            self._host, exc, partial(self._psk_step, profile, user_input)
+                        )
+                    errors["base"] = "wrong_device"
                 except CannotConnect as exc:
                     _LOGGER.warning(
                         "PSK probe of %s failed [%s]: %s", self._host, exc.error_key, exc
@@ -2157,8 +2163,18 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         CONF_PSK_IDENTITY: identity,
                         CONF_PSK_KEY: key,
                     }
-                    return partial(self._finish_probe, info)
+                    if self._new_key_entry is None:
+                        return partial(self._finish_probe, info)
+                    if _is_entrys_appliance(self._new_key_entry, info, self._host):
+                        return self._replace_key(self._new_key_entry, info)
+                    errors["base"] = "wrong_device"
 
+        if user_input is None and self._new_key_entry is not None:
+            # A reauth prompt can wait for days, and re-adding the appliance
+            # to SmartThings changes the owner: read it whenever it is opened.
+            self._credential_hint = await self.hass.async_add_executor_job(
+                probing.read_credential_hint, self._host, None
+            )
         suggested: dict[str, Any] = {}
         if user_input is not None:
             # The key is never echoed back into the form.
@@ -2183,6 +2199,23 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             },
         )
 
+    async def _ask_new_key(self, entry: config_entries.ConfigEntry, host: str) -> _Outcome:
+        """The import form of the entry's own PSK profile, for an appliance
+        that refuses the stored key: re-adding it to SmartThings changes it."""
+        self._new_key_entry = entry
+        self._host = host
+        return await self._psk_step(entry.data[CONF_PSK_PROFILE], None)
+
+    def _replace_key(self, entry: config_entries.ConfigEntry, info: dict) -> _Outcome:
+        """Save the key that just authenticated as the entry's own appliance."""
+        assert self._psk is not None
+        return self._update_reload_and_abort(
+            entry,
+            title=_followed_title(entry, self._host),
+            data_updates={CONF_HOST: self._host, CONF_PORT: info["port"], **self._psk},
+            reason="psk_replaced",
+        )
+
     async def async_step_user_reuse(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
@@ -2203,7 +2236,12 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return self._legacy_token_form()
 
     async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
-        """The 8888 bridge refused this entry's device token (a 401)."""
+        """The appliance refused the entry's credential: a pre-shared key, or
+        the 8888 bridge's device token (a 401)."""
+        if entry_data.get(CONF_AUTH_CARRIER) == AUTH_PSK:
+            return await self._shown(
+                await self._ask_new_key(self._get_reauth_entry(), entry_data[CONF_HOST])
+            )
         if entry_data.get(CONF_TRANSPORT) != TRANSPORT_LEGACY_HTTP:
             return self.async_abort(reason="reauth_unsupported")
         self._host = entry_data[CONF_HOST]
@@ -2331,12 +2369,13 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         data_updates: dict[str, Any],
         title: str | None = None,
         drop: tuple[str, ...] = (),
+        reason: str | None = None,
     ) -> _Outcome:
         """async_update_reload_and_abort without its reload, which Core
         2026.12 stops making for an entry with an update listener (issue
         #647); ours refreshes cloud courses on an options change. `drop`
         names keys to remove from the entry. A `title` of None keeps the
-        entry's own.
+        entry's own; a `reason` of None is the source's own.
 
         A reload ends the entry's reauth flows, so one waits until this flow's
         result is shown."""
@@ -2346,11 +2385,11 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
         if self.source == config_entries.SOURCE_RECONFIGURE:
             self.hass.config_entries.async_schedule_reload(entry.entry_id)
-            return self.async_abort(reason="reconfigure_successful")
+            return self.async_abort(reason=reason or "reconfigure_successful")
 
         async def _reload_and_abort() -> ConfigFlowResult:
             self.hass.config_entries.async_schedule_reload(entry.entry_id)
-            return self.async_abort(reason="reauth_successful")
+            return self.async_abort(reason=reason or "reauth_successful")
 
         return _reload_and_abort
 
@@ -2541,16 +2580,14 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             except TvServiceCanBeEnabled as exc:
                 _LOGGER.warning("Probe of %s failed [%s]: %s", host, exc.error_key, exc)
                 # Another TV typed by mistake must not have its service turned on.
-                answered = {
-                    "device_key": exc.device_key,
-                    "serial": host,
-                    "ocf_device_id": exc.ocf_device_id,
-                }
-                if _is_entrys_appliance(entry, answered, host):
+                if _is_entrys_appliance(entry, _answered(exc, host), host):
                     return await self._offer_tv_service(
                         host, exc, partial(self._reconfigure_step, user_input)
                     )
                 errors["base"] = "wrong_device"
+            except PskRejected as exc:
+                _LOGGER.warning("Probe of %s failed [%s]: %s", host, exc.error_key, exc)
+                return await self._ask_new_key(entry, host)
             except (CannotConnect, InvalidCA) as exc:
                 _LOGGER.warning("Probe of %s failed [%s]: %s", host, exc.error_key, exc)
                 errors["base"] = exc.error_key
@@ -2697,6 +2734,11 @@ def _is_entrys_appliance(entry: config_entries.ConfigEntry, info: dict, host: st
         or check_device_binding(entry.data.get(CONF_OCF_DEVICE_ID), info["ocf_device_id"])
         is DeviceBinding.MATCHED
     )
+
+
+def _answered(exc: TvServiceCanBeEnabled, host: str) -> dict[str, str]:
+    """What _is_entrys_appliance compares, for a TV whose service is offline."""
+    return {"device_key": exc.device_key, "serial": host, "ocf_device_id": exc.ocf_device_id}
 
 
 def _followed_title(entry: config_entries.ConfigEntry, host: str) -> str:

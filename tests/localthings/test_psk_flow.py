@@ -734,3 +734,96 @@ async def test_reconfigure_mfl_entry_preserves_ephemeral_source_port(
     assert psk_entry.data.get(CONF_EPHEMERAL_SOURCE_PORT) is True
     for key in (CONF_DTLS_ENGINE, CONF_MFL_HREFS):
         assert key not in psk_entry.data
+
+
+# --- a key the appliance no longer accepts ----------------------------------
+
+NEW_OWNER = "2b3c4d5e-6f70-4b2c-9dae-bfc1d2e3f4a5"
+NEW_KEY = "ffeeddccbbaa99887766554433221100"
+
+
+def _entry_with_a_refused_key(hass: HomeAssistant, monkeypatch) -> MockConfigEntry:
+    entry = _psk_entry(**{CONF_HOST: MOCK_HOST, CONF_PORT: PORT})
+    entry.add_to_hass(hass)
+    _hold(NEW_OWNER, NEW_KEY)
+    _hint(monkeypatch, CredentialHint(owner_uuid=NEW_OWNER))
+    return entry
+
+
+async def _start(hass: HomeAssistant, entry, source: str):
+    if source == "reauth":
+        return await entry.start_reauth_flow(hass)
+    result = await entry.start_reconfigure_flow(hass)
+    return await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_HOST: MOCK_HOST})
+
+
+@pytest.mark.parametrize("source", ["reauth", "reconfigure"])
+async def test_a_refused_key_is_replaced_in_place(
+    hass: HomeAssistant, appliance, monkeypatch, source
+) -> None:
+    entry = _entry_with_a_refused_key(hass, monkeypatch)
+    before = dict(entry.data)
+
+    result = await _start(hass, entry, source)
+    assert result["type"] == FlowResultType.FORM
+    assert result["step_id"] == "psk_owner"
+
+    # The old key again is refused again, and nothing is saved.
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_PSK_IDENTITY: OWNER_UUID, CONF_PSK_KEY: KEY}
+    )
+    assert result["errors"] == {"base": "psk_rejected"}
+    assert dict(entry.data) == before
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_PSK_IDENTITY: NEW_OWNER, CONF_PSK_KEY: NEW_KEY}
+    )
+    assert result["type"] == FlowResultType.ABORT
+    assert result["reason"] == "psk_replaced"
+    assert hass.config_entries.async_entries(DOMAIN) == [entry]
+    assert psk_credentials(entry.data) == (NEW_OWNER, NEW_KEY)
+    unchanged = {k: v for k, v in before.items() if k not in (CONF_PSK_IDENTITY, CONF_PSK_KEY)}
+    assert {k: entry.data[k] for k in unchanged} == unchanged
+
+
+async def test_a_waiting_prompt_shows_the_owner_the_appliance_has_now(
+    hass: HomeAssistant, appliance, monkeypatch
+) -> None:
+    entry = _entry_with_a_refused_key(hass, monkeypatch)
+    result = await _start(hass, entry, "reauth")
+    readded = "3c4d5e6f-7081-4b2c-9dae-bfc1d2e3f4a5"
+    _hint(monkeypatch, CredentialHint(owner_uuid=readded))
+
+    result = await hass.config_entries.flow.async_configure(result["flow_id"])
+
+    identity = next(k for k in result["data_schema"].schema if k == CONF_PSK_IDENTITY)
+    assert identity.description == {"suggested_value": readded}
+
+
+@pytest.mark.parametrize("source", ["reauth", "reconfigure"])
+async def test_a_key_for_another_appliance_is_not_saved(
+    hass: HomeAssistant, appliance, monkeypatch, source
+) -> None:
+    entry = _entry_with_a_refused_key(hass, monkeypatch)
+    before = dict(entry.data)
+    appliance.device_id = "7a0b6c1e-5a41-4f7e-9c2d-3b8a1d4e7f11"
+
+    result = await _start(hass, entry, source)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_PSK_IDENTITY: NEW_OWNER, CONF_PSK_KEY: NEW_KEY}
+    )
+
+    assert result["errors"] == {"base": "wrong_device"}
+    assert dict(entry.data) == before
+
+
+async def test_reconfigure_keeps_a_key_that_still_works(
+    hass: HomeAssistant, appliance, monkeypatch
+) -> None:
+    entry = _entry_with_a_refused_key(hass, monkeypatch)
+    _hold(OWNER_UUID)
+
+    result = await _start(hass, entry, "reconfigure")
+
+    assert result["reason"] == "reconfigure_successful"
+    assert psk_credentials(entry.data) == (OWNER_UUID, KEY)

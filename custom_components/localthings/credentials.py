@@ -51,6 +51,10 @@ from .const import (
     PSK_PROFILE_PEER,
 )
 
+# What a PSK handshake draws when the identity is unknown or the key is
+# wrong (the Finished MAC fails).
+PSK_ALERTS = frozenset({"unknown_psk_identity", "decrypt_error", "bad_record_mac"})
+
 # 128- or 256-bit, matching PskAuth's own 16-or-32-byte rule.
 _PSK_KEY_RE = re.compile(r"[0-9a-fA-F]{32}|[0-9a-fA-F]{64}")
 

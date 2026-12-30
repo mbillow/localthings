@@ -3300,6 +3300,7 @@
       "reconfigure_successful": "Adres güncellendi",
       "no_entry_for_mac": "Yapılandırılmış cihazların hiçbirinde bu MAC adresi kayıtlı değil",
       "second_interface": "Bu, mevcut adresinde hâlâ yanıt veren yapılandırılmış bir cihazın başka bir ağ arayüzü",
+      "psk_replaced": "Yeni anahtar çalışıyor; cihaz yeniden bağlanıyor.",
       "reauth_successful": "Yeni cihaz belirteci çalışıyor. Cihaz yeniden bağlanıyor.",
       "reauth_unsupported": "Bu cihaz için burada yenilenebilecek kimlik bilgisi yok. Yanıt vermeyi bıraktıysa cihazı kaldırıp yeniden ekleyin."
     },

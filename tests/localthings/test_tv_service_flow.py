@@ -316,3 +316,28 @@ async def test_reconfigure_offers_it_too(hass: HomeAssistant, tv) -> None:
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
     assert entry.data[CONF_HOST] == MOCK_HOST
+
+
+@pytest.mark.parametrize("device_id", [DEVICE_ID, OTHER_ID])
+async def test_a_new_key_offers_it_for_the_entrys_own_tv_only(
+    hass: HomeAssistant, tv, device_id
+) -> None:
+    entry, _result = await _reconfigure(hass)
+    hass.config_entries.async_update_entry(
+        entry, data={**entry.data, CONF_HOST: MOCK_HOST, CONF_PSK_KEY: "ff" * 16}
+    )
+    tv.device_id = device_id
+
+    result = await entry.start_reauth_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_PSK_IDENTITY: OWNER_UUID, CONF_PSK_KEY: KEY}
+    )
+
+    if device_id == OTHER_ID:
+        assert result["errors"] == {"base": "wrong_device"}
+        assert entry.data[CONF_PSK_KEY] == "ff" * 16
+        return
+    assert result["step_id"] == "tv_service_offline"
+    result = await _choose(hass, result, "tv_service_enable")
+    assert result["reason"] == "psk_replaced"
+    assert entry.data[CONF_PSK_KEY] == KEY
