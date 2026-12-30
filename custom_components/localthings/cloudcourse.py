@@ -220,6 +220,17 @@ def supports_cloud_courses(rep, courses) -> bool:
     return bool(cloud_slots(rep, courses))
 
 
+def _unsure(stored, slots) -> set[str]:
+    """Named slots whose payload may be another program's.
+
+    Before issue #1357 a slot kept its name when another program overwrote its
+    payload. A record without the key was written then, so any of its names may
+    be wrong."""
+    listed = stored.get("unsure") if isinstance(stored, dict) else None
+    named = {slot for slot, record in slots.items() if record["name"]}
+    return named & set(listed) if isinstance(listed, list) else named
+
+
 def _coerce(stored) -> tuple[str | None, dict[str, dict[str, str]]]:
     """Restore the persisted record, dropping anything not the shape this
     module writes -- it round-trips through the config entry as plain JSON
@@ -267,6 +278,7 @@ class CloudCourses:
         download, slots = _coerce(stored_record)
         self._download_course = download
         self._slots = slots
+        self._unsure = _unsure(stored_record, slots)
         # Course codes seen at the moment a one-time override was *loaded* --
         # candidates for "which course means Download on this board", pending
         # user confirmation (see download_candidates).
@@ -324,6 +336,11 @@ class CloudCourses:
                 record = self._slots.get(key)
                 if record is None:
                     self._slots[key] = {"blob": blob.upper(), "name": ""}
+                    # A second program here: the name may belong to either, and
+                    # a wrong one runs the wrong cycle, so ask again.
+                    if (slot := slot_of(blob)) != key and slot in self._unsure:
+                        self._unsure.discard(slot)
+                        self._slots[slot]["name"] = ""
                 else:
                     record["blob"] = blob.upper()
             changed = before != {slot: rec["blob"] for slot, rec in self._slots.items()}
@@ -375,6 +392,7 @@ class CloudCourses:
             return {
                 "download_course": self._download_course,
                 "slots": {slot: dict(record) for slot, record in self._slots.items()},
+                "unsure": sorted(self._unsure),
             }
 
     def view(self) -> dict:
@@ -402,8 +420,9 @@ class CloudCourses:
     def set_name(self, slot: str, name: str) -> None:
         with self._lock:
             record = self._slots.get(slot.upper())
-            if record is not None:
+            if record is not None and record["name"] != name.strip():
                 record["name"] = name.strip()
+                self._unsure.discard(slot.upper())
 
     @staticmethod
     def _is_usable(record) -> bool:

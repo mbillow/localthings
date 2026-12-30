@@ -386,6 +386,36 @@ class TestProgramsSharingASlot:
         _, body = desc.write_fn("cloud:1F59", rep)
         assert body["x.com.samsung.da.options"][1] == f"OneTimeCloudCourse_{WA54_DENIM}"
 
+    def _overwritten(self):
+        """Saved before #1357: Denim's payload under Perm Press's name."""
+        return {
+            "download_course": "17",
+            "slots": {"59": {"blob": WA54_DENIM, "name": "Perm Press"}},
+        }
+
+    def test_an_older_name_is_asked_again_once_the_slot_is_shared(self):
+        store = cloudcourse.CloudCourses(self._overwritten())
+        assert store.named() == {"59": "Perm Press"}
+        assert store.observe(_rep([f"CloudCourse_{WA54_PERM_PRESS}"])) is True
+        assert store.named() == {}
+        assert store.snapshot()["slots"]["1C59"]["blob"] == WA54_PERM_PRESS
+
+    def test_a_corrected_name_is_kept(self):
+        store = cloudcourse.CloudCourses(self._overwritten())
+        store.set_name("59", "Denim")
+        # Across a restart too.
+        store = cloudcourse.CloudCourses(store.snapshot())
+        store.observe(_rep([f"CloudCourse_{WA54_PERM_PRESS}"]))
+        assert store.named() == {"59": "Denim"}
+
+    def test_an_unchecked_name_stays_unsure_across_a_save(self):
+        store = cloudcourse.CloudCourses(self._overwritten())
+        store.observe(_rep([f"CloudCourse_{WA54_ECO_COLD}"]))
+        store.set_name("59", "Perm Press")  # the form resubmits every name
+        store = cloudcourse.CloudCourses(store.snapshot())
+        store.observe(_rep([f"CloudCourse_{WA54_PERM_PRESS}"]))
+        assert "59" not in store.named()
+
     def test_an_unnamed_program_does_not_show_as_its_slot_mate(self):
         store = cloudcourse.CloudCourses()
         store.observe(_rep([f"CloudCourse_{WA54_PERM_PRESS}"]))

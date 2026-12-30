@@ -109,7 +109,9 @@ The same model's owner read `CloudCourse_` after downloading each program:
 
 So the slot alone doesn't name a program; bytes 1 and 2 together do.
 `cloudcourse.program_key` files the first program seen in a slot under the slot
-and any other under both bytes, so names given before this keep working.
+and any other under both bytes. Names given before this carry over, but such a
+name may sit on the payload of the program that overwrote it. So when a second
+program turns up in that slot, the name is cleared and asked for again.
 
 ## Writing: the two-token rule
 
