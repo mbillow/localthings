@@ -64,6 +64,8 @@ class _FakeCoordinator:
         self.last_resources = resources
         self.commands = []
         self.reads = ["Idle"]
+        self.sending = asyncio.Event()
+        self.sending.set()
 
     def resource(self, href):
         return self.last_resources.get(href, {})
@@ -78,8 +80,13 @@ class _FakeCoordinator:
     def canonical_resources(self, subdevice):
         return self.last_resources
 
-    async def async_send_command(self, bound, payload):
+    def mode_writes(self, href, groups):
+        return sum(group in groups for _, (group, _value) in self.commands)
+
+    async def async_send_command(self, bound, payload, *, optimistic_body=None):
         self.commands.append((bound, payload))
+        self.optimistic = optimistic_body
+        await self.sending.wait()
 
 
 def _vacuum(resources):
@@ -208,6 +215,7 @@ async def test_commands_send_one_token():
 
 async def test_start_from_pause_resumes():
     entity, coordinator = _vacuum(_with_modes(_resources(), "Control_Pause", "Cleaning_Auto"))
+    coordinator.reads = ["Cleaning"]
     await entity.async_start()
     assert coordinator.commands[-1][1] == ("Control", "Cleaning")
 
@@ -233,6 +241,41 @@ async def test_an_ignored_control_command_falls_back(before, reads, expected):
     coordinator.reads = list(reads)
     await (entity.async_pause() if before == "Cleaning" else entity.async_start())
     assert [payload for _, payload in coordinator.commands] == expected
+
+
+async def test_start_while_the_pause_is_still_being_sent_wins():
+    entity, coordinator = _vacuum(_with_modes(_resources(), "Control_Cleaning", "Cleaning_Auto"))
+    coordinator.reads = ["Cleaning"]
+    coordinator.sending.clear()
+    pausing = asyncio.create_task(entity.async_pause())
+    await asyncio.sleep(0)
+    starting = asyncio.create_task(entity.async_start())
+    await asyncio.sleep(0)
+    coordinator.sending.set()
+    await asyncio.gather(pausing, starting)
+    assert [p for _, p in coordinator.commands] == [("Control", "Pause"), ("Cleaning", "Auto")]
+
+
+async def test_a_fan_speed_change_does_not_cancel_the_fallback():
+    entity, coordinator = _vacuum(_with_modes(_resources(), "Control_Cleaning", "Cleaning_Auto"))
+    coordinator.reads = ["Cleaning"]
+    pausing = asyncio.create_task(entity.async_pause())
+    await asyncio.sleep(0)
+    await entity.async_set_fan_speed("turbo")
+    await pausing
+    assert coordinator.commands[-1][1] == ("Cleaning", "Stop")
+
+
+async def test_resuming_runs_the_program_that_was_paused():
+    """Cleaning_Stop replaces the program, so it is kept from before."""
+    entity, coordinator = _vacuum(_with_modes(_resources(), "Control_Cleaning", "Cleaning_Part"))
+    coordinator.reads = ["Cleaning"]
+    await entity.async_pause()
+    assert coordinator.optimistic == {MODES: ["Cleaning_Stop", "Control_Pause"]}
+    coordinator.last_resources = _with_modes(_resources(), "Control_Pause", "Cleaning_Stop")
+    coordinator.reads = ["Pause"]
+    await entity.async_start()
+    assert coordinator.commands[-1][1] == ("Cleaning", "Part")
 
 
 async def test_a_newer_command_cancels_the_fallback():

@@ -9,6 +9,7 @@ import logging
 import math
 import threading
 import time
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import asdict, replace
 from datetime import datetime, timedelta
@@ -894,6 +895,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._subscribe_tiers: tuple[str, ...] = ("hot", "warm")
         self._read_per_href_lock = False
         self._keys_quiet_until = 0.0
+        self._mode_writes: Counter[tuple[str, str]] = Counter()
         self._write_settle_s: float = self._POST_TIMEOUT_S + self._POLL_TIMEOUT_S
 
     # ------------------------------------------------------------------
@@ -4755,6 +4757,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     # Command dispatch (called by entity platforms in Task 5)
     # ------------------------------------------------------------------
 
+    def mode_writes(self, href: str, groups: Iterable[str]) -> int:
+        """How many `<group>_` tokens any entity has written to `href`, so one
+        following up on its own command can tell that a newer one went out."""
+        return sum(self._mode_writes[href, group] for group in groups)
+
     async def async_send_command(
         self,
         bound_entity: BoundEntity,
@@ -4866,6 +4873,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # /mode/vs/1) is targeted instead -- identity transform for MAIN.
         write_href = bound_entity.subdevice.to_actual("/" + "/".join(path_segs))
         path_segs = [s for s in write_href.strip("/").split("/") if s]
+        if getattr(desc, "merges_modes", False):
+            self._mode_writes.update(
+                (write_href, token.rpartition("_")[0]) for token in body.get(_MODES_FIELD) or ()
+            )
 
         # Apply readable writes optimistically before starting the settle
         # guard -- guard and apply share the same gate (mark_write_pending),
