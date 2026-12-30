@@ -723,17 +723,16 @@ def cloud_current(rep):
     options = rep.get("x.com.samsung.da.options")
     if not download or option_value(options, "Course") != download:
         return None
-    blob = option_value(options, cloudcourse.ONESHOT_PREFIX)
-    slot = cloudcourse.slot_of(blob)
-    if slot is None:
-        # No one-time override loaded: the appliance falls back to whatever
-        # the persisted default holds (confirmed with the issue #342
-        # reporter -- leaving Download and returning to it re-selects the
-        # saved program, not the last one-time one).
-        slot = cloudcourse.slot_of(option_value(options, cloudcourse.DEFAULT_PREFIX))
-    if slot is None or slot not in state.get("programs", {}):
+    # With no one-time override loaded, the appliance falls back to the saved
+    # default (confirmed with the issue #342 reporter). Matched on the program,
+    # not the slot, which two programs can share (issue #1357).
+    loaded = cloudcourse.program_id(cloudcourse.loaded_blob(rep))
+    if loaded is None:
         return None
-    return f"{cloudcourse.RAW_PREFIX}{slot}"
+    for key, program in state.get("programs", {}).items():
+        if cloudcourse.program_id(program["blob"]) == loaded:
+            return f"{cloudcourse.RAW_PREFIX}{key}"
+    return None
 
 
 def cycle_write(p, rep, href=None):

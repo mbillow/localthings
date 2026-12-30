@@ -78,6 +78,7 @@ from .const import (
     CONF_READ_MODE,
     CONF_SECOND_INTERFACE,
     CONF_SERIAL,
+    CONF_SIMPLE_POPUPS,
     CONF_TRANSPORT,
     CONF_USE_MFL,
     CONF_WAKE_MAC,
@@ -87,6 +88,7 @@ from .const import (
     DEFAULT_FINISH_TIME_HYSTERESIS_MINUTES,
     DEFAULT_LEARN_MODES,
     DEFAULT_PUSH_INPUT_CHANGES,
+    DEFAULT_SIMPLE_POPUPS,
     DOMAIN,
     DTLS_ENGINE_MFL,
     ISSUES_URL,
@@ -2766,6 +2768,8 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
             self.config_entry.data.get(CONF_DEVICE_TYPE) == "tv"
         ):
             menu.insert(1, "camera_casting")
+            if coord is not None and coord.av.can_show_popup():
+                menu.insert(1, "simple_popups")
         family = (coord.device_type_name if coord is not None else None) or (
             self.config_entry.data.get(CONF_DEVICE_TYPE)
         )
@@ -2884,6 +2888,26 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
                         CONF_CAMERA_CASTING,
                         default=self.config_entry.options.get(
                             CONF_CAMERA_CASTING, DEFAULT_CAMERA_CASTING
+                        ),
+                    ): bool,
+                }
+            ),
+        )
+
+    async def async_step_simple_popups(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """CONF_SIMPLE_POPUPS: see its comment."""
+        if user_input is not None:
+            return self.async_create_entry(data={**self.config_entry.options, **user_input})
+        return self.async_show_form(
+            step_id="simple_popups",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        CONF_SIMPLE_POPUPS,
+                        default=self.config_entry.options.get(
+                            CONF_SIMPLE_POPUPS, DEFAULT_SIMPLE_POPUPS
                         ),
                     ): bool,
                 }
@@ -3072,7 +3096,7 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
         # Baseline: whatever is loaded right now. The round completes when
         # the appliance moves off it, so the program the user has *already*
         # selected can't immediately re-trigger and loop the flow.
-        self._cloud_baseline = cloudcourse.loaded_slot(coord.cloud_course_rep())
+        self._cloud_baseline = coord.cloud_courses.loaded_key(coord.cloud_course_rep())
         return await self.async_step_cloud_wait()
 
     async def async_step_cloud_wait(

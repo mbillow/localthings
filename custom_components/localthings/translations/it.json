@@ -3319,6 +3319,7 @@
           "forget_learned_modes": "Dimentica le modalità memorizzate",
           "debug_write": "Debug: scrivi su una risorsa",
           "camera_casting": "Trasmissione telecamere",
+          "simple_popups": "Notifiche a comparsa",
           "push_input_changes": "Cambi di ingresso immediati",
           "wake_mac": "Indirizzo Wake-on-LAN",
           "freezer_door": "Sportello congelatore",
@@ -3407,6 +3408,13 @@
         "description": "Quando trasmetti una telecamera a questo televisore, Home Assistant la fornisce normalmente tramite il proprio stream, che il televisore memorizza nel buffer per circa 20 secondi. Attiva questa opzione perché LocalThings esegua ffmpeg e fornisca la telecamera direttamente, riducendo il ritardo a pochi secondi.\n\nQuesto aggiunge due endpoint al server web di Home Assistant. Il televisore apre lo stream con un link casuale monouso, perché non può effettuare l'accesso. Lasciala disattivata a meno che tu non trasmetta telecamere e il ritardo sia un problema: nient'altro sul televisore ne ha bisogno. Richiede ffmpeg e un URL di Home Assistant raggiungibile dal televisore.",
         "data": {
           "camera_casting": "Trasmetti le telecamere tramite LocalThings (ffmpeg)"
+        }
+      },
+      "simple_popups": {
+        "title": "Notifiche a comparsa",
+        "description": "Alcuni televisori del 2024 e del 2025 accettano i messaggi inviati alla loro entità Notifiche, ma non li mostrano mai. Se è il caso del tuo, attiva questa opzione. LocalThings mostrerà ogni messaggio come un semplice popup che si chiude da solo dopo pochi secondi.\n\nLasciala disattivata se le notifiche compaiono già sul televisore.",
+        "data": {
+          "simple_popups": "Mostra le notifiche come semplici popup"
         }
       },
       "push_input_changes": {

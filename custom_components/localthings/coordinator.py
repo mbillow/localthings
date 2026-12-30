@@ -9,6 +9,7 @@ import logging
 import math
 import threading
 import time
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import asdict, replace
 from datetime import datetime, timedelta
@@ -67,12 +68,14 @@ from .const import (
     CONF_PUSH_INPUT_CHANGES,
     CONF_READ_MODE,
     CONF_SERIAL,
+    CONF_SIMPLE_POPUPS,
     CONF_TRANSPORT,
     DEFAULT_CAMERA_CASTING,
     DEFAULT_CLOUD_COURSES_ENABLED,
     DEFAULT_LEARN_MODES,
     DEFAULT_POWER_CORRECTION,
     DEFAULT_PUSH_INPUT_CHANGES,
+    DEFAULT_SIMPLE_POPUPS,
     DEVICE_SUPPORT_ISSUE_URL,
     DOMAIN,
     FREEZER_DOOR_ISSUE,
@@ -892,6 +895,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._subscribe_tiers: tuple[str, ...] = ("hot", "warm")
         self._read_per_href_lock = False
         self._keys_quiet_until = 0.0
+        self._mode_writes: Counter[tuple[str, str]] = Counter()
         self._write_settle_s: float = self._POST_TIMEOUT_S + self._POLL_TIMEOUT_S
 
     # ------------------------------------------------------------------
@@ -1449,6 +1453,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     # ------------------------------------------------------------------
 
     @property
+    def simple_popups_enabled(self) -> bool:
+        """Whether this TV gets notifications as plain pop-ups (CONF_SIMPLE_POPUPS)."""
+        return bool(self._entry.options.get(CONF_SIMPLE_POPUPS, DEFAULT_SIMPLE_POPUPS))
+
+    @property
     def camera_casting_enabled(self) -> bool:
         """Whether this TV casts cameras through camera_dash/camera_stream
         (CONF_CAMERA_CASTING); read live, so an options save applies at once."""
@@ -1530,7 +1539,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return self.resource(cloudcourse.COURSE_HREF)
 
     async def async_probe_cloud_courses(self) -> str | None:
-        """Live-read /course/vs/0, apply it, and report which slot is loaded.
+        """Live-read /course/vs/0, apply it, and report which program is loaded.
 
         /course/vs/0 is cold-tier, so passively a program selection can take
         a whole poll interval to show up -- far too slow for the guided setup
@@ -1551,7 +1560,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if not _coap_accepted(code) or not rep:
             return None
         self._observe.apply(cloudcourse.COURSE_HREF, rep, source="poll", read_since=read_since)
-        return cloudcourse.loaded_slot(rep)
+        return self._cloud.loaded_key(rep)
 
     def apply_cloud_courses(self, names: dict[str, str], download_course: object = _KEEP) -> None:
         """The one mutation path for the cloud-program store (issue #342).
@@ -4748,6 +4757,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     # Command dispatch (called by entity platforms in Task 5)
     # ------------------------------------------------------------------
 
+    def mode_writes(self, href: str, groups: Iterable[str]) -> int:
+        """How many `<group>_` tokens any entity has written to `href`, so one
+        following up on its own command can tell that a newer one went out."""
+        return sum(self._mode_writes[href, group] for group in groups)
+
     async def async_send_command(
         self,
         bound_entity: BoundEntity,
@@ -4859,6 +4873,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # /mode/vs/1) is targeted instead -- identity transform for MAIN.
         write_href = bound_entity.subdevice.to_actual("/" + "/".join(path_segs))
         path_segs = [s for s in write_href.strip("/").split("/") if s]
+        if getattr(desc, "merges_modes", False):
+            self._mode_writes.update(
+                (write_href, token.rpartition("_")[0]) for token in body.get(_MODES_FIELD) or ()
+            )
 
         # Apply readable writes optimistically before starting the settle
         # guard -- guard and apply share the same gate (mark_write_pending),

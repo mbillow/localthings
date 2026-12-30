@@ -29,6 +29,11 @@ whether or not its slot is listed, and ``known_slots`` is advertised plus
 learned. A device can also advertise a slot whose payload has never been
 observed; the store alone answers "which are usable".
 
+Two programs can share a slot: that same washer holds Perm Press (``1C59``)
+and Denim (``1F59``) in 59 (issue #1357). Bytes 1-2 together are the program
+id. The first program learned in a slot is filed under the slot, any other
+under its program id -- see ``program_key``.
+
 What this module does and deliberately does not do
 --------------------------------------------------
 The device advertises *which* slots exist but never what any of them is
@@ -52,6 +57,7 @@ in docs/investigations/download-cycle.md rather than shipped.)
 from __future__ import annotations
 
 import threading
+from collections.abc import Mapping
 
 from .const import CONF_CLOUD_COURSES
 from .registry.capabilities.common import hex_pairs, option_value
@@ -90,7 +96,8 @@ _SENTINEL_PREFIX = "FFFF"
 # genuine transition and should count.
 _UNOBSERVED = object()
 
-# Byte offset within a blob that carries its slot id.
+# Byte offset within a blob that carries its slot id. The program id is this
+# byte and the one before it.
 _SLOT_BYTE = 2
 _MIN_BLOB_BYTES = 4
 
@@ -125,6 +132,40 @@ def _slot_and_loaded(blob) -> tuple[str | None, bool]:
     if "".join(parts[:2]) == _SENTINEL_PREFIX:
         return None, False
     return parts[_SLOT_BYTE], True
+
+
+def program_id(blob) -> str | None:
+    """The two-byte program id `blob` carries, or None if it names none."""
+    return "".join(_hex_bytes(blob)[1 : _SLOT_BYTE + 1]) if is_loaded(blob) else None
+
+
+def program_key(programs: Mapping[str, Mapping[str, str]], blob) -> str | None:
+    """The key `blob`'s program has, or would get, in `programs`: its slot,
+    unless another program already holds that (issue #1357)."""
+    slot = slot_of(blob)
+    if slot is None:
+        return None
+    program = program_id(blob)
+    holder = programs.get(slot)
+    if program is None or holder is None or program_id(holder["blob"]) == program:
+        return slot
+    return program
+
+
+def loaded_blob(rep) -> str | None:
+    """The payload the appliance currently holds -- the one-time override when
+    one is set, else the saved default. None when neither names a program.
+
+    Not gated on the course being Download: the guided setup flow watches this
+    before the Download course has been confirmed, and waits for a change from
+    its own baseline, so a stale token can't fool it.
+    """
+    options = rep.get("x.com.samsung.da.options")
+    for prefix in (ONESHOT_PREFIX, DEFAULT_PREFIX):
+        blob = option_value(options, prefix)
+        if is_loaded(blob):
+            return blob
+    return None
 
 
 def advertised_slots(rep) -> list[str]:
@@ -179,20 +220,15 @@ def supports_cloud_courses(rep, courses) -> bool:
     return bool(cloud_slots(rep, courses))
 
 
-def loaded_slot(rep) -> str | None:
-    """The slot whose payload the appliance currently holds -- the one-time
-    override when one is set, else the saved default.
+def _unsure(stored, slots) -> set[str]:
+    """Named slots whose payload may be another program's.
 
-    Deliberately not gated on the course being Download: the guided setup
-    flow watches this before the Download course has been confirmed, and
-    during that walk a change here *is* the signal that the user selected a
-    different program. A stale token can't produce a false positive because
-    the flow waits for a change from its own baseline, not for a value.
-    """
-    options = rep.get("x.com.samsung.da.options")
-    return slot_of(option_value(options, ONESHOT_PREFIX)) or slot_of(
-        option_value(options, DEFAULT_PREFIX)
-    )
+    Before issue #1357 a slot kept its name when another program overwrote its
+    payload. A record without the key was written then, so any of its names may
+    be wrong."""
+    listed = stored.get("unsure") if isinstance(stored, dict) else None
+    named = {slot for slot, record in slots.items() if record["name"]}
+    return named & set(listed) if isinstance(listed, list) else named
 
 
 def _coerce(stored) -> tuple[str | None, dict[str, dict[str, str]]]:
@@ -212,7 +248,7 @@ def _coerce(stored) -> tuple[str | None, dict[str, dict[str, str]]]:
             if not isinstance(slot, str) or not isinstance(record, dict):
                 continue
             blob = record.get("blob")
-            if not is_loaded(blob) or slot_of(blob) != slot.upper():
+            if not is_loaded(blob) or slot.upper() not in (slot_of(blob), program_id(blob)):
                 continue
             name = record.get("name")
             slots[slot.upper()] = {
@@ -242,6 +278,7 @@ class CloudCourses:
         download, slots = _coerce(stored_record)
         self._download_course = download
         self._slots = slots
+        self._unsure = _unsure(stored_record, slots)
         # Course codes seen at the moment a one-time override was *loaded* --
         # candidates for "which course means Download on this board", pending
         # user confirmation (see download_candidates).
@@ -255,9 +292,9 @@ class CloudCourses:
     def observe(self, rep: dict) -> bool:
         """Learn from one applied /course/vs/0 rep; True if anything changed.
 
-        Two facts are learnable here. A blob is recorded against the slot its
-        own byte 2 names, so a program only has to be sitting loaded once --
-        on either token -- to be replayable forever after.
+        Two facts are learnable here. A blob is recorded against its own
+        program (see program_key), so a program only has to be sitting loaded
+        once -- on either token -- to be replayable forever after.
 
         The Download course code is only ever taken as a *candidate*, and
         only at the moment the one-time payload actually *changes* to a
@@ -291,14 +328,19 @@ class CloudCourses:
             before = {slot: record["blob"] for slot, record in self._slots.items()}
             for prefix in (DEFAULT_PREFIX, ONESHOT_PREFIX):
                 blob = option_value(options, prefix)
-                slot = slot_of(blob)
                 # Unadvertised slots count too: the advertised list can be a
                 # fixed subset of what the owner can download (issue #780).
-                if slot is None:
+                key = program_key(self._slots, blob)
+                if key is None:
                     continue
-                record = self._slots.get(slot)
+                record = self._slots.get(key)
                 if record is None:
-                    self._slots[slot] = {"blob": blob.upper(), "name": ""}
+                    self._slots[key] = {"blob": blob.upper(), "name": ""}
+                    # A second program here: the name may belong to either, and
+                    # a wrong one runs the wrong cycle, so ask again.
+                    if (slot := slot_of(blob)) != key and slot in self._unsure:
+                        self._unsure.discard(slot)
+                        self._slots[slot]["name"] = ""
                 else:
                     record["blob"] = blob.upper()
             changed = before != {slot: rec["blob"] for slot, rec in self._slots.items()}
@@ -324,6 +366,11 @@ class CloudCourses:
 
     # -- reads ------------------------------------------------------------
 
+    def loaded_key(self, rep: dict) -> str | None:
+        """The key of the program the appliance currently holds."""
+        with self._lock:
+            return program_key(self._slots, loaded_blob(rep))
+
     def download_candidates(self) -> list[str]:
         """Course codes seen at the moment a one-time program was loaded,
         most-observed first -- what the options flow offers as the likely
@@ -345,6 +392,7 @@ class CloudCourses:
             return {
                 "download_course": self._download_course,
                 "slots": {slot: dict(record) for slot, record in self._slots.items()},
+                "unsure": sorted(self._unsure),
             }
 
     def view(self) -> dict:
@@ -372,8 +420,9 @@ class CloudCourses:
     def set_name(self, slot: str, name: str) -> None:
         with self._lock:
             record = self._slots.get(slot.upper())
-            if record is not None:
+            if record is not None and record["name"] != name.strip():
                 record["name"] = name.strip()
+                self._unsure.discard(slot.upper())
 
     @staticmethod
     def _is_usable(record) -> bool:

@@ -3319,6 +3319,7 @@
           "forget_learned_modes": "Forget remembered modes",
           "debug_write": "Debug: write to a resource",
           "camera_casting": "Camera casting",
+          "simple_popups": "Notification pop-ups",
           "push_input_changes": "Instant input changes",
           "wake_mac": "Wake-on-LAN address",
           "freezer_door": "Freezer door",
@@ -3407,6 +3408,13 @@
         "description": "When you cast a camera to this TV, Home Assistant normally serves it through its own stream, which the TV buffers for about 20 seconds. Turn this on to have LocalThings run ffmpeg and serve the camera itself, which brings the delay down to a few seconds.\n\nThis adds two endpoints to Home Assistant's web server. The TV opens the stream with a random one-time link, because it can't log in. Leave it off unless you cast cameras and the delay matters: nothing else on the TV needs it. Requires ffmpeg and a Home Assistant URL the TV can reach.",
         "data": {
           "camera_casting": "Cast cameras through LocalThings (ffmpeg)"
+        }
+      },
+      "simple_popups": {
+        "title": "Notification pop-ups",
+        "description": "Some 2024 and 2025 TVs accept messages sent to their Notifications entity but never show them. If yours does that, turn this on. LocalThings then shows each message as a simple pop-up that closes by itself after a few seconds.\n\nLeave it off if notifications already appear on your TV.",
+        "data": {
+          "simple_popups": "Show notifications as simple pop-ups"
         }
       },
       "push_input_changes": {

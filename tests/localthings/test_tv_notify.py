@@ -10,13 +10,14 @@ from __future__ import annotations
 import asyncio
 import json
 from dataclasses import replace
+from typing import cast
 from unittest.mock import AsyncMock, patch
 
 import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 
-from custom_components.localthings.const import DOMAIN
+from custom_components.localthings.const import CONF_SIMPLE_POPUPS, DOMAIN
 from tests.localthings import test_tv_media_player_tu7172 as test_tv_media_player
 from tests.localthings.test_tv_media_player_tu7172 import _entry
 
@@ -81,6 +82,32 @@ async def test_the_first_message_registers_the_service_then_notifies(hass: HomeA
     second_noti = second["x.com.samsung.data"]["x.com.samsung.tv.notification"]
     assert (second_noti["title"], second_noti["message"]) == ("Home Assistant", "Dryer is done")
     assert second_noti["message_id"] != noti["message_id"]
+
+
+async def test_simple_popups_go_to_the_renderer_once_turned_on(hass: HomeAssistant) -> None:
+    """Some 2024-2025 TVs drop the service's messages but show this (#1140)."""
+    session = await _setup_tv(hass)
+    entry = hass.config_entries.async_entries(DOMAIN)[0]
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    assert "simple_popups" in cast(list[str], result.get("menu_options"))
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {"next_step_id": "simple_popups"}
+    )
+    await hass.config_entries.options.async_configure(result["flow_id"], {CONF_SIMPLE_POPUPS: True})
+    await hass.async_block_till_done()
+    session.writes.clear()
+
+    await _notify(hass, "The laundry is done", "Washing machine")
+    await _notify(hass, "No title")
+
+    assert not _payloads(session)
+    bodies = [body for path, body in session.writes if path == ["content", "renderer"]]
+    assert [b["x.com.samsung.provider.user"] for b in bodies] == [
+        {"name": "Washing machine\nThe laundry is done"},
+        {"name": "No title"},
+    ]
+    (content,) = bodies[0]["x.com.samsung.contents"]
+    assert content["x.com.samsung.mimetype"] == "text/plain"
 
 
 async def test_an_empty_message_is_refused(hass: HomeAssistant) -> None:

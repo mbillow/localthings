@@ -200,6 +200,7 @@
           "forget_learned_modes": "Olvidar los modos recordados",
           "debug_write": "Depuración: escribir en un recurso",
           "camera_casting": "Transmisión de cámaras",
+          "simple_popups": "Notificaciones emergentes",
           "push_input_changes": "Cambios de entrada al instante",
           "wake_mac": "Dirección Wake-on-LAN",
           "freezer_door": "Puerta del congelador",
@@ -288,6 +289,13 @@
         "description": "Cuando envías una cámara a este televisor, Home Assistant la sirve normalmente a través de su propio stream, que el televisor almacena en búfer unos 20 segundos. Actívalo para que LocalThings ejecute ffmpeg y sirva la cámara por sí mismo, lo que reduce el retraso a unos pocos segundos.\n\nEsto añade dos endpoints al servidor web de Home Assistant. El televisor abre el stream con un enlace aleatorio de un solo uso, porque no puede iniciar sesión. Déjalo desactivado salvo que envíes cámaras y el retraso te importe: nada más del televisor lo necesita. Requiere ffmpeg y una URL de Home Assistant accesible desde el televisor.",
         "data": {
           "camera_casting": "Enviar cámaras a través de LocalThings (ffmpeg)"
+        }
+      },
+      "simple_popups": {
+        "title": "Notificaciones emergentes",
+        "description": "Algunos televisores de 2024 y 2025 aceptan los mensajes enviados a su entidad Notificaciones, pero nunca los muestran. Si es el caso del tuyo, activa esta opción. LocalThings mostrará cada mensaje como una ventana emergente sencilla que se cierra sola a los pocos segundos.\n\nDéjala desactivada si las notificaciones ya aparecen en tu televisor.",
+        "data": {
+          "simple_popups": "Mostrar las notificaciones como ventanas emergentes sencillas"
         }
       },
       "push_input_changes": {

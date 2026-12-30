@@ -626,6 +626,15 @@ def _renderer_body(host: str, path: str, mimetype: str) -> dict:
     }
 
 
+def popup_body(title: str | None, message: str) -> dict:
+    """A plain pop-up with this text: the renderer can't open text/plain, so it
+    shows the sender's `name` instead. Confirmed on a QN72F and an S95F, which
+    drop notify_body's messages (#1140). The payload is the one they tried."""
+    body = _renderer_body("http://homeassistant.local:8123", "/", "text/plain")
+    text = "\n".join(part for part in (title, message) if part)
+    return {**body, "x.com.samsung.provider.user": {"name": text}}
+
+
 def with_sender(body: dict, title: str | None = None, icon_url: str | None = None) -> dict:
     """The renderer body with the prompt's title and icon replaced."""
     sender = dict(body["x.com.samsung.provider.user"])

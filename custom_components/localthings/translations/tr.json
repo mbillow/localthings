@@ -3319,6 +3319,7 @@
           "forget_learned_modes": "Kaydedilen modları unut",
           "debug_write": "Hata ayıklama amaçlı kaynağa yazma",
           "camera_casting": "Kamera yayını",
+          "simple_popups": "Bildirim açılır pencereleri",
           "push_input_changes": "Anlık giriş değişiklikleri",
           "wake_mac": "Wake-on-LAN adresi",
           "freezer_door": "Dondurucu kapısı",
@@ -3407,6 +3408,13 @@
         "description": "Bu TV'ye kamera görüntüsü aktardığınızda Home Assistant normalde kendi yayınını kullanır. TV bu yayını yaklaşık 20 saniye arabelleğe alır. Bu seçeneği açarsanız LocalThings ffmpeg çalıştırarak görüntüyü doğrudan sunar ve gecikme birkaç saniyeye düşer.\n\nBu özellik Home Assistant web sunucusuna iki uç nokta ekler. TV oturum açamadığı için yayını rastgele oluşturulmuş, tek kullanımlık bir bağlantıyla açar. Yalnızca kamera görüntüsü aktarıyorsanız ve gecikme önemliyse açın. TV'nin diğer işlevleri bunu gerektirmez. ffmpeg ve TV'nin erişebildiği bir Home Assistant URL'si gerekir.",
         "data": {
           "camera_casting": "Kameraları LocalThings üzerinden yayınla (ffmpeg)"
+        }
+      },
+      "simple_popups": {
+        "title": "Bildirim açılır pencereleri",
+        "description": "2024 ve 2025 model bazı TV'ler, Bildirimler varlığına gönderilen mesajları kabul eder ama hiç göstermez. TV'niz böyleyse bunu açın. LocalThings bu durumda her mesajı birkaç saniye sonra kendiliğinden kapanan basit bir açılır pencerede gösterir.\n\nBildirimler TV'nizde zaten görünüyorsa kapalı bırakın.",
+        "data": {
+          "simple_popups": "Bildirimleri basit açılır pencereler olarak göster"
         }
       },
       "push_input_changes": {

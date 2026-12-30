@@ -3319,6 +3319,7 @@
           "forget_learned_modes": "Zapomenout zapamatované režimy",
           "debug_write": "Ladění: zápis do prostředku",
           "camera_casting": "Přenos kamer",
+          "simple_popups": "Vyskakovací oznámení",
           "push_input_changes": "Okamžité změny vstupu",
           "wake_mac": "Adresa Wake-on-LAN",
           "freezer_door": "Dvířka mrazáku",
@@ -3407,6 +3408,13 @@
         "description": "Když na tuto televizi přenášíte kameru, Home Assistant ji běžně poskytuje přes vlastní stream, který si televize ukládá do vyrovnávací paměti asi 20 sekund. Po zapnutí spustí LocalThings ffmpeg a kameru poskytne sám, čímž se zpoždění zkrátí na několik sekund.\n\nTím se na webový server Home Assistantu přidají dva koncové body. Televize stream otevírá náhodným jednorázovým odkazem, protože se nemůže přihlásit. Nechte vypnuté, pokud nepřenášíte kamery a zpoždění vám nevadí: nic jiného v televizi to nepotřebuje. Vyžaduje ffmpeg a adresu Home Assistantu dostupnou z televize.",
         "data": {
           "camera_casting": "Přenášet kamery přes LocalThings (ffmpeg)"
+        }
+      },
+      "simple_popups": {
+        "title": "Vyskakovací oznámení",
+        "description": "Některé televize z let 2024 a 2025 přijmou zprávy odeslané entitě Oznámení, ale nikdy je nezobrazí. Pokud to dělá i vaše, zapněte tuto volbu. LocalThings pak každou zprávu zobrazí jako jednoduché vyskakovací okno, které se po několika sekundách samo zavře.\n\nPokud se oznámení na televizi už zobrazují, nechte volbu vypnutou.",
+        "data": {
+          "simple_popups": "Zobrazovat oznámení jako jednoduchá vyskakovací okna"
         }
       },
       "push_input_changes": {

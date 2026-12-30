@@ -320,6 +320,12 @@ class AVControl:
                 tv_caps.HREF_SEARCH,
             )
 
+    def can_show_popup(self) -> bool:
+        """True when notifications can go out as plain pop-ups (tv_caps.popup_body)."""
+        return self._coordinator.has_href(tv_caps.HREF_NATIVE_APP) and self._coordinator.has_href(
+            tv_caps.HREF_RENDERER
+        )
+
     async def async_notify(self, title: str | None, message: str) -> None:
         """Show a notification pop-up on the TV (tv_caps.notify_body)."""
         self._require_href(tv_caps.HREF_NATIVE_APP, "notify_unsupported")
@@ -328,6 +334,9 @@ class AVControl:
                 translation_domain=DOMAIN,
                 translation_key="notify_message_empty",
             )
+        if self._coordinator.simple_popups_enabled and self.can_show_popup():
+            await self.async_cast(tv_caps.popup_body(title, message))
+            return
         async with self._notify_lock:  # one registration per session, however many messages
             session = self._coordinator._session
             if session is None or session is not self._notify_session:
