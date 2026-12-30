@@ -3300,6 +3300,7 @@
       "reconfigure_successful": "Adresse mise à jour",
       "no_entry_for_mac": "Aucun appareil configuré n'a cette adresse MAC",
       "second_interface": "Une autre interface réseau d'un appareil configuré, qui répond toujours à son adresse actuelle",
+      "psk_replaced": "La nouvelle clé fonctionne ; l'appareil se reconnecte.",
       "reauth_successful": "Le nouveau jeton d'appareil fonctionne ; l'appareil se reconnecte.",
       "reauth_unsupported": "Cet appareil n'a aucun identifiant à renouveler ici. S'il ne répond plus, supprimez-le puis ajoutez-le à nouveau."
     },

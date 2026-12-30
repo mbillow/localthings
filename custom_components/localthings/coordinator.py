@@ -44,6 +44,9 @@ from .cleanup import async_notify_removed, async_reconcile_entities
 from .cloudcourse import CloudCourses
 from .cloudcourse import persist as cloud_persist
 from .const import (
+    AUTH_PSK,
+    CLIENTHELLO_PROBE_RETRIES,
+    CLIENTHELLO_PROBE_TIMEOUT_S,
     CONF_BYPASS_REMOTE_CONTROL,
     CONF_CAMERA_CASTING,
     CONF_CLOUD_COURSES,
@@ -87,8 +90,10 @@ from .const import (
     TROUBLESHOOTING_URL,
 )
 from .credentials import (
+    PSK_ALERTS,
     DeviceBinding,
     DeviceIdentityMismatch,
+    authentication_carrier,
     check_device_binding,
     requires_authenticated_device_id,
 )
@@ -152,7 +157,7 @@ from .registry.subdevices import (
     normalize_seed_batch,
 )
 from .rekey import rekey_entry
-from .session import uses_mfl
+from .session import authentication_provider_from_entry, uses_mfl
 from .transport import (
     AuthRejected,
     DecodeError,
@@ -530,6 +535,11 @@ def disabled_subdevice_keys(options: Mapping[str, Any]) -> frozenset[str]:
     return frozenset(options.get(CONF_DISABLED_SUBDEVICES) or ())
 
 
+def _refused(e: Exception) -> bool:
+    """Whether the device answered a handshake and broke it off."""
+    return isinstance(e, SessionError) and not isinstance(e, SessionClosedError)
+
+
 class _Polled(dict[str, dict]):
     """A flat poll's resources, plus the hrefs it left to read one per
     session-lock hold (`DeviceRegistry.read_per_href_lock`)."""
@@ -633,6 +643,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     _FLAT_FULL_EVERY_N_POLLS: int = 4
     # The once-per-start /device/0 GET of a per-href entry (_device0_answers).
     _READ_MODE_CHECK_TIMEOUT_S: float = 10.0
+    # Refused handshakes before the alert behind them is looked up.
+    _REFUSALS_BEFORE_CHECK: int = 3
     # One paced read on a live board: the transport's 5 requests/s plus the
     # round trip.
     _FLAT_READ_S: float = 0.3
@@ -841,6 +853,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # look a device announcing itself started (async_device_announced).
         self._connecting: Transport | None = None
         self._announce_task: asyncio.Task | None = None
+        # Handshakes the appliance refused since it last answered, and the port
+        # of the last one (_note_refusal).
+        self._refusals = 0
+        self._refused_port: int | None = None
         # This device's SSDP announcements reach Home Assistant.
         self._announces = False
         # The last cycle found the board in network standby, session open.
@@ -1981,6 +1997,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._connecting = sess
         try:
             sess.connect()
+        except SessionError as e:
+            if _refused(e):
+                self._refused_port = port
+            raise
         finally:
             self._connecting = None
         identity = None
@@ -4355,6 +4375,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._log.info("device answered again after %d failed cycles", self._failed_cycles)
             self._failed_cycles = 0
             self.update_interval = timedelta(seconds=SUMMARY_INTERVAL_S)
+        self._refusals = 0
         self.av.coming_on.pace_polls()
 
     def _device_unreachable(self, what: str, e: Exception) -> dict[str, Any]:
@@ -4373,6 +4394,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._failed_cycles += 1
         self._power_scale.interrupt()
         self._pace_dark_polls(e)
+        self._note_refusal(e)
         if self._failed_cycles == 1:
             self._log.info("%s: %s", what, e)
         else:
@@ -4421,10 +4443,53 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._stopped_carrying = True
         return not self._stopped_carrying
 
+    def _note_refusal(self, e: Exception) -> None:
+        """Count handshakes a pre-shared key entry was refused. A timeout in
+        between doesn't clear the count: a poll that only tried a port the
+        appliance has left says nothing about the key."""
+        if not _refused(e) or authentication_carrier(self._entry.data) != AUTH_PSK:
+            return
+        self._refusals += 1
+        if self._refusals == self._REFUSALS_BEFORE_CHECK:
+            self._entry.async_create_background_task(
+                self.hass, self._async_check_key(), "localthings key check"
+            )
+
+    async def _async_check_key(self) -> None:
+        """Ask for a new key when the alert says the stored one is refused;
+        a refusal for any other reason is counted from the start."""
+        async with self._session_lock:
+            if self._closed or not self._refusals:
+                return
+            alert = await self.hass.async_add_executor_job(self._refusal_alert)
+        if alert in PSK_ALERTS:
+            self._log.warning("the appliance refuses the stored pre-shared key (%s)", alert)
+            self._entry.async_start_reauth(self.hass)
+        else:
+            self._refusals = 0
+
+    def _refusal_alert(self) -> str | None:
+        """The fatal alert the refused port answers our key with. Blocking."""
+        from smartthings_local.protocol.dtls_probe import diagnose_dtls_handshake
+
+        try:
+            result = diagnose_dtls_handshake(
+                self._entry.data[CONF_HOST],
+                self._refused_port or self._entry.data[CONF_PORT],
+                auth=authentication_provider_from_entry(self._entry.data),
+                timeout=CLIENTHELLO_PROBE_TIMEOUT_S,
+                retries=CLIENTHELLO_PROBE_RETRIES,
+            )
+        except Exception as e:
+            self._log.debug("diagnostic handshake failed: %s", e)
+            return None
+        level, name = result.alert or (0, None)
+        return name if level == 2 else None
+
     def _pace_dark_polls(self, e: Exception) -> None:
         """Poll a dark TV whose announcements reach HA less often. A refused
         session (a fatal alert) is a TV that answers, so it is not dark."""
-        refused = isinstance(e, SessionError) and not isinstance(e, SessionClosedError)
+        refused = _refused(e)
         seconds = SUMMARY_INTERVAL_S
         if self.is_tv() and self._announces and not refused:
             doublings = min(self._failed_cycles - 1, 8)

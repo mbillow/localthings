@@ -7,11 +7,11 @@ import time
 from contextlib import contextmanager
 from datetime import timedelta
 from itertools import pairwise
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 from homeassistant.core import HomeAssistant
 
-from custom_components.localthings import wol
+from custom_components.localthings import probing, wol
 from custom_components.localthings.const import DOMAIN, SUMMARY_INTERVAL_S
 from custom_components.localthings.registry.by_type import _REGISTRY_BY_KEY
 from custom_components.localthings.transport import AuthRejected, DtlsTransport, create_transport
@@ -396,8 +396,11 @@ async def test_a_refused_credential_ends_the_repeats(hass: HomeAssistant, monkey
 
     monkeypatch.setattr(coordinator, "_poll_once", poll)
     monkeypatch.setattr(coordinator.av.coming_on, "LOOK_AGAIN_S", 0.01)
+    hint = Mock(return_value=probing.CredentialHint())
+    monkeypatch.setattr(probing, "read_credential_hint", hint)
 
     await _announce(coordinator, session)
+    await hass.async_block_till_done()
 
     assert polls[0] == 1
 

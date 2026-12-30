@@ -3300,6 +3300,7 @@
       "reconfigure_successful": "Adresa bola aktualizovaná",
       "no_entry_for_mac": "Žiadny nakonfigurovaný spotrebič nemá uloženú túto MAC adresu",
       "second_interface": "Iné sieťové rozhranie nakonfigurovaného spotrebiča, ktorý stále odpovedá na svojej aktuálnej adrese",
+      "psk_replaced": "Nový kľúč funguje; spotrebič sa znova pripája.",
       "reauth_successful": "Nový token zariadenia funguje; spotrebič sa znova pripája.",
       "reauth_unsupported": "Tento spotrebič tu nemá žiadne prihlasovacie údaje na obnovenie. Ak prestal odpovedať, odstráňte ho a pridajte znova."
     },
