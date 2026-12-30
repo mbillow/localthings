@@ -70,6 +70,7 @@ from .const import (
     CONF_MODEL,
     CONF_OCF_DEVICE_ID,
     CONF_PORT,
+    CONF_PORT_SEARCH,
     CONF_POWER_CORRECTION,
     CONF_PSK_IDENTITY,
     CONF_PSK_KEY,
@@ -87,12 +88,16 @@ from .const import (
     DEFAULT_CLOUD_COURSES_ENABLED,
     DEFAULT_FINISH_TIME_HYSTERESIS_MINUTES,
     DEFAULT_LEARN_MODES,
+    DEFAULT_PORT_SEARCH,
     DEFAULT_PUSH_INPUT_CHANGES,
     DEFAULT_SIMPLE_POPUPS,
     DOMAIN,
     DTLS_ENGINE_MFL,
     ISSUES_URL,
     LEGACY_HTTP_PORT,
+    PORT_SEARCH_AUTO,
+    PORT_SEARCH_OFF,
+    PORT_SEARCH_SLOW,
     PROBE_GET_TIMEOUT_S,
     PROBE_PORT_RANGE,
     PSK_PROFILE_OWNER,
@@ -2961,6 +2966,18 @@ class LocalThingsOptionsFlow(config_entries.OptionsFlow):
                             CONF_CLOUD_COURSES_ENABLED, DEFAULT_CLOUD_COURSES_ENABLED
                         ),
                     ): bool,
+                    vol.Required(
+                        CONF_PORT_SEARCH,
+                        default=self.config_entry.options.get(
+                            CONF_PORT_SEARCH, DEFAULT_PORT_SEARCH
+                        ),
+                    ): SelectSelector(
+                        SelectSelectorConfig(
+                            options=[PORT_SEARCH_AUTO, PORT_SEARCH_SLOW, PORT_SEARCH_OFF],
+                            translation_key=CONF_PORT_SEARCH,
+                            mode=SelectSelectorMode.DROPDOWN,
+                        )
+                    ),
                 }
             ),
         )

@@ -20,9 +20,12 @@ from custom_components.localthings.const import (
     CONF_AUTH_CARRIER,
     CONF_HOST,
     CONF_PORT,
+    CONF_PORT_SEARCH,
     CONF_PSK_IDENTITY,
     CONF_PSK_KEY,
     DOMAIN,
+    PORT_SEARCH_OFF,
+    PORT_SEARCH_SLOW,
 )
 from custom_components.localthings.coordinator import LocalThingsCoordinator
 from custom_components.localthings.probing import HostProbe, PlaintextIdentity, SweepResult
@@ -238,8 +241,8 @@ def power_cycled(hass: HomeAssistant, monkeypatch):
         if port not in live:
             raise TimeoutError("handshake timed out")
 
-    def _search(host, device_id=None, cancel=None):
-        searches.append(host)
+    def _search(host, device_id=None, cancel=None, *, slow=False):
+        searches.append("slow" if slow else host)
         return port_search.Found(PLAINTEXT_PORT, (MOVED_PORT,))
 
     async def _refresh() -> None:
@@ -281,6 +284,23 @@ async def test_a_find_that_opens_no_session_backs_off(hass: HomeAssistant, power
     await coordinator._async_search(STORED_PORT)
 
     assert searches == [HOST]
+
+
+@pytest.mark.parametrize(
+    ("mode", "started", "searches"),
+    [(PORT_SEARCH_OFF, False, []), (PORT_SEARCH_SLOW, True, ["slow"])],
+)
+async def test_the_port_search_option_slows_or_stops_a_search(
+    hass: HomeAssistant, power_cycled, mode, started, searches
+) -> None:
+    coordinator, _live, _dialled, searched = power_cycled
+    hass.config_entries.async_update_entry(coordinator._entry, options={CONF_PORT_SEARCH: mode})
+
+    coordinator._start_search(STORED_PORT)
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert (coordinator._search_task is not None) is started
+    assert searched == searches
 
 
 def test_setup_looks_again_at_the_port_a_search_found(monkeypatch) -> None:
@@ -348,6 +368,8 @@ class _Stacks:
             sock.bind(("127.0.0.1", 0))
         self.ports = [sock.getsockname()[1] for sock in self.socks]
         self.impostors: set[int] = set()
+        # Requests a port drops before it answers, as a busy appliance does.
+        self.deaf: dict[int, int] = {}
         self.asked: list[int] = []
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._serve, daemon=True)
@@ -368,6 +390,9 @@ class _Stacks:
                 data, peer = sock.recvfrom(2048)
                 port = sock.getsockname()[1]
                 self.asked.append(port)
+                if self.deaf.get(port, 0) > 0:
+                    self.deaf[port] -= 1
+                    continue
                 _kind, _code, mid, token, _options, _payload = parse_coap(data)
                 if port in self.impostors:
                     token = bytes(8)
@@ -394,7 +419,7 @@ def stacks(monkeypatch, socket_enabled):
     monkeypatch.setattr(port_search, "read_ocf_responder", _read)
     monkeypatch.setattr(port_search, "_FOUND", {})
     monkeypatch.setattr(port_search, "SEARCH_USUAL_RATE", 1000.0)
-    monkeypatch.setattr(port_search, "SEARCH_RATE", 1000.0)
+    monkeypatch.setattr(port_search, "SEARCH_RATES", (1000.0, 1000.0))
     monkeypatch.setattr(port_search, "SEARCH_REPLY_GRACE_S", 0.3)
     with _Stacks(3) as running:
         monkeypatch.setattr(port_search, "SEARCH_USUAL_PORTS", [])
@@ -417,6 +442,22 @@ def test_the_search_passes_over_a_helper_stack_and_an_impostor(stacks, monkeypat
 
     assert found == port_search.Found(appliance, (MOVED_PORT,))
     assert read == [helper, appliance]
+
+
+@pytest.mark.parametrize(("slow", "finds"), [(False, True), (True, False)])
+def test_a_slower_pass_asks_again_what_the_fast_one_missed(stacks, slow, finds) -> None:
+    """#1336: a refrigerator missed most requests at 400/s and answered at
+    150/s, so a pass that finds nothing is followed by a slower one; `slow`
+    runs only that one."""
+    running, identities, _read = stacks
+    appliance = running.ports[2]
+    identities[appliance] = (("oic.d.refrigerator",), None)
+    running.deaf[appliance] = 1
+
+    found = _REAL_SEARCH("127.0.0.1", slow=slow)
+
+    assert (found == port_search.Found(appliance, (MOVED_PORT,))) is finds
+    assert running.asked.count(appliance) == (1 if slow else 2)
 
 
 def test_the_search_wants_the_entrys_own_device(stacks) -> None:

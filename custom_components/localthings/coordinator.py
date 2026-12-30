@@ -64,6 +64,7 @@ from .const import (
     CONF_MODEL,
     CONF_OCF_DEVICE_ID,
     CONF_PORT,
+    CONF_PORT_SEARCH,
     CONF_POWER_CORRECTION,
     CONF_PUSH_INPUT_CHANGES,
     CONF_READ_MODE,
@@ -73,6 +74,7 @@ from .const import (
     DEFAULT_CAMERA_CASTING,
     DEFAULT_CLOUD_COURSES_ENABLED,
     DEFAULT_LEARN_MODES,
+    DEFAULT_PORT_SEARCH,
     DEFAULT_POWER_CORRECTION,
     DEFAULT_PUSH_INPUT_CHANGES,
     DEFAULT_SIMPLE_POPUPS,
@@ -80,6 +82,8 @@ from .const import (
     DOMAIN,
     FREEZER_DOOR_ISSUE,
     MULTICAST_SECURE_PORT,
+    PORT_SEARCH_OFF,
+    PORT_SEARCH_SLOW,
     POWER_ISSUE,
     READ_MODE_MFL_PER_HREF,
     READ_MODE_PER_HREF,
@@ -1914,9 +1918,17 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self.hass.add_job(self._start_search, current)
         return moved
 
+    def _port_search_mode(self) -> str:
+        """CONF_PORT_SEARCH: see its comment."""
+        return self._entry.options.get(CONF_PORT_SEARCH, DEFAULT_PORT_SEARCH)
+
     @callback
     def _start_search(self, stored_port: int) -> None:
-        if self._closed or (self._search_task is not None and not self._search_task.done()):
+        if (
+            self._closed
+            or self._port_search_mode() == PORT_SEARCH_OFF
+            or (self._search_task is not None and not self._search_task.done())
+        ):
             return
         self._search_task = self.hass.async_create_background_task(
             self._async_search(stored_port), name="localthings_port_search"
@@ -1940,7 +1952,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if not self._search_gate.warranted(host, stored_port, time.monotonic()):
             return None
         found = port_search.search(
-            host, self._entry.data.get(CONF_OCF_DEVICE_ID), self._search_cancel
+            host,
+            self._entry.data.get(CONF_OCF_DEVICE_ID),
+            self._search_cancel,
+            slow=self._port_search_mode() == PORT_SEARCH_SLOW,
         )
         if self._search_cancel.is_set():
             return None

@@ -3386,7 +3386,11 @@
           "bypass_remote_control_lock": "Dozvoli upise čak i kada je prijavljeno da je daljinsko upravljanje isključeno",
           "finish_time_hysteresis_minutes": "Procenjen završetak -- minimalna promena (minuti)",
           "learn_device_modes": "Zapamti režime koje uređaj prijavljuje ali ih ne oglašava",
-          "cloud_courses_enabled": "Ponudi preuzete cikluse"
+          "cloud_courses_enabled": "Ponudi preuzete cikluse",
+          "port_search": "Traži uređaj kada mu se promeni port"
+        },
+        "data_description": {
+          "port_search": "Posle nestanka struje neki uređaji se vraćaju na novim portovima i LocalThings pretražuje portove uređaja da bi našao novi. „Samo sporo“ traje duže, ali odgovara uređaju koji propušta zahteve pri normalnoj brzini. „Isključeno“ nikada ne traži — za mrežu koja traženje prijavljuje kao skeniranje portova."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "Kockice leda",
         "ice_bites": "Drobljeni led (Ice Bites)",
         "whiskey_ice_ball": "Kugle od leda"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automatski",
+        "slow": "Samo sporo",
+        "off": "Isključeno"
       }
     }
   },

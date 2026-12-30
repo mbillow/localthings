@@ -43,7 +43,7 @@ def _no_live_search_gate(monkeypatch):
     )
     monkeypatch.setattr(
         "custom_components.localthings.port_search.search",
-        lambda host, device_id=None, cancel=None: None,
+        lambda host, device_id=None, cancel=None, *, slow=False: None,
     )
 
 

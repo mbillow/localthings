@@ -3386,7 +3386,11 @@
           "bypass_remote_control_lock": "Zezwalaj na zapisy nawet wtedy, gdy zdalne sterowanie jest zgłaszane jako wyłączone",
           "finish_time_hysteresis_minutes": "Szacowane zakończenie — minimalna zmiana (minuty)",
           "learn_device_modes": "Zapamiętuj tryby, które urządzenie zgłasza, ale ich nie ogłasza",
-          "cloud_courses_enabled": "Udostępniaj pobrane cykle"
+          "cloud_courses_enabled": "Udostępniaj pobrane cykle",
+          "port_search": "Szukaj urządzenia, gdy zmieni się jego port"
+        },
+        "data_description": {
+          "port_search": "Po zaniku zasilania niektóre urządzenia wracają na nowych portach, a LocalThings przeszukuje wtedy porty urządzenia, aby znaleźć nowy. Tylko wolno trwa dłużej, ale pasuje do urządzenia, które gubi zapytania przy normalnej prędkości. Wyłączone nigdy nie szuka – dla sieci, która zgłasza wyszukiwanie jako skanowanie portów."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "Kostki lodu",
         "ice_bites": "Ice Bites",
         "whiskey_ice_ball": "Kule lodu"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automatycznie",
+        "slow": "Tylko wolno",
+        "off": "Wyłączone"
       }
     }
   },

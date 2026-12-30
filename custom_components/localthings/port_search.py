@@ -41,7 +41,7 @@ from .const import (
     SEARCH_GATE_ATTEMPTS,
     SEARCH_MAX_FAILURES,
     SEARCH_RANGE,
-    SEARCH_RATE,
+    SEARCH_RATES,
     SEARCH_REPLY_GRACE_S,
     SEARCH_RETRY_INTERVAL_S,
     SEARCH_STACK_PORT,
@@ -160,7 +160,11 @@ _FOUND: dict[str, int] = {}
 
 
 def search(
-    host: str, device_id: str | None = None, cancel: threading.Event | None = None
+    host: str,
+    device_id: str | None = None,
+    cancel: threading.Event | None = None,
+    *,
+    slow: bool = False,
 ) -> Found | None:
     """Ask every port at `host` for /oic/res until the appliance answers.
 
@@ -168,9 +172,11 @@ def search(
     port counts, so a helper stack sharing the address is passed over (#1336);
     with `device_id`, its unauthenticated `di` must match too. One search per
     host at a time, since a setup and a reconnect can both be warranted at
-    once. The last port found is asked first. Takes up to about 80 s;
-    `cancel` ends it early.
+    once. The last port found is asked first. The range goes at each of
+    SEARCH_RATES in turn until a pass finds the appliance, or only at the
+    slowest with `slow`. Takes up to about 270 s; `cancel` ends it early.
     """
+    rates = SEARCH_RATES[-1:] if slow else SEARCH_RATES
     try:
         address = socket.gethostbyname(host)
     except OSError:
@@ -185,14 +191,12 @@ def search(
         with _Search(address, device_id, cancel) as asker:
             remembered = _FOUND.get(address)
             found = asker.appliance_at(remembered) if remembered is not None else None
-            found = (
-                found
-                or asker.ask(
-                    [port for _ in range(SEARCH_USUAL_PASSES) for port in SEARCH_USUAL_PORTS],
-                    SEARCH_USUAL_RATE,
-                )
-                or asker.ask(SEARCH_RANGE, SEARCH_RATE)
+            found = found or asker.ask(
+                [port for _ in range(SEARCH_USUAL_PASSES) for port in SEARCH_USUAL_PORTS],
+                SEARCH_USUAL_RATE,
             )
+            for rate in rates:
+                found = found or asker.ask(SEARCH_RANGE, rate)
             sent = asker.sent
         if found:
             _FOUND[address] = found.plaintext_port
@@ -229,7 +233,10 @@ class _Search:
 
     def ask(self, ports: Iterable[int], rate: float) -> Found | None:
         """Ask each port once, evenly spaced; never in a burst after falling
-        behind, such as while a responder's identity is read."""
+        behind, such as while a responder's identity is read. Each call reads
+        a responder again, since a read a busy appliance dropped looks the
+        same as a helper's."""
+        self._answered.clear()
         due = time.monotonic()
         for port in ports:
             if self._cancel is not None and self._cancel.is_set():

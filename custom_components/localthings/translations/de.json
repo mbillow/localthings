@@ -3386,7 +3386,11 @@
           "bypass_remote_control_lock": "Schreibvorgänge auch bei ausgeschalteter Fernsteuerung zulassen",
           "finish_time_hysteresis_minutes": "Voraussichtliches Ende -- Mindeständerung (Minuten)",
           "learn_device_modes": "Vom Gerät gemeldete, aber nicht angegebene Modi merken",
-          "cloud_courses_enabled": "Heruntergeladene Programme anbieten"
+          "cloud_courses_enabled": "Heruntergeladene Programme anbieten",
+          "port_search": "Gerät suchen, wenn sich sein Port ändert"
+        },
+        "data_description": {
+          "port_search": "Nach einer Stromunterbrechung melden sich manche Geräte auf neuen Ports zurück; LocalThings durchsucht dann die Ports des Geräts nach dem neuen. Nur langsam dauert länger, passt aber zu einem Gerät, das bei normaler Geschwindigkeit Anfragen verpasst. Aus sucht nie, für ein Netzwerk, das die Suche als Portscan meldet."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "Eiswürfel",
         "ice_bites": "Ice Bites",
         "whiskey_ice_ball": "Eiskugeln"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automatisch",
+        "slow": "Nur langsam",
+        "off": "Aus"
       }
     }
   },

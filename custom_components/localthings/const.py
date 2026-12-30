@@ -308,14 +308,25 @@ SEARCH_MAX_FAILURES = 5
 # The search: GET /oic/res to each port, keeping only a reply that echoes our
 # token. 49152-49160 go first and slowly, because a refrigerator that answered
 # there every time asked slowly mostly went quiet at 200-400/s (#977). The
-# kernel's ephemeral range follows at 400/s, which found the HW-Q990B's and
-# HW-Q930D's plaintext socket in one pass.
+# kernel's ephemeral range follows at 400/s, which found the HW-Q990B's,
+# HW-Q800C's and HW-Q930D's plaintext socket in one pass; if that finds
+# nothing, once more at 150/s, which found the Family Hub's (#1336).
 SEARCH_USUAL_PORTS = PROBE_PORT_RANGE
 SEARCH_USUAL_RATE = 10.0
 SEARCH_USUAL_PASSES = 3
 SEARCH_RANGE = range(32768, 61000)
-SEARCH_RATE = 400.0
+SEARCH_RATES = (400.0, 150.0)
 SEARCH_REPLY_GRACE_S = 2.0
+
+# Options key: how a reconnect searches for a moved port. "slow" skips the
+# 400/s pass, for an appliance that misses requests at that speed; "off"
+# sends nothing, for a network that flags the search as a port scan. Setup
+# always searches automatically, since there is no entry yet.
+CONF_PORT_SEARCH = "port_search"
+PORT_SEARCH_AUTO = "auto"
+PORT_SEARCH_SLOW = "slow"
+PORT_SEARCH_OFF = "off"
+DEFAULT_PORT_SEARCH = PORT_SEARCH_AUTO
 
 # IoTivity classic's multicast secure socket, bound to INADDR_ANY, so a
 # ClientHello to it draws a first flight on any board in this family (issue

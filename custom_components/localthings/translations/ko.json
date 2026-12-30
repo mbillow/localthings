@@ -3386,7 +3386,11 @@
           "bypass_remote_control_lock": "스마트 컨트롤이 꺼진 것으로 보고되어도 쓰기 허용",
           "finish_time_hysteresis_minutes": "예상 완료 시각 - 최소 변경량(분)",
           "learn_device_modes": "기기가 보고하지만 지원 목록에 없는 모드 기억하기",
-          "cloud_courses_enabled": "다운로드 코스 제공"
+          "cloud_courses_enabled": "다운로드 코스 제공",
+          "port_search": "포트가 바뀌면 기기 검색"
+        },
+        "data_description": {
+          "port_search": "전원이 끊겼다 다시 들어오면 일부 기기는 새 포트로 돌아오며, LocalThings는 새 포트를 찾기 위해 기기의 포트를 검색합니다. 느리게만은 시간이 더 걸리지만 보통 속도에서 요청을 놓치는 기기에 적합합니다. 끄기는 검색하지 않으며, 검색을 포트 스캔으로 보고하는 네트워크에 사용합니다."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "각얼음",
         "ice_bites": "아이스 바이트",
         "whiskey_ice_ball": "볼 얼음"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "자동",
+        "slow": "느리게만",
+        "off": "끄기"
       }
     }
   },

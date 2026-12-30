@@ -3386,7 +3386,11 @@
           "bypass_remote_control_lock": "Autoriser les écritures même lorsque le contrôle à distance est signalé désactivé",
           "finish_time_hysteresis_minutes": "Fin estimée — variation minimale (minutes)",
           "learn_device_modes": "Mémoriser les modes signalés par l'appareil mais non annoncés",
-          "cloud_courses_enabled": "Proposer les programmes téléchargés"
+          "cloud_courses_enabled": "Proposer les programmes téléchargés",
+          "port_search": "Rechercher l'appareil quand son port change"
+        },
+        "data_description": {
+          "port_search": "Après une coupure de courant, certains appareils reviennent sur de nouveaux ports ; LocalThings parcourt alors les ports de l'appareil pour trouver le nouveau. Lent uniquement prend plus de temps mais convient à un appareil qui manque des requêtes à la vitesse normale. Désactivé ne recherche jamais, pour un réseau qui signale la recherche comme un scan de ports."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "Glaçons en cubes",
         "ice_bites": "Ice Bites",
         "whiskey_ice_ball": "Boules de glace"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automatique",
+        "slow": "Lent uniquement",
+        "off": "Désactivé"
       }
     }
   },

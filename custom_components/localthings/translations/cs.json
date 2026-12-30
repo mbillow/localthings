@@ -3386,7 +3386,11 @@
           "bypass_remote_control_lock": "Povolit zápis i když je dálkové ovládání hlášeno jako vypnuté",
           "finish_time_hysteresis_minutes": "Odhadovaný konec -- minimální změna (minuty)",
           "learn_device_modes": "Pamatovat si režimy, které zařízení hlásí, ale neuvádí jako podporované",
-          "cloud_courses_enabled": "Nabízet stažené cykly"
+          "cloud_courses_enabled": "Nabízet stažené cykly",
+          "port_search": "Hledat zařízení, když se změní jeho port"
+        },
+        "data_description": {
+          "port_search": "Po výpadku napájení se některé spotřebiče vrátí na nových portech a LocalThings pak prohledá porty zařízení, aby našel nový. Jen pomalu trvá déle, ale hodí se pro spotřebič, který při normální rychlosti vynechává požadavky. Vypnuto nehledá nikdy, pro síť, která hledání hlásí jako skenování portů."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "Kostky ledu",
         "ice_bites": "Ice Bites",
         "whiskey_ice_ball": "Ledové koule"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automaticky",
+        "slow": "Jen pomalu",
+        "off": "Vypnuto"
       }
     }
   },

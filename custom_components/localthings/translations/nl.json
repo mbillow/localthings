@@ -3386,7 +3386,11 @@
           "bypass_remote_control_lock": "Schrijfbewerkingen toestaan wanneer afstandsbediening als uitgeschakeld wordt gemeld",
           "finish_time_hysteresis_minutes": "Geschatte eindtijd -- minimale wijziging (minuten)",
           "learn_device_modes": "Modi onthouden die het apparaat meldt maar niet als ondersteund opgeeft",
-          "cloud_courses_enabled": "Gedownloade programma's aanbieden"
+          "cloud_courses_enabled": "Gedownloade programma's aanbieden",
+          "port_search": "Het apparaat zoeken als zijn poort verandert"
+        },
+        "data_description": {
+          "port_search": "Na een power cycle komen sommige apparaten terug op nieuwe poorten, en LocalThings zoekt dan de poorten van het apparaat af naar de nieuwe. Alleen langzaam duurt langer, maar past bij een apparaat dat verzoeken mist op de normale snelheid. Uit zoekt nooit, voor een netwerk dat het zoeken als poortscan meldt."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "IJsblokjes",
         "ice_bites": "Ice Bites",
         "whiskey_ice_ball": "IJsballen"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automatisch",
+        "slow": "Alleen langzaam",
+        "off": "Uit"
       }
     }
   },
