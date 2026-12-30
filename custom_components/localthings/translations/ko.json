@@ -1101,6 +1101,14 @@
       "rinse_cycles": {
         "name": "헹굼 횟수"
       },
+      "extra_care": {
+        "name": "추가 케어",
+        "state": {
+          "off": "끄기",
+          "custom": "사용자 지정",
+          "geolocation": "위치 기반 케어"
+        }
+      },
       "laundry_out_time": {
         "name": "세탁물 꺼내기 알림",
         "state": {
@@ -2952,6 +2960,9 @@
       },
       "damp_alert": {
         "name": "다림질 알림"
+      },
+      "keep_tumbling": {
+        "name": "세탁물 계속 회전"
       },
       "stay_connect": {
         "name": "연결 유지"

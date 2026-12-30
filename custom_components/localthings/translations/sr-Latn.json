@@ -1101,6 +1101,14 @@
       "rinse_cycles": {
         "name": "Ciklusi ispiranja"
       },
+      "extra_care": {
+        "name": "Dodatna nega",
+        "state": {
+          "off": "Isključeno",
+          "custom": "Prilagođeno",
+          "geolocation": "Nega prema lokaciji"
+        }
+      },
       "laundry_out_time": {
         "name": "Podsetnik za vađenje veša",
         "state": {
@@ -2952,6 +2960,9 @@
       },
       "damp_alert": {
         "name": "Upozorenje na vlagu"
+      },
+      "keep_tumbling": {
+        "name": "Održavaj veš u pokretu"
       },
       "stay_connect": {
         "name": "Ostani povezan"

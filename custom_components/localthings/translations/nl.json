@@ -1101,6 +1101,14 @@
       "rinse_cycles": {
         "name": "Spoelcycli"
       },
+      "extra_care": {
+        "name": "Extra verzorging",
+        "state": {
+          "off": "Uit",
+          "custom": "Aangepast",
+          "geolocation": "Verzorging op basis van locatie"
+        }
+      },
       "laundry_out_time": {
         "name": "Herinnering was uit de trommel",
         "state": {
@@ -2952,6 +2960,9 @@
       },
       "damp_alert": {
         "name": "Waarschuwing vochtige was"
+      },
+      "keep_tumbling": {
+        "name": "Was in beweging houden"
       },
       "stay_connect": {
         "name": "Verbonden blijven"

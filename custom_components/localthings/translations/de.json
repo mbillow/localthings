@@ -1067,6 +1067,14 @@
       "rinse_cycles": {
         "name": "Spülgänge"
       },
+      "extra_care": {
+        "name": "Zusätzliche Pflege",
+        "state": {
+          "off": "Aus",
+          "custom": "Benutzerdefiniert",
+          "geolocation": "Standortbasierte Pflege"
+        }
+      },
       "laundry_out_time": {
         "name": "Erinnerung Wäsche entnehmen",
         "state": {
@@ -2952,6 +2960,9 @@
       },
       "damp_alert": {
         "name": "Signal Mischbeladung"
+      },
+      "keep_tumbling": {
+        "name": "Wäsche in Bewegung halten"
       },
       "stay_connect": {
         "name": "Verbunden bleiben"
