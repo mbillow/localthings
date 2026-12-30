@@ -804,6 +804,54 @@ def washer_cycle_fallback(value, resources):
     return personal_course_labels(resources).get(value.upper())
 
 
+# Each family's course-table resource re-encodes the selected course next to
+# its table id, as '<table>_Course_<code>' or (AWM-M64) 'AutoLinkCycle_<code>'.
+# Every dump in tests/fixtures carrying both reports the same code there as in
+# /course/vs/0's own Course_ token, and a board with nothing selected blanks
+# both ('Table_02_Course_' on the microfiber dumps).
+_COURSE_MODE_FIELDS = {
+    "/st/washercourse/vs/0": "x.com.samsung.da.st.washerMode",
+    "/st/dryercourse/vs/0": "x.com.samsung.da.st.dryerMode",
+    "/st/airdressercourse/vs/0": "x.com.samsung.da.st.airdresserMode",
+}
+
+
+def _reencoded_course(resources):
+    """The course code the board's course-table resources agree on, or None.
+
+    Two hex characters, as every course code in every dump is, so a blank or
+    otherwise-shaped mode value is never read as a course. A washer-dryer
+    reports the same code on both of its resources; a pair that differs says
+    nothing about which course this one is.
+    """
+    codes = set()
+    for href, field in _COURSE_MODE_FIELDS.items():
+        mode = (resources.get(href) or {}).get(field)
+        if not isinstance(mode, str):
+            continue
+        code = mode.rsplit("_", 1)[-1]
+        if _is_hex(code) and len(code) == 2:
+            codes.add(code)
+    return codes.pop() if len(codes) == 1 else None
+
+
+def with_reencoded_course(rep, resources):
+    """/course/vs/0's `rep` with the re-encoded course added to its options[]
+    array, where that array carries no Course_ token of its own.
+
+    An AWM-KR-AILP dryer answers some reads of the resource with an array
+    holding only its clean log, which left the cycle select reading unknown
+    for most of each 30 s (issue #1362).
+    """
+    options = rep.get("x.com.samsung.da.options")
+    if not isinstance(options, list) or option_value(options, "Course") is not None:
+        return rep
+    code = _reencoded_course(resources)
+    if code is None:
+        return rep
+    return {**rep, "x.com.samsung.da.options": [*options, f"Course_{code}"]}
+
+
 def _table_id(resources, table_href):
     hrefs = (table_href,) if isinstance(table_href, str) else table_href
     for href in hrefs:

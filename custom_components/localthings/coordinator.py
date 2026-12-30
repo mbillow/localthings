@@ -110,7 +110,7 @@ from .registry.capabilities.common import (
     remote_control_enabled,
     remote_control_required_for_write,
 )
-from .registry.capabilities.laundry import cycle_options
+from .registry.capabilities.laundry import cycle_options, with_reencoded_course
 from .registry.capabilities.washer import ai_energy_renewal_due
 from .registry.discovery import BoundEntity
 from .registry.encode import from_json_safe, json_safe
@@ -926,9 +926,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def entity_resources(self) -> dict[str, dict]:
         """The live snapshot as entity descriptors should see it: the device's
         own reps, plus this integration's discovered cloud programs merged
-        onto /course/vs/0 under cloudcourse.FIELD (issue #342), and for an
-        oven the upper cavity's modeSpec shared with the lower one and each
-        idle cavity's held cook choices (issue #473, see cook.py).
+        onto /course/vs/0 under cloudcourse.FIELD (issue #342), the course
+        that resource's own options[] array dropped (issue #1362, see
+        laundry.with_reencoded_course), and for an oven the upper cavity's
+        modeSpec shared with the lower one and each idle cavity's held cook
+        choices (issue #473, see cook.py).
 
         Merged at read time rather than applied to the state cache, so the
         synthetic field can never be polled over or written to the device --
@@ -963,10 +965,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         rep = snapshot.get(cloudcourse.COURSE_HREF)
         if rep is None:
             return snapshot
-        view = self._cloud_view()
-        if not view:
-            return snapshot
-        snapshot[cloudcourse.COURSE_HREF] = {**rep, cloudcourse.FIELD: view}
+        rep = with_reencoded_course(rep, snapshot)
+        if view := self._cloud_view():
+            rep = {**rep, cloudcourse.FIELD: view}
+        snapshot[cloudcourse.COURSE_HREF] = rep
         return snapshot
 
     def _freezer_door_xor(self) -> bool:
