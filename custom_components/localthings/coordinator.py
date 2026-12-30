@@ -549,8 +549,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     # Class-level so tests can shrink these via patch.object() without
     # touching the production defaults.
     _SUBPOLL_STEP_S: float = SUMMARY_INTERVAL_S / 10  # 3.0 s
-    # A TV's sub-polls hold off this long after a key: its per-href reads kept
-    # the lock busy most of the time, so each key of a burst queued behind one.
+    # Sub-polls hold off this long after a key or a volume step: a TV's per-href reads
+    # kept the lock busy most of the time, so each key of a burst queued behind one.
     _KEY_QUIET_S: float = 6.0
     _OBSERVE_GRACE_PERIOD_S: float = GRACE_PERIOD_S
     _RECONNECT_PAUSE_S: float = 5.0
@@ -2519,8 +2519,25 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     href,
                 ),
             )
-            if hrefs and results and self._read_per_href_lock:
-                # The awake read answered: the rest follows per href.
+            if hrefs and self._read_per_href_lock:
+                if not results:
+                    # No awake href (a soundbar): the first answer stands in for it.
+                    first = next(
+                        iter_resources(
+                            sess,
+                            hrefs,
+                            timeout=self._FLAT_TIMEOUT_S,
+                            budget=self._FLAT_BUDGET_S,
+                            logger=self._log,
+                            stop=lambda: self._session is not sess or _fragment_lost(sess),
+                        ),
+                        None,
+                    )
+                    if first is None:
+                        raise DeviceSilent("flat poll: no resource answered")
+                    results = dict([first])
+                    hrefs = hrefs[hrefs.index(first[0]) + 1 :]
+                # The board answered: the rest follows per href.
                 self.av.coming_on.full_read_done()
                 return _Polled(results, hrefs)
             if hrefs:
@@ -4455,7 +4472,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         )
 
     def note_key(self) -> None:
-        """A key is going out: sub-polls hold off for _KEY_QUIET_S."""
+        """A key or volume step is going out: sub-polls hold off for _KEY_QUIET_S."""
         self._keys_quiet_until = time.monotonic() + self._KEY_QUIET_S
 
     def _keys_quiet(self) -> bool:

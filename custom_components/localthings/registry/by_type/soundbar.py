@@ -71,4 +71,6 @@ REGISTRY = DeviceRegistry(
     # has to outlast one warm sub-poll (6 s), not the default's allowance for
     # boards that settle long after the ACK.
     write_settle_s=6.0,
+    # Its bound hrefs take seconds to read in one hold, and a volume step waited that long.
+    read_per_href_lock=True,
 )

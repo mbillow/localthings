@@ -265,6 +265,8 @@ class AVControl:
         token = object()
         if coalesce_key is not None:
             self._latest_command[coalesce_key] = token
+            # These come in bursts, like a TV's keys (remote.py).
+            self._coordinator.note_key()
         replaces = kind == "source" or (kind, value) in (("power", False), ("playback", "stop"))
         coordinator = self._coordinator
         try:
