@@ -1,13 +1,15 @@
 """POWERbot R7040 robot vacuum (issue #659): routing, coverage, and the
 vacuum entity's /mode/vs/0 token mapping."""
 
+import asyncio
 import copy
 from typing import ClassVar, cast
 
 import pytest
 from homeassistant.components.vacuum import VacuumActivity, VacuumEntityFeature
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 
+from custom_components.localthings import vacuum
 from custom_components.localthings.coordinator import LocalThingsCoordinator
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.by_type import resolve
@@ -25,6 +27,12 @@ from tests.conftest import _load_device
 FIXTURE = "robot_vacuum_powerbot_r7040"
 DEVICE_TYPES = ("oic.wk.d", "oic.d.robotcleaner")
 MODES = "x.com.samsung.da.modes"
+
+
+@pytest.fixture(autouse=True)
+def _no_waiting(monkeypatch):
+    monkeypatch.setattr(vacuum, "_CONTROL_CHECK_S", 0)
+    monkeypatch.setattr(vacuum, "_CONTROL_CHECKS", 5)
 
 
 def _resources():
@@ -55,9 +63,17 @@ class _FakeCoordinator:
     def __init__(self, resources):
         self.last_resources = resources
         self.commands = []
+        self.reads = ["Idle"]
 
     def resource(self, href):
         return self.last_resources.get(href, {})
+
+    async def async_raw_read(self, href):
+        """The next scripted Control_* value; the last repeats, None fails."""
+        control = self.reads.pop(0) if len(self.reads) > 1 else self.reads[0]
+        if control is None:
+            raise HomeAssistantError
+        return 0x45, {MODES: [f"Control_{control}"]}, None
 
     def canonical_resources(self, subdevice):
         return self.last_resources
@@ -194,6 +210,41 @@ async def test_start_from_pause_resumes():
     entity, coordinator = _vacuum(_with_modes(_resources(), "Control_Pause", "Cleaning_Auto"))
     await entity.async_start()
     assert coordinator.commands[-1][1] == ("Control", "Cleaning")
+
+
+@pytest.mark.parametrize(
+    ("before", "reads", "expected"),
+    [
+        # The robot carries on as before: Pause falls back to Stop, resume to Auto.
+        ("Cleaning", ["Cleaning"], [("Control", "Pause"), ("Cleaning", "Stop")]),
+        ("Pause", ["Pause"], [("Control", "Cleaning"), ("Cleaning", "Auto")]),
+        # It obeys, at once or late: nothing more is sent.
+        ("Cleaning", ["Pause"], [("Control", "Pause")]),
+        ("Cleaning", ["Cleaning", "Cleaning", "Pause"], [("Control", "Pause")]),
+        ("Pause", ["Pause", "Cleaning"], [("Control", "Cleaning")]),
+        # An unreadable robot is no evidence that it ignored the command.
+        ("Cleaning", [None], [("Control", "Pause")]),
+    ],
+)
+async def test_an_ignored_control_command_falls_back(before, reads, expected):
+    """Some POWERbots accept Control_* and do nothing (#1209)."""
+    resources = _with_modes(_resources(), f"Control_{before}", "Cleaning_Auto")
+    entity, coordinator = _vacuum(resources)
+    coordinator.reads = list(reads)
+    await (entity.async_pause() if before == "Cleaning" else entity.async_start())
+    assert [payload for _, payload in coordinator.commands] == expected
+
+
+async def test_a_newer_command_cancels_the_fallback():
+    """Pause, then Start while it is still being checked: no late Stop."""
+    entity, coordinator = _vacuum(_with_modes(_resources(), "Control_Cleaning", "Cleaning_Auto"))
+    coordinator.reads = ["Cleaning"]
+    pausing = asyncio.create_task(entity.async_pause())
+    await asyncio.sleep(0)
+    assert len(coordinator.commands) == 1
+    await entity.async_start()
+    await pausing
+    assert [p for _, p in coordinator.commands] == [("Control", "Pause"), ("Cleaning", "Auto")]
 
 
 async def test_unsupported_values_are_refused():

@@ -7,6 +7,7 @@ offered only when the robot lists its token in supportedModes.
 
 from __future__ import annotations
 
+import asyncio
 from typing import Any
 
 from homeassistant.components.vacuum import (
@@ -16,7 +17,7 @@ from homeassistant.components.vacuum import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import DOMAIN
@@ -41,12 +42,19 @@ async def async_setup_entry(
     )
 
 
+# A robot still unchanged after this many looks, this far apart, has ignored
+# the Control_* command.
+_CONTROL_CHECKS = 5
+_CONTROL_CHECK_S = 2.0
+
+
 class LocalThingsVacuum(LocalThingsEntity, StateVacuumEntity):
     """A robot vacuum driven through its /mode/vs/0 tokens."""
 
     def __init__(self, coordinator: LocalThingsCoordinator, bound) -> None:
         super().__init__(coordinator, bound)
         self._attr_name = None
+        self._sends = 0  # lets a waiting fallback see that a newer command went out
 
     @property
     def _rep(self) -> dict:
@@ -92,12 +100,44 @@ class LocalThingsVacuum(LocalThingsEntity, StateVacuumEntity):
                 translation_key="vacuum_unsupported_command",
                 translation_placeholders={"command": f"{group}_{value}"},
             )
+        self._sends += 1
         await self.coordinator.async_send_command(self._bound, (group, value))
 
+    async def _send_control(self, value: str, stuck: VacuumActivity, program: str) -> None:
+        """Send Control_<value>, then Cleaning_<program> if it was ignored.
+
+        A 9040 and two 9300 POWERbots accept Control_Pause and keep cleaning.
+        On a 9300, Control_Cleaning did nothing either, while Cleaning_Stop
+        paused it and Cleaning_Auto resumed (#1209). They list both tokens as
+        supported, so only what the robot does next tells. A failed read is no
+        evidence, so it sends nothing."""
+        await self._send(rv.CONTROL, value)
+        if not self._supports(rv.CLEANING, program):
+            return
+        sent = self._sends
+        activity = None
+        for _ in range(_CONTROL_CHECKS):
+            await asyncio.sleep(_CONTROL_CHECK_S)
+            if self._sends != sent:
+                return
+            activity = await self._read_activity()
+            if activity is not None and activity != stuck:
+                return
+        if activity == stuck and self._sends == sent:
+            await self._send(rv.CLEANING, program)
+
+    async def _read_activity(self) -> str | None:
+        """What the robot reports now, past the cache's assumed state."""
+        try:
+            _code, rep, _body = await self.coordinator.async_raw_read(self._bound.href)
+        except HomeAssistantError:
+            return None
+        return rv.activity(rep)
+
     async def async_start(self) -> None:
-        # From a pause, resume the run. A robot that can't resume restarts it.
+        # From a pause, resume the run.
         if self.activity == VacuumActivity.PAUSED and self._supports(rv.CONTROL, "Cleaning"):
-            await self._send(rv.CONTROL, "Cleaning")
+            await self._send_control("Cleaning", VacuumActivity.PAUSED, rv.START_PROGRAM)
             return
         await self._send(rv.CLEANING, rv.START_PROGRAM)
 
@@ -105,7 +145,7 @@ class LocalThingsVacuum(LocalThingsEntity, StateVacuumEntity):
         await self._send(rv.CLEANING, rv.STOP_PROGRAM)
 
     async def async_pause(self) -> None:
-        await self._send(rv.CONTROL, "Pause")
+        await self._send_control("Pause", VacuumActivity.CLEANING, rv.STOP_PROGRAM)
 
     async def async_return_to_base(self, **kwargs: Any) -> None:
         await self._send(rv.CONTROL, "Homing")
