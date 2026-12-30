@@ -67,12 +67,14 @@ from .const import (
     CONF_PUSH_INPUT_CHANGES,
     CONF_READ_MODE,
     CONF_SERIAL,
+    CONF_SIMPLE_POPUPS,
     CONF_TRANSPORT,
     DEFAULT_CAMERA_CASTING,
     DEFAULT_CLOUD_COURSES_ENABLED,
     DEFAULT_LEARN_MODES,
     DEFAULT_POWER_CORRECTION,
     DEFAULT_PUSH_INPUT_CHANGES,
+    DEFAULT_SIMPLE_POPUPS,
     DEVICE_SUPPORT_ISSUE_URL,
     DOMAIN,
     FREEZER_DOOR_ISSUE,
@@ -1447,6 +1449,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     # ------------------------------------------------------------------
     # Cloud "Download" programs (issue #342) -- see cloudcourse.py
     # ------------------------------------------------------------------
+
+    @property
+    def simple_popups_enabled(self) -> bool:
+        """Whether this TV gets notifications as plain pop-ups (CONF_SIMPLE_POPUPS)."""
+        return bool(self._entry.options.get(CONF_SIMPLE_POPUPS, DEFAULT_SIMPLE_POPUPS))
 
     @property
     def camera_casting_enabled(self) -> bool:

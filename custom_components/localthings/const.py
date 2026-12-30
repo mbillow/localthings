@@ -188,6 +188,13 @@ DEFAULT_CLOUD_COURSES_ENABLED = True
 CONF_CAMERA_CASTING = "camera_casting"
 DEFAULT_CAMERA_CASTING = False
 
+# Options-flow key (TVs): send notifications to the renderer as a plain pop-up
+# (tv_caps.popup_body). Some 2024-2025 TVs accept the notification service's
+# messages and drop them (#1140). Nothing a TV reports says which it does, so
+# the owner chooses.
+CONF_SIMPLE_POPUPS = "simple_popups"
+DEFAULT_SIMPLE_POPUPS = False
+
 # Options-flow key (families with pushed_hrefs, the TV): hold OBSERVE
 # relations on those hrefs, so a source switch shows within a second. Off by
 # default: the TV keeps one observer per resource, so while the relations are

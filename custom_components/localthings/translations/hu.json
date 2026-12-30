@@ -3319,6 +3319,7 @@
           "forget_learned_modes": "Megjegyzett módok elfelejtése",
           "debug_write": "Hibakeresés: írás egy erőforrásba",
           "camera_casting": "Kameraképek átküldése",
+          "simple_popups": "Felugró értesítések",
           "push_input_changes": "Azonnali bemenetváltás",
           "wake_mac": "Wake-on-LAN-cím",
           "freezer_door": "Fagyasztóajtó",
@@ -3407,6 +3408,13 @@
         "description": "Amikor kameraképet küld erre a tévére, a Home Assistant általában a saját adatfolyamán keresztül szolgálja ki, amelyet a tévé körülbelül 20 másodpercig pufferel. Ha ezt bekapcsolja, a LocalThings ffmpeget futtat, és maga szolgálja ki a kameraképet, így a késleltetés néhány másodpercre csökken.\n\nEz két végpontot ad a Home Assistant webkiszolgálójához. A tévé véletlenszerű, egyszer használatos hivatkozással nyitja meg az adatfolyamot, mert nem tud bejelentkezni. Hagyja kikapcsolva, hacsak nem küld kameraképet a tévére, és fontos a késleltetés: a tévén semmi másnak nincs rá szüksége. Az ffmpeg megléte és a tévéről elérhető Home Assistant-URL szükséges hozzá.",
         "data": {
           "camera_casting": "Kameraképek átküldése a LocalThingsen keresztül (ffmpeg)"
+        }
+      },
+      "simple_popups": {
+        "title": "Felugró értesítések",
+        "description": "Egyes 2024-es és 2025-ös tévék elfogadják az Értesítések entitásnak küldött üzeneteket, de soha nem jelenítik meg őket. Ha az Öné is ilyen, kapcsolja be ezt. A LocalThings ekkor minden üzenetet egyszerű felugró ablakban mutat, amely néhány másodperc után magától bezárul.\n\nHagyja kikapcsolva, ha az értesítések már megjelennek a tévén.",
+        "data": {
+          "simple_popups": "Értesítések megjelenítése egyszerű felugró ablakként"
         }
       },
       "push_input_changes": {

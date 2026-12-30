@@ -3319,6 +3319,7 @@
           "forget_learned_modes": "Zapomnij zapamiętane tryby",
           "debug_write": "Debugowanie: zapis do zasobu",
           "camera_casting": "Przesyłanie kamer",
+          "simple_popups": "Wyskakujące powiadomienia",
           "push_input_changes": "Natychmiastowe zmiany wejścia",
           "wake_mac": "Adres Wake-on-LAN",
           "freezer_door": "Drzwi zamrażarki",
@@ -3407,6 +3408,13 @@
         "description": "Gdy przesyłasz kamerę na ten telewizor, Home Assistant zwykle udostępnia ją przez własny strumień, który telewizor buforuje przez około 20 sekund. Włącz tę opcję, aby LocalThings uruchamiał ffmpeg i sam udostępniał kamerę, co skraca opóźnienie do kilku sekund.\n\nDodaje to dwa punkty końcowe do serwera WWW Home Assistanta. Telewizor otwiera strumień losowym jednorazowym linkiem, ponieważ nie może się zalogować. Zostaw wyłączone, chyba że przesyłasz kamery i opóźnienie ma znaczenie: nic innego w telewizorze tego nie wymaga. Wymaga ffmpeg i adresu URL Home Assistanta dostępnego z telewizora.",
         "data": {
           "camera_casting": "Przesyłaj kamery przez LocalThings (ffmpeg)"
+        }
+      },
+      "simple_popups": {
+        "title": "Wyskakujące powiadomienia",
+        "description": "Niektóre telewizory z lat 2024 i 2025 przyjmują wiadomości wysłane do encji Powiadomienia, ale nigdy ich nie wyświetlają. Jeśli Twój tak robi, włącz tę opcję. LocalThings pokaże wtedy każdą wiadomość w prostym wyskakującym okienku, które po kilku sekundach samo się zamknie.\n\nPozostaw ją wyłączoną, jeśli powiadomienia już pojawiają się na telewizorze.",
+        "data": {
+          "simple_popups": "Pokazuj powiadomienia jako proste wyskakujące okienka"
         }
       },
       "push_input_changes": {

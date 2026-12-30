@@ -3319,6 +3319,7 @@
           "forget_learned_modes": "Onthouden modi vergeten",
           "debug_write": "Foutopsporing: naar een resource schrijven",
           "camera_casting": "Camera casten",
+          "simple_popups": "Pop-upmeldingen",
           "push_input_changes": "Directe ingangswijzigingen",
           "wake_mac": "Wake-on-LAN-adres",
           "freezer_door": "Vriezerdeur",
@@ -3407,6 +3408,13 @@
         "description": "Als je een camera naar deze tv cast, levert Home Assistant die normaal via een eigen stream, die de tv ongeveer 20 seconden buffert. Zet dit aan om LocalThings ffmpeg te laten draaien en de camera zelf te laten leveren; de vertraging daalt dan tot enkele seconden.\n\nDit voegt twee endpoints toe aan de webserver van Home Assistant. De tv opent de stream met een willekeurige eenmalige link, omdat hij niet kan inloggen. Laat het uit tenzij je camera's cast en de vertraging ertoe doet: niets anders op de tv heeft het nodig. Vereist ffmpeg en een Home Assistant-URL die de tv kan bereiken.",
         "data": {
           "camera_casting": "Camera's casten via LocalThings (ffmpeg)"
+        }
+      },
+      "simple_popups": {
+        "title": "Pop-upmeldingen",
+        "description": "Sommige tv's uit 2024 en 2025 accepteren berichten aan hun entiteit Meldingen, maar tonen ze nooit. Doet die van jou dat ook, zet dit dan aan. LocalThings toont elk bericht dan als een eenvoudige pop-up die na een paar seconden vanzelf sluit.\n\nLaat dit uit als meldingen al op je tv verschijnen.",
+        "data": {
+          "simple_popups": "Meldingen als eenvoudige pop-ups tonen"
         }
       },
       "push_input_changes": {

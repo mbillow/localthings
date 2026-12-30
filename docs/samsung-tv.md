@@ -37,7 +37,9 @@ its own entities:
   `KEY_OK`: `KEY_ENTER` and the `ok` and `enter` aliases go out as `KEY_OK`,
   because a QN50LS03A and a QN65LS03B (The Frame 2021 and 2022) ignore
   `KEY_ENTER` and select with `KEY_OK`), **notify** (an
-  on-screen pop-up), an **Open app** select and a **screen off** button.
+  on-screen pop-up; if your TV accepts messages but never shows them, as some
+  2024 and 2025 models do, turn on **Configure > Notification pop-ups**), an
+  **Open app** select and a **screen off** button.
 - The `search`, `open_settings`, `set_sleep_timer` and `forget_known_apps`
   actions.
 - A **picture mode** select.

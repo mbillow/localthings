@@ -3319,6 +3319,7 @@
           "forget_learned_modes": "Zabudnúť zapamätané režimy",
           "debug_write": "Ladenie: zápis do prostriedku",
           "camera_casting": "Prenos kamier",
+          "simple_popups": "Vyskakovacie oznámenia",
           "push_input_changes": "Okamžité zmeny vstupu",
           "wake_mac": "Adresa Wake-on-LAN",
           "freezer_door": "Dvierka mrazničky",
@@ -3407,6 +3408,13 @@
         "description": "Keď na tento televízor prenášate kameru, Home Assistant ju bežne poskytuje cez vlastný stream, ktorý si televízor ukladá do vyrovnávacej pamäte asi 20 sekúnd. Po zapnutí spustí LocalThings ffmpeg a kameru poskytne sám, čím sa oneskorenie skráti na niekoľko sekúnd.\n\nTým sa na webový server Home Assistantu pridajú dva koncové body. Televízor otvára stream náhodným jednorazovým odkazom, pretože sa nemôže prihlásiť. Nechajte vypnuté, ak neprenášate kamery a oneskorenie vám neprekáža: nič iné v televízore to nepotrebuje. Vyžaduje ffmpeg a adresu Home Assistantu dostupnú z televízora.",
         "data": {
           "camera_casting": "Prenášať kamery cez LocalThings (ffmpeg)"
+        }
+      },
+      "simple_popups": {
+        "title": "Vyskakovacie oznámenia",
+        "description": "Niektoré televízory z rokov 2024 a 2025 prijmú správy odoslané entite Oznámenia, ale nikdy ich nezobrazia. Ak to robí aj váš, zapnite túto možnosť. LocalThings potom každú správu zobrazí ako jednoduché vyskakovacie okno, ktoré sa po niekoľkých sekundách samo zavrie.\n\nAk sa oznámenia na televízore už zobrazujú, nechajte ju vypnutú.",
+        "data": {
+          "simple_popups": "Zobrazovať oznámenia ako jednoduché vyskakovacie okná"
         }
       },
       "push_input_changes": {

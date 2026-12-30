@@ -3319,6 +3319,7 @@
           "forget_learned_modes": "Zaboravi zapamćene režime",
           "debug_write": "Otklanjanje grešaka: upisivanje u resurs",
           "camera_casting": "Prenos kamera",
+          "simple_popups": "Iskačuća obaveštenja",
           "push_input_changes": "Trenutne promene ulaza",
           "wake_mac": "Wake-on-LAN adresa",
           "freezer_door": "Vrata zamrzivača",
@@ -3407,6 +3408,13 @@
         "description": "Kada prenesete kameru na ovaj televizor, Home Assistant je obično služi preko sopstvenog strima, koji televizor baferuje oko 20 sekundi. Uključite ovo da bi LocalThings pokrenuo ffmpeg i sam služio kameru, čime se kašnjenje smanjuje na nekoliko sekundi.\n\nOvo dodaje dve krajnje tačke na veb server Home Assistant-a. Televizor otvara strim nasumičnim jednokratnim linkom, jer ne može da se prijavi. Ostavite isključeno osim ako prenosite kamere i kašnjenje vam je bitno: ništa drugo na televizoru to ne zahteva. Potrebni su ffmpeg i Home Assistant URL dostupan televizoru.",
         "data": {
           "camera_casting": "Prenosi kamere preko LocalThings-a (ffmpeg)"
+        }
+      },
+      "simple_popups": {
+        "title": "Iskačuća obaveštenja",
+        "description": "Neki televizori iz 2024. i 2025. prihvataju poruke poslate entitetu Obaveštenja, ali ih nikada ne prikažu. Ako vaš radi to, uključite ovo. LocalThings tada prikazuje svaku poruku kao jednostavan iskačući prozor koji se sam zatvara posle nekoliko sekundi.\n\nOstavite isključeno ako se obaveštenja već pojavljuju na televizoru.",
+        "data": {
+          "simple_popups": "Prikazuj obaveštenja kao jednostavne iskačuće prozore"
         }
       },
       "push_input_changes": {
