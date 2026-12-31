@@ -65,6 +65,9 @@ class AVControl:
 
     _NOTIFY_REGISTER_SETTLE_S = 3.0
     _WAKE_WINDOW_S = 120.0
+    # A turn-on asked again this long after the last packet sends another: a TV
+    # still shutting down ignores the packet, then goes to standby.
+    _WAKE_AGAIN_S = 5.0
     # Least time between look-ups after a wake; paces only look-ups that fail at once.
     _WAKE_REFRESH_S = 2.0
     # The switch write in network standby; the TV answers it in under 0.5 s.
@@ -92,6 +95,9 @@ class AVControl:
         self._wake_task: asyncio.Task | None = None
         # The MACs _wake_task resends to.
         self._woken_macs: list[str] = []
+        # When the last requested packet went out; _wake_task looks for
+        # _WAKE_WINDOW_S from then.
+        self._woken_at = 0.0
         self.coming_on = TvTurnOn(coordinator)
         self._closed = False
         # The device registry's MAC, looked up once per registry change:
@@ -439,12 +445,15 @@ class AVControl:
         async with self._wake_lock:
             if self._closed or self.hass.is_stopping:
                 return
+            again = False
             if self._wake_task is not None and not self._wake_task.done():
-                if macs == self._woken_macs:
-                    self._log.debug("Wake-on-LAN already in progress; not sending again")
+                again = macs == self._woken_macs
+                if again and time.monotonic() - self._woken_at < self._WAKE_AGAIN_S:
+                    self._log.debug("Wake-on-LAN sent just now; not sending again")
                     return
-                # The user set another address since; the old wake is no use.
-                self._wake_task.cancel()
+                if not again:
+                    # The user set another address since; the old wake is no use.
+                    self._wake_task.cancel()
             targets = await wol.async_targets(self.hass, self._coordinator._entry.data[CONF_HOST])
             if self._closed or self.hass.is_stopping:
                 return
@@ -465,6 +474,11 @@ class AVControl:
             if self._closed or self.hass.is_stopping:
                 return
             self._log.info("sent Wake-on-LAN to %s via %s", ", ".join(macs), ", ".join(targets))
+            self._woken_at = time.monotonic()
+            if again and self._wake_task is not None and not self._wake_task.done():
+                # The follow-up already running looks for longer.
+                self.coming_on.expect_on()
+                return
             # A projector answers in standby on the same session (#1054), so
             # the regular sub-poll sees its switch turn on; nothing to look for.
             monitor = self._coordinator.is_monitor()
@@ -524,9 +538,8 @@ class AVControl:
             if coordinator._session is not None and not keep:
                 await self.hass.async_add_executor_job(coordinator._close_session)
             coordinator._consecutive_poll_timeouts = 0
-        deadline = time.monotonic() + self._WAKE_WINDOW_S
         written = seen_standby = False
-        while (started := time.monotonic()) < deadline:
+        while (started := time.monotonic()) < self._woken_at + self._WAKE_WINDOW_S:
             coordinator._next_rediscovery_ts = 0.0
             await coordinator.async_refresh()
             if self._answering():
