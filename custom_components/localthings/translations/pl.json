@@ -737,6 +737,15 @@
           "02": "Nocny"
         }
       },
+      "download_cycle": {
+        "name": "Pobrany program",
+        "state": {
+          "8d": "Garnki i patelnie",
+          "8e": "Tworzywa sztuczne",
+          "8f": "Dziecięce",
+          "13": "Naczynia do picia"
+        }
+      },
       "dispense_type": {
         "name": "Rodzaj nalewania"
       },

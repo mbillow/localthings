@@ -737,6 +737,15 @@
           "02": "Noćno"
         }
       },
+      "download_cycle": {
+        "name": "Preuzeti program",
+        "state": {
+          "8d": "Šerpe i tiganji",
+          "8e": "Plastika",
+          "8f": "Nega beba",
+          "13": "Posuđe za piće"
+        }
+      },
       "dispense_type": {
         "name": "Tip doziranja"
       },

@@ -737,6 +737,15 @@
           "02": "Éjszakai"
         }
       },
+      "download_cycle": {
+        "name": "Letöltött program",
+        "state": {
+          "8d": "Lábasok és serpenyők",
+          "8e": "Műanyag",
+          "8f": "Babaedények",
+          "13": "Poharak"
+        }
+      },
       "dispense_type": {
         "name": "Adagolás típusa"
       },

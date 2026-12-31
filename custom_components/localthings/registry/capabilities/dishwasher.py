@@ -22,6 +22,7 @@ from .laundry import (
     bool_option_write,
     cycle_select,
     drum_clean_cycles_remaining,
+    hex_pairs,
     option_value,
     option_write,
 )
@@ -243,6 +244,39 @@ def consumer_model(resources):
     return match.group(1) if match else None
 
 
+_DOWNLOAD_SLOT = "DownloadCourseList"
+
+
+def _download_cycles(resources):
+    """The extra cycles the panel's Download Cycle can hold."""
+    options = (resources.get("/course/vs/0") or {}).get(_OPTIONS)
+    return hex_pairs(option_value(options, "CloudExtraCourse") or "")
+
+
+def _download_cycle(rep):
+    return option_value(rep.get(_OPTIONS), _DOWNLOAD_SLOT)
+
+
+def _download_cycle_write(p, rep, href=None, resources=None):
+    if p not in _download_cycles({"/course/vs/0": rep}):
+        return None
+    return ["course", "vs", "0"], {_OPTIONS: option_write(_DOWNLOAD_SLOT, p)}
+
+
+# Which extra cycle the panel's Download Cycle runs. Written both ways on a
+# DW60DG790I00U1, which kept every other option (#1382).
+DOWNLOAD_CYCLE = SelectDesc(
+    key="download_cycle",
+    icon="mdi:download-circle-outline",
+    entity_category="config",
+    options=_download_cycles,
+    exists_fn=lambda rep, resources: (
+        _download_cycle(rep) is not None and bool(_download_cycles(resources))
+    ),
+    rep_fn=_download_cycle,
+    write_fn=_download_cycle_write,
+)
+
 CYCLE_OPTIONS = Capability(
     href="/course/vs/0",
     entities=(
@@ -251,6 +285,7 @@ CYCLE_OPTIONS = Capability(
             icon="mdi:dishwasher",
             variant_fn=consumer_model,
         ),
+        DOWNLOAD_CYCLE,
         dataclasses.replace(
             bool_option_switch("storm_wash", "mdi:weather-lightning-rainy", "StormWashZone"),
             # A DW60DG790I00U1 has no Storm Wash and no such token (#1382).

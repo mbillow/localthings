@@ -737,6 +737,15 @@
           "02": "Night"
         }
       },
+      "download_cycle": {
+        "name": "Download cycle",
+        "state": {
+          "8d": "Pots and pans",
+          "8e": "Plastic",
+          "8f": "Baby Care",
+          "13": "Drinkware"
+        }
+      },
       "dispense_type": {
         "name": "Dispense type"
       },

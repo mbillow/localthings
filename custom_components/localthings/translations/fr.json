@@ -737,6 +737,15 @@
           "02": "Nuit"
         }
       },
+      "download_cycle": {
+        "name": "Programme téléchargé",
+        "state": {
+          "8d": "Casseroles et poêles",
+          "8e": "Plastique",
+          "8f": "Spécial bébé",
+          "13": "Contenants à boisson"
+        }
+      },
       "dispense_type": {
         "name": "Type de distribution"
       },

@@ -737,6 +737,15 @@
           "02": "Noturno"
         }
       },
+      "download_cycle": {
+        "name": "Ciclo baixado",
+        "state": {
+          "8d": "Panelas e frigideiras",
+          "8e": "Plástico",
+          "8f": "Baby Care",
+          "13": "Copos e xícaras"
+        }
+      },
       "dispense_type": {
         "name": "Tipo de água a servir"
       },
