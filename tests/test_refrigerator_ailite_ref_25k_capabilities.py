@@ -90,3 +90,11 @@ def test_compartment_autodoor_hrefs_are_coverage_only():
     assert fridge.AUTO_DOOR_VARIANT.match_fn is not None
     for href in ("/autodoor/cooler/vs/0", "/autodoor/freezer/vs/0"):
         assert fridge.AUTO_DOOR_VARIANT.match_fn(resources[href], resources)
+
+
+def test_a_hidden_light_toggle_gets_no_switch():
+    """The board flags lightControl as hidden (#1385); its dimming isn't."""
+    state = _state()
+    assert "cabinet_light_switch" not in state
+    assert "cabinet_light_dim" in state
+    assert state["vacation_mode"] is False

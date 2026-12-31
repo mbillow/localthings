@@ -19,7 +19,6 @@
     "sensor.selfcheck_status": {"href": "/selfcheck/vs/0", "value": "Ready"},
     "switch.ai_energy_level": {"href": "/energy/ailevel/vs/0", "value": true},
     "switch.cabinet_light_dim": {"href": "/cabinet/light/total/vs/0", "value": true},
-    "switch.cabinet_light_switch": {"href": "/cabinet/light/total/vs/0", "value": false},
     "switch.fridge_sound": {"href": "/status/lock/vs/0", "value": true},
     "switch.night_lighting_schedule": {"href": "/cabinet/light/enhanced/vs/0", "value": false},
     "switch.rapid_freezing": {"href": "/refrigeration/vs/0", "value": false},

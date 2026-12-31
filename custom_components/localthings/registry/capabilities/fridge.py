@@ -997,6 +997,10 @@ CABINET_LIGHT = Capability(
             key="cabinet_light_switch",
             field="x.com.samsung.da.lightControl",
             icon="mdi:fridge-outline",
+            # The board's own flag to leave the toggle out (#1385).
+            exists_fn=lambda rep, resources: (
+                str(rep.get("x.com.samsung.da.lightControl.hide")).lower() != "true"
+            ),
             value_fn=lambda v: v == "On",
             write_fn=_cabinet_light_write,
         ),
@@ -1174,17 +1178,21 @@ def _water_filter_token_reported(rep, resources):
     )
 
 
-# Vacation mode is a token in the same modes list (#698's DONGLE_0281 and
-# #78's RR40M7165WW advertise RVACATION_ON/OFF; newer boards list only a
-# VACATION_MODE_CONTROL flag and stay out). Never seen on. The write sends
+# Vacation mode is a token in the same modes list. Older boards advertise
+# RVACATION_ON/OFF, newer ones a VACATION_MODE_CONTROL flag. The write sends
 # the token alone, as the AC mode writes do, so the read-only status tokens
 # beside it (KIMCHIT_RIPE_REMAIN_255:255, ...) are never echoed back as
-# commands; unconfirmed on hardware.
+# commands. An AILITE_REF_25K took it both ways and kept those tokens (#1385).
 _VACATION_PREFIX = "RVACATION_"
 
 
 def _vacation_supported(rep, resources):
-    return is_stub_rep(rep) or "RVACATION_ON" in (rep.get("x.com.samsung.da.supportedModes") or ())
+    if is_stub_rep(rep):
+        return True
+    supported = rep.get("x.com.samsung.da.supportedModes") or ()
+    return "RVACATION_ON" in supported or (
+        "VACATION_MODE_CONTROL" in supported and _vacation_on(rep) is not None
+    )
 
 
 def _vacation_on(rep):
