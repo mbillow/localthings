@@ -1,0 +1,297 @@
+{
+  "notes": [
+    "TP6X_WV9900M FlexWash (issue #1375), both washers behind one address: the main drum at instance 0 and the top Flex washer at instance 1. Its only type hint is the deviceSubType Dual_Wash. Idle, off."
+  ],
+  "identity": {
+    "manufacturer": "Samsung",
+    "resources": {
+      "/oic/p": {},
+      "/oic/d": {},
+      "/oic/res": []
+    }
+  },
+  "device0": [
+    {
+      "href": "/operational/state/vs/0",
+      "rep": {
+        "x.com.samsung.da.delayEndTime": "00:00:00",
+        "x.com.samsung.da.progress": "None",
+        "x.com.samsung.da.progressPercentage": 1,
+        "x.com.samsung.da.remainingTime": "00:45:00",
+        "x.com.samsung.da.state": "Ready",
+        "x.com.samsung.da.supportedProgress": [
+          "None",
+          "Weightsensing",
+          "Wash",
+          "Rinse",
+          "Spin",
+          "Finish"
+        ]
+      }
+    },
+    {
+      "href": "/kidslock/vs/0",
+      "rep": {
+        "x.com.samsung.da.kidsLock": "Ready"
+      }
+    },
+    {
+      "href": "/power/vs/0",
+      "rep": {
+        "x.com.samsung.da.power": "Off"
+      }
+    },
+    {
+      "href": "/course/vs/0",
+      "rep": {
+        "x.com.samsung.da.options": [
+          "EnergyKW_396",
+          "DrumCleanLog_2024-03-24T01:22:22_041|2024-07-28T19:23:14_040|2024-11-29T06:58:55_042|2025-03-21T17:39:50_040|2025-07-18T18:22:22_041|2025-10-16T17:38:15_040|2026-01-29T05:24:45_041|2026-05-11T18:52:09_042|2026-08-22T17:50:55_041|2026-12-04T03:16:45_040",
+          "TimeSync_NotSupported",
+          "NoCheck_SC",
+          "QRatorInfo_WV9900M/DC92-01980A_0010|20020001001111420203000000000000",
+          "Course_01",
+          "DeviceType_0146",
+          "SteamWash_Disable",
+          "UsagesDB_ok",
+          "LaundryOutTime_0",
+          "AddGarmentIndicator_Off",
+          "EnergyLevelSet_0502040305020303030201020105",
+          "SeamlessControl_Disable",
+          "KidsLockBypass_On",
+          "WashingTimes_9",
+          "DrumCleanProposal_40",
+          "DetergentOnce_0",
+          "DetergentLeft_0",
+          "DetergentBase_0",
+          "DetergentAlarm_Off",
+          "SpecialFunction_4",
+          "AvailableDelayTime_45",
+          "DetergentType_0",
+          "DetergentTotal_0",
+          "LaundryPlannerUserSetTime_0",
+          "ProgressTimeSet_4205A08202B2A2023A"
+        ],
+        "x.com.samsung.da.supportedOptions": [
+          "401833E923FA43BC33E9C843E923FA53FC53EAA831E923FA43FC33EA98520923FA43FC33EA2810E920FA207C33E9E830E923FA21FC33E94831E923FA43FC33EA5830E923FA20FC33E9F831E913FA43FC13EAB8106913FA43FC33EA3830E923FA207C33E9D8000913FA43FC000B185209204A520C000"
+        ]
+      }
+    },
+    {
+      "href": "/washer/vs/0",
+      "rep": {
+        "x.com.samsung.da.rinseCycles": "2",
+        "x.com.samsung.da.soilLevel": "Normal",
+        "x.com.samsung.da.spinLevel": "High",
+        "x.com.samsung.da.supportedRinseCycles": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "x.com.samsung.da.supportedSoilLevel": [
+          "None",
+          "ExtraLight",
+          "Light",
+          "Normal",
+          "Heavy",
+          "ExtraHeavy"
+        ],
+        "x.com.samsung.da.supportedSpinLevel": [
+          "RinseHold",
+          "NoSpin",
+          "Low",
+          "Medium",
+          "High",
+          "ExtraHigh"
+        ],
+        "x.com.samsung.da.supportedWaterTemperature": [
+          "None",
+          "Cold",
+          "Cool",
+          "Warm",
+          "Hot",
+          "ExtraHot"
+        ],
+        "x.com.samsung.da.waterTemperature": "Warm"
+      }
+    },
+    {
+      "href": "/remotectrl/vs/0",
+      "rep": {
+        "x.com.samsung.da.remoteControlEnabled": false
+      }
+    },
+    {
+      "href": "/information/vs/0",
+      "rep": {
+        "x.com.samsung.da.Versions": [
+          {
+            "x.com.samsung.da.id": "0",
+            "x.com.samsung.da.newVersionAvailable": false,
+            "x.com.samsung.da.number": "02096A200307(F217)",
+            "x.com.samsung.da.type": "Software"
+          },
+          {
+            "x.com.samsung.da.id": "1",
+            "x.com.samsung.da.newVersionAvailable": false,
+            "x.com.samsung.da.number": "18030926,18032670",
+            "x.com.samsung.da.type": "Firmware"
+          }
+        ],
+        "x.com.samsung.da.description": "TP6X_WASHER_DRUM",
+        "x.com.samsung.da.deviceSubType": "Dual_Wash",
+        "x.com.samsung.da.manufacturer": "Samsung Electronics",
+        "x.com.samsung.da.modelNum": "TP6X_WV9900M/DC92-01980A_0010|20198041|20020001001111420203000000000000",
+        "x.com.samsung.da.serialNum": "**REDACTED**"
+      }
+    },
+    {
+      "href": "/diagnosis/vs/0",
+      "rep": {
+        "x.com.samsung.da.diagnosisStart": "Ready"
+      }
+    },
+    {
+      "href": "/alarms/vs/0",
+      "rep": {
+        "x.com.samsung.da.items": []
+      }
+    },
+    {
+      "href": "/energy/consumption/vs/0",
+      "rep": {
+        "x.com.samsung.da.cumulativePower": 215400
+      }
+    }
+  ],
+  "seeds": {
+    "/device/1": [
+      {
+        "href": "/operational/state/vs/1",
+        "rep": {
+          "x.com.samsung.da.delayEndTime": "00:00:00",
+          "x.com.samsung.da.progress": "None",
+          "x.com.samsung.da.progressPercentage": 1,
+          "x.com.samsung.da.remainingTime": "00:43:00",
+          "x.com.samsung.da.state": "Ready",
+          "x.com.samsung.da.supportedProgress": [
+            "None",
+            "Wash",
+            "Rinse",
+            "Spin",
+            "Finish"
+          ]
+        }
+      },
+      {
+        "href": "/kidslock/vs/1",
+        "rep": {
+          "x.com.samsung.da.kidsLock": "Ready"
+        }
+      },
+      {
+        "href": "/power/vs/1",
+        "rep": {
+          "x.com.samsung.da.power": "Off"
+        }
+      },
+      {
+        "href": "/course/vs/1",
+        "rep": {
+          "x.com.samsung.da.options": [
+            "EnergyKW_396",
+            "DrumCleanLog_2021-09-01T20:09:24_021",
+            "TimeSync_NotSupported",
+            "NoCheck_SC",
+            "QRatorInfo_WV9900M/DC92-02089A_0010|20020001001111000203000000000000",
+            "Course_01",
+            "DeviceType_0146",
+            "UsagesDB_ok",
+            "LaundryOutTime_0",
+            "AddGarmentIndicator_Off",
+            "EnergyLevelSet_050202030105",
+            "SeamlessControl_Disable",
+            "KidsLockBypass_On",
+            "WashingTimes_11",
+            "DrumCleanProposal_20",
+            "DetergentOnce_0",
+            "DetergentLeft_0",
+            "DetergentBase_0",
+            "DetergentAlarm_Off",
+            "SpecialFunction_4",
+            "AvailableDelayTime_43",
+            "DetergentType_0",
+            "DetergentTotal_0",
+            "LaundryPlannerUserSetTime_0",
+            "ProgressTimeSet_4204EC8202EEA2023A"
+          ],
+          "x.com.samsung.da.supportedOptions": [
+            "1018206A28106A382069D8000918204"
+          ]
+        }
+      },
+      {
+        "href": "/washer/vs/1",
+        "rep": {
+          "x.com.samsung.da.supportedWaterTemperature": [
+            "None",
+            "Cold",
+            "Warm"
+          ],
+          "x.com.samsung.da.waterTemperature": "Warm"
+        }
+      },
+      {
+        "href": "/remotectrl/vs/1",
+        "rep": {
+          "x.com.samsung.da.remoteControlEnabled": false
+        }
+      },
+      {
+        "href": "/information/vs/1",
+        "rep": {
+          "x.com.samsung.da.Versions": [
+            {
+              "x.com.samsung.da.id": "0",
+              "x.com.samsung.da.newVersionAvailable": false,
+              "x.com.samsung.da.number": "02096A200307(F217)",
+              "x.com.samsung.da.type": "Software"
+            },
+            {
+              "x.com.samsung.da.id": "1",
+              "x.com.samsung.da.newVersionAvailable": false,
+              "x.com.samsung.da.number": "18030926,18032670",
+              "x.com.samsung.da.type": "Firmware"
+            }
+          ],
+          "x.com.samsung.da.description": "TP6X_WASHER_TOPLOAD",
+          "x.com.samsung.da.deviceSubType": "Dual_Wash",
+          "x.com.samsung.da.manufacturer": "Samsung Electronics",
+          "x.com.samsung.da.modelNum": "TP6X_WV9900M/DC92-02089A_0010|20198041|20020001001111000203000000000000",
+          "x.com.samsung.da.deviceName": "Washer"
+        }
+      },
+      {
+        "href": "/diagnosis/vs/1",
+        "rep": {
+          "x.com.samsung.da.diagnosisStart": "Ready"
+        }
+      },
+      {
+        "href": "/alarms/vs/1",
+        "rep": {
+          "x.com.samsung.da.items": []
+        }
+      },
+      {
+        "href": "/connected/vs/1",
+        "rep": {
+          "x.com.samsung.da.connected": "On"
+        }
+      }
+    ]
+  }
+}

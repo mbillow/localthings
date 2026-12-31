@@ -196,6 +196,8 @@ class TestForDeviceBySubtype:
             ("TP6X_WASHER", "Washer", "washer"),
             # FlexDry's sections (#649) name no consumer model either.
             ("TP6X_DRYER_DRUM", "Dryer", "dryer"),
+            # FlexWash (#1375): two washers behind one address.
+            ("TP6X_WASHER_DRUM", "Dual_Wash", "washer"),
         ],
     )
     def test_a_record_with_no_model_token_types_by_its_subtype(

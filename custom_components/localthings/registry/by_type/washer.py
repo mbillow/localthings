@@ -1,6 +1,6 @@
 """Washer device registry."""
 
-from ..capabilities import common, dishwasher, ignored, laundry, washer
+from ..capabilities import common, cooktop, dishwasher, ignored, laundry, washer
 from ._base import DeviceRegistry, _build
 from ._laundry import AWM_M64_IGNORED, AWM_M64_SOUND, REMOTE_MANAGEMENT_IGNORED
 
@@ -28,6 +28,8 @@ REGISTRY = DeviceRegistry(
             common.FILTER_STATUS,
             washer.WASHER_OPERATIONAL_STATE,
             dishwasher.DIAGNOSIS,
+            # The cloud link, on a FlexWash's upper washer (#1375).
+            cooktop.COOKTOP_CONNECTED,
         ]
     ),
 )
