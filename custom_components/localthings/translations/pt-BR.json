@@ -3523,6 +3523,10 @@
       "title": "Cobertura incompleta de funções para {device_name}",
       "description": "Este dispositivo não tem cobertura completa de funções. O tipo de aparelho não foi reconhecido ou alguns recursos que ele expõe ainda não foram mapeados. Ele continuará funcionando com o que já é compatível. Primeiro, atualize o LocalThings para a versão mais recente e reinicie o Home Assistant, pois este dispositivo talvez já seja compatível. Você pode ajudar a ampliar o suporte acessando Configurações > Dispositivos e serviços > {device_name} > menu (canto superior direito) > Baixar diagnóstico e anexando o arquivo a uma issue com o modelo indicado no link."
     },
+    "likely_stuck": {
+      "title": "{device_name} continua recusando conexões",
+      "description": "{device_name} está na rede, mas recusou todas as conexões por vários minutos, então o módulo de rede provavelmente travou. O LocalThings agora tenta com menos frequência, e as entidades ficam indisponíveis até que ele aceite uma conexão.\n\nDesligue o aparelho da tomada por 30 segundos e ligue-o novamente. Este aviso some quando o LocalThings se conectar.\n\nSe continuar acontecendo, informe o problema com um download de diagnóstico: Configurações > Dispositivos e serviços > {device_name} > o menu (canto superior direito) > Baixar diagnósticos."
+    },
     "cloud_courses_undiscovered": {
       "title": "Ciclos baixados não configurados para {device_name}",
       "description": "{device_name} tem {pending} de {total} ciclo(s) baixado(s) que o Home Assistant ainda não pode oferecer. Um ciclo baixado só pode ser usado depois que o aparelho tiver sido detectado com ele carregado — na tela \"Baixar ciclos\" do aplicativo SmartThings, não na tela \"Ciclo\" — e você tiver dado um nome a ele.\n\nPara configurá-los, acesse Configurações > Dispositivos e serviços > LocalThings > {device_name} > Configurar > Baixar ciclos e siga as instruções.\n\nNão usa ciclos baixados? Acesse Configurar > Configurações do dispositivo e desative \"Oferecer ciclos baixados\" para silenciar este lembrete permanentemente."

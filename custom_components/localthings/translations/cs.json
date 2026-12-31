@@ -3523,6 +3523,10 @@
       "title": "Neúplné pokrytí funkcí pro {device_name}",
       "description": "Toto zařízení nemá úplné pokrytí funkcí. Buď nebyl rozpoznán jeho typ spotřebiče, nebo některé jím poskytované prostředky ještě nejsou namodelovány. Bude i nadále fungovat se vším, co je již podporováno. Nejprve aktualizujte LocalThings na nejnovější verzi a restartujte Home Assistant, protože toto zařízení už může být podporováno. Podporu můžete pomoci rozšířit tak, že přejdete do Nastavení > Zařízení a služby > {device_name} > nabídka (vpravo nahoře) > Stáhnout diagnostiku a poté ji vložíte do odkazované šablony issue."
     },
+    "likely_stuck": {
+      "title": "{device_name} stále odmítá připojení",
+      "description": "{device_name} je v síti, ale už několik minut odmítá každé připojení, takže se jeho síťový modul pravděpodobně zasekl. LocalThings to teď zkouší méně často a entity jsou nedostupné, dokud spotřebič připojení nepřijme.\n\nOdpojte spotřebič na 30 sekund od proudu a znovu ho zapněte. Toto upozornění zmizí, jakmile se LocalThings připojí.\n\nPokud se to opakuje, nahlaste to a přiložte diagnostiku: Nastavení > Zařízení a služby > {device_name} > nabídka (vpravo nahoře) > Stáhnout diagnostiku."
+    },
     "cloud_courses_undiscovered": {
       "title": "Stažené cykly nejsou nastaveny pro {device_name}",
       "description": "{device_name} má {pending} z {total} stažených cyklů, které Home Assistant zatím nemůže nabídnout. Stažený cyklus lze použít až poté, co byl na zařízení zjištěn načtený -- na obrazovce „Stažené cykly“ v aplikaci SmartThings, ne na obrazovce „Cyklus“ -- a co jste mu dali název.\n\nChcete-li je nastavit, přejděte do Nastavení > Zařízení a služby > LocalThings > {device_name} > Konfigurovat > Stažené cykly a postupujte podle pokynů.\n\nStažené cykly nepoužíváte? Přejděte místo toho do Konfigurovat > Nastavení zařízení a vypněte „Nabízet stažené cykly“, čímž toto připomenutí natrvalo umlčíte."

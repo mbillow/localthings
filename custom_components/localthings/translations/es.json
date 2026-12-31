@@ -351,6 +351,10 @@
       "title": "Cobertura de capacidades incompleta para {device_name}",
       "description": "A este dispositivo le falta cobertura completa de capacidades. O su tipo de electrodoméstico no fue reconocido, o algunos de los recursos que expone aún no están modelados. Seguirá funcionando con lo que ya está soportado. Primero, actualiza LocalThings a la última versión y reinicia Home Assistant, porque puede que ya cubra este dispositivo. Puedes ayudar a ampliar el soporte yendo a Ajustes > Dispositivos y servicios > {device_name} > el menú (arriba a la derecha) > Descargar diagnósticos, y reportándolo con la plantilla de incidencia enlazada."
     },
+    "likely_stuck": {
+      "title": "{device_name} sigue rechazando las conexiones",
+      "description": "{device_name} está en la red, pero ha rechazado todas las conexiones durante varios minutos, así que es probable que su módulo de red esté bloqueado. LocalThings lo intenta ahora con menos frecuencia y sus entidades no estarán disponibles hasta que acepte una conexión.\n\nCorta la corriente del aparato durante 30 segundos y vuelve a conectarla. Este aviso desaparece cuando LocalThings se conecta.\n\nSi sigue ocurriendo, infórmalo con una descarga de diagnósticos: Ajustes > Dispositivos y servicios > {device_name} > el menú (arriba a la derecha) > Descargar diagnósticos."
+    },
     "cloud_courses_undiscovered": {
       "title": "Ciclos descargados sin configurar para {device_name}",
       "description": "{device_name} tiene {pending} de {total} ciclos descargados que Home Assistant todavía no puede ofrecer. Un ciclo descargado solo se puede usar una vez que el dispositivo se ha visto con él cargado -- en la pantalla \"Descarga de Programas\" de la app SmartThings, no en la de \"Ciclo\" -- y le has dado un nombre.\n\nPara configurarlos, ve a Ajustes > Dispositivos y servicios > LocalThings > {device_name} > Configurar > Ciclos descargados y sigue las instrucciones que aparecen allí.\n\n¿No usas ciclos descargados? Ve a Configurar > Ajustes del dispositivo y desactiva \"Ofrecer ciclos descargados\" para silenciar este aviso definitivamente."

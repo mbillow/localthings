@@ -32,6 +32,7 @@ from homeassistant.util import dt as dt_util
 from smartthings_local.errors import (
     EndpointError,
     FragmentLimitTimeoutError,
+    HandshakeRefusedError,
     PeerInitiatedHandshakeError,
     SessionClosedError,
     SessionError,
@@ -87,6 +88,7 @@ from .const import (
     POWER_ISSUE,
     READ_MODE_MFL_PER_HREF,
     READ_MODE_PER_HREF,
+    STUCK_ISSUE,
     SUMMARY_INTERVAL_S,
     TRANSPORT_LEGACY_HTTP,
     TROUBLESHOOTING_URL,
@@ -101,6 +103,7 @@ from .devices import device_info_get, device_info_set, device_info_with, set_via
 from .learned import LEARNABLE, LearnedModes, persist
 from .observe import GRACE_PERIOD_S, MODE_OBSERVE, MODE_POLL, ObserveManager
 from .playback import PlaybackController
+from .refusals import HandshakeHeldOff, RefusalTracker
 from .registration import Registration, bound_id, by_id, is_included, is_late
 from .registry import CAPABILITIES
 from .registry.adapter import flatten
@@ -857,6 +860,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._search_cancel = threading.Event()
         self._found_by_search: int | None = None
         self._search_unproven = False
+        # Whether it keeps refusing the handshake, and how long to leave it be.
+        self._refusals = RefusalTracker()
         # The last values were dropped this outage, so they stay dropped until
         # the device answers again.
         self._stopped_carrying = False
@@ -1057,6 +1062,61 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         issue = ir.async_get(self.hass).async_get_issue(DOMAIN, issue_id)
         if issue is not None and issue.dismissed_version is None:
             ir.async_delete_issue(self.hass, DOMAIN, issue_id)
+
+    def _note_refusal(self, e: Exception) -> None:
+        """Count a cycle's failure towards a likely stuck appliance, and raise
+        the repair when it is one. AV boards are left out: whether a TV in
+        standby refuses for hours is not known."""
+        if self._av_flat or isinstance(e, HandshakeHeldOff):
+            return
+        if not isinstance(e, HandshakeRefusedError):
+            if self._refusals.failed_otherwise():
+                # No longer refusing, so the repair's text doesn't describe it.
+                self._withdraw_issue(f"{STUCK_ISSUE}_{self._entry.entry_id}")
+            return
+        # Either means a session has opened on this entry before; a restart
+        # loads a stuck appliance from its snapshot.
+        if not (self._discovered or self.rehydrated):
+            return
+        if not self._refusals.refused(time.monotonic()):
+            return
+        # It answers, so it isn't the switched-off appliance carrying is for.
+        self._stopped_carrying = True
+        self._log.warning(
+            "the appliance has answered handshakes only with a refusal for %d minutes or more, "
+            "so it is likely stuck; trying less often until it accepts one",
+            self._refusals.STUCK_AFTER_S // 60,
+        )
+        ir.async_create_issue(
+            self.hass,
+            DOMAIN,
+            f"{STUCK_ISSUE}_{self._entry.entry_id}",
+            is_fixable=False,
+            severity=ir.IssueSeverity.WARNING,
+            translation_key=STUCK_ISSUE,
+            translation_placeholders={"device_name": self._entry.title},
+        )
+
+    def _hold_off_if_stuck(self) -> None:
+        """Raise HandshakeHeldOff while a likely stuck appliance is left be,
+        unless it shows signs of a restart. Blocking."""
+        if not self._refusals.holding(time.monotonic()):
+            return
+        try:
+            moved, answered = probing.moved_secure_port(
+                self._entry.data[CONF_HOST],
+                self._entry.data[CONF_PORT],
+                self._entry.data.get(CONF_OCF_DEVICE_ID),
+            )
+        except Exception as e:
+            self._log.debug("lookup of a likely stuck appliance failed: %s", e)
+            moved, answered = None, False
+        if self._refusals.restarted(answered, moved):
+            self._log.debug("the appliance looks restarted; trying a handshake now")
+            # So a stored port that went stale is followed in this same cycle.
+            self._next_rediscovery_ts = 0.0
+            return
+        raise HandshakeHeldOff("likely stuck; no handshake tried this cycle")
 
     @callback
     def async_clear_answered_issues(self) -> None:
@@ -2208,6 +2268,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._power_scale_dirty:
             await self._async_save_power_scale()
         self._closed = True
+        self._withdraw_issue(f"{STUCK_ISSUE}_{self._entry.entry_id}")
         if self._subpoll_task is not None:
             self._subpoll_task.cancel()
             self._subpoll_task = None
@@ -2340,6 +2401,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """
         if self._session is None:
             try:
+                self._hold_off_if_stuck()
                 self._connect_session()
             except Exception:
                 self._handshake_failed = True
@@ -4600,6 +4662,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._consecutive_poll_timeouts = 0
         self._answered_lookup = False
         self._stopped_carrying = False
+        self._refusals.reset()
+        self._withdraw_issue(f"{STUCK_ISSUE}_{self._entry.entry_id}")
         if self._last_state_discard is None and not self._av_flat:
             # Only the most recent close may be restored. Once the appliance
             # answers live, a state saved at an earlier close is stale: if HA
@@ -4629,6 +4693,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """
         self._failed_cycles += 1
         self._power_scale.interrupt()
+        self._note_refusal(e)
         self._pace_dark_polls(e)
         if self._failed_cycles == 1:
             self._log.info("%s: %s", what, e)
@@ -4768,6 +4833,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         type(e).__name__,
                         e,
                     )
+                    self._note_refusal(e)
+                    if self._stopped_carrying:
+                        # The last values were dropped; don't show them as live.
+                        raise UpdateFailed(f"poll failed: {e}") from e
                     return flatten(self.bound, self.entity_resources())
                 self._consecutive_poll_timeouts = 0
                 if self._handshake_failed:
