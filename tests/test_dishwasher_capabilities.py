@@ -434,3 +434,33 @@ def test_a_first_read_that_is_only_a_stub_decides_nothing():
     (hardness,) = dishwasher.WATER_HARDNESS.entities
     salt = next(e for e in dishwasher.ALARMS.entities if e.key == "salt_empty")
     assert hardness.late_evidence and salt.late_evidence
+
+
+class TestDownloadCycle:
+    """The slot takes only the extra cycles the board lists for it (#1382)."""
+
+    REP = _load_device("dishwasher_dw60bg750")["/course/vs/0"]
+
+    def test_it_offers_the_listed_cycles_and_reads_the_current_one(self):
+        desc = dishwasher.DOWNLOAD_CYCLE
+        assert desc.rep_fn is not None and callable(desc.options)
+        assert desc.options({"/course/vs/0": self.REP}) == ["8E", "8F", "8D", "13"]
+        assert desc.rep_fn(self.REP) == "8E"
+
+    def test_it_writes_only_its_token(self):
+        write = dishwasher.DOWNLOAD_CYCLE.write_fn
+        assert write is not None
+        assert write("13", self.REP) == (
+            ["course", "vs", "0"],
+            {"x.com.samsung.da.options": ["DownloadCourseList_13"]},
+        )
+        assert write("84", self.REP) is None
+
+    def test_a_first_read_that_is_only_a_stub_is_not_final(self):
+        assert dishwasher.DOWNLOAD_CYCLE.late_evidence
+
+    def test_a_dishwasher_without_the_slot_gets_none(self):
+        exists = dishwasher.DOWNLOAD_CYCLE.exists_fn
+        assert exists is not None
+        resources = _load_device("dishwasher")
+        assert not exists(resources["/course/vs/0"], resources)

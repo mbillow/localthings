@@ -737,6 +737,15 @@
           "02": "Noční"
         }
       },
+      "download_cycle": {
+        "name": "Stažený program",
+        "state": {
+          "8d": "Hrnce a pánve",
+          "8e": "Plast",
+          "8f": "Dětské potřeby",
+          "13": "Nádobí na pití"
+        }
+      },
       "dispense_type": {
         "name": "Typ dávkování"
       },

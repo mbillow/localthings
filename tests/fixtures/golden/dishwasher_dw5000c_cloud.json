@@ -14,6 +14,7 @@
     "button.stop": {"href": "/operational/state/vs/0"},
     "number.delay_start_hours": {"href": "/operational/state/vs/0", "value": 0.0, "translation_key": "delay_start_hours", "unit": "h", "range": [0, 24, 1]},
     "select.cycle": {"href": "/course/vs/0", "value": "86", "translation_key": "dishwasher_cycle", "options": ["82", "83", "84", "85", "86", "90", "8E", "8D", "8F", "02"]},
+    "select.download_cycle": {"href": "/course/vs/0", "value": "8F", "options": ["8E", "8D", "8F", "02"]},
     "select.rinse_aid_dose": {"href": "/dishwasher/vs/0", "value": "0", "options": ["0", "1", "2", "3", "4", "5", "6"]},
     "select.wash_zone": {"href": "/dishwasher/vs/0", "value": "ON_ON", "options": ["OFF_ON", "ON_ON"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},

@@ -737,6 +737,15 @@
           "02": "Nacht"
         }
       },
+      "download_cycle": {
+        "name": "Downloadprogramma",
+        "state": {
+          "8d": "Potten en pannen",
+          "8e": "Kunststof",
+          "8f": "Babyverzorging",
+          "13": "Drinkgerei"
+        }
+      },
       "dispense_type": {
         "name": "Type dispenser"
       },

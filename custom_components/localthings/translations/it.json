@@ -737,6 +737,15 @@
           "02": "Notte"
         }
       },
+      "download_cycle": {
+        "name": "Ciclo scaricato",
+        "state": {
+          "8d": "Pentole e padelle",
+          "8e": "Plastica",
+          "8f": "Bambini",
+          "13": "Bicchieri e tazze"
+        }
+      },
       "dispense_type": {
         "name": "Tipo erogazione"
       },

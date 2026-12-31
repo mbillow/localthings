@@ -737,6 +737,15 @@
           "02": "Gece"
         }
       },
+      "download_cycle": {
+        "name": "İndirilen program",
+        "state": {
+          "8d": "Tencere ve tavalar",
+          "8e": "Plastik",
+          "8f": "Bebek bakımı",
+          "13": "Bardaklar"
+        }
+      },
       "dispense_type": {
         "name": "Dolum türü"
       },

@@ -737,6 +737,15 @@
           "02": "Nacht"
         }
       },
+      "download_cycle": {
+        "name": "Download-Programm",
+        "state": {
+          "8d": "Töpfe und Pfannen",
+          "8e": "Plastik",
+          "8f": "Babypflege",
+          "13": "Trinkflaschen"
+        }
+      },
       "dispense_type": {
         "name": "Ausgabetyp"
       },

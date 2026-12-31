@@ -1360,6 +1360,15 @@
           "02": "Nocturno"
         }
       },
+      "download_cycle": {
+        "name": "Ciclo descargado",
+        "state": {
+          "8d": "Ollas y sartenes",
+          "8e": "Plástico",
+          "8f": "Cuidado del bebé",
+          "13": "Vasos y copas"
+        }
+      },
       "dispense_type": {
         "name": "Tipo de dosificación"
       },

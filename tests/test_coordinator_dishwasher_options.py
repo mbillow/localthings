@@ -235,3 +235,44 @@ async def test_a_command_cancelled_during_the_read_drops_its_settle_guard(make) 
             await command
     assert coord._observe.settle_deadline(DISHWASHER) is None
     assert session.post_calls == []
+
+
+def _with_download_slot(make):
+    """No captured dishwasher has both the slot and a drying setting."""
+    coord, session = make("dishwasher")
+    course = _load_device("dishwasher")[COURSE]
+    slot = ["CloudExtraCourse_8E8D", "DownloadCourseList_8D"]
+    options = [*course[f"{DA}options"], *slot]
+    _load(coord, {**_load_device("dishwasher"), COURSE: {**course, f"{DA}options": options}})
+    return coord, session
+
+
+async def test_the_download_cycle_goes_out_with_drying_and_storm_wash(make) -> None:
+    coord, session = _with_download_slot(make)
+    await coord.async_send_command(_entity(coord, "download_cycle"), "8E")
+    ((path, elements),) = session.post_calls
+    assert path == ["device", "0"]
+    assert elements[1] == {"href": DISHWASHER, "rep": {f"{DA}heatedDry": "High"}}
+    assert elements[2]["href"] == COURSE
+    assert sorted(elements[2]["rep"][f"{DA}options"]) == [
+        "DownloadCourseList_8E",
+        "StormWashZone_On",
+    ]
+
+
+async def test_a_refused_download_cycle_batch_puts_drying_back(make) -> None:
+    coord, session = _with_download_slot(make)
+    session.refusals = 1
+    await coord.async_send_command(_entity(coord, "download_cycle"), "8E")
+    path, body = session.post_calls[1]
+    assert path == ["course", "vs", "0"]
+    assert "DownloadCourseList_8E" in body[f"{DA}options"]
+    assert session.post_calls[2:] == [DRYING, DRYING]
+
+
+async def test_a_download_cycle_without_a_drying_setting_goes_out_alone(make) -> None:
+    coord, session = make("dishwasher_dw60bg750")
+    await coord.async_send_command(_entity(coord, "download_cycle"), "13")
+    assert session.post_calls == [
+        (["course", "vs", "0"], {f"{DA}options": ["DownloadCourseList_13"]})
+    ]
