@@ -5035,9 +5035,14 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         canonical_href = "/" + "/".join(canonical_path)
         restated = desc.restate_fn(resources) if desc.restate_fn is not None else {}
         if desc.restate_fn is not None and restated:
-            live = await self._async_read_restated(
-                bound_entity.subdevice, restated, {write_href: previous_settle}
-            )
+            try:
+                live = await self._async_read_restated(
+                    bound_entity.subdevice, restated, {write_href: previous_settle}
+                )
+            except asyncio.CancelledError:
+                if cache_before_send:
+                    _write_failed()
+                raise
             restated = desc.restate_fn({**resources, **live})
         attempts = self._with_restated(bound_entity.subdevice, canonical_href, body, restated)
 
@@ -5081,9 +5086,15 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     **restated,
                     canonical_href: {**restated.get(canonical_href, {}), **body},
                 }
-                await self._async_put_back(
-                    bound_entity.subdevice, desc.put_back_fn(canonical_href, settings)
-                )
+                put_back = desc.put_back_fn(canonical_href, settings)
+                await self._async_put_back(bound_entity.subdevice, put_back, settle_s)
+                # Writes to another resource may have changed the option in
+                # turn; what was asked for has the last word.
+                if canonical_href not in dict(put_back) and not await self._took_effect(
+                    path_segs, body
+                ):
+                    self._log.debug("%s changed again; writing it once more", write_href)
+                    sent = await _send(path_segs, body)
             if (
                 remote_control_off
                 and not write_only
@@ -5164,16 +5175,27 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self._log.debug("reading the settings to keep failed: %s", err)
                 return {}
 
-    async def _async_put_back(self, subdevice: Subdevice, writes: list[tuple[str, dict]]) -> None:
-        """Send a descriptor's put_back_fn writes. The option itself has
-        landed, so a failure here is only logged."""
+    async def _async_put_back(
+        self, subdevice: Subdevice, writes: list[tuple[str, dict]], settle_s: float
+    ) -> None:
+        """Send a descriptor's put_back_fn writes, holding their values in the
+        cache as any write does, or the next option would read back what the
+        board had before them. The option itself has landed, so a failure is
+        only logged; the caller checks the option."""
         for href, body in writes:
             actual = subdevice.to_actual(href)
+            before = self._observe.settle_deadline(actual)
+            self._observe.apply(actual, body, source="optimistic")
+            armed = self._observe.mark_write_pending(actual, settle_s=settle_s)
             try:
                 await self._async_put(_href_to_path_segs(actual), body, actual)
-            except HomeAssistantError as err:
+            except (HomeAssistantError, asyncio.CancelledError) as err:
+                self._observe.restore_write_pending(actual, before, armed)
+                if isinstance(err, asyncio.CancelledError):
+                    raise
                 self._log.warning("restoring settings on %s failed: %s", actual, err)
                 return
+            self._observe.write_acknowledged(actual, armed)
 
     def _with_restated(
         self, subdevice: Subdevice, href: str, body: dict, restated: dict[str, dict]

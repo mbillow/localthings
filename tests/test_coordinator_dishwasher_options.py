@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from typing import ClassVar, cast
 from unittest.mock import AsyncMock
 
@@ -196,3 +197,41 @@ async def test_the_other_options_stay_in_the_cache(make) -> None:
     assert "StormWashZone_Off" in options
     assert "AutoDoorRelease_On" in options
     assert coord.resource(DISHWASHER)[f"{DA}heatedDry"] == "High"
+
+
+FLIPPED = {COURSE: {f"{DA}options": ["StormWashZone_On"]}}
+STORM_OFF = (["course", "vs", "0"], {f"{DA}options": ["StormWashZone_Off"]})
+
+
+async def test_storm_wash_is_written_again_when_the_put_back_undid_it(make) -> None:
+    """One of the two drying writes lost, or a board that resets Storm Wash
+    on each instead of flipping it."""
+    coord, session = make("dishwasher")
+    session.refusals = 1
+    session.live = FLIPPED
+    await coord.async_send_command(_entity(coord, "storm_wash"), "Off")
+    assert session.post_calls[1:] == [STORM_OFF, DRYING, DRYING, STORM_OFF]
+
+
+async def test_drying_put_back_is_not_read_back_by_the_next_option(make) -> None:
+    coord, session = make("dishwasher")
+    session.refusals = 1
+    await coord.async_send_command(_entity(coord, "storm_wash"), "Off")
+    stale = {**_load_device("dishwasher")[DISHWASHER], f"{DA}heatedDry": "Off"}
+    session.live = {DISHWASHER: stale}
+    await coord.async_send_command(_entity(coord, "sanitize"), "Off")
+    assert session.post_calls[-1] == _batch({"sanitize": "Off", "heatedDry": "High"}, "Off")
+
+
+async def test_a_command_cancelled_during_the_read_drops_its_settle_guard(make) -> None:
+    coord, session = make("dishwasher")
+    command = asyncio.ensure_future(coord.async_send_command(_entity(coord, "sanitize"), "Off"))
+    async with coord._session_lock:
+        for _ in range(5):
+            await asyncio.sleep(0)
+        assert coord._observe.settle_deadline(DISHWASHER) is not None
+        command.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await command
+    assert coord._observe.settle_deadline(DISHWASHER) is None
+    assert session.post_calls == []
