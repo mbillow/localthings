@@ -3523,6 +3523,10 @@
       "title": "Neúplné pokrytie funkcií pre {device_name}",
       "description": "Toto zariadenie nemá úplné pokrytie funkcií. Buď nebol rozpoznaný jeho typ spotrebiča, alebo niektoré prostriedky, ktoré poskytuje, ešte nie sú spracované. Naďalej bude fungovať so všetkými už podporovanými funkciami. Najprv aktualizujte LocalThings na najnovšiu verziu a reštartujte Home Assistant, pretože toto zariadenie už môže byť podporované. S rozšírením podpory môžete pomôcť tak, že prejdete do Nastavenia > Zariadenia a služby > {device_name} > ponuka (vpravo hore) > Stiahnuť diagnostiku a priložíte ju k hláseniu vytvorenému pomocou odkazovanej šablóny problému."
     },
+    "likely_stuck": {
+      "title": "{device_name} stále odmieta pripojenia",
+      "description": "{device_name} je v sieti, ale už niekoľko minút odmieta každé pripojenie, takže jeho sieťový modul sa pravdepodobne zasekol. LocalThings to teraz skúša menej často a entity sú nedostupné, kým spotrebič pripojenie neprijme.\n\nOdpojte spotrebič na 30 sekúnd od prúdu a znova ho zapnite. Toto upozornenie zmizne, keď sa LocalThings pripojí.\n\nAk sa to opakuje, nahláste to a priložte diagnostiku: Nastavenia > Zariadenia a služby > {device_name} > ponuka (vpravo hore) > Stiahnuť diagnostiku."
+    },
     "cloud_courses_undiscovered": {
       "title": "Stiahnuté cykly nie sú nastavené pre {device_name}",
       "description": "{device_name} má {pending} z {total} stiahnutých cyklov, ktoré Home Assistant zatiaľ nedokáže ponúknuť. Stiahnutý cyklus možno použiť až po tom, čo bol na spotrebiči zaznamenaný ako načítaný – na obrazovke „Stiahnuté cykly“ v aplikácii SmartThings, nie na obrazovke „Cyklus“ – a dostal názov.\n\nAk ich chcete nastaviť, prejdite do Nastavenia > Zariadenia a služby > LocalThings > {device_name} > Konfigurovať > Stiahnuté cykly a postupujte podľa pokynov.\n\nAk stiahnuté cykly nepoužívate, prejdite do Konfigurovať > Nastavenia zariadenia a vypnite možnosť „Ponúkať stiahnuté cykly“, čím toto pripomenutie natrvalo vypnete."

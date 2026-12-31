@@ -67,6 +67,7 @@ custom_components/localthings/
   coordinator.py       Polling and push updates, restoring state for an offline appliance, writes
   observe.py           CoAP Observe push updates on top of the coordinator
   powerscale.py        Measures by how much a refrigerator's power reads too high
+  refusals.py          Spots an appliance stuck refusing handshakes, and spaces out the attempts
   repairs.py           Fix flows for the repairs a user can act on
   diagnostics.py       The redacted diagnostics download
   services.py          The read_resource and write_resource actions

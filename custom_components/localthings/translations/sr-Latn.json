@@ -3523,6 +3523,10 @@
       "title": "Nepotpuna podrška za funkcije uređaja {device_name}",
       "description": "Ovom uređaju nedostaje potpuna podrška za sve funkcije. Ili tip aparata nije prepoznat, ili neki od resursa koje izlaže još uvek nisu modelovani. Nastaviće da radi sa funkcijama koje su već podržane. Prvo ažurirajte LocalThings na najnoviju verziju i ponovo pokrenite Home Assistant, jer je ovaj uređaj možda već podržan. Možete pomoći u proširenju podrške tako što ćete otići na Podešavanja > Uređaji i usluge > {device_name} > meni (gore desno) > Preuzmi dijagnostiku, a zatim je poslati koristeći priloženi šablon za tiket (issue template)."
     },
+    "likely_stuck": {
+      "title": "{device_name} stalno odbija veze",
+      "description": "{device_name} je na mreži, ali već nekoliko minuta odbija svaku vezu, pa je njegov mrežni modul verovatno blokiran. LocalThings sada pokušava ređe, a entiteti su nedostupni dok uređaj ne prihvati vezu.\n\nIsključite uređaj iz struje na 30 sekundi, pa ga ponovo uključite. Ovo obaveštenje nestaje kada se LocalThings poveže.\n\nAko se ponavlja, prijavite to i priložite dijagnostiku: Podešavanja > Uređaji i usluge > {device_name} > meni (gore desno) > Preuzmi dijagnostiku."
+    },
     "cloud_courses_undiscovered": {
       "title": "Preuzeti ciklusi nisu podešeni za {device_name}",
       "description": "{device_name} ima {pending} od ukupno {total} preuzetih ciklusa koje Home Assistant još uvek ne može da ponudi. Preuzeti ciklus se može koristiti tek kada aparat bude uočen sa učitanim tim ciklusom — na ekranu „Preuzmi cikluse“ u aplikaciji SmartThings, a ne na ekranu „Ciklus“ — i nakon što mu dodelite ime.\n\nDa biste ih podesili, idite na Podešavanja > Uređaji i usluge > LocalThings > {device_name} > Konfiguriši > Preuzmi cikluse i pratite uputstva tamo.\n\nNe koristite preuzete cikluse? Idite na Konfiguriši > Podešavanja uređaja i isključite opciju „Ponudi preuzete cikluse“ da biste trajno isključili ovaj podsetnik."
