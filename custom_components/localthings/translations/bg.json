@@ -3309,8 +3309,8 @@
         }
       },
       "discovery_confirm": {
-        "title": "Samsung appliance found",
-        "description": "Home Assistant saw an appliance at {host} join your network. Set it up with LocalThings?"
+        "title": "Намерен уред Samsung",
+        "description": "Home Assistant забеляза, че уред на {host} се присъедини към мрежата ви. Да се настрои ли с LocalThings?"
       }
     },
     "error": {
@@ -3352,7 +3352,7 @@
       "second_interface": "Друг мрежов интерфейс на конфигуриран уред, който все още отговаря на текущия си адрес",
       "reauth_successful": "Новият токен на устройството работи; уредът се свързва отново.",
       "reauth_unsupported": "Този уред няма данни за достъп, които да се подновят тук. Ако е спрял да отговаря, премахнете го и го добавете отново.",
-      "not_an_appliance": "Nothing LocalThings can talk to answered at that address."
+      "not_an_appliance": "На този адрес не отговори нищо, с което LocalThings може да комуникира."
     },
     "progress": {
       "probing": "Свързване с {host}. Това може да отнеме няколко минути, ако уредът отговаря бавно, и до около пет, ако LocalThings трябва да търси порта му.",

@@ -3309,8 +3309,8 @@
         }
       },
       "discovery_confirm": {
-        "title": "Samsung appliance found",
-        "description": "Home Assistant saw an appliance at {host} join your network. Set it up with LocalThings?"
+        "title": "Samsung-apparaat gevonden",
+        "description": "Home Assistant zag een apparaat op {host} toetreden tot je netwerk. Wil je het instellen met LocalThings?"
       }
     },
     "error": {
@@ -3352,7 +3352,7 @@
       "second_interface": "Een andere netwerkinterface van een geconfigureerd apparaat, dat nog steeds op zijn huidige adres antwoordt",
       "reauth_successful": "Het nieuwe apparaattoken werkt; het apparaat maakt opnieuw verbinding.",
       "reauth_unsupported": "Dit apparaat heeft hier geen inloggegevens om te vernieuwen. Reageert het niet meer, verwijder het dan en voeg het opnieuw toe.",
-      "not_an_appliance": "Nothing LocalThings can talk to answered at that address."
+      "not_an_appliance": "Op dat adres antwoordde niets waarmee LocalThings kan communiceren."
     },
     "progress": {
       "probing": "Verbinding maken met {host}. Dit kan een paar minuten duren als het apparaat traag antwoordt, en tot ongeveer vijf als LocalThings naar zijn poort moet zoeken.",

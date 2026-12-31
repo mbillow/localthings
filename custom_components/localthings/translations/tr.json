@@ -3309,8 +3309,8 @@
         }
       },
       "discovery_confirm": {
-        "title": "Samsung appliance found",
-        "description": "Home Assistant saw an appliance at {host} join your network. Set it up with LocalThings?"
+        "title": "Samsung cihazı bulundu",
+        "description": "Home Assistant, {host} adresindeki bir cihazın ağınıza katıldığını gördü. LocalThings ile kurulsun mu?"
       }
     },
     "error": {
@@ -3352,7 +3352,7 @@
       "second_interface": "Bu, mevcut adresinde hâlâ yanıt veren yapılandırılmış bir cihazın başka bir ağ arayüzü",
       "reauth_successful": "Yeni cihaz belirteci çalışıyor. Cihaz yeniden bağlanıyor.",
       "reauth_unsupported": "Bu cihaz için burada yenilenebilecek kimlik bilgisi yok. Yanıt vermeyi bıraktıysa cihazı kaldırıp yeniden ekleyin.",
-      "not_an_appliance": "Nothing LocalThings can talk to answered at that address."
+      "not_an_appliance": "Bu adreste LocalThings'in iletişim kurabileceği hiçbir şey yanıt vermedi."
     },
     "progress": {
       "probing": "{host} adresine bağlanılıyor. Cihaz yavaş yanıt verirse bu işlem birkaç dakika sürebilir; LocalThings'in portunu araması gerekirse yaklaşık beş dakikaya kadar sürebilir.",

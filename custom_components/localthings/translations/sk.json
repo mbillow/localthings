@@ -3309,8 +3309,8 @@
         }
       },
       "discovery_confirm": {
-        "title": "Samsung appliance found",
-        "description": "Home Assistant saw an appliance at {host} join your network. Set it up with LocalThings?"
+        "title": "Nájdený spotrebič Samsung",
+        "description": "Home Assistant zaznamenal, že sa na adrese {host} do vašej siete pripojil spotrebič. Nastaviť ho pomocou LocalThings?"
       }
     },
     "error": {
@@ -3352,7 +3352,7 @@
       "second_interface": "Iné sieťové rozhranie nakonfigurovaného spotrebiča, ktorý stále odpovedá na svojej aktuálnej adrese",
       "reauth_successful": "Nový token zariadenia funguje; spotrebič sa znova pripája.",
       "reauth_unsupported": "Tento spotrebič tu nemá žiadne prihlasovacie údaje na obnovenie. Ak prestal odpovedať, odstráňte ho a pridajte znova.",
-      "not_an_appliance": "Nothing LocalThings can talk to answered at that address."
+      "not_an_appliance": "Na tejto adrese neodpovedalo nič, s čím by LocalThings dokázal komunikovať."
     },
     "progress": {
       "probing": "Pripája sa k {host}. Ak spotrebič odpovedá pomaly, môže to trvať niekoľko minút, a až asi päť, ak LocalThings musí hľadať jeho port.",

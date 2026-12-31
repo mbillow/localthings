@@ -143,8 +143,8 @@
         }
       },
       "discovery_confirm": {
-        "title": "Samsung appliance found",
-        "description": "Home Assistant saw an appliance at {host} join your network. Set it up with LocalThings?"
+        "title": "Electrodoméstico Samsung encontrado",
+        "description": "Home Assistant ha visto que un electrodoméstico en {host} se ha unido a tu red. ¿Quieres configurarlo con LocalThings?"
       }
     },
     "error": {
@@ -186,7 +186,7 @@
       "second_interface": "Otra interfaz de red de un electrodoméstico configurado, que sigue respondiendo en su dirección actual",
       "reauth_successful": "El nuevo token funciona; el electrodoméstico se está reconectando.",
       "reauth_unsupported": "Este electrodoméstico no tiene aquí ninguna credencial que renovar. Si dejó de responder, elimínalo y vuelve a añadirlo.",
-      "not_an_appliance": "Nothing LocalThings can talk to answered at that address."
+      "not_an_appliance": "En esa dirección no respondió nada con lo que LocalThings pueda comunicarse."
     },
     "progress": {
       "probing": "Conectando con {host}. Puede tardar un par de minutos si el electrodoméstico responde despacio, y hasta unos cinco si LocalThings tiene que buscar su puerto.",
