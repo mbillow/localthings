@@ -25,7 +25,7 @@
     "sensor.current_temperature_c": {"href": "/temperatures/vs/0", "value": 28.5, "unit": "°C"},
     "sensor.dust": {"href": "/sensors/vs/0", "value": 29, "unit": "μg/m³"},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 275.823, "unit": "kWh"},
-    "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": -0.001, "unit": "kWh"},
+    "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": null, "unit": "kWh"},
     "sensor.fine_dust": {"href": "/sensors/vs/0", "value": 23, "unit": "μg/m³"},
     "sensor.hepa_filter_status": {"href": "/filter/hepafilter/vs/0", "value": "normal", "options": ["normal", "wash", "replace"]},
     "sensor.hepa_filter_usage": {"href": "/filter/hepafilter/vs/0", "value": 51, "unit": "%"},

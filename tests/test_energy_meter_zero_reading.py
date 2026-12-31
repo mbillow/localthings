@@ -66,3 +66,5 @@ def test_other_totals_still_publish_a_real_zero():
     )
     assert saved.value_fn is not None
     assert saved.value_fn("0") == 0.0
+    # A total_increasing sensor can't be negative (#1383).
+    assert saved.value_fn("-1") is None

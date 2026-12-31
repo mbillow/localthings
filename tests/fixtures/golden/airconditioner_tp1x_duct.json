@@ -23,7 +23,7 @@
     "sensor.dual_setpoint_cooling": {"href": "/temperatures/dualsetpoint/vs/0", "value": 75.0, "unit": "°F"},
     "sensor.dual_setpoint_heating": {"href": "/temperatures/dualsetpoint/vs/0", "value": 75.0, "unit": "°F"},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 16.812, "unit": "kWh"},
-    "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": -0.001, "unit": "kWh"},
+    "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": null, "unit": "kWh"},
     "sensor.humidity": {"href": "/humidity/vs/0", "value": 57.0, "unit": "%"},
     "sensor.power_watts": {"href": "/energy/consumption/vs/0", "value": 4.0, "unit": "W"},
     "switch.auto_changeover": {"href": "/autochangeover/vs/0", "value": true},

@@ -21,7 +21,7 @@
     "sensor.auto_clean_progress": {"href": "/option/autoclean/vs/0", "value": 0, "unit": "%"},
     "sensor.current_temperature_c": {"href": "/temperatures/vs/0", "value": 32.0, "unit": "°C"},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 270.617, "unit": "kWh"},
-    "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": -0.001, "unit": "kWh"},
+    "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": null, "unit": "kWh"},
     "sensor.humidity": {"href": "/humidity/vs/0", "value": 48.0, "unit": "%"},
     "sensor.outdoor_temperature": {"href": "/mode/vs/0", "value": 39.0, "unit": "°C"},
     "sensor.selfcheck_error": {"href": "/selfcheck/vs/0", "value": "DA_ERROR_NONE"},

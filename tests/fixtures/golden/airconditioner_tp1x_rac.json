@@ -20,7 +20,7 @@
     "sensor.current_limit_level": {"href": "/electriccurrent/vs/0", "value": "3"},
     "sensor.current_temperature_c": {"href": "/temperatures/vs/0", "value": 26.0, "unit": "°C"},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 160.922, "unit": "kWh"},
-    "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": -0.001, "unit": "kWh"},
+    "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": null, "unit": "kWh"},
     "sensor.outdoor_temperature": {"href": "/mode/vs/0", "value": 37.0, "unit": "°C"},
     "sensor.selfcheck_error": {"href": "/selfcheck/vs/0", "value": "DA_ERROR_NONE"},
     "sensor.selfcheck_result": {"href": "/selfcheck/vs/0", "value": "NA"},
