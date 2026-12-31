@@ -631,9 +631,6 @@ SYMPHONY = Capability(
             exists_fn=_supported,
             rep_fn=_symphony_on,
             write_fn=_symphony_write,
-            # The body names one field of the nested object; merging it would
-            # drop the speaker layout beside it.
-            skip_optimistic=True,
         ),
     ),
 )
