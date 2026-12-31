@@ -674,6 +674,33 @@
           "01": "Ön yıkama"
         }
       },
+      "dishwasher_cycle_dw7700b": {
+        "name": "Program",
+        "state": {
+          "80": "Hassas",
+          "83": "Normal",
+          "84": "Yoğun",
+          "86": "Ekspres 60",
+          "90": "Kendi kendini temizleme",
+          "0e": "AI Yıkama",
+          "07": "Ön püskürtme",
+          "8d": "Tencere ve tavalar",
+          "85": "Hassas",
+          "0c": "Ekspres",
+          "0d": "Makine bakımı",
+          "8e": "Plastik",
+          "8f": "Bebek bakımı",
+          "82": "Otomatik",
+          "8a": "Eko",
+          "a7": "Yoğun",
+          "a8": "Ekspres",
+          "8c": "Ekstra sessiz",
+          "88": "Kendi kendini temizleme",
+          "87": "Yalnızca durulama",
+          "01": "Ön yıkama",
+          "13": "Bardaklar"
+        }
+      },
       "dishwasher_cycle_dw8000f": {
         "name": "Program",
         "state": {

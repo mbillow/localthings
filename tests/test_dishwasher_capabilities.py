@@ -49,6 +49,14 @@ class TestCycleOptions:
 
         assert key == "dishwasher_cycle_dw8000f"
 
+    def test_the_dw7700b_takes_its_own_labels(self):
+        """#464: SmartThings names its 8A Eco, A7 Intensive and 0D Machine care."""
+        key = self._cycle().translation_key(
+            self._described("DA_DW_TP1_21_COMMON_DW7700B/DD92-00110A_0001")
+        )
+
+        assert key == "dishwasher_cycle_dw7700b"
+
     def test_the_dw80b7070ap_takes_its_own_labels(self):
         """Its 90 is a 10-minute, unheated Pre blast by its own time and
         temperature lists, where the shared labels read Self clean."""

@@ -1297,6 +1297,33 @@
           "01": "Prelavado"
         }
       },
+      "dishwasher_cycle_dw7700b": {
+        "name": "Ciclo",
+        "state": {
+          "80": "Delicado",
+          "83": "Normal",
+          "84": "Intenso",
+          "86": "Express 60",
+          "90": "Autolimpieza",
+          "0e": "Lavado IA",
+          "07": "Prelavado intenso",
+          "8d": "Ollas y sartenes",
+          "8e": "Plástico",
+          "8f": "Cuidado del bebé",
+          "82": "Automático",
+          "8a": "Eco",
+          "a7": "Intenso",
+          "a8": "Express",
+          "8c": "Extra silencioso",
+          "88": "Autolimpieza",
+          "85": "Delicado",
+          "0c": "Express",
+          "0d": "Cuidado de la máquina",
+          "87": "Solo aclarado",
+          "01": "Prelavado",
+          "13": "Vasos y copas"
+        }
+      },
       "dishwasher_cycle_dw8000f": {
         "name": "Ciclo",
         "state": {
