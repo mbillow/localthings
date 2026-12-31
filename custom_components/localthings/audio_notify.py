@@ -11,11 +11,14 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import ipaddress
 import logging
 import re
 import secrets
+import socket
 import time
 from dataclasses import dataclass
+from urllib.parse import urlsplit
 
 from aiohttp import hdrs, web
 from homeassistant.components.http import HomeAssistantView
@@ -174,10 +177,45 @@ def _base_url(hass: HomeAssistant) -> str:
         ) from err
 
 
+def _own_hosts(hass: HomeAssistant) -> set[str | None]:
+    """Hosts of Home Assistant's own internal and external URLs."""
+    hosts: set[str | None] = set()
+    for kwargs in ({"allow_external": False}, {"allow_internal": False}):
+        with contextlib.suppress(NoURLAvailableError):
+            hosts.add(urlsplit(get_url(hass, **kwargs)).hostname)
+    return hosts
+
+
+async def _async_refuse_local(hass: HomeAssistant, source: str) -> None:
+    """Refuse a source on a loopback, link-local, unspecified or multicast
+    address, so the service can't be used to probe the Home Assistant host's
+    own services or a cloud metadata endpoint. Home Assistant's own URLs and
+    private LAN addresses stay allowed: a clip on a NAS is ordinary. A
+    redirect, or a name that resolves differently when ffmpeg asks, isn't
+    covered."""
+    host = urlsplit(source).hostname
+    if host is None or host in _own_hosts(hass):
+        return
+    try:
+        infos = await hass.loop.getaddrinfo(host, None, type=socket.SOCK_STREAM)
+    except OSError:
+        return  # ffmpeg reports a name that doesn't resolve
+    for info in infos:
+        address = ipaddress.ip_address(str(info[4][0]).split("%")[0])
+        if (
+            address.is_loopback
+            or address.is_link_local
+            or address.is_unspecified
+            or address.is_multicast
+        ):
+            raise AudioConversionError("the source is a loopback or link-local address")
+
+
 async def async_prepare(hass: HomeAssistant, source: str) -> str:
     """Convert `source` and return the URL the board downloads it from."""
-    base = _base_url(hass)
     try:
+        await _async_refuse_local(hass, source)
+        base = _base_url(hass)
         pcm = await async_convert(camera_stream.ffmpeg_binary(hass), source)
     except AudioConversionError as err:
         _LOGGER.warning("Audio notification not converted: %s", err)

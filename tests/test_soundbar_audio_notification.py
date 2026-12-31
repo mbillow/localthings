@@ -342,6 +342,45 @@ async def test_prepare_without_a_url_fails_before_converting(hass, monkeypatch):
     convert.assert_not_called()
 
 
+@pytest.mark.parametrize(
+    "source",
+    [
+        "http://127.0.0.1:8123/api/x",
+        "http://169.254.169.254/latest/meta-data/",
+        "http://[::1]/x.mp3",
+        "http://[fe80::1]/x.mp3",
+        "http://0.0.0.0/x.mp3",
+    ],
+)
+async def test_a_source_on_a_local_address_is_refused_before_converting(hass, monkeypatch, source):
+    monkeypatch.setattr(audio_notify, "get_url", MagicMock(return_value="http://192.0.2.10:8123"))
+    convert = AsyncMock()
+    monkeypatch.setattr(audio_notify, "async_convert", convert)
+    with pytest.raises(HomeAssistantError) as err:
+        await audio_notify.async_prepare(hass, source)
+    assert err.value.translation_key == "audio_notification_conversion_failed"
+    convert.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "source", ["http://192.168.1.20/clip.mp3", "http://10.0.0.5:8080/clip.mp3", SOURCE]
+)
+async def test_a_source_on_the_lan_is_converted(hass, monkeypatch, source):
+    monkeypatch.setattr(audio_notify, "get_url", MagicMock(return_value="http://192.0.2.10:8123"))
+    convert = AsyncMock(return_value=b"\x00\x00")
+    monkeypatch.setattr(audio_notify, "async_convert", convert)
+    await audio_notify.async_prepare(hass, source)
+    convert.assert_awaited_once()
+
+
+async def test_homes_assistants_own_address_is_allowed_even_on_loopback(hass, monkeypatch):
+    monkeypatch.setattr(audio_notify, "get_url", MagicMock(return_value="http://127.0.0.1:8123"))
+    convert = AsyncMock(return_value=b"\x00\x00")
+    monkeypatch.setattr(audio_notify, "async_convert", convert)
+    await audio_notify.async_prepare(hass, "http://127.0.0.1:8123/api/tts_proxy/x.mp3")
+    convert.assert_awaited_once()
+
+
 async def test_a_conversion_error_reaches_the_user(hass, monkeypatch):
     monkeypatch.setattr(audio_notify, "get_url", MagicMock(return_value="http://192.0.2.10"))
     monkeypatch.setattr(
