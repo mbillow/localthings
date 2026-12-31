@@ -5,10 +5,16 @@ cycle_options, cycle_write) is tested in test_laundry_capabilities.py; here we
 check the dishwasher wiring and its device-specific options.
 """
 
+from typing import ClassVar
+
 import pytest
 
+from custom_components.localthings.registry.adapter import flatten
+from custom_components.localthings.registry.by_type import resolve
 from custom_components.localthings.registry.capabilities import dishwasher
-from custom_components.localthings.registry.entities import SensorDesc, SwitchDesc
+from custom_components.localthings.registry.discovery import discover
+from custom_components.localthings.registry.entities import SelectDesc, SensorDesc, SwitchDesc
+from tests.conftest import _load_device
 
 
 class TestCycleOptions:
@@ -42,6 +48,14 @@ class TestCycleOptions:
         key = desc.translation_key(self._described("ADW-WW-RTL-24-AILITE_DW8000F/DD91-00003A_0003"))
 
         assert key == "dishwasher_cycle_dw8000f"
+
+    def test_the_dw7700b_takes_its_own_labels(self):
+        """#464: SmartThings names its 8A Eco, A7 Intensive and 0D Machine care."""
+        key = self._cycle().translation_key(
+            self._described("DA_DW_TP1_21_COMMON_DW7700B/DD92-00110A_0001")
+        )
+
+        assert key == "dishwasher_cycle_dw7700b"
 
     def test_the_dw80b7070ap_takes_its_own_labels(self):
         """Its 90 is a 10-minute, unheated Pre blast by its own time and
@@ -353,7 +367,7 @@ class TestRinseAidEmpty:
 
     def test_alarm_code_sensor_is_kept(self):
         keys = [e.key for e in dishwasher.ALARMS.entities]
-        assert keys == ["alarm_code", "rinse_aid_empty"]
+        assert keys == ["alarm_code", "rinse_aid_empty", "salt_empty"]
 
     def test_dw90f79f1u01_capture_reads_on(self):
         # Captured with RinseA_Empty firing alongside DoorA_Opened.
@@ -361,3 +375,62 @@ class TestRinseAidEmpty:
 
         resources = _load_device("dishwasher_dw90f79f1u01")
         assert self._desc().rep_fn(resources["/alarms/vs/0"]) is True
+
+
+class TestWaterSoftener:
+    """A DW60DG790I00U1 lists its hardness settings and fires SaltA_Empty (#1382)."""
+
+    HREF = "/wm/submode/vs/0"
+    SOFTENER: ClassVar[dict] = {
+        "supportedWaterHardness": ["0", "1", "2", "3", "4", "5"],
+        "setWaterHardness": "4",
+    }
+
+    @classmethod
+    def _state(cls, submode, *codes):
+        resources = {**_load_device("dishwasher_dw60bg750"), cls.HREF: submode}
+        resources["/alarms/vs/0"] = {
+            "x.com.samsung.da.items": [
+                {"x.com.samsung.da.code": code, "x.com.samsung.da.state": "Created"}
+                for code in codes
+            ]
+        }
+        reg = resolve(resources)
+        assert reg is not None
+        return flatten(discover(resources, reg.capabilities, reg.pattern_capabilities), resources)
+
+    def test_a_softener_gets_the_setting_and_the_salt_warning(self):
+        state = self._state(self.SOFTENER, "SaltA_Empty")
+        assert state["water_hardness"] == "4"
+        assert state["salt_empty"] is True
+        assert self._state(self.SOFTENER, "RinseA_Empty")["salt_empty"] is False
+
+    def test_a_board_with_only_a_temperature_unit_gets_neither(self):
+        state = self._state({"setTemperatureUnit": "F"}, "SaltA_Empty")
+        assert not {"water_hardness", "salt_empty"} & state.keys()
+
+    def test_the_setting_writes_its_own_field(self):
+        (desc,) = dishwasher.WATER_HARDNESS.entities
+        assert isinstance(desc, SelectDesc) and desc.write_fn is not None
+        assert desc.write_fn("5", self.SOFTENER) == (
+            ["wm", "submode", "vs", "0"],
+            {"setWaterHardness": "5"},
+        )
+
+
+def test_an_empty_filter_and_a_missing_storm_wash_get_no_entities():
+    resources = _load_device("dishwasher_dw60bg750")
+    assert resources["/filter/waterfilter/vs/0"] == {}
+    reg = resolve(resources)
+    assert reg is not None
+    state = flatten(discover(resources, reg.capabilities, reg.pattern_capabilities), resources)
+    assert not {"filter_usage", "filter_status", "filter_reset", "storm_wash"} & state.keys()
+
+
+def test_a_first_read_that_is_only_a_stub_decides_nothing():
+    storm = next(e for e in dishwasher.CYCLE_OPTIONS.entities if e.key == "storm_wash")
+    assert storm.exists_fn is not None
+    assert storm.exists_fn({"href": "/course/vs/0"}, {}) is True
+    (hardness,) = dishwasher.WATER_HARDNESS.entities
+    salt = next(e for e in dishwasher.ALARMS.entities if e.key == "salt_empty")
+    assert hardness.late_evidence and salt.late_evidence

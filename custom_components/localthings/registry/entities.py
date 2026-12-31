@@ -120,6 +120,9 @@ class SamsungEntityDescription:
     # drops unless they go out with this write. The coordinator sends them
     # along, through /device/0 and in this order when they span more than one.
     restate_fn: Callable[[dict[str, dict]], dict[str, dict]] | None = None
+    # (written href, {canonical href: fields}) -> writes that put those settings
+    # back, for a board that refused them in one write and took the option alone.
+    put_back_fn: Callable[[str, dict[str, dict]], list[tuple[str, dict]]] | None = None
     # A write that must not be resent once it may have reached the device:
     # a lost reply can follow one that landed, and a relative seek or a skip
     # would then apply twice. A write that never left is still retried.

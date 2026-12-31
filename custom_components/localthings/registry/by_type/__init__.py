@@ -341,6 +341,7 @@ _DEVICE_SUBTYPE_TO_KEY: dict[str, str] = {
     "Cooktop": "cooktop",
     "Dishwasher": "dishwasher",  # TP6X_DISHWASHER, DW60M9970SS (#1085)
     "Dryer": "dryer",  # TP6X_DRYER, DV80M8214AW (#636, #646)
+    "Dual_Wash": "washer",  # FlexWash, TP6X_WV9900M (#1375)
     # TP6X_HVTL_17K, AX40M6580DMD (#1178): its board token HVTL isn't VTL.
     "Humidifier_Air_Purifier": "air_purifier",
     "Oven": "oven",  # NV9900J, from the record's `type` (#1189)

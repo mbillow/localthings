@@ -139,6 +139,9 @@
       "rinse_aid_empty": {
         "name": "Chýba leštidlo"
       },
+      "salt_empty": {
+        "name": "Minula sa soľ"
+      },
       "add_wash_available": {
         "name": "AddWash povolené"
       },
@@ -671,6 +674,33 @@
           "01": "Predumytie"
         }
       },
+      "dishwasher_cycle_dw7700b": {
+        "name": "Cyklus",
+        "state": {
+          "80": "Jemný",
+          "83": "Normálny",
+          "84": "Intenzívny",
+          "86": "Express 60",
+          "90": "Samočistenie",
+          "0e": "AI umývanie",
+          "07": "Predoplach",
+          "8d": "Hrnce a panvice",
+          "85": "Jemný",
+          "0c": "Expresný",
+          "0d": "Údržba umývačky",
+          "8e": "Plast",
+          "8f": "Detské potreby",
+          "82": "Automatický",
+          "8a": "Eko",
+          "a7": "Intenzívny",
+          "a8": "Expresný",
+          "8c": "Extra tichý",
+          "88": "Samočistenie",
+          "87": "Iba plákanie",
+          "01": "Predumytie",
+          "13": "Nádoby na pitie"
+        }
+      },
       "dishwasher_cycle_dw8000f": {
         "name": "Cyklus",
         "state": {
@@ -921,6 +951,17 @@
           "4": "Stredná",
           "5": "Vysoká",
           "6": "Veľmi vysoká"
+        }
+      },
+      "water_hardness": {
+        "name": "Tvrdosť vody",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {
@@ -2972,6 +3013,9 @@
       },
       "active_voice_amplifier": {
         "name": "Active Voice Amplifier"
+      },
+      "auto_volume": {
+        "name": "Automatická hlasitosť"
       },
       "audio_prompt": {
         "name": "Hlasové výzvy"

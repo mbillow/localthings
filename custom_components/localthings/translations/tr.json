@@ -139,6 +139,9 @@
       "rinse_aid_empty": {
         "name": "Parlatıcı bitti"
       },
+      "salt_empty": {
+        "name": "Tuz bitti"
+      },
       "add_wash_available": {
         "name": "AddWash kullanımına izin veriliyor"
       },
@@ -671,6 +674,33 @@
           "01": "Ön yıkama"
         }
       },
+      "dishwasher_cycle_dw7700b": {
+        "name": "Program",
+        "state": {
+          "80": "Hassas",
+          "83": "Normal",
+          "84": "Yoğun",
+          "86": "Ekspres 60",
+          "90": "Kendi kendini temizleme",
+          "0e": "AI Yıkama",
+          "07": "Ön püskürtme",
+          "8d": "Tencere ve tavalar",
+          "85": "Hassas",
+          "0c": "Ekspres",
+          "0d": "Makine bakımı",
+          "8e": "Plastik",
+          "8f": "Bebek bakımı",
+          "82": "Otomatik",
+          "8a": "Eko",
+          "a7": "Yoğun",
+          "a8": "Ekspres",
+          "8c": "Ekstra sessiz",
+          "88": "Kendi kendini temizleme",
+          "87": "Yalnızca durulama",
+          "01": "Ön yıkama",
+          "13": "Bardaklar"
+        }
+      },
       "dishwasher_cycle_dw8000f": {
         "name": "Program",
         "state": {
@@ -921,6 +951,17 @@
           "4": "Orta",
           "5": "Yüksek",
           "6": "Çok yüksek"
+        }
+      },
+      "water_hardness": {
+        "name": "Su sertliği",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {
@@ -2972,6 +3013,9 @@
       },
       "active_voice_amplifier": {
         "name": "Aktif ses yükseltici"
+      },
+      "auto_volume": {
+        "name": "Otomatik ses"
       },
       "audio_prompt": {
         "name": "Sesli yönlendirme"

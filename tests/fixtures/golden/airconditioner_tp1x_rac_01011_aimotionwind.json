@@ -30,7 +30,7 @@
     "sensor.current_temperature_c": {"href": "/temperatures/vs/0", "value": 27.5, "unit": "°C"},
     "sensor.dust": {"href": "/sensors/vs/0", "value": 19, "unit": "μg/m³"},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 236.519, "unit": "kWh"},
-    "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": -0.001, "unit": "kWh"},
+    "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": null, "unit": "kWh"},
     "sensor.fine_dust": {"href": "/sensors/vs/0", "value": 15, "unit": "μg/m³"},
     "sensor.humidity": {"href": "/humidity/vs/0", "value": 47.0, "unit": "%"},
     "sensor.last_air_sensing_level": {"href": "/airlevelcheck/vs/0", "value": "Kr2"},

@@ -139,6 +139,9 @@
       "rinse_aid_empty": {
         "name": "Öblítőszer kifogyott"
       },
+      "salt_empty": {
+        "name": "Elfogyott a só"
+      },
       "add_wash_available": {
         "name": "AddWash engedélyezett"
       },
@@ -671,6 +674,33 @@
           "01": "Előmosogatás"
         }
       },
+      "dishwasher_cycle_dw7700b": {
+        "name": "Program",
+        "state": {
+          "80": "Kényes",
+          "83": "Normál",
+          "84": "Erős",
+          "86": "Expressz 60",
+          "90": "Öntisztítás",
+          "0e": "AI mosogatás",
+          "07": "Előmosás intenzív sugárral",
+          "8d": "Lábasok és serpenyők",
+          "85": "Kényes",
+          "0c": "Expressz",
+          "0d": "Gépápolás",
+          "8e": "Műanyag",
+          "8f": "Babaedények",
+          "82": "Automatikus",
+          "8a": "Eco",
+          "a7": "Erős",
+          "a8": "Expressz",
+          "8c": "Extra csendes",
+          "88": "Öntisztítás",
+          "87": "Csak öblítés",
+          "01": "Előmosogatás",
+          "13": "Poharak"
+        }
+      },
       "dishwasher_cycle_dw8000f": {
         "name": "Program",
         "state": {
@@ -921,6 +951,17 @@
           "4": "Közepes",
           "5": "Magas",
           "6": "Nagyon magas"
+        }
+      },
+      "water_hardness": {
+        "name": "Vízkeménység",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {
@@ -2972,6 +3013,9 @@
       },
       "active_voice_amplifier": {
         "name": "Active Voice Amplifier"
+      },
+      "auto_volume": {
+        "name": "Automatikus hangerő"
       },
       "audio_prompt": {
         "name": "Hangos útmutatás"

@@ -139,6 +139,9 @@
       "rinse_aid_empty": {
         "name": "Nema sredstva za ispiranje"
       },
+      "salt_empty": {
+        "name": "Nema soli"
+      },
       "add_wash_available": {
         "name": "Dodavanje veša dozvoljeno"
       },
@@ -671,6 +674,33 @@
           "01": "Pretpranje"
         }
       },
+      "dishwasher_cycle_dw7700b": {
+        "name": "Ciklus",
+        "state": {
+          "80": "Osetljivo",
+          "83": "Normalno",
+          "84": "Intenzivno",
+          "86": "Brzi 60",
+          "90": "Samočišćenje",
+          "0e": "AI Pranje",
+          "07": "Prethodno ispiranje pod pritiskom",
+          "8d": "Šerpe i tiganji",
+          "85": "Osetljivo",
+          "0c": "Brzi",
+          "0d": "Nega mašine",
+          "8e": "Plastika",
+          "8f": "Nega beba",
+          "82": "Automatski",
+          "8a": "Eko",
+          "a7": "Intenzivno",
+          "a8": "Brzi",
+          "8c": "Ekstra tiho",
+          "88": "Samočišćenje",
+          "87": "Samo ispiranje",
+          "01": "Pretpranje",
+          "13": "Posuđe za piće"
+        }
+      },
       "dishwasher_cycle_dw8000f": {
         "name": "Ciklus",
         "state": {
@@ -921,6 +951,17 @@
           "4": "Srednja",
           "5": "Visoka",
           "6": "Veoma visoka"
+        }
+      },
+      "water_hardness": {
+        "name": "Tvrdoća vode",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {
@@ -2972,6 +3013,9 @@
       },
       "active_voice_amplifier": {
         "name": "Aktivno pojačalo glasa (Active Voice Amplifier)"
+      },
+      "auto_volume": {
+        "name": "Automatska jačina zvuka"
       },
       "audio_prompt": {
         "name": "Glasovno obaveštenje"

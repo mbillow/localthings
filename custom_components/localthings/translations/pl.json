@@ -139,6 +139,9 @@
       "rinse_aid_empty": {
         "name": "Brak nabłyszczacza"
       },
+      "salt_empty": {
+        "name": "Brak soli"
+      },
       "add_wash_available": {
         "name": "AddWash dozwolone"
       },
@@ -671,6 +674,33 @@
           "01": "Płukanie wstępne"
         }
       },
+      "dishwasher_cycle_dw7700b": {
+        "name": "Cykl",
+        "state": {
+          "80": "Delikatne",
+          "83": "Normalny",
+          "84": "Intensywny",
+          "86": "Express 60",
+          "90": "Samoczyszczenie",
+          "0e": "AI Wash",
+          "07": "Wstępne spłukiwanie",
+          "8d": "Garnki i patelnie",
+          "85": "Delikatne",
+          "0c": "Ekspresowy",
+          "0d": "Pielęgnacja urządzenia",
+          "8e": "Tworzywa sztuczne",
+          "8f": "Dziecięce",
+          "82": "Automatyczny",
+          "8a": "Eko",
+          "a7": "Intensywny",
+          "a8": "Ekspresowy",
+          "8c": "Wyjątkowo cichy",
+          "88": "Samoczyszczenie",
+          "87": "Tylko płukanie",
+          "01": "Płukanie wstępne",
+          "13": "Naczynia do picia"
+        }
+      },
       "dishwasher_cycle_dw8000f": {
         "name": "Cykl",
         "state": {
@@ -921,6 +951,17 @@
           "4": "Średnia",
           "5": "Wysoka",
           "6": "Bardzo wysoka"
+        }
+      },
+      "water_hardness": {
+        "name": "Twardość wody",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {
@@ -2972,6 +3013,9 @@
       },
       "active_voice_amplifier": {
         "name": "Active Voice Amplifier"
+      },
+      "auto_volume": {
+        "name": "Automatyczna głośność"
       },
       "audio_prompt": {
         "name": "Komunikaty głosowe"

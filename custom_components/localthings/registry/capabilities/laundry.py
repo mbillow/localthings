@@ -1195,7 +1195,7 @@ def bool_option_switch(
 
     gate_on_presence self-gates the entity off on models that never report
     the token (washer's bubble soak/pre-wash/intensive); leave False for a
-    toggle every device in the family reports (dishwasher's storm wash).
+    toggle every device in the family reports.
     validate_fn passes straight through to SwitchDesc for callers that need
     to reject a write against live state -- this factory has no opinion on
     it.

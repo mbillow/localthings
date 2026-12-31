@@ -7,7 +7,7 @@ REGISTRY = DeviceRegistry(
     name="dishwasher",
     capabilities=_build(
         [
-            *ignored.IGNORED,
+            *ignored.without(dishwasher.HREF_SUBMODE),
             # Dishwasher ALARMS adds rinse_aid_empty to the shared alarm_code.
             *replacing(common.UNIVERSAL, [dishwasher.ALARMS]),
             *common.POWER,
@@ -18,6 +18,7 @@ REGISTRY = DeviceRegistry(
             dishwasher.DISHWASHER_SETTINGS,
             dishwasher.DIAGNOSIS,
             dishwasher.OPERATION_ORIGIN,
+            dishwasher.WATER_HARDNESS,
             laundry.JOB_BEGINNING_STATUS,
             laundry.DOOR_LED,
             # Volume_Off/Low/Med/High on the DW80H73WBI0U1 (#821).

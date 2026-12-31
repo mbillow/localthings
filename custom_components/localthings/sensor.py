@@ -33,6 +33,9 @@ from .observe import MODE_OBSERVE, MODE_PARTIAL, MODE_POLL
 from .registry.entities import SensorDesc
 from .registry.subdevices import MAIN
 
+# Home Assistant's own line between a wobble and a meter reset.
+_RESET_FRACTION = 0.9
+
 # finish_time's deadband as a share of what remains, and its floor, which
 # absorbs a seconds board's arrival jitter near the end (#772).
 _DEADBAND_FRACTION = 0.05
@@ -58,7 +61,7 @@ async def async_setup_entry(
     )
 
 
-class LocalThingsSensor(LocalThingsEntity, SensorEntity):
+class LocalThingsSensor(LocalThingsEntity, RestoreSensor):
     def __init__(self, coordinator: LocalThingsCoordinator, bound) -> None:
         super().__init__(coordinator, bound)
         desc = cast(SensorDesc, bound.desc)
@@ -73,10 +76,24 @@ class LocalThingsSensor(LocalThingsEntity, SensorEntity):
             None if callable(desc.options) else list(desc.options) if desc.options else None
         )
         self._hysteresis_value = None
+        self._total_value: float | None = None
         self._sticky_value = None
         self._sticky_until: float | None = None
         self._sticky_spent = False
         self._sticky_armed_at: float | None = None
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        # A dip that spans a restart is booked like any other (#1384).
+        if self._attr_state_class != SensorStateClass.TOTAL_INCREASING:
+            return
+        last = await self.async_get_last_sensor_data()
+        if (
+            last is not None
+            and isinstance(last.native_value, (int, float))
+            and last.native_unit_of_measurement == self.native_unit_of_measurement
+        ):
+            self._total_value = last.native_value
 
     @property
     def native_unit_of_measurement(self):
@@ -116,9 +133,23 @@ class LocalThingsSensor(LocalThingsEntity, SensorEntity):
         desc = cast(SensorDesc, self._bound.desc)
         if desc.sticky_fn is not None:
             raw = self._apply_sticky(raw, desc)
+        if desc.state_class == "total_increasing":
+            return self._hold_small_dip(raw)
         if not desc.hysteresis:
             return raw
         return self._apply_hysteresis(raw)
+
+    def _hold_small_dip(self, raw):
+        """Keep a running total from stepping back a little. An AILITE_REF_25K
+        fridge's lifetime energy drops 3-150 Wh when its other counter resets
+        (#1384), and Home Assistant books that as negative energy: it takes only
+        a fall of more than 10% as a meter reset. Such a fall passes through."""
+        last = self._total_value
+        if isinstance(raw, (int, float)):
+            if last is not None and last * _RESET_FRACTION <= raw < last:
+                return last
+            self._total_value = raw
+        return raw
 
     def _apply_sticky(self, raw, desc: SensorDesc):
         """Freeze this entity at a value for up to `desc.sticky_seconds`

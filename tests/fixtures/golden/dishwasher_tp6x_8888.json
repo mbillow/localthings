@@ -27,7 +27,6 @@
     "switch.sanitize": {"href": "/dishwasher/vs/0", "value": false},
     "switch.sound": {"href": "/course/vs/0", "value": false},
     "switch.speed_booster": {"href": "/dishwasher/vs/0", "value": false},
-    "switch.storm_wash": {"href": "/course/vs/0", "value": false},
     "switch.zone_booster": {"href": "/dishwasher/vs/0", "value": false}
   }
 }

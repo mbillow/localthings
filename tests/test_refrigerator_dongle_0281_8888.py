@@ -4,6 +4,8 @@ record's own `type`, the Fridge wrapper, and the Temperatures setpoint."""
 import json
 from pathlib import Path
 
+import pytest
+
 from custom_components.localthings.legacy_http import (
     table_for,
     to_resources,
@@ -178,8 +180,8 @@ class TestWrites:
 
 
 class TestVacationMode:
-    """Unconfirmed on hardware: the bridge lists RVACATION_ON/OFF but no
-    dump has ever shown it on (#698)."""
+    """The bridge lists RVACATION_ON/OFF but no dump of it has shown it on
+    (#698); an AILITE_REF_25K took the same write (#1385)."""
 
     @staticmethod
     def _desc() -> SwitchDesc:
@@ -206,13 +208,23 @@ class TestVacationMode:
             "Device": {"Mode": {"modes": ["RVACATION_ON"]}}
         }
 
-    def test_a_board_without_the_on_value_gets_no_switch(self):
-        """The AILITE/TP1X fridges list a VACATION_MODE_CONTROL flag instead."""
+    @pytest.mark.parametrize(
+        ("supported", "modes", "expected"),
+        [
+            # The AILITE/TP1X fridges list a flag instead of the values (#1385).
+            (["VACATION_MODE_CONTROL"], ["RVACATION_OFF", "FCONVERT_FREEZER"], True),
+            (["VACATION_MODE_CONTROL"], ["FCONVERT_FREEZER"], False),
+            (["ENERGY_REPORT_MODEL"], ["RVACATION_OFF"], False),
+        ],
+    )
+    def test_a_board_without_the_on_value_needs_the_flag_and_a_state(
+        self, supported, modes, expected
+    ):
         rep = {
-            "x.com.samsung.da.modes": ["RVACATION_OFF", "FCONVERT_FREEZER"],
-            "x.com.samsung.da.supportedModes": ["VACATION_MODE_CONTROL"],
+            "x.com.samsung.da.modes": modes,
+            "x.com.samsung.da.supportedModes": supported,
         }
         exists = self._desc().exists_fn
         assert exists is not None
 
-        assert exists(rep, {}) is False
+        assert exists(rep, {}) is expected

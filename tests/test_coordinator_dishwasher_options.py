@@ -3,7 +3,8 @@
 
 from __future__ import annotations
 
-from typing import cast
+import asyncio
+from typing import ClassVar, cast
 from unittest.mock import AsyncMock
 
 import pytest
@@ -24,6 +25,11 @@ DA = "x.com.samsung.da."
 
 class _Session(_FakeSession):
     refusals = 0  # how many writes to refuse first
+    live: ClassVar[dict[str, dict]] = {}  # what a read answers, where not 4.04
+
+    def read(self, path_segs, timeout=None):
+        rep = self.live.get("/" + "/".join(path_segs))
+        return (0x84, None) if rep is None else (0x45, rep)
 
     def write(self, path_segs, body, timeout=None):
         super().write(path_segs, body, timeout)
@@ -92,7 +98,56 @@ async def test_a_refused_write_is_sent_again_with_less(make, refusals) -> None:
     coord, session = make("dishwasher")
     session.refusals = refusals
     await coord.async_send_command(_entity(coord, "sanitize"), "Off")
-    assert session.post_calls[1:] == [WITH_DRYING, PLAIN][:refusals]
+    assert session.post_calls[1:3] == [WITH_DRYING, DRYING if refusals == 1 else PLAIN]
+    assert len(session.post_calls) == 3
+
+
+DRYING = (["dishwasher", "vs", "0"], {f"{DA}heatedDry": "High"})
+
+
+@pytest.mark.parametrize(
+    ("key", "payload", "expected"),
+    [
+        # A DW80B7070AP refuses /device/0; every write to /dishwasher/vs/0 flips
+        # its Storm Wash, and a Storm Wash write turns drying off (#1317).
+        ("sanitize", "Off", [WITH_DRYING, DRYING]),
+        (
+            "storm_wash",
+            "Off",
+            [(["course", "vs", "0"], {f"{DA}options": ["StormWashZone_Off"]}), DRYING, DRYING],
+        ),
+        (
+            "heated_dry",
+            "Low",
+            [(["dishwasher", "vs", "0"], {f"{DA}heatedDry": "Low"})] * 2,
+        ),
+    ],
+)
+async def test_a_board_that_refuses_the_batch_gets_its_settings_put_back(
+    make, key, payload, expected
+) -> None:
+    coord, session = make("dishwasher")
+    session.refusals = 1
+    await coord.async_send_command(_entity(coord, key), payload)
+    assert session.post_calls[1:] == expected
+
+
+async def test_drying_the_appliance_just_turned_off_stays_off(make) -> None:
+    """The cache still says High after a cycle change (#1317)."""
+    coord, session = make("dishwasher")
+    live = {**_load_device("dishwasher")[DISHWASHER], f"{DA}heatedDry": "Off"}
+    session.live = {DISHWASHER: live}
+    await coord.async_send_command(_entity(coord, "sanitize"), "Off")
+    assert session.post_calls == [_batch({"sanitize": "Off", "heatedDry": "Off"}, "On")]
+
+
+async def test_a_change_still_settling_is_not_read_back(make) -> None:
+    """A read right after a write can answer with the value before it."""
+    coord, session = make("dishwasher")
+    await coord.async_send_command(_entity(coord, "heated_dry"), "Low")
+    session.live = {DISHWASHER: _load_device("dishwasher")[DISHWASHER]}
+    await coord.async_send_command(_entity(coord, "sanitize"), "Off")
+    assert session.post_calls[1] == _batch({"sanitize": "Off", "heatedDry": "Low"}, "On")
 
 
 async def test_an_option_refused_alone_as_well_is_an_error(make) -> None:
@@ -142,3 +197,41 @@ async def test_the_other_options_stay_in_the_cache(make) -> None:
     assert "StormWashZone_Off" in options
     assert "AutoDoorRelease_On" in options
     assert coord.resource(DISHWASHER)[f"{DA}heatedDry"] == "High"
+
+
+FLIPPED = {COURSE: {f"{DA}options": ["StormWashZone_On"]}}
+STORM_OFF = (["course", "vs", "0"], {f"{DA}options": ["StormWashZone_Off"]})
+
+
+async def test_storm_wash_is_written_again_when_the_put_back_undid_it(make) -> None:
+    """One of the two drying writes lost, or a board that resets Storm Wash
+    on each instead of flipping it."""
+    coord, session = make("dishwasher")
+    session.refusals = 1
+    session.live = FLIPPED
+    await coord.async_send_command(_entity(coord, "storm_wash"), "Off")
+    assert session.post_calls[1:] == [STORM_OFF, DRYING, DRYING, STORM_OFF]
+
+
+async def test_drying_put_back_is_not_read_back_by_the_next_option(make) -> None:
+    coord, session = make("dishwasher")
+    session.refusals = 1
+    await coord.async_send_command(_entity(coord, "storm_wash"), "Off")
+    stale = {**_load_device("dishwasher")[DISHWASHER], f"{DA}heatedDry": "Off"}
+    session.live = {DISHWASHER: stale}
+    await coord.async_send_command(_entity(coord, "sanitize"), "Off")
+    assert session.post_calls[-1] == _batch({"sanitize": "Off", "heatedDry": "High"}, "Off")
+
+
+async def test_a_command_cancelled_during_the_read_drops_its_settle_guard(make) -> None:
+    coord, session = make("dishwasher")
+    command = asyncio.ensure_future(coord.async_send_command(_entity(coord, "sanitize"), "Off"))
+    async with coord._session_lock:
+        for _ in range(5):
+            await asyncio.sleep(0)
+        assert coord._observe.settle_deadline(DISHWASHER) is not None
+        command.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await command
+    assert coord._observe.settle_deadline(DISHWASHER) is None
+    assert session.post_calls == []

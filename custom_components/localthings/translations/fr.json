@@ -139,6 +139,9 @@
       "rinse_aid_empty": {
         "name": "Liquide de rinçage vide"
       },
+      "salt_empty": {
+        "name": "Sel épuisé"
+      },
       "add_wash_available": {
         "name": "AddWash autorisé"
       },
@@ -671,6 +674,33 @@
           "01": "Prélavage"
         }
       },
+      "dishwasher_cycle_dw7700b": {
+        "name": "Programme",
+        "state": {
+          "80": "Délicat",
+          "83": "Normal",
+          "84": "Intensif",
+          "86": "Express 60",
+          "90": "Autonettoyage",
+          "0e": "Lavage IA",
+          "07": "Prélavage intensif",
+          "8d": "Casseroles et poêles",
+          "85": "Délicat",
+          "0c": "Express",
+          "0d": "Entretien de la machine",
+          "8e": "Plastique",
+          "8f": "Spécial bébé",
+          "82": "Auto",
+          "8a": "Éco",
+          "a7": "Intensif",
+          "a8": "Express",
+          "8c": "Extra silencieux",
+          "88": "Autonettoyage",
+          "87": "Rinçage seul",
+          "01": "Prélavage",
+          "13": "Contenants à boisson"
+        }
+      },
       "dishwasher_cycle_dw8000f": {
         "name": "Programme",
         "state": {
@@ -921,6 +951,17 @@
           "4": "Moyen",
           "5": "Élevée",
           "6": "Très élevée"
+        }
+      },
+      "water_hardness": {
+        "name": "Dureté de l'eau",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {
@@ -2972,6 +3013,9 @@
       },
       "active_voice_amplifier": {
         "name": "Active Voice Amplifier"
+      },
+      "auto_volume": {
+        "name": "Volume automatique"
       },
       "audio_prompt": {
         "name": "Annonces vocales"

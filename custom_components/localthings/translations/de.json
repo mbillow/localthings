@@ -133,6 +133,9 @@
       "rinse_aid_empty": {
         "name": "Klarspüler leer"
       },
+      "salt_empty": {
+        "name": "Salz leer"
+      },
       "add_wash_available": {
         "name": "AddWash erlaubt"
       },
@@ -671,6 +674,33 @@
           "01": "Vorspülen"
         }
       },
+      "dishwasher_cycle_dw7700b": {
+        "name": "Programm",
+        "state": {
+          "80": "Schonprogramm",
+          "83": "Normal",
+          "84": "Intensiv",
+          "86": "Express 60",
+          "90": "Selbstreinigung",
+          "0e": "KI-Spülen",
+          "07": "Vorspülen",
+          "8d": "Töpfe und Pfannen",
+          "8e": "Plastik",
+          "8f": "Babypflege",
+          "82": "Automatik",
+          "8a": "Eco",
+          "a7": "Intensiv",
+          "a8": "Express",
+          "8c": "Extra leise",
+          "88": "Selbstreinigung",
+          "85": "Schonprogramm",
+          "0c": "Express",
+          "0d": "Maschinenpflege",
+          "87": "Nur Spülen",
+          "01": "Vorspülen",
+          "13": "Trinkflaschen"
+        }
+      },
       "dishwasher_cycle_dw8000f": {
         "name": "Programm",
         "state": {
@@ -921,6 +951,17 @@
           "4": "Mittel",
           "5": "Hoch",
           "6": "Sehr hoch"
+        }
+      },
+      "water_hardness": {
+        "name": "Wasserhärte",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {
@@ -2972,6 +3013,9 @@
       },
       "active_voice_amplifier": {
         "name": "Active Voice Amplifier"
+      },
+      "auto_volume": {
+        "name": "Automatische Lautstärke"
       },
       "audio_prompt": {
         "name": "Sprachansagen"

@@ -39,7 +39,6 @@
     "switch.led_night_light": {"href": "/doorled/light/vs/0", "value": true},
     "switch.power_switch": {"href": "/power/vs/0", "value": false},
     "switch.sanitize": {"href": "/dishwasher/vs/0", "value": true},
-    "switch.storm_wash": {"href": "/course/vs/0", "value": false},
     "time.led_night_end": {"href": "/doorled/light/vs/0", "value": "06:00:00"},
     "time.led_night_start": {"href": "/doorled/light/vs/0", "value": "21:00:00"}
   }

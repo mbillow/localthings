@@ -69,6 +69,13 @@ def lifetime_wh_to_kwh(v):
     return round(n / 1000.0, 3) if n is not None and n > 0 else None
 
 
+def saved_wh_to_kwh(v):
+    """wh_to_kwh for the savings total, where a TP1X_RAC reports "-1" for no
+    reading (#1383). 0 is real: nothing saved yet."""
+    n = _num(v)
+    return round(n / 1000.0, 3) if n is not None and n >= 0 else None
+
+
 def parse_iso_utc(raw):
     """ISO datetime defaulting to UTC when the string carries no timezone of
     its own. A few boards ship a 'Z'/offset suffix already (fromisoformat
@@ -685,7 +692,7 @@ ENERGY_METER = Capability(
             device_class="energy",
             state_class="total_increasing",
             unit="kWh",
-            value_fn=wh_to_kwh,
+            value_fn=saved_wh_to_kwh,
             exists_fn=lambda rep, resources: (
                 is_stub_rep(rep) or "x.com.samsung.da.cumulativeSavedPower" in rep
             ),
@@ -784,6 +791,11 @@ def filter_reset_button(key: str, href: str) -> ButtonDesc:
     )
 
 
+def _water_filter_reports(field):
+    """Dishwashers without a filter answer {} here for good (#1382)."""
+    return lambda rep, resources: is_stub_rep(rep) or field in rep
+
+
 WATER_FILTER = Capability(
     href="/filter/waterfilter/vs/0",
     match_fn=lambda rep, _: rep.get("x.com.samsung.da.filterStatus", "").lower() != "notused",
@@ -794,11 +806,13 @@ WATER_FILTER = Capability(
             unit="%",
             state_class="measurement",
             icon="mdi:filter",
+            exists_fn=_water_filter_reports("x.com.samsung.da.filterUsage"),
         ),
         SensorDesc(
             key="filter_status",
             field="x.com.samsung.da.filterStatus",
             icon="mdi:filter-check",
+            exists_fn=_water_filter_reports("x.com.samsung.da.filterStatus"),
             device_class="enum",
             options=("normal", "wash", "replace"),
             value_fn=lambda value: value.lower() if isinstance(value, str) else value,

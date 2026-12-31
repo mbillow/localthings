@@ -139,6 +139,9 @@
       "rinse_aid_empty": {
         "name": "Brillantante esaurito"
       },
+      "salt_empty": {
+        "name": "Sale esaurito"
+      },
       "add_wash_available": {
         "name": "AddWash consentito"
       },
@@ -671,6 +674,33 @@
           "01": "Prelavaggio"
         }
       },
+      "dishwasher_cycle_dw7700b": {
+        "name": "Ciclo",
+        "state": {
+          "80": "Delicato",
+          "83": "Normale",
+          "84": "Intenso",
+          "86": "Express 60",
+          "90": "Autopulizia",
+          "0e": "AI Wash",
+          "07": "Prelavaggio intenso",
+          "8d": "Pentole e padelle",
+          "8e": "Plastica",
+          "8f": "Bambini",
+          "82": "Automatico",
+          "8a": "Eco",
+          "a7": "Intenso",
+          "a8": "Express",
+          "8c": "Extra silenzioso",
+          "88": "Autopulizia",
+          "85": "Delicato",
+          "0c": "Express",
+          "0d": "Cura macchina",
+          "87": "Solo risciacquo",
+          "01": "Prelavaggio",
+          "13": "Bicchieri e tazze"
+        }
+      },
       "dishwasher_cycle_dw8000f": {
         "name": "Ciclo",
         "state": {
@@ -921,6 +951,17 @@
           "4": "Media",
           "5": "Alta",
           "6": "Molto alta"
+        }
+      },
+      "water_hardness": {
+        "name": "Durezza dell'acqua",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {
@@ -2972,6 +3013,9 @@
       },
       "active_voice_amplifier": {
         "name": "Active Voice Amplifier"
+      },
+      "auto_volume": {
+        "name": "Volume automatico"
       },
       "audio_prompt": {
         "name": "Messaggi vocali"
