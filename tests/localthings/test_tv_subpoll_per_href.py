@@ -347,11 +347,11 @@ async def test_the_full_read_lands_as_the_sweep(hass: HomeAssistant) -> None:
     assert sources == {"sweep"}
 
 
-def test_only_the_tv_family_reads_per_href() -> None:
+def test_only_the_tv_and_soundbar_families_read_per_href() -> None:
     from custom_components.localthings.registry.by_type import _REGISTRY_BY_KEY
 
     opted_in = {name for name, family in _REGISTRY_BY_KEY.items() if family.read_per_href_lock}
-    assert opted_in == {"tv"}
+    assert opted_in == {"tv", "soundbar"}
 
 
 async def test_a_failed_poll_leaves_no_full_read_for_the_next_one(hass: HomeAssistant) -> None:

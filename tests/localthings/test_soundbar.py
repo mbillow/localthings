@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import threading
 from contextlib import contextmanager
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -39,7 +40,7 @@ from custom_components.localthings.const import (
     READ_MODE_PER_HREF,
     TRANSPORT_DTLS,
 )
-from custom_components.localthings.coordinator import LocalThingsCoordinator
+from custom_components.localthings.coordinator import DeviceSilent, LocalThingsCoordinator
 from custom_components.localthings.observe import MODE_OBSERVE
 from custom_components.localthings.registry.adapter import flatten
 from custom_components.localthings.registry.batch import parse_device0_batch
@@ -347,9 +348,9 @@ async def test_media_position_and_duration_are_seconds_not_milliseconds(
     await coordinator.async_refresh()
     await hass.async_block_till_done()
 
-    # Wait for the sub-poll to deliver them.
+    # Wait for the sub-poll to deliver them, one href at a time.
     for _ in range(50):
-        if coordinator.resource("/capability/mediaPlayback/main/0").get("position") == 133_556:
+        if player.media_position == 133 and player.media_duration == 225:
             break
         await asyncio.sleep(0.01)
 
@@ -1145,3 +1146,137 @@ async def test_a_pruned_href_is_swept_last_and_banked_again_if_it_answers(
     await _cycles(resources, 1)
     assert missed in await _banked()
     assert not coordinator._pruned
+
+
+class _HeldSession(FakeSoundbarSession):
+    """Logs reads and writes in one list; the read of `held` waits for `release`."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.log: list[str] = []
+        self.held: str | None = None
+        self.entered = threading.Event()
+        self.release = threading.Event()
+
+    def read(self, path, timeout=None):
+        href = "/" + "/".join(path)
+        self.log.append(href)
+        if href == self.held:
+            self.entered.set()
+            self.release.wait(5)
+        return super().read(path, timeout)
+
+    def write(self, path, body, timeout=None):
+        self.log.append("PUT /" + "/".join(path))
+        return super().write(path, body, timeout)
+
+
+async def _setup_held(hass: HomeAssistant) -> tuple[LocalThingsCoordinator, _HeldSession]:
+    entry = _mock_entry(hass)
+    with patch("tests.localthings.test_soundbar.FakeSoundbarSession", _HeldSession):
+        session = await _setup_soundbar(hass, entry)
+    assert isinstance(session, _HeldSession)
+    coordinator = _coordinator(hass, entry)
+    # The tests drive passes themselves.
+    task, coordinator._subpoll_task = coordinator._subpoll_task, None
+    if task is not None:
+        task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+    session.log.clear()
+    return coordinator, session
+
+
+async def _full_poll(coordinator: LocalThingsCoordinator) -> None:
+    coordinator._flat_poll = coordinator._FLAT_FULL_EVERY_N_POLLS - 1
+    await coordinator.async_refresh()
+
+
+def _set_volume(hass: HomeAssistant, level: float) -> asyncio.Task:
+    player = hass.states.async_all("media_player")[0].entity_id
+    return hass.async_create_task(
+        hass.services.async_call(
+            "media_player",
+            "volume_set",
+            {"entity_id": player, "volume_level": level},
+            blocking=True,
+        )
+    )
+
+
+async def test_a_volume_step_waits_for_one_href_of_the_full_read(hass: HomeAssistant) -> None:
+    coordinator, session = await _setup_held(hass)
+    await _full_poll(coordinator)
+    full = list(session.log)
+    assert len(full) > 3
+    session.log.clear()
+    session.held = full[1]
+
+    coordinator._flat_poll = coordinator._FLAT_FULL_EVERY_N_POLLS - 1
+    poll = asyncio.get_running_loop().create_task(coordinator.async_refresh())
+    assert await hass.async_add_executor_job(session.entered.wait, 5)
+    step = _set_volume(hass, 0.09)
+    await asyncio.sleep(0.05)
+    session.release.set()
+    async with asyncio.timeout(5):
+        await asyncio.gather(poll, step)
+
+    assert session.log[:3] == [*full[:2], "PUT /sec/networkaudio/audio"]
+    assert set(full[2:]) <= set(session.log[3:])
+
+
+async def test_a_volume_step_stops_a_sub_poll_before_its_next_href(hass: HomeAssistant) -> None:
+    coordinator, session = await _setup_held(hass)
+    hrefs = ["/sec/networkaudio/audio", "/sec/networkaudio/mode", "/sec/networkaudio/woofer"]
+    session.held = hrefs[0]
+    coordinator._SUBPOLL_STEP_S = 0
+    coordinator._hot_hrefs = hrefs
+    coordinator._warm_hrefs = []
+    coordinator._subpoll_turn = 0
+
+    sub_poll = asyncio.get_running_loop().create_task(coordinator._run_subpolls(force=True))
+    assert await hass.async_add_executor_job(session.entered.wait, 5)
+    step = _set_volume(hass, 0.09)
+    await asyncio.sleep(0.05)
+    session.release.set()
+    async with asyncio.timeout(5):
+        await asyncio.gather(sub_poll, step)
+
+    assert session.log[:2] == [hrefs[0], "PUT /sec/networkaudio/audio"]
+    assert not set(hrefs[1:]) & set(session.log)
+
+
+async def test_the_full_read_per_href_reaches_the_entities(hass: HomeAssistant) -> None:
+    """The first answer is kept, and so are those read after it."""
+    coordinator, session = await _setup_held(hass)
+    await _full_poll(coordinator)
+    read = [href for href in session.log if href in coordinator.entity_resources()]
+    for href in (read[0], read[-1]):
+        session.resources[href] = {**session.resources[href], "x.test": 1}
+
+    await _full_poll(coordinator)
+
+    assert coordinator.last_update_success
+    for href in (read[0], read[-1]):
+        assert coordinator.entity_resources()[href]["x.test"] == 1
+
+
+async def test_a_full_read_nothing_answers_fails_the_poll(hass: HomeAssistant) -> None:
+    coordinator, session = await _setup_held(hass)
+    session.resources = {}
+    coordinator._flat_poll = coordinator._FLAT_FULL_EVERY_N_POLLS - 1
+
+    with pytest.raises(DeviceSilent, match="no resource answered"):
+        await hass.async_add_executor_job(coordinator._poll_once)
+
+
+async def test_a_full_read_goes_on_after_the_first_href_that_answers(hass: HomeAssistant) -> None:
+    coordinator, session = await _setup_held(hass)
+    await _full_poll(coordinator)
+    full = list(session.log)
+    session.log.clear()
+    del session.resources[full[0]]
+
+    await _full_poll(coordinator)
+
+    assert coordinator.last_update_success
+    assert session.log == full
