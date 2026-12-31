@@ -1240,6 +1240,7 @@ FLEX_ZONE = Capability(
             icon="mdi:beach",
             entity_category="config",
             exists_fn=_vacation_supported,
+            merges_modes=True,
             rep_fn=_vacation_on,
             write_fn=_vacation_write,
         ),

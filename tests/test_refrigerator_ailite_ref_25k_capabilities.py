@@ -98,3 +98,9 @@ def test_a_hidden_light_toggle_gets_no_switch():
     assert "cabinet_light_switch" not in state
     assert "cabinet_light_dim" in state
     assert state["vacation_mode"] is False
+
+
+def test_vacation_mode_keeps_the_tokens_beside_it():
+    """The flex zone lives in the same list (#1385)."""
+    desc = next(d for d in fridge.FLEX_ZONE.entities if d.key == "vacation_mode")
+    assert desc.merges_modes
