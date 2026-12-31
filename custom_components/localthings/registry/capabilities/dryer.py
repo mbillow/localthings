@@ -27,6 +27,7 @@ from .laundry import (
     drum_clean_cycles_remaining,
     drum_clean_last_cleaned,
     option_write,
+    personal_course_labels,
 )
 from .operational import OPERATIONAL_STATE, with_delays_free_of_remote_control
 
@@ -213,6 +214,16 @@ def _enable_option_switch(key: str, icon: str, prefix: str) -> SwitchDesc:
     )
 
 
+def _dryer_course_label(value, resources):
+    """A personal course (F1-FA) under the name the dryer reports for it, as
+    for a washer (issue #1362); any other code verbatim, so an unknown one
+    doesn't fall into select._display's cosmetic camel-split ('3E' -> '3 E').
+    """
+    if not isinstance(value, str):
+        return value
+    return personal_course_labels(resources).get(value.upper()) or value
+
+
 DRYER_COURSE = Capability(
     href="/course/vs/0",
     # Warm, not cold: same push reasoning as washer.WASHER_COURSE --
@@ -229,9 +240,7 @@ DRYER_COURSE = Capability(
             # were confirmed on that model only; other Table_03 dryers
             # (e.g. AWM-M64 combos without a rack) keep the shared catalog.
             variant_fn=consumer_model,
-            # Verbatim: an unknown code renders as-is instead of falling
-            # into select._display's cosmetic camel-split (`3E` → `3 E`).
-            display_fn=lambda value, resources: value,
+            display_fn=_dryer_course_label,
         ),
         # DVE53BB8900TA3 reports door/panel lamp changes and accepts this while off.
         bool_option_light("drum_light", "mdi:lightbulb", "DrumLight"),

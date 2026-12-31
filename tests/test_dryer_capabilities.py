@@ -110,6 +110,27 @@ def test_course_bound_to_shared_course_vs_0():
     assert desc.rep_fn(rep) == "16"
 
 
+def test_a_personal_course_is_labelled_with_the_name_the_dryer_reports():
+    """F1-FA are the owner's own courses, named on /wm/personalcourse/vs/0 --
+    the same resource a washer's names come from (issue #1362). An
+    unrecognized standard code still displays verbatim."""
+    desc = next(
+        e for e in dryer.DRYER_COURSE.entities if e.key == "cycle" and isinstance(e, SelectDesc)
+    )
+    encoded = "ED919CECA480"
+    resources = {
+        "/wm/personalcourse/vs/0": {
+            "x.com.samsung.da.courses": [f"F1_0106{encoded}020003", "F2_00"],
+        },
+    }
+    name = bytes.fromhex(encoded).decode("utf-8")
+    assert desc.display_fn is not None
+    label = desc.display_fn
+    assert label("F1", resources) == name
+    assert label("3E", resources) == "3E"
+    assert label("F2", resources) == "F2"
+
+
 def test_awm_m64_dryer_reads_its_course_table_from_st_washercourse():
     """The DV90F53AESAC (AWM-US-M64-25-DV90) capture reports only
     AutoLinkCycle_<code> on /st/dryercourse and its Table_03 on
