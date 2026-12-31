@@ -5032,10 +5032,14 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 if error:
                     raise ServiceValidationError(translation_domain=DOMAIN, translation_key=error)
 
+        canonical_href = "/" + "/".join(canonical_path)
         restated = desc.restate_fn(resources) if desc.restate_fn is not None else {}
-        attempts = self._with_restated(
-            bound_entity.subdevice, "/" + "/".join(canonical_path), body, restated
-        )
+        if desc.restate_fn is not None and restated:
+            live = await self._async_read_restated(
+                bound_entity.subdevice, restated, {write_href: previous_settle}
+            )
+            restated = desc.restate_fn({**resources, **live})
+        attempts = self._with_restated(bound_entity.subdevice, canonical_href, body, restated)
 
         async def _send(path: list[str], payload: dict | list) -> bool:
             return await self._async_put(
@@ -5052,9 +5056,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
 
         try:
-            for path, payload_out in attempts[:-1]:
+            sent_as = len(attempts) - 1
+            for index, (path, payload_out) in enumerate(attempts[:-1]):
                 try:
                     sent = await _send(path, payload_out)
+                    sent_as = index
                     break
                 except HomeAssistantError as err:
                     if err.translation_key != "command_refused":
@@ -5068,6 +5074,16 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 if cache_before_send:
                     _write_failed()
                 return False
+            # Only where the settings fit beside the option, or it has none on
+            # its own resource: a board that refuses them there keeps its own.
+            if desc.put_back_fn is not None and sent_as == 1 and isinstance(attempts[0][1], list):
+                settings = {
+                    **restated,
+                    canonical_href: {**restated.get(canonical_href, {}), **body},
+                }
+                await self._async_put_back(
+                    bound_entity.subdevice, desc.put_back_fn(canonical_href, settings)
+                )
             if (
                 remote_control_off
                 and not write_only
@@ -5106,6 +5122,58 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if refresh and not isinstance(desc, RemoteDesc):
             await self.async_request_refresh()
         return True
+
+    async def _async_read_restated(
+        self,
+        subdevice: Subdevice,
+        hrefs: Iterable[str],
+        armed_before: dict[str, float | None],
+    ) -> dict[str, dict]:
+        """Live reps of `hrefs`, since a setting the appliance just changed
+        itself may not be cached yet and would be written back (#1317). One we
+        wrote ourselves moments ago stays as cached: a read can still answer
+        with the value before it. `armed_before` holds the settle deadlines
+        from before the current write armed its own."""
+        now = time.monotonic()
+        wanted = {}
+        for href in hrefs:
+            actual = subdevice.to_actual(href)
+            until = armed_before.get(actual, self._observe.settle_deadline(actual))
+            if until is None or until <= now:
+                wanted[href] = _href_to_path_segs(actual)
+
+        def _read() -> dict[str, dict]:
+            session = self._session
+            live: dict[str, dict] = {}
+            if session is None:
+                return live
+            for href, path in wanted.items():
+                session.pace()
+                code, rep = session.read(path, timeout=self._POST_TIMEOUT_S)
+                if _coap_accepted(code) and isinstance(rep, dict):
+                    live[href] = rep
+            return live
+
+        if not wanted:
+            return {}
+        async with self._session_lock:
+            try:
+                return await self.hass.async_add_executor_job(_read)
+            except Exception as err:
+                # The write that follows replaces a dead session.
+                self._log.debug("reading the settings to keep failed: %s", err)
+                return {}
+
+    async def _async_put_back(self, subdevice: Subdevice, writes: list[tuple[str, dict]]) -> None:
+        """Send a descriptor's put_back_fn writes. The option itself has
+        landed, so a failure here is only logged."""
+        for href, body in writes:
+            actual = subdevice.to_actual(href)
+            try:
+                await self._async_put(_href_to_path_segs(actual), body, actual)
+            except HomeAssistantError as err:
+                self._log.warning("restoring settings on %s failed: %s", actual, err)
+                return
 
     def _with_restated(
         self, subdevice: Subdevice, href: str, body: dict, restated: dict[str, dict]

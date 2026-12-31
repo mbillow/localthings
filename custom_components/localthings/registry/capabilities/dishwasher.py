@@ -72,10 +72,22 @@ def _drying_and_storm_wash(resources):
     return restated
 
 
+def _put_drying_and_storm_wash_back(href, settings):
+    """For a board that refuses the combined write. On a DW80B7070AP every
+    /dishwasher/vs/0 write flips Storm Wash and a Storm Wash write turns drying
+    off, so drying goes out until the flips cancel out (25 of 25, #1317)."""
+    drying = {_HEATED_DRY: settings["/dishwasher/vs/0"][_HEATED_DRY]}
+    return [("/dishwasher/vs/0", drying)] * (1 if href == "/dishwasher/vs/0" else 2)
+
+
 DISHWASHER_SETTINGS = Capability(
     href="/dishwasher/vs/0",
     entities=tuple(
-        dataclasses.replace(desc, restate_fn=_drying_and_storm_wash)
+        dataclasses.replace(
+            desc,
+            restate_fn=_drying_and_storm_wash,
+            put_back_fn=_put_drying_and_storm_wash_back,
+        )
         for desc in (
             # DW8000F-class boards report the same panel option as
             # sanitizingwash (supportedSanitizingWash: Off/On) instead of
@@ -248,6 +260,7 @@ CYCLE_OPTIONS = Capability(
                 gate_on_presence=True,
             ),
             restate_fn=_drying_and_storm_wash,
+            put_back_fn=_put_drying_and_storm_wash_back,
         ),
         bool_option_switch(
             "auto_release_dry", "mdi:door-open", "AutoDoorRelease", gate_on_presence=True
