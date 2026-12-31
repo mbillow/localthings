@@ -252,12 +252,10 @@ CYCLE_OPTIONS = Capability(
             variant_fn=consumer_model,
         ),
         dataclasses.replace(
+            bool_option_switch("storm_wash", "mdi:weather-lightning-rainy", "StormWashZone"),
             # A DW60DG790I00U1 has no Storm Wash and no such token (#1382).
-            bool_option_switch(
-                "storm_wash",
-                "mdi:weather-lightning-rainy",
-                "StormWashZone",
-                gate_on_presence=True,
+            exists_fn=lambda rep, resources: (
+                is_stub_rep(rep) or bool_option_exists("StormWashZone")(rep, resources)
             ),
             restate_fn=_drying_and_storm_wash,
             put_back_fn=_put_drying_and_storm_wash_back,
@@ -355,6 +353,7 @@ WATER_HARDNESS = Capability(
             exists_fn=lambda rep, resources: (
                 "setWaterHardness" in rep and _has_water_softener(resources)
             ),
+            late_evidence=True,
             write_fn=lambda p, rep, href=None: (
                 ["wm", "submode", "vs", "0"],
                 {"setWaterHardness": p},
@@ -390,6 +389,7 @@ ALARMS = dataclasses.replace(
             device_class="problem",
             icon="mdi:shaker-outline",
             exists_fn=lambda rep, resources: _has_water_softener(resources),
+            late_evidence=True,
             rep_fn=lambda rep: (
                 "SaltA_Empty" in active_alarm_codes(rep.get("x.com.samsung.da.items"))
             ),

@@ -425,3 +425,12 @@ def test_an_empty_filter_and_a_missing_storm_wash_get_no_entities():
     assert reg is not None
     state = flatten(discover(resources, reg.capabilities, reg.pattern_capabilities), resources)
     assert not {"filter_usage", "filter_status", "filter_reset", "storm_wash"} & state.keys()
+
+
+def test_a_first_read_that_is_only_a_stub_decides_nothing():
+    storm = next(e for e in dishwasher.CYCLE_OPTIONS.entities if e.key == "storm_wash")
+    assert storm.exists_fn is not None
+    assert storm.exists_fn({"href": "/course/vs/0"}, {}) is True
+    (hardness,) = dishwasher.WATER_HARDNESS.entities
+    salt = next(e for e in dishwasher.ALARMS.entities if e.key == "salt_empty")
+    assert hardness.late_evidence and salt.late_evidence
