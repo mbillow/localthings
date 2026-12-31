@@ -31,6 +31,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry, MockUser
 
+from custom_components.localthings import services
 from custom_components.localthings.config_flow import LocalThingsOptionsFlow
 from custom_components.localthings.const import (
     CONF_HOST,
@@ -956,6 +957,29 @@ async def test_read_resource_saves_file_blobs_instead_of_returning_them(
         "sha256": hashlib.sha256(map_zip).hexdigest(),
     }
     assert response["saved_files"] == [str(download / "0_map.zip"), str(download / "1_auth")]
+
+
+def test_save_blobs_skips_what_goes_past_the_size_limits(tmp_path, monkeypatch):
+    monkeypatch.setattr(services, "MAX_BLOB_BYTES", 10)
+    monkeypatch.setattr(services, "MAX_SAVED_BYTES", 15)
+    body = {
+        "x.com.samsung.items": [
+            {"x.com.samsung.name": "a.bin", "x.com.samsung.blob": b"x" * 8},
+            # Over the per-blob limit.
+            {"x.com.samsung.name": "b.bin", "x.com.samsung.blob": b"y" * 11},
+            # Fits alone, but not after the first: 8 + 8 > 15.
+            {"x.com.samsung.name": "c.bin", "x.com.samsung.blob": b"z" * 8},
+            {"x.com.samsung.name": "d.bin", "x.com.samsung.blob": b"w" * 7},
+        ]
+    }
+
+    saved_body, written = services.save_blobs(tmp_path, body)
+
+    items = saved_body["x.com.samsung.items"]
+    assert [path.rsplit("/", 1)[1] for path in written] == ["0_a.bin", "1_d.bin"]
+    assert items[1]["x.com.samsung.blob"] == {"skipped": "over the size limit", "len": 11}
+    assert items[2]["x.com.samsung.blob"] == {"skipped": "over the size limit", "len": 8}
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["0_a.bin", "1_d.bin"]
 
 
 async def test_read_resource_save_with_no_blob_writes_nothing(

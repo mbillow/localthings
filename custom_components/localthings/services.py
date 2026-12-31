@@ -18,6 +18,7 @@ through that subdevice, and shapes the response.
 from __future__ import annotations
 
 import hashlib
+import logging
 import re
 from collections.abc import Callable, Coroutine
 from pathlib import Path, PurePosixPath
@@ -60,6 +61,8 @@ if TYPE_CHECKING:
     import probatio as vol
 else:
     import voluptuous as vol
+
+_LOGGER = logging.getLogger(__name__)
 
 ATTR_HREF = "href"
 ATTR_PAYLOAD = "payload"
@@ -333,6 +336,10 @@ async def _async_read_resource(hass: HomeAssistant, call: ServiceCall) -> Servic
 # directory: a file transfer (the POWERbot's map, #659) is too large to paste
 # from a service response.
 DOWNLOADS_DIR = "localthings_downloads"
+# A device decides how much it sends: a blob past either limit isn't written,
+# so a misbehaving appliance can't fill the disk.
+MAX_BLOB_BYTES = 64 * 1024 * 1024
+MAX_SAVED_BYTES = 256 * 1024 * 1024
 _UNSAFE = re.compile(r"[^A-Za-z0-9._-]+")
 
 
@@ -356,10 +363,14 @@ def save_blobs(folder: Path, body: Any) -> tuple[Any, list[str]]:
     A blob is named after a sibling field ending in `name`
     (`x.com.samsung.name` on a file transfer), or numbered. Returns `body`
     with each blob replaced by where it went, its length and its SHA-256,
-    and the paths written. Blocking -- runs in the executor."""
+    and the paths written. A blob over MAX_BLOB_BYTES, or one that would take
+    the call past MAX_SAVED_BYTES, is replaced by its length and `skipped`
+    instead. Blocking -- runs in the executor."""
     written: list[str] = []
+    saved_bytes = 0
 
     def walk(value: Any) -> Any:
+        nonlocal saved_bytes
         if isinstance(value, dict):
             name = next(
                 (v for k, v in value.items() if isinstance(k, str) and k.endswith("name")),
@@ -368,6 +379,11 @@ def save_blobs(folder: Path, body: Any) -> tuple[Any, list[str]]:
             out = {}
             for key, item in value.items():
                 if isinstance(item, (bytes, bytearray)):
+                    if len(item) > MAX_BLOB_BYTES or saved_bytes + len(item) > MAX_SAVED_BYTES:
+                        _LOGGER.warning("Not saving a %d-byte blob: over the size limit", len(item))
+                        out[key] = {"skipped": "over the size limit", "len": len(item)}
+                        continue
+                    saved_bytes += len(item)
                     folder.mkdir(parents=True, exist_ok=True)
                     path = folder / _safe_name(name, len(written))
                     path.write_bytes(bytes(item))
