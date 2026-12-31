@@ -961,13 +961,13 @@ async def test_read_resource_saves_file_blobs_instead_of_returning_them(
 
 def test_save_blobs_skips_what_goes_past_the_size_limits(tmp_path, monkeypatch):
     monkeypatch.setattr(services, "MAX_BLOB_BYTES", 10)
-    monkeypatch.setattr(services, "MAX_SAVED_BYTES", 15)
+    monkeypatch.setattr(services, "MAX_SAVED_BYTES", 2 * services._BLOCK_BYTES + 100)
     body = {
         "x.com.samsung.items": [
             {"x.com.samsung.name": "a.bin", "x.com.samsung.blob": b"x" * 8},
             # Over the per-blob limit.
             {"x.com.samsung.name": "b.bin", "x.com.samsung.blob": b"y" * 11},
-            # Fits alone, but not after the first: 8 + 8 > 15.
+            # Fits alone, but each file costs a whole block: a + c take two.
             {"x.com.samsung.name": "c.bin", "x.com.samsung.blob": b"z" * 8},
             {"x.com.samsung.name": "d.bin", "x.com.samsung.blob": b"w" * 7},
         ]
@@ -976,10 +976,23 @@ def test_save_blobs_skips_what_goes_past_the_size_limits(tmp_path, monkeypatch):
     saved_body, written = services.save_blobs(tmp_path, body)
 
     items = saved_body["x.com.samsung.items"]
-    assert [path.rsplit("/", 1)[1] for path in written] == ["0_a.bin", "1_d.bin"]
+    assert [path.rsplit("/", 1)[1] for path in written] == ["0_a.bin", "1_c.bin"]
     assert items[1]["x.com.samsung.blob"] == {"skipped": "over the size limit", "len": 11}
-    assert items[2]["x.com.samsung.blob"] == {"skipped": "over the size limit", "len": 8}
-    assert sorted(p.name for p in tmp_path.iterdir()) == ["0_a.bin", "1_d.bin"]
+    assert items[3]["x.com.samsung.blob"] == {"skipped": "over the size limit", "len": 7}
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["0_a.bin", "1_c.bin"]
+
+
+def test_save_blobs_stops_at_the_file_count_limit_and_warns_once(tmp_path, monkeypatch, caplog):
+    monkeypatch.setattr(services, "MAX_SAVED_FILES", 2)
+    body = {"x.com.samsung.items": [{"x.com.samsung.blob": b"x"} for _ in range(5)]}
+
+    saved_body, written = services.save_blobs(tmp_path, body)
+
+    assert len(written) == 2
+    assert len(list(tmp_path.iterdir())) == 2
+    skipped = [item["x.com.samsung.blob"] for item in saved_body["x.com.samsung.items"][2:]]
+    assert all(blob == {"skipped": "over the size limit", "len": 1} for blob in skipped)
+    assert caplog.text.count("Not saving") == 1
 
 
 async def test_read_resource_save_with_no_blob_writes_nothing(

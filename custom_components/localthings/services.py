@@ -336,10 +336,14 @@ async def _async_read_resource(hass: HomeAssistant, call: ServiceCall) -> Servic
 # directory: a file transfer (the POWERbot's map, #659) is too large to paste
 # from a service response.
 DOWNLOADS_DIR = "localthings_downloads"
-# A device decides how much it sends: a blob past either limit isn't written,
-# so a misbehaving appliance can't fill the disk.
+# A device decides how much it sends: a blob past a limit isn't written, so a
+# misbehaving appliance can't fill the disk or its inodes.
 MAX_BLOB_BYTES = 64 * 1024 * 1024
 MAX_SAVED_BYTES = 256 * 1024 * 1024
+MAX_SAVED_FILES = 100
+# Each file takes whole blocks: a thousand tiny blobs would otherwise count as
+# almost nothing.
+_BLOCK_BYTES = 4096
 _UNSAFE = re.compile(r"[^A-Za-z0-9._-]+")
 
 
@@ -364,13 +368,14 @@ def save_blobs(folder: Path, body: Any) -> tuple[Any, list[str]]:
     (`x.com.samsung.name` on a file transfer), or numbered. Returns `body`
     with each blob replaced by where it went, its length and its SHA-256,
     and the paths written. A blob over MAX_BLOB_BYTES, or one that would take
-    the call past MAX_SAVED_BYTES, is replaced by its length and `skipped`
-    instead. Blocking -- runs in the executor."""
+    the call past MAX_SAVED_BYTES or MAX_SAVED_FILES, is replaced by its length
+    and `skipped` instead. Blocking -- runs in the executor."""
     written: list[str] = []
     saved_bytes = 0
+    skipped = 0
 
     def walk(value: Any) -> Any:
-        nonlocal saved_bytes
+        nonlocal saved_bytes, skipped
         if isinstance(value, dict):
             name = next(
                 (v for k, v in value.items() if isinstance(k, str) and k.endswith("name")),
@@ -379,11 +384,16 @@ def save_blobs(folder: Path, body: Any) -> tuple[Any, list[str]]:
             out = {}
             for key, item in value.items():
                 if isinstance(item, (bytes, bytearray)):
-                    if len(item) > MAX_BLOB_BYTES or saved_bytes + len(item) > MAX_SAVED_BYTES:
-                        _LOGGER.warning("Not saving a %d-byte blob: over the size limit", len(item))
+                    cost = -(-max(len(item), 1) // _BLOCK_BYTES) * _BLOCK_BYTES
+                    if (
+                        len(item) > MAX_BLOB_BYTES
+                        or saved_bytes + cost > MAX_SAVED_BYTES
+                        or len(written) >= MAX_SAVED_FILES
+                    ):
+                        skipped += 1
                         out[key] = {"skipped": "over the size limit", "len": len(item)}
                         continue
-                    saved_bytes += len(item)
+                    saved_bytes += cost
                     folder.mkdir(parents=True, exist_ok=True)
                     path = folder / _safe_name(name, len(written))
                     path.write_bytes(bytes(item))
@@ -402,7 +412,10 @@ def save_blobs(folder: Path, body: Any) -> tuple[Any, list[str]]:
             return walk({"blob": value})["blob"]
         return value
 
-    return walk(body), written
+    result = walk(body)
+    if skipped:
+        _LOGGER.warning("Not saving %d blob(s): over the size limits", skipped)
+    return result, written
 
 
 async def _async_observe_resource(hass: HomeAssistant, call: ServiceCall) -> ServiceResponse:
