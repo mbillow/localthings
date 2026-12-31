@@ -345,14 +345,26 @@ async def test_prepare_without_a_url_fails_before_converting(hass, monkeypatch):
 @pytest.mark.parametrize(
     "source",
     [
-        "http://127.0.0.1:8123/api/x",
         "http://169.254.169.254/latest/meta-data/",
         "http://[::1]/x.mp3",
         "http://[fe80::1]/x.mp3",
         "http://0.0.0.0/x.mp3",
+        # Not Home Assistant's own origin: same host, other port.
+        "http://127.0.0.1:9999/x.mp3",
     ],
 )
 async def test_a_source_on_a_local_address_is_refused_before_converting(hass, monkeypatch, source):
+    monkeypatch.setattr(audio_notify, "get_url", MagicMock(return_value="http://127.0.0.1:8123"))
+    convert = AsyncMock()
+    monkeypatch.setattr(audio_notify, "async_convert", convert)
+    with pytest.raises(HomeAssistantError) as err:
+        await audio_notify.async_prepare(hass, source)
+    assert err.value.translation_key == "audio_notification_conversion_failed"
+    convert.assert_not_called()
+
+
+@pytest.mark.parametrize("source", ["http:127.0.0.1:8123/x", "http:/127.0.0.1/x", "http:///x"])
+async def test_a_source_without_a_parseable_host_is_refused(hass, monkeypatch, source):
     monkeypatch.setattr(audio_notify, "get_url", MagicMock(return_value="http://192.0.2.10:8123"))
     convert = AsyncMock()
     monkeypatch.setattr(audio_notify, "async_convert", convert)

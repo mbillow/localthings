@@ -177,27 +177,43 @@ def _base_url(hass: HomeAssistant) -> str:
         ) from err
 
 
-def _own_hosts(hass: HomeAssistant) -> set[str | None]:
-    """Hosts of Home Assistant's own internal and external URLs."""
-    hosts: set[str | None] = set()
+def _origin(url: str) -> tuple[str, str, int] | None:
+    """(scheme, host, port) of an http(s) URL, or None when it has no host
+    that way: `http:127.0.0.1/x` and `http:///x` parse to no hostname."""
+    parts = urlsplit(url)
+    if parts.scheme not in ("http", "https") or not parts.hostname:
+        return None
+    try:
+        port = parts.port or (443 if parts.scheme == "https" else 80)
+    except ValueError:
+        return None
+    return parts.scheme, parts.hostname, port
+
+
+def _own_origins(hass: HomeAssistant) -> set[tuple[str, str, int]]:
+    """Home Assistant's own internal and external origins."""
+    origins: set[tuple[str, str, int]] = set()
     for kwargs in ({"allow_external": False}, {"allow_internal": False}):
         with contextlib.suppress(NoURLAvailableError):
-            hosts.add(urlsplit(get_url(hass, **kwargs)).hostname)
-    return hosts
+            if origin := _origin(get_url(hass, **kwargs)):
+                origins.add(origin)
+    return origins
 
 
 async def _async_refuse_local(hass: HomeAssistant, source: str) -> None:
     """Refuse a source on a loopback, link-local, unspecified or multicast
     address, so the service can't be used to probe the Home Assistant host's
-    own services or a cloud metadata endpoint. Home Assistant's own URLs and
-    private LAN addresses stay allowed: a clip on a NAS is ordinary. A
-    redirect, or a name that resolves differently when ffmpeg asks, isn't
-    covered."""
-    host = urlsplit(source).hostname
-    if host is None or host in _own_hosts(hass):
+    own services or a cloud metadata endpoint. Home Assistant's own URLs,
+    matched on scheme, host and port, and private LAN addresses stay allowed:
+    a clip on a NAS is ordinary. A redirect, or a name that resolves
+    differently when ffmpeg asks, isn't covered."""
+    origin = _origin(source)
+    if origin is None:
+        raise AudioConversionError("the source isn't an http(s) URL with a host")
+    if origin in _own_origins(hass):
         return
     try:
-        infos = await hass.loop.getaddrinfo(host, None, type=socket.SOCK_STREAM)
+        infos = await hass.loop.getaddrinfo(origin[1], None, type=socket.SOCK_STREAM)
     except OSError:
         return  # ffmpeg reports a name that doesn't resolve
     for info in infos:
