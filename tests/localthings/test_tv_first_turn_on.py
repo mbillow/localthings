@@ -61,6 +61,35 @@ async def test_it_shows_on_from_its_switch_read(hass: HomeAssistant, loaded_off)
     assert _player_state(hass) == "playing"
 
 
+async def test_the_switch_read_takes_rt_and_if_from_oic_res(
+    hass: HomeAssistant, loaded_off
+) -> None:
+    """A QE65Q6FNA names them nowhere else (#1365)."""
+    session = _proving()
+    links = [
+        {"href": href, "rt": rep["rt"], "if": rep.get("if", ["oic.if.a"])}
+        for href, rep in session.resources.items()
+        if rep.get("rt") and not href.startswith("/oic/")
+    ]
+    session.resources = {
+        href: {k: v for k, v in rep.items() if k not in ("rt", "if")}
+        for href, rep in session.resources.items()
+    }
+    with (
+        _transport(session),
+        patch.object(loaded_off, "_oic_res", return_value=links),
+    ):
+        await loaded_off.async_refresh()
+        assert loaded_off.resource(SWITCH)["rt"] == ["oic.r.switch.binary"]
+
+        await loaded_off.async_refresh()
+        await hass.async_block_till_done()
+
+    assert not loaded_off.rehydrated
+    assert loaded_off.resource(SWITCH)["rt"] == ["oic.r.switch.binary"]
+    assert _player_state(hass) == "playing"
+
+
 async def test_a_short_full_read_leaves_it_on(hass: HomeAssistant, loaded_off) -> None:
     session = FakeTvSession()
     full = session.resources

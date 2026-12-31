@@ -78,10 +78,14 @@ def test_the_spare_port_is_fixed_and_never_the_main_one() -> None:
             assert 61256 <= spare <= 65535
 
 
-@pytest.mark.parametrize("waking", [True, False])
-async def test_an_announcement_cuts_a_handshake_only_without_a_wake(
-    hass: HomeAssistant, loaded_off, waking
+@pytest.mark.parametrize(
+    ("waking", "short", "cut"), [(True, True, False), (True, False, True), (False, True, True)]
+)
+async def test_an_announcement_spares_only_a_wakes_short_handshake(
+    hass: HomeAssistant, loaded_off, waking, short, cut
 ) -> None:
+    if short:
+        loaded_off.av.coming_on.expect_on()
     loaded_off._connecting = connecting = Mock()
     with (
         patch.object(loaded_off.av, "wake_running", return_value=waking),
@@ -91,4 +95,4 @@ async def test_an_announcement_cuts_a_handshake_only_without_a_wake(
         await loaded_off._announce_task
     loaded_off._connecting = None
 
-    assert connecting.cancel_connect.called is not waking
+    assert connecting.cancel_connect.called is cut

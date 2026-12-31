@@ -58,7 +58,9 @@ The identity is a UUID and the key is 32 or 64 hex characters. Setup adds the
 appliance only after the key completes a handshake and the appliance reports its
 `/oic/d` `di` over that session. That `di` is recorded, and later connections
 must match it. If the automatic certificate probe times out, setup offers a
-retry ahead of the same credentials (#822).
+retry ahead of the same credentials (#822). After a timeout, an `sct: 8`
+appliance is offered the PSK imports too, below the CA, because one such
+dishwasher takes its OwnerPSK (#1389).
 
 The secure port can change when the appliance restarts. When a handshake on
 the stored port fails, LocalThings asks the appliance which port it now

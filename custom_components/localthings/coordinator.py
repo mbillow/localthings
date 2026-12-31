@@ -1849,9 +1849,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._announce_task is not None and not self._announce_task.done():
             return
         self._log.debug("device announced itself; looking now")
+        # A wake's own handshakes are short for a while, and the TV may be
+        # answering one; a later one waits out the library's full timeout.
+        short = self.av.coming_on.handshake_timeout() is not None
         self.av.coming_on.expect_on()
-        if not self.av.wake_running():
-            # A wake's own handshakes are short, and the TV may be answering one.
+        if not (short and self.av.wake_running()):
             self.cancel_connect()
         self._announce_task = self.hass.async_create_background_task(
             self.av.coming_on.async_announced_look(), name="localthings_announced"
@@ -2542,7 +2544,13 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if awake is None:
             return _AwakeOnly()
         first = _AwakeOnly(
-            iter_resources(sess, [awake], timeout=self._FLAT_TIMEOUT_S, logger=self._log)
+            iter_resources(
+                sess,
+                [awake],
+                timeout=self._FLAT_TIMEOUT_S,
+                logger=self._log,
+                links=self._oic_res(),
+            )
         )
         if awake in first and reads_off(first[awake]):
             raise BoardInStandby(f"{awake} reads off")
@@ -2669,6 +2677,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                             budget=self._FLAT_BUDGET_S,
                             logger=self._log,
                             stop=lambda: self._session is not sess or _fragment_lost(sess),
+                            links=self._oic_res() if self._av_flat else None,
+                            empty_ok=self._empty_hrefs() if self._av_flat else frozenset(),
                         ),
                         None,
                     )

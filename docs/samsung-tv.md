@@ -109,9 +109,10 @@ finding concerned sound mode, not picture mode.
   of 14 turn-ons), while attempts that worked took up to 3.5 s.
 - A TV that answers again after being off shows on as soon as its power switch
   reads on; its other settings are read right after, in the next poll. On a
-  QE85QN95A that full read took 2 to 3 s. The exception is the first answer
-  after Home Assistant started with the TV off: that one is read in full
-  first, to confirm the device's identity (about 12 s on the QE85QN95A).
+  QE85QN95A that full read took 2 to 3 s. After Home Assistant started with
+  the TV off, the first full read takes longer, so volume and the other
+  controls follow later (about 45 s after turn-on on a QN55Q65C). A TV whose
+  device ID can't be confirmed is read in full before it shows on.
 - A TV awake in network standby ignores the magic packet (measured twice on a
   QE85QN95A) but turns on when its power switch is written. A turn-on that
   finds the TV there writes the switch, once per standby wake; if the TV drops
