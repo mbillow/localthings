@@ -16,6 +16,7 @@ import pytest
 from homeassistant.config_entries import SOURCE_DHCP, ConfigEntryState, ConfigFlow
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC
 from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 from pytest_homeassistant.common import MockConfigEntry
@@ -305,11 +306,68 @@ async def test_a_sighting_of_an_unknown_mac_changes_nothing(
     guessing from the address is how a neighbouring appliance's lease gets
     written onto this entry."""
     entry = _entry(hass)
+    dr.async_get(hass).async_get_or_create(
+        config_entry_id=entry.entry_id,
+        connections={(CONNECTION_NETWORK_MAC, MAC)},
+    )
 
     result = await _dhcp(hass, _sighting("10.0.0.77"))
 
     assert result["reason"] == "no_entry_for_mac"
     assert entry.data[CONF_HOST] == "10.0.0.5"
+
+
+async def test_a_samsung_hostname_that_answers_is_offered_for_setup(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+):
+    """The manifest also matches Samsung hostnames, so a MAC no entry knows
+    reaches the flow. An address that answers is offered, not set up."""
+    with patch.object(cf.probing, "answers", return_value=True):
+        result = await _dhcp(hass, _sighting("10.0.0.88", mac="aabbccddeeff"))
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "discovery_confirm"
+    assert result["description_placeholders"] == {"host": "10.0.0.88"}
+
+
+async def test_confirming_a_discovery_continues_with_that_address(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+):
+    with patch.object(cf.probing, "answers", return_value=True):
+        result = await _dhcp(hass, _sighting("10.0.0.88", mac="aabbccddeeff"))
+    with patch.object(
+        cf.LocalThingsConfigFlow, "async_step_user", return_value={"type": FlowResultType.ABORT}
+    ) as user:
+        await hass.config_entries.flow.async_configure(result["flow_id"], {})
+
+    user.assert_awaited_once_with({CONF_HOST: "10.0.0.88"})
+
+
+async def test_a_sighting_that_answers_nothing_is_ignored_for_an_hour(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+):
+    with patch.object(cf.probing, "answers", return_value=False) as answers:
+        first = await _dhcp(hass, _sighting("10.0.0.99", mac="aabbccddee01"))
+        second = await _dhcp(hass, _sighting("10.0.0.99", mac="aabbccddee01"))
+
+    assert first["reason"] == second["reason"] == "not_an_appliance"
+    answers.assert_called_once_with("10.0.0.99")
+
+
+async def test_a_sighting_of_an_address_already_configured_is_not_offered(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+):
+    _entry(hass)
+
+    with patch.object(cf.probing, "answers", return_value=True) as answers:
+        result = await _dhcp(hass, _sighting("10.0.0.5", mac="aabbccddee02"))
+
+    assert result["reason"] == "already_configured"
+    answers.assert_not_called()
 
 
 async def test_one_appliance_moving_leaves_its_siblings_alone(
@@ -770,10 +828,12 @@ async def test_a_board_that_reports_no_mac_keeps_the_one_it_had(
     }
 
 
-def test_the_manifest_asks_only_for_devices_home_assistant_already_knows():
-    """A hostname or OUI matcher would fire for every Samsung device on the
-    network; `registered_devices` is resolved against our own device rows,
-    so a sighting only ever reaches us for an appliance already set up."""
+def test_the_manifest_matches_known_devices_and_samsung_hostnames():
+    """`registered_devices` is resolved against our own device rows, so those
+    sightings are always an appliance already set up. The hostname matcher
+    also fires for any Samsung device on the network, which is why a sighting
+    of an unknown MAC is probed before it is offered and why a miss is
+    remembered (see async_step_dhcp)."""
     import json
     from pathlib import Path
 
@@ -782,4 +842,4 @@ def test_the_manifest_asks_only_for_devices_home_assistant_already_knows():
             Path(__file__).resolve().parent.parent / "custom_components/localthings/manifest.json"
         ).read_text()
     )
-    assert manifest["dhcp"] == [{"registered_devices": True}]
+    assert manifest["dhcp"] == [{"registered_devices": True}, {"hostname": "samsung-*"}]

@@ -3307,6 +3307,10 @@
           "retry_probe": "Zkusit znovu",
           "user": "Zadat jinou adresu"
         }
+      },
+      "discovery_confirm": {
+        "title": "Samsung appliance found",
+        "description": "Home Assistant saw an appliance at {host} join your network. Set it up with LocalThings?"
       }
     },
     "error": {
@@ -3347,7 +3351,8 @@
       "no_entry_for_mac": "Žádný nakonfigurovaný spotřebič neuchovává tuto MAC adresu",
       "second_interface": "Jiné síťové rozhraní nakonfigurovaného spotřebiče, který stále odpovídá na své současné adrese",
       "reauth_successful": "Nový token zařízení funguje; spotřebič se znovu připojuje.",
-      "reauth_unsupported": "Tento spotřebič tu nemá žádné přihlašovací údaje k obnovení. Pokud přestal odpovídat, odeberte ho a přidejte znovu."
+      "reauth_unsupported": "Tento spotřebič tu nemá žádné přihlašovací údaje k obnovení. Pokud přestal odpovídat, odeberte ho a přidejte znovu.",
+      "not_an_appliance": "Nothing LocalThings can talk to answered at that address."
     },
     "progress": {
       "probing": "Připojování k {host}. Pokud spotřebič odpovídá pomalu, může to trvat několik minut, a až asi pět, pokud LocalThings musí hledat jeho port.",

@@ -3307,6 +3307,10 @@
           "retry_probe": "Tentar novamente",
           "user": "Digitar outro endereço"
         }
+      },
+      "discovery_confirm": {
+        "title": "Eletrodoméstico Samsung encontrado",
+        "description": "O Home Assistant viu um aparelho em {host} entrar na sua rede. Configurá-lo com o LocalThings?"
       }
     },
     "error": {
@@ -3347,7 +3351,8 @@
       "no_entry_for_mac": "Nenhum aparelho configurado armazena esse endereço MAC",
       "second_interface": "Outra interface de rede de um aparelho configurado, que ainda responde no endereço atual",
       "reauth_successful": "O novo token de dispositivo funciona; o aparelho está reconectando.",
-      "reauth_unsupported": "Este aparelho não tem uma credencial para renovar aqui. Se ele parou de responder, remova-o e adicione-o novamente."
+      "reauth_unsupported": "Este aparelho não tem uma credencial para renovar aqui. Se ele parou de responder, remova-o e adicione-o novamente.",
+      "not_an_appliance": "Nada com que o LocalThings consiga se comunicar respondeu nesse endereço."
     },
     "progress": {
       "probing": "Conectando a {host}. Isso pode levar alguns minutos se o aparelho demorar a responder, e até uns cinco se o LocalThings precisar procurar a porta dele.",

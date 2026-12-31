@@ -3307,6 +3307,10 @@
           "retry_probe": "Try again",
           "user": "Enter a different address"
         }
+      },
+      "discovery_confirm": {
+        "title": "Samsung appliance found",
+        "description": "Home Assistant saw an appliance at {host} join your network. Set it up with LocalThings?"
       }
     },
     "error": {
@@ -3347,7 +3351,8 @@
       "no_entry_for_mac": "No configured appliance stores that MAC address",
       "second_interface": "Another network interface of a configured appliance, which still answers at its current address",
       "reauth_successful": "The new device token works; the appliance is reconnecting.",
-      "reauth_unsupported": "This appliance has no credential to renew here. If it stopped answering, remove and re-add it."
+      "reauth_unsupported": "This appliance has no credential to renew here. If it stopped answering, remove and re-add it.",
+      "not_an_appliance": "Nothing LocalThings can talk to answered at that address."
     },
     "progress": {
       "probing": "Connecting to {host}. This can take a couple of minutes if the appliance is slow to answer, and up to about five if LocalThings has to search for its port.",

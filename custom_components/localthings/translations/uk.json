@@ -3307,6 +3307,10 @@
           "retry_probe": "Спробувати ще раз",
           "user": "Ввести іншу адресу"
         }
+      },
+      "discovery_confirm": {
+        "title": "Samsung appliance found",
+        "description": "Home Assistant saw an appliance at {host} join your network. Set it up with LocalThings?"
       }
     },
     "error": {
@@ -3347,7 +3351,8 @@
       "no_entry_for_mac": "Жоден із налаштованих приладів не зберігає цю MAC-адресу",
       "second_interface": "Інший мережевий інтерфейс уже налаштованого приладу, який досі відповідає за своєю поточною адресою",
       "reauth_successful": "Новий токен пристрою працює; прилад перепідключається.",
-      "reauth_unsupported": "Цей прилад не має облікових даних для оновлення тут. Якщо він перестав відповідати, видаліть його та додайте знову."
+      "reauth_unsupported": "Цей прилад не має облікових даних для оновлення тут. Якщо він перестав відповідати, видаліть його та додайте знову.",
+      "not_an_appliance": "Nothing LocalThings can talk to answered at that address."
     },
     "progress": {
       "probing": "З'єднання з {host}. Це може тривати кілька хвилин, якщо прилад відповідає повільно, і до приблизно п'яти, якщо LocalThings доводиться шукати його порт.",

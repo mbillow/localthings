@@ -1496,6 +1496,9 @@ def _probe_psk(
 # How long a submitted form waits for its probe before showing progress. Reverse
 # proxies often drop a request after 60 s, and a probe can take longer (#1302).
 _SUBMIT_WAIT_S = 5.0
+# A sighting of an address that answered nothing isn't probed again for this long.
+_DHCP_MISSES = f"{DOMAIN}_dhcp_misses"
+_DHCP_RETRY_S = 3600.0
 
 # What a submitted step ends in: a result, or a call that makes one as it is
 # shown. Claiming a unique ID needs the second: a browser that went away during
@@ -2428,10 +2431,12 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             ),
             None,
         )
+        if entry is None and not self._is_registered(mac):
+            return await self._async_discovered(discovery_info, mac)
         if entry is None or entry.unique_id is None:
-            # The registry carries this MAC or HA would not have matched it,
-            # so the entry behind it predates CONF_MAC being stored. It picks
-            # the address up on its next successful poll instead.
+            # The registry carries this MAC, so the entry behind it predates
+            # CONF_MAC being stored. It picks the address up on its next
+            # successful poll instead.
             _LOGGER.debug("DHCP sighting of %s matches no entry that stores a MAC", mac)
             return self.async_abort(reason="no_entry_for_mac")
 
@@ -2458,6 +2463,55 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         ):
             self.hass.config_entries.async_schedule_reload(entry.entry_id)
         return self.async_abort(reason="already_configured")
+
+    def _is_registered(self, mac: str) -> bool:
+        """Whether a device of this integration already has this MAC."""
+        device = dr.async_get(self.hass).async_get_device(
+            connections={(dr.CONNECTION_NETWORK_MAC, mac)}
+        )
+        if device is None:
+            return False
+        own = {entry.entry_id for entry in self.hass.config_entries.async_entries(DOMAIN)}
+        return bool(own & device.config_entries)
+
+    async def _async_discovered(self, sighting: DhcpServiceInfo, mac: str) -> ConfigFlowResult:
+        """Offer a sighted address that answers like an appliance.
+
+        The manifest matches Samsung hostnames, so a phone or a TV can arrive
+        here too: only an address LocalThings can talk to is offered, and one
+        that isn't is not probed again for an hour, because a lease renewal
+        sends the same sighting back.
+        """
+        host = sighting.ip
+        if any(
+            entry.data.get(CONF_HOST) == host
+            for entry in self.hass.config_entries.async_entries(DOMAIN)
+        ):
+            return self.async_abort(reason="already_configured")
+        await self.async_set_unique_id(f"dhcp_{mac}")
+        self._abort_if_unique_id_configured()
+        misses: dict[str, float] = self.hass.data.setdefault(_DHCP_MISSES, {})
+        now = time.monotonic()
+        if now - misses.get(mac, -_DHCP_RETRY_S) < _DHCP_RETRY_S:
+            return self.async_abort(reason="not_an_appliance")
+        if not await self.hass.async_add_executor_job(probing.answers, host):
+            misses[mac] = now
+            _LOGGER.debug("DHCP sighting of %s at %s answers nothing; ignoring it", mac, host)
+            return self.async_abort(reason="not_an_appliance")
+        self._host = host
+        self.context["title_placeholders"] = {"host": host}
+        return await self.async_step_discovery_confirm()
+
+    async def async_step_discovery_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Set up the appliance a DHCP sighting found, from its address."""
+        if user_input is None:
+            return self.async_show_form(
+                step_id="discovery_confirm",
+                description_placeholders={"host": self._host},
+            )
+        return await self.async_step_user({CONF_HOST: self._host})
 
     async def _second_interface(
         self, entry: config_entries.ConfigEntry, sighting: DhcpServiceInfo

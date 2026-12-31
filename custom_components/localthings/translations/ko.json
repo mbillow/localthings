@@ -3307,6 +3307,10 @@
           "retry_probe": "다시 시도",
           "user": "다른 주소 입력"
         }
+      },
+      "discovery_confirm": {
+        "title": "Samsung appliance found",
+        "description": "Home Assistant saw an appliance at {host} join your network. Set it up with LocalThings?"
       }
     },
     "error": {
@@ -3347,7 +3351,8 @@
       "no_entry_for_mac": "해당 MAC 주소를 저장한 가전제품이 없습니다",
       "second_interface": "구성된 가전제품의 다른 네트워크 인터페이스이며, 해당 가전제품은 현재 주소에서 계속 응답합니다",
       "reauth_successful": "새 기기 토큰이 작동합니다. 가전제품이 다시 연결 중입니다.",
-      "reauth_unsupported": "이 가전제품에는 여기서 갱신할 자격 증명이 없습니다. 응답하지 않으면 제거한 뒤 다시 추가하세요."
+      "reauth_unsupported": "이 가전제품에는 여기서 갱신할 자격 증명이 없습니다. 응답하지 않으면 제거한 뒤 다시 추가하세요.",
+      "not_an_appliance": "Nothing LocalThings can talk to answered at that address."
     },
     "progress": {
       "probing": "{host}에 연결하는 중입니다. 가전제품의 응답이 느리면 몇 분 정도 걸릴 수 있으며, LocalThings가 포트를 검색해야 하면 최대 약 5분까지 걸릴 수 있습니다.",
