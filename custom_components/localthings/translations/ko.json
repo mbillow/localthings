@@ -3357,7 +3357,7 @@
       "reauth_unsupported": "이 가전제품에는 여기서 갱신할 자격 증명이 없습니다. 응답하지 않으면 제거한 뒤 다시 추가하세요."
     },
     "progress": {
-      "probing": "{host}에 연결하는 중입니다. 가전제품의 응답이 느리면 몇 분 정도 걸릴 수 있습니다.",
+      "probing": "{host}에 연결하는 중입니다. 가전제품의 응답이 느리면 몇 분 정도 걸릴 수 있으며, LocalThings가 포트를 검색해야 하면 최대 약 5분까지 걸릴 수 있습니다.",
       "legacy_token": "{host}이(가) 포트 8889로 Home Assistant에 기기 토큰을 보내기를 기다리는 중입니다. Home Assistant가 기다리는 동안 사용 설명서에 따라 해당 모델의 Remote Control, Smart Control 또는 Smart Connect 기능을 켜세요. 최대 1분 30초가 걸립니다."
     }
   },

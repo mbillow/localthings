@@ -3357,7 +3357,7 @@
       "reauth_unsupported": "Ennek a készüléknek nincs itt megújítható hitelesítő adata. Ha már nem válaszol, távolítsa el, és adja hozzá újra."
     },
     "progress": {
-      "probing": "Csatlakozás ehhez: {host}. Ha a készülék lassan válaszol, ez néhány percig is eltarthat.",
+      "probing": "Csatlakozás ehhez: {host}. Ha a készülék lassan válaszol, ez néhány percig is eltarthat, ha pedig a LocalThingsnek meg kell keresnie a portját, akár körülbelül ötig.",
       "legacy_token": "Várakozás arra, hogy a(z) {host} eszköztokent küldjön a Home Assistant 8889-es portjára. Amíg a Home Assistant várakozik, kapcsolja be a készüléken a Remote Control, Smart Control vagy Smart Connect funkciót (amelyik az adott modellen megtalálható) a használati útmutató szerint. Ez legfeljebb másfél percig tart."
     }
   },

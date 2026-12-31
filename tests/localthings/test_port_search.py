@@ -6,6 +6,7 @@ from __future__ import annotations
 import select
 import socket
 import threading
+import time
 from dataclasses import replace
 
 import pytest
@@ -310,7 +311,9 @@ def test_setup_looks_again_at_the_port_a_search_found(monkeypatch) -> None:
     looked_at: list[tuple[str, int]] = []
     monkeypatch.setattr(probing, "look", lambda host: nothing)
     monkeypatch.setattr(
-        port_search, "search", lambda host: port_search.Found(PLAINTEXT_PORT, (MOVED_PORT,))
+        port_search,
+        "search",
+        lambda host, cancel=None: port_search.Found(PLAINTEXT_PORT, (MOVED_PORT,)),
     )
     monkeypatch.setattr(
         probing,
@@ -321,8 +324,26 @@ def test_setup_looks_again_at_the_port_a_search_found(monkeypatch) -> None:
     assert config_flow._look(HOST).confirmed == [MOVED_PORT]
     assert looked_at == [(HOST, PLAINTEXT_PORT)]
 
-    monkeypatch.setattr(port_search, "search", lambda host: None)
+    monkeypatch.setattr(port_search, "search", lambda host, cancel=None: None)
     assert config_flow._look(HOST) is nothing
+
+
+def test_a_setup_closed_during_its_search_stops_there(monkeypatch, socket_enabled) -> None:
+    """Closing the dialog sets the flow's event: the real search gives up
+    the host at once, and the probe handshakes with nothing."""
+    from custom_components.localthings import config_flow
+
+    monkeypatch.setattr(probing, "look", lambda host: _scan(swept=_silent_sweep(refused=[49152])))
+    monkeypatch.setattr(port_search, "search", _REAL_SEARCH)
+    monkeypatch.setattr(port_search, "_FOUND", {})
+    closed = threading.Event()
+    threading.Timer(0.2, closed.set).start()
+    started = time.monotonic()
+
+    with pytest.raises(config_flow.CannotConnect, match="closed during a port search"):
+        config_flow._look("127.0.0.1", closed)
+    # Uncancelled, the usual ports alone take about 3 s and the range minutes.
+    assert time.monotonic() - started < 1.5
 
 
 def test_look_at_asks_only_the_found_port(monkeypatch) -> None:

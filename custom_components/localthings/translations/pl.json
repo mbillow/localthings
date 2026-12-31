@@ -3357,7 +3357,7 @@
       "reauth_unsupported": "To urządzenie nie ma tutaj poświadczeń do odnowienia. Jeśli przestało odpowiadać, usuń je i dodaj ponownie."
     },
     "progress": {
-      "probing": "Łączenie z {host}. Może to potrwać kilka minut, jeśli urządzenie odpowiada powoli.",
+      "probing": "Łączenie z {host}. Może to potrwać kilka minut, jeśli urządzenie odpowiada powoli, a nawet około pięciu, jeśli LocalThings musi szukać jego portu.",
       "legacy_token": "Oczekiwanie, aż {host} wyśle token urządzenia do Home Assistant na porcie 8889. Gdy Home Assistant czeka, włącz funkcję Remote Control, Smart Control lub Smart Connect zgodnie z instrukcją obsługi Twojego modelu. Może to potrwać do półtorej minuty."
     }
   },

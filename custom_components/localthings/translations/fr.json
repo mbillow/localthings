@@ -3357,7 +3357,7 @@
       "reauth_unsupported": "Cet appareil n'a aucun identifiant à renouveler ici. S'il ne répond plus, supprimez-le puis ajoutez-le à nouveau."
     },
     "progress": {
-      "probing": "Connexion à {host}. Cela peut prendre quelques minutes si l'appareil est lent à répondre.",
+      "probing": "Connexion à {host}. Cela peut prendre quelques minutes si l'appareil est lent à répondre, et jusqu'à environ cinq si LocalThings doit rechercher son port.",
       "legacy_token": "En attente de l'envoi d'un jeton d'appareil par {host} à Home Assistant sur le port 8889. Pendant que Home Assistant attend, activez Remote Control, Smart Control ou Smart Connect selon votre modèle, en suivant les instructions du manuel. Cela prend jusqu'à une minute et demie."
     }
   },

@@ -6,6 +6,7 @@ slow one moves behind a progress screen.
 
 from __future__ import annotations
 
+import asyncio
 import threading
 from contextlib import contextmanager
 from unittest.mock import patch
@@ -142,17 +143,26 @@ async def test_turning_a_tv_service_on_reaches_a_slow_probe(hass: HomeAssistant)
             result["flow_id"], {CONF_HOST: MOCK_HOST}
         )
         await _finish(hass, result, release)
-    assert [args[-1] for args in calls] == [None, "tv-di", None]
+    assert [args[6] for args in calls] == [None, "tv-di", None]
 
 
 async def test_closing_the_dialog_cancels_a_slow_probe(hass: HomeAssistant):
-    with _held_probe(PROBE_INFO) as (release, _):
+    """Cancelling the task leaves the executor job running, so the job's own
+    event is what ends a port search in it (#1363)."""
+    with _held_probe(PROBE_INFO) as (release, calls):
         result = await _submit(hass)
         flow = hass.config_entries.flow._progress[result["flow_id"]]
         assert isinstance(flow, config_flow.LocalThingsConfigFlow)
         task = flow._probe_task
         assert task is not None
+        for _ in range(500):
+            if calls:
+                break
+            await asyncio.sleep(0.01)
+        cancel = calls[0][-1]
+        assert not cancel.is_set()
         hass.config_entries.flow.async_abort(result["flow_id"])
+        assert cancel.is_set()
         release.set()
         await hass.async_block_till_done()
     assert task.cancelled()

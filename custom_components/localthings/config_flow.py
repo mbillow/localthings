@@ -12,6 +12,7 @@ import logging
 import re
 import socket
 import ssl
+import threading
 import time
 from collections.abc import Awaitable, Callable, Coroutine, Mapping
 from functools import partial
@@ -1300,6 +1301,7 @@ def _probe_and_validate(
     local_port: int | None = None,
     mfl: bool = False,
     enable_tv_service_for: str | None = None,
+    cancel: threading.Event | None = None,
 ) -> dict:
     """Find the device's port, authenticate to it, and resolve its identity.
 
@@ -1327,8 +1329,10 @@ def _probe_and_validate(
     `mfl` offers max_fragment_length from the start. Without it, a plain
     handshake that times out on a confirmed port is tried once more with it
     (_mfl_fallback), and only that success marks the entry for it.
+
+    `cancel` is set when the flow closes, and ends a port search early.
     """
-    scan = _look(host)
+    scan = _look(host, cancel)
     if scan.legacy_http and not scan.candidates:
         raise LegacyHttpFamily(f"{host} serves the legacy bridge on TCP 8888")
 
@@ -1388,12 +1392,15 @@ def _probe_and_validate(
     return {**info, "leaf_cert_pem": cert_pem, "leaf_key_pem": key_pem}
 
 
-def _look(host: str) -> probing.HostProbe:
+def _look(host: str, cancel: threading.Event | None = None) -> probing.HostProbe:
     """`probing.look`, then a search for the appliance's plaintext port when
-    nothing named it and the host is up (#977)."""
+    nothing named it and the host is up (#977). A search `cancel` ended
+    stops the probe, rather than handshaking for a flow that is gone."""
     scan = probing.look(host)
-    if port_search.warranted_at_setup(scan) and (found := port_search.search(host)):
+    if port_search.warranted_at_setup(scan) and (found := port_search.search(host, cancel=cancel)):
         return probing.look_at(host, found.plaintext_port)
+    if cancel is not None and cancel.is_set():
+        raise CannotConnect(f"setup of {host} was closed during a port search")
     return scan
 
 
@@ -1441,6 +1448,7 @@ def _probe_psk(
     key: str,
     local_port: int | None = None,
     enable_tv_service_for: str | None = None,
+    cancel: threading.Event | None = None,
 ) -> dict:
     """Authenticate with an imported pre-shared key and resolve the device.
 
@@ -1448,9 +1456,9 @@ def _probe_psk(
     The authenticated `/oic/d` di is required here, not merely recorded:
     it is the only binding a PSK entry has, and an entry created without
     one would have nothing for the coordinator's check to compare against
-    (#435).
+    (#435). `cancel` is as for _probe_and_validate.
     """
-    scan = _look(host)
+    scan = _look(host, cancel)
     auth = psk_provider(identity, key)
     # None when no fixed port was attempted (same-host reconfigure), False when
     # the fixed port succeeded, True when it timed out and ephemeral succeeded.
@@ -1520,9 +1528,12 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._legacy_step: str = "legacy_token"
         self._legacy_cert_rejected = False
         self._token_task: asyncio.Task[str | None] | None = None
-        # The last submitted step, and the address it probes.
+        # The last submitted step, and the address it probes. `_cancel` is set
+        # when the flow closes: cancelling the task leaves its executor job
+        # running, and a port search in it would hold the host for minutes.
         self._probe_task: asyncio.Task[_Outcome] | None = None
         self._probe_host = ""
+        self._cancel = threading.Event()
         # Set only on the PSK branch: the imported credential as it is
         # stored, and what plaintext doxm hinted before the menu.
         self._psk: dict[str, str] | None = None
@@ -1558,7 +1569,9 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     @callback
     def async_remove(self) -> None:
-        """Drop a probe Home Assistant isn't tracking as a progress task yet."""
+        """Drop a probe Home Assistant isn't tracking as a progress task yet,
+        and end a port search its executor job is running."""
+        self._cancel.set()
         if self._probe_task is not None:
             self._probe_task.cancel()
 
@@ -1721,6 +1734,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     self._setup_source_port(self._host),
                     self._use_mfl,
                     self._enable_tv_service_for,
+                    self._cancel,
                 )
             except LegacyHttpFamily:
                 # The washer authenticates nothing about the certificate (a
@@ -1880,6 +1894,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         self._setup_source_port(self._host),
                         self._use_mfl,
                         self._enable_tv_service_for,
+                        self._cancel,
                     )
                 except TvServiceCanBeEnabled as exc:
                     _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
@@ -2152,6 +2167,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         key,
                         self._setup_source_port(self._host),
                         self._enable_tv_service_for,
+                        self._cancel,
                     )
                 except TvServiceCanBeEnabled as exc:
                     _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
@@ -2530,6 +2546,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         *psk_credentials(entry.data),
                         self._setup_source_port(host, entry),
                         self._enable_tv_service_for,
+                        self._cancel,
                     )
                 elif entry.data.get(CONF_TRANSPORT) == TRANSPORT_LEGACY_HTTP:
                     info = await self.hass.async_add_executor_job(
@@ -2551,6 +2568,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         self._setup_source_port(host),
                         bool(user_input.get(CONF_USE_MFL, False)),
                         self._enable_tv_service_for,
+                        self._cancel,
                     )
             except (LegacyHttpFamily, AuthRejected):
                 # An 8888 appliance where a DTLS one was, or one that refuses
