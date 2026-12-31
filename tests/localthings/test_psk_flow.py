@@ -362,7 +362,7 @@ def silent_appliance(monkeypatch, appliance):
     ("sct", "credentials"),
     [
         (1, ["psk_owner", "psk_peer"]),
-        (8, ["fallback_ca"]),
+        (8, ["fallback_ca", "psk_owner", "psk_peer"]),
         (None, ["psk_owner", "psk_peer", "fallback_ca"]),
     ],
 )
@@ -371,7 +371,7 @@ async def test_a_timeout_offers_a_retry_ahead_of_the_credentials(
 ) -> None:
     """A timeout isn't a refusal, so it gets its own menu whatever the hint:
     a unit holding an old association needs a retry, not a key. The hint
-    still narrows the credentials after it."""
+    orders the credentials after it, but never drops one (#1389)."""
     _hint(monkeypatch, CredentialHint(sct=sct))
     result = await _refused(hass)
     assert result["type"] == FlowResultType.MENU
@@ -412,6 +412,24 @@ async def test_owner_psk_after_a_timeout_creates_the_entry(
     assert data[CONF_PSK_PROFILE] == PSK_PROFILE_OWNER
     assert data[CONF_OCF_DEVICE_ID] == DEVICE_ID
     assert data[CONF_PORT] == PORT
+
+
+async def test_owner_psk_after_a_timeout_works_despite_a_certificate_hint(
+    hass: HomeAssistant, monkeypatch, silent_appliance
+) -> None:
+    """A certificate hint must still let the OwnerPSK through after a timeout:
+    a DA_DW_TP1_21_COMMON dishwasher reports `sct: 8` yet authenticates with
+    its OwnerPSK (#1389), so the timeout menu has to offer `psk_owner` and the
+    resulting entry must carry the PSK, not a certificate."""
+    _hint(monkeypatch, CredentialHint(sct=8, owner_uuid=OWNER_UUID))
+    result = await _choose(hass, await _refused(hass), "psk_owner")
+    assert result["type"] == FlowResultType.FORM
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_PSK_IDENTITY: OWNER_UUID, CONF_PSK_KEY: KEY}
+    )
+    assert result["type"] == FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_AUTH_CARRIER] == AUTH_PSK
+    assert result["data"][CONF_PSK_PROFILE] == PSK_PROFILE_OWNER
 
 
 def _psk_entry(**extra) -> MockConfigEntry:
