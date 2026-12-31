@@ -98,6 +98,20 @@ def local_source_port(host: str, earlier: Iterable[str] = ()) -> int:
     return port
 
 
+def spare_source_port(host: str, earlier: Iterable[str] = ()) -> int:
+    """A second fixed source port, for the handshake after one that was cut.
+
+    A TV whose handshake was abandoned after its ServerHello repeats that
+    flight for up to two minutes and ignores every new ClientHello from the
+    same port. Fixed, like local_source_port, so a TV holds at most two peers
+    of ours.
+    """
+    offset = zlib.crc32(f"{host}/spare".encode()) % _SHARED_OCTET_SPAN
+    if _SHARED_OCTET_BASE + offset == local_source_port(host, earlier):
+        offset = (offset + 1) % _SHARED_OCTET_SPAN
+    return _SHARED_OCTET_BASE + offset
+
+
 class DecodeError(ValueError):
     """A success response arrived, but its body could not be decoded.
 
