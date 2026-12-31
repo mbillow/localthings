@@ -2973,6 +2973,9 @@
       "active_voice_amplifier": {
         "name": "Aktivní zesilovač hlasu"
       },
+      "auto_volume": {
+        "name": "Automatická hlasitost"
+      },
       "audio_prompt": {
         "name": "Zvuková zpětná vazba"
       },

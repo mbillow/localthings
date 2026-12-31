@@ -94,9 +94,13 @@ MEDIA_SURFACE_COVERAGE: list[Capability] = [
 HREF_AV_SOUNDSETTING = "/sec/networkaudio/av/soundsetting"
 
 
-def _has_av_setting(resources: dict, field: str) -> bool:
-    value = (resources.get(HREF_AV_SOUNDSETTING) or {}).get(field)
+def _is_off_or_on(value) -> bool:
+    """0 or 1. A bar reports -2 for a setting it doesn't have (#1380)."""
     return type(value) is int and value in (0, 1)
+
+
+def _has_av_setting(resources: dict, field: str) -> bool:
+    return _is_off_or_on((resources.get(HREF_AV_SOUNDSETTING) or {}).get(field))
 
 
 def _legacy_av_setting(rep: dict, resources: dict, legacy_field: str, field: str) -> bool:
@@ -451,6 +455,16 @@ AV_SOUND_SETTING = Capability(
             exists_fn=lambda rep, resources: _has_av_setting(resources, "spacefitsound"),
             write_fn=_write("spacefitsound", _int_on),
         ),
+        # Written both ways on an HW-QS90H, which can read back the old value
+        # for a few seconds (#1380).
+        SwitchDesc(
+            key="auto_volume",
+            field="autovolume",
+            value_fn=lambda v: v == 1,
+            entity_category="config",
+            exists_fn=lambda rep, resources: _has_av_setting(resources, "autovolume"),
+            write_fn=_write("autovolume", _int_on),
+        ),
     ),
 )
 
@@ -477,7 +491,7 @@ REAR_SPEAKER_POSITION = Capability(
             key="sound_grouping",
             field=_PARTY_MODE,
             entity_category="config",
-            exists_fn=lambda rep, resources: isinstance(rep.get(_PARTY_MODE), int),
+            exists_fn=lambda rep, resources: _is_off_or_on(rep.get(_PARTY_MODE)),
             value_fn=lambda v: v == 1,
             write_fn=_write(_PARTY_MODE, _int_on),
         ),
@@ -487,7 +501,7 @@ REAR_SPEAKER_POSITION = Capability(
             key="private_rear_sound",
             field=_PERSONAL_LISTENING,
             entity_category="config",
-            exists_fn=lambda rep, resources: isinstance(rep.get(_PERSONAL_LISTENING), int),
+            exists_fn=lambda rep, resources: _is_off_or_on(rep.get(_PERSONAL_LISTENING)),
             value_fn=lambda v: v == 1,
             write_fn=_write(_PERSONAL_LISTENING, _int_on),
         ),
@@ -586,18 +600,40 @@ AUTO_UPDATE = Capability(
     ),
 )
 
-# Q-Symphony: play the paired TV's speakers together with the bar.
+_SYMPHONY = "x.com.samsung.networkaudio.symphony"
+_SYMPHONY_CONFIG = "x.com.samsung.networkaudio.symphonyConfiguration"
+
+
+def _symphony_on(rep):
+    if _SYMPHONY in rep:
+        return rep[_SYMPHONY] == "on"
+    return (rep.get(_SYMPHONY_CONFIG) or {}).get("status") == "on"
+
+
+def _symphony_write(p, rep, href=None):
+    value = _on_off(p)
+    nested = _SYMPHONY not in rep and _SYMPHONY_CONFIG in rep
+    body = {_SYMPHONY_CONFIG: {"status": value}} if nested else {_SYMPHONY: value}
+    return ["sec", "networkaudio", "symphony"], body
+
+
+# Q-Symphony: play the paired TV's speakers together with the bar. Newer bars
+# (HW-Q935GF, HW-QS90H) report it only as symphonyConfiguration.status. The
+# QS90H accepted a write in that shape but stayed off, with Q-Symphony inactive
+# on the TV; nobody has tried it with the TV active (#1380).
 SYMPHONY = Capability(
     href="/sec/networkaudio/symphony",
     poll_tier="warm",
     entities=(
         SwitchDesc(
             key="q_symphony",
-            field="x.com.samsung.networkaudio.symphony",
-            value_fn=lambda v: v == "on",
             entity_category="config",
             exists_fn=_supported,
-            write_fn=_write("x.com.samsung.networkaudio.symphony", _on_off),
+            rep_fn=_symphony_on,
+            write_fn=_symphony_write,
+            # The body names one field of the nested object; merging it would
+            # drop the speaker layout beside it.
+            skip_optimistic=True,
         ),
     ),
 )

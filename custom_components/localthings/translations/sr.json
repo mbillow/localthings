@@ -2973,6 +2973,9 @@
       "active_voice_amplifier": {
         "name": "Активно појачало гласа (Active Voice Amplifier)"
       },
+      "auto_volume": {
+        "name": "Аутоматска јачина звука"
+      },
       "audio_prompt": {
         "name": "Гласовно обавештење"
       },

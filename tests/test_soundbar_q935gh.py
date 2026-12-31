@@ -37,3 +37,42 @@ def test_sound_elevation_reads_and_writes():
 
     assert not desc.exists_fn({}, resources)
     assert not desc.exists_fn({field: -1}, resources)
+
+
+def test_auto_volume_reads_and_writes():
+    bound, resources, _ = _bound()
+    assert flatten(bound, resources)["auto_volume"] is False
+    (switch,) = [b for b in bound if b.desc.key == "auto_volume"]
+    desc: Any = switch.desc
+    path = ["sec", "networkaudio", "av", "soundsetting"]
+    assert desc.write_fn("On", {}, switch.href) == (path, {"autovolume": 1})
+
+
+def test_a_setting_the_bar_reports_as_minus_two_is_not_offered():
+    """An HW-QS90H reports -2 for what it lacks (#1380)."""
+    _, resources, _ = _bound()
+    rears = "/sec/networkaudio/surroundspeaker"
+    fields = ("partyMode", "personalListening")
+    absent = {f"x.com.samsung.networkaudio.{field}": -2 for field in fields}
+    resources[rears] = {**resources[rears], **absent}
+    reg = resolve(resources, device_types=DEVICE_TYPES)
+    assert reg is not None
+    bound = discover(resources, reg.capabilities, reg.pattern_capabilities)
+    keys = flatten(bound, resources).keys()
+    assert not {"sound_grouping", "private_rear_sound"} & keys
+
+
+def test_q_symphony_follows_the_nested_status():
+    """Bars since the Q935GF have no top-level symphony field (#1380)."""
+    bound, _, _ = _bound()
+    (switch,) = [b for b in bound if b.desc.key == "q_symphony"]
+    desc: Any = switch.desc
+    config = "x.com.samsung.networkaudio.symphonyConfiguration"
+    legacy = "x.com.samsung.networkaudio.symphony"
+    path = ["sec", "networkaudio", "symphony"]
+    assert desc.rep_fn({config: {"FL": "none", "status": "on"}}) is True
+    assert desc.rep_fn({config: {"status": "off"}}) is False
+    assert desc.write_fn("On", {config: {"status": "off"}}) == (path, {config: {"status": "on"}})
+
+    assert desc.rep_fn({legacy: "on"}) is True
+    assert desc.write_fn("Off", {legacy: "on"}) == (path, {legacy: "off"})

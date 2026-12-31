@@ -2973,6 +2973,9 @@
       "active_voice_amplifier": {
         "name": "Active Voice Amplifier"
       },
+      "auto_volume": {
+        "name": "Volume automatico"
+      },
       "audio_prompt": {
         "name": "Messaggi vocali"
       },

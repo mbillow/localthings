@@ -41,6 +41,7 @@
     "switch.audio_prompt": {"href": "/sec/networkaudio/audioPrompt", "value": false},
     "switch.auto_power_down": {"href": "/sec/networkaudio/av/autoPowerDown", "value": true},
     "switch.auto_update": {"href": "/sec/networkaudio/autoUpdate", "value": true},
+    "switch.auto_volume": {"href": "/sec/networkaudio/av/soundsetting", "value": false},
     "switch.bass_boost": {"href": "/sec/networkaudio/advancedaudio", "value": false},
     "switch.moderate_bass": {"href": "/sec/networkaudio/advancedaudio", "value": false},
     "switch.night_mode": {"href": "/sec/networkaudio/advancedaudio", "value": false},

@@ -2973,6 +2973,9 @@
       "active_voice_amplifier": {
         "name": "Active Voice Amplifier"
       },
+      "auto_volume": {
+        "name": "자동 음량"
+      },
       "audio_prompt": {
         "name": "음성 안내"
       },
