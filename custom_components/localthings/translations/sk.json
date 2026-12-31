@@ -139,6 +139,9 @@
       "rinse_aid_empty": {
         "name": "Chýba leštidlo"
       },
+      "salt_empty": {
+        "name": "Minula sa soľ"
+      },
       "add_wash_available": {
         "name": "AddWash povolené"
       },
@@ -921,6 +924,17 @@
           "4": "Stredná",
           "5": "Vysoká",
           "6": "Veľmi vysoká"
+        }
+      },
+      "water_hardness": {
+        "name": "Tvrdosť vody",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {

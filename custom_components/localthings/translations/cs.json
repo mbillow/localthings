@@ -139,6 +139,9 @@
       "rinse_aid_empty": {
         "name": "Chybí leštidlo"
       },
+      "salt_empty": {
+        "name": "Došla sůl"
+      },
       "add_wash_available": {
         "name": "AddWash povoleno"
       },
@@ -921,6 +924,17 @@
           "4": "Střední",
           "5": "Vysoká",
           "6": "Velmi vysoká"
+        }
+      },
+      "water_hardness": {
+        "name": "Tvrdost vody",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {

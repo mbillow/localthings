@@ -139,6 +139,9 @@
       "rinse_aid_empty": {
         "name": "Brak nabłyszczacza"
       },
+      "salt_empty": {
+        "name": "Brak soli"
+      },
       "add_wash_available": {
         "name": "AddWash dozwolone"
       },
@@ -921,6 +924,17 @@
           "4": "Średnia",
           "5": "Wysoka",
           "6": "Bardzo wysoka"
+        }
+      },
+      "water_hardness": {
+        "name": "Twardość wody",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {

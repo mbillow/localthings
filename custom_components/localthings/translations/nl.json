@@ -139,6 +139,9 @@
       "rinse_aid_empty": {
         "name": "Glansspoelmiddel leeg"
       },
+      "salt_empty": {
+        "name": "Zout op"
+      },
       "add_wash_available": {
         "name": "AddWash toegestaan"
       },
@@ -921,6 +924,17 @@
           "4": "Middel",
           "5": "Hoog",
           "6": "Zeer hoog"
+        }
+      },
+      "water_hardness": {
+        "name": "Waterhardheid",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {

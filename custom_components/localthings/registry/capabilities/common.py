@@ -784,6 +784,11 @@ def filter_reset_button(key: str, href: str) -> ButtonDesc:
     )
 
 
+def _water_filter_reports(field):
+    """Dishwashers without a filter answer {} here for good (#1382)."""
+    return lambda rep, resources: is_stub_rep(rep) or field in rep
+
+
 WATER_FILTER = Capability(
     href="/filter/waterfilter/vs/0",
     match_fn=lambda rep, _: rep.get("x.com.samsung.da.filterStatus", "").lower() != "notused",
@@ -794,11 +799,13 @@ WATER_FILTER = Capability(
             unit="%",
             state_class="measurement",
             icon="mdi:filter",
+            exists_fn=_water_filter_reports("x.com.samsung.da.filterUsage"),
         ),
         SensorDesc(
             key="filter_status",
             field="x.com.samsung.da.filterStatus",
             icon="mdi:filter-check",
+            exists_fn=_water_filter_reports("x.com.samsung.da.filterStatus"),
             device_class="enum",
             options=("normal", "wash", "replace"),
             value_fn=lambda value: value.lower() if isinstance(value, str) else value,

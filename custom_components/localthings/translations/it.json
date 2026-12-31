@@ -139,6 +139,9 @@
       "rinse_aid_empty": {
         "name": "Brillantante esaurito"
       },
+      "salt_empty": {
+        "name": "Sale esaurito"
+      },
       "add_wash_available": {
         "name": "AddWash consentito"
       },
@@ -921,6 +924,17 @@
           "4": "Media",
           "5": "Alta",
           "6": "Molto alta"
+        }
+      },
+      "water_hardness": {
+        "name": "Durezza dell'acqua",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {

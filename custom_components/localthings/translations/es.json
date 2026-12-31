@@ -759,6 +759,9 @@
       "rinse_aid_empty": {
         "name": "Abrillantador vacío"
       },
+      "salt_empty": {
+        "name": "Sin sal"
+      },
       "add_wash_available": {
         "name": "AddWash permitido"
       },
@@ -1544,6 +1547,17 @@
           "4": "Media",
           "5": "Alta",
           "6": "Muy alta"
+        }
+      },
+      "water_hardness": {
+        "name": "Dureza del agua",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {

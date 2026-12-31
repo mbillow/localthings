@@ -240,7 +240,13 @@ CYCLE_OPTIONS = Capability(
             variant_fn=consumer_model,
         ),
         dataclasses.replace(
-            bool_option_switch("storm_wash", "mdi:weather-lightning-rainy", "StormWashZone"),
+            # A DW60DG790I00U1 has no Storm Wash and no such token (#1382).
+            bool_option_switch(
+                "storm_wash",
+                "mdi:weather-lightning-rainy",
+                "StormWashZone",
+                gate_on_presence=True,
+            ),
             restate_fn=_drying_and_storm_wash,
         ),
         bool_option_switch(
@@ -312,6 +318,39 @@ OPERATION_ORIGIN = Capability(
 )
 
 
+HREF_SUBMODE = "/wm/submode/vs/0"
+_SUPPORTED_HARDNESS = "supportedWaterHardness"
+
+
+def _has_water_softener(resources):
+    return bool((resources.get(HREF_SUBMODE) or {}).get(_SUPPORTED_HARDNESS))
+
+
+# The water softener's hardness setting, 0-5 where SmartThings shows H1-H6.
+# Written both ways on a DW60DG790I00U1 (#1382). Boards without a softener
+# report only a display temperature unit here.
+WATER_HARDNESS = Capability(
+    href=HREF_SUBMODE,
+    poll_tier="cold",
+    entities=(
+        SelectDesc(
+            key="water_hardness",
+            field="setWaterHardness",
+            icon="mdi:water-percent",
+            entity_category="config",
+            options_field=_SUPPORTED_HARDNESS,
+            exists_fn=lambda rep, resources: (
+                "setWaterHardness" in rep and _has_water_softener(resources)
+            ),
+            write_fn=lambda p, rep, href=None: (
+                ["wm", "submode", "vs", "0"],
+                {"setWaterHardness": p},
+            ),
+        ),
+    ),
+)
+
+
 # /alarms/vs/0 -- the shared alarm_code sensor plus a rinse-aid-empty
 # problem sensor. A DW8000F reports RinseA_Empty there when the rinse aid
 # runs out (seen live alongside DoorA_Opened); the code is dishwasher-only,
@@ -329,6 +368,17 @@ ALARMS = dataclasses.replace(
             icon="mdi:alert-circle-outline",
             rep_fn=lambda rep: (
                 "RinseA_Empty" in active_alarm_codes(rep.get("x.com.samsung.da.items"))
+            ),
+        ),
+        # Seen firing on a DW60DG790I00U1 (#1382). Only a machine with a water
+        # softener has salt to run out of, and it lists its hardness settings.
+        BinarySensorDesc(
+            key="salt_empty",
+            device_class="problem",
+            icon="mdi:shaker-outline",
+            exists_fn=lambda rep, resources: _has_water_softener(resources),
+            rep_fn=lambda rep: (
+                "SaltA_Empty" in active_alarm_codes(rep.get("x.com.samsung.da.items"))
             ),
         ),
     ),

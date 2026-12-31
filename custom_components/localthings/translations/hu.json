@@ -139,6 +139,9 @@
       "rinse_aid_empty": {
         "name": "Öblítőszer kifogyott"
       },
+      "salt_empty": {
+        "name": "Elfogyott a só"
+      },
       "add_wash_available": {
         "name": "AddWash engedélyezett"
       },
@@ -921,6 +924,17 @@
           "4": "Közepes",
           "5": "Magas",
           "6": "Nagyon magas"
+        }
+      },
+      "water_hardness": {
+        "name": "Vízkeménység",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
         }
       },
       "heated_dry": {
