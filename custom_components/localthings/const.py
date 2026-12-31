@@ -229,6 +229,9 @@ CONF_POWER_CORRECTION = "power_correction"
 DEFAULT_POWER_CORRECTION = True
 POWER_ISSUE = "power_too_high"
 
+# Raised while an appliance keeps refusing the handshake (refusals.py, #1358).
+STUCK_ISSUE = "likely_stuck"
+
 # Options-flow key (entry.options, not entry.data): lets a user override
 # the device-wide remote-control-off write block for a specific device
 # (issue #54). Some devices accept certain writes even while reporting

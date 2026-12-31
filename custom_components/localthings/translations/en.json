@@ -3519,6 +3519,10 @@
       "title": "Incomplete capability coverage for {device_name}",
       "description": "This device is missing full capability coverage. Either its appliance type wasn't recognized, or some of the resources it exposes aren't modeled yet. It'll keep working with whatever is already supported. First, update LocalThings to the latest release and restart Home Assistant, because it may already cover this device. You can help expand support by going to Settings > Devices & Services > {device_name} > the menu (top right) > Download diagnostics, then filing it with the linked issue template."
     },
+    "likely_stuck": {
+      "title": "{device_name} keeps refusing connections",
+      "description": "{device_name} is on the network but has refused every connection for several minutes, so its network module is probably stuck. LocalThings now tries less often, and its entities are unavailable until it accepts a connection.\n\nSwitch the appliance off at the wall for 30 seconds, then switch it back on. This notice goes away once LocalThings connects.\n\nIf it keeps happening, please report it with a diagnostics download: Settings > Devices & Services > {device_name} > the menu (top right) > Download diagnostics."
+    },
     "cloud_courses_undiscovered": {
       "title": "Downloaded cycles not set up for {device_name}",
       "description": "{device_name} has {pending} of {total} downloaded cycle(s) that Home Assistant can't offer yet. A downloaded cycle can only be used once the appliance has been seen with it loaded -- in the SmartThings app's \"Download cycles\" screen, not the \"Cycle\" one -- and you've given it a name.\n\nTo set them up, go to Settings > Devices & Services > LocalThings > {device_name} > Configure > Download cycles and follow the instructions there.\n\nDon't use downloaded cycles? Go to Configure > Device settings instead and turn off \"Offer downloaded cycles\" to silence this reminder for good."

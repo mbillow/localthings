@@ -3519,6 +3519,10 @@
       "title": "Copertura delle funzionalità incompleta per {device_name}",
       "description": "Questo dispositivo non è completamente supportato. Il tipo di dispositivo non è stato riconosciuto oppure alcune delle risorse che espone non sono ancora state modellate. Continuerò a funzionare con le funzionalità già supportate. Per prima cosa aggiorna LocalThings all'ultima versione e riavvia Home Assistant, perché questo dispositivo potrebbe essere già supportato. Puoi contribuire ad ampliare il supporto andando su Impostazioni > Dispositivi e servizi > {device_name} > il menu (in alto a destra) > Scarica diagnostica, quindi inviando una segnalazione tramite il modulo di segnalazione collegato."
     },
+    "likely_stuck": {
+      "title": "{device_name} continua a rifiutare le connessioni",
+      "description": "{device_name} è in rete ma rifiuta ogni connessione da diversi minuti, quindi il suo modulo di rete è probabilmente bloccato. LocalThings ora riprova meno spesso e le entità non sono disponibili finché non accetta una connessione.\n\nTogli la corrente all'elettrodomestico per 30 secondi, poi ridagliela. Questo avviso scompare quando LocalThings si connette.\n\nSe continua a succedere, segnalalo allegando la diagnostica: Impostazioni > Dispositivi e servizi > {device_name} > il menu (in alto a destra) > Scarica diagnostica."
+    },
     "cloud_courses_undiscovered": {
       "title": "Cicli scaricati non configurati per {device_name}",
       "description": "{device_name} ha {pending} cicli scaricati su {total} che Home Assistant non può ancora offrire. Un ciclo scaricato può essere usato solo dopo che il dispositivo è stato rilevato con quel ciclo caricato -- nella schermata \"Cicli scaricati\" dell'app SmartThings, non in quella \"Ciclo\" -- ed è stato assegnato un nome.\n\nPer configurarli, andare su Impostazioni > Dispositivi e servizi > LocalThings > {device_name} > Configura > Cicli scaricati e seguire le istruzioni presenti lì.\n\nNon si usano cicli scaricati? Andare invece su Configura > Impostazioni dispositivo e disattivare \"Offri cicli scaricati\" per silenziare questo promemoria definitivamente."

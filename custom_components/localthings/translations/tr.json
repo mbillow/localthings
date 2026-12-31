@@ -3519,6 +3519,10 @@
       "title": "{device_name} için bazı özellikler desteklenmiyor",
       "description": "Cihaz türü tanınmadığı veya cihazın sunduğu bazı kaynaklar henüz modellenmediği için tüm özellikler desteklenmiyor. Desteklenen özellikler çalışmaya devam edecek. Önce LocalThings'i son sürüme güncelleyip Home Assistant'ı yeniden başlatın. Yeni sürüm cihazınızı destekliyor olabilir. Desteğin genişletilmesine yardımcı olmak için Ayarlar > Cihazlar ve hizmetler > {device_name} > menü (sağ üst) > Tanılama verilerini indir yolunu izleyin ve dosyayı bağlantıdaki sorun bildirim şablonuna ekleyin."
     },
+    "likely_stuck": {
+      "title": "{device_name} bağlantıları reddetmeye devam ediyor",
+      "description": "{device_name} ağda, ancak birkaç dakikadır her bağlantıyı reddediyor. Ağ modülü büyük olasılıkla takılmış. LocalThings artık daha seyrek deniyor ve cihaz bir bağlantıyı kabul edene kadar varlıkları kullanılamıyor.\n\nCihazın elektriğini 30 saniye kesin, sonra yeniden açın. LocalThings bağlandığında bu bildirim kaybolur.\n\nBu durum tekrarlanırsa lütfen tanılama dosyasıyla birlikte bildirin: Ayarlar > Cihazlar ve Hizmetler > {device_name} > menü (sağ üst) > Tanılamayı indir."
+    },
     "cloud_courses_undiscovered": {
       "title": "{device_name} için indirilen programlar yapılandırılmadı",
       "description": "{device_name} için indirilen {total} programdan {pending} tanesi henüz Home Assistant'ta kullanılamıyor. İndirilen programın kullanılabilmesi için SmartThings uygulamasındaki “Program indir” ekranından yüklenmiş hâlde algılanması ve adlandırılması gerekir. Bunun için “Program” ekranı kullanılamaz.\n\nKurulum için Ayarlar > Cihazlar ve hizmetler > LocalThings > {device_name} > Yapılandır > Program indir yolunu izleyin ve ekrandaki talimatları uygulayın.\n\nİndirilen programları kullanmıyor musunuz? Bu hatırlatmayı kalıcı olarak kapatmak için Yapılandır > Cihaz ayarları bölümünde “İndirilen programları göster” seçeneğini kapatın."

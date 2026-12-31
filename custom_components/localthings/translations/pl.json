@@ -3519,6 +3519,10 @@
       "title": "Niepełna obsługa funkcji dla {device_name}",
       "description": "Temu urządzeniu brakuje pełnej obsługi funkcji. Albo jego typ nie został rozpoznany, albo część udostępnianych przez nie zasobów nie jest jeszcze odwzorowana. Będzie działać nadal z tym, co jest już obsługiwane. Najpierw zaktualizuj LocalThings do najnowszej wersji i uruchom ponownie Home Assistant, ponieważ to urządzenie może być już obsługiwane. Możesz pomóc w rozszerzeniu obsługi, przechodząc do Ustawienia > Urządzenia i usługi > {device_name} > menu (prawy górny róg) > Pobierz diagnostykę, a następnie zgłaszając ją przy użyciu powiązanego szablonu zgłoszenia."
     },
+    "likely_stuck": {
+      "title": "{device_name} wciąż odrzuca połączenia",
+      "description": "{device_name} jest w sieci, ale od kilku minut odrzuca każde połączenie, więc jego moduł sieciowy prawdopodobnie się zawiesił. LocalThings próbuje teraz rzadziej, a encje są niedostępne, dopóki urządzenie nie przyjmie połączenia.\n\nOdłącz urządzenie od prądu na 30 sekund, a potem włącz je ponownie. To powiadomienie zniknie, gdy LocalThings się połączy.\n\nJeśli to się powtarza, zgłoś to, dołączając diagnostykę: Ustawienia > Urządzenia i usługi > {device_name} > menu (prawy górny róg) > Pobierz diagnostykę."
+    },
     "cloud_courses_undiscovered": {
       "title": "Pobrane cykle nieskonfigurowane dla {device_name}",
       "description": "Urządzenie {device_name} ma {pending} z {total} pobranych cykli, których Home Assistant nie potrafi jeszcze udostępnić. Pobrany cykl można wykorzystać dopiero wtedy, gdy urządzenie zostanie zauważone z tym cyklem załadowanym — na ekranie „Pobrane cykle” w aplikacji SmartThings, a nie na ekranie „Cykl” — i gdy nadasz mu nazwę.\n\nAby je skonfigurować, przejdź do Ustawienia > Urządzenia i usługi > LocalThings > {device_name} > Konfiguruj > Pobrane cykle i postępuj zgodnie z instrukcjami.\n\nNie używasz pobranych cykli? Przejdź zamiast tego do Konfiguruj > Ustawienia urządzenia i wyłącz „Udostępniaj pobrane cykle”, aby wyciszyć to przypomnienie na stałe."
