@@ -61,7 +61,7 @@ async def async_setup_entry(
     )
 
 
-class LocalThingsSensor(LocalThingsEntity, SensorEntity):
+class LocalThingsSensor(LocalThingsEntity, RestoreSensor):
     def __init__(self, coordinator: LocalThingsCoordinator, bound) -> None:
         super().__init__(coordinator, bound)
         desc = cast(SensorDesc, bound.desc)
@@ -81,6 +81,19 @@ class LocalThingsSensor(LocalThingsEntity, SensorEntity):
         self._sticky_until: float | None = None
         self._sticky_spent = False
         self._sticky_armed_at: float | None = None
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        # A dip that spans a restart is booked like any other (#1384).
+        if self._attr_state_class != SensorStateClass.TOTAL_INCREASING:
+            return
+        last = await self.async_get_last_sensor_data()
+        if (
+            last is not None
+            and isinstance(last.native_value, (int, float))
+            and last.native_unit_of_measurement == self.native_unit_of_measurement
+        ):
+            self._total_value = last.native_value
 
     @property
     def native_unit_of_measurement(self):
