@@ -211,6 +211,9 @@ COVERAGE: list[Capability] = [
     # Shaped like /sec/tv/switch/ambient, but no write is confirmed yet.
     Capability(href="/sec/tv/switch/art"),
     # Ambient mode, lighting automations and the built-in SmartThings hub.
+    # Writing value=true answers 2.04 (shows an Ambient Mode end-of-service notice on QE65Q6FNA)
+    # and readback stays false, so no switch.
+    Capability(href="/sec/tv/ambient"),
     Capability(href="/sec/tv/ambient/info"),
     Capability(href="/sec/tv/automation/light/control"),
     Capability(href="/sec/tv/light/control"),
@@ -421,6 +424,8 @@ def _screen_off_write(p, rep, href=None):
 # Advertised but not answering a GET while a QE85QN95A is on, so each costs
 # discovery a read timeout; no entity reads them (has_href uses /oic/res).
 UNREAD_HREFS = frozenset({"/sec/tv/remotecontrol", HREF_NATIVE_APP, "/autoreconnect/ap"})
+# Command anchors that answer 2.05 with an empty body on OIC 1.1 TVs (QE65Q6FNA).
+EMPTY_HREFS = frozenset({"/sec/tv/uicontrol", tvapps.LAUNCH_HREF})
 
 # The only hrefs a QE85QN95A pushed changes of (a source switch, within 0.4-1.2 s);
 # mute, keys and picture mode pushed none. Of the input, only the selected one is

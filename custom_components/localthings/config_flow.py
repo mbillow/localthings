@@ -1029,6 +1029,7 @@ def _read_device(
                     logger=_LOGGER,
                     awake=awake,
                     unread=family.unread_hrefs if family is not None else frozenset(),
+                    empty_ok=family.empty_hrefs if family is not None else frozenset(),
                 )
             except BoardInStandby as err:
                 raise DeviceInStandby(f"{host}:{port} is in standby: {err}") from err

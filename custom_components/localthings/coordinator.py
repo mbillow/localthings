@@ -2399,6 +2399,11 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         family = self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)
         return registry_for(family).unread_hrefs
 
+    def _empty_hrefs(self) -> frozenset[str]:
+        """Command anchors that may answer 2.05 with an empty body on OIC 1.1."""
+        family = self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)
+        return registry_for(family).empty_hrefs
+
     def _registry_pushed_hrefs(self) -> Mapping[str, frozenset[str]]:
         family = self.device_type_name or self._entry.data.get(CONF_DEVICE_TYPE)
         return registry_for(family).pushed_hrefs
@@ -2463,6 +2468,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 logger=self._log,
                 awake=awake,
                 unread=self._unread_hrefs(),
+                empty_ok=self._empty_hrefs(),
             )
         else:
             # A board back from off (failed cycles) is read in full at once:
@@ -2479,7 +2485,13 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             if awake is not None:
                 read_since = time.monotonic()
                 results = dict(
-                    iter_resources(sess, [awake], timeout=self._FLAT_TIMEOUT_S, logger=self._log)
+                    iter_resources(
+                        sess,
+                        [awake],
+                        timeout=self._FLAT_TIMEOUT_S,
+                        logger=self._log,
+                        links=self._oic_res() if self._av_flat else None,
+                    )
                 )
                 if awake not in results:
                     raise DeviceSilent(
@@ -2556,6 +2568,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         # async_close drops the session without the lock.
                         stop=lambda: self._session is not sess or _fragment_lost(sess),
                         unsettled=unsettled,
+                        links=self._oic_res() if self._av_flat else None,
+                        empty_ok=self._empty_hrefs() if self._av_flat else frozenset(),
                     )
                 )
                 self._mfl_retry_hrefs = [
@@ -2675,6 +2689,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     budget=budget,
                     logger=self._log,
                     stop=lambda: cancelled() or _fragment_lost(session),
+                    links=self._oic_res() if self._av_flat else None,
+                    empty_ok=self._empty_hrefs() if self._av_flat else frozenset(),
                 )
             )
         finally:

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 import time
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 from typing import TYPE_CHECKING
 
 from .capabilities.av import ONBOARDING_HREFS
@@ -53,6 +53,42 @@ def reads_off(rep: dict | None) -> bool:
     return isinstance(rep, dict) and rep.get("value") is False
 
 
+def _link_meta(links) -> dict[str, dict[str, list[str]]]:
+    """Advertised `rt` and `if` lists per href from `/oic/res`, merged across
+    duplicate links."""
+    meta: dict[str, dict[str, list[str]]] = {}
+    for link in _iter_oic_res_hrefs(links):
+        href = link.get("href")
+        if not isinstance(href, str):
+            continue
+        entry = meta.setdefault(href, {})
+        for key in ("rt", "if"):
+            values = link.get(key)
+            if not isinstance(values, list):
+                continue
+            valid = [v for v in values if isinstance(v, str) and v]
+            if not valid:
+                continue
+            merged = entry.setdefault(key, [])
+            for v in valid:
+                if v not in merged:
+                    merged.append(v)
+    return {href: entry for href, entry in meta.items() if entry}
+
+
+def _with_link_meta(href: str, rep: dict, meta: Mapping[str, dict[str, list[str]]]) -> dict:
+    """Backfill missing baseline fields from `/oic/res`.
+
+    OIC 1.1 boards omit them on default GETs. Preserve each field the
+    device reports, since its interfaces can change in standby.
+    """
+    link = meta.get(href)
+    if not link:
+        return rep
+    missing = {k: list(v) for k, v in link.items() if k not in rep and v}
+    return {**missing, **rep} if missing else rep
+
+
 def read_all(
     transport,
     links,
@@ -60,6 +96,7 @@ def read_all(
     logger: logging.Logger,
     awake: str | None = None,
     unread: frozenset[str] = frozenset(),
+    empty_ok: frozenset[str] = frozenset(),
 ) -> dict[str, dict]:
     """Every resource /oic/res advertises, for discovery. Blocking.
 
@@ -74,7 +111,9 @@ def read_all(
     hrefs = [href for href in flat_hrefs(links) if href not in unread]
     resources: dict[str, dict] = {}
     if awake in hrefs:
-        resources = dict(iter_resources(transport, [awake], timeout=FLAT_TIMEOUT_S, logger=logger))
+        resources = dict(
+            iter_resources(transport, [awake], timeout=FLAT_TIMEOUT_S, logger=logger, links=links)
+        )
         if awake not in resources:
             logger.debug("%s gave no state; taking the board to be in standby", awake)
             return {}
@@ -88,6 +127,8 @@ def read_all(
             timeout=FLAT_TIMEOUT_S,
             budget=FLAT_ENUMERATION_BUDGET_S,
             logger=logger,
+            links=links,
+            empty_ok=empty_ok - {awake} if awake is not None else empty_ok,
         )
     )
     if 2 * len(resources) < len(hrefs):
@@ -201,6 +242,8 @@ def iter_resources(
     budget: float | None = None,
     stop: Callable[[], bool] | None = None,
     unsettled: set[str] | None = None,
+    links=None,
+    empty_ok: frozenset[str] = frozenset(),
 ) -> Iterator[tuple[str, dict]]:
     """GET each href in turn, tolerating individual failures. Blocking.
 
@@ -210,6 +253,7 @@ def iter_resources(
     Sequential, because concurrent reads corrupt IoTivity's per-peer
     blockwise state (see probing._discover_advertised_ports).
     """
+    meta = _link_meta(links) if links is not None else {}
     deadline = time.monotonic() + budget if budget is not None else None
     first = True
     for index, href in enumerate(hrefs):
@@ -229,7 +273,11 @@ def iter_resources(
             first = False
             code, rep = transport.read(href.strip("/").split("/"), timeout=min(timeout, remaining))
             if code == 0x45 and isinstance(rep, dict):
-                yield href, _without_secrets(rep)
+                yield href, _with_link_meta(href, _without_secrets(rep), meta)
+            elif code == 0x45 and rep is None and href in empty_ok and href in meta:
+                # Command anchors declared in DeviceRegistry.empty_hrefs may
+                # answer 2.05 with an empty body on OIC 1.1 boards.
+                yield href, _with_link_meta(href, {}, meta)
             else:
                 logger.debug("flat read %s: answered %d.%02d", href, code >> 5, code & 0x1F)
         except Exception as e:

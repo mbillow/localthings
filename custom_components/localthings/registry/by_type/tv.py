@@ -39,5 +39,6 @@ REGISTRY = DeviceRegistry(
     awake_href=tv.HREF_SWITCH,
     read_per_href_lock=True,
     unread_hrefs=tv.UNREAD_HREFS,
+    empty_hrefs=tv.EMPTY_HREFS,
     pushed_hrefs=tv.PUSHED_HREFS,
 )

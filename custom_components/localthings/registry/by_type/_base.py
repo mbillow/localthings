@@ -30,6 +30,9 @@ class DeviceRegistry:
     awake_href: str | None = None
     # Advertised hrefs discovery doesn't read (registry/flat.read_all).
     unread_hrefs: frozenset[str] = frozenset()
+    # Command-only hrefs that may answer 2.05 with an empty body on OIC 1.1
+    # boards (registry/flat.py); state and awake hrefs are never synthesized.
+    empty_hrefs: frozenset[str] = frozenset()
     # Coverage-only hrefs an MFL read (registry/mfl.py) asks for only when the
     # board lists them: each one it doesn't have can cost a full read timeout.
     advertised_only_hrefs: frozenset[str] = ADVERTISED_ONLY_HREFS

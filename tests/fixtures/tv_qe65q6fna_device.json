@@ -1,0 +1,928 @@
+{
+  "notes": [
+    "2018 QE65Q6FNA (Tizen 4.0, OIC 1.1 core.1.1.0), captured on HDMI 4. Bare GETs omit rt/if and command-only resources return empty 2.05 bodies, backfilled from /oic/res by flat.py; exposes /sec/tv/ambient instead of /sec/tv/switch/ambient."
+  ],
+  "identity": {
+    "manufacturer": "Samsung Electronics",
+    "model": "QE65Q6FNA",
+    "device_types": [
+      "oic.wk.d",
+      "oic.d.tv"
+    ],
+    "resources": {
+      "/oic/p": {
+        "rt": [
+          "oic.wk.p"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.r"
+        ],
+        "vid": "VD-STV_2018_K",
+        "st": "2026-12-29T19:03:12Z",
+        "mnsl": "http://www.samsung.com/sec/tv/overview/",
+        "mnfv": "T-KTM2DEUC-1360.0",
+        "mnhw": "0-0",
+        "mnos": "4.1.10",
+        "mnpv": "Tizen 4.0",
+        "mndt": "2018-01-01",
+        "mnmo": "QE65Q6FNA",
+        "mnml": "http://www.samsung.com",
+        "mnmn": "Samsung Electronics",
+        "pi": "00000000-0000-0000-0000-000000000001"
+      },
+      "/oic/d": {
+        "rt": [
+          "oic.wk.d",
+          "oic.d.tv"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.r"
+        ],
+        "di": "00000000-0000-0000-0000-000000000001",
+        "dmv": "res.1.1.0,sh.1.1.0",
+        "icv": "core.1.1.0",
+        "n": "**REDACTED**"
+      },
+      "/oic/res": [
+        {
+          "di": "00000000-0000-0000-0000-000000000001",
+          "links": [
+            {
+              "href": "/oic/d",
+              "rt": [
+                "oic.wk.d",
+                "oic.d.tv"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/oic/p",
+              "rt": [
+                "oic.wk.p"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": false,
+                "x.org.iotivity.tcp": 0
+              }
+            },
+            {
+              "href": "/sec/tv/switch/binary",
+              "rt": [
+                "oic.r.switch.binary"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/audio",
+              "rt": [
+                "oic.r.audio"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/mediaInput",
+              "rt": [
+                "oic.r.media.input"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/mode/picture",
+              "rt": [
+                "x.com.samsung.tv.mode"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/mode/sound",
+              "rt": [
+                "x.com.samsung.tv.mode"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/remotecontrol",
+              "rt": [
+                "x.com.samsung.tv.remotecontrol"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/contentinfo",
+              "rt": [
+                "x.com.samsung.tv.contentinfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/contentinfo/thumbnail",
+              "rt": [
+                "x.com.samsung.tv.contentinfo.thumbnail"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/deviceinfo",
+              "rt": [
+                "x.com.samsung.tv.deviceinfo"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.r"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/channel",
+              "rt": [
+                "x.com.samsung.tv.channel"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/inputsource",
+              "rt": [
+                "x.com.samsung.tv.mode"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/content/renderer",
+              "rt": [
+                "x.com.samsung.contents.renderer",
+                "x.com.samsung.contents.renderer.image",
+                "x.com.samsung.contents.renderer.video",
+                "x.com.samsung.contents.renderer.live_cast"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/content/continuity/renderer",
+              "rt": [
+                "x.com.samsung.contents.renderer.continuity"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/x.com.samsung/notification/receiver",
+              "rt": [
+                "x.com.samsung.notification.receiver",
+                "oic.wk.notification.message"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/ime",
+              "rt": [
+                "x.com.samsung.tv.ime"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/searchonweb",
+              "rt": [
+                "x.com.samsung.tv.searchonweb"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/uicontrol",
+              "rt": [
+                "x.com.samsung.tv.uicontrol"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/launchapp",
+              "rt": [
+                "x.com.samsung.tv.launchapp"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/showmenu",
+              "rt": [
+                "x.com.samsung.tv.showmenu"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/optioncontrol",
+              "rt": [
+                "x.com.samsung.tv.optioncontrol"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/searchall",
+              "rt": [
+                "x.com.samsung.tv.searchall"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/launchnativeapp",
+              "rt": [
+                "x.com.samsung.tv.launchnativeapp"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/mde",
+              "rt": [
+                "x.com.samsung.mde"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.s"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/ambient",
+              "rt": [
+                "oic.r.switch.binary"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/appdata/ambientapp",
+              "rt": [
+                "x.com.samsung.tv.appdata"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/appdata/oobe",
+              "rt": [
+                "x.com.samsung.tv.appdata"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/appdata/ssoservice",
+              "rt": [
+                "x.com.samsung.tv.appdata"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/sec/tv/appdata/ub",
+              "rt": [
+                "x.com.samsung.tv.appdata"
+              ],
+              "if": [
+                "oic.if.baseline",
+                "oic.if.a"
+              ],
+              "p": {
+                "bm": 3,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/oic/sec/doxm",
+              "rt": [
+                "oic.r.doxm"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            },
+            {
+              "href": "/oic/sec/pstat",
+              "rt": [
+                "oic.r.pstat"
+              ],
+              "if": [
+                "oic.if.baseline"
+              ],
+              "p": {
+                "bm": 1,
+                "sec": true,
+                "port": 33831,
+                "x.org.iotivity.tls": 45693
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "device0": [
+    {
+      "href": "/sec/tv/switch/binary",
+      "rep": {
+        "rt": [
+          "oic.r.switch.binary"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ],
+        "value": true
+      }
+    },
+    {
+      "href": "/content/continuity/renderer",
+      "rep": {
+        "rt": [
+          "x.com.samsung.contents.renderer.continuity"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ],
+        "x.com.samsung.ccv": "",
+        "x.com.samsung.currentRenderer": "",
+        "x.com.samsung.uid": ""
+      }
+    },
+    {
+      "href": "/content/renderer",
+      "rep": {
+        "rt": [
+          "x.com.samsung.contents.renderer",
+          "x.com.samsung.contents.renderer.image",
+          "x.com.samsung.contents.renderer.video",
+          "x.com.samsung.contents.renderer.live_cast"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ],
+        "x.com.samsung.actions": [
+          "play"
+        ],
+        "x.com.samsung.capability.type": [
+          "image",
+          "video"
+        ],
+        "x.com.samsung.mimetype": [
+          "image/jpeg",
+          "video/mpeg",
+          "video/youtube",
+          "application/x.com.samsung.contents.provider"
+        ],
+        "x.com.samsung.transport": [
+          "http",
+          "https"
+        ]
+      }
+    },
+    {
+      "href": "/sec/mde",
+      "rep": {
+        "rt": [
+          "x.com.samsung.mde"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.s"
+        ],
+        "x.com.samsung.mde.addressinfo": {
+          "ble": "**REDACTED**",
+          "bt": "**REDACTED**",
+          "p2p": "**REDACTED**",
+          "wifi": "**REDACTED**"
+        },
+        "x.com.samsung.mde.devicetypeinfo": {
+          "icon": 1,
+          "type": 6
+        },
+        "x.com.samsung.mde.localservices": [
+          "a2dp_sink",
+          "a2dp_src",
+          "hid_host",
+          "screen_mirrorig_src",
+          "screen_mirrring_sink",
+          "reverse_mirroring"
+        ],
+        "x.com.samsung.mde.response": {
+          "commandid": "",
+          "result": 0
+        },
+        "x.com.samsung.mde.updatetime": "Wed Dec 30 09:55:38 2026\n"
+      }
+    },
+    {
+      "href": "/sec/tv/ambient",
+      "rep": {
+        "rt": [
+          "oic.r.switch.binary"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ],
+        "value": false
+      }
+    },
+    {
+      "href": "/sec/tv/audio",
+      "rep": {
+        "rt": [
+          "oic.r.audio"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ],
+        "mute": false,
+        "volume": 10
+      }
+    },
+    {
+      "href": "/sec/tv/channel",
+      "rep": {
+        "rt": [
+          "x.com.samsung.tv.channel"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ],
+        "x.com.samsung.tv.channelName": "",
+        "x.com.samsung.tv.channelNumber": ""
+      }
+    },
+    {
+      "href": "/sec/tv/contentinfo",
+      "rep": {
+        "rt": [
+          "x.com.samsung.tv.contentinfo"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ],
+        "x.com.samsung.tv.currenttime": "",
+        "x.com.samsung.tv.endtime": "",
+        "x.com.samsung.tv.input": "HDMI4",
+        "x.com.samsung.tv.inputname": "HDMI 4",
+        "x.com.samsung.tv.number": "",
+        "x.com.samsung.tv.starttime": "",
+        "x.com.samsung.tv.subtitle": "",
+        "x.com.samsung.tv.thumbnailpath": "",
+        "x.com.samsung.tv.title": "Unknown"
+      }
+    },
+    {
+      "href": "/sec/tv/contentinfo/thumbnail",
+      "rep": {
+        "rt": [
+          "x.com.samsung.tv.contentinfo.thumbnail"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.r"
+        ],
+        "x.com.samsung.tv.thumbnail": "",
+        "x.com.samsung.tv.thumbnailpath": ""
+      }
+    },
+    {
+      "href": "/sec/tv/deviceinfo",
+      "rep": {
+        "rt": [
+          "x.com.samsung.tv.deviceinfo"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.r"
+        ],
+        "x.com.samsung.country": "NORWAY",
+        "x.com.samsung.infolinkversion": "T-INFOLINK2018-1015",
+        "x.com.samsung.modelid": "18_KANTM2_QTV",
+        "x.com.samsung.tv.ambientsupport": true,
+        "x.com.samsung.tv.blemac": "**REDACTED**",
+        "x.com.samsung.tv.btmac": "**REDACTED**",
+        "x.com.samsung.tv.category": "tv",
+        "x.com.samsung.tv.countrycode": "NO",
+        "x.com.samsung.tv.ethmac": "**REDACTED**",
+        "x.com.samsung.tv.onsupport": true,
+        "x.com.samsung.tv.p2pmac": "**REDACTED**",
+        "x.com.samsung.tv.paneltime": 32231,
+        "x.com.samsung.tv.sn": "**REDACTED**",
+        "x.com.samsung.tv.swmodel": "QNQ6F",
+        "x.com.samsung.tv.thingversion": "2.4.0",
+        "x.com.samsung.tv.ttxsupport": false,
+        "x.com.samsung.tv.udn": "**REDACTED**",
+        "x.com.samsung.tv.wifimac": "**REDACTED**"
+      }
+    },
+    {
+      "href": "/sec/tv/ime",
+      "rep": {
+        "rt": [
+          "x.com.samsung.tv.ime"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ],
+        "x.com.samsung.tv.entrylimit": 540160358,
+        "x.com.samsung.tv.keyboardEventType": "",
+        "x.com.samsung.tv.keyboardInputType": "",
+        "x.com.samsung.tv.mobileId": "",
+        "x.com.samsung.tv.returnKeyDisabled": false,
+        "x.com.samsung.tv.text": "",
+        "x.com.samsung.tv.textEventType": ""
+      }
+    },
+    {
+      "href": "/sec/tv/inputsource",
+      "rep": {
+        "rt": [
+          "x.com.samsung.tv.mode"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ],
+        "x.com.samsung.tv.currentMode": "HDMI4",
+        "x.com.samsung.tv.supportedModes": [
+          {
+            "x.com.samsung.tv.id": "dtv",
+            "x.com.samsung.tv.name": "TV"
+          },
+          {
+            "x.com.samsung.tv.id": "HDMI1",
+            "x.com.samsung.tv.name": "HDMI 1"
+          },
+          {
+            "x.com.samsung.tv.id": "HDMI4",
+            "x.com.samsung.tv.name": "Unknown (HDMI 4)"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/sec/tv/launchapp",
+      "rep": {
+        "rt": [
+          "x.com.samsung.tv.launchapp"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ]
+      }
+    },
+    {
+      "href": "/sec/tv/mediaInput",
+      "rep": {
+        "rt": [
+          "oic.r.media.input"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ],
+        "sources": [
+          {
+            "sourceName": "dtv",
+            "status": false
+          },
+          {
+            "sourceName": "HDMI1",
+            "status": false
+          },
+          {
+            "sourceName": "HDMI4",
+            "status": true
+          }
+        ]
+      }
+    },
+    {
+      "href": "/sec/tv/mode/picture",
+      "rep": {
+        "rt": [
+          "x.com.samsung.tv.mode"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ],
+        "x.com.samsung.tv.currentMode": "modeSDRPlus",
+        "x.com.samsung.tv.supportedModes": [
+          {
+            "x.com.samsung.tv.id": "modeSDRPlus",
+            "x.com.samsung.tv.name": "HDR+"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/sec/tv/mode/sound",
+      "rep": {
+        "rt": [
+          "x.com.samsung.tv.mode"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ],
+        "x.com.samsung.tv.currentMode": "modeSmart",
+        "x.com.samsung.tv.supportedModes": [
+          {
+            "x.com.samsung.tv.id": "modeStandard",
+            "x.com.samsung.tv.name": "Standard"
+          },
+          {
+            "x.com.samsung.tv.id": "modeSmart",
+            "x.com.samsung.tv.name": "Optimised"
+          },
+          {
+            "x.com.samsung.tv.id": "modeAmplify",
+            "x.com.samsung.tv.name": "Amplify"
+          }
+        ]
+      }
+    },
+    {
+      "href": "/sec/tv/uicontrol",
+      "rep": {
+        "rt": [
+          "x.com.samsung.tv.uicontrol"
+        ],
+        "if": [
+          "oic.if.baseline",
+          "oic.if.a"
+        ]
+      }
+    },
+    {
+      "href": "/x.com.samsung/notification/receiver",
+      "rep": {
+        "rt": [
+          "x.com.samsung.notification.receiver",
+          "oic.wk.notification.message"
+        ],
+        "if": [
+          "oic.if.baseline"
+        ],
+        "x.com.samsung.language": "en_GB",
+        "x.com.samsung.version": ""
+      }
+    }
+  ]
+}
