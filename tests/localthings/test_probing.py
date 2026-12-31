@@ -892,6 +892,63 @@ def test_moved_secure_port_keeps_an_appliance_stacks_own_advertisement(monkeypat
     assert _moved_port("10.0.0.1", 59999, _AC_DI) == 41000
 
 
+def _routed_helper(monkeypatch, response):
+    from smartthings_local.protocol import ocf_multicast
+
+    _patch_stacks(monkeypatch, {5683: _identity(("oic.wk.d",))}, responders=())
+    calls = []
+
+    def _read(host, port, **kwargs):
+        calls.append((host, port))
+        if isinstance(response, Exception):
+            raise response
+        return response
+
+    monkeypatch.setattr(ocf_multicast, "read_ocf_responder", _read)
+    return calls
+
+
+def test_reconnect_retries_a_shared_address_when_multicast_cannot_reach_it(monkeypatch) -> None:
+    """The Family Hub and its helper can take turns answering the same request (#1336)."""
+    appliance = _responder(5683, ("oic.d.refrigerator",), (60912,), di=_AC_DI)
+    calls = _routed_helper(monkeypatch, appliance)
+
+    assert _real_moved_secure_port("192.0.2.1", 59999, _AC_DI) == (60912, True)
+    assert calls == [("192.0.2.1", 5683)]
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        _TYPELESS,
+        _responder(5683, ("oic.d.refrigerator",), (60912,), di="other"),
+        _responder(5683, ("oic.d.refrigerator",), (60912,)),
+        _responder(5683, ("oic.d.refrigerator",), (41000,), di=_AC_DI),
+        _responder(5683, ("oic.d.refrigerator",), (), di=_AC_DI),
+        OSError("no reply"),
+    ],
+)
+def test_routed_retry_never_follows_the_helper_or_another_device(monkeypatch, response) -> None:
+    calls = _routed_helper(monkeypatch, response)
+
+    assert _real_moved_secure_port("192.0.2.1", 59999, _AC_DI) == (None, False)
+    assert calls == [("192.0.2.1", 5683)]
+
+
+@pytest.mark.parametrize("port, advertised", [(49153, (41000,)), (5683, ())])
+def test_routed_retry_requires_a_helper_advertisement_on_the_shared_address(
+    monkeypatch, port, advertised
+) -> None:
+    from custom_components.localthings import probing
+
+    calls = _routed_helper(monkeypatch, _AC)
+    monkeypatch.setattr(probing, "_discover_advertised_ports", lambda host: (advertised, port))
+    monkeypatch.setattr(probing, "_read_plaintext_identity", lambda *args: _identity(("oic.wk.d",)))
+
+    assert _real_moved_secure_port("192.0.2.1", 59999, _AC_DI) == (None, False)
+    assert calls == []
+
+
 def test_credential_hint_reads_only_the_given_port(monkeypatch) -> None:
     from custom_components.localthings import probing
 

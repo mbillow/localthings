@@ -526,6 +526,23 @@ def _discover_advertised_ports(host: str) -> tuple[tuple[int, ...], int | None]:
     return tuple(ports), answered
 
 
+def _retry_shared_address(host: str, previous: tuple[int, ...]) -> tuple:
+    """Ask the same service once more when multicast can't cross the router (#1336)."""
+    from smartthings_local.protocol.ocf_multicast import read_ocf_responder
+
+    try:
+        reply = read_ocf_responder(host, 5683, timeout=PLAINTEXT_READ_TIMEOUT_S, retries=0)
+    except (OSError, ValueError):
+        return ()
+    # Identity and advertisement are separate reads. Reject the helper's
+    # endpoint even if the appliance answered the identity read.
+    if not any(is_appliance_type(t) for t in reply.rt) or not set(previous).isdisjoint(
+        reply.secure_ports
+    ):
+        return ()
+    return (reply,)
+
+
 def moved_secure_port(
     host: str,
     current: int,
@@ -552,7 +569,8 @@ def moved_secure_port(
 
     When 5683 is answered by a non-appliance stack (#540), its ports are
     not the device's: the responder whose `di` is the entry's `device_id`
-    is found over multicast instead.
+    is found over multicast instead. If no multicast replies reach us,
+    a Family Hub's own stack can answer a second time on the same address.
     """
     advertised, plaintext_port = _discover_advertised_ports(host)
     if device_id and plaintext_port is not None:
@@ -560,7 +578,10 @@ def moved_secure_port(
         if identity is not None and declares_no_appliance(identity.device_types):
             from smartthings_local.protocol.ocf_multicast import secure_ports_for_di
 
-            advertised = secure_ports_for_di(_ocf_responders(host), device_id)
+            responders = _ocf_responders(host)
+            if not responders and plaintext_port == 5683 and advertised:
+                responders = _retry_shared_address(host, advertised)
+            advertised = secure_ports_for_di(responders, device_id)
     awake = bool(advertised)
     skip = (current, MULTICAST_SECURE_PORT)
     moved = next((port for port in advertised if port not in skip), None)
