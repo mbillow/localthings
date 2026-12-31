@@ -456,6 +456,9 @@ class TestDownloadCycle:
         )
         assert write("84", self.REP) is None
 
+    def test_a_first_read_that_is_only_a_stub_is_not_final(self):
+        assert dishwasher.DOWNLOAD_CYCLE.late_evidence
+
     def test_a_dishwasher_without_the_slot_gets_none(self):
         exists = dishwasher.DOWNLOAD_CYCLE.exists_fn
         assert exists is not None

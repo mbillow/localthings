@@ -264,7 +264,9 @@ def _download_cycle_write(p, rep, href=None, resources=None):
 
 
 # Which extra cycle the panel's Download Cycle runs. Written both ways on a
-# DW60DG790I00U1, which kept every other option (#1382).
+# DW60DG790I00U1, which kept every other option (#1382). It has no Storm Wash,
+# whose own write to this resource turns drying off elsewhere (#1317), so the
+# same settings go along here.
 DOWNLOAD_CYCLE = SelectDesc(
     key="download_cycle",
     icon="mdi:download-circle-outline",
@@ -273,8 +275,11 @@ DOWNLOAD_CYCLE = SelectDesc(
     exists_fn=lambda rep, resources: (
         _download_cycle(rep) is not None and bool(_download_cycles(resources))
     ),
+    late_evidence=True,
     rep_fn=_download_cycle,
     write_fn=_download_cycle_write,
+    restate_fn=_drying_and_storm_wash,
+    put_back_fn=_put_drying_and_storm_wash_back,
 )
 
 CYCLE_OPTIONS = Capability(
