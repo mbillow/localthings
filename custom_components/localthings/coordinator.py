@@ -3951,6 +3951,15 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         the snapshot registered, and bank the union. True when it scheduled
         a reload instead."""
         remembered, stored_candidates = await self._remembered_snapshot()
+        if not self._flat:
+            # /device/0 leaves out `if`, and a power rep without it reads as
+            # writable, so an NE6516A range got a Power switch beside its
+            # read-only sensor until a direct reply. In place: the caller
+            # caches `resources`, which registry cleanup judges next.
+            for href, rep in list(resources.items()):
+                known = remembered.get(href) or {}
+                if rep and not is_stub_rep(rep) and "if" not in rep and "if" in known:
+                    resources[href] = {**rep, "if": known["if"]}
         previous = replace(self.registration, late=dict(self.registration.late))
 
         def _discover(found: dict[str, dict]) -> None:
