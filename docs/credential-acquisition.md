@@ -111,6 +111,8 @@ appliance from SmartThings and adding it again.
 | [Rooted Android: native credential list](#rooted-android-native-credential-list) | Android | Yes | Not reported | `AF18DX936WFN` air conditioner | Described in [#435](https://github.com/mbillow/localthings/issues/435#issuecomment-6159673363) |
 | [Rooted Android: oven scripts](#rooted-android-oven-scripts) | Android 17 | Yes | See its procedure | A Samsung LCD oven | [Owner's scripts](https://github.com/KRZ303/locathings-oven-psk-retrieval), external |
 | [Rooted Android with Frida](#rooted-android-with-frida) | Galaxy S10 | Yes | Yes | `AWM-KR-M64-24-WD86` washer/dryer | Private helpers, not published |
+| [Android emulator + UDP relay](#android-emulator--udp-relay) | None (emulator) | Emulator only | Yes | `RS80F66KBFEO` refrigerator (FW `20260725`), `NV7B6665IAA/U2` oven, `NQ5B6753CAA/U2` combi microwave | Local scripts (not published) |
+| [Android emulator + virtual BLE bridge](#android-emulator--virtual-ble-bridge) | None (emulator) | Emulator only | Yes | `HW-QS90H` soundbar | Local scripts (not published) |
 
 ### Local iPhone backup
 
@@ -269,6 +271,61 @@ have the details.
 | SmartThings | The washer stayed usable, with unchanged `deviceId` and `di`. | One unit; not proof that every re-registration keeps identity. |
 | Rules | 13 Rules kept their IDs and definitions. | None referenced the washer, so washer routines weren't tested. |
 | Scenes | 14 Scenes kept their IDs and metadata. | The exports hold no actions, so Scene contents and execution weren't tested. |
+
+### Android emulator + UDP relay
+
+On a host computer with a `google_apis` Android 15 ARM64 emulator image (not
+`google_apis_playstore`, so `su 0` is available), SmartThings `1.8.55.6` can
+re-onboard Wi-Fi Soft AP appliances without rooting a physical phone. This is
+re-registration, so the risks at the top of this page apply.
+
+Tested on an `RS80F66KBFEO` refrigerator (`AILITE_REF_25K`, FW
+`A-RFWW-AIL-25-COMMON_20260725`, `TizenLite 5.0`), an `NV7B6665IAA/U2` oven
+(`LCD_R18_OV_QMD_EU_22K`), and an `NQ5B6753CAA/U2` combi microwave
+(`LCD_R18_SCO_QMD_EU_22K`):
+
+1. **Dual networking on the host:** keep emulator internet up over Ethernet or
+   USB tethering while the host's Wi-Fi interface joins the appliance's Soft AP
+   (`192.168.47.1` on the fridge, `192.168.43.1` on `LCD_R18`). Launch
+   `netsimd` with `--host-dns=1.1.1.1` so DNS keeps working after leaving the
+   home SSID.
+2. **UDP relay:** run a local relay on the host forwarding CoAP/DTLS discovery
+   and setup traffic between the emulator and the appliance (on the Soft AP
+   while pairing, then on the home LAN for verification).
+3. **Setup-SSID alias (newer fridges):** SmartThings' setup-SSID parser
+   accepted `E50...` where the fridge advertised `O50...`; starting `netsimd`
+   with an `E50...` alias while host Wi-Fi joined the real `O50...` AP let
+   onboarding complete.
+4. **Extract and verify:** decrypt the `<UUID>.datenc` IoTivity store via
+   Frida (`17.21.0`) against the app's `CryptoManager` (verify decryption
+   *before* resetting an appliance), stop the app (`am force-stop`) so it
+   releases the DTLS slot, and verify `/oic/d` `di` and `/oic/res` return
+   `2.05` (`49154` on the fridge, `5684` on `LCD_R18`).
+
+Notes:
+- SmartThings `1.8.51.30` worked for `LCD_R18` but failed cloud provisioning
+  on the fridge (`13-002` / `4.01`); `1.8.55.6` succeeded.
+- Turn off Bluetooth and close SmartThings on any physical phone signed into
+  the same account so it does not auto-claim the reset appliance.
+- Both `LCD_R18` units and the fridge had keys/identities with a zero byte,
+  requiring `smartthings-local >= 0.1.23`.
+
+### Android emulator + virtual BLE bridge
+
+Devices such as the `HW-QS90H` soundbar expose no Soft AP and onboard solely
+over BLE GATT (`0x0075` manufacturer beacon). The same Android 15 emulator
+above can pair them without a physical rooted phone or dual internet, because
+host Wi-Fi stays on the home network throughout:
+
+1. Mirror the soundbar's GATT services between the host Bluetooth stack (e.g.,
+   macOS CoreBluetooth) and `android-netsim` (e.g., Google `bumble` over gRPC)
+   using `OwnAddressType.RANDOM` at the soundbar's BLE address.
+2. Filter advertisements strictly for the active onboarding beacon
+   (`750042048301` in the `0x0075` frame) and ignore interleaved idle frames
+   (`8320`).
+3. Pair via **Add device → Scan nearby** in SmartThings `1.8.55.6`, extract
+   the OwnerPSK from `<UUID>.datenc` as above, and validate against the bar's
+   live DTLS port from `/oic/res` (the port changes on power cycles).
 
 ## Verifying a credential
 
