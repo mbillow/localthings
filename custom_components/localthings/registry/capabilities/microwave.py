@@ -345,8 +345,9 @@ MICROWAVE_SETPOINT = Capability(
             bounds_fn=_setpoint_bounds_fn,
             icon="mdi:thermometer-chevron-up",
             exists_fn=lambda rep, resources: _microwave_temp_unit(rep) == "°C",
-            value_fn=lambda items: int_or_none(
-                items[0].get("x.com.samsung.da.desired") if items else None
+            # An idle microwave reports desired='0': same reasoning as oven._setpoint.
+            value_fn=lambda items: (
+                int_or_none(items[0].get("x.com.samsung.da.desired") if items else None) or None
             ),
             write_fn=_setpoint_write,
             cook_param=PARAM_TEMPERATURE,
