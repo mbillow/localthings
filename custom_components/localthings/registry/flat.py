@@ -244,14 +244,12 @@ def iter_resources(
     unsettled: set[str] | None = None,
     links=None,
     empty_ok: frozenset[str] = frozenset(),
-    silent: set[str] | None = None,
 ) -> Iterator[tuple[str, dict]]:
     """GET each href in turn, tolerating individual failures. Blocking.
 
     A 4.04 or timeout just leaves the href out, and each GET is clamped to
     what is left of `budget`. Once `stop()` is true the rest are skipped.
     Hrefs that got no answer or were skipped are added to `unsettled`.
-    `silent`, when supplied, records timeouts and 4.04 replies.
     Sequential, because concurrent reads corrupt IoTivity's per-peer
     blockwise state (see probing._discover_advertised_ports).
     """
@@ -281,13 +279,9 @@ def iter_resources(
                 # answer 2.05 with an empty body on OIC 1.1 boards.
                 yield href, _with_link_meta(href, {}, meta)
             else:
-                if silent is not None and code == 0x84:
-                    silent.add(href)
                 logger.debug("flat read %s: answered %d.%02d", href, code >> 5, code & 0x1F)
         except Exception as e:
             logger.debug("flat read %s: %s", href, e)
-            if silent is not None and isinstance(e, TimeoutError):
-                silent.add(href)
             if unsettled is not None and isinstance(e, OSError):  # a timeout or a lost session
                 unsettled.add(href)
 

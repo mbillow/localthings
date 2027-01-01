@@ -18,7 +18,7 @@ from typing import Any, cast
 from urllib.parse import unquote, urlsplit
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import (
     ConfigEntryAuthFailed,
     HomeAssistantError,
@@ -26,7 +26,6 @@ from homeassistant.exceptions import (
 )
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC, DeviceInfo
-from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
@@ -336,10 +335,6 @@ def _coap_accepted(code: int) -> bool:
 
 class DeviceSilent(RuntimeError):
     """The device stopped answering: switched off, asleep or gone."""
-
-
-class _PowerSilent(DeviceSilent):
-    """The power read timed out or the resource was missing."""
 
 
 # How a device that is off, asleep or refusing shows: no traceback for these.
@@ -886,7 +881,6 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # The last cycle found the board in network standby, session open.
         self._standby_cycle = False
         self._standby_lux: tuple[Transport, int | float] | None = None
-        self._cancel_lux_expiry: CALLBACK_TYPE | None = None
         # True while the poll holds the session lock (_poll_lock).
         self._polling = False
         # The last non-empty /oic/res answer: kept across a reconnect whose
@@ -2755,7 +2749,6 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             results = {}
             if awake is not None:
                 read_since = time.monotonic()
-                silent: set[str] | None = set() if self.is_tv() else None
                 results = dict(
                     iter_resources(
                         sess,
@@ -2763,12 +2756,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         timeout=self._FLAT_TIMEOUT_S,
                         logger=self._log,
                         links=self._oic_res() if self._av_flat else None,
-                        silent=silent,
                     )
                 )
                 if awake not in results:
-                    error = _PowerSilent if silent else DeviceSilent
-                    raise error(
+                    raise DeviceSilent(
                         f"flat poll: liveness read of {awake} got no answer (network standby)"
                     )
                 if reads_off(results[awake]):
@@ -4851,14 +4842,6 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def _set_standby_lux(self, reading: tuple[Transport, int | float] | None = None) -> None:
         had_reading = self._standby_lux is not None
         self._standby_lux = reading
-        if self._cancel_lux_expiry is not None:
-            self._cancel_lux_expiry()
-            self._cancel_lux_expiry = None
-        if reading is not None:
-            assert self.update_interval is not None
-            # Let the next scheduled poll finish both GETs before expiry.
-            delay = self.update_interval.total_seconds() + 3 * self._FLAT_TIMEOUT_S
-            self._cancel_lux_expiry = async_call_later(self.hass, delay, self._expire_standby_lux)
         if (
             (had_reading or reading is not None)
             and not self._closed
@@ -4866,20 +4849,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         ):
             self.hass.loop.call_soon(self.async_update_listeners)
 
-    @callback
-    def _expire_standby_lux(self, _now: datetime) -> None:
-        self._cancel_lux_expiry = None
-        self._standby_lux = None
-        self.async_update_listeners()
-
-    def _finish_standby(
-        self, error: BoardInStandby, reading: tuple[Transport, int | float] | None
-    ) -> dict[str, Any]:
+    async def _async_finish_standby(self, error: BoardInStandby) -> dict[str, Any]:
+        self._set_standby_lux(await self._async_standby_lux())
         self._standby_cycle = True
-        try:
-            return self._device_unreachable("device in standby", error)
-        finally:
-            self._set_standby_lux(None if self._closed else reading)
+        return self._device_unreachable("device in standby", error)
 
     async def _async_update_data(self) -> dict[str, Any]:
         # Stop any in-flight sub-poll before taking the session lock.
@@ -4889,28 +4862,13 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._note_other_hosts()
 
         async with self._poll_lock():
-            tried_light = False
-            standby_reading: tuple[Transport, int | float] | None = None
-
-            async def poll() -> dict[str, dict]:
-                nonlocal tried_light, standby_reading
-                try:
-                    return await self.hass.async_add_executor_job(self._poll_once)
-                except (BoardInStandby, _PowerSilent) as e:
-                    if not tried_light:
-                        tried_light = True
-                        standby_reading = await self._async_standby_lux()
-                        if standby_reading is not None and isinstance(e, _PowerSilent):
-                            raise BoardInStandby("power read silent; illuminance answered") from e
-                    raise
-
             # Before the read: a push after this is newer than what the
             # sweep returns for that href (issue #1091).
             read_since = time.monotonic()
             # _standby_cycle keeps the last cycle's outcome until this one ends:
             # a key sent during the poll is judged by it (av._known_off).
             try:
-                resources = await poll()
+                resources = await self.hass.async_add_executor_job(self._poll_once)
                 self._set_standby_lux()
                 self._standby_cycle = False
                 self._mark_device_answered()
@@ -4924,7 +4882,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 await self.hass.async_add_executor_job(self._close_session)
                 raise ConfigEntryAuthFailed(str(e)) from e
             except BoardInStandby as e:
-                return self._finish_standby(e, standby_reading)
+                return await self._async_finish_standby(e)
             except Exception as e:
                 self._set_standby_lux()
                 self._standby_cycle = False
@@ -4977,9 +4935,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 await asyncio.sleep(self._RECONNECT_PAUSE_S)
                 read_since = time.monotonic()
                 try:
-                    resources = await poll()
+                    resources = await self.hass.async_add_executor_job(self._poll_once)
                 except BoardInStandby as e2:
-                    return self._finish_standby(e2, standby_reading)
+                    return await self._async_finish_standby(e2)
                 except Exception as e2:
                     return self._device_unreachable("poll failed after reconnect", e2)
                 else:

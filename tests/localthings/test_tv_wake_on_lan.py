@@ -701,17 +701,13 @@ def _illuminance(hass: HomeAssistant):
     return sensor
 
 
-@pytest.mark.parametrize("silent", [False, True])
-async def test_tv_illuminance_standby_and_return(hass: HomeAssistant, silent: bool) -> None:
+async def test_tv_illuminance_standby_and_return(hass: HomeAssistant) -> None:
     entry = _tv_entry(hass, **{CONF_MAC: TV_MAC})
     session = await _setup_tv_with_illuminance(hass, entry, {"brightness.lux": 72})
     coordinator = hass.data[DOMAIN][entry.entry_id]
     assert _illuminance(hass).state == "72"
     entity_id = _illuminance(hass).entity_id
-    if silent:
-        del session.resources[_SWITCH]
-    else:
-        session.resources[_SWITCH] = {"value": False}
+    session.resources[_SWITCH] = {"value": False}
     session.resources[_ILLUMINANCE] = {"brightness.lux": 0, "brightness.level": 0}
     coordinator._announces = True
     session.reads.clear()
@@ -827,27 +823,13 @@ async def test_tv_keeps_the_standby_verdict_if_lux_read_cannot_start(hass: HomeA
     assert _illuminance(hass).state == "unavailable"
 
 
-async def test_tv_illuminance_expires_between_polls(hass: HomeAssistant) -> None:
-    entry = _tv_entry(hass, **{CONF_MAC: TV_MAC})
-    session = await _setup_tv_with_illuminance(hass, entry, {"brightness.lux": 72})
-    coordinator = hass.data[DOMAIN][entry.entry_id]
-    session.resources[_SWITCH] = {"value": False}
-    with patch("custom_components.localthings.coordinator.async_call_later") as call_later:
-        await coordinator.async_refresh()
-        assert _illuminance(hass).state == "72"
-        _, delay, expire = call_later.call_args.args
-        assert delay > coordinator.update_interval.total_seconds()
-        expire(None)
-    assert _illuminance(hass).state == "unavailable"
-    assert _state(hass, "media_player").state == "off"
-
-
-async def test_tv_illuminance_reads_at_most_once_across_reconnect(hass: HomeAssistant) -> None:
+async def test_tv_reads_illuminance_only_after_reconnect_confirms_standby(
+    hass: HomeAssistant,
+) -> None:
     entry = _tv_entry(hass, **{CONF_MAC: TV_MAC})
     session = await _setup_tv_with_illuminance(hass, entry, {"brightness.lux": 72})
     coordinator = hass.data[DOMAIN][entry.entry_id]
     del session.resources[_SWITCH]
-    del session.resources[_ILLUMINANCE]
     session.reads.clear()
 
     def reconnect() -> None:
@@ -862,8 +844,8 @@ async def test_tv_illuminance_reads_at_most_once_across_reconnect(hass: HomeAssi
         await coordinator.async_refresh()
         await hass.async_block_till_done()
     connect.assert_called_once()
-    assert session.reads == [_SWITCH, _ILLUMINANCE, _SWITCH]
-    assert _illuminance(hass).state == "unavailable"
+    assert session.reads == [_SWITCH, _SWITCH, _ILLUMINANCE]
+    assert _illuminance(hass).state == "80"
 
 
 async def test_tv_illuminance_does_not_hide_authentication_failure(hass: HomeAssistant) -> None:
@@ -886,7 +868,9 @@ async def test_tv_illuminance_does_not_hide_authentication_failure(hass: HomeAss
     assert coordinator._session is None
 
 
-@pytest.mark.parametrize("response", [(0x81, None), SessionClosedError()])
+@pytest.mark.parametrize(
+    "response", [(0x81, None), (0x84, None), TimeoutError(), SessionClosedError()]
+)
 async def test_tv_does_not_read_illuminance_after_power_read_error(
     hass: HomeAssistant, response
 ) -> None:
