@@ -11,7 +11,7 @@
     "button.start_cooking": {"href": "/operational/state/vs/0"},
     "button.stop": {"href": "/operational/state/vs/0"},
     "number.cook_time": {"href": "/operational/state/vs/0", "value": 0, "unit": "min", "range": [0, 1439, 1.0]},
-    "number.setpoint": {"href": "/temperatures/vs/0", "value": 0, "unit": "°C", "range": [40.0, 200.0, 5.0]},
+    "number.setpoint": {"href": "/temperatures/vs/0", "value": null, "unit": "°C", "range": [40.0, 200.0, 5.0]},
     "select.cooking_mode": {"href": "/mode/vs/0", "value": "NoOperation", "options": ["NoOperation", "Autocook", "AutocookCustom", "Convection", "AirFryer", "Grill", "MicroWave", "MicroWaveGrill", "MicroWaveConvection", "Deodorization"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.cavity_state": {"href": "/oven/vs/0", "value": "ready", "options": ["ready", "preheat", "cooking", "finish"]},

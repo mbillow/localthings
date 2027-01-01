@@ -228,6 +228,13 @@ def test_microwave_setpoint_write_validates_against_mode_spec():
     assert desc.write_fn(150, rep, "/temperatures/vs/0", keep_warm) is None
 
 
+def test_microwave_setpoint_is_unset_while_idle():
+    desc = _microwave_setpoint_desc()
+    assert desc.value_fn is not None
+    assert desc.value_fn([{"x.com.samsung.da.desired": "0"}]) is None
+    assert desc.value_fn([{"x.com.samsung.da.desired": "180"}]) == 180
+
+
 def test_microwave_setpoint_exists_only_for_celsius():
     """No Fahrenheit dump exists for this family (unlike oven.py's, verified
     against issue #44) -- the writable setpoint stays hidden rather than
