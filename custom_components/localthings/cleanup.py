@@ -48,6 +48,9 @@ RETIRED_KEYS: tuple[tuple[str, str], ...] = (
     # The dryer's dryLevel and dryTime became selects (#439).
     ("sensor", "dry_level"),
     ("sensor", "dry_time"),
+    # A floor-standing AC ignores the one and refuses the other (#839).
+    ("number", "speaker_volume"),
+    ("switch", "bluetooth_discoverable"),
 )
 
 REMOVED_ISSUE = "removed_entities"

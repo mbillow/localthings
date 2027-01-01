@@ -175,3 +175,17 @@ async def test_runs_on_setup(hass: HomeAssistant, fridge_resources) -> None:
         await hass.async_block_till_done()
 
     assert er.async_get(hass).async_get(orphan.entity_id) is None
+
+
+async def test_removed_floor_standing_ac_controls_are_dropped(hass: HomeAssistant) -> None:
+    """Its speaker volume and Bluetooth switch never worked (#839)."""
+    entry = _entry(hass)
+    gone = [
+        _row(hass, entry, "number", "speaker_volume"),
+        _row(hass, entry, "switch", "bluetooth_discoverable"),
+    ]
+    kept = _row(hass, entry, "binary_sensor", "bluetooth_speaker")
+    async_reconcile_entities(hass, entry, _coordinator())
+    registry = er.async_get(hass)
+    assert not any(registry.async_get(row.entity_id) for row in gone)
+    assert registry.async_get(kept.entity_id)
