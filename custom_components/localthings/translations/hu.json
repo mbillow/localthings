@@ -3199,7 +3199,7 @@
       },
       "credential": {
         "title": "A készülék elutasította a tanúsítványt",
-        "description": "A(z) {host} elutasította az automatikus tanúsítványt, és a titkosítatlan biztonsági metaadataiból nem derül ki, milyen hitelesítő adatot fogad el helyette. Egyes készülékek előre megosztott kulcsot várnak, amelyet a LocalThings nem tud beszerezni, ezért olyat importáljon, amellyel már rendelkezik. Mások a Samsung AC14K_M CA alapján ellenőrzik a tanúsítványt.\n\nAz előre megosztott kulcsot használó készülékek működését még csak most ismerjük meg, ezért valószínűleg problémákba fog ütközni velük. A [hitelesítő adatok beszerzéséről szóló útmutató]({guide_url}) leírja, hogyan próbáltak eddig kulcshoz jutni a tulajdonosok, milyen kockázatokkal jár ez, és hogyan ellenőrizhető a kulcs az importálás előtt.",
+        "description": "A(z) {host} elutasította az automatikus tanúsítványt. Egyes készülékek előre megosztott kulcsot várnak, amelyet a LocalThings nem tud beszerezni, ezért olyat importáljon, amellyel már rendelkezik. Mások a Samsung AC14K_M CA alapján ellenőrzik a tanúsítványt.\n\nAz előre megosztott kulcsot használó készülékek működését még csak most ismerjük meg, ezért valószínűleg problémákba fog ütközni velük. A [hitelesítő adatok beszerzéséről szóló útmutató]({guide_url}) leírja, hogyan próbáltak eddig kulcshoz jutni a tulajdonosok, milyen kockázatokkal jár ez, és hogyan ellenőrizhető a kulcs az importálás előtt.",
         "menu_options": {
           "psk_owner": "Tulajdonosi előre megosztott kulcs importálása",
           "psk_peer": "Társeszköz előre megosztott kulcsának importálása",
@@ -3344,8 +3344,7 @@
       "invalid_token": "A készülék elutasította ezt az eszköztokent. Új token kéréséhez hagyja üresen a mezőt.",
       "callback_port_in_use": "A Home Assistant 8889-es portja már foglalt, általában egy még várakozó tokenkérés miatt. Próbálja újra másfél perc múlva.",
       "callback_cert_rejected": "A készülék visszahívott a 8889-es porton, de elutasította a Home Assistant önaláírt tanúsítványát. Illessze be az AC14K_M CA tanúsítványát és kulcsát, hogy a LocalThings olyan tanúsítványt írhasson alá, amelyet a készülék elfogad; ezután a tokenkérés újraindul.",
-      "callback_ca_rejected": "A készülék visszahívott a 8889-es porton, de az AC14K_M CA-val aláírt tanúsítványt is elutasította. Illesszen be egy más módon szerzett tokent; a kézfogási hibát a Home Assistant naplójában találja.",
-      "ca_refused": "A(z) {host} az ezzel a CA-val aláírt tanúsítványt is elutasította. A biztonsági metaadatai szerint csak tanúsítványt fogad el, ezért ellenőrizze, hogy az AC14K_M CA-t és a hozzá tartozó kulcsot illesztette-e be. A pontos riasztást a Home Assistant naplója tartalmazza."
+      "callback_ca_rejected": "A készülék visszahívott a 8889-es porton, de az AC14K_M CA-val aláírt tanúsítványt is elutasította. Illesszen be egy más módon szerzett tokent; a kézfogási hibát a Home Assistant naplójában találja."
     },
     "abort": {
       "already_configured": "Az eszköz már konfigurálva van",

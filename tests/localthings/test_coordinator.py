@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import logging
 import threading
 import time
 from datetime import timedelta
 from types import SimpleNamespace
 from typing import Any, cast
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import cbor2
 import pytest
@@ -722,6 +723,22 @@ def test_poll_timeout_on_a_slow_session_keeps_the_tolerance(
 
     assert sess.reads == [["device", "0"], ["oic", "d"]]
     mock_close.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("error", "expected"),
+    [(None, "session closed in"), (OSError("gone"), "closing the session failed: OSError('gone')")],
+)
+async def test_closing_the_session_is_logged(
+    hass: HomeAssistant, mock_entry, caplog, error, expected
+) -> None:
+    """A log of a Core shutdown shows how far the close got (#1395)."""
+    coordinator = LocalThingsCoordinator(hass, mock_entry)
+    coordinator._session = MagicMock(close=MagicMock(side_effect=error))
+    with caplog.at_level(logging.DEBUG, logger="custom_components.localthings"):
+        await coordinator.async_close()
+    assert coordinator._session is None
+    assert caplog.text.index(" closing\n") < caplog.text.index(expected)
 
 
 def test_poll_timeout_before_discovery_skips_the_probe(hass: HomeAssistant, mock_entry) -> None:

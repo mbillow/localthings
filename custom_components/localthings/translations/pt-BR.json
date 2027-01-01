@@ -3199,7 +3199,7 @@
       },
       "credential": {
         "title": "Certificado recusado",
-        "description": "{host} recusou o certificado automático, e seus metadados de segurança não criptografados não indicam qual credencial ele usa no lugar. Alguns aparelhos usam uma chave pré-compartilhada, que o LocalThings não consegue obter por conta própria, então importe uma que você já tenha. Outros validam o certificado com a autoridade certificadora AC14K_M da Samsung.\n\nAinda estamos estudando os aparelhos que usam chave pré-compartilhada, e é provável que você encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "description": "{host} recusou o certificado automático. Alguns aparelhos usam uma chave pré-compartilhada, que o LocalThings não consegue obter por conta própria, então importe uma que você já tenha. Outros validam o certificado com a autoridade certificadora AC14K_M da Samsung.\n\nAinda estamos estudando os aparelhos que usam chave pré-compartilhada, e é provável que você encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
         "menu_options": {
           "psk_owner": "Importar chave pré-compartilhada do proprietário",
           "psk_peer": "Importar chave pré-compartilhada de um par",
@@ -3344,8 +3344,7 @@
       "invalid_token": "O aparelho rejeitou esse token de dispositivo. Deixe o campo vazio para solicitar um novo.",
       "callback_port_in_use": "A porta 8889 já está em uso no Home Assistant, geralmente por uma solicitação de token ainda aguardando resposta. Tente novamente em um minuto e meio.",
       "callback_cert_rejected": "O aparelho retornou a conexão pela porta 8889, mas recusou o certificado autoassinado do Home Assistant. Cole o certificado e a chave da autoridade certificadora AC14K_M para que o LocalThings assine um certificado aceito pelo aparelho; a solicitação de token será executada novamente.",
-      "callback_ca_rejected": "O aparelho retornou a conexão pela porta 8889, mas também recusou o certificado assinado pela AC14K_M. Cole um token obtido de outra forma e consulte o log do Home Assistant para verificar o erro de negociação.",
-      "ca_refused": "{host} também recusou o certificado assinado por essa autoridade certificadora. Seus metadados de segurança indicam que ele usa apenas certificados, então verifique se você colou a autoridade certificadora AC14K_M e a chave correspondente. O log do Home Assistant registra o alerta exato."
+      "callback_ca_rejected": "O aparelho retornou a conexão pela porta 8889, mas também recusou o certificado assinado pela AC14K_M. Cole um token obtido de outra forma e consulte o log do Home Assistant para verificar o erro de negociação."
     },
     "abort": {
       "already_configured": "O dispositivo já está configurado",

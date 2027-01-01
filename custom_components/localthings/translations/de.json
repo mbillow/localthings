@@ -3199,7 +3199,7 @@
       },
       "credential": {
         "title": "Zertifikat abgelehnt",
-        "description": "{host} hat das automatische Zertifikat abgelehnt, und seine unverschlüsselten Sicherheitsmetadaten verraten nicht, welche Zugangsdaten es stattdessen verwendet. Manche Geräte verwenden einen Pre-Shared Key, den LocalThings nicht selbst beschaffen kann, importieren Sie also einen, den Sie bereits besitzen. Andere prüfen das Zertifikat gegen Samsungs AC14K_M-CA.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.",
+        "description": "{host} hat das automatische Zertifikat abgelehnt. Manche Geräte verwenden einen Pre-Shared Key, den LocalThings nicht selbst beschaffen kann, importieren Sie also einen, den Sie bereits besitzen. Andere prüfen das Zertifikat gegen Samsungs AC14K_M-CA.\n\nGeräte mit Pre-Shared Key versuchen wir noch zu verstehen, und Sie werden damit wahrscheinlich auf Probleme stoßen. [Beschaffung von Zugangsdaten]({guide_url}) beschreibt, was Besitzer bisher versucht haben, um einen Schlüssel zu erhalten, welche Risiken das birgt und wie Sie einen Schlüssel vor dem Import prüfen.",
         "menu_options": {
           "psk_owner": "Owner-Pre-Shared-Key importieren",
           "psk_peer": "Peer-Pre-Shared-Key importieren",
@@ -3344,8 +3344,7 @@
       "invalid_token": "Das Gerät hat dieses Gerätetoken abgelehnt. Lassen Sie das Feld leer, um ein neues anzufordern.",
       "callback_port_in_use": "Port 8889 ist auf Home Assistant bereits belegt, meist durch eine noch wartende Token-Anfrage. Versuchen Sie es in anderthalb Minuten erneut.",
       "callback_cert_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber das selbstsignierte Zertifikat von Home Assistant abgelehnt. Fügen Sie das AC14K_M-CA-Zertifikat und den Schlüssel ein, damit LocalThings ein akzeptiertes Zertifikat signieren kann; die Token-Anfrage wird dann erneut ausgeführt.",
-      "callback_ca_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber auch das mit AC14K_M signierte Zertifikat abgelehnt. Fügen Sie ein auf anderem Weg beschafftes Token ein; der genaue Handshake-Fehler steht im Home Assistant-Protokoll.",
-      "ca_refused": "{host} hat auch das von dieser CA signierte Zertifikat abgelehnt. Laut seinen Sicherheitsmetadaten verwendet es nur Zertifikate, prüfen Sie also, ob Sie die AC14K_M-CA und den passenden Schlüssel eingefügt haben. Das Home-Assistant-Protokoll enthält den genauen Alert."
+      "callback_ca_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber auch das mit AC14K_M signierte Zertifikat abgelehnt. Fügen Sie ein auf anderem Weg beschafftes Token ein; der genaue Handshake-Fehler steht im Home Assistant-Protokoll."
     },
     "abort": {
       "already_configured": "Gerät ist bereits konfiguriert",

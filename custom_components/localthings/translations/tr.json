@@ -3199,7 +3199,7 @@
       },
       "credential": {
         "title": "Sertifika reddedildi",
-        "description": "{host} otomatik sertifikayı reddetti. Şifrelenmemiş güvenlik üst verileri hangi kimlik bilgisini kabul ettiğini belirtmiyor. Bazı cihazlar önceden paylaşılmış anahtar kullanır. LocalThings bu anahtarı kendisi alamaz, elinizdeki anahtarı içe aktarın. Diğer cihazlar sertifikayı Samsung'un AC14K_M sertifika yetkilisine (CA) göre doğrular.\n\nÖnceden paylaşılmış anahtar kullanan cihazların işleyişini hâlâ araştırıyoruz. Bu cihazlarda sorun yaşamanız olasıdır. [Kimlik bilgilerini edinme]({guide_url}) kılavuzunda cihaz sahiplerinin anahtar almak için denediği yöntemler, riskler ve içe aktarmadan önce anahtarın nasıl kontrol edileceği açıklanır.",
+        "description": "{host} otomatik sertifikayı reddetti. Bazı cihazlar önceden paylaşılmış anahtar kullanır. LocalThings bu anahtarı kendisi alamaz, elinizdeki anahtarı içe aktarın. Diğer cihazlar sertifikayı Samsung'un AC14K_M sertifika yetkilisine (CA) göre doğrular.\n\nÖnceden paylaşılmış anahtar kullanan cihazların işleyişini hâlâ araştırıyoruz. Bu cihazlarda sorun yaşamanız olasıdır. [Kimlik bilgilerini edinme]({guide_url}) kılavuzunda cihaz sahiplerinin anahtar almak için denediği yöntemler, riskler ve içe aktarmadan önce anahtarın nasıl kontrol edileceği açıklanır.",
         "menu_options": {
           "psk_owner": "Cihaz sahibinin önceden paylaşılmış anahtarını içe aktar",
           "psk_peer": "Eş cihazın önceden paylaşılmış anahtarını içe aktar",
@@ -3344,8 +3344,7 @@
       "invalid_token": "Cihaz bu belirteci reddetti. Yenisini istemek için alanı boş bırakın.",
       "callback_port_in_use": "Home Assistant'ta 8889 bağlantı noktası zaten kullanımda. Genellikle bekleyen bir belirteç isteği buna neden olur. 90 saniye sonra tekrar deneyin.",
       "callback_cert_rejected": "Cihaz 8889 bağlantı noktasından geri bağlandı ancak Home Assistant'ın kendinden imzalı sertifikasını reddetti. LocalThings'in kabul edilecek bir sertifika imzalayabilmesi için AC14K_M CA sertifikasını ve anahtarını yapıştırın. Belirteç isteği ardından tekrarlanacak.",
-      "callback_ca_rejected": "Cihaz 8889 bağlantı noktasından geri bağlandı ancak AC14K_M imzalı sertifikayı da reddetti. Başka bir yolla aldığınız belirteci yapıştırın ve el sıkışma hatası için Home Assistant günlüğüne bakın.",
-      "ca_refused": "{host} bu sertifika yetkilisinin imzaladığı sertifikayı da reddetti. Güvenlik üst verilerine göre yalnızca sertifika kabul ediyor. AC14K_M CA sertifikasını ve eşleşen anahtarı yapıştırdığınızı kontrol edin. Uyarının tamamı Home Assistant günlüğündedir."
+      "callback_ca_rejected": "Cihaz 8889 bağlantı noktasından geri bağlandı ancak AC14K_M imzalı sertifikayı da reddetti. Başka bir yolla aldığınız belirteci yapıştırın ve el sıkışma hatası için Home Assistant günlüğüne bakın."
     },
     "abort": {
       "already_configured": "Cihaz zaten yapılandırılmış",

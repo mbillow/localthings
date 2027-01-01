@@ -1858,13 +1858,12 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Ask for the AC14K_M CA after a device rejects the self-signed leaf.
 
-        Reached straight from a refusal when doxm says certificate-only, from
-        the credential menu otherwise, or from the 8888 token exchange when
+        Reached from the credential menu, or from the 8888 token exchange when
         the appliance's callback refused the self-signed leaf (#524). The
         pasted CA cert and key mint a chain-signed leaf, which is then stored
         on the entry so the retry is never needed again for this appliance.
         A DTLS refusal goes back to a menu (async_step_ca_rejected), since a
-        PSK appliance refuses every CA, unless doxm said certificate-only.
+        PSK appliance refuses every CA.
         """
         if user_input is None:
             return await self._shown(await self._fallback_ca_step(None))
@@ -1903,11 +1902,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     )
                 except CertRejected as exc:
                     _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
-                    if not self._credential_hint.suggests_certificate:
-                        return await self.async_step_ca_rejected()
-                    # Certificate-only, so a PSK menu would be a dead end: the
-                    # CA itself was wrong.
-                    errors["base"] = "ca_refused"
+                    return await self.async_step_ca_rejected()
                 except (CannotConnect, InvalidCA) as exc:
                     _LOGGER.warning("Probe of %s failed [%s]: %s", self._host, exc.error_key, exc)
                     errors["base"] = exc.error_key
@@ -1961,16 +1956,15 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Choose the next credential after the automatic certificate is refused.
 
         Plaintext doxm's `sct` picks it: a PSK-only device goes to the PSK
-        menu, a certificate-only one straight to the AC14K_M CA. Only unknown
-        or mixed bits get every option.
+        menu. Any other gets every option, a certificate-only one with the CA
+        first: going straight to the CA form left the owner of an RS80F64KEFEF
+        nowhere to enter the OwnerPSK (#1408).
         """
         self._credential_hint = await self.hass.async_add_executor_job(
             probing.read_credential_hint, self._host, self._plaintext_port
         )
         if self._credential_hint.suggests_psk:
             return await self.async_step_credential_psk()
-        if self._credential_hint.suggests_certificate:
-            return await self.async_step_fallback_ca()
         return self.async_show_menu(
             step_id="credential",
             menu_options=self._credential_options(),
@@ -2088,8 +2082,6 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         A menu rather than the CA form again, so an appliance that was never
         on the certificate carrier doesn't leave the user stuck pasting CAs.
-        Only reached when doxm didn't say certificate-only: that device gets
-        the CA form back instead (async_step_fallback_ca).
         """
         return self.async_show_menu(
             step_id="ca_rejected",

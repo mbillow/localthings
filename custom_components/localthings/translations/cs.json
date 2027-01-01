@@ -3199,7 +3199,7 @@
       },
       "credential": {
         "title": "Certifikát odmítnut",
-        "description": "{host} odmítl automatický certifikát a jeho nešifrovaná bezpečnostní metadata neříkají, jaké přihlašovací údaje místo něj používá. Některé spotřebiče používají předsdílený klíč (PSK), který LocalThings nedokáže získat sám, proto importujte klíč, který už máte. Jiné ověřují certifikát proti CA AC14K_M od Samsungu.\n\nSpotřebiče s předsdíleným klíčem se teprve snažíme pochopit a pravděpodobně s nimi narazíte na problémy. Stránka [Získání přihlašovacích údajů]({guide_url}) popisuje, co majitelé zatím vyzkoušeli, aby klíč získali, jaká to nese rizika a jak klíč před importem ověřit.",
+        "description": "{host} odmítl automatický certifikát. Některé spotřebiče používají předsdílený klíč (PSK), který LocalThings nedokáže získat sám, proto importujte klíč, který už máte. Jiné ověřují certifikát proti CA AC14K_M od Samsungu.\n\nSpotřebiče s předsdíleným klíčem se teprve snažíme pochopit a pravděpodobně s nimi narazíte na problémy. Stránka [Získání přihlašovacích údajů]({guide_url}) popisuje, co majitelé zatím vyzkoušeli, aby klíč získali, jaká to nese rizika a jak klíč před importem ověřit.",
         "menu_options": {
           "psk_owner": "Importovat předsdílený klíč vlastníka",
           "psk_peer": "Importovat předsdílený klíč peeru",
@@ -3344,8 +3344,7 @@
       "invalid_token": "Spotřebič tento token zařízení odmítl. Nechte pole prázdné a vyžádejte si nový.",
       "callback_port_in_use": "Port 8889 je v Home Assistant už obsazený, obvykle ještě čekající žádostí o token. Zkuste to znovu za minutu a půl.",
       "callback_cert_rejected": "Spotřebič se ozval zpět na portu 8889, ale odmítl certifikát Home Assistant podepsaný sám sebou. Vložte certifikát a klíč CA AC14K_M, aby LocalThings podepsal certifikát, který přijme; žádost o token se pak spustí znovu.",
-      "callback_ca_rejected": "Spotřebič se ozval zpět na portu 8889, ale odmítl i certifikát podepsaný AC14K_M. Vložte token získaný jiným způsobem; chybu handshaku najdete v protokolu Home Assistant.",
-      "ca_refused": "{host} odmítl i certifikát podepsaný touto CA. Podle bezpečnostních metadat používá jen certifikáty, proto zkontrolujte, že jste vložili CA AC14K_M a odpovídající klíč. Přesný alert je v logu Home Assistant."
+      "callback_ca_rejected": "Spotřebič se ozval zpět na portu 8889, ale odmítl i certifikát podepsaný AC14K_M. Vložte token získaný jiným způsobem; chybu handshaku najdete v protokolu Home Assistant."
     },
     "abort": {
       "already_configured": "Zařízení je již nakonfigurováno",

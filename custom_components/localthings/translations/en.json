@@ -3199,7 +3199,7 @@
       },
       "credential": {
         "title": "Certificate refused",
-        "description": "{host} refused the automatic certificate, and its unencrypted security metadata doesn't say which credential it takes instead. Some appliances take a pre-shared key, which LocalThings can't obtain itself, so import one you already hold. Others check the certificate against Samsung's AC14K_M CA.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.",
+        "description": "{host} refused the automatic certificate. Some appliances take a pre-shared key, which LocalThings can't obtain itself, so import one you already hold. Others check the certificate against Samsung's AC14K_M CA.\n\nAppliances that use a pre-shared key are ones we're still working to understand, and you're likely to run into problems with them. [Credential acquisition]({guide_url}) covers what owners have tried so far to get a key, the risks, and how to check one before importing it.",
         "menu_options": {
           "psk_owner": "Import an owner pre-shared key",
           "psk_peer": "Import a peer pre-shared key",
@@ -3344,8 +3344,7 @@
       "invalid_token": "The appliance rejected that device token. Leave the field empty to request a new one.",
       "callback_port_in_use": "Port 8889 is already in use on Home Assistant, usually by a token request still waiting. Try again in a minute and a half.",
       "callback_cert_rejected": "The appliance called back on port 8889 but refused Home Assistant's self-signed certificate. Paste the AC14K_M CA certificate and key so LocalThings can sign one it accepts; the token request then runs again.",
-      "callback_ca_rejected": "The appliance called back on port 8889 but refused the AC14K_M-signed certificate too. Paste a token you obtained another way, and see the Home Assistant log for the handshake error.",
-      "ca_refused": "{host} also refused the certificate signed by that CA. Its security metadata says it takes only certificates, so check that you pasted the AC14K_M CA and its matching key. The Home Assistant log records the exact alert."
+      "callback_ca_rejected": "The appliance called back on port 8889 but refused the AC14K_M-signed certificate too. Paste a token you obtained another way, and see the Home Assistant log for the handshake error."
     },
     "abort": {
       "already_configured": "Device is already configured",

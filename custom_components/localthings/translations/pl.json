@@ -3199,7 +3199,7 @@
       },
       "credential": {
         "title": "Certyfikat odrzucony",
-        "description": "{host} odrzucił automatyczny certyfikat, a jego niezaszyfrowane metadane zabezpieczeń nie mówią, jakich poświadczeń używa zamiast niego. Niektóre urządzenia używają klucza współdzielonego (PSK), którego LocalThings nie może sam uzyskać, więc zaimportuj klucz, który już masz. Inne sprawdzają certyfikat względem CA AC14K_M firmy Samsung.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
+        "description": "{host} odrzucił automatyczny certyfikat. Niektóre urządzenia używają klucza współdzielonego (PSK), którego LocalThings nie może sam uzyskać, więc zaimportuj klucz, który już masz. Inne sprawdzają certyfikat względem CA AC14K_M firmy Samsung.\n\nUrządzenia używające klucza współdzielonego wciąż staramy się zrozumieć i prawdopodobnie napotkasz z nimi problemy. Strona [Uzyskiwanie poświadczeń]({guide_url}) opisuje, czego dotąd próbowali właściciele, aby zdobyć klucz, jakie są ryzyka i jak sprawdzić klucz przed jego zaimportowaniem.",
         "menu_options": {
           "psk_owner": "Zaimportuj klucz współdzielony właściciela",
           "psk_peer": "Zaimportuj klucz współdzielony peera",
@@ -3344,8 +3344,7 @@
       "invalid_token": "Urządzenie odrzuciło ten token. Pozostaw pole puste, aby poprosić o nowy.",
       "callback_port_in_use": "Port 8889 jest już zajęty w Home Assistant, zwykle przez wciąż oczekujące żądanie tokenu. Spróbuj ponownie za półtorej minuty.",
       "callback_cert_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło samopodpisany certyfikat Home Assistant. Wklej certyfikat i klucz CA AC14K_M, aby LocalThings podpisał certyfikat, który zostanie zaakceptowany; potem żądanie tokenu zostanie powtórzone.",
-      "callback_ca_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło również certyfikat podpisany przez AC14K_M. Wklej token uzyskany w inny sposób; błąd uzgadniania znajdziesz w dzienniku Home Assistant.",
-      "ca_refused": "{host} odrzucił również certyfikat podpisany przez to CA. Według metadanych zabezpieczeń używa tylko certyfikatów, więc sprawdź, czy wklejono CA AC14K_M i pasujący do niego klucz. Dokładny alert znajdziesz w logu Home Assistant."
+      "callback_ca_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło również certyfikat podpisany przez AC14K_M. Wklej token uzyskany w inny sposób; błąd uzgadniania znajdziesz w dzienniku Home Assistant."
     },
     "abort": {
       "already_configured": "Urządzenie jest już skonfigurowane",

@@ -10,6 +10,7 @@ their checked neighbours.
 
 import dataclasses
 import functools
+from collections.abc import Callable
 
 from ..capability import Capability
 from ..entities import (
@@ -97,6 +98,20 @@ HREF_AV_SOUNDSETTING = "/sec/networkaudio/av/soundsetting"
 def _is_off_or_on(value) -> bool:
     """0 or 1. A bar reports -2 for a setting it doesn't have (#1380)."""
     return type(value) is int and value in (0, 1)
+
+
+def _has_rear_setting(field: str) -> Callable[[dict, dict], bool]:
+    """Also -2 on a bar that lists a "Rear" placement: an HW-Q990H reports it
+    while its rears are set to Front, and 0 or 1 once they're back (#1380)."""
+
+    def exists(rep: dict, resources: dict) -> bool:
+        value = rep.get(field)
+        placements = rep.get("x.com.samsung.networkaudio.rearPositionList")
+        return _is_off_or_on(value) or (
+            value == -2 and isinstance(placements, list) and "Rear" in placements
+        )
+
+    return exists
 
 
 def _has_av_setting(resources: dict, field: str) -> bool:
@@ -491,7 +506,8 @@ REAR_SPEAKER_POSITION = Capability(
             key="sound_grouping",
             field=_PARTY_MODE,
             entity_category="config",
-            exists_fn=lambda rep, resources: _is_off_or_on(rep.get(_PARTY_MODE)),
+            exists_fn=_has_rear_setting(_PARTY_MODE),
+            stale_fn=lambda rep, resources: not _is_off_or_on(rep.get(_PARTY_MODE)),
             value_fn=lambda v: v == 1,
             write_fn=_write(_PARTY_MODE, _int_on),
         ),
@@ -501,7 +517,8 @@ REAR_SPEAKER_POSITION = Capability(
             key="private_rear_sound",
             field=_PERSONAL_LISTENING,
             entity_category="config",
-            exists_fn=lambda rep, resources: _is_off_or_on(rep.get(_PERSONAL_LISTENING)),
+            exists_fn=_has_rear_setting(_PERSONAL_LISTENING),
+            stale_fn=lambda rep, resources: not _is_off_or_on(rep.get(_PERSONAL_LISTENING)),
             value_fn=lambda v: v == 1,
             write_fn=_write(_PERSONAL_LISTENING, _int_on),
         ),

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import cast
 
-from homeassistant.components.light import ATTR_BRIGHTNESS, ColorMode, LightEntity
+from homeassistant.components.light import ColorMode, LightEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import STATE_OFF, STATE_ON
 from homeassistant.core import HomeAssistant, callback
@@ -86,7 +86,9 @@ class LocalThingsLight(LocalThingsEntity, LightEntity, RestoreEntity):
         if self._supports_brightness:
             # No brightness given means "just turn on": a lamp already on
             # keeps its level.
-            payload = kwargs.get(ATTR_BRIGHTNESS, self.brightness or 255)
+            # HA 2027.1 deprecates ATTR_BRIGHTNESS for an enum that the oldest
+            # core in hacs.json lacks (#1397).
+            payload = kwargs.get("brightness", self.brightness or 255)
         sent = await self.coordinator.async_send_command(self._bound, payload)
         self._assume(sent, True)
 
