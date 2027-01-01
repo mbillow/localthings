@@ -433,9 +433,6 @@
       "sound_volume": {
         "name": "Głośność dźwięku"
       },
-      "speaker_volume": {
-        "name": "Głośność głośnika"
-      },
       "target_humidity": {
         "name": "Docelowa wilgotność"
       },
@@ -2968,9 +2965,6 @@
       },
       "always_on_display": {
         "name": "Zawsze włączony wyświetlacz"
-      },
-      "bluetooth_discoverable": {
-        "name": "Widoczność Bluetooth"
       },
       "windfree": {
         "name": "Tryb Wind-Free"

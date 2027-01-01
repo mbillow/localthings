@@ -433,9 +433,6 @@
       "sound_volume": {
         "name": "Громкость звука"
       },
-      "speaker_volume": {
-        "name": "Громкость динамика"
-      },
       "target_humidity": {
         "name": "Целевая влажность"
       },
@@ -2968,9 +2965,6 @@
       },
       "always_on_display": {
         "name": "Всегда включенный экран"
-      },
-      "bluetooth_discoverable": {
-        "name": "Видимость Bluetooth"
       },
       "windfree": {
         "name": "Режим Wind-Free"

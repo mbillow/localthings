@@ -433,9 +433,6 @@
       "sound_volume": {
         "name": "Geluidsvolume"
       },
-      "speaker_volume": {
-        "name": "Luidsprekervolume"
-      },
       "target_humidity": {
         "name": "Doelvochtigheid"
       },
@@ -2968,9 +2965,6 @@
       },
       "always_on_display": {
         "name": "Altijd-aan-scherm"
-      },
-      "bluetooth_discoverable": {
-        "name": "Bluetooth zichtbaar"
       },
       "windfree": {
         "name": "Wind-Free modus"

@@ -433,9 +433,6 @@
       "sound_volume": {
         "name": "음량"
       },
-      "speaker_volume": {
-        "name": "스피커 볼륨"
-      },
       "target_humidity": {
         "name": "목표 습도"
       },
@@ -2968,9 +2965,6 @@
       },
       "always_on_display": {
         "name": "상시 표시"
-      },
-      "bluetooth_discoverable": {
-        "name": "블루투스 검색 허용"
       },
       "windfree": {
         "name": "무풍 모드"

@@ -30,6 +30,12 @@ def _to_ocf(v):
     return _SAMSUNG_STATE_TO_OCF.get(v, v) if v is not None else None
 
 
+def _reports_state(rep, body):
+    """A board can spell the state it was sent differently (Run, Running)."""
+    field = "x.com.samsung.da.state"
+    return field in rep and _to_ocf(rep[field]) == _to_ocf(body[field])
+
+
 def _progress(v):
     return "idle" if v in (None, "None") else str(v).lower()
 
@@ -211,6 +217,7 @@ STOP_BUTTON = ButtonDesc(
     field="",
     payload="Ready",
     icon="mdi:stop",
+    settle_confirmed_by=_reports_state,
     needs_remote_control=False,
     write_fn=lambda p, rep, href=None: (
         ["operational", "state", "vs", "0"],
@@ -322,9 +329,12 @@ OPERATIONAL_STATE = Capability(
                 {_DELAY_END: _format_delay(p)},
             ),
         ),
+        # Progress shares this href: held back for the settle window, it read
+        # idle for as long as an automation kept pressing Start (#1099).
         ButtonDesc(
             key="start",
             field="",
+            settle_confirmed_by=_reports_state,
             payload="Run",
             icon="mdi:play",
             write_fn=lambda p, rep, href=None: (
@@ -335,6 +345,7 @@ OPERATIONAL_STATE = Capability(
         ButtonDesc(
             key="pause",
             field="",
+            settle_confirmed_by=_reports_state,
             payload="Pause",
             icon="mdi:pause",
             write_fn=lambda p, rep, href=None: (

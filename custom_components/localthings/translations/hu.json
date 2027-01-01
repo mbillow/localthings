@@ -433,9 +433,6 @@
       "sound_volume": {
         "name": "Hangerő"
       },
-      "speaker_volume": {
-        "name": "Hangszóró hangereje"
-      },
       "target_humidity": {
         "name": "Cél páratartalom"
       },
@@ -2968,9 +2965,6 @@
       },
       "always_on_display": {
         "name": "Mindig bekapcsolt kijelző"
-      },
-      "bluetooth_discoverable": {
-        "name": "Bluetoothon felfedezhető"
       },
       "windfree": {
         "name": "WindFree mód"

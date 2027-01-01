@@ -31,7 +31,6 @@ from .common import (
     filter_usage_hours,
     filter_usage_percent,
     has_sensor_type,
-    int_or_none,
     normalize_temp_unit,
 )
 from .ehs import OUTDOOR_TEMPERATURE as _EHS_OUTDOOR_TEMPERATURE
@@ -1785,8 +1784,7 @@ LIGHT_STATEFUL = Capability(
 )
 
 # Bixby floor-standing AC (R18_BIXBY_FAC_TIME_23K, #839): its speaker, its
-# always-on display and the speaker's Bluetooth pairing. Every write below
-# follows the field shape the unit reports and needs live confirmation.
+# always-on display and the speaker's Bluetooth pairing.
 
 
 def _hhmm_read(value) -> datetime.time | None:
@@ -1799,6 +1797,18 @@ def _hhmm_read(value) -> datetime.time | None:
         return None
 
 
+# The unit keeps its display schedule in UTC: 10:00 to 21:00 written as is
+# showed up in SmartThings as 19:00 to 06:00, in Korea (#839).
+def _utc_to_local(value: datetime.time | None, now: datetime.datetime) -> datetime.time | None:
+    if value is None:
+        return None
+    return datetime.datetime.combine(now.date(), value, datetime.UTC).astimezone(now.tzinfo).time()
+
+
+def _local_to_utc(value: datetime.time, now: datetime.datetime) -> datetime.time:
+    return datetime.datetime.combine(now.date(), value, now.tzinfo).astimezone(datetime.UTC).time()
+
+
 def _hhmm_write(field: str):
     return lambda p, rep, href=None: (
         ["option", "alwaysdisplay", "vs", "0"],
@@ -1806,29 +1816,9 @@ def _hhmm_write(field: str):
     )
 
 
-# No range is reported. Home Assistant needs a maximum, so 100 is stated
-# rather than inherited; within it the unit refuses a level it can't take.
-SPEAKER_VOLUME = Capability(
-    href="/audio/vs/0",
-    poll_tier="cold",
-    entities=(
-        NumberDesc(
-            key="speaker_volume",
-            field="x.com.samsung.da.volumeLevel",
-            icon="mdi:volume-medium",
-            entity_category="config",
-            mode="box",
-            native_min=0,
-            native_max=100,
-            step=1,
-            value_fn=int_or_none,
-            write_fn=lambda p, rep, href=None: (
-                ["audio", "vs", "0"],
-                {"x.com.samsung.da.volumeLevel": int(p)},
-            ),
-        ),
-    ),
-)
+# The unit ignores a written volume, and its own voice feedback setting leaves
+# the level at 12 as well (#839), so there is nothing to show.
+SPEAKER_VOLUME = Capability(href="/audio/vs/0")
 
 ALWAYS_ON_DISPLAY = Capability(
     href="/option/alwaysdisplay/vs/0",
@@ -1862,6 +1852,8 @@ ALWAYS_ON_DISPLAY = Capability(
             icon="mdi:clock-start",
             entity_category="config",
             value_fn=_hhmm_read,
+            native_value_fn=_utc_to_local,
+            payload_fn=_local_to_utc,
             write_fn=_hhmm_write("startTime"),
         ),
         TimeDesc(
@@ -1870,12 +1862,15 @@ ALWAYS_ON_DISPLAY = Capability(
             icon="mdi:clock-end",
             entity_category="config",
             value_fn=_hhmm_read,
+            native_value_fn=_utc_to_local,
+            payload_fn=_local_to_utc,
             write_fn=_hhmm_write("endTime"),
         ),
     ),
 )
 
 # displayName is the owner's own name for the unit, so it stays unexposed.
+# Writing discoverableMode fails on the one unit that has it (#839).
 BLUETOOTH_SPEAKER = Capability(
     href="/speaker/btconnection/vs/0",
     poll_tier="cold",
@@ -1886,17 +1881,6 @@ BLUETOOTH_SPEAKER = Capability(
             device_class="connectivity",
             entity_category="diagnostic",
             value_fn=lambda v: v == "Connected",
-        ),
-        SwitchDesc(
-            key="bluetooth_discoverable",
-            field="x.com.samsung.da.discoverableMode",
-            icon="mdi:bluetooth-audio",
-            entity_category="config",
-            value_fn=lambda v: v == "On",
-            write_fn=lambda p, rep, href=None: (
-                ["speaker", "btconnection", "vs", "0"],
-                {"x.com.samsung.da.discoverableMode": "On" if p == "On" else "Off"},
-            ),
         ),
     ),
 )
