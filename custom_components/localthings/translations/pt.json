@@ -41,16 +41,16 @@
         "name": "Bloqueio para crianças"
       },
       "cloud_connected": {
-        "name": "Conectado à nuvem"
+        "name": "Ligado à nuvem"
       },
       "dustbag_full": {
         "name": "Saco de pó cheio"
       },
       "cooktop_power": {
-        "name": "Alimentação do cooktop"
+        "name": "Alimentação do placa"
       },
       "cooktop_safety_shutoff_enabled": {
-        "name": "Desligamento automático por superfície quente ativado"
+        "name": "Desligar automático por superfície quente ativado"
       },
       "current_limit_enabled": {
         "name": "Limite de corrente ativado"
@@ -101,13 +101,13 @@
         "name": "{instance_name} aberta"
       },
       "paired_hood_connected": {
-        "name": "Coifa pareada conectada"
+        "name": "Exaustor emparelhado ligado"
       },
       "paired_hood_light": {
-        "name": "Luz da coifa pareada"
+        "name": "Luz do exaustor emparelhado"
       },
       "paired_hood_power": {
-        "name": "Alimentação da coifa pareada"
+        "name": "Alimentação do exaustor emparelhado"
       },
       "pouring": {
         "name": "A servir água"
@@ -119,7 +119,7 @@
         "name": "Estado de alimentação"
       },
       "probe_connected": {
-        "name": "Sonda conectada"
+        "name": "Sonda ligada"
       },
       "power_switch": {
         "name": "Alimentação"
@@ -155,7 +155,7 @@
         "name": "Término adiado configurado"
       },
       "stick_ble_connected": {
-        "name": "Aspirador vertical conectado por BLE"
+        "name": "Aspirador vertical ligado por BLE"
       },
       "cooktop_burner": {
         "name": "Queimador {number}"
@@ -262,28 +262,28 @@
         "name": "Parar autolimpeza"
       },
       "air_filter_reset": {
-        "name": "Redefinir filtro de ar"
+        "name": "Repor filtro de ar"
       },
       "air_filter_pm1_reset": {
-        "name": "Redefinir filtro PM1.0"
+        "name": "Repor filtro PM1.0"
       },
       "hepa_filter_reset": {
-        "name": "Redefinir filtro HEPA"
+        "name": "Repor filtro HEPA"
       },
       "deodor_filter_reset": {
-        "name": "Redefinir filtro desodorizante"
+        "name": "Repor filtro desodorizante"
       },
       "hood_filter_reset": {
-        "name": "Redefinir filtro da coifa"
+        "name": "Repor filtro do exaustor"
       },
       "filter_reset": {
-        "name": "Redefinir filtro de água"
+        "name": "Repor filtro de água"
       },
       "freeze_wash_start": {
         "name": "Iniciar Freeze Wash"
       },
       "filter_time_reset": {
-        "name": "Redefinir tempo do filtro"
+        "name": "Repor tempo do filtro"
       },
       "pause": {
         "name": "Pausar"
@@ -370,7 +370,7 @@
         }
       },
       "hood_fan": {
-        "name": "Ventilador da coifa"
+        "name": "Ventilador do exaustor"
       }
     },
     "light": {
@@ -381,13 +381,13 @@
         "name": "Luz ambiente"
       },
       "paired_hood_light": {
-        "name": "Luz da coifa pareada"
+        "name": "Luz do exaustor emparelhado"
       },
       "drum_light": {
         "name": "Luz do tambor"
       },
       "hood_light": {
-        "name": "Luz da coifa"
+        "name": "Luz do exaustor"
       }
     },
     "number": {
@@ -422,7 +422,7 @@
         "name": "Temperatura desejada da sonda de alimentos"
       },
       "paired_hood_shutoff_timer": {
-        "name": "Temporizador de desligamento da coifa pareada"
+        "name": "Temporizador de desativação do exaustor emparelhado"
       },
       "sensing_interval": {
         "name": "Intervalo da purificação com IA"
@@ -432,9 +432,6 @@
       },
       "sound_volume": {
         "name": "Volume do som"
-      },
-      "speaker_volume": {
-        "name": "Volume do altifalante"
       },
       "target_humidity": {
         "name": "Humidade desejada"
@@ -643,7 +640,7 @@
           "a8": "Expresso",
           "8c": "Extra silencioso",
           "88": "Autolimpeza",
-          "87": "Somente enxaguamento",
+          "87": "Apenas enxaguamento",
           "01": "Pré-lavagem",
           "13": "Copos e xícaras"
         }
@@ -670,7 +667,7 @@
           "a8": "Expresso",
           "8c": "Extra silencioso",
           "88": "Autolimpeza",
-          "87": "Somente enxaguamento",
+          "87": "Apenas enxaguamento",
           "01": "Pré-lavagem"
         }
       },
@@ -696,7 +693,7 @@
           "a8": "Expresso",
           "8c": "Extra silencioso",
           "88": "Autolimpeza",
-          "87": "Somente enxaguamento",
+          "87": "Apenas enxaguamento",
           "01": "Pré-lavagem",
           "13": "Copos e xícaras"
         }
@@ -710,7 +707,7 @@
           "06": "Mamadeira",
           "0a": "Molho a vapor",
           "0b": "Enxaguamento e secagem",
-          "03": "Somente secagem",
+          "03": "Apenas secagem",
           "8e": "Plástico",
           "80": "Delicado",
           "04": "Expresso cesto superior",
@@ -1171,7 +1168,7 @@
       "sensing_mode": {
         "name": "Ação da purificação com IA",
         "state": {
-          "off": "Somente monitorizar",
+          "off": "Apenas monitorizar",
           "airpurify": "Autolimpeza",
           "alarm": "Receber notificação"
         }
@@ -1252,6 +1249,17 @@
           "1600": "1600 rpm"
         }
       },
+      "dryer_temperature": {
+        "name": "Temperatura",
+        "state": {
+          "none": "Nenhum",
+          "extra_low": "Extra baixo",
+          "low": "Baixo",
+          "medium_low": "Médio / Baixo",
+          "medium": "Médio",
+          "high": "Alto"
+        }
+      },
       "wash_temperature": {
         "name": "Temperatura de lavagem",
         "state": {
@@ -1287,11 +1295,11 @@
           "30": "Jeans",
           "31": "Roupas escuras",
           "33": "Limpeza do tambor Eco",
-          "34": "Lavagem supereconômica",
+          "34": "Lavagem supereconómica",
           "35": "Roupas de atividades ao ar livre",
           "37": "Roupas de bebé",
           "3a": "Roupas de cama",
-          "3b": "Somente centrifugação",
+          "3b": "Apenas centrifugação",
           "3e": "Lavagem ideal",
           "3f": "Passar algodão eco",
           "41": "Jardinagem",
@@ -1305,7 +1313,7 @@
           "57": "Autolimpeza+",
           "5b": "Algodão",
           "5c": "Velocidade extra",
-          "5d": "Lavagem supereconômica",
+          "5d": "Lavagem supereconómica",
           "5e": "Delicados",
           "5f": "Roupas de bebé",
           "60": "Atividades ao ar livre",
@@ -1316,7 +1324,7 @@
           "66": "Roupas de cama",
           "67": "Sintéticos",
           "68": "Algodão económico",
-          "6b": "Somente centrifugação",
+          "6b": "Apenas centrifugação",
           "6c": "Jeans",
           "70": "Lavagem pesada",
           "71": "Roupas de cama",
@@ -1337,7 +1345,7 @@
           "a5": "Roupas de cama",
           "a9": "Higienizar",
           "aa": "Roupas brancas",
-          "ab": "Lavagem fria econômica",
+          "ab": "Lavagem fria económica",
           "b1": "Autolimpeza+",
           "ba": "Drenar/Centrifugar",
           "bd": "Lavagem ideal automática",
@@ -1352,7 +1360,7 @@
           "d6": "Roupas de cama",
           "d7": "Roupas de atividades ao ar livre",
           "d8": "Lã",
-          "da": "Lavagem supereconômica",
+          "da": "Lavagem supereconómica",
           "db": "Super-rápido",
           "dc": "Lavagem rápida 15 min",
           "e3": "Lavagem diária",
@@ -1380,7 +1388,7 @@
         "state": {
           "01": "Normal",
           "02": "Lavagem superpesada",
-          "03": "Lavagem supereconômica",
+          "03": "Lavagem supereconómica",
           "04": "Lavagem rápida",
           "05": "Lã/Lingerie",
           "06": "Roupas de cama",
@@ -1390,7 +1398,7 @@
           "0a": "Toalhas",
           "0b": "Lavagem com fervura",
           "0c": "Roupas de bebé",
-          "0d": "Somente centrifugação",
+          "0d": "Apenas centrifugação",
           "0e": "Dia nublado",
           "0f": "Lavagem pura",
           "10": "Secagem por centrifugação",
@@ -1435,7 +1443,7 @@
           "39": "Secagem de sintéticos",
           "3a": "Lavagem do tambor",
           "51": "Super-rápido",
-          "52": "Lavagem fria econômica",
+          "52": "Lavagem fria económica",
           "53": "Lavagem pesada",
           "54": "Toalhas",
           "55": "Roupas esportivas",
@@ -1464,7 +1472,7 @@
           "76": "Roupas de bebé",
           "77": "Algodão",
           "78": "Enxaguar + centrifugar",
-          "79": "Somente centrifugação",
+          "79": "Apenas centrifugação",
           "7c": "Roupas brancas",
           "7d": "Roupas de cama/Impermeáveis",
           "7e": "Autolimpeza",
@@ -1482,7 +1490,7 @@
           "58": "Lã",
           "5c": "Atividades ao ar livre",
           "5d": "Enxaguamento potente",
-          "5f": "Somente centrifugação",
+          "5f": "Apenas centrifugação",
           "63": "Vapor potente",
           "67": "Antialérgico a vapor",
           "68": "Peças volumosas a vapor",
@@ -1650,8 +1658,8 @@
         "name": "Zona de lavagem",
         "state": {
           "on_on": "Ambos os cestos",
-          "off_on": "Somente cesto inferior",
-          "on_off": "Somente cesto superior"
+          "off_on": "Apenas cesto inferior",
+          "on_off": "Apenas cesto superior"
         }
       },
       "lamp_level": {
@@ -1687,7 +1695,7 @@
         "state": {
           "tv_remote_all": "Todos os controles",
           "tv_remote_off": "Desligado",
-          "tv_remote_samsung": "Somente controles Samsung"
+          "tv_remote_samsung": "Apenas controles Samsung"
         }
       },
       "equalizer": {
@@ -1698,17 +1706,6 @@
           "jazz": "Jazz",
           "classic": "Clássico",
           "custom": "Personalizado"
-        }
-      },
-      "dryer_temperature": {
-        "name": "Temperatura",
-        "state": {
-          "none": "Nenhum",
-          "extra_low": "Extra baixo",
-          "low": "Baixo",
-          "medium_low": "Médio / Baixo",
-          "medium": "Médio",
-          "high": "Alto"
         }
       },
       "cleaning_mode": {
@@ -1737,7 +1734,7 @@
       "smart_ventilate_mode": {
         "name": "Modo de ventilação inteligente",
         "state": {
-          "sensing": "Somente deteção",
+          "sensing": "Apenas deteção",
           "alarm": "Receber notificações",
           "airpurify": "Ventilar silenciosamente"
         }
@@ -1968,10 +1965,10 @@
         }
       },
       "cooktop_running_state": {
-        "name": "Estado de funcionamento do cooktop"
+        "name": "Estado de funcionamento do placa"
       },
       "cooktop_state": {
-        "name": "Estado do cooktop"
+        "name": "Estado do placa"
       },
       "current_limit_level": {
         "name": "Nível do limite de corrente"
@@ -2228,7 +2225,7 @@
         "name": "Nível de potência"
       },
       "paired_hood_fan_setting": {
-        "name": "Ajuste do ventilador da coifa pareada",
+        "name": "Ajuste do ventilador do exaustor emparelhado",
         "state": {
           "off": "Desligado",
           "low": "Baixo",
@@ -2238,19 +2235,19 @@
         }
       },
       "paired_hood_fan_speed": {
-        "name": "Velocidade do ventilador da coifa pareada"
+        "name": "Velocidade do ventilador do exaustor emparelhado"
       },
       "paired_hood_firmware": {
-        "name": "Firmware da coifa pareada"
+        "name": "Firmware do exaustor emparelhado"
       },
       "paired_hood_model": {
-        "name": "Modelo da coifa pareada"
+        "name": "Modelo do exaustor emparelhado"
       },
       "paired_hood_shutoff_timer_set": {
-        "name": "Ajuste do temporizador de desligamento da coifa pareada"
+        "name": "Ajuste do temporizador de desativação do exaustor emparelhado"
       },
       "paired_hood_shutoff_timer_state": {
-        "name": "Estado do temporizador de desligamento da coifa pareada"
+        "name": "Estado do temporizador de desativação do exaustor emparelhado"
       },
       "power_energy_kwh": {
         "name": "Energia elétrica"
@@ -2441,7 +2438,7 @@
         "name": "Queimadores ativos"
       },
       "cooktop_monitoring": {
-        "name": "Monitorização do cooktop"
+        "name": "Monitorização do placa"
       },
       "booster_angle_location": {
         "name": "Posição angular do ventilador auxiliar"
@@ -2700,7 +2697,7 @@
         "name": "Canal"
       },
       "now_showing": {
-        "name": "Em exibição"
+        "name": "A mostrar"
       },
       "cast_session": {
         "name": "Sessão de transmissão"
@@ -2901,7 +2898,7 @@
         "name": "Economia de energia"
       },
       "cooktop_on_alert": {
-        "name": "Alerta de cooktop ligado"
+        "name": "Alerta de placa ligado"
       },
       "power_switch": {
         "name": "Alimentação"
@@ -2969,9 +2966,6 @@
       "always_on_display": {
         "name": "Ecrã sempre ativo"
       },
-      "bluetooth_discoverable": {
-        "name": "Bluetooth visível"
-      },
       "windfree": {
         "name": "Modo Wind-Free"
       },
@@ -3015,7 +3009,7 @@
         "name": "Manter a roupa em movimento"
       },
       "stay_connect": {
-        "name": "Manter conectado"
+        "name": "Manter ligado"
       },
       "extra_rinse": {
         "name": "Enxaguamento extra"
@@ -3030,7 +3024,7 @@
         "name": "Avisos de áudio"
       },
       "auto_power_down": {
-        "name": "Desligamento automático"
+        "name": "Desligar automático"
       },
       "sound_grouping": {
         "name": "Agrupamento de som"
@@ -3199,7 +3193,7 @@
       },
       "credential": {
         "title": "Certificado recusado",
-        "description": "{host} recusou o certificado automático, e os seus metadados de segurança não criptografados não indicam qual credencial ele usa no lugar. Alguns aparelhos usam uma chave pré-partilhada, que o LocalThings não consegue obter por conta própria, por isso importe uma que já tenha. Outros validam o certificado com a autoridade certificadora AC14K_M da Samsung.\n\nAinda estamos a estudar os aparelhos que usam chave pré-partilhada, e é provável que encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "description": "{host} recusou o certificado automático, e os seus metadados de segurança não cifrados não indicam qual credencial ele usa no lugar. Alguns aparelhos usam uma chave pré-partilhada, que o LocalThings não consegue obter por conta própria, por isso importe uma que já tenha. Outros validam o certificado com a autoridade certificadora AC14K_M da Samsung.\n\nAinda estamos a estudar os aparelhos que usam chave pré-partilhada, e é provável que encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
         "menu_options": {
           "psk_owner": "Importar chave pré-partilhada do proprietário",
           "psk_peer": "Importar chave pré-partilhada de um par",
@@ -3208,7 +3202,7 @@
       },
       "credential_psk": {
         "title": "Este aparelho provavelmente usa uma chave pré-partilhada",
-        "description": "{host} recusou o certificado automático, e os seus metadados de segurança não criptografados indicam autenticação por chave pré-partilhada. O LocalThings não consegue obter essa chave por conta própria, por isso importe uma que já tenha.\n\nAinda estamos a estudar os aparelhos que usam chave pré-partilhada, e é provável que encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "description": "{host} recusou o certificado automático, e os seus metadados de segurança não cifrados indicam autenticação por chave pré-partilhada. O LocalThings não consegue obter essa chave por conta própria, por isso importe uma que já tenha.\n\nAinda estamos a estudar os aparelhos que usam chave pré-partilhada, e é provável que encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
         "menu_options": {
           "psk_owner": "Importar chave pré-partilhada do proprietário",
           "psk_peer": "Importar chave pré-partilhada de um par",
@@ -3270,7 +3264,7 @@
       },
       "tv_service_offline": {
         "title": "O serviço SmartThings da TV está desativado",
-        "description": "Se a TV estiver desligada ou em espera, ligue-a e escolha primeiro \"Verificar novamente sem alterar a TV\".\n\nA ligação com {host} funciona, mas a TV informa que o próprio serviço SmartThings está offline e não partilha nada com o LocalThings.\n\nEsse serviço faz parte do software da TV. Ele conecta a TV à aplicação SmartThings e também responde ao LocalThings na rede local. Enquanto está offline, a TV pode mostrar imagem e funcionar normalmente e ainda assim ignorar todas as solicitações.\n\nO LocalThings pode enviar à TV um comando para ativar o serviço. Nos dois modelos em que vimos esse problema, uma TV Q60C e um Smart Monitor M5, isso resolveu em até 15 segundos.\n\nAntes de escolher, saiba que a TV também voltará a se conectar à nuvem SmartThings da Samsung e que o LocalThings não consegue desativar o serviço depois. Se preferir não fazer isso, deixe a TV como está e feche esta janela.\n\nIsso pode levar alguns minutos.",
+        "description": "Se a TV estiver desligada ou em espera, ligue-a e escolha primeiro \"Verificar novamente sem alterar a TV\".\n\nA ligação com {host} funciona, mas a TV informa que o próprio serviço SmartThings está offline e não partilha nada com o LocalThings.\n\nEsse serviço faz parte do software da TV. Liga a TV à aplicação SmartThings e também responde ao LocalThings na rede local. Enquanto está offline, a TV pode mostrar imagem e funcionar normalmente e ainda assim ignorar todas as pedidos.\n\nO LocalThings pode enviar à TV um comando para ativar o serviço. Nos dois modelos em que vimos esse problema, uma TV Q60C e um Smart Monitor M5, isso resolveu em até 15 segundos.\n\nAntes de escolher, saiba que a TV também voltará a ligar-se à nuvem SmartThings da Samsung e que o LocalThings não consegue desativar o serviço depois. Se preferir não fazer isso, deixe a TV como está e feche esta janela.\n\nIsso pode levar alguns minutos.",
         "menu_options": {
           "tv_service_enable": "Ativar o serviço e continuar",
           "tv_service_retry": "Verificar novamente sem alterar a TV"
@@ -3290,25 +3284,25 @@
       },
       "confirm_unknown_type": {
         "title": "Tipo de aparelho não reconhecido",
-        "description": "Este aparelho informou o modelo \"{model}\", que ainda não é um tipo reconhecido pelo LocalThings. Ele será adicionado, mas apenas com as funções comuns disponíveis (alimentação, alarmes etc.), em vez de todas as funções da sua categoria. Pode ajudar a adicionar suporte completo depois: transfira o diagnóstico deste dispositivo (Configurações > Dispositivos e serviços > este dispositivo > menu > Transferir diagnóstico) e anexe-o a uma nova issue. Envie para adicioná-lo mesmo assim."
+        "description": "Este aparelho informou o modelo \"{model}\", que ainda não é um tipo reconhecido pelo LocalThings. Ele será adicionado, mas apenas com as funções comuns disponíveis (alimentação, alarmes etc.), em vez de todas as funções da sua categoria. Pode ajudar a adicionar suporte completo depois: transfira o diagnóstico deste dispositivo (Definições > Dispositivos e serviços > este dispositivo > menu > Transferir diagnóstico) e anexe-o a uma nova issue. Envie para adicioná-lo mesmo assim."
       },
       "legacy_token": {
         "title": "Token do dispositivo",
-        "description": "Este aparelho ({host}) usa a API local antiga da Samsung, que exige um token de dispositivo além do certificado.\n\nDeixe o campo vazio e envie para solicitar um token. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Isso leva até um minuto e meio.\n\nCertifique-se de que o aparelho consegue aceder o Home Assistant pela porta 8889. Se não conseguir, obtenha um token de outra forma e cole-o aqui.",
+        "description": "Este aparelho ({host}) usa a API local antiga da Samsung, que exige um token de dispositivo além do certificado.\n\nDeixe o campo vazio e envie para pedir um token. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Isso leva até um minuto e meio.\n\nCertifique-se de que o aparelho consegue aceder ao Home Assistant pela porta 8889. Se não conseguir, obtenha um token de outra forma e cole-o aqui.",
         "data": {
-          "device_token": "Token do dispositivo (deixe vazio para solicitar um)"
+          "device_token": "Token do dispositivo (deixe vazio para pedir um)"
         }
       },
       "reauth_confirm": {
         "title": "Token do dispositivo rejeitado",
-        "description": "{host} não aceita mais o seu token de dispositivo. Deixe o campo vazio e envie para solicitar um novo. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Certifique-se de que o aparelho consegue aceder o Home Assistant pela porta 8889. Se não conseguir, obtenha um token de outra forma e cole-o aqui.",
+        "description": "{host} já não aceita o seu token de dispositivo. Deixe o campo vazio e envie para pedir um novo. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Certifique-se de que o aparelho consegue aceder ao Home Assistant pela porta 8889. Se não conseguir, obtenha um token de outra forma e cole-o aqui.",
         "data": {
-          "device_token": "Token do dispositivo (deixe vazio para solicitar um)"
+          "device_token": "Token do dispositivo (deixe vazio para pedir um)"
         }
       },
       "non_appliance_stack": {
         "title": "Nenhum aparelho encontrado neste endereço",
-        "description": "{host} respondeu, mas apenas com um serviço OCF auxiliar, não com o do próprio aparelho. Os aparelhos Samsung executam esse serviço auxiliar junto ao seu, e alguns deixam só ele responder enquanto estão em repouso ou em espera. O LocalThings procurou o serviço do próprio aparelho e não o encontrou. Normalmente isso significa uma destas situações:\n\n- **O aparelho está em repouso ou em espera.** Desperte-o: ligue a TV ou a soundbar, ou toque no ecrã ou no painel de controlo do aparelho. Depois tente novamente em até um minuto.\n- **O Home Assistant não vê o tráfego de descoberta do aparelho.** Ele precisa estar na mesma sub-rede e VLAN. Um contêiner do Home Assistant numa rede bridge do Docker não serve: use a rede do host ou uma rede macvlan.\n\nUma chave pré-partilhada não vai ajudar aqui. O serviço auxiliar recusa qualquer credencial, então a configuração precisa alcançar primeiro o serviço do próprio aparelho.",
+        "description": "{host} respondeu, mas apenas com um serviço OCF auxiliar, não com o do próprio aparelho. Os aparelhos Samsung executam esse serviço auxiliar junto ao seu, e alguns deixam só ele responder enquanto estão em repouso ou em espera. O LocalThings procurou o serviço do próprio aparelho e não o encontrou. Normalmente isso significa uma destas situações:\n\n- **O aparelho está em repouso ou em espera.** Desperte-o: ligue a TV ou a soundbar, ou toque no ecrã ou no painel de controlo do aparelho. Depois tente novamente em até um minuto.\n- **O Home Assistant não vê o tráfego de descoberta do aparelho.** Ele precisa estar na mesma sub-rede e VLAN. Um contentor do Home Assistant numa rede bridge do Docker não serve: use a rede do host ou uma rede macvlan.\n\nUma chave pré-partilhada não vai ajudar aqui. O serviço auxiliar recusa qualquer credencial, então a configuração precisa alcançar primeiro o serviço do próprio aparelho.",
         "menu_options": {
           "retry_probe": "Tentar novamente",
           "user": "Escrever outro endereço"
@@ -3316,36 +3310,35 @@
       }
     },
     "error": {
-      "no_response": "Nenhuma resposta desse endereço IP — não houve retorno em nenhuma porta da intervalo da API local do aparelho (UDP 49152-49160). Verifique se o endereço IP está correto, se o aparelho está ligado e na mesma rede do Home Assistant e se nenhum firewall está a bloquear o tráfego UDP até ele. [Guia de solução de problemas]({troubleshooting_url})",
-      "ports_closed": "Esse endereço IP está acessível, mas recusou ativamente todas as portas da intervalo da API local (UDP 49152-49160) e não respondeu no canal de descoberta. Provavelmente não é um aparelho Samsung ou não tem a API local ativada. Se o endereço estiver correto, verifique o tipo do aparelho em [my.smartthings.com/advanced]({smartthings_url}): o LocalThings não é compatível com aparelhos do tipo MQTT, pois eles se conectam apenas à nuvem da Samsung. [Guia de solução de problemas]({troubleshooting_url})",
-      "no_dtls_server": "Há portas da intervalo da API local acessíveis nesse endereço, mas nenhuma respondeu à negociação DTLS. Verifique se o endereço IP pertence ao aparelho e não a outro dispositivo da sua rede. Se o endereço estiver correto, verifique o tipo do aparelho em [my.smartthings.com/advanced]({smartthings_url}): o LocalThings não é compatível com aparelhos do tipo MQTT, pois eles se conectam apenas à nuvem da Samsung. [Guia de solução de problemas]({troubleshooting_url})",
+      "no_response": "Nenhuma resposta desse endereço IP — não houve resposta em nenhuma porta do intervalo da API local do aparelho (UDP 49152-49160). Verifique se o endereço IP está correto, se o aparelho está ligado e na mesma rede do Home Assistant e se nenhum firewall está a bloquear o tráfego UDP até ele. [Guia de solução de problemas]({troubleshooting_url})",
+      "ports_closed": "Esse endereço IP está acessível, mas recusou ativamente todas as portas do intervalo da API local (UDP 49152-49160) e não respondeu no canal de descoberta. Provavelmente não é um aparelho Samsung ou não tem a API local ativada. Se o endereço estiver correto, verifique o tipo do aparelho em [my.smartthings.com/advanced]({smartthings_url}): o LocalThings não é compatível com aparelhos do tipo MQTT, pois eles ligam-se apenas à nuvem da Samsung. [Guia de solução de problemas]({troubleshooting_url})",
+      "no_dtls_server": "Há portas do intervalo da API local acessíveis nesse endereço, mas nenhuma respondeu à negociação DTLS. Verifique se o endereço IP pertence ao aparelho e não a outro dispositivo da sua rede. Se o endereço estiver correto, verifique o tipo do aparelho em [my.smartthings.com/advanced]({smartthings_url}): o LocalThings não é compatível com aparelhos do tipo MQTT, pois eles ligam-se apenas à nuvem da Samsung. [Guia de solução de problemas]({troubleshooting_url})",
       "exec_memory_denied": "O Home Assistant não tem permissão para criar memória executável, que a biblioteca DTLS precisa para seus callbacks, então nenhum handshake pôde sequer começar. É uma configuração do host do Home Assistant, não um problema do aparelho. Numa instalação com systemd, defina MemoryDenyWriteExecute=no (ou remova a linha) na unidade de serviço do Home Assistant e reinicie-o. A configuração deny_execmem do SELinux e kernels reforçados podem causar o mesmo. O registo do Home Assistant tem o erro exato.",
       "appliance_no_dtls": "Esse endereço pertence a um aparelho Samsung — ele se identificou como {model} pelo canal de descoberta não criptografado e anunciou a porta segura {port} — mas nunca concluiu a negociação DTLS nela. O problema não é o endereço. Verifique se o controlo remoto ou uma configuração semelhante está desativada no painel do aparelho e consulte o registo do Home Assistant para saber a falha exata.",
       "non_appliance_stack": "Algo nesse endereço IP respondeu, mas apenas um serviço OCF auxiliar, não o do próprio aparelho. Se o aparelho estiver em repouso ou em espera, desperte-o e tente novamente. Caso contrário, o Home Assistant precisa estar na mesma sub-rede e VLAN que o aparelho, e não numa rede bridge do Docker.",
-      "multiple_appliances": "Mais de um aparelho Samsung responde nesse endereço IP, e o LocalThings ainda não consegue escolher entre eles. Relate o problema no rastreador de issues do LocalThings e inclua o registo do Home Assistant.",
-      "handshake_timeout": "O aparelho respondeu na porta da API local, mas não concluiu a negociação DTLS, mesmo após uma nova tentativa. Tente novamente. Se a falha persistir, reiniciar o aparelho libera as ligações que ele ainda mantém; o registo do Home Assistant contém a falha exata. [Guia de solução de problemas]({troubleshooting_url})",
+      "multiple_appliances": "Mais de um aparelho Samsung responde nesse endereço IP, e o LocalThings ainda não consegue escolher entre eles. Comunique o problema no rastreador de issues do LocalThings e inclua o registo do Home Assistant.",
+      "handshake_timeout": "O aparelho respondeu na porta da API local, mas não concluiu a negociação DTLS, mesmo após uma nova tentativa. Tente novamente. Se a falha persistir, reiniciar o aparelho liberta as ligações que ele ainda mantém; o registo do Home Assistant contém a falha exata. [Guia de solução de problemas]({troubleshooting_url})",
       "cert_rejected": "O aparelho rejeitou o certificado. Provavelmente o certificado e a chave da autoridade certificadora não pertencem à AC14K_M na qual este aparelho confia, ou não correspondem entre si. O registo do Home Assistant regista o alerta exato enviado pelo aparelho.",
       "psk_rejected": "O aparelho recusou a chave pré-partilhada. A identidade ou a chave está incorreta, ou pertence a outro aparelho ou a um proprietário que mudou desde então. O registo do Home Assistant regista o alerta exato. [Guia de solução de problemas]({troubleshooting_url})",
-      "identity_unproven": "A chave funcionou, mas o aparelho não informou o seu ID de dispositivo OCF pela ligação criptografada, então o LocalThings não consegue confirmar qual aparelho possui a chave e não o adicionará. Tente novamente com o aparelho ativo. Se isso continuar a acontecer, [abra uma issue]({issues_url}) e inclua o registo do Home Assistant.",
+      "identity_unproven": "A chave funcionou, mas o aparelho não informou o seu ID de dispositivo OCF pela ligação cifrada, então o LocalThings não consegue confirmar qual aparelho possui a chave e não o adicionará. Tente novamente com o aparelho ativo. Se isso continuar a acontecer, [abra uma issue]({issues_url}) e inclua o registo do Home Assistant.",
       "invalid_psk_identity": "Introduza a identidade como um UUID, por exemplo, 12345678-1234-1234-1234-123456789abc.",
       "psk_identity_zero_byte": "Este UUID contém um byte zero que o transporte instalado não consegue enviar. Mantenha a identidade recuperada sem alterações.",
       "invalid_psk_key": "Introduza a chave com 32 ou 64 caracteres hexadecimais.",
       "handshake_failed": "O aparelho recusou a negociação DTLS por um motivo não relacionado ao certificado, provavelmente uma incompatibilidade de protocolo ou cifra. O registo do Home Assistant regista o alerta exato enviado por ele.",
       "cloud_unreachable": "Não foi possível aceder o gateway de nuvem da Samsung para obter o UUID necessário à emissão do certificado deste dispositivo. Verifique o acesso do Home Assistant à internet e tente novamente.",
-      "unexpected_response": "A ligação com o dispositivo foi estabelecida, mas ele não retornou uma descrição de dispositivo utilizável. Talvez não seja um aparelho compatível com esta integração. O registo do Home Assistant regista o que ele enviou.",
+      "unexpected_response": "A ligação com o dispositivo foi estabelecida, mas ele não devolveu uma descrição de dispositivo utilizável. Talvez não seja um aparelho compatível com esta integração. O registo do Home Assistant regista o que ele enviou.",
       "tv_in_standby": "A TV está em modo de espera. Ligue-a e tente novamente.",
-      "tv_service_offline": "A ligação com a TV funcionou, mas o serviço SmartThings da própria TV está offline e, sem ele, a TV não partilha nada na rede local. Verifique na aplicação SmartThings se a TV está conectada e tente novamente.",
-      "tv_service_not_enabled": "O serviço SmartThings da TV não foi iniciado, então a TV continua sem partilhar nada com o LocalThings. Desligue e ligue a TV, verifique na aplicação SmartThings se ela está conectada e tente novamente. O registo do Home Assistant regista o que a TV respondeu.",
-      "cannot_connect": "Não foi possível conectar ao dispositivo. Verifique se o endereço IP está correto e se o aparelho está ligado e conectado à a sua rede.",
+      "tv_service_offline": "A ligação com a TV funcionou, mas o serviço SmartThings da própria TV está offline e, sem ele, a TV não partilha nada na rede local. Verifique na aplicação SmartThings se a TV está ligada e tente novamente.",
+      "tv_service_not_enabled": "O serviço SmartThings da TV não foi iniciado, então a TV continua sem partilhar nada com o LocalThings. Desligue e ligue a TV, verifique na aplicação SmartThings se ela está ligada e tente novamente. O registo do Home Assistant regista o que a TV respondeu.",
+      "cannot_connect": "Não foi possível ligar ao dispositivo. Verifique se o endereço IP está correto e se o aparelho está ligado e ligado à sua rede.",
       "invalid_ca": "Não foi possível carregar o certificado ou a chave privada da autoridade certificadora. Verifique se o conteúdo PEM está correto e se a chave corresponde ao certificado.",
       "unknown": "Erro inesperado. Consulte os registos do Home Assistant para obter detalhes.",
       "wrong_device": "Um aparelho Samsung respondeu nesse endereço, mas não é este — ele informou uma identidade diferente. Verifique se o endereço pertence a este aparelho. Para adicionar o outro, use Adicionar dispositivo.",
-      "token_not_received": "Nenhum token de dispositivo foi recebido. Deixe o campo vazio para tentar novamente. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Certifique-se de que o aparelho consegue aceder o Home Assistant pela porta 8889. Se não conseguir, obtenha um token de outra forma e cole-o aqui. [Guia de solução de problemas]({troubleshooting_url})",
-      "invalid_token": "O aparelho rejeitou esse token de dispositivo. Deixe o campo vazio para solicitar um novo.",
-      "callback_port_in_use": "A porta 8889 já está em uso no Home Assistant, geralmente por uma solicitação de token ainda aguardando resposta. Tente novamente num minuto e meio.",
-      "callback_cert_rejected": "O aparelho retornou a ligação pela porta 8889, mas recusou o certificado autoassinado do Home Assistant. Cole o certificado e a chave da autoridade certificadora AC14K_M para que o LocalThings assine um certificado aceito pelo aparelho; a solicitação de token será executada novamente.",
-      "callback_ca_rejected": "O aparelho retornou a ligação pela porta 8889, mas também recusou o certificado assinado pela AC14K_M. Cole um token obtido de outra forma e consulte o registo do Home Assistant para verificar o erro de negociação.",
-      "ca_refused": "{host} também recusou o certificado assinado por essa autoridade certificadora. Seus metadados de segurança indicam que ele usa apenas certificados, então verifique se colou a autoridade certificadora AC14K_M e a chave correspondente. O registo do Home Assistant regista o alerta exato."
+      "token_not_received": "Nenhum token de dispositivo foi recebido. Deixe o campo vazio para tentar novamente. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Certifique-se de que o aparelho consegue aceder ao Home Assistant pela porta 8889. Se não conseguir, obtenha um token de outra forma e cole-o aqui. [Guia de solução de problemas]({troubleshooting_url})",
+      "invalid_token": "O aparelho rejeitou esse token de dispositivo. Deixe o campo vazio para pedir um novo.",
+      "callback_port_in_use": "A porta 8889 já está em uso no Home Assistant, geralmente por uma pedido de token ainda a aguardar resposta. Tente novamente num minuto e meio.",
+      "callback_cert_rejected": "O aparelho voltou a ligar-se pela porta 8889, mas recusou o certificado autoassinado do Home Assistant. Cole o certificado e a chave da autoridade certificadora AC14K_M para que o LocalThings assine um certificado aceito pelo aparelho; a pedido de token será executada novamente.",
+      "callback_ca_rejected": "O aparelho voltou a ligar-se pela porta 8889, mas também recusou o certificado assinado pela AC14K_M. Cole um token obtido de outra forma e consulte o registo do Home Assistant para verificar o erro de negociação."
     },
     "abort": {
       "already_configured": "O dispositivo já está configurado",
@@ -3358,7 +3351,7 @@
     },
     "progress": {
       "probing": "A ligar a {host}. Isso pode levar alguns minutos se o aparelho demorar a responder.",
-      "legacy_token": "Aguardando {host} enviar um token de dispositivo ao Home Assistant pela porta 8889. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Isso leva até um minuto e meio."
+      "legacy_token": "A aguardar {host} enviar um token de dispositivo ao Home Assistant pela porta 8889. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Isso leva até um minuto e meio."
     }
   },
   "options": {
@@ -3366,7 +3359,7 @@
       "init": {
         "title": "Opções do LocalThings",
         "menu_options": {
-          "settings": "Configurações do dispositivo",
+          "settings": "Definições do dispositivo",
           "subdevices": "Subdispositivos",
           "cloud_courses": "Transferir ciclos",
           "forget_learned_modes": "Esquecer modos memorizados",
@@ -3380,13 +3373,17 @@
         }
       },
       "settings": {
-        "title": "Configurações do dispositivo",
-        "description": "Alguns dispositivos aceitam certas gravações (por exemplo, a dosagem padrão de detergente/amaciador numa máquina de lavar roupa) mesmo informando que o controlo remoto está desativado. Por padrão, o LocalThings bloqueia toda gravação com um erro claro sempre que o dispositivo informa que o controlo remoto está desativado, em vez de permitir que ele a rejeite silenciosamente. Ative esta opção somente se confirmou que as gravações funcionam neste dispositivo com o controlo remoto desativado — caso contrário, trocará um erro claro por uma falha silenciosa.\n\nA hora estimada de conclusão é calculado a partir da chegada de cada leitura do tempo restante: ao segundo nos dispositivos que informam segundos e ao minuto mais próximo nos demais. Uma revisão menor que cerca de 5% do tempo restante é retida, no máximo até o valor de alteração mínima abaixo, reduzindo registos excessivos no histórico e no diário. Defina como 0 para informar toda alteração.\n\nAlguns modelos informam um modo que nunca listam como compatível — por exemplo, um ar-condicionado no modo Silencioso que só oferece Desligado/Dormir/Rápido. O LocalThings memoriza qualquer modo assim que encontrar e continua a oferecer-o, para que ele possa ser selecionado depois que o dispositivo o tiver usado ao menos uma vez. Desative esta opção para oferecer apenas o que o dispositivo anuncia; use \"Esquecer modos memorizados\" no ecrã anterior para limpar o que já foi memorizado.\n\nUm aparelho de lavandaria com ciclos transferidos da nuvem recebe um lembrete aqui quando informa um ciclo que o Home Assistant ainda não pode oferecer — alguns aparelhos informam um mesmo que nunca tenha aberto o ecrã \"Transferir ciclos\" na aplicação SmartThings. Desative esta opção para interromper o lembrete e ocultar da lista de ciclos os ciclos transferidos já nomeados; nenhuma configuração existente será perdida, e reativar a opção restaura tudo.",
+        "title": "Definições do dispositivo",
+        "description": "Alguns dispositivos aceitam certas gravações (por exemplo, a dosagem predefinida de detergente/amaciador numa máquina de lavar roupa) mesmo que indiquem que o controlo remoto está desativado. Por predefinição, o LocalThings bloqueia toda gravação com um erro claro sempre que o dispositivo indica que o controlo remoto está desativado, em vez de permitir que ele a rejeite silenciosamente. Ative esta opção apenas se confirmou que as gravações funcionam neste dispositivo com o controlo remoto desativado — caso contrário, trocará um erro claro por uma falha silenciosa.\n\nA hora estimada de conclusão é calculada a partir da chegada de cada leitura do tempo restante: ao segundo nos dispositivos que informam segundos e ao minuto mais próximo nos demais. Uma revisão menor que cerca de 5% do tempo restante é retida, no máximo até o valor de alteração mínima abaixo, reduzindo registos excessivos no histórico e no diário. Defina como 0 para comunicar todas as alterações.\n\nAlguns modelos informam um modo que nunca listam como compatível — por exemplo, um ar-condicionado no modo Silencioso que só oferece Desligado/Dormir/Rápido. O LocalThings memoriza qualquer modo assim que encontrar e continua a oferecê-lo, para que ele possa ser selecionado depois de o dispositivo o ter usado ao menos uma vez. Desative esta opção para oferecer apenas o que o dispositivo anuncia; use \"Esquecer modos memorizados\" no ecrã anterior para limpar o que já foi memorizado.\n\nUm aparelho de lavandaria com ciclos transferidos da nuvem recebe um lembrete aqui quando informa um ciclo que o Home Assistant ainda não pode oferecer — alguns aparelhos informam um mesmo que nunca tenha aberto o ecrã \"Transferir ciclos\" na aplicação SmartThings. Desative esta opção para interromper o lembrete e ocultar da lista de ciclos os ciclos transferidos já nomeados; nenhuma definição existente será perdida, e reativar a opção restaura tudo.",
         "data": {
           "bypass_remote_control_lock": "Permitir gravações mesmo quando o controlo remoto for informado como desativado",
           "finish_time_hysteresis_minutes": "Conclusão estimada — alteração mínima (minutos)",
           "learn_device_modes": "Memorizar modos informados pelo dispositivo, mas não anunciados",
-          "cloud_courses_enabled": "Oferecer ciclos transferidos"
+          "cloud_courses_enabled": "Oferecer ciclos transferidos",
+          "port_search": "Procurar o dispositivo quando a sua porta muda"
+        },
+        "data_description": {
+          "port_search": "Depois de desligar e voltar a ligar, alguns aparelhos regressam em portas novas, e o LocalThings procura então a nova entre as portas do dispositivo. «Só lenta» demora mais, mas convém a um aparelho que perde pedidos à velocidade normal. «Desativada» nunca procura, para uma rede que trata a procura como uma análise de portas."
         }
       },
       "subdevices": {
@@ -3398,25 +3395,25 @@
       },
       "forget_learned_modes": {
         "title": "Esquecer modos memorizados",
-        "description": "Memorizados atualmente: {codes}\n\nEstes são modos que o próprio dispositivo informou estar a usar sem listá-los como compatíveis, mantidos para que continuem selecionáveis. Esquecê-los resolve o problema se algum for inválido — qualquer modo que o dispositivo voltar a informar será memorizado novamente, a menos que também desative \"Memorizar modos informados pelo dispositivo, mas não anunciados\" nas Configurações do dispositivo."
+        "description": "Memorizados atualmente: {codes}\n\nEstes são modos que o próprio dispositivo informou estar a usar sem listá-los como compatíveis, mantidos para que continuem selecionáveis. Esquecê-los resolve o problema se algum for inválido — qualquer modo que o dispositivo voltar a informar será memorizado novamente, a menos que também desative \"Memorizar modos informados pelo dispositivo, mas não anunciados\" nas Definições do dispositivo."
       },
       "debug_write": {
         "title": "Depuração: gravar num recurso",
-        "description": "Ferramenta avançada para investigar o comportamento de gravação de cada dispositivo. Selecione o recurso (href) no qual deseja gravar ou digite um personalizado que não esteja listado. Isso ignora o bloqueio por controlo remoto desativado e envia exatamente os campos fornecidos — pode desconfigurar o seu aparelho, então use com cuidado.",
+        "description": "Ferramenta avançada para investigar o comportamento de gravação de cada dispositivo. Selecione o recurso (href) no qual pretende gravar ou escreva um personalizado que não esteja listado. Isso ignora o bloqueio por controlo remoto desativado e envia exatamente os campos fornecidos — pode desconfigurar o seu aparelho, então use com cuidado.",
         "data": {
           "href": "href do recurso"
         }
       },
       "debug_edit": {
         "title": "Gravação de depuração: {href}",
-        "description": "Valor atual de `{href}`:\n```\n{current_value}\n```\nIntroduza abaixo SOMENTE os campos que deseja alterar. O conteúdo será enviado ao dispositivo exatamente como foi inserido (uma atualização parcial); ele NÃO será combinado com os campos exibidos acima, então não cole o valor inteiro de volta. Atenção aos tipos: uma string numérica como \"1\" deve continuar entre aspas — um 1 sem aspas é enviado como inteiro, o que alguns dispositivos rejeitam.",
+        "description": "Valor atual de `{href}`:\n```\n{current_value}\n```\nIntroduza abaixo SOMENTE os campos que pretende alterar. O conteúdo será enviado ao dispositivo exatamente como foi inserido (uma atualização parcial); ele NÃO será combinado com os campos exibidos acima, então não cole o valor inteiro de volta. Atenção aos tipos: uma string numérica como \"1\" deve continuar entre aspas — um 1 sem aspas é enviado como inteiro, o que alguns dispositivos rejeitam.",
         "data": {
           "payload": "Dados a gravar"
         }
       },
       "debug_result": {
         "title": "Resultado da gravação de depuração",
-        "description": "O dispositivo retornou o código CoAP {code}. A classe 2.xx significa que a gravação foi aceita; 4.xx/5.xx significa que foi rejeitada. O recurso agora contém:\n```\n{new_value}\n```\nSe o valor não mudou, o dispositivo provavelmente descartou a gravação. Escolha o que fazer a seguir:",
+        "description": "O dispositivo devolveu o código CoAP {code}. A classe 2.xx significa que a gravação foi aceita; 4.xx/5.xx significa que foi rejeitada. O recurso agora contém:\n```\n{new_value}\n```\nSe o valor não mudou, o dispositivo provavelmente descartou a gravação. Escolha o que fazer a seguir:",
         "menu_options": {
           "debug_write": "Gravar em outro recurso",
           "finish": "Concluir"
@@ -3424,14 +3421,14 @@
       },
       "cloud_manual": {
         "title": "Transferir ciclos",
-        "description": "Este aparelho tem pelo menos {total} ciclo(s) transferido(s); {found} foram detetados até agora.\n\nAs configurações de um ciclo transferido só ficam visíveis enquanto ele está carregado, e o aparelho nunca informa seus nomes. Para adicionar os que faltam ({pending}): na aplicação SmartThings (não no próprio aparelho), abra este aparelho e toque em \"Transferir ciclos\" — uma linha separada de \"Ciclo\", mais abaixo no ecrã, e a que importa aqui. Selecione cada programa transferido por vez, aguardando alguns segundos em cada um para que o LocalThings possa detectá-lo, e depois volte aqui.\n\nDê a cada um o nome que deseja ver no Home Assistant. Deixe um nome em branco para manter esse ciclo fora da lista de ciclos. Os nomes devem ser únicos.\n\nO ciclo Transferir é o programa deste aparelho que executa um programa transferido. Ele é detetado automaticamente, mas confirme-o aqui antes de usar: selecionar um ciclo transferido grava esse código de programa no aparelho.",
+        "description": "Este aparelho tem pelo menos {total} ciclo(s) transferido(s); {found} foram detetados até agora.\n\nAs definições de um ciclo transferido só ficam visíveis enquanto ele está carregado, e o aparelho nunca informa seus nomes. Para adicionar os que faltam ({pending}): na aplicação SmartThings (não no próprio aparelho), abra este aparelho e toque em \"Transferir ciclos\" — uma linha separada de \"Ciclo\", mais abaixo no ecrã, e a que importa aqui. Selecione cada programa transferido por vez, a aguardar alguns segundos em cada um para que o LocalThings possa detetá-lo, e depois volte aqui.\n\nDê a cada um o nome que pretende ver no Home Assistant. Deixe um nome em branco para manter esse ciclo fora da lista de ciclos. Os nomes devem ser únicos.\n\nO ciclo Transferir é o programa deste aparelho que executa um programa transferido. Ele é detetado automaticamente, mas confirme-o aqui antes de usar: selecionar um ciclo transferido grava esse código de programa no aparelho.",
         "data": {
           "download_course": "Código do programa de ciclo transferido"
         }
       },
       "cloud_courses": {
         "title": "Transferir ciclos",
-        "description": "A configuração guiada orienta-o: na aplicação SmartThings (não no próprio aparelho), abra este aparelho e toque em \"Transferir ciclos\" — uma linha separada de \"Ciclo\", mais abaixo no ecrã, e a que importa aqui. Escolha um ciclo ali, depois volte e dê um nome a ele assim que for detetado, um de cada vez.\n\nEditar nomes mostra tudo o que foi detetado até agora de uma vez — use para renomear ou corrigir algo depois. Pode nomear de qualquer forma, mas um ciclo nomeado só fica disponível para seleção enquanto \"Oferecer ciclos transferidos\" estiver ativado nas Configurações do dispositivo.",
+        "description": "A configuração guiada orienta-o: na aplicação SmartThings (não no próprio aparelho), abra este aparelho e toque em \"Transferir ciclos\" — uma linha separada de \"Ciclo\", mais abaixo no ecrã, e a que importa aqui. Escolha um ciclo ali, depois volte e dê-lhe um nome assim que for detetado, um de cada vez.\n\nEditar nomes mostra tudo o que foi detetado até agora de uma vez — use para renomear ou corrigir algo depois. Pode nomear de qualquer forma, mas um ciclo nomeado só fica disponível para seleção enquanto \"Oferecer ciclos transferidos\" estiver ativado nas Definições do dispositivo.",
         "menu_options": {
           "cloud_guided": "Configuração guiada",
           "cloud_manual": "Editar nomes"
@@ -3442,7 +3439,7 @@
       },
       "cloud_name": {
         "title": "Nomear este ciclo",
-        "description": "A posição \"Transferir ciclos\" do aparelho agora contém um novo ciclo (posição {slot}) e informa {remaining} restantes.\n\nDê-lhe o nome que deseja ver no Home Assistant; depois, no ecrã \"Transferir ciclos\" da aplicação SmartThings, escolha o próximo que ainda não esteja marcado como \"Transferido\". Deixe em branco para manter este ciclo fora da lista.\n\nNomeados até agora ({named} de {total}): {named_list}\n\nOs nomes devem ser únicos. Pode fechar esta janela quando quiser — os nomes são guardados à medida que avança.",
+        "description": "A posição \"Transferir ciclos\" do aparelho agora contém um novo ciclo (posição {slot}) e informa {remaining} restantes.\n\nDê-lhe o nome que pretende ver no Home Assistant; depois, no ecrã \"Transferir ciclos\" da aplicação SmartThings, escolha o próximo que ainda não esteja marcado como \"Transferido\". Deixe em branco para manter este ciclo fora da lista.\n\nNomeados até agora ({named} de {total}): {named_list}\n\nOs nomes devem ser únicos. Pode fechar esta janela quando quiser — os nomes são guardados à medida que avança.",
         "data": {
           "name": "Nome",
           "download_course": "Código do programa de ciclo transferido"
@@ -3458,7 +3455,7 @@
       },
       "camera_casting": {
         "title": "Transmissão de câmaras com baixa latência",
-        "description": "Quando transmite uma câmara para esta TV, o Home Assistant normalmente serve-a pelo próprio stream, que a TV armazena em buffer por cerca de 20 segundos. Ative esta opção para que o LocalThings execute o ffmpeg e sirva a câmara diretamente, reduzindo o atraso para poucos segundos.\n\nIsso adiciona dois endpoints ao servidor web do Home Assistant. A TV abre o stream com um link aleatório de uso único, porque não consegue iniciar sessão. Deixe desativado, a menos que transmita câmaras e o atraso importe: nada mais na TV precisa disso. Requer ffmpeg e uma URL do Home Assistant acessível pela TV.",
+        "description": "Quando transmite uma câmara para esta TV, o Home Assistant normalmente serve-a pelo próprio stream, que a TV guarda em buffer por cerca de 20 segundos. Ative esta opção para que o LocalThings execute o ffmpeg e sirva a câmara diretamente, reduzindo o atraso para poucos segundos.\n\nIsso adiciona dois endpoints ao servidor web do Home Assistant. A TV abre o stream com uma ligação aleatória de uso único, porque não consegue iniciar sessão. Deixe desativado, a menos que transmita câmaras e o atraso importe: nada mais na TV precisa disso. Requer ffmpeg e uma URL do Home Assistant acessível pela TV.",
         "data": {
           "camera_casting": "Transmitir câmaras pelo LocalThings (ffmpeg)"
         }
@@ -3479,21 +3476,21 @@
       },
       "wake_mac": {
         "title": "Endereço Wake-on-LAN",
-        "description": "O LocalThings liga este dispositivo enviando um pacote Wake-on-LAN a todos os endereços MAC que conhece dele. Se ele não ligar, informe o endereço MAC que funciona, e o pacote será enviado somente a esse. Deixe em branco para escolher automaticamente.",
+        "description": "O LocalThings liga este dispositivo enviando um pacote Wake-on-LAN a todos os endereços MAC que conhece dele. Se ele não ligar, indique o endereço MAC que funciona, e o pacote será enviado apenas a esse. Deixe em branco para escolher automaticamente.",
         "data": {
           "wake_mac": "Endereço MAC"
         }
       },
       "freezer_door": {
         "title": "Porta do congelador",
-        "description": "Ative somente se a porta do congelador aparecer como aberta quando só a do frigorífico está aberta, e como fechada quando as duas estão abertas. O LocalThings então descobre o estado real da porta do congelador a partir das duas leituras. Esse estado passa a ser atualizado cerca de 2 segundos depois.",
+        "description": "Ative apenas se a porta do congelador aparecer como aberta quando só a do frigorífico está aberta, e como fechada quando as duas estão abertas. O LocalThings então descobre o estado real da porta do congelador a partir das duas leituras. Esse estado passa a ser atualizado cerca de 2 segundos depois.",
         "data": {
           "freezer_door_xor": "Descobrir a porta do congelador pelas leituras das duas portas"
         }
       },
       "power_correction": {
         "title": "Correção de potência",
-        "description": "Alguns refrigeradores informam cerca de 15 vezes mais potência do que consomem. O LocalThings compara a potência com o contador de energia, o que leva pelo menos um dia, e pergunta antes de corrigir qualquer coisa.\n\nFator em uso: {factor}\n\nAtivar ou desativar a correção causa um salto no histórico de potência. Medir de novo descarta o fator e mostra a potência sem correção até aceitar um novo.",
+        "description": "Alguns frigoríficos informam cerca de 15 vezes mais potência do que consomem. O LocalThings compara a potência com o contador de energia, o que leva pelo menos um dia, e pergunta antes de corrigir qualquer coisa.\n\nFator em uso: {factor}\n\nAtivar ou desativar a correção causa um salto no histórico de potência. Medir de novo descarta o fator e mostra a potência sem correção até aceitar um novo.",
         "data": {
           "power_correction": "Corrigir a potência quando aparecer alta demais",
           "restart_power_calibration": "Descartar o fator e medir de novo"
@@ -3508,24 +3505,28 @@
       "invalid_mac": "Introduza um endereço MAC como 12:34:56:78:9a:bc."
     },
     "abort": {
-      "not_loaded": "Este dispositivo ainda não está conectado. Tente novamente quando ele terminar de carregar."
+      "not_loaded": "Este dispositivo ainda não está ligado. Tente novamente quando ele terminar de carregar."
     },
     "progress": {
-      "cloud_wait": "Na aplicação SmartThings (não no próprio aparelho), abra este aparelho e toque em \"Transferir ciclos\" — uma linha separada de \"Ciclo\", mais abaixo no ecrã, que lista apenas os ciclos que podem ser detetados aqui. Escolha um que ainda não esteja marcado como \"Transferido\" e toque em Concluído.\n\nO aparelho não precisa estar por perto nem executando o ciclo — basta estar ligado e conectado.\n\nNomeados até agora ({named} de {total}): {named_list}\n\nPode fechar esta janela a qualquer momento — os nomes são guardados à medida que avança."
+      "cloud_wait": "Na aplicação SmartThings (não no próprio aparelho), abra este aparelho e toque em \"Transferir ciclos\" — uma linha separada de \"Ciclo\", mais abaixo no ecrã, que lista apenas os ciclos que podem ser detetados aqui. Escolha um que ainda não esteja marcado como \"Transferido\" e toque em Concluído.\n\nO aparelho não precisa estar por perto nem executando o ciclo — basta estar ligado e ligado.\n\nNomeados até agora ({named} de {total}): {named_list}\n\nPode fechar esta janela a qualquer momento — os nomes são guardados à medida que avança."
     }
   },
   "issues": {
     "device_gap": {
       "title": "Cobertura incompleta de funções para {device_name}",
-      "description": "Este dispositivo não tem cobertura completa de funções. O tipo de aparelho não foi reconhecido ou alguns recursos que ele expõe ainda não foram mapeados. Ele continuará funcionando com o que já é compatível. Primeiro, atualize o LocalThings para a versão mais recente e reinicie o Home Assistant, pois este dispositivo talvez já seja compatível. Pode ajudar a ampliar o suporte: aceda a Configurações > Dispositivos e serviços > {device_name} > menu (canto superior direito) > Transferir diagnóstico e anexe o ficheiro a uma issue com o modelo indicado no link."
+      "description": "Este dispositivo não tem cobertura completa de funções. O tipo de aparelho não foi reconhecido ou alguns recursos que ele expõe ainda não foram mapeados. Continuará a funcionar com o que já é compatível. Primeiro, atualize o LocalThings para a versão mais recente e reinicie o Home Assistant, pois este dispositivo talvez já seja compatível. Pode ajudar a ampliar o suporte: aceda a Definições > Dispositivos e serviços > {device_name} > menu (canto superior direito) > Transferir diagnóstico e anexe o ficheiro a uma issue com o modelo indicado na ligação."
+    },
+    "likely_stuck": {
+      "title": "{device_name} continua a recusar ligações",
+      "description": "{device_name} está na rede mas recusou todas as ligações durante vários minutos, por isso o seu módulo de rede provavelmente está bloqueado. O LocalThings passa a tentar com menos frequência e as suas entidades ficam indisponíveis até o aparelho aceitar uma ligação.\n\nDesligue o aparelho da tomada durante 30 segundos e volte a ligá-lo. Este aviso desaparece quando o LocalThings se ligar.\n\nSe continuar a acontecer, comunique-o com um download de diagnóstico: Definições > Dispositivos e serviços > {device_name} > menu (canto superior direito) > Transferir diagnóstico."
     },
     "cloud_courses_undiscovered": {
       "title": "Ciclos transferidos não configurados para {device_name}",
-      "description": "{device_name} tem {pending} de {total} ciclo(s) transferido(s) que o Home Assistant ainda não pode oferecer. Um ciclo transferido só pode ser usado depois que o aparelho tiver sido detetado com ele carregado — no ecrã \"Transferir ciclos\" da aplicação SmartThings, não no ecrã \"Ciclo\" — e tiver dado um nome a ele.\n\nPara configurá-los, aceda Configurações > Dispositivos e serviços > LocalThings > {device_name} > Configurar > Transferir ciclos e siga as instruções.\n\nNão usa ciclos transferidos? Aceda Configurar > Configurações do dispositivo e desative \"Oferecer ciclos transferidos\" para silenciar este lembrete permanentemente."
+      "description": "{device_name} tem {pending} de {total} ciclo(s) transferido(s) que o Home Assistant ainda não pode oferecer. Um ciclo transferido só pode ser usado depois de o aparelho ser detetado com ele carregado — no ecrã \"Transferir ciclos\" da aplicação SmartThings, não no ecrã \"Ciclo\" — e de lhe ter dado um nome.\n\nPara configurá-los, aceda a Definições > Dispositivos e serviços > LocalThings > {device_name} > Configurar > Transferir ciclos e siga as instruções.\n\nNão usa ciclos transferidos? Aceda Configurar > Definições do dispositivo e desative \"Oferecer ciclos transferidos\" para silenciar este lembrete permanentemente."
     },
     "removed_entities": {
       "title": "Entidades removidas de {device_name}",
-      "description": "O LocalThings removeu de {device_name} entidades que não fornece mais, geralmente porque nesta versão elas passaram a ser outro tipo de entidade. Estas automações e scripts ainda fazem referência a elas:\n\n{entities}\n\nAtualize-os para usar as entidades substitutas na página do dispositivo e depois dispense este aviso."
+      "description": "O LocalThings removeu de {device_name} entidades que já não fornece, geralmente porque nesta versão elas passaram a ser outro tipo de entidade. Estas automações e scripts ainda fazem referência a elas:\n\n{entities}\n\nAtualize-os para usar as entidades substitutas na página do dispositivo e depois dispense este aviso."
     },
     "freezer_door_encoded": {
       "title": "A porta do congelador de {device_name} pode estar incorreta",
@@ -3533,7 +3534,7 @@
         "step": {
           "freezer_open": {
             "title": "Verificar a porta do congelador de {device_name}",
-            "description": "Sempre que a porta do frigorífico abre ou fecha, a porta do congelador também muda no Home Assistant. Alguns refrigeradores informam as portas dessa forma, e o LocalThings consegue descobrir a partir disso o estado real da porta do congelador.\n\nUm teste rápido mostra se o seu é um deles. Abra somente a porta do congelador, deixe-a aberta e continue. A verificação leva alguns segundos."
+            "description": "Sempre que a porta do frigorífico abre ou fecha, a porta do congelador também muda no Home Assistant. Alguns frigoríficos informam as portas dessa forma, e o LocalThings consegue descobrir a partir disso o estado real da porta do congelador.\n\nUm teste rápido mostra se o seu é um deles. Abra apenas a porta do congelador, deixe-a aberta e continue. A verificação leva alguns segundos."
           },
           "both_open": {
             "title": "Verificar a porta do congelador de {device_name}",
@@ -3545,11 +3546,11 @@
           "freezer_closed": "A porta do congelador ainda não aparece como aberta. Abra-a e tente novamente.",
           "fridge_closed": "A porta do frigorífico ainda não aparece como aberta. Mantenha as duas portas abertas e tente novamente.",
           "unsettled": "As portas mudaram durante o teste. Deixe-as como estão e tente novamente.",
-          "cannot_read": "O LocalThings não conseguiu ler as portas. Verifique se o frigorífico está conectado e tente novamente."
+          "cannot_read": "O LocalThings não conseguiu ler as portas. Verifique se o frigorífico está ligado e tente novamente."
         },
         "abort": {
           "not_encoded": "A porta do congelador aparece como aberta com as duas portas abertas, então este frigorífico não informa as portas dessa forma. Nada foi alterado e o LocalThings não perguntará novamente.\n\nAinda pode alterar isso para {device_name} em Configurar > Porta do congelador.",
-          "not_loaded": "Este dispositivo ainda não está conectado. Tente novamente quando ele terminar de carregar."
+          "not_loaded": "Este dispositivo ainda não está ligado. Tente novamente quando ele terminar de carregar."
         }
       }
     },
@@ -3559,7 +3560,7 @@
         "step": {
           "init": {
             "title": "Corrigir a potência de {device_name}?",
-            "description": "Este frigorífico informa cerca de {factor} vezes mais potência do que resulta do próprio contador de energia. Em média, ele informou {reported} W, enquanto o contador indica cerca de {counted} W.\n\nO LocalThings pode dividir a potência por esse fator. O histórico de potência mostrará então uma queda repentina, porque os valores já registados não mudam. O total de energia continua igual.\n\nO LocalThings continua a melhorar o fator por alguns dias e depois não o altera mais. Pode desativar a correção em Configurar > Correção de potência.",
+            "description": "Este frigorífico informa cerca de {factor} vezes mais potência do que resulta do próprio contador de energia. Em média, ele informou {reported} W, enquanto o contador indica cerca de {counted} W.\n\nO LocalThings pode dividir a potência por esse fator. O histórico de potência mostrará então uma queda repentina, porque os valores já registados não mudam. O total de energia continua igual.\n\nO LocalThings continua a melhorar o fator durante alguns dias e depois já não o altera. Pode desativar a correção em Configurar > Correção de potência.",
             "menu_options": {
               "apply": "Corrigir a potência",
               "decline": "Deixar como está e não perguntar de novo"
@@ -3567,15 +3568,15 @@
           }
         },
         "abort": {
-          "not_needed": "As leituras mais recentes não mostram mais uma potência alta demais, então nada foi alterado.",
-          "not_loaded": "Este dispositivo ainda não está conectado. Tente novamente quando ele terminar de carregar."
+          "not_needed": "As leituras mais recentes já não mostram uma potência demasiado alta, então nada foi alterado.",
+          "not_loaded": "Este dispositivo ainda não está ligado. Tente novamente quando ele terminar de carregar."
         }
       }
     }
   },
   "exceptions": {
     "range_unit_unavailable": {
-      "message": "Ative o controlo remoto e aguarde até que o forno e o cooktop estejam inativos antes de alterar a unidade."
+      "message": "Ative o controlo remoto e aguarde até que o forno e o placa estejam inativos antes de alterar a unidade."
     },
     "cleaning_requires_off": {
       "message": "Desligue o ar-condicionado antes de iniciar um ciclo de limpeza."
@@ -3638,7 +3639,7 @@
       "message": "A leitura de {href} falhou: {error}"
     },
     "observe_duration_out_of_range": {
-      "message": "A duração deve ser maior que 0 e de no máximo {max} segundos."
+      "message": "A duração deve ser superior a 0 e de no máximo {max} segundos."
     },
     "observe_not_supported": {
       "message": "A interface deste aparelho não permite observar recursos."
@@ -3668,7 +3669,7 @@
       "message": "Nenhum dispositivo correspondente foi encontrado para esse destino."
     },
     "service_device_not_loaded": {
-      "message": "Este dispositivo ainda não está conectado. Tente novamente quando ele terminar de carregar."
+      "message": "Este dispositivo ainda não está ligado. Tente novamente quando ele terminar de carregar."
     },
     "cook_start_not_supported": {
       "message": "Este aparelho não informa nenhum modo de cozedura que possa ser iniciado remotamente, então não pode ser iniciado pelo Home Assistant."
@@ -3710,7 +3711,7 @@
       "message": "O enxaguamento extra não está disponível no ciclo selecionado."
     },
     "paired_hood_fan_off": {
-      "message": "Ligue o ventilador da coifa antes de definir o temporizador de desligamento."
+      "message": "Ligue o ventilador do exaustor antes de definir o temporizador de desativação."
     },
     "vacuum_unsupported_fan_speed": {
       "message": "Este robô aspirador não suporta a potência de sucção {fan_speed}."
@@ -3743,13 +3744,13 @@
       "message": "{channel} não é um número de canal; use dígitos como 5 ou 5-1."
     },
     "invalid_app_id": {
-      "message": "Informe o id da aplicação (por exemplo, kIciSQlYEM.plex) ou o nome de uma aplicação que a TV já executou."
+      "message": "Indique o id da aplicação (por exemplo, kIciSQlYEM.plex) ou o nome de uma aplicação que a TV já executou."
     },
     "search_unsupported": {
-      "message": "Este dispositivo não pode pesquisar; somente TVs Samsung podem."
+      "message": "Este dispositivo não pode pesquisar; apenas TVs Samsung podem."
     },
     "invalid_media_url": {
-      "message": "{url} não é um link http(s) para uma imagem, um ficheiro de vídeo ou um stream HLS, nem um link ou id de vídeo do YouTube (streams MJPEG e manifestos DASH .mpd não são suportados)."
+      "message": "{url} não é uma ligação http(s) para uma imagem, um ficheiro de vídeo ou um stream HLS, nem uma ligação ou id de vídeo do YouTube (streams MJPEG e manifestos DASH .mpd não são suportados)."
     },
     "cast_unsupported": {
       "message": "Este dispositivo não pode mostrar imagens nem reproduzir vídeos do YouTube."
@@ -3767,16 +3768,16 @@
       "message": "A soundbar reproduz áudio como notificação (music, url ou um tipo audio/*), não {media_type}."
     },
     "audio_notification_invalid_url": {
-      "message": "{url} não é um link http(s) para um ficheiro de áudio."
+      "message": "{url} não é uma ligação http(s) para um ficheiro de áudio."
     },
     "audio_notification_conversion_failed": {
       "message": "Não foi possível converter o áudio para a soundbar: {error}"
     },
     "audio_notification_no_url": {
-      "message": "O Home Assistant não tem uma URL local da qual a soundbar possa transferir o áudio. Defina a URL da rede local em Configurações > Sistema > Rede."
+      "message": "O Home Assistant não tem uma URL local da qual a soundbar possa transferir o áudio. Defina a URL da rede local em Definições > Sistema > Rede."
     },
     "settings_unsupported": {
-      "message": "Este dispositivo não tem um menu de configurações de TV para controlar."
+      "message": "Este dispositivo não tem um menu de definições de TV para controlar."
     },
     "apps_unsupported": {
       "message": "Este dispositivo não mantém uma lista de aplicações de TV."
@@ -3818,12 +3819,19 @@
         "ice_bites": "Ice Bites",
         "whiskey_ice_ball": "Gelo em esferas"
       }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automática",
+        "slow": "Só lenta",
+        "off": "Desativada"
+      }
     }
   },
   "services": {
     "start_cooking": {
       "name": "Iniciar cozedura",
-      "description": "Iniciar a cozedura num forno, fogão ou micro-ondas. Só podem ser usados os modos que o próprio aparelho informa que podem ser iniciados remotamente, com os limites de temperatura e tempo de cada modo. O controlo remoto precisa estar ativado no aparelho, e ele deve estar inativo. Deixe todos os campos vazios para iniciar com os valores atuais das entidades de modo, temperatura de ajuste e tempo de cozedura; caso contrário, os campos omitidos usam os valores padrão do modo.",
+      "description": "Iniciar a cozedura num forno, fogão ou micro-ondas. Só podem ser usados os modos que o próprio aparelho informa que podem ser iniciados remotamente, com os limites de temperatura e tempo de cada modo. O controlo remoto precisa estar ativado no aparelho, e ele deve estar inativo. Deixe todos os campos vazios para iniciar com os valores atuais das entidades de modo, temperatura de ajuste e tempo de cozedura; caso contrário, os campos omitidos usam os valores predefinidos do modo.",
       "fields": {
         "device_id": {
           "name": "Dispositivo",
@@ -3831,15 +3839,15 @@
         },
         "mode": {
           "name": "Modo",
-          "description": "O modo de cozedura, conforme nomeado pelo aparelho (por exemplo, Bake ou ConvectionBake). Usa o modo padrão do próprio aparelho se omitido."
+          "description": "O modo de cozedura, conforme nomeado pelo aparelho (por exemplo, Bake ou ConvectionBake). Usa o modo predefinido do próprio aparelho se omitido."
         },
         "temperature": {
           "name": "Temperatura",
-          "description": "Na unidade de temperatura do Home Assistant. Arredondada para o incremento do modo. Usa o valor padrão do próprio modo se omitida. Omita para um modo sem temperatura."
+          "description": "Na unidade de temperatura do Home Assistant. Arredondada para o incremento do modo. Usa o valor predefinido do próprio modo se omitida. Omita para um modo sem temperatura."
         },
         "duration": {
           "name": "Tempo de cozedura",
-          "description": "Duração da cozedura, incluindo o pré-aquecimento. Usa o valor padrão do próprio modo se omitida."
+          "description": "Duração da cozedura, incluindo o pré-aquecimento. Usa o valor predefinido do próprio modo se omitida."
         }
       }
     },
@@ -3853,21 +3861,21 @@
         },
         "writes": {
           "name": "Gravações",
-          "description": "De 1 a 10 gravações a executar em ordem. Cada item precisa de href (o recurso canônico, por exemplo, /mode/vs/0) e payload (um objeto não vazio enviado sem alterações num POST de representação parcial, ou uma lista de elementos contendo href e, opcionalmente, rep enviada sem alterações como um lote OCF Collection — o formato retornado pela leitura de /device/0 e confirmado para iniciar a cozedura num forno; um elemento pode omitir rep, e os hrefs internos do lote nunca são reescritos, nem para um subdispositivo); settle é o número de segundos a aguardar após essa gravação antes de iniciar a próxima (0-30, padrão 0); readback (padrão true) indica se o recurso deve ser lido imediatamente para preencher os campos \"after\"/\"changed\". Defina como false numa placa que aceita uma gravação e depois a reverte — em alguns firmwares, o próprio GET imediato causa a reversão, então mantê-lo ativado torna a releitura parte do experimento. Sem ela, \"changed\" retorna null e verify_after é a única verificação."
+          "description": "De 1 a 10 gravações a executar em ordem. Cada item precisa de href (o recurso canónico, por exemplo, /mode/vs/0) e payload (um objeto não vazio enviado sem alterações num POST de representação parcial, ou uma lista de elementos que contêm href e, opcionalmente, rep enviada sem alterações como um lote OCF Collection — o formato devolvido pela leitura de /device/0 e confirmado para iniciar a cozedura num forno; um elemento pode omitir rep, e os hrefs internos do lote nunca são reescritos, nem para um subdispositivo); settle é o número de segundos a aguardar após essa gravação antes de iniciar a próxima (0-30, predefinição 0); readback (predefinição true) indica se o recurso deve ser lido imediatamente para preencher os campos \"after\"/\"changed\". Defina como false numa placa que aceita uma gravação e depois a reverte — em alguns firmwares, o próprio GET imediato causa a reversão, então mantê-lo ativado torna a releitura parte do experimento. Sem ela, \"changed\" devolve null e verify_after é a única verificação."
         },
         "hold_session_lock": {
           "name": "Manter a sessão durante toda a sequência",
-          "description": "Manter a sessão do dispositivo durante toda a sequência, incluindo as esperas, para que nenhuma outra operação — uma consulta periódica ou a gravação de outra entidade — ocorra entre duas etapas e dificulte identificar a qual gravação o aparelho reagiu. Ativado por padrão. Desativar esta opção adquire a sessão a cada gravação e a libera durante as esperas, permitindo que as entidades continuem atualizando durante uma sequência longa, mas sem essa certeza."
+          "description": "Manter a sessão do dispositivo durante toda a sequência, incluindo as esperas, para que nenhuma outra operação — uma consulta periódica ou a gravação de outra entidade — ocorra entre duas etapas e dificulte identificar a qual gravação o aparelho reagiu. Ativado por predefinição. Desativar esta opção adquire a sessão a cada gravação e a liberta durante as esperas, permitindo que as entidades continuem a atualizar durante uma sequência longa, mas sem essa certeza."
         },
         "verify_after": {
           "name": "Verificar após",
-          "description": "Segundos a aguardar após o término de toda a sequência antes de reler cada href acessado, para verificar se os valores foram mantidos ou revertidos pela placa. 0 (padrão) ignora a verificação."
+          "description": "Segundos a aguardar após o término de toda a sequência antes de reler cada href acessado, para verificar se os valores foram mantidos ou revertidos pela placa. 0 (predefinição) ignora a verificação."
         }
       }
     },
     "read_resource": {
       "name": "Ler recurso",
-      "description": "Ler diretamente os recursos OCF de um dispositivo, sem passar pelo modelo de entidades desta integração. Informe um href para executar um GET diretamente no dispositivo — sem usar o cache, que pode estar desatualizado em até um intervalo de consulta — ou omita para obter os dados em cache de todos os recursos que esta integração acompanha atualmente nesse dispositivo.",
+      "description": "Ler diretamente os recursos OCF de um dispositivo, sem passar pelo modelo de entidades desta integração. Indique um href para executar um GET diretamente no dispositivo — sem usar o cache, que pode estar desatualizado em até um intervalo de consulta — ou omita para obter os dados em cache de todos os recursos que esta integração acompanha atualmente nesse dispositivo.",
       "fields": {
         "device_id": {
           "name": "Dispositivo",
@@ -3875,21 +3883,21 @@
         },
         "href": {
           "name": "href do recurso",
-          "description": "href canônico do recurso a ler (por exemplo, /mode/vs/0). Adicione uma consulta após ? para enviá-la com o GET, por exemplo, /device/1?if=oic.if.b, com & entre os parâmetros. Omita para obter os dados em cache de todos os recursos acompanhados em vez de executar um GET direto."
+          "description": "href canónico do recurso a ler (por exemplo, /mode/vs/0). Adicione uma consulta após ? para enviá-la com o GET, por exemplo, /device/1?if=oic.if.b, com & entre os parâmetros. Omita para obter os dados em cache de todos os recursos acompanhados em vez de executar um GET direto."
         },
         "timeout": {
           "name": "Tempo limite",
-          "description": "Segundos permitidos para a leitura, 10 por padrão. Um valor maior também remove o limite de tamanho de 64 KB, para um recurso grande como uma transferência de ficheiro. A consulta periódica e os comandos aguardam enquanto ela ocorre."
+          "description": "Segundos permitidos para a leitura, 10 por predefinição. Um valor maior também remove o limite de tamanho de 64 KB, para um recurso grande como uma transferência de ficheiro. A consulta periódica e os comandos aguardam enquanto ela ocorre."
         },
         "save_to_file": {
           "name": "Guardar ficheiros",
-          "description": "Guarda cada ficheiro retornado pela leitura na pasta localthings_downloads do diretório de configuração do Home Assistant e lista na resposta os ficheiros guardados em vez do conteúdo deles."
+          "description": "Guarda cada ficheiro devolvido pela leitura na pasta localthings_downloads do diretório de configuração do Home Assistant e lista na resposta os ficheiros guardados em vez do conteúdo deles."
         }
       }
     },
     "observe_resource": {
       "name": "Observar recurso",
-      "description": "Assinar um dos recursos OCF de um dispositivo com CoAP OBSERVE por um período e retornar todas as notificações enviadas junto com um GET simples do mesmo recurso. Para encontrar campos que um dispositivo só envia em notificações, não para uso quotidiano. As consultas periódicas e gravações continuam durante a escuta. Indisponível em aparelhos que usam TCP 8888.",
+      "description": "Subscrever um dos recursos OCF de um dispositivo com CoAP OBSERVE por um período e devolver todas as notificações enviadas junto com um GET simples do mesmo recurso. Para encontrar campos que um dispositivo só envia em notificações, não para uso quotidiano. As consultas periódicas e gravações continuam durante a escuta. Indisponível em aparelhos que usam TCP 8888.",
       "fields": {
         "device_id": {
           "name": "Dispositivo",
@@ -3897,7 +3905,7 @@
         },
         "href": {
           "name": "href do recurso",
-          "description": "href canônico do recurso a observar (por exemplo, /energy/consumption/vs/0). Adicione uma consulta após ? para enviá-la com a assinatura, como em Ler recurso."
+          "description": "href canónico do recurso a observar (por exemplo, /energy/consumption/vs/0). Adicione uma consulta após ? para enviá-la com a subscrição, como em Ler recurso."
         },
         "duration": {
           "name": "Duração",
@@ -3907,7 +3915,7 @@
     },
     "forget_known_apps": {
       "name": "Esquecer apps de TV aprendidos",
-      "description": "Apaga os apps que foram vistos em execução numa TV, que a seleção Abrir aplicação e media_player.play_media oferecem pelo nome. Os ecrãs integradas permanecem. Os apps são aprendidos de novo à medida que a TV os mostra, começando pelo que está aberto agora.",
+      "description": "Apaga os apps que foram vistos em execução numa TV, que a seleção Abrir aplicação e media_player.play_media oferecem pelo nome. Os ecrãs integrados permanecem. Os apps são aprendidos de novo à medida que a TV os mostra, começando pelo que está aberto agora.",
       "fields": {
         "device_id": {
           "name": "Dispositivo",
@@ -3929,13 +3937,13 @@
         },
         "site": {
           "name": "Site",
-          "description": "Onde pesquisar. O padrão é YouTube."
+          "description": "Onde pesquisar. Por predefinição é o YouTube."
         }
       }
     },
     "open_settings": {
-      "name": "Abrir uma página de configurações da TV",
-      "description": "Abre uma página do menu de configurações de uma TV Samsung. A lista vem do firmware da Samsung; nem toda TV tem todas as páginas, e outro id de página pode ser digitado.",
+      "name": "Abrir uma página de definições da TV",
+      "description": "Abre uma página do menu de definições de uma TV Samsung. A lista vem do firmware da Samsung; nem toda TV tem todas as páginas, e outro id de página pode ser escrito.",
       "fields": {
         "device_id": {
           "name": "Dispositivo",
@@ -3943,21 +3951,21 @@
         },
         "page": {
           "name": "Página",
-          "description": "A página de configurações a abrir."
+          "description": "A página de definições a abrir."
         }
       }
     },
     "set_sleep_timer": {
-      "name": "Definir o desligamento automático da TV",
-      "description": "Desliga uma TV Samsung após esse número de minutos; 0 desativa o desligamento automático. A TV não informa o tempo restante, então confira no menu dela (Geral, Gerenciador do sistema, Hora, Desligamento automático).",
+      "name": "Definir o desligar automático da TV",
+      "description": "Desliga uma TV Samsung após esse número de minutos; 0 desativa o desligar automático. A TV não informa o tempo restante, então consulte o menu dela (Geral, Gestor do sistema, Hora, Desligar automático).",
       "fields": {
         "device_id": {
           "name": "Dispositivo",
-          "description": "A TV em que definir o desligamento automático."
+          "description": "A TV em que definir o desligar automático."
         },
         "minutes": {
           "name": "Minutos",
-          "description": "Minutos até a TV desligar; 0 desativa o desligamento automático."
+          "description": "Minutos até a TV desligar; 0 desativa o desligar automático."
         }
       }
     }
