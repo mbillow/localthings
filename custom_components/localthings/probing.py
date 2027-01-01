@@ -412,10 +412,14 @@ def _look_from(
     )
 
 
+def answered(scan: HostProbe) -> bool:
+    """True if anything LocalThings can talk to answered the look."""
+    return bool(scan.confirmed or scan.plaintext_port is not None or scan.legacy_http)
+
+
 def answers(host: str) -> bool:
     """True if anything LocalThings can talk to answered at `host`."""
-    scan = look(host)
-    return bool(scan.confirmed or scan.plaintext_port is not None or scan.legacy_http)
+    return answered(look(host))
 
 
 @dataclass(frozen=True)

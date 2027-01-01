@@ -13,7 +13,13 @@ import re
 from unittest.mock import patch
 
 import pytest
-from homeassistant.config_entries import SOURCE_DHCP, ConfigEntryState, ConfigFlow
+from homeassistant.config_entries import (
+    SOURCE_DHCP,
+    SOURCE_IGNORE,
+    SOURCE_USER,
+    ConfigEntryState,
+    ConfigFlow,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import device_registry as dr
@@ -30,6 +36,7 @@ from custom_components.localthings.const import (
     CONF_LEAF_CERT_PEM,
     CONF_LEAF_KEY_PEM,
     CONF_MAC,
+    CONF_OCF_DEVICE_ID,
     CONF_PORT,
     CONF_SECOND_INTERFACE,
     CONF_SERIAL,
@@ -317,13 +324,31 @@ async def test_a_sighting_of_an_unknown_mac_changes_nothing(
     assert entry.data[CONF_HOST] == "10.0.0.5"
 
 
+def _look(*, answers: bool = True, device_id: str | None = None) -> cf.probing.HostProbe:
+    """What one look at an address found: nothing, or an appliance that says
+    its device ID in plaintext."""
+    plaintext = (
+        cf.probing.PlaintextIdentity(
+            device_id=device_id, model="TP1X_REF_21K", vendor_id="", firmware="", name=""
+        )
+        if answers and device_id
+        else None
+    )
+    return cf.probing.HostProbe(
+        host="10.0.0.88",
+        candidates=[],
+        confirmed=[49154] if answers else [],
+        plaintext=plaintext,
+    )
+
+
 async def test_a_samsung_hostname_that_answers_is_offered_for_setup(
     hass: HomeAssistant,
     enable_custom_integrations,
 ):
     """The manifest also matches Samsung hostnames, so a MAC no entry knows
     reaches the flow. An address that answers is offered, not set up."""
-    with patch.object(cf.probing, "answers", return_value=True):
+    with patch.object(cf.probing, "look", return_value=_look()):
         result = await _dhcp(hass, _sighting("10.0.0.88", mac="aabbccddeeff"))
 
     assert result["type"] is FlowResultType.FORM
@@ -335,7 +360,7 @@ async def test_confirming_a_discovery_continues_with_that_address(
     hass: HomeAssistant,
     enable_custom_integrations,
 ):
-    with patch.object(cf.probing, "answers", return_value=True):
+    with patch.object(cf.probing, "look", return_value=_look()):
         result = await _dhcp(hass, _sighting("10.0.0.88", mac="aabbccddeeff"))
     with patch.object(
         cf.LocalThingsConfigFlow, "async_step_user", return_value={"type": FlowResultType.ABORT}
@@ -345,16 +370,57 @@ async def test_confirming_a_discovery_continues_with_that_address(
     user.assert_awaited_once_with({CONF_HOST: "10.0.0.88"})
 
 
-async def test_a_sighting_that_answers_nothing_is_ignored_for_an_hour(
+async def test_a_sighting_that_answers_nothing_is_looked_at_again_until_it_does(
     hass: HomeAssistant,
     enable_custom_integrations,
 ):
-    with patch.object(cf.probing, "answers", return_value=False) as answers:
+    """An appliance takes its lease before its local API is up, and Home
+    Assistant doesn't send the same sighting again until it restarts."""
+    looks = [_look(answers=False), _look(answers=False), _look(), _look()]
+    with (
+        patch.object(cf, "_DHCP_RETRY_EVERY_S", 0),
+        patch.object(cf.probing, "look", side_effect=looks),
+    ):
+        first = await _dhcp(hass, _sighting("10.0.0.99", mac="aabbccddee01"))
+        await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert first["reason"] == "not_an_appliance"
+    assert hass.data[cf._DHCP_PENDING] == {}
+    flows = hass.config_entries.flow.async_progress_by_handler(DOMAIN)
+    assert [flow["step_id"] for flow in flows] == ["discovery_confirm"]
+
+
+async def test_a_sighting_that_never_answers_is_given_up_on(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+):
+    with (
+        patch.object(cf, "_DHCP_RETRY_EVERY_S", 0),
+        patch.object(cf, "_DHCP_RETRY_FOR_S", 0.05),
+        patch.object(cf.probing, "look", return_value=_look(answers=False)) as look,
+    ):
+        await _dhcp(hass, _sighting("10.0.0.99", mac="aabbccddee01"))
+        await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert look.call_count >= 2
+    assert hass.data[cf._DHCP_PENDING] == {}
+    assert hass.config_entries.flow.async_progress_by_handler(DOMAIN) == []
+
+
+async def test_a_sighting_is_not_probed_again_while_it_is_being_retried(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+):
+    with (
+        patch.object(cf, "_DHCP_RETRY_EVERY_S", 3600),
+        patch.object(cf.probing, "look", return_value=_look(answers=False)) as look,
+    ):
         first = await _dhcp(hass, _sighting("10.0.0.99", mac="aabbccddee01"))
         second = await _dhcp(hass, _sighting("10.0.0.99", mac="aabbccddee01"))
+        hass.data[cf._DHCP_PENDING]["aa:bb:cc:dd:ee:01"].cancel()
 
     assert first["reason"] == second["reason"] == "not_an_appliance"
-    answers.assert_called_once_with("10.0.0.99")
+    look.assert_called_once_with("10.0.0.99")
 
 
 async def test_a_sighting_of_an_address_already_configured_is_not_offered(
@@ -363,11 +429,45 @@ async def test_a_sighting_of_an_address_already_configured_is_not_offered(
 ):
     _entry(hass)
 
-    with patch.object(cf.probing, "answers", return_value=True) as answers:
+    with patch.object(cf.probing, "look", return_value=_look()) as look:
         result = await _dhcp(hass, _sighting("10.0.0.5", mac="aabbccddee02"))
 
     assert result["reason"] == "already_configured"
-    answers.assert_not_called()
+    look.assert_not_called()
+
+
+@pytest.mark.parametrize("stored", [CONF_OCF_DEVICE_ID, CONF_DEVICE_KEY])
+async def test_an_appliance_already_set_up_is_not_offered_at_another_address(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+    stored: str,
+):
+    """Seen on a second network interface, or at an address no entry knows
+    because none stored a MAC: the device ID it gives in plaintext is the
+    entry's own."""
+    _entry(hass, **{stored: "aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb"})
+
+    with patch.object(
+        cf.probing, "look", return_value=_look(device_id="AAAAAAAA-1111-2222-3333-BBBBBBBBBBBB")
+    ):
+        result = await _dhcp(hass, _sighting("192.168.9.20", mac="aabbccddee03"))
+
+    assert result["reason"] == "already_configured"
+
+
+async def test_an_ignored_discovery_is_not_a_certificate_entry_to_reuse(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+):
+    """Ignoring a discovery leaves an entry with no data, which must not make
+    the first appliance's setup think there is a certificate to reuse."""
+    MockConfigEntry(
+        domain=DOMAIN, source=SOURCE_IGNORE, unique_id="dhcp_aabbccddee04", data={}
+    ).add_to_hass(hass)
+
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+
+    assert result["step_id"] == "user"
 
 
 async def test_one_appliance_moving_leaves_its_siblings_alone(
@@ -833,7 +933,7 @@ def test_the_manifest_matches_known_devices_and_samsung_hostnames():
     sightings are always an appliance already set up. The hostname matcher
     also fires for any Samsung device on the network, which is why a sighting
     of an unknown MAC is probed before it is offered and why a miss is
-    remembered (see async_step_dhcp)."""
+    retried in the background (see async_step_dhcp)."""
     import json
     from pathlib import Path
 
