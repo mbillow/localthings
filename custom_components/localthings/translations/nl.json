@@ -629,6 +629,9 @@
           "0e": "AI Wash",
           "07": "Voorspoelen",
           "8d": "Potten en pannen",
+          "85": "Delicaat",
+          "0c": "Express",
+          "0d": "Zelfreiniging",
           "8e": "Kunststof",
           "8f": "Babyverzorging",
           "82": "Auto",
@@ -637,9 +640,6 @@
           "a8": "Express",
           "8c": "Extra stil",
           "88": "Zelfreiniging",
-          "85": "Delicaat",
-          "0c": "Express",
-          "0d": "Zelfreiniging",
           "87": "Alleen spoelen",
           "01": "Voorspoelen",
           "13": "Drinkgerei"
@@ -656,6 +656,9 @@
           "0e": "AI Wash",
           "07": "Voorspoelen",
           "8d": "Potten en pannen",
+          "85": "Delicaat",
+          "0c": "Express",
+          "0d": "Zelfreiniging",
           "8e": "Kunststof",
           "8f": "Babyverzorging",
           "82": "Auto",
@@ -664,9 +667,6 @@
           "a8": "Express",
           "8c": "Extra stil",
           "88": "Zelfreiniging",
-          "85": "Delicaat",
-          "0c": "Express",
-          "0d": "Zelfreiniging",
           "87": "Alleen spoelen",
           "01": "Voorspoelen"
         }
@@ -682,6 +682,9 @@
           "0e": "AI Wash",
           "07": "Voorspoelen",
           "8d": "Potten en pannen",
+          "85": "Delicaat",
+          "0c": "Express",
+          "0d": "Machineverzorging",
           "8e": "Kunststof",
           "8f": "Babyverzorging",
           "82": "Auto",
@@ -690,9 +693,6 @@
           "a8": "Express",
           "8c": "Extra stil",
           "88": "Zelfreiniging",
-          "85": "Delicaat",
-          "0c": "Express",
-          "0d": "Machineverzorging",
           "87": "Alleen spoelen",
           "01": "Voorspoelen",
           "13": "Drinkgerei"
@@ -828,8 +828,10 @@
           "23": "Snel drogen 35'",
           "24": "Koude lucht",
           "25": "Warme lucht",
+          "26": "Luchtverfrissing",
           "27": "Tijdprogramma",
           "29": "AI drogen",
+          "2a": "Hygiënische verzorging+",
           "1a": "Wol",
           "1b": "Beddengoed",
           "1c": "Overhemden",
@@ -842,8 +844,6 @@
           "51": "Eco katoen",
           "53": "AI drogen+",
           "4e": "Zelf drogen",
-          "26": "Luchtverfrissing",
-          "2a": "Hygiënische verzorging+",
           "02": "AI drogen",
           "03": "Super Speed",
           "05": "Beddengoed",
@@ -1089,13 +1089,13 @@
           "kimchi_storage_crunfch": "Knapperige kimchi",
           "kimchi_storage_buy": "Gekochte kimchi",
           "storage_fridge_normal": "Koelkast",
-          "storage_fridge": "Koelkast",
           "storage_fridge_cold": "Koelkast, sterk",
           "storage_fridge_warm": "Koelkast, zwak",
+          "storage_fridge": "Koelkast",
           "storage_freezer_normal": "Vriezer",
-          "storage_freezer": "Vriezer",
           "storage_freezer_cold": "Vriezer, sterk",
           "storage_freezer_warm": "Vriezer, zwak",
+          "storage_freezer": "Vriezer",
           "kimchi_ripe_low_temp": "Kimchi rijpen, lage temperatuur",
           "kimchi_ripe_normal_temp": "Kimchi rijpen, kamertemperatuur",
           "kimchi_ripe_kkakdugi": "Kkakdugi rijpen",
@@ -1247,6 +1247,17 @@
           "1200": "1200 tpm",
           "1400": "1400 tpm",
           "1600": "1600 tpm"
+        }
+      },
+      "dryer_temperature": {
+        "name": "Temperatuur",
+        "state": {
+          "none": "Geen",
+          "extra_low": "Extra laag",
+          "low": "Laag",
+          "medium_low": "Gemiddeld / Laag",
+          "medium": "Gemiddeld",
+          "high": "Hoog"
         }
       },
       "wash_temperature": {
@@ -1697,17 +1708,6 @@
           "custom": "Aangepast"
         }
       },
-      "dryer_temperature": {
-        "name": "Temperatuur",
-        "state": {
-          "none": "Geen",
-          "extra_low": "Extra laag",
-          "low": "Laag",
-          "medium_low": "Gemiddeld / Laag",
-          "medium": "Gemiddeld",
-          "high": "Hoog"
-        }
-      },
       "cleaning_mode": {
         "name": "Reinigingsmodus",
         "state": {
@@ -1812,8 +1812,10 @@
           "23": "Snel drogen 35'",
           "24": "Koude lucht",
           "25": "Warme lucht",
+          "26": "Luchtverfrissing",
           "27": "Tijdprogramma",
           "29": "AI drogen",
+          "2a": "Hygiënische verzorging+",
           "1a": "Wol",
           "1b": "Beddengoed",
           "1c": "Overhemden",
@@ -1826,8 +1828,6 @@
           "51": "Eco katoen",
           "53": "AI drogen+",
           "4e": "Zelf drogen",
-          "26": "Luchtverfrissing",
-          "2a": "Hygiënische verzorging+",
           "02": "AI drogen",
           "03": "Super Speed",
           "05": "Beddengoed",
@@ -3169,7 +3169,7 @@
     "step": {
       "user": {
         "title": "Samsung-apparaat toevoegen",
-        "description": "Voer het IP-adres van je Samsung-apparaat in. LocalThings stelt het automatisch in met een zelfondertekend certificaat; de meeste apparaten hebben verder niets nodig.",
+        "description": "Voer het IP-adres van je Samsung-apparaat in. Laat het veld leeg om je netwerk te scannen, of voer een bereik in zoals 192.168.20.0/24 om dat te scannen. LocalThings stelt het automatisch in met een zelfondertekend certificaat; de meeste apparaten hebben verder niets nodig.",
         "data": {
           "host": "IP-adres",
           "use_max_fragment_length": "max_fragment_length gebruiken"
@@ -3181,7 +3181,7 @@
       },
       "user_reuse": {
         "title": "Samsung-apparaat toevoegen",
-        "description": "Voer het IP-adres van je Samsung-apparaat in. De CA-inloggegevens van een bestaand LocalThings-apparaat worden hergebruikt.",
+        "description": "Voer het IP-adres van je Samsung-apparaat in. Laat het veld leeg om je netwerk te scannen, of voer een bereik in zoals 192.168.20.0/24 om dat te scannen. De CA-inloggegevens van een bestaand LocalThings-apparaat worden hergebruikt.",
         "data": {
           "host": "IP-adres",
           "use_max_fragment_length": "max_fragment_length gebruiken"
@@ -3311,6 +3311,20 @@
       "discovery_confirm": {
         "title": "Samsung-apparaat gevonden",
         "description": "Home Assistant zag een apparaat op {host} toetreden tot je netwerk. Wil je het instellen met LocalThings?"
+      },
+      "scan_results": {
+        "title": "Gevonden apparaten",
+        "description": "Vink de apparaten aan die je wilt instellen. Het eerste opent nu; elk van de andere wacht onder Ontdekt. Om er een toe te voegen die niet in de lijst staat, begin je opnieuw en typ je het adres.",
+        "data": {
+          "host": "IP-adres"
+        },
+        "data_description": {
+          "host": "De apparaten die in je netwerk hebben geantwoord."
+        }
+      },
+      "scan_confirm": {
+        "title": "Samsung-apparaat gevonden",
+        "description": "De scan vond een apparaat op {host}. Wil je het instellen met LocalThings?"
       }
     },
     "error": {
@@ -3342,7 +3356,9 @@
       "invalid_token": "Het apparaat heeft dat token geweigerd. Laat het veld leeg om een nieuw token aan te vragen.",
       "callback_port_in_use": "Poort 8889 is al in gebruik op Home Assistant, meestal door een tokenaanvraag die nog wacht. Probeer het over anderhalve minuut opnieuw.",
       "callback_cert_rejected": "Het apparaat belde terug op poort 8889, maar weigerde het zelfondertekende certificaat van Home Assistant. Plak het AC14K_M-CA-certificaat en de sleutel zodat LocalThings er een kan ondertekenen dat wel wordt geaccepteerd; daarna wordt de tokenaanvraag opnieuw uitgevoerd.",
-      "callback_ca_rejected": "Het apparaat belde terug op poort 8889, maar weigerde ook het met AC14K_M ondertekende certificaat. Plak een token dat je op een andere manier hebt verkregen; de handshakefout staat in het Home Assistant-logboek."
+      "callback_ca_rejected": "Het apparaat belde terug op poort 8889, maar weigerde ook het met AC14K_M ondertekende certificaat. Plak een token dat je op een andere manier hebt verkregen; de handshakefout staat in het Home Assistant-logboek.",
+      "scan_empty": "De scan vond geen apparaat in de subnetten waarin Home Assistant zit. Controleer of het apparaat aanstaat en in hetzelfde netwerk zit, of voer het IP-adres in.",
+      "scan_range_too_large": "Een scan omvat maximaal 1022 adressen, oftewel een /22. Voer een kleiner bereik in, bijvoorbeeld 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Apparaat is al geconfigureerd",
@@ -3356,8 +3372,10 @@
     },
     "progress": {
       "probing": "Verbinding maken met {host}. Dit kan een paar minuten duren als het apparaat traag antwoordt, en tot ongeveer vijf als LocalThings naar zijn poort moet zoeken.",
-      "legacy_token": "Wachten tot {host} een apparaattoken naar Home Assistant stuurt op poort 8889. Schakel terwijl Home Assistant wacht de functie Remote Control, Smart Control of Smart Connect in volgens de handleiding van je model. Dit duurt tot anderhalve minuut."
-    }
+      "legacy_token": "Wachten tot {host} een apparaattoken naar Home Assistant stuurt op poort 8889. Schakel terwijl Home Assistant wacht de functie Remote Control, Smart Control of Smart Connect in volgens de handleiding van je model. Dit duurt tot anderhalve minuut.",
+      "scanning": "Er wordt gezocht naar Samsung-apparaten. Op een /24-netwerk duurt dit ongeveer een minuut, op een groter netwerk langer."
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {

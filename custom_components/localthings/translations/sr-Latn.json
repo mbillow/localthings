@@ -3169,7 +3169,7 @@
     "step": {
       "user": {
         "title": "Dodajte Samsung uređaj",
-        "description": "Unesite IP adresu vašeg Samsung uređaja. LocalThings ga automatski podešava pomoću samopotpisanog sertifikata — većini uređaja ništa drugo nije potrebno.",
+        "description": "Unesite IP adresu vašeg Samsung uređaja. Ostavite polje prazno da biste pretražili svoju mrežu ili unesite opseg poput 192.168.20.0/24 da biste pretražili njega. LocalThings ga automatski podešava pomoću samopotpisanog sertifikata — većini uređaja ništa drugo nije potrebno.",
         "data": {
           "host": "IP adresa",
           "use_max_fragment_length": "Koristi max_fragment_length"
@@ -3181,7 +3181,7 @@
       },
       "user_reuse": {
         "title": "Dodajte Samsung uređaj",
-        "description": "Unesite IP adresu vašeg Samsung uređaja. Akreditivi sertifikacionog tela (CA) sa postojećeg LocalThings uređaja će biti ponovo iskorišćeni.",
+        "description": "Unesite IP adresu vašeg Samsung uređaja. Ostavite polje prazno da biste pretražili svoju mrežu ili unesite opseg poput 192.168.20.0/24 da biste pretražili njega. Akreditivi sertifikacionog tela (CA) sa postojećeg LocalThings uređaja će biti ponovo iskorišćeni.",
         "data": {
           "host": "IP adresa",
           "use_max_fragment_length": "Koristi max_fragment_length"
@@ -3311,6 +3311,20 @@
       "discovery_confirm": {
         "title": "Pronađen Samsung uređaj",
         "description": "Home Assistant je video da se uređaj na adresi {host} pridružio vašoj mreži. Želite li da ga podesite pomoću LocalThings?"
+      },
+      "scan_results": {
+        "title": "Pronađeni uređaji",
+        "description": "Označite uređaje koje želite da podesite. Prvi se otvara odmah, a svaki od ostalih čeka u odeljku Otkriveno. Da biste dodali uređaj kojeg nema na listi, počnite iznova i unesite njegovu adresu.",
+        "data": {
+          "host": "IP adresa"
+        },
+        "data_description": {
+          "host": "Uređaji koji su odgovorili u vašoj mreži."
+        }
+      },
+      "scan_confirm": {
+        "title": "Pronađen Samsung uređaj",
+        "description": "Pretraga je pronašla uređaj na adresi {host}. Želite li da ga podesite pomoću LocalThings?"
       }
     },
     "error": {
@@ -3342,7 +3356,9 @@
       "invalid_token": "Uređaj je odbio taj token uređaja. Ostavite polje prazno da biste zatražili novi.",
       "callback_port_in_use": "Port 8889 je već u upotrebi na Home Assistant-u, obično zbog zahteva za tokenom koji još uvek čeka. Pokušajte ponovo za minut i po.",
       "callback_cert_rejected": "Uređaj je uzvratio poziv na portu 8889, ali je odbio samopotpisani sertifikat Home Assistant-a. Nalepite AC14K_M CA sertifikat i ključ kako bi LocalThings mogao da potpiše onaj koji uređaj prihvata; zahtev za tokenom će se tada ponovo pokrenuti.",
-      "callback_ca_rejected": "Uređaj je uzvratio poziv na portu 8889, ali je odbio i sertifikat potpisan od strane AC14K_M. Nalepite token koji ste pribavili na drugi način, i pogledajte dnevnik (log) Home Assistant-a za grešku pri rukovanju."
+      "callback_ca_rejected": "Uređaj je uzvratio poziv na portu 8889, ali je odbio i sertifikat potpisan od strane AC14K_M. Nalepite token koji ste pribavili na drugi način, i pogledajte dnevnik (log) Home Assistant-a za grešku pri rukovanju.",
+      "scan_empty": "Pretraga nije pronašla nijedan uređaj u podmrežama u kojima je Home Assistant. Proverite da li je uređaj uključen i u istoj mreži ili unesite njegovu IP adresu.",
+      "scan_range_too_large": "Pretraga obuhvata najviše 1022 adrese, odnosno /22. Unesite manji opseg, na primer 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Uređaj je već konfigurisan",
@@ -3356,8 +3372,10 @@
     },
     "progress": {
       "probing": "Povezivanje sa {host}. Ovo može da potraje nekoliko minuta ako uređaj sporo odgovara, i do oko pet ako LocalThings mora da traži njegov port.",
-      "legacy_token": "Čeka se da {host} pošalje token uređaja u Home Assistant na port 8889. Dok Home Assistant čeka, uključite Remote Control, Smart Control ili Smart Connect prema uputstvu za vaš model. Ovo traje do minut i po."
-    }
+      "legacy_token": "Čeka se da {host} pošalje token uređaja u Home Assistant na port 8889. Dok Home Assistant čeka, uključite Remote Control, Smart Control ili Smart Connect prema uputstvu za vaš model. Ovo traje do minut i po.",
+      "scanning": "Pretraga Samsung uređaja. U mreži /24 traje oko minut, a u većoj duže."
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {

@@ -1,639 +1,4 @@
 {
-  "config": {
-    "step": {
-      "user": {
-        "title": "Añadir electrodoméstico Samsung",
-        "description": "Introduce la dirección IP de tu electrodoméstico Samsung. LocalThings lo configura automáticamente con un certificado autofirmado; la mayoría de los electrodomésticos no necesitan nada más.",
-        "data": {
-          "host": "Dirección IP",
-          "use_max_fragment_length": "Usar max_fragment_length"
-        },
-        "data_description": {
-          "host": "Dirección IP local de tu electrodoméstico Samsung (p. ej. 192.168.1.50).",
-          "use_max_fragment_length": "Para electrodomésticos que se desconectan del Wi-Fi durante la configuración. La configuración ya lo intenta sola si el handshake agota el tiempo; márcalo para usarlo desde el principio."
-        }
-      },
-      "user_reuse": {
-        "title": "Añadir electrodoméstico Samsung",
-        "description": "Introduce la dirección IP de tu electrodoméstico Samsung. Se reutilizarán las credenciales CA de un electrodoméstico LocalThings existente.",
-        "data": {
-          "host": "Dirección IP",
-          "use_max_fragment_length": "Usar max_fragment_length"
-        },
-        "data_description": {
-          "host": "Dirección IP local de tu electrodoméstico Samsung (p. ej. 192.168.1.50).",
-          "use_max_fragment_length": "Para electrodomésticos que se desconectan del Wi-Fi durante la configuración. La configuración ya lo intenta sola si el handshake agota el tiempo; márcalo para usarlo desde el principio."
-        }
-      },
-      "credential": {
-        "title": "Certificado rechazado",
-        "description": "{host} rechazó el certificado automático. Algunos electrodomésticos usan una clave precompartida, que LocalThings no puede obtener por sí mismo, así que importa una que ya tengas. Otros comprueban el certificado con la CA AC14K_M de Samsung.\n\nLos electrodomésticos que usan una clave precompartida son algo que aún estamos intentando entender, y es probable que tengas problemas con ellos. [Obtención de credenciales]({guide_url}) describe lo que han probado otros propietarios hasta ahora para conseguir una clave, sus riesgos y cómo comprobar una antes de importarla.",
-        "menu_options": {
-          "psk_owner": "Importar una clave precompartida de propietario",
-          "psk_peer": "Importar una clave precompartida de par",
-          "fallback_ca": "Probar un certificado de CA AC14K_M"
-        }
-      },
-      "credential_psk": {
-        "title": "Este electrodoméstico probablemente usa una clave precompartida",
-        "description": "{host} rechazó el certificado automático, y sus metadatos de seguridad sin cifrar indican que se autentica con una clave precompartida. LocalThings no puede obtener esa clave por sí mismo, así que importa una que ya tengas.\n\nLos electrodomésticos que usan una clave precompartida son algo que aún estamos intentando entender, y es probable que tengas problemas con ellos. [Obtención de credenciales]({guide_url}) describe lo que han probado otros propietarios hasta ahora para conseguir una clave, sus riesgos y cómo comprobar una antes de importarla.",
-        "menu_options": {
-          "psk_owner": "Importar una clave precompartida de propietario",
-          "psk_peer": "Importar una clave precompartida de par",
-          "fallback_ca": "Probar un certificado de CA AC14K_M"
-        }
-      },
-      "credential_timeout": {
-        "title": "El electrodoméstico dejó de responder",
-        "description": "{host} respondió en el puerto de su API local, pero dejó de responder durante el intercambio del certificado, incluso tras un reintento. Algunos electrodomésticos lo hacen cuando necesitan una credencial distinta del certificado automático. Otros aún mantienen una conexión antigua, que se libera al reiniciar el electrodoméstico. Si acabas de reiniciarlo, inténtalo de nuevo. Si no, elige una credencial. LocalThings no puede obtener una clave precompartida por sí mismo, así que importa una solo si ya la tienes.\n\nLos electrodomésticos que usan una clave precompartida son algo que aún estamos intentando entender, y es probable que tengas problemas con ellos. [Obtención de credenciales]({guide_url}) describe lo que han probado otros propietarios hasta ahora para conseguir una clave, sus riesgos y cómo comprobar una antes de importarla.",
-        "menu_options": {
-          "retry_probe": "Intentar de nuevo",
-          "psk_owner": "Importar una clave precompartida de propietario",
-          "psk_peer": "Importar una clave precompartida de par",
-          "fallback_ca": "Probar un certificado de CA AC14K_M"
-        }
-      },
-      "ca_rejected": {
-        "title": "Certificado rechazado de nuevo",
-        "description": "{host} también rechazó el certificado firmado por esa CA. Comprueba que pegaste la CA AC14K_M y su clave correspondiente, o importa una clave precompartida: puede que el electrodoméstico use una. El registro de Home Assistant contiene la alerta exacta.\n\nLos electrodomésticos que usan una clave precompartida son algo que aún estamos intentando entender, y es probable que tengas problemas con ellos. [Obtención de credenciales]({guide_url}) describe lo que han probado otros propietarios hasta ahora para conseguir una clave, sus riesgos y cómo comprobar una antes de importarla.",
-        "menu_options": {
-          "psk_owner": "Importar una clave precompartida de propietario",
-          "psk_peer": "Importar una clave precompartida de par",
-          "fallback_ca": "Introducir la CA de nuevo"
-        }
-      },
-      "fallback_ca": {
-        "title": "Certificado de CA AC14K_M",
-        "description": "Algunos electrodomésticos comprueban el certificado con la CA AC14K_M de Samsung y rechazan el certificado automático autofirmado. Pega el certificado de la CA AC14K_M y su clave privada. LocalThings los usa para firmar un certificado de dispositivo para {host}.",
-        "data": {
-          "ca_cert_pem": "Certificado CA (PEM)",
-          "ca_key_pem": "Clave privada CA (PEM)"
-        },
-        "data_description": {
-          "ca_cert_pem": "Cadena de certificados CA AC14K_M codificada en PEM. Pega el contenido completo de tu PEM fullchain incluyendo todos los bloques BEGIN/END CERTIFICATE.",
-          "ca_key_pem": "Clave privada AC14K_M codificada en PEM. Pega el contenido completo incluyendo la cabecera y el pie BEGIN/END PRIVATE KEY."
-        }
-      },
-      "psk_owner": {
-        "title": "Clave precompartida de propietario",
-        "description": "Introduce la clave precompartida de propietario de {host}. La identidad es el UUID del propietario OCF, que se rellena si el electrodoméstico lo indica. LocalThings comprueba la clave contra el electrodoméstico, y registra qué electrodoméstico respondió, antes de añadirlo.\n\nLos electrodomésticos que usan una clave precompartida son algo que aún estamos intentando entender, y es probable que tengas problemas con ellos. [Obtención de credenciales]({guide_url}) describe lo que han probado otros propietarios hasta ahora para conseguir una clave, sus riesgos y cómo comprobar una antes de importarla.",
-        "data": {
-          "psk_identity": "Identidad (UUID del propietario)",
-          "psk_key": "Clave"
-        },
-        "data_description": {
-          "psk_key": "32 o 64 caracteres hexadecimales."
-        }
-      },
-      "psk_peer": {
-        "title": "Clave precompartida de par",
-        "description": "Introduce la credencial de par instalada en {host} junto a la propiedad de Samsung, tal como la indicó la herramienta que la instaló. Ni la identidad ni la clave se pueden leer del electrodoméstico. LocalThings comprueba la clave contra el electrodoméstico, y registra qué electrodoméstico respondió, antes de añadirlo.\n\nLos electrodomésticos que usan una clave precompartida son algo que aún estamos intentando entender, y es probable que tengas problemas con ellos. [Obtención de credenciales]({guide_url}) describe lo que han probado otros propietarios hasta ahora para conseguir una clave, sus riesgos y cómo comprobar una antes de importarla.",
-        "data": {
-          "psk_identity": "Identidad (UUID del par)",
-          "psk_key": "Clave"
-        },
-        "data_description": {
-          "psk_key": "32 o 64 caracteres hexadecimales."
-        }
-      },
-      "tv_service_offline": {
-        "title": "El servicio SmartThings del televisor está desactivado",
-        "description": "Si el televisor está apagado o en espera, enciéndalo y elija primero «Comprobar de nuevo sin cambiar el televisor».\n\nLa conexión con {host} funciona, pero el televisor indica que su propio servicio SmartThings está sin conexión y no comparte nada con LocalThings.\n\nEse servicio forma parte del software del televisor. Conecta el televisor con la aplicación SmartThings y también responde a LocalThings en la red local. Mientras está sin conexión, el televisor puede mostrar imagen y funcionar con normalidad y aun así ignorar todas las solicitudes.\n\nLocalThings puede enviar al televisor un comando para activar el servicio. En los dos modelos en los que hemos visto este problema, un televisor Q60C y un Smart Monitor M5, eso lo solucionó en 15 segundos.\n\nAntes de elegir, tenga en cuenta que el televisor también volverá a conectarse a la nube SmartThings de Samsung y que LocalThings no puede volver a desactivar el servicio. Si prefiere no hacerlo, deje el televisor como está y cierre esta ventana.\n\nEsto puede tardar un par de minutos.",
-        "menu_options": {
-          "tv_service_enable": "Activar el servicio y continuar",
-          "tv_service_retry": "Comprobar de nuevo sin cambiar el televisor"
-        }
-      },
-      "reconfigure": {
-        "title": "Cambiar la dirección del electrodoméstico",
-        "description": "Introduce la dirección IP actual del electrodoméstico. Todo lo demás se mantiene igual: sus entidades, su historial y sus automatizaciones se conservan.",
-        "data": {
-          "host": "Dirección IP",
-          "use_max_fragment_length": "Usar max_fragment_length"
-        },
-        "data_description": {
-          "host": "Dirección IP local de tu electrodoméstico Samsung (p. ej. 192.168.1.50).",
-          "use_max_fragment_length": "Marcado: usarlo siempre. Sin marcar: primero un handshake normal y max_fragment_length solo si agota el tiempo."
-        }
-      },
-      "confirm_unknown_type": {
-        "title": "Tipo de electrodoméstico no reconocido",
-        "description": "Este electrodoméstico informa del modelo «{model}», un tipo que LocalThings aún no reconoce. Se añadirá igualmente, pero solo con las capacidades comunes (alimentación, alarmas, etc. donde existan) en lugar del conjunto completo de su familia. Puedes ayudar a añadir soporte completo después descargando los diagnósticos de este dispositivo (Ajustes > Dispositivos y servicios > este dispositivo > el menú > Descargar diagnósticos) y reportándolos en una nueva incidencia. Envía para añadirlo de todos modos."
-      },
-      "legacy_token": {
-        "title": "Token del dispositivo",
-        "description": "Este electrodoméstico ({host}) usa la API local antigua de Samsung, que además del certificado necesita un token de dispositivo.\n\nDeja este campo vacío y envía el formulario para solicitar un token. Mientras Home Assistant espera, activa Remote Control, Smart Control o Smart Connect según el modelo y las instrucciones del manual. Tarda hasta un minuto y medio.\n\nAsegúrate de que el electrodoméstico pueda alcanzar Home Assistant en el puerto 8889. Si no puede, consigue un token de otra forma y pégalo aquí.",
-        "data": {
-          "device_token": "Token del dispositivo (vacío para solicitarlo)"
-        }
-      },
-      "reauth_confirm": {
-        "title": "Token del dispositivo rechazado",
-        "description": "{host} ya no acepta su token de dispositivo. Deja este campo vacío y envía para solicitar uno nuevo. Mientras Home Assistant espera, activa Remote Control, Smart Control o Smart Connect según el modelo y las instrucciones del manual. Asegúrate de que el electrodoméstico pueda alcanzar Home Assistant en el puerto 8889. Si no puede, consigue un token de otra forma y pégalo aquí.",
-        "data": {
-          "device_token": "Token del dispositivo (déjalo vacío para solicitar uno)"
-        }
-      },
-      "non_appliance_stack": {
-        "title": "No se encontró ningún electrodoméstico en esta dirección",
-        "description": "{host} respondió, pero solo con un servicio OCF auxiliar, no con el del propio electrodoméstico. Los electrodomésticos Samsung ejecutan este servicio auxiliar junto al suyo, y algunos solo dejan que responda él mientras están en reposo o en espera. LocalThings buscó el servicio del electrodoméstico y no lo encontró. Normalmente se debe a una de estas causas:\n\n- **El electrodoméstico está en reposo o en espera.** Despiértalo: enciende el televisor o la barra de sonido, o toca la pantalla o el panel de control. Luego vuelve a intentarlo en menos de un minuto.\n- **Home Assistant no ve el tráfico de descubrimiento del electrodoméstico.** Tiene que estar en la misma subred y VLAN. Un contenedor de Home Assistant en una red bridge de Docker no sirve: usa la red del host o una red macvlan.\n\nUna clave precompartida no servirá aquí. El servicio auxiliar rechaza cualquier credencial, así que la configuración tiene que llegar primero al servicio del propio electrodoméstico.",
-        "menu_options": {
-          "retry_probe": "Volver a intentarlo",
-          "user": "Introducir otra dirección"
-        }
-      },
-      "discovery_confirm": {
-        "title": "Electrodoméstico Samsung encontrado",
-        "description": "Home Assistant ha visto que un electrodoméstico en {host} se ha unido a tu red. ¿Quieres configurarlo con LocalThings?"
-      }
-    },
-    "error": {
-      "no_response": "No hubo respuesta de esa dirección IP: no llegó nada por ningún puerto del rango de la API local del electrodoméstico (UDP 49152-49160). Comprueba que la dirección IP sea correcta, que el electrodoméstico esté encendido y en la misma red que Home Assistant, y que ningún cortafuegos esté descartando el tráfico UDP hacia él. [Guía de solución de problemas]({troubleshooting_url})",
-      "ports_closed": "Esa dirección IP es accesible, pero rechazó activamente todos los puertos del rango de la API local (UDP 49152-49160) y no respondió nada por el canal de descubrimiento. Lo más probable es que no sea un electrodoméstico Samsung, o que sea uno sin la API local activada. Si la dirección es correcta, comprueba el tipo del electrodoméstico en [my.smartthings.com/advanced]({smartthings_url}): LocalThings no puede admitir uno que aparezca como MQTT, porque solo se conecta a la nube de Samsung. [Guía de solución de problemas]({troubleshooting_url})",
-      "no_dtls_server": "Los puertos del rango de la API local son accesibles en esa dirección, pero nada respondió a un saludo DTLS. Comprueba que la dirección IP pertenezca al electrodoméstico y no a otro dispositivo de tu red. Si la dirección es correcta, comprueba el tipo del electrodoméstico en [my.smartthings.com/advanced]({smartthings_url}): LocalThings no puede admitir uno que aparezca como MQTT, porque solo se conecta a la nube de Samsung. [Guía de solución de problemas]({troubleshooting_url})",
-      "exec_memory_denied": "Home Assistant no tiene permitido crear memoria ejecutable, que la biblioteca DTLS necesita para sus callbacks, así que ningún saludo pudo siquiera empezar. Es un ajuste del equipo donde corre Home Assistant, no un problema del electrodoméstico. En una instalación con systemd, pon MemoryDenyWriteExecute=no (o elimina la línea) en la unidad de servicio de Home Assistant y reinícialo. El ajuste deny_execmem de SELinux y los kernels reforzados pueden causar lo mismo. El registro de Home Assistant tiene el error exacto.",
-      "appliance_no_dtls": "Esa dirección es un electrodoméstico Samsung: se identificó como {model} por el canal de descubrimiento sin cifrar y anunció {port} como su puerto seguro, pero nunca completó un saludo DTLS en él. La dirección no es el problema. Comprueba si el Control remoto u otro ajuste similar está desactivado en el panel del electrodoméstico, y consulta el registro de Home Assistant para ver el fallo exacto.",
-      "non_appliance_stack": "Algo respondió en esa dirección IP, pero solo un servicio OCF auxiliar, no el del propio electrodoméstico. Si está en reposo o en espera, despiértalo y vuelve a intentarlo. Si no, Home Assistant tiene que estar en la misma subred y VLAN que el electrodoméstico, y no en una red bridge de Docker.",
-      "multiple_appliances": "Más de un electrodoméstico Samsung responde en esa dirección IP y LocalThings aún no puede elegir entre ellos. Infórmalo en el gestor de incidencias de LocalThings e incluye el registro de Home Assistant.",
-      "handshake_timeout": "El electrodoméstico respondió en su puerto de API local, pero no completó el saludo DTLS ni siquiera tras un reintento. Inténtalo de nuevo. Si sigue fallando, reiniciar el electrodoméstico libera las conexiones que aún mantiene; el registro de Home Assistant muestra el fallo exacto. [Guía de solución de problemas]({troubleshooting_url})",
-      "cert_rejected": "El electrodoméstico rechazó el certificado. Lo más probable es que el certificado y la clave de la CA no sean los de la CA AC14K_M en la que confía este electrodoméstico, o que no se correspondan entre sí. El registro de Home Assistant recoge la alerta exacta que envió el electrodoméstico.",
-      "psk_rejected": "El electrodoméstico rechazó la clave precompartida. La identidad o la clave son incorrectas, o pertenecen a otro electrodoméstico o a un propietario que ha cambiado desde entonces. El registro de Home Assistant contiene la alerta exacta. [Guía de solución de problemas]({troubleshooting_url})",
-      "identity_unproven": "La clave funcionó, pero el electrodoméstico no indicó su ID de dispositivo OCF por la conexión cifrada, así que LocalThings no puede confirmar qué electrodoméstico tiene la clave y no lo añadirá. Inténtalo de nuevo mientras el electrodoméstico esté activo. Si sigue ocurriendo, [abre una incidencia]({issues_url}) e incluye el registro de Home Assistant.",
-      "invalid_psk_identity": "Introduce la identidad como UUID, por ejemplo 12345678-1234-1234-1234-123456789abc.",
-      "psk_identity_zero_byte": "Este UUID contiene un byte cero que el transporte instalado no puede enviar. Mantén la identidad recuperada sin cambios.",
-      "invalid_psk_key": "Introduce la clave como 32 o 64 caracteres hexadecimales.",
-      "handshake_failed": "El electrodoméstico rechazó el saludo DTLS por un motivo no relacionado con el certificado, probablemente una incompatibilidad de protocolo o de cifrado. El registro de Home Assistant recoge la alerta exacta que envió.",
-      "cloud_unreachable": "No se pudo contactar con la pasarela en la nube de Samsung para obtener el UUID necesario para emitir el certificado de este dispositivo. Comprueba el acceso a internet de Home Assistant e inténtalo de nuevo.",
-      "unexpected_response": "La conexión con el dispositivo se estableció correctamente, pero no devolvió una descripción de dispositivo utilizable. Puede que no sea un electrodoméstico compatible con esta integración. El registro de Home Assistant recoge lo que envió.",
-      "tv_in_standby": "El televisor está en espera. Enciéndalo y vuelva a intentarlo.",
-      "tv_service_offline": "Se ha conectado con el televisor, pero su propio servicio SmartThings está sin conexión y sin él el televisor no comparte nada en la red local. Compruebe en la aplicación SmartThings que el televisor está conectado y vuelva a intentarlo.",
-      "tv_service_not_enabled": "El servicio SmartThings del televisor no se ha iniciado, por lo que el televisor sigue sin compartir nada con LocalThings. Apague y vuelva a encender el televisor, compruebe en la aplicación SmartThings que está conectado y vuelva a intentarlo. El registro de Home Assistant recoge lo que respondió el televisor.",
-      "cannot_connect": "No se puede conectar con el dispositivo. Comprueba que la dirección IP es correcta y que el electrodoméstico está encendido y conectado a tu red.",
-      "invalid_ca": "No se ha podido cargar el certificado CA o la clave privada. Comprueba que el contenido PEM sea correcto y que la clave coincida con el certificado.",
-      "unknown": "Error inesperado. Consulta los registros de Home Assistant para más detalles.",
-      "wrong_device": "Un electrodoméstico Samsung respondió en esa dirección, pero no es este: informó de una identidad distinta. Comprueba que la dirección corresponde a este electrodoméstico. Para añadir el otro, usa Añadir dispositivo.",
-      "token_not_received": "No llegó ningún token de dispositivo. Deja el campo vacío para intentarlo de nuevo. Mientras Home Assistant espera, activa Remote Control, Smart Control o Smart Connect según el modelo y las instrucciones del manual. Asegúrate de que el electrodoméstico pueda alcanzar Home Assistant en el puerto 8889. Si no puede, consigue un token de otra forma y pégalo aquí. [Guía de solución de problemas]({troubleshooting_url})",
-      "invalid_token": "El electrodoméstico rechazó ese token. Deja el campo vacío para solicitar uno nuevo.",
-      "callback_port_in_use": "El puerto 8889 ya está en uso en Home Assistant, normalmente por una solicitud de token que sigue esperando. Vuelve a intentarlo en un minuto y medio.",
-      "callback_cert_rejected": "El electrodoméstico devolvió la llamada en el puerto 8889, pero rechazó el certificado autofirmado de Home Assistant. Pega el certificado y la clave de la CA AC14K_M para que LocalThings firme uno que acepte; después, la solicitud de token se repetirá.",
-      "callback_ca_rejected": "El electrodoméstico devolvió la llamada en el puerto 8889, pero también rechazó el certificado firmado con AC14K_M. Pega un token obtenido de otra forma y consulta el registro de Home Assistant para ver el error del handshake."
-    },
-    "abort": {
-      "already_configured": "El dispositivo ya está configurado",
-      "already_in_progress": "La configuración ya está en curso",
-      "reconfigure_successful": "Dirección actualizada",
-      "no_entry_for_mac": "Ningún electrodoméstico configurado guarda esa dirección MAC",
-      "second_interface": "Otra interfaz de red de un electrodoméstico configurado, que sigue respondiendo en su dirección actual",
-      "reauth_successful": "El nuevo token funciona; el electrodoméstico se está reconectando.",
-      "reauth_unsupported": "Este electrodoméstico no tiene aquí ninguna credencial que renovar. Si dejó de responder, elimínalo y vuelve a añadirlo.",
-      "not_an_appliance": "En esa dirección no respondió nada con lo que LocalThings pueda comunicarse."
-    },
-    "progress": {
-      "probing": "Conectando con {host}. Puede tardar un par de minutos si el electrodoméstico responde despacio, y hasta unos cinco si LocalThings tiene que buscar su puerto.",
-      "legacy_token": "Esperando a que {host} envíe un token de dispositivo a Home Assistant por el puerto 8889. Mientras Home Assistant espera, activa Remote Control, Smart Control o Smart Connect según el modelo y las instrucciones del manual. Tarda hasta un minuto y medio."
-    }
-  },
-  "options": {
-    "step": {
-      "init": {
-        "title": "Opciones de LocalThings",
-        "menu_options": {
-          "settings": "Ajustes del dispositivo",
-          "subdevices": "Subdispositivos",
-          "cloud_courses": "Ciclos descargados",
-          "forget_learned_modes": "Olvidar los modos recordados",
-          "debug_write": "Depuración: escribir en un recurso",
-          "camera_casting": "Transmisión de cámaras",
-          "simple_popups": "Notificaciones emergentes",
-          "push_input_changes": "Cambios de entrada al instante",
-          "wake_mac": "Dirección Wake-on-LAN",
-          "freezer_door": "Puerta del congelador",
-          "power_correction": "Corrección de potencia"
-        }
-      },
-      "settings": {
-        "title": "Ajustes del dispositivo",
-        "description": "Algunos dispositivos aceptan ciertas escrituras (p. ej. la dosificación por defecto de detergente/suavizante en una lavadora) incluso cuando informan de control remoto desactivado. Por defecto, LocalThings bloquea cada escritura con un error claro cuando un dispositivo informa de control remoto desactivado, en lugar de dejar que el dispositivo la rechace en silencio. Solo actívalo si has confirmado que las escrituras funcionan de verdad en este dispositivo con el control remoto desactivado; si no, cambiarás ese error claro por un fallo silencioso.\n\nLa hora estimada de finalización se calcula desde que llega cada lectura del tiempo restante: al segundo en los dispositivos que informan segundos y al minuto más cercano en los demás. Una revisión inferior a aproximadamente el 5 % del tiempo restante se retiene, como máximo hasta el valor de cambio mínimo siguiente, reduciendo el ruido en el historial/registro de actividad. Ponlo a 0 para notificar cada cambio.\n\nAlgunos modelos notifican un modo que nunca incluyen entre los admitidos: por ejemplo, un aire acondicionado en modo Quiet que solo ofrece Off/Sleep/Speed. LocalThings recuerda cualquier modo así que detecte y lo sigue ofreciendo, de modo que quede seleccionable en cuanto el dispositivo haya estado en él al menos una vez. Desactívalo para ofrecer solo lo que el dispositivo anuncia; usa «Olvidar los modos recordados» en la pantalla anterior para borrar lo ya recordado. Un dispositivo de lavandería con ciclos descargados de la nube recibe aquí un aviso en cuanto informa de uno que Home Assistant aún no puede ofrecer -- algunos dispositivos informan de uno incluso si nunca has abierto tú mismo la pantalla \"Descarga de Programas\" de la app SmartThings. Desactiva esto para detener ese aviso y ocultar los ciclos descargados ya nombrados de la lista de ciclos; no se pierde nada de lo ya configurado, y al volver a activarlo reaparece de inmediato.",
-        "data": {
-          "bypass_remote_control_lock": "Permitir escrituras incluso cuando el control remoto se notifica como desactivado",
-          "finish_time_hysteresis_minutes": "Finalización estimada -- cambio mínimo (minutos)",
-          "learn_device_modes": "Recordar los modos que el dispositivo notifica pero no anuncia",
-          "cloud_courses_enabled": "Ofrecer ciclos descargados",
-          "port_search": "Buscar el dispositivo cuando cambie su puerto"
-        },
-        "data_description": {
-          "port_search": "Tras un corte de corriente, algunos aparatos vuelven en puertos nuevos y LocalThings recorre los puertos del dispositivo para encontrar el nuevo. Solo lento tarda más, pero sirve para un aparato que pierde solicitudes a la velocidad normal. Desactivado no busca nunca, para una red que detecta la búsqueda como un escaneo de puertos."
-        }
-      },
-      "subdevices": {
-        "title": "Subdispositivos",
-        "description": "Algunos electrodomésticos exponen más de un dispositivo: cada unidad interior de un sistema multisplit o cada cavidad de un horno doble. Otros informan de una ranura adicional que no corresponde a ningún hardware real y aparece como un dispositivo duplicado o vacío. Desmarca cualquier subdispositivo que no se corresponda con nada de tu electrodoméstico. Su dispositivo se elimina y la integración se recarga sin él; vuelve a marcarlo para recuperarlo.",
-        "data": {
-          "enabled_subdevices": "Conservar estos subdispositivos"
-        }
-      },
-      "forget_learned_modes": {
-        "title": "Olvidar los modos recordados",
-        "description": "Recordados actualmente: {codes}\n\nSon modos en los que este dispositivo se notificó a sí mismo sin incluirlos entre los admitidos; se conservan para que sigan siendo seleccionables. Olvidarlos es la solución si alguno resultó ser erróneo: cualquier modo que el dispositivo vuelva a notificar de verdad se recordará otra vez, salvo que además desactives «Recordar los modos que el dispositivo notifica pero no anuncia» en los ajustes del dispositivo."
-      },
-      "debug_write": {
-        "title": "Depuración: escribir en un recurso",
-        "description": "Herramienta para usuarios avanzados para precisar el comportamiento de escritura específico del dispositivo. Elige el recurso (href) sobre el que quieres escribir, o escribe uno personalizado que no esté en la lista. Esto omite el bloqueo de control remoto desactivado y envía exactamente los campos que proporciones; puede desconfigurar tu electrodoméstico, así que úsalo deliberadamente.",
-        "data": {
-          "href": "Recurso (href)"
-        }
-      },
-      "debug_edit": {
-        "title": "Escritura de depuración: {href}",
-        "description": "Valor actual de `{href}`:\n```\n{current_value}\n```\nIntroduce SOLO el/los campo(s) que quieras cambiar a continuación. Lo que introduzcas se envía al dispositivo tal cual (una actualización parcial); NO se fusiona con los campos mostrados arriba, así que no pegues el valor completo. Cuida los tipos: una cadena numérica como \"1\" debe seguir entre comillas -- un 1 sin comillas se envía como entero, que algunos dispositivos rechazan.",
-        "data": {
-          "payload": "Contenido a escribir"
-        }
-      },
-      "debug_result": {
-        "title": "Resultado de la escritura de depuración",
-        "description": "El dispositivo devolvió el código CoAP {code}. Una clase 2.xx significa que la escritura fue aceptada; 4.xx/5.xx significa que fue rechazada. El recurso ahora dice:\n```\n{new_value}\n```\nSi el valor no ha cambiado, es probable que el dispositivo haya descartado la escritura. Elige qué hacer a continuación:",
-        "menu_options": {
-          "debug_write": "Escribir otro recurso",
-          "finish": "Finalizar"
-        }
-      },
-      "cloud_manual": {
-        "title": "Ciclos descargados",
-        "description": "Este dispositivo tiene al menos {total} ciclos descargados; se han detectado {found} hasta ahora.\n\nLos ajustes de un ciclo descargado solo son visibles mientras ese ciclo está cargado, y el dispositivo nunca informa de sus nombres. Para añadir los que faltan ({pending}): en la app SmartThings (no en el dispositivo), abre este dispositivo y toca \"Descarga de Programas\" -- una fila aparte de \"Ciclo\", más abajo en la pantalla, y la que importa aquí. Ve pasando por cada programa descargado uno a uno, deteniéndote unos segundos en cada uno para que LocalThings pueda detectarlo, y vuelve aquí.\n\nDa a cada uno el nombre que quieras ver en Home Assistant. Deja un nombre en blanco para mantener ese ciclo fuera de la lista de ciclos. Los nombres deben ser únicos.\n\nDescarga de Programas es el programa de este dispositivo que ejecuta un ciclo descargado. Se detecta automáticamente, pero confírmalo aquí antes de usarlo: seleccionar un ciclo descargado escribe este código de programa en el dispositivo.",
-        "data": {
-          "download_course": "Código de programa de Descarga de Programas"
-        }
-      },
-      "cloud_courses": {
-        "title": "Ciclos descargados",
-        "description": "La configuración guiada te acompaña: en la app SmartThings (no en el dispositivo), abre este dispositivo y toca \"Descarga de Programas\" -- una fila aparte de \"Ciclo\", más abajo en la pantalla, y la que importa aquí. Elige un ciclo allí, vuelve aquí y ponle nombre en cuanto se detecte, uno por uno.\n\nEditar nombres muestra todo lo encontrado hasta ahora de una vez — úsalo más adelante para renombrar o corregir algo. Nombrar funciona en cualquier caso, pero un ciclo con nombre solo se ofrece como ciclo seleccionable mientras \"Ofrecer ciclos descargados\" esté activado en los ajustes del dispositivo.",
-        "menu_options": {
-          "cloud_guided": "Configuración guiada",
-          "cloud_manual": "Editar nombres"
-        }
-      },
-      "cloud_wait": {
-        "title": "Ciclos descargados"
-      },
-      "cloud_name": {
-        "title": "Nombra este ciclo",
-        "description": "La ranura \"Descarga de Programas\" del dispositivo ahora tiene un ciclo nuevo (ranura {slot}) e informa de {remaining} restantes.\n\nDale el nombre que quieras ver en Home Assistant y luego, en la pantalla \"Descarga de Programas\" de la app SmartThings, elige el siguiente que no esté ya marcado como \"Descargado\". Déjalo en blanco para mantener este ciclo fuera de la lista.\n\nNombrados hasta ahora ({named} de {total}): {named_list}\n\nLos nombres deben ser únicos. Puedes cerrar este cuadro de diálogo cuando quieras — los nombres se guardan sobre la marcha.",
-        "data": {
-          "name": "Nombre",
-          "download_course": "Código de programa de Descarga de Programas"
-        }
-      },
-      "cloud_timeout": {
-        "title": "No se seleccionó ningún ciclo",
-        "description": "No ha cambiado nada en el dispositivo. Asegúrate de haber tocado \"Descarga de Programas\" en la app SmartThings -- una fila aparte de \"Ciclo\", más abajo en la pantalla -- y de haber elegido uno que no estuviera ya marcado como \"Descargado\", y luego tocado Hecho.\n\nNombrados hasta ahora ({named} de {total}): {named_list}\n\nTodo lo nombrado hasta ahora ya está guardado.",
-        "menu_options": {
-          "cloud_guided": "Esperar de nuevo",
-          "cloud_finish": "Finalizar"
-        }
-      },
-      "camera_casting": {
-        "title": "Transmisión de cámaras con baja latencia",
-        "description": "Cuando envías una cámara a este televisor, Home Assistant la sirve normalmente a través de su propio stream, que el televisor almacena en búfer unos 20 segundos. Actívalo para que LocalThings ejecute ffmpeg y sirva la cámara por sí mismo, lo que reduce el retraso a unos pocos segundos.\n\nEsto añade dos endpoints al servidor web de Home Assistant. El televisor abre el stream con un enlace aleatorio de un solo uso, porque no puede iniciar sesión. Déjalo desactivado salvo que envíes cámaras y el retraso te importe: nada más del televisor lo necesita. Requiere ffmpeg y una URL de Home Assistant accesible desde el televisor.",
-        "data": {
-          "camera_casting": "Enviar cámaras a través de LocalThings (ffmpeg)"
-        }
-      },
-      "simple_popups": {
-        "title": "Notificaciones emergentes",
-        "description": "Algunos televisores de 2024 y 2025 aceptan los mensajes enviados a su entidad Notificaciones, pero nunca los muestran. Si es el caso del tuyo, activa esta opción. LocalThings mostrará cada mensaje como una ventana emergente sencilla que se cierra sola a los pocos segundos.\n\nDéjala desactivada si las notificaciones ya aparecen en tu televisor.",
-        "data": {
-          "simple_popups": "Mostrar las notificaciones como ventanas emergentes sencillas"
-        }
-      },
-      "push_input_changes": {
-        "title": "Cambios de entrada al instante",
-        "description": "Con esta opción activada, Home Assistant muestra un cambio de entrada de este televisor en aproximadamente un segundo, en lugar de en la siguiente consulta.\n\nEl televisor envía estos cambios a un solo receptor. Mientras esta opción esté activada, ese receptor es Home Assistant, así que la app SmartThings deja de recibir los cambios de entrada y de reproducción de este televisor. Después de desactivarla, apaga y vuelve a encender el televisor para que la app SmartThings vuelva a recibirlos.",
-        "data": {
-          "push_input_changes": "Enviar los cambios de entrada a Home Assistant"
-        }
-      },
-      "wake_mac": {
-        "title": "Dirección Wake-on-LAN",
-        "description": "LocalThings enciende este dispositivo enviando un paquete Wake-on-LAN a todas las direcciones MAC que conoce de él. Si no se enciende, introduce la dirección MAC que sí funciona y el paquete se enviará solo a esa. Déjalo vacío para elegirla automáticamente.",
-        "data": {
-          "wake_mac": "Dirección MAC"
-        }
-      },
-      "freezer_door": {
-        "title": "Puerta del congelador",
-        "description": "Activa esta opción solo si la puerta del congelador aparece como abierta cuando solo está abierta la del frigorífico, y como cerrada cuando ambas están abiertas. LocalThings deduce entonces el estado real de la puerta del congelador a partir de las dos lecturas. Ese estado se actualiza unos 2 segundos más tarde.",
-        "data": {
-          "freezer_door_xor": "Deducir la puerta del congelador a partir de las lecturas de ambas puertas"
-        }
-      },
-      "power_correction": {
-        "title": "Corrección de potencia",
-        "description": "Algunos frigoríficos indican unas 15 veces más potencia de la que consumen. LocalThings compara la potencia con el contador de energía, lo que tarda al menos un día, y te pregunta antes de corregir nada.\n\nFactor en uso: {factor}\n\nActivar o desactivar la corrección provoca un salto en el historial de potencia. Al medir de nuevo se olvida el factor y se muestra la potencia sin corregir hasta que aceptes uno nuevo.",
-        "data": {
-          "power_correction": "Corregir la potencia cuando aparece demasiado alta",
-          "restart_power_calibration": "Olvidar el factor y medir de nuevo"
-        }
-      }
-    },
-    "error": {
-      "empty_payload": "Introduce al menos un campo para escribir.",
-      "write_failed": "La escritura falló. Consulta los registros de Home Assistant para más detalles.",
-      "cloud_course_name_duplicate": "Dos ciclos tienen el mismo nombre. Los nombres deben ser únicos.",
-      "cloud_course_unknown_course": "Ese programa no es uno que ofrezca este dispositivo. Elige uno de la lista.",
-      "invalid_mac": "Introduce una dirección MAC como 12:34:56:78:9a:bc."
-    },
-    "abort": {
-      "not_loaded": "Este dispositivo aún no está conectado. Inténtalo de nuevo cuando se haya cargado."
-    },
-    "progress": {
-      "cloud_wait": "En la app SmartThings (no en el dispositivo), abre este dispositivo y toca \"Descarga de Programas\" -- una fila aparte de \"Ciclo\", más abajo en la pantalla, que solo lista los ciclos que se pueden detectar así. Elige uno que no esté ya marcado como \"Descargado\" y toca Hecho.\n\nEl dispositivo no necesita estar cerca ni ejecutando el ciclo -- solo encendido y conectado.\n\nNombrados hasta ahora ({named} de {total}): {named_list}\n\nPuedes cerrar este cuadro de diálogo en cualquier momento — los nombres se guardan sobre la marcha."
-    }
-  },
-  "issues": {
-    "device_gap": {
-      "title": "Cobertura de capacidades incompleta para {device_name}",
-      "description": "A este dispositivo le falta cobertura completa de capacidades. O su tipo de electrodoméstico no fue reconocido, o algunos de los recursos que expone aún no están modelados. Seguirá funcionando con lo que ya está soportado. Primero, actualiza LocalThings a la última versión y reinicia Home Assistant, porque puede que ya cubra este dispositivo. Puedes ayudar a ampliar el soporte yendo a Ajustes > Dispositivos y servicios > {device_name} > el menú (arriba a la derecha) > Descargar diagnósticos, y reportándolo con la plantilla de incidencia enlazada."
-    },
-    "likely_stuck": {
-      "title": "{device_name} sigue rechazando las conexiones",
-      "description": "{device_name} está en la red, pero ha rechazado todas las conexiones durante varios minutos, así que es probable que su módulo de red esté bloqueado. LocalThings lo intenta ahora con menos frecuencia y sus entidades no estarán disponibles hasta que acepte una conexión.\n\nCorta la corriente del aparato durante 30 segundos y vuelve a conectarla. Este aviso desaparece cuando LocalThings se conecta.\n\nSi sigue ocurriendo, infórmalo con una descarga de diagnósticos: Ajustes > Dispositivos y servicios > {device_name} > el menú (arriba a la derecha) > Descargar diagnósticos."
-    },
-    "cloud_courses_undiscovered": {
-      "title": "Ciclos descargados sin configurar para {device_name}",
-      "description": "{device_name} tiene {pending} de {total} ciclos descargados que Home Assistant todavía no puede ofrecer. Un ciclo descargado solo se puede usar una vez que el dispositivo se ha visto con él cargado -- en la pantalla \"Descarga de Programas\" de la app SmartThings, no en la de \"Ciclo\" -- y le has dado un nombre.\n\nPara configurarlos, ve a Ajustes > Dispositivos y servicios > LocalThings > {device_name} > Configurar > Ciclos descargados y sigue las instrucciones que aparecen allí.\n\n¿No usas ciclos descargados? Ve a Configurar > Ajustes del dispositivo y desactiva \"Ofrecer ciclos descargados\" para silenciar este aviso definitivamente."
-    },
-    "removed_entities": {
-      "title": "Entidades eliminadas de {device_name}",
-      "description": "LocalThings ha eliminado de {device_name} entidades que ya no proporciona, normalmente porque en esta versión pasaron a ser otro tipo de entidad. Estas automatizaciones y scripts aún hacen referencia a ellas:\n\n{entities}\n\nActualízalos para usar las entidades de reemplazo de la página del dispositivo y luego descarta este aviso."
-    },
-    "freezer_door_encoded": {
-      "title": "La puerta del congelador de {device_name} podría mostrarse mal",
-      "fix_flow": {
-        "step": {
-          "freezer_open": {
-            "title": "Comprobar la puerta del congelador de {device_name}",
-            "description": "Cada vez que se abre o se cierra la puerta del frigorífico, en Home Assistant también cambia la del congelador. Algunos frigoríficos informan de sus puertas de esta forma, y LocalThings puede deducir a partir de ello el estado real de la puerta del congelador.\n\nUna prueba breve muestra si el tuyo es uno de ellos. Abre solo la puerta del congelador, déjala abierta y continúa. La comprobación tarda unos segundos."
-          },
-          "both_open": {
-            "title": "Comprobar la puerta del congelador de {device_name}",
-            "description": "Deja abierta la puerta del congelador, abre también la del frigorífico y continúa."
-          }
-        },
-        "error": {
-          "fridge_open": "La puerta del frigorífico aparece como abierta. Ciérrala, deja abierta la del congelador e inténtalo de nuevo.",
-          "freezer_closed": "La puerta del congelador aún no aparece como abierta. Ábrela e inténtalo de nuevo.",
-          "fridge_closed": "La puerta del frigorífico aún no aparece como abierta. Mantén ambas puertas abiertas e inténtalo de nuevo.",
-          "unsettled": "Las puertas cambiaron durante la prueba. Déjalas como están e inténtalo de nuevo.",
-          "cannot_read": "LocalThings no pudo leer las puertas. Comprueba que el frigorífico esté conectado e inténtalo de nuevo."
-        },
-        "abort": {
-          "not_encoded": "La puerta del congelador aparece como abierta con ambas puertas abiertas, así que este frigorífico no informa de sus puertas de esa forma. No se ha cambiado nada y LocalThings no volverá a preguntar.\n\nAún puedes cambiar esto para {device_name} en Configurar > Puerta del congelador.",
-          "not_loaded": "Este dispositivo aún no está conectado. Inténtalo de nuevo cuando se haya cargado."
-        }
-      }
-    },
-    "power_too_high": {
-      "title": "La potencia de {device_name} aparece demasiado alta",
-      "fix_flow": {
-        "step": {
-          "init": {
-            "title": "¿Corregir la potencia de {device_name}?",
-            "description": "Este frigorífico indica unas {factor} veces más potencia de la que resulta de su propio contador de energía. De media indicó {reported} W, mientras que el contador muestra unos {counted} W.\n\nLocalThings puede dividir la potencia por este factor. El historial de potencia mostrará entonces una bajada brusca, porque los valores ya registrados no cambian. El total de energía sigue igual.\n\nLocalThings sigue afinando el factor durante unos días y después ya no lo cambia. Puedes desactivar la corrección en Configurar > Corrección de potencia.",
-            "menu_options": {
-              "apply": "Corregir la potencia",
-              "decline": "Dejarla como está y no volver a preguntar"
-            }
-          }
-        },
-        "abort": {
-          "not_needed": "Las últimas lecturas ya no muestran una potencia demasiado alta, así que no se ha cambiado nada.",
-          "not_loaded": "Este dispositivo aún no está conectado. Inténtalo de nuevo cuando se haya cargado."
-        }
-      }
-    }
-  },
-  "exceptions": {
-    "range_unit_unavailable": {
-      "message": "Activa el control remoto y espera a que el horno y la placa estén inactivos antes de cambiar la unidad."
-    },
-    "cleaning_requires_off": {
-      "message": "Apaga el aire acondicionado antes de iniciar un ciclo de limpieza."
-    },
-    "cleaning_power_updating": {
-      "message": "Espera a que se actualice el estado de encendido del aire acondicionado y vuelve a intentarlo."
-    },
-    "cleaning_power_unknown": {
-      "message": "No se puede confirmar el estado de encendido del aire acondicionado. Comprueba la conexión y vuelve a intentarlo."
-    },
-    "freeze_wash_not_idle": {
-      "message": "Espera a que Freeze Wash esté inactivo antes de volver a iniciarlo."
-    },
-    "remote_control_disabled": {
-      "message": "El control remoto está desactivado en este dispositivo. Consulta el manual de tu electrodoméstico para saber cómo activar el control remoto antes de que Home Assistant pueda controlarlo."
-    },
-    "oven_mode_idle_not_selectable": {
-      "message": "NoOperation es lo que indica el horno cuando está inactivo. No se puede seleccionar como modo; cancela la cocción desde el panel del horno."
-    },
-    "debug_payload_empty": {
-      "message": "El contenido de la escritura de depuración debe ser un objeto no vacío."
-    },
-    "debug_batch_too_many_elements": {
-      "message": "Una carga por lotes debe tener entre 1 y {max} elementos."
-    },
-    "debug_batch_element_invalid": {
-      "message": "Cada elemento del lote debe ser un objeto con href, y un rep que sea un objeto si está presente."
-    },
-    "resource_href_required": {
-      "message": "Se requiere un recurso (href)."
-    },
-    "write_href_query": {
-      "message": "Una escritura no puede llevar una consulta: {href} tiene una. Escribe en la ruta sin ella."
-    },
-    "bubble_soak_unavailable_for_cycle": {
-      "message": "El remojo con burbujas no está disponible en el ciclo seleccionado."
-    },
-    "quick_drive_unavailable_for_cycle": {
-      "message": "QuickDrive no está disponible para el ciclo seleccionado."
-    },
-    "pre_wash_unavailable_for_cycle": {
-      "message": "El prelavado no está disponible en el ciclo seleccionado."
-    },
-    "intensive_unavailable_for_cycle": {
-      "message": "El modo intensivo no está disponible en el ciclo seleccionado."
-    },
-    "command_failed": {
-      "message": "El comando para {href} falló incluso después de reconectar: {error}"
-    },
-    "cook_start_unconfirmed": {
-      "message": "No se pudo confirmar el inicio de la cocción y no se volvió a intentar. Compruebe el aparato antes de intentarlo de nuevo. Detalles: {error}"
-    },
-    "command_refused": {
-      "message": "El electrodoméstico rechazó el comando para {href}: {error}"
-    },
-    "command_not_confirmed": {
-      "message": "El comando para {href} se envió con el control remoto desactivado, pero el electrodoméstico aún no lo refleja. Si no responde, activa el control remoto en el electrodoméstico."
-    },
-    "debug_read_failed": {
-      "message": "La lectura desde {href} falló: {error}"
-    },
-    "observe_duration_out_of_range": {
-      "message": "La duración debe ser mayor que 0 y como máximo {max} segundos."
-    },
-    "observe_not_supported": {
-      "message": "La interfaz de este electrodoméstico no admite observar recursos."
-    },
-    "observe_query_while_observed": {
-      "message": "Esta integración ya observa {href}, así que no se puede volver a observar con una consulta."
-    },
-    "observe_in_progress": {
-      "message": "Otra llamada ya está observando {href}. Espera a que termine."
-    },
-    "debug_observe_failed": {
-      "message": "No se pudo observar {href}: {error}"
-    },
-    "debug_too_many_writes": {
-      "message": "Proporciona entre 1 y 10 escrituras."
-    },
-    "debug_settle_out_of_range": {
-      "message": "settle debe estar entre 0 y 30 segundos."
-    },
-    "debug_verify_after_out_of_range": {
-      "message": "verify_after debe estar entre 0 y 60 segundos."
-    },
-    "service_device_target_invalid": {
-      "message": "Este servicio requiere exactamente un dispositivo de destino."
-    },
-    "service_device_not_found": {
-      "message": "No se encontró ningún dispositivo coincidente para ese destino."
-    },
-    "service_device_not_loaded": {
-      "message": "Este dispositivo aún no está conectado. Vuelve a intentarlo cuando se haya cargado."
-    },
-    "cook_start_not_supported": {
-      "message": "Este aparato no indica ningún modo que se pueda iniciar a distancia, así que Home Assistant no puede iniciarlo."
-    },
-    "cook_start_not_idle": {
-      "message": "El aparato ya está cocinando. Deténgalo primero, o cambie la temperatura y el tiempo mientras funciona."
-    },
-    "cook_mode_required": {
-      "message": "Elija primero un modo de cocción. Este aparato se puede iniciar en: {startable}."
-    },
-    "cook_mode_not_startable": {
-      "message": "{mode} no se puede iniciar a distancia en este aparato. Se puede iniciar en: {startable}."
-    },
-    "cook_mode_unavailable": {
-      "message": "{mode} no está disponible ahora en esta cavidad. Se puede iniciar: {startable}."
-    },
-    "cook_temperature_not_supported": {
-      "message": "{mode} no admite temperatura."
-    },
-    "cook_temperature_required": {
-      "message": "{mode} necesita una temperatura."
-    },
-    "cook_temperature_not_a_choice": {
-      "message": "{mode} solo admite {choices}."
-    },
-    "cook_temperature_out_of_range": {
-      "message": "{mode} admite una temperatura de {min} a {max}."
-    },
-    "cook_duration_not_supported": {
-      "message": "{mode} no admite tiempo de cocción."
-    },
-    "cook_duration_required": {
-      "message": "{mode} necesita un tiempo de cocción."
-    },
-    "cook_duration_out_of_range": {
-      "message": "{mode} admite un tiempo de cocción de {min} a {max}."
-    },
-    "extra_rinse_unavailable_for_cycle": {
-      "message": "El aclarado extra no está disponible en el ciclo seleccionado."
-    },
-    "paired_hood_fan_off": {
-      "message": "Encienda el ventilador de la campana extractora antes de programar su temporizador de apagado."
-    },
-    "vacuum_unsupported_fan_speed": {
-      "message": "Este robot aspirador no admite la potencia de succión {fan_speed}."
-    },
-    "vacuum_unsupported_command": {
-      "message": "Este robot aspirador no incluye {command} entre sus comandos admitidos."
-    },
-    "vacuum_command_params": {
-      "message": "Los comandos del robot aspirador no admiten parámetros."
-    },
-    "media_option_not_supported": {
-      "message": "El dispositivo no ofrece esa opción en este momento."
-    },
-    "unknown_remote_command": {
-      "message": "Comando de mando desconocido: {command}"
-    },
-    "remote_power_unavailable": {
-      "message": "El control de encendido no está disponible para este dispositivo"
-    },
-    "tv_off": {
-      "message": "El televisor está apagado. Enciéndalo primero."
-    },
-    "wake_on_lan_failed": {
-      "message": "No se pudo enviar Wake-on-LAN al televisor: {error}"
-    },
-    "unsupported_media_type": {
-      "message": "Este televisor puede reproducir canales, apps, imágenes, archivos de vídeo, streams HLS, cámaras y vídeos de YouTube (channel, app, image, video, url o youtube), no {media_type}."
-    },
-    "invalid_channel_number": {
-      "message": "{channel} no es un número de canal; usa dígitos como 5 o 5-1."
-    },
-    "invalid_app_id": {
-      "message": "Indica el id de la app (p. ej. kIciSQlYEM.plex) o el nombre de una app que el televisor ya haya abierto."
-    },
-    "search_unsupported": {
-      "message": "Este dispositivo no puede buscar; solo pueden los televisores Samsung."
-    },
-    "invalid_media_url": {
-      "message": "{url} no es un enlace http(s) a una imagen, un archivo de vídeo o un stream HLS, ni un enlace o id de vídeo de YouTube (los streams MJPEG y los manifiestos DASH .mpd no son compatibles)."
-    },
-    "cast_unsupported": {
-      "message": "Este dispositivo no puede mostrar imágenes ni reproducir vídeos de YouTube."
-    },
-    "notify_unsupported": {
-      "message": "Este dispositivo no puede mostrar notificaciones."
-    },
-    "notify_message_empty": {
-      "message": "El mensaje de la notificación está vacío."
-    },
-    "audio_notification_unsupported": {
-      "message": "Este dispositivo no puede reproducir notificaciones de audio."
-    },
-    "audio_notification_media_type": {
-      "message": "La barra de sonido reproduce audio como notificación (music, url o un tipo audio/*), no {media_type}."
-    },
-    "audio_notification_invalid_url": {
-      "message": "{url} no es un enlace http(s) a un archivo de audio."
-    },
-    "audio_notification_conversion_failed": {
-      "message": "No se pudo convertir el audio para la barra de sonido: {error}"
-    },
-    "audio_notification_no_url": {
-      "message": "Home Assistant no tiene una URL local desde la que la barra de sonido pueda descargar el audio. Configura la URL de la red local en Ajustes > Sistema > Red."
-    },
-    "settings_unsupported": {
-      "message": "Este dispositivo no tiene un menú de ajustes de TV que se pueda controlar."
-    },
-    "apps_unsupported": {
-      "message": "Este dispositivo no guarda una lista de aplicaciones de TV."
-    },
-    "invalid_ask": {
-      "message": "extra.ask debe ser true o false, no {value}."
-    },
-    "camera_timeout": {
-      "message": "La cámara {camera} tardó demasiado en responder."
-    },
-    "wake_on_lan_no_route": {
-      "message": "No se pudo enviar Wake-on-LAN al televisor: no hay ruta de red a {targets}."
-    },
-    "setpoint_not_adjustable": {
-      "message": "La bomba de calor no acepta una temperatura objetivo en su modo actual. Cambia la zona a Calor para fijarla."
-    }
-  },
   "entity": {
     "binary_sensor": {
       "compressor": {
@@ -650,6 +15,9 @@
       },
       "zone1_flow": {
         "name": "Caudal de agua de la zona 1"
+      },
+      "auto_clean_running": {
+        "name": "Limpieza automática en curso"
       },
       "after_run_active": {
         "name": "Activo tras finalizar"
@@ -785,9 +153,6 @@
       },
       "delay_wash_set": {
         "name": "Fin diferido programado"
-      },
-      "auto_clean_running": {
-        "name": "Limpieza automática en curso"
       },
       "stick_ble_connected": {
         "name": "Aspiradora conectada por BLE"
@@ -1264,6 +629,9 @@
           "0e": "Lavado IA",
           "07": "Prelavado intenso",
           "8d": "Ollas y sartenes",
+          "85": "Delicado",
+          "0c": "Express",
+          "0d": "Autolimpieza",
           "8e": "Plástico",
           "8f": "Cuidado del bebé",
           "82": "Automático",
@@ -1272,9 +640,6 @@
           "a8": "Express",
           "8c": "Extra silencioso",
           "88": "Autolimpieza",
-          "85": "Delicado",
-          "0c": "Express",
-          "0d": "Autolimpieza",
           "87": "Solo aclarado",
           "01": "Prelavado",
           "13": "Vasos y copas"
@@ -1291,6 +656,9 @@
           "0e": "Lavado IA",
           "07": "Prelavado intenso",
           "8d": "Ollas y sartenes",
+          "85": "Delicado",
+          "0c": "Express",
+          "0d": "Autolimpieza",
           "8e": "Plástico",
           "8f": "Cuidado del bebé",
           "82": "Automático",
@@ -1299,9 +667,6 @@
           "a8": "Express",
           "8c": "Extra silencioso",
           "88": "Autolimpieza",
-          "85": "Delicado",
-          "0c": "Express",
-          "0d": "Autolimpieza",
           "87": "Solo aclarado",
           "01": "Prelavado"
         }
@@ -1317,6 +682,9 @@
           "0e": "Lavado IA",
           "07": "Prelavado intenso",
           "8d": "Ollas y sartenes",
+          "85": "Delicado",
+          "0c": "Express",
+          "0d": "Cuidado de la máquina",
           "8e": "Plástico",
           "8f": "Cuidado del bebé",
           "82": "Automático",
@@ -1325,9 +693,6 @@
           "a8": "Express",
           "8c": "Extra silencioso",
           "88": "Autolimpieza",
-          "85": "Delicado",
-          "0c": "Express",
-          "0d": "Cuidado de la máquina",
           "87": "Solo aclarado",
           "01": "Prelavado",
           "13": "Vasos y copas"
@@ -1463,8 +828,10 @@
           "23": "Secado rápido 35'",
           "24": "Aire frío",
           "25": "Aire tibio",
+          "26": "Aireación",
           "27": "Secado por tiempo",
           "29": "Secado IA",
+          "2a": "Cuidado higiénico+",
           "1a": "Lana",
           "1b": "Ropa de cama",
           "1c": "Camisas",
@@ -1477,8 +844,6 @@
           "51": "Eco algodón",
           "53": "Secado IA+",
           "4e": "Autosecado",
-          "26": "Aireación",
-          "2a": "Cuidado higiénico+",
           "02": "Secado IA",
           "03": "Súper velocidad",
           "05": "Ropa de cama",
@@ -1724,13 +1089,13 @@
           "kimchi_storage_crunfch": "Kimchi crujiente",
           "kimchi_storage_buy": "Kimchi comprado",
           "storage_fridge_normal": "Frigorífico",
-          "storage_fridge": "Frigorífico",
           "storage_fridge_cold": "Frigorífico, fuerte",
           "storage_fridge_warm": "Frigorífico, suave",
+          "storage_fridge": "Frigorífico",
           "storage_freezer_normal": "Congelador",
-          "storage_freezer": "Congelador",
           "storage_freezer_cold": "Congelador, fuerte",
           "storage_freezer_warm": "Congelador, suave",
+          "storage_freezer": "Congelador",
           "kimchi_ripe_low_temp": "Maduración kimchi, baja temperatura",
           "kimchi_ripe_normal_temp": "Maduración kimchi, temperatura ambiente",
           "kimchi_ripe_kkakdugi": "Maduración kkakdugi",
@@ -1882,6 +1247,17 @@
           "1200": "1200 rpm",
           "1400": "1400 rpm",
           "1600": "1600 rpm"
+        }
+      },
+      "dryer_temperature": {
+        "name": "Temperatura de secado",
+        "state": {
+          "none": "Ninguna",
+          "extra_low": "Extra bajo",
+          "low": "Baja",
+          "medium_low": "Media / Baja",
+          "medium": "Media",
+          "high": "Alta"
         }
       },
       "wash_temperature": {
@@ -2332,17 +1708,6 @@
           "custom": "Personalizado"
         }
       },
-      "dryer_temperature": {
-        "name": "Temperatura de secado",
-        "state": {
-          "none": "Ninguna",
-          "extra_low": "Extra bajo",
-          "low": "Baja",
-          "medium_low": "Media / Baja",
-          "medium": "Media",
-          "high": "Alta"
-        }
-      },
       "cleaning_mode": {
         "name": "Modo de limpieza",
         "state": {
@@ -2447,8 +1812,10 @@
           "23": "Secado rápido 35'",
           "24": "Aire frío",
           "25": "Aire tibio",
+          "26": "Aireación",
           "27": "Secado por tiempo",
           "29": "Secado IA",
+          "2a": "Cuidado higiénico+",
           "1a": "Lana",
           "1b": "Ropa de cama",
           "1c": "Camisas",
@@ -2461,8 +1828,6 @@
           "51": "Eco algodón",
           "53": "Secado IA+",
           "4e": "Autosecado",
-          "26": "Aireación",
-          "2a": "Cuidado higiénico+",
           "02": "Secado IA",
           "03": "Súper velocidad",
           "05": "Ropa de cama",
@@ -2525,6 +1890,9 @@
           "middle": "Medio",
           "far": "Lejos"
         }
+      },
+      "auto_clean_progress": {
+        "name": "Progreso de limpieza automática"
       },
       "after_run_progress": {
         "name": "Progreso tras finalizar"
@@ -2999,9 +2367,6 @@
           "icestatus_stop": "Inactiva",
           "icestatus_run": "Haciendo hielo"
         }
-      },
-      "auto_clean_progress": {
-        "name": "Progreso de limpieza automática"
       },
       "zone_temperature": {
         "name": "Temperatura de zona"
@@ -3577,11 +2942,11 @@
       "wrinkle_prevent": {
         "name": "Prevención de arrugas"
       },
-      "away_mode": {
-        "name": "Modo ausencia"
-      },
       "zone_power": {
         "name": "Alimentación de zona"
+      },
+      "away_mode": {
+        "name": "Modo ausencia"
       },
       "watertank_light": {
         "name": "Luz del depósito de agua"
@@ -3798,6 +3163,659 @@
       "notification": {
         "name": "Notificaciones"
       }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Añadir electrodoméstico Samsung",
+        "description": "Introduce la dirección IP de tu electrodoméstico Samsung. Deja el campo vacío para buscar en tu red, o introduce un rango como 192.168.20.0/24 para buscar en él. LocalThings lo configura automáticamente con un certificado autofirmado; la mayoría de los electrodomésticos no necesitan nada más.",
+        "data": {
+          "host": "Dirección IP",
+          "use_max_fragment_length": "Usar max_fragment_length"
+        },
+        "data_description": {
+          "host": "Dirección IP local de tu electrodoméstico Samsung (p. ej. 192.168.1.50).",
+          "use_max_fragment_length": "Para electrodomésticos que se desconectan del Wi-Fi durante la configuración. La configuración ya lo intenta sola si el handshake agota el tiempo; márcalo para usarlo desde el principio."
+        }
+      },
+      "user_reuse": {
+        "title": "Añadir electrodoméstico Samsung",
+        "description": "Introduce la dirección IP de tu electrodoméstico Samsung. Deja el campo vacío para buscar en tu red, o introduce un rango como 192.168.20.0/24 para buscar en él. Se reutilizarán las credenciales CA de un electrodoméstico LocalThings existente.",
+        "data": {
+          "host": "Dirección IP",
+          "use_max_fragment_length": "Usar max_fragment_length"
+        },
+        "data_description": {
+          "host": "Dirección IP local de tu electrodoméstico Samsung (p. ej. 192.168.1.50).",
+          "use_max_fragment_length": "Para electrodomésticos que se desconectan del Wi-Fi durante la configuración. La configuración ya lo intenta sola si el handshake agota el tiempo; márcalo para usarlo desde el principio."
+        }
+      },
+      "credential": {
+        "title": "Certificado rechazado",
+        "description": "{host} rechazó el certificado automático. Algunos electrodomésticos usan una clave precompartida, que LocalThings no puede obtener por sí mismo, así que importa una que ya tengas. Otros comprueban el certificado con la CA AC14K_M de Samsung.\n\nLos electrodomésticos que usan una clave precompartida son algo que aún estamos intentando entender, y es probable que tengas problemas con ellos. [Obtención de credenciales]({guide_url}) describe lo que han probado otros propietarios hasta ahora para conseguir una clave, sus riesgos y cómo comprobar una antes de importarla.",
+        "menu_options": {
+          "psk_owner": "Importar una clave precompartida de propietario",
+          "psk_peer": "Importar una clave precompartida de par",
+          "fallback_ca": "Probar un certificado de CA AC14K_M"
+        }
+      },
+      "credential_psk": {
+        "title": "Este electrodoméstico probablemente usa una clave precompartida",
+        "description": "{host} rechazó el certificado automático, y sus metadatos de seguridad sin cifrar indican que se autentica con una clave precompartida. LocalThings no puede obtener esa clave por sí mismo, así que importa una que ya tengas.\n\nLos electrodomésticos que usan una clave precompartida son algo que aún estamos intentando entender, y es probable que tengas problemas con ellos. [Obtención de credenciales]({guide_url}) describe lo que han probado otros propietarios hasta ahora para conseguir una clave, sus riesgos y cómo comprobar una antes de importarla.",
+        "menu_options": {
+          "psk_owner": "Importar una clave precompartida de propietario",
+          "psk_peer": "Importar una clave precompartida de par",
+          "fallback_ca": "Probar un certificado de CA AC14K_M"
+        }
+      },
+      "credential_timeout": {
+        "title": "El electrodoméstico dejó de responder",
+        "description": "{host} respondió en el puerto de su API local, pero dejó de responder durante el intercambio del certificado, incluso tras un reintento. Algunos electrodomésticos lo hacen cuando necesitan una credencial distinta del certificado automático. Otros aún mantienen una conexión antigua, que se libera al reiniciar el electrodoméstico. Si acabas de reiniciarlo, inténtalo de nuevo. Si no, elige una credencial. LocalThings no puede obtener una clave precompartida por sí mismo, así que importa una solo si ya la tienes.\n\nLos electrodomésticos que usan una clave precompartida son algo que aún estamos intentando entender, y es probable que tengas problemas con ellos. [Obtención de credenciales]({guide_url}) describe lo que han probado otros propietarios hasta ahora para conseguir una clave, sus riesgos y cómo comprobar una antes de importarla.",
+        "menu_options": {
+          "retry_probe": "Intentar de nuevo",
+          "psk_owner": "Importar una clave precompartida de propietario",
+          "psk_peer": "Importar una clave precompartida de par",
+          "fallback_ca": "Probar un certificado de CA AC14K_M"
+        }
+      },
+      "ca_rejected": {
+        "title": "Certificado rechazado de nuevo",
+        "description": "{host} también rechazó el certificado firmado por esa CA. Comprueba que pegaste la CA AC14K_M y su clave correspondiente, o importa una clave precompartida: puede que el electrodoméstico use una. El registro de Home Assistant contiene la alerta exacta.\n\nLos electrodomésticos que usan una clave precompartida son algo que aún estamos intentando entender, y es probable que tengas problemas con ellos. [Obtención de credenciales]({guide_url}) describe lo que han probado otros propietarios hasta ahora para conseguir una clave, sus riesgos y cómo comprobar una antes de importarla.",
+        "menu_options": {
+          "psk_owner": "Importar una clave precompartida de propietario",
+          "psk_peer": "Importar una clave precompartida de par",
+          "fallback_ca": "Introducir la CA de nuevo"
+        }
+      },
+      "fallback_ca": {
+        "title": "Certificado de CA AC14K_M",
+        "description": "Algunos electrodomésticos comprueban el certificado con la CA AC14K_M de Samsung y rechazan el certificado automático autofirmado. Pega el certificado de la CA AC14K_M y su clave privada. LocalThings los usa para firmar un certificado de dispositivo para {host}.",
+        "data": {
+          "ca_cert_pem": "Certificado CA (PEM)",
+          "ca_key_pem": "Clave privada CA (PEM)"
+        },
+        "data_description": {
+          "ca_cert_pem": "Cadena de certificados CA AC14K_M codificada en PEM. Pega el contenido completo de tu PEM fullchain incluyendo todos los bloques BEGIN/END CERTIFICATE.",
+          "ca_key_pem": "Clave privada AC14K_M codificada en PEM. Pega el contenido completo incluyendo la cabecera y el pie BEGIN/END PRIVATE KEY."
+        }
+      },
+      "psk_owner": {
+        "title": "Clave precompartida de propietario",
+        "description": "Introduce la clave precompartida de propietario de {host}. La identidad es el UUID del propietario OCF, que se rellena si el electrodoméstico lo indica. LocalThings comprueba la clave contra el electrodoméstico, y registra qué electrodoméstico respondió, antes de añadirlo.\n\nLos electrodomésticos que usan una clave precompartida son algo que aún estamos intentando entender, y es probable que tengas problemas con ellos. [Obtención de credenciales]({guide_url}) describe lo que han probado otros propietarios hasta ahora para conseguir una clave, sus riesgos y cómo comprobar una antes de importarla.",
+        "data": {
+          "psk_identity": "Identidad (UUID del propietario)",
+          "psk_key": "Clave"
+        },
+        "data_description": {
+          "psk_key": "32 o 64 caracteres hexadecimales."
+        }
+      },
+      "psk_peer": {
+        "title": "Clave precompartida de par",
+        "description": "Introduce la credencial de par instalada en {host} junto a la propiedad de Samsung, tal como la indicó la herramienta que la instaló. Ni la identidad ni la clave se pueden leer del electrodoméstico. LocalThings comprueba la clave contra el electrodoméstico, y registra qué electrodoméstico respondió, antes de añadirlo.\n\nLos electrodomésticos que usan una clave precompartida son algo que aún estamos intentando entender, y es probable que tengas problemas con ellos. [Obtención de credenciales]({guide_url}) describe lo que han probado otros propietarios hasta ahora para conseguir una clave, sus riesgos y cómo comprobar una antes de importarla.",
+        "data": {
+          "psk_identity": "Identidad (UUID del par)",
+          "psk_key": "Clave"
+        },
+        "data_description": {
+          "psk_key": "32 o 64 caracteres hexadecimales."
+        }
+      },
+      "tv_service_offline": {
+        "title": "El servicio SmartThings del televisor está desactivado",
+        "description": "Si el televisor está apagado o en espera, enciéndalo y elija primero «Comprobar de nuevo sin cambiar el televisor».\n\nLa conexión con {host} funciona, pero el televisor indica que su propio servicio SmartThings está sin conexión y no comparte nada con LocalThings.\n\nEse servicio forma parte del software del televisor. Conecta el televisor con la aplicación SmartThings y también responde a LocalThings en la red local. Mientras está sin conexión, el televisor puede mostrar imagen y funcionar con normalidad y aun así ignorar todas las solicitudes.\n\nLocalThings puede enviar al televisor un comando para activar el servicio. En los dos modelos en los que hemos visto este problema, un televisor Q60C y un Smart Monitor M5, eso lo solucionó en 15 segundos.\n\nAntes de elegir, tenga en cuenta que el televisor también volverá a conectarse a la nube SmartThings de Samsung y que LocalThings no puede volver a desactivar el servicio. Si prefiere no hacerlo, deje el televisor como está y cierre esta ventana.\n\nEsto puede tardar un par de minutos.",
+        "menu_options": {
+          "tv_service_enable": "Activar el servicio y continuar",
+          "tv_service_retry": "Comprobar de nuevo sin cambiar el televisor"
+        }
+      },
+      "reconfigure": {
+        "title": "Cambiar la dirección del electrodoméstico",
+        "description": "Introduce la dirección IP actual del electrodoméstico. Todo lo demás se mantiene igual: sus entidades, su historial y sus automatizaciones se conservan.",
+        "data": {
+          "host": "Dirección IP",
+          "use_max_fragment_length": "Usar max_fragment_length"
+        },
+        "data_description": {
+          "host": "Dirección IP local de tu electrodoméstico Samsung (p. ej. 192.168.1.50).",
+          "use_max_fragment_length": "Marcado: usarlo siempre. Sin marcar: primero un handshake normal y max_fragment_length solo si agota el tiempo."
+        }
+      },
+      "confirm_unknown_type": {
+        "title": "Tipo de electrodoméstico no reconocido",
+        "description": "Este electrodoméstico informa del modelo «{model}», un tipo que LocalThings aún no reconoce. Se añadirá igualmente, pero solo con las capacidades comunes (alimentación, alarmas, etc. donde existan) en lugar del conjunto completo de su familia. Puedes ayudar a añadir soporte completo después descargando los diagnósticos de este dispositivo (Ajustes > Dispositivos y servicios > este dispositivo > el menú > Descargar diagnósticos) y reportándolos en una nueva incidencia. Envía para añadirlo de todos modos."
+      },
+      "legacy_token": {
+        "title": "Token del dispositivo",
+        "description": "Este electrodoméstico ({host}) usa la API local antigua de Samsung, que además del certificado necesita un token de dispositivo.\n\nDeja este campo vacío y envía el formulario para solicitar un token. Mientras Home Assistant espera, activa Remote Control, Smart Control o Smart Connect según el modelo y las instrucciones del manual. Tarda hasta un minuto y medio.\n\nAsegúrate de que el electrodoméstico pueda alcanzar Home Assistant en el puerto 8889. Si no puede, consigue un token de otra forma y pégalo aquí.",
+        "data": {
+          "device_token": "Token del dispositivo (vacío para solicitarlo)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token del dispositivo rechazado",
+        "description": "{host} ya no acepta su token de dispositivo. Deja este campo vacío y envía para solicitar uno nuevo. Mientras Home Assistant espera, activa Remote Control, Smart Control o Smart Connect según el modelo y las instrucciones del manual. Asegúrate de que el electrodoméstico pueda alcanzar Home Assistant en el puerto 8889. Si no puede, consigue un token de otra forma y pégalo aquí.",
+        "data": {
+          "device_token": "Token del dispositivo (déjalo vacío para solicitar uno)"
+        }
+      },
+      "non_appliance_stack": {
+        "title": "No se encontró ningún electrodoméstico en esta dirección",
+        "description": "{host} respondió, pero solo con un servicio OCF auxiliar, no con el del propio electrodoméstico. Los electrodomésticos Samsung ejecutan este servicio auxiliar junto al suyo, y algunos solo dejan que responda él mientras están en reposo o en espera. LocalThings buscó el servicio del electrodoméstico y no lo encontró. Normalmente se debe a una de estas causas:\n\n- **El electrodoméstico está en reposo o en espera.** Despiértalo: enciende el televisor o la barra de sonido, o toca la pantalla o el panel de control. Luego vuelve a intentarlo en menos de un minuto.\n- **Home Assistant no ve el tráfico de descubrimiento del electrodoméstico.** Tiene que estar en la misma subred y VLAN. Un contenedor de Home Assistant en una red bridge de Docker no sirve: usa la red del host o una red macvlan.\n\nUna clave precompartida no servirá aquí. El servicio auxiliar rechaza cualquier credencial, así que la configuración tiene que llegar primero al servicio del propio electrodoméstico.",
+        "menu_options": {
+          "retry_probe": "Volver a intentarlo",
+          "user": "Introducir otra dirección"
+        }
+      },
+      "discovery_confirm": {
+        "title": "Electrodoméstico Samsung encontrado",
+        "description": "Home Assistant ha visto que un electrodoméstico en {host} se ha unido a tu red. ¿Quieres configurarlo con LocalThings?"
+      },
+      "scan_results": {
+        "title": "Electrodomésticos encontrados",
+        "description": "Marca los electrodomésticos que quieres configurar. El primero se abre ahora; cada uno de los demás espera en Descubiertos. Para añadir uno que no aparezca en la lista, empieza de nuevo y escribe su dirección.",
+        "data": {
+          "host": "Dirección IP"
+        },
+        "data_description": {
+          "host": "Los electrodomésticos que respondieron en tu red."
+        }
+      },
+      "scan_confirm": {
+        "title": "Electrodoméstico Samsung encontrado",
+        "description": "La búsqueda encontró un electrodoméstico en {host}. ¿Quieres configurarlo con LocalThings?"
+      }
+    },
+    "error": {
+      "no_response": "No hubo respuesta de esa dirección IP: no llegó nada por ningún puerto del rango de la API local del electrodoméstico (UDP 49152-49160). Comprueba que la dirección IP sea correcta, que el electrodoméstico esté encendido y en la misma red que Home Assistant, y que ningún cortafuegos esté descartando el tráfico UDP hacia él. [Guía de solución de problemas]({troubleshooting_url})",
+      "ports_closed": "Esa dirección IP es accesible, pero rechazó activamente todos los puertos del rango de la API local (UDP 49152-49160) y no respondió nada por el canal de descubrimiento. Lo más probable es que no sea un electrodoméstico Samsung, o que sea uno sin la API local activada. Si la dirección es correcta, comprueba el tipo del electrodoméstico en [my.smartthings.com/advanced]({smartthings_url}): LocalThings no puede admitir uno que aparezca como MQTT, porque solo se conecta a la nube de Samsung. [Guía de solución de problemas]({troubleshooting_url})",
+      "no_dtls_server": "Los puertos del rango de la API local son accesibles en esa dirección, pero nada respondió a un saludo DTLS. Comprueba que la dirección IP pertenezca al electrodoméstico y no a otro dispositivo de tu red. Si la dirección es correcta, comprueba el tipo del electrodoméstico en [my.smartthings.com/advanced]({smartthings_url}): LocalThings no puede admitir uno que aparezca como MQTT, porque solo se conecta a la nube de Samsung. [Guía de solución de problemas]({troubleshooting_url})",
+      "exec_memory_denied": "Home Assistant no tiene permitido crear memoria ejecutable, que la biblioteca DTLS necesita para sus callbacks, así que ningún saludo pudo siquiera empezar. Es un ajuste del equipo donde corre Home Assistant, no un problema del electrodoméstico. En una instalación con systemd, pon MemoryDenyWriteExecute=no (o elimina la línea) en la unidad de servicio de Home Assistant y reinícialo. El ajuste deny_execmem de SELinux y los kernels reforzados pueden causar lo mismo. El registro de Home Assistant tiene el error exacto.",
+      "appliance_no_dtls": "Esa dirección es un electrodoméstico Samsung: se identificó como {model} por el canal de descubrimiento sin cifrar y anunció {port} como su puerto seguro, pero nunca completó un saludo DTLS en él. La dirección no es el problema. Comprueba si el Control remoto u otro ajuste similar está desactivado en el panel del electrodoméstico, y consulta el registro de Home Assistant para ver el fallo exacto.",
+      "non_appliance_stack": "Algo respondió en esa dirección IP, pero solo un servicio OCF auxiliar, no el del propio electrodoméstico. Si está en reposo o en espera, despiértalo y vuelve a intentarlo. Si no, Home Assistant tiene que estar en la misma subred y VLAN que el electrodoméstico, y no en una red bridge de Docker.",
+      "multiple_appliances": "Más de un electrodoméstico Samsung responde en esa dirección IP y LocalThings aún no puede elegir entre ellos. Infórmalo en el gestor de incidencias de LocalThings e incluye el registro de Home Assistant.",
+      "handshake_timeout": "El electrodoméstico respondió en su puerto de API local, pero no completó el saludo DTLS ni siquiera tras un reintento. Inténtalo de nuevo. Si sigue fallando, reiniciar el electrodoméstico libera las conexiones que aún mantiene; el registro de Home Assistant muestra el fallo exacto. [Guía de solución de problemas]({troubleshooting_url})",
+      "cert_rejected": "El electrodoméstico rechazó el certificado. Lo más probable es que el certificado y la clave de la CA no sean los de la CA AC14K_M en la que confía este electrodoméstico, o que no se correspondan entre sí. El registro de Home Assistant recoge la alerta exacta que envió el electrodoméstico.",
+      "psk_rejected": "El electrodoméstico rechazó la clave precompartida. La identidad o la clave son incorrectas, o pertenecen a otro electrodoméstico o a un propietario que ha cambiado desde entonces. El registro de Home Assistant contiene la alerta exacta. [Guía de solución de problemas]({troubleshooting_url})",
+      "identity_unproven": "La clave funcionó, pero el electrodoméstico no indicó su ID de dispositivo OCF por la conexión cifrada, así que LocalThings no puede confirmar qué electrodoméstico tiene la clave y no lo añadirá. Inténtalo de nuevo mientras el electrodoméstico esté activo. Si sigue ocurriendo, [abre una incidencia]({issues_url}) e incluye el registro de Home Assistant.",
+      "invalid_psk_identity": "Introduce la identidad como UUID, por ejemplo 12345678-1234-1234-1234-123456789abc.",
+      "psk_identity_zero_byte": "Este UUID contiene un byte cero que el transporte instalado no puede enviar. Mantén la identidad recuperada sin cambios.",
+      "invalid_psk_key": "Introduce la clave como 32 o 64 caracteres hexadecimales.",
+      "handshake_failed": "El electrodoméstico rechazó el saludo DTLS por un motivo no relacionado con el certificado, probablemente una incompatibilidad de protocolo o de cifrado. El registro de Home Assistant recoge la alerta exacta que envió.",
+      "cloud_unreachable": "No se pudo contactar con la pasarela en la nube de Samsung para obtener el UUID necesario para emitir el certificado de este dispositivo. Comprueba el acceso a internet de Home Assistant e inténtalo de nuevo.",
+      "unexpected_response": "La conexión con el dispositivo se estableció correctamente, pero no devolvió una descripción de dispositivo utilizable. Puede que no sea un electrodoméstico compatible con esta integración. El registro de Home Assistant recoge lo que envió.",
+      "tv_in_standby": "El televisor está en espera. Enciéndalo y vuelva a intentarlo.",
+      "tv_service_offline": "Se ha conectado con el televisor, pero su propio servicio SmartThings está sin conexión y sin él el televisor no comparte nada en la red local. Compruebe en la aplicación SmartThings que el televisor está conectado y vuelva a intentarlo.",
+      "tv_service_not_enabled": "El servicio SmartThings del televisor no se ha iniciado, por lo que el televisor sigue sin compartir nada con LocalThings. Apague y vuelva a encender el televisor, compruebe en la aplicación SmartThings que está conectado y vuelva a intentarlo. El registro de Home Assistant recoge lo que respondió el televisor.",
+      "cannot_connect": "No se puede conectar con el dispositivo. Comprueba que la dirección IP es correcta y que el electrodoméstico está encendido y conectado a tu red.",
+      "invalid_ca": "No se ha podido cargar el certificado CA o la clave privada. Comprueba que el contenido PEM sea correcto y que la clave coincida con el certificado.",
+      "unknown": "Error inesperado. Consulta los registros de Home Assistant para más detalles.",
+      "wrong_device": "Un electrodoméstico Samsung respondió en esa dirección, pero no es este: informó de una identidad distinta. Comprueba que la dirección corresponde a este electrodoméstico. Para añadir el otro, usa Añadir dispositivo.",
+      "token_not_received": "No llegó ningún token de dispositivo. Deja el campo vacío para intentarlo de nuevo. Mientras Home Assistant espera, activa Remote Control, Smart Control o Smart Connect según el modelo y las instrucciones del manual. Asegúrate de que el electrodoméstico pueda alcanzar Home Assistant en el puerto 8889. Si no puede, consigue un token de otra forma y pégalo aquí. [Guía de solución de problemas]({troubleshooting_url})",
+      "invalid_token": "El electrodoméstico rechazó ese token. Deja el campo vacío para solicitar uno nuevo.",
+      "callback_port_in_use": "El puerto 8889 ya está en uso en Home Assistant, normalmente por una solicitud de token que sigue esperando. Vuelve a intentarlo en un minuto y medio.",
+      "callback_cert_rejected": "El electrodoméstico devolvió la llamada en el puerto 8889, pero rechazó el certificado autofirmado de Home Assistant. Pega el certificado y la clave de la CA AC14K_M para que LocalThings firme uno que acepte; después, la solicitud de token se repetirá.",
+      "callback_ca_rejected": "El electrodoméstico devolvió la llamada en el puerto 8889, pero también rechazó el certificado firmado con AC14K_M. Pega un token obtenido de otra forma y consulta el registro de Home Assistant para ver el error del handshake.",
+      "scan_empty": "La búsqueda no encontró ningún electrodoméstico en las subredes de Home Assistant. Comprueba que el electrodoméstico esté encendido y en la misma red, o introduce su dirección IP.",
+      "scan_range_too_large": "Una búsqueda abarca como máximo 1022 direcciones, es decir, una /22. Introduce un rango más pequeño, por ejemplo 192.168.20.0/24."
+    },
+    "abort": {
+      "already_configured": "El dispositivo ya está configurado",
+      "already_in_progress": "La configuración ya está en curso",
+      "reconfigure_successful": "Dirección actualizada",
+      "no_entry_for_mac": "Ningún electrodoméstico configurado guarda esa dirección MAC",
+      "second_interface": "Otra interfaz de red de un electrodoméstico configurado, que sigue respondiendo en su dirección actual",
+      "reauth_successful": "El nuevo token funciona; el electrodoméstico se está reconectando.",
+      "reauth_unsupported": "Este electrodoméstico no tiene aquí ninguna credencial que renovar. Si dejó de responder, elimínalo y vuelve a añadirlo.",
+      "not_an_appliance": "En esa dirección no respondió nada con lo que LocalThings pueda comunicarse."
+    },
+    "progress": {
+      "probing": "Conectando con {host}. Puede tardar un par de minutos si el electrodoméstico responde despacio, y hasta unos cinco si LocalThings tiene que buscar su puerto.",
+      "legacy_token": "Esperando a que {host} envíe un token de dispositivo a Home Assistant por el puerto 8889. Mientras Home Assistant espera, activa Remote Control, Smart Control o Smart Connect según el modelo y las instrucciones del manual. Tarda hasta un minuto y medio.",
+      "scanning": "Buscando electrodomésticos Samsung. Tarda aproximadamente un minuto en una red /24 y más en una mayor."
+    },
+    "flow_title": "{host}"
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones de LocalThings",
+        "menu_options": {
+          "settings": "Ajustes del dispositivo",
+          "subdevices": "Subdispositivos",
+          "cloud_courses": "Ciclos descargados",
+          "forget_learned_modes": "Olvidar los modos recordados",
+          "debug_write": "Depuración: escribir en un recurso",
+          "camera_casting": "Transmisión de cámaras",
+          "simple_popups": "Notificaciones emergentes",
+          "push_input_changes": "Cambios de entrada al instante",
+          "wake_mac": "Dirección Wake-on-LAN",
+          "freezer_door": "Puerta del congelador",
+          "power_correction": "Corrección de potencia"
+        }
+      },
+      "settings": {
+        "title": "Ajustes del dispositivo",
+        "description": "Algunos dispositivos aceptan ciertas escrituras (p. ej. la dosificación por defecto de detergente/suavizante en una lavadora) incluso cuando informan de control remoto desactivado. Por defecto, LocalThings bloquea cada escritura con un error claro cuando un dispositivo informa de control remoto desactivado, en lugar de dejar que el dispositivo la rechace en silencio. Solo actívalo si has confirmado que las escrituras funcionan de verdad en este dispositivo con el control remoto desactivado; si no, cambiarás ese error claro por un fallo silencioso.\n\nLa hora estimada de finalización se calcula desde que llega cada lectura del tiempo restante: al segundo en los dispositivos que informan segundos y al minuto más cercano en los demás. Una revisión inferior a aproximadamente el 5 % del tiempo restante se retiene, como máximo hasta el valor de cambio mínimo siguiente, reduciendo el ruido en el historial/registro de actividad. Ponlo a 0 para notificar cada cambio.\n\nAlgunos modelos notifican un modo que nunca incluyen entre los admitidos: por ejemplo, un aire acondicionado en modo Quiet que solo ofrece Off/Sleep/Speed. LocalThings recuerda cualquier modo así que detecte y lo sigue ofreciendo, de modo que quede seleccionable en cuanto el dispositivo haya estado en él al menos una vez. Desactívalo para ofrecer solo lo que el dispositivo anuncia; usa «Olvidar los modos recordados» en la pantalla anterior para borrar lo ya recordado. Un dispositivo de lavandería con ciclos descargados de la nube recibe aquí un aviso en cuanto informa de uno que Home Assistant aún no puede ofrecer -- algunos dispositivos informan de uno incluso si nunca has abierto tú mismo la pantalla \"Descarga de Programas\" de la app SmartThings. Desactiva esto para detener ese aviso y ocultar los ciclos descargados ya nombrados de la lista de ciclos; no se pierde nada de lo ya configurado, y al volver a activarlo reaparece de inmediato.",
+        "data": {
+          "bypass_remote_control_lock": "Permitir escrituras incluso cuando el control remoto se notifica como desactivado",
+          "finish_time_hysteresis_minutes": "Finalización estimada -- cambio mínimo (minutos)",
+          "learn_device_modes": "Recordar los modos que el dispositivo notifica pero no anuncia",
+          "cloud_courses_enabled": "Ofrecer ciclos descargados",
+          "port_search": "Buscar el dispositivo cuando cambie su puerto"
+        },
+        "data_description": {
+          "port_search": "Tras un corte de corriente, algunos aparatos vuelven en puertos nuevos y LocalThings recorre los puertos del dispositivo para encontrar el nuevo. Solo lento tarda más, pero sirve para un aparato que pierde solicitudes a la velocidad normal. Desactivado no busca nunca, para una red que detecta la búsqueda como un escaneo de puertos."
+        }
+      },
+      "subdevices": {
+        "title": "Subdispositivos",
+        "description": "Algunos electrodomésticos exponen más de un dispositivo: cada unidad interior de un sistema multisplit o cada cavidad de un horno doble. Otros informan de una ranura adicional que no corresponde a ningún hardware real y aparece como un dispositivo duplicado o vacío. Desmarca cualquier subdispositivo que no se corresponda con nada de tu electrodoméstico. Su dispositivo se elimina y la integración se recarga sin él; vuelve a marcarlo para recuperarlo.",
+        "data": {
+          "enabled_subdevices": "Conservar estos subdispositivos"
+        }
+      },
+      "forget_learned_modes": {
+        "title": "Olvidar los modos recordados",
+        "description": "Recordados actualmente: {codes}\n\nSon modos en los que este dispositivo se notificó a sí mismo sin incluirlos entre los admitidos; se conservan para que sigan siendo seleccionables. Olvidarlos es la solución si alguno resultó ser erróneo: cualquier modo que el dispositivo vuelva a notificar de verdad se recordará otra vez, salvo que además desactives «Recordar los modos que el dispositivo notifica pero no anuncia» en los ajustes del dispositivo."
+      },
+      "debug_write": {
+        "title": "Depuración: escribir en un recurso",
+        "description": "Herramienta para usuarios avanzados para precisar el comportamiento de escritura específico del dispositivo. Elige el recurso (href) sobre el que quieres escribir, o escribe uno personalizado que no esté en la lista. Esto omite el bloqueo de control remoto desactivado y envía exactamente los campos que proporciones; puede desconfigurar tu electrodoméstico, así que úsalo deliberadamente.",
+        "data": {
+          "href": "Recurso (href)"
+        }
+      },
+      "debug_edit": {
+        "title": "Escritura de depuración: {href}",
+        "description": "Valor actual de `{href}`:\n```\n{current_value}\n```\nIntroduce SOLO el/los campo(s) que quieras cambiar a continuación. Lo que introduzcas se envía al dispositivo tal cual (una actualización parcial); NO se fusiona con los campos mostrados arriba, así que no pegues el valor completo. Cuida los tipos: una cadena numérica como \"1\" debe seguir entre comillas -- un 1 sin comillas se envía como entero, que algunos dispositivos rechazan.",
+        "data": {
+          "payload": "Contenido a escribir"
+        }
+      },
+      "debug_result": {
+        "title": "Resultado de la escritura de depuración",
+        "description": "El dispositivo devolvió el código CoAP {code}. Una clase 2.xx significa que la escritura fue aceptada; 4.xx/5.xx significa que fue rechazada. El recurso ahora dice:\n```\n{new_value}\n```\nSi el valor no ha cambiado, es probable que el dispositivo haya descartado la escritura. Elige qué hacer a continuación:",
+        "menu_options": {
+          "debug_write": "Escribir otro recurso",
+          "finish": "Finalizar"
+        }
+      },
+      "cloud_manual": {
+        "title": "Ciclos descargados",
+        "description": "Este dispositivo tiene al menos {total} ciclos descargados; se han detectado {found} hasta ahora.\n\nLos ajustes de un ciclo descargado solo son visibles mientras ese ciclo está cargado, y el dispositivo nunca informa de sus nombres. Para añadir los que faltan ({pending}): en la app SmartThings (no en el dispositivo), abre este dispositivo y toca \"Descarga de Programas\" -- una fila aparte de \"Ciclo\", más abajo en la pantalla, y la que importa aquí. Ve pasando por cada programa descargado uno a uno, deteniéndote unos segundos en cada uno para que LocalThings pueda detectarlo, y vuelve aquí.\n\nDa a cada uno el nombre que quieras ver en Home Assistant. Deja un nombre en blanco para mantener ese ciclo fuera de la lista de ciclos. Los nombres deben ser únicos.\n\nDescarga de Programas es el programa de este dispositivo que ejecuta un ciclo descargado. Se detecta automáticamente, pero confírmalo aquí antes de usarlo: seleccionar un ciclo descargado escribe este código de programa en el dispositivo.",
+        "data": {
+          "download_course": "Código de programa de Descarga de Programas"
+        }
+      },
+      "cloud_courses": {
+        "title": "Ciclos descargados",
+        "description": "La configuración guiada te acompaña: en la app SmartThings (no en el dispositivo), abre este dispositivo y toca \"Descarga de Programas\" -- una fila aparte de \"Ciclo\", más abajo en la pantalla, y la que importa aquí. Elige un ciclo allí, vuelve aquí y ponle nombre en cuanto se detecte, uno por uno.\n\nEditar nombres muestra todo lo encontrado hasta ahora de una vez — úsalo más adelante para renombrar o corregir algo. Nombrar funciona en cualquier caso, pero un ciclo con nombre solo se ofrece como ciclo seleccionable mientras \"Ofrecer ciclos descargados\" esté activado en los ajustes del dispositivo.",
+        "menu_options": {
+          "cloud_guided": "Configuración guiada",
+          "cloud_manual": "Editar nombres"
+        }
+      },
+      "cloud_wait": {
+        "title": "Ciclos descargados"
+      },
+      "cloud_name": {
+        "title": "Nombra este ciclo",
+        "description": "La ranura \"Descarga de Programas\" del dispositivo ahora tiene un ciclo nuevo (ranura {slot}) e informa de {remaining} restantes.\n\nDale el nombre que quieras ver en Home Assistant y luego, en la pantalla \"Descarga de Programas\" de la app SmartThings, elige el siguiente que no esté ya marcado como \"Descargado\". Déjalo en blanco para mantener este ciclo fuera de la lista.\n\nNombrados hasta ahora ({named} de {total}): {named_list}\n\nLos nombres deben ser únicos. Puedes cerrar este cuadro de diálogo cuando quieras — los nombres se guardan sobre la marcha.",
+        "data": {
+          "name": "Nombre",
+          "download_course": "Código de programa de Descarga de Programas"
+        }
+      },
+      "cloud_timeout": {
+        "title": "No se seleccionó ningún ciclo",
+        "description": "No ha cambiado nada en el dispositivo. Asegúrate de haber tocado \"Descarga de Programas\" en la app SmartThings -- una fila aparte de \"Ciclo\", más abajo en la pantalla -- y de haber elegido uno que no estuviera ya marcado como \"Descargado\", y luego tocado Hecho.\n\nNombrados hasta ahora ({named} de {total}): {named_list}\n\nTodo lo nombrado hasta ahora ya está guardado.",
+        "menu_options": {
+          "cloud_guided": "Esperar de nuevo",
+          "cloud_finish": "Finalizar"
+        }
+      },
+      "camera_casting": {
+        "title": "Transmisión de cámaras con baja latencia",
+        "description": "Cuando envías una cámara a este televisor, Home Assistant la sirve normalmente a través de su propio stream, que el televisor almacena en búfer unos 20 segundos. Actívalo para que LocalThings ejecute ffmpeg y sirva la cámara por sí mismo, lo que reduce el retraso a unos pocos segundos.\n\nEsto añade dos endpoints al servidor web de Home Assistant. El televisor abre el stream con un enlace aleatorio de un solo uso, porque no puede iniciar sesión. Déjalo desactivado salvo que envíes cámaras y el retraso te importe: nada más del televisor lo necesita. Requiere ffmpeg y una URL de Home Assistant accesible desde el televisor.",
+        "data": {
+          "camera_casting": "Enviar cámaras a través de LocalThings (ffmpeg)"
+        }
+      },
+      "simple_popups": {
+        "title": "Notificaciones emergentes",
+        "description": "Algunos televisores de 2024 y 2025 aceptan los mensajes enviados a su entidad Notificaciones, pero nunca los muestran. Si es el caso del tuyo, activa esta opción. LocalThings mostrará cada mensaje como una ventana emergente sencilla que se cierra sola a los pocos segundos.\n\nDéjala desactivada si las notificaciones ya aparecen en tu televisor.",
+        "data": {
+          "simple_popups": "Mostrar las notificaciones como ventanas emergentes sencillas"
+        }
+      },
+      "push_input_changes": {
+        "title": "Cambios de entrada al instante",
+        "description": "Con esta opción activada, Home Assistant muestra un cambio de entrada de este televisor en aproximadamente un segundo, en lugar de en la siguiente consulta.\n\nEl televisor envía estos cambios a un solo receptor. Mientras esta opción esté activada, ese receptor es Home Assistant, así que la app SmartThings deja de recibir los cambios de entrada y de reproducción de este televisor. Después de desactivarla, apaga y vuelve a encender el televisor para que la app SmartThings vuelva a recibirlos.",
+        "data": {
+          "push_input_changes": "Enviar los cambios de entrada a Home Assistant"
+        }
+      },
+      "wake_mac": {
+        "title": "Dirección Wake-on-LAN",
+        "description": "LocalThings enciende este dispositivo enviando un paquete Wake-on-LAN a todas las direcciones MAC que conoce de él. Si no se enciende, introduce la dirección MAC que sí funciona y el paquete se enviará solo a esa. Déjalo vacío para elegirla automáticamente.",
+        "data": {
+          "wake_mac": "Dirección MAC"
+        }
+      },
+      "freezer_door": {
+        "title": "Puerta del congelador",
+        "description": "Activa esta opción solo si la puerta del congelador aparece como abierta cuando solo está abierta la del frigorífico, y como cerrada cuando ambas están abiertas. LocalThings deduce entonces el estado real de la puerta del congelador a partir de las dos lecturas. Ese estado se actualiza unos 2 segundos más tarde.",
+        "data": {
+          "freezer_door_xor": "Deducir la puerta del congelador a partir de las lecturas de ambas puertas"
+        }
+      },
+      "power_correction": {
+        "title": "Corrección de potencia",
+        "description": "Algunos frigoríficos indican unas 15 veces más potencia de la que consumen. LocalThings compara la potencia con el contador de energía, lo que tarda al menos un día, y te pregunta antes de corregir nada.\n\nFactor en uso: {factor}\n\nActivar o desactivar la corrección provoca un salto en el historial de potencia. Al medir de nuevo se olvida el factor y se muestra la potencia sin corregir hasta que aceptes uno nuevo.",
+        "data": {
+          "power_correction": "Corregir la potencia cuando aparece demasiado alta",
+          "restart_power_calibration": "Olvidar el factor y medir de nuevo"
+        }
+      }
+    },
+    "error": {
+      "empty_payload": "Introduce al menos un campo para escribir.",
+      "write_failed": "La escritura falló. Consulta los registros de Home Assistant para más detalles.",
+      "cloud_course_name_duplicate": "Dos ciclos tienen el mismo nombre. Los nombres deben ser únicos.",
+      "cloud_course_unknown_course": "Ese programa no es uno que ofrezca este dispositivo. Elige uno de la lista.",
+      "invalid_mac": "Introduce una dirección MAC como 12:34:56:78:9a:bc."
+    },
+    "abort": {
+      "not_loaded": "Este dispositivo aún no está conectado. Inténtalo de nuevo cuando se haya cargado."
+    },
+    "progress": {
+      "cloud_wait": "En la app SmartThings (no en el dispositivo), abre este dispositivo y toca \"Descarga de Programas\" -- una fila aparte de \"Ciclo\", más abajo en la pantalla, que solo lista los ciclos que se pueden detectar así. Elige uno que no esté ya marcado como \"Descargado\" y toca Hecho.\n\nEl dispositivo no necesita estar cerca ni ejecutando el ciclo -- solo encendido y conectado.\n\nNombrados hasta ahora ({named} de {total}): {named_list}\n\nPuedes cerrar este cuadro de diálogo en cualquier momento — los nombres se guardan sobre la marcha."
+    }
+  },
+  "issues": {
+    "device_gap": {
+      "title": "Cobertura de capacidades incompleta para {device_name}",
+      "description": "A este dispositivo le falta cobertura completa de capacidades. O su tipo de electrodoméstico no fue reconocido, o algunos de los recursos que expone aún no están modelados. Seguirá funcionando con lo que ya está soportado. Primero, actualiza LocalThings a la última versión y reinicia Home Assistant, porque puede que ya cubra este dispositivo. Puedes ayudar a ampliar el soporte yendo a Ajustes > Dispositivos y servicios > {device_name} > el menú (arriba a la derecha) > Descargar diagnósticos, y reportándolo con la plantilla de incidencia enlazada."
+    },
+    "likely_stuck": {
+      "title": "{device_name} sigue rechazando las conexiones",
+      "description": "{device_name} está en la red, pero ha rechazado todas las conexiones durante varios minutos, así que es probable que su módulo de red esté bloqueado. LocalThings lo intenta ahora con menos frecuencia y sus entidades no estarán disponibles hasta que acepte una conexión.\n\nCorta la corriente del aparato durante 30 segundos y vuelve a conectarla. Este aviso desaparece cuando LocalThings se conecta.\n\nSi sigue ocurriendo, infórmalo con una descarga de diagnósticos: Ajustes > Dispositivos y servicios > {device_name} > el menú (arriba a la derecha) > Descargar diagnósticos."
+    },
+    "cloud_courses_undiscovered": {
+      "title": "Ciclos descargados sin configurar para {device_name}",
+      "description": "{device_name} tiene {pending} de {total} ciclos descargados que Home Assistant todavía no puede ofrecer. Un ciclo descargado solo se puede usar una vez que el dispositivo se ha visto con él cargado -- en la pantalla \"Descarga de Programas\" de la app SmartThings, no en la de \"Ciclo\" -- y le has dado un nombre.\n\nPara configurarlos, ve a Ajustes > Dispositivos y servicios > LocalThings > {device_name} > Configurar > Ciclos descargados y sigue las instrucciones que aparecen allí.\n\n¿No usas ciclos descargados? Ve a Configurar > Ajustes del dispositivo y desactiva \"Ofrecer ciclos descargados\" para silenciar este aviso definitivamente."
+    },
+    "removed_entities": {
+      "title": "Entidades eliminadas de {device_name}",
+      "description": "LocalThings ha eliminado de {device_name} entidades que ya no proporciona, normalmente porque en esta versión pasaron a ser otro tipo de entidad. Estas automatizaciones y scripts aún hacen referencia a ellas:\n\n{entities}\n\nActualízalos para usar las entidades de reemplazo de la página del dispositivo y luego descarta este aviso."
+    },
+    "freezer_door_encoded": {
+      "title": "La puerta del congelador de {device_name} podría mostrarse mal",
+      "fix_flow": {
+        "step": {
+          "freezer_open": {
+            "title": "Comprobar la puerta del congelador de {device_name}",
+            "description": "Cada vez que se abre o se cierra la puerta del frigorífico, en Home Assistant también cambia la del congelador. Algunos frigoríficos informan de sus puertas de esta forma, y LocalThings puede deducir a partir de ello el estado real de la puerta del congelador.\n\nUna prueba breve muestra si el tuyo es uno de ellos. Abre solo la puerta del congelador, déjala abierta y continúa. La comprobación tarda unos segundos."
+          },
+          "both_open": {
+            "title": "Comprobar la puerta del congelador de {device_name}",
+            "description": "Deja abierta la puerta del congelador, abre también la del frigorífico y continúa."
+          }
+        },
+        "error": {
+          "fridge_open": "La puerta del frigorífico aparece como abierta. Ciérrala, deja abierta la del congelador e inténtalo de nuevo.",
+          "freezer_closed": "La puerta del congelador aún no aparece como abierta. Ábrela e inténtalo de nuevo.",
+          "fridge_closed": "La puerta del frigorífico aún no aparece como abierta. Mantén ambas puertas abiertas e inténtalo de nuevo.",
+          "unsettled": "Las puertas cambiaron durante la prueba. Déjalas como están e inténtalo de nuevo.",
+          "cannot_read": "LocalThings no pudo leer las puertas. Comprueba que el frigorífico esté conectado e inténtalo de nuevo."
+        },
+        "abort": {
+          "not_encoded": "La puerta del congelador aparece como abierta con ambas puertas abiertas, así que este frigorífico no informa de sus puertas de esa forma. No se ha cambiado nada y LocalThings no volverá a preguntar.\n\nAún puedes cambiar esto para {device_name} en Configurar > Puerta del congelador.",
+          "not_loaded": "Este dispositivo aún no está conectado. Inténtalo de nuevo cuando se haya cargado."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "La potencia de {device_name} aparece demasiado alta",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "¿Corregir la potencia de {device_name}?",
+            "description": "Este frigorífico indica unas {factor} veces más potencia de la que resulta de su propio contador de energía. De media indicó {reported} W, mientras que el contador muestra unos {counted} W.\n\nLocalThings puede dividir la potencia por este factor. El historial de potencia mostrará entonces una bajada brusca, porque los valores ya registrados no cambian. El total de energía sigue igual.\n\nLocalThings sigue afinando el factor durante unos días y después ya no lo cambia. Puedes desactivar la corrección en Configurar > Corrección de potencia.",
+            "menu_options": {
+              "apply": "Corregir la potencia",
+              "decline": "Dejarla como está y no volver a preguntar"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "Las últimas lecturas ya no muestran una potencia demasiado alta, así que no se ha cambiado nada.",
+          "not_loaded": "Este dispositivo aún no está conectado. Inténtalo de nuevo cuando se haya cargado."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "range_unit_unavailable": {
+      "message": "Activa el control remoto y espera a que el horno y la placa estén inactivos antes de cambiar la unidad."
+    },
+    "cleaning_requires_off": {
+      "message": "Apaga el aire acondicionado antes de iniciar un ciclo de limpieza."
+    },
+    "cleaning_power_updating": {
+      "message": "Espera a que se actualice el estado de encendido del aire acondicionado y vuelve a intentarlo."
+    },
+    "cleaning_power_unknown": {
+      "message": "No se puede confirmar el estado de encendido del aire acondicionado. Comprueba la conexión y vuelve a intentarlo."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Espera a que Freeze Wash esté inactivo antes de volver a iniciarlo."
+    },
+    "remote_control_disabled": {
+      "message": "El control remoto está desactivado en este dispositivo. Consulta el manual de tu electrodoméstico para saber cómo activar el control remoto antes de que Home Assistant pueda controlarlo."
+    },
+    "oven_mode_idle_not_selectable": {
+      "message": "NoOperation es lo que indica el horno cuando está inactivo. No se puede seleccionar como modo; cancela la cocción desde el panel del horno."
+    },
+    "debug_payload_empty": {
+      "message": "El contenido de la escritura de depuración debe ser un objeto no vacío."
+    },
+    "debug_batch_too_many_elements": {
+      "message": "Una carga por lotes debe tener entre 1 y {max} elementos."
+    },
+    "debug_batch_element_invalid": {
+      "message": "Cada elemento del lote debe ser un objeto con href, y un rep que sea un objeto si está presente."
+    },
+    "resource_href_required": {
+      "message": "Se requiere un recurso (href)."
+    },
+    "write_href_query": {
+      "message": "Una escritura no puede llevar una consulta: {href} tiene una. Escribe en la ruta sin ella."
+    },
+    "bubble_soak_unavailable_for_cycle": {
+      "message": "El remojo con burbujas no está disponible en el ciclo seleccionado."
+    },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive no está disponible para el ciclo seleccionado."
+    },
+    "pre_wash_unavailable_for_cycle": {
+      "message": "El prelavado no está disponible en el ciclo seleccionado."
+    },
+    "intensive_unavailable_for_cycle": {
+      "message": "El modo intensivo no está disponible en el ciclo seleccionado."
+    },
+    "command_failed": {
+      "message": "El comando para {href} falló incluso después de reconectar: {error}"
+    },
+    "cook_start_unconfirmed": {
+      "message": "No se pudo confirmar el inicio de la cocción y no se volvió a intentar. Compruebe el aparato antes de intentarlo de nuevo. Detalles: {error}"
+    },
+    "command_refused": {
+      "message": "El electrodoméstico rechazó el comando para {href}: {error}"
+    },
+    "command_not_confirmed": {
+      "message": "El comando para {href} se envió con el control remoto desactivado, pero el electrodoméstico aún no lo refleja. Si no responde, activa el control remoto en el electrodoméstico."
+    },
+    "debug_read_failed": {
+      "message": "La lectura desde {href} falló: {error}"
+    },
+    "observe_duration_out_of_range": {
+      "message": "La duración debe ser mayor que 0 y como máximo {max} segundos."
+    },
+    "observe_not_supported": {
+      "message": "La interfaz de este electrodoméstico no admite observar recursos."
+    },
+    "observe_query_while_observed": {
+      "message": "Esta integración ya observa {href}, así que no se puede volver a observar con una consulta."
+    },
+    "observe_in_progress": {
+      "message": "Otra llamada ya está observando {href}. Espera a que termine."
+    },
+    "debug_observe_failed": {
+      "message": "No se pudo observar {href}: {error}"
+    },
+    "debug_too_many_writes": {
+      "message": "Proporciona entre 1 y 10 escrituras."
+    },
+    "debug_settle_out_of_range": {
+      "message": "settle debe estar entre 0 y 30 segundos."
+    },
+    "debug_verify_after_out_of_range": {
+      "message": "verify_after debe estar entre 0 y 60 segundos."
+    },
+    "service_device_target_invalid": {
+      "message": "Este servicio requiere exactamente un dispositivo de destino."
+    },
+    "service_device_not_found": {
+      "message": "No se encontró ningún dispositivo coincidente para ese destino."
+    },
+    "service_device_not_loaded": {
+      "message": "Este dispositivo aún no está conectado. Vuelve a intentarlo cuando se haya cargado."
+    },
+    "cook_start_not_supported": {
+      "message": "Este aparato no indica ningún modo que se pueda iniciar a distancia, así que Home Assistant no puede iniciarlo."
+    },
+    "cook_start_not_idle": {
+      "message": "El aparato ya está cocinando. Deténgalo primero, o cambie la temperatura y el tiempo mientras funciona."
+    },
+    "cook_mode_required": {
+      "message": "Elija primero un modo de cocción. Este aparato se puede iniciar en: {startable}."
+    },
+    "cook_mode_not_startable": {
+      "message": "{mode} no se puede iniciar a distancia en este aparato. Se puede iniciar en: {startable}."
+    },
+    "cook_mode_unavailable": {
+      "message": "{mode} no está disponible ahora en esta cavidad. Se puede iniciar: {startable}."
+    },
+    "cook_temperature_not_supported": {
+      "message": "{mode} no admite temperatura."
+    },
+    "cook_temperature_required": {
+      "message": "{mode} necesita una temperatura."
+    },
+    "cook_temperature_not_a_choice": {
+      "message": "{mode} solo admite {choices}."
+    },
+    "cook_temperature_out_of_range": {
+      "message": "{mode} admite una temperatura de {min} a {max}."
+    },
+    "cook_duration_not_supported": {
+      "message": "{mode} no admite tiempo de cocción."
+    },
+    "cook_duration_required": {
+      "message": "{mode} necesita un tiempo de cocción."
+    },
+    "cook_duration_out_of_range": {
+      "message": "{mode} admite un tiempo de cocción de {min} a {max}."
+    },
+    "extra_rinse_unavailable_for_cycle": {
+      "message": "El aclarado extra no está disponible en el ciclo seleccionado."
+    },
+    "paired_hood_fan_off": {
+      "message": "Encienda el ventilador de la campana extractora antes de programar su temporizador de apagado."
+    },
+    "vacuum_unsupported_fan_speed": {
+      "message": "Este robot aspirador no admite la potencia de succión {fan_speed}."
+    },
+    "vacuum_unsupported_command": {
+      "message": "Este robot aspirador no incluye {command} entre sus comandos admitidos."
+    },
+    "vacuum_command_params": {
+      "message": "Los comandos del robot aspirador no admiten parámetros."
+    },
+    "media_option_not_supported": {
+      "message": "El dispositivo no ofrece esa opción en este momento."
+    },
+    "unknown_remote_command": {
+      "message": "Comando de mando desconocido: {command}"
+    },
+    "remote_power_unavailable": {
+      "message": "El control de encendido no está disponible para este dispositivo"
+    },
+    "tv_off": {
+      "message": "El televisor está apagado. Enciéndalo primero."
+    },
+    "wake_on_lan_failed": {
+      "message": "No se pudo enviar Wake-on-LAN al televisor: {error}"
+    },
+    "unsupported_media_type": {
+      "message": "Este televisor puede reproducir canales, apps, imágenes, archivos de vídeo, streams HLS, cámaras y vídeos de YouTube (channel, app, image, video, url o youtube), no {media_type}."
+    },
+    "invalid_channel_number": {
+      "message": "{channel} no es un número de canal; usa dígitos como 5 o 5-1."
+    },
+    "invalid_app_id": {
+      "message": "Indica el id de la app (p. ej. kIciSQlYEM.plex) o el nombre de una app que el televisor ya haya abierto."
+    },
+    "search_unsupported": {
+      "message": "Este dispositivo no puede buscar; solo pueden los televisores Samsung."
+    },
+    "invalid_media_url": {
+      "message": "{url} no es un enlace http(s) a una imagen, un archivo de vídeo o un stream HLS, ni un enlace o id de vídeo de YouTube (los streams MJPEG y los manifiestos DASH .mpd no son compatibles)."
+    },
+    "cast_unsupported": {
+      "message": "Este dispositivo no puede mostrar imágenes ni reproducir vídeos de YouTube."
+    },
+    "notify_unsupported": {
+      "message": "Este dispositivo no puede mostrar notificaciones."
+    },
+    "notify_message_empty": {
+      "message": "El mensaje de la notificación está vacío."
+    },
+    "audio_notification_unsupported": {
+      "message": "Este dispositivo no puede reproducir notificaciones de audio."
+    },
+    "audio_notification_media_type": {
+      "message": "La barra de sonido reproduce audio como notificación (music, url o un tipo audio/*), no {media_type}."
+    },
+    "audio_notification_invalid_url": {
+      "message": "{url} no es un enlace http(s) a un archivo de audio."
+    },
+    "audio_notification_conversion_failed": {
+      "message": "No se pudo convertir el audio para la barra de sonido: {error}"
+    },
+    "audio_notification_no_url": {
+      "message": "Home Assistant no tiene una URL local desde la que la barra de sonido pueda descargar el audio. Configura la URL de la red local en Ajustes > Sistema > Red."
+    },
+    "settings_unsupported": {
+      "message": "Este dispositivo no tiene un menú de ajustes de TV que se pueda controlar."
+    },
+    "apps_unsupported": {
+      "message": "Este dispositivo no guarda una lista de aplicaciones de TV."
+    },
+    "invalid_ask": {
+      "message": "extra.ask debe ser true o false, no {value}."
+    },
+    "camera_timeout": {
+      "message": "La cámara {camera} tardó demasiado en responder."
+    },
+    "wake_on_lan_no_route": {
+      "message": "No se pudo enviar Wake-on-LAN al televisor: no hay ruta de red a {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "La bomba de calor no acepta una temperatura objetivo en su modo actual. Cambia la zona a Calor para fijarla."
     }
   },
   "selector": {

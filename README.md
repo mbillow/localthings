@@ -30,7 +30,7 @@ LocalThings connects Home Assistant to Samsung washers, dryers, refrigerators, a
 - **Updates are fast.** Appliances that support push send changes as they happen. LocalThings checks the rest every 30 seconds.
 - **It works without the internet.** After setup, LocalThings never contacts Samsung's servers.
 - **Your data stays home.** LocalThings sends nothing to Samsung. The appliance itself still keeps its own connection to Samsung, and LocalThings doesn't change that.
-- **Setup needs an IP address.** For most appliances, you enter the address and LocalThings works out the type and model, then creates matching controls and sensors. When a device with a Samsung hostname joins your network and answers like an appliance, Home Assistant lists it under Discovered, so you may not need to look the address up.
+- **Setup needs an IP address.** For most appliances, you enter the address and LocalThings works out the type and model, then creates matching controls and sensors. Leave the address empty to scan the subnets Home Assistant is on instead, or enter a range such as `192.168.20.0/24` to scan another one. A /24 takes about a minute, a /22 (the most one scan covers) several. It lists what answers. When a device with a Samsung hostname joins your network and answers like an appliance, Home Assistant lists it under Discovered, so you may not need to look the address up.
 
 ## Install
 

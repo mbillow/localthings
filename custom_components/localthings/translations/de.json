@@ -109,6 +109,9 @@
       "paired_hood_power": {
         "name": "Strom der gekoppelten Dunstabzugshaube"
       },
+      "pouring": {
+        "name": "Ausgabe läuft"
+      },
       "alarm_in_mute": {
         "name": "Alarm stummgeschaltet"
       },
@@ -126,6 +129,9 @@
       },
       "rapid_fridge": {
         "name": "Schnellkühlen"
+      },
+      "remote_control": {
+        "name": "Intelligente Steuerung"
       },
       "softener_low": {
         "name": "Weichspüler niedrig"
@@ -147,12 +153,6 @@
       },
       "delay_wash_set": {
         "name": "Endzeitvorwahl eingestellt"
-      },
-      "pouring": {
-        "name": "Ausgabe läuft"
-      },
-      "remote_control": {
-        "name": "Intelligente Steuerung"
       },
       "stick_ble_connected": {
         "name": "Stick per BLE verbunden"
@@ -322,27 +322,27 @@
     "climate": {
       "airconditioner": {
         "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "turbo": "Turbo",
+              "max": "Max"
+            }
+          },
           "preset_mode": {
             "state": {
               "ai_comfort": "KI-Komfort",
               "quiet": "Leise",
+              "smart": "Intelligent",
               "speed": "Schnell",
+              "nano": "WindFree",
+              "sleep": "Schlaf",
               "nanosleep": "WindFree Schlaf",
               "longwind": "Langer Luftstrom",
               "motionindirect": "Bewegung indirekt",
               "motiondirect": "Bewegung direkt",
               "drycomfort": "Trockenkomfort",
-              "2step": "2-Stufen",
-              "smart": "Intelligent",
-              "nano": "WindFree",
-              "sleep": "Schlaf",
-              "dlightcool": "d'light Cool"
-            }
-          },
-          "fan_mode": {
-            "state": {
-              "turbo": "Turbo",
-              "max": "Max"
+              "dlightcool": "d'light Cool",
+              "2step": "2-Stufen"
             }
           }
         }
@@ -360,11 +360,11 @@
           "preset_mode": {
             "state": {
               "auto": "Automatisch",
-              "mid": "Mittel",
-              "sleep": "Schlaf",
               "smart": "Intelligent",
               "max": "Max",
-              "windfree": "WindFree"
+              "mid": "Mittel",
+              "windfree": "WindFree",
+              "sleep": "Schlaf"
             }
           }
         }
@@ -403,6 +403,15 @@
       "dispense_capacity": {
         "name": "Ausgabemenge"
       },
+      "freezer_setpoint": {
+        "name": "Gefrierschrank Sollwert"
+      },
+      "fridge_setpoint": {
+        "name": "Kühlschrank Sollwert"
+      },
+      "good_sleep": {
+        "name": "Guter Schlaf"
+      },
       "instance_setpoint": {
         "name": "{instance_name} Sollwert"
       },
@@ -432,15 +441,6 @@
       },
       "zone_target_temperature": {
         "name": "Zonen-Zieltemperatur"
-      },
-      "freezer_setpoint": {
-        "name": "Gefrierschrank Sollwert"
-      },
-      "fridge_setpoint": {
-        "name": "Kühlschrank Sollwert"
-      },
-      "good_sleep": {
-        "name": "Guter Schlaf"
       },
       "audio_sync": {
         "name": "Audio-Synchronisation"
@@ -629,6 +629,9 @@
           "0e": "KI-Spülen",
           "07": "Vorspülen",
           "8d": "Töpfe und Pfannen",
+          "85": "Schonprogramm",
+          "0c": "Express",
+          "0d": "Selbstreinigung",
           "8e": "Plastik",
           "8f": "Babypflege",
           "82": "Automatik",
@@ -637,9 +640,6 @@
           "a8": "Express",
           "8c": "Extra leise",
           "88": "Selbstreinigung",
-          "85": "Schonprogramm",
-          "0c": "Express",
-          "0d": "Selbstreinigung",
           "87": "Nur Spülen",
           "01": "Vorspülen",
           "13": "Trinkflaschen"
@@ -656,6 +656,9 @@
           "0e": "KI-Spülen",
           "07": "Vorspülen",
           "8d": "Töpfe und Pfannen",
+          "85": "Schonprogramm",
+          "0c": "Express",
+          "0d": "Selbstreinigung",
           "8e": "Plastik",
           "8f": "Babypflege",
           "82": "Automatik",
@@ -664,9 +667,6 @@
           "a8": "Express",
           "8c": "Extra leise",
           "88": "Selbstreinigung",
-          "85": "Schonprogramm",
-          "0c": "Express",
-          "0d": "Selbstreinigung",
           "87": "Nur Spülen",
           "01": "Vorspülen"
         }
@@ -682,6 +682,9 @@
           "0e": "KI-Spülen",
           "07": "Vorspülen",
           "8d": "Töpfe und Pfannen",
+          "85": "Schonprogramm",
+          "0c": "Express",
+          "0d": "Maschinenpflege",
           "8e": "Plastik",
           "8f": "Babypflege",
           "82": "Automatik",
@@ -690,9 +693,6 @@
           "a8": "Express",
           "8c": "Extra leise",
           "88": "Selbstreinigung",
-          "85": "Schonprogramm",
-          "0c": "Express",
-          "0d": "Maschinenpflege",
           "87": "Nur Spülen",
           "01": "Vorspülen",
           "13": "Trinkflaschen"
@@ -819,6 +819,7 @@
           "01": "Normal",
           "06": "Zeittrocknen",
           "16": "Baumwolle",
+          "17": "Super Speed",
           "18": "Synthetik",
           "19": "Feinwäsche",
           "20": "Bügeltrocken",
@@ -827,8 +828,10 @@
           "23": "Schnelltrocknen 35'",
           "24": "Kaltluft",
           "25": "Warmluft",
+          "26": "Frischluft",
           "27": "Zeittrocknen",
           "29": "KI-Trocknen",
+          "2a": "Hygienepflege+",
           "1a": "Wolle",
           "1b": "Bettwäsche",
           "1c": "Hemden",
@@ -841,9 +844,6 @@
           "51": "Eco Baumwolle",
           "53": "KI-Trocknen+",
           "4e": "Selbsttrocknung",
-          "17": "Super Speed",
-          "26": "Frischluft",
-          "2a": "Hygienepflege+",
           "02": "KI-Trocknen",
           "03": "Super Speed",
           "05": "Bettwäsche",
@@ -1076,6 +1076,40 @@
       "operating_mode": {
         "name": "Betriebsmodus"
       },
+      "kimchi_zone_mode": {
+        "name": "{instance_name} Lagermodus",
+        "state": {
+          "off": "Aus",
+          "kimchi_storage_normal": "Kimchi",
+          "kimchi_storage_cold": "Kimchi, stark",
+          "kimchi_storage_warm": "Kimchi, schwach",
+          "kimchi_storage_low_salt_normal": "Kimchi mit wenig Salz",
+          "kimchi_storage_low_salt_cold": "Kimchi mit wenig Salz, stark",
+          "kimchi_storage_low_salt_warm": "Kimchi mit wenig Salz, schwach",
+          "kimchi_storage_crunfch": "Knackiges Kimchi",
+          "kimchi_storage_buy": "Gekauftes Kimchi",
+          "storage_fridge_normal": "Kühlen",
+          "storage_fridge_cold": "Kühlen, stark",
+          "storage_fridge_warm": "Kühlen, schwach",
+          "storage_fridge": "Kühlen",
+          "storage_freezer_normal": "Gefrieren",
+          "storage_freezer_cold": "Gefrieren, stark",
+          "storage_freezer_warm": "Gefrieren, schwach",
+          "storage_freezer": "Gefrieren",
+          "kimchi_ripe_low_temp": "Kimchi-Reifung, niedrige Temperatur",
+          "kimchi_ripe_normal_temp": "Kimchi-Reifung, Raumtemperatur",
+          "kimchi_ripe_kkakdugi": "Kkakdugi-Reifung",
+          "kimchi_ripe_dongchimi": "Dongchimi-Reifung",
+          "meat_ripe_normal": "Fleischreifung",
+          "storage_meat": "Fleisch und Fisch",
+          "storage_fridge_vegetables_fruit": "Obst und Gemüse",
+          "storage_fresh_cereal": "Getreide",
+          "storage_fridge_drink": "Getränke",
+          "storage_fresh_wine": "Wein",
+          "storage_fresh_potato_banana": "Kartoffeln und Bananen",
+          "newmode_kimchi_0000": "Neuer Modus"
+        }
+      },
       "pantry_zone_mode": {
         "name": "Vorratszonen-Modus",
         "state": {
@@ -1178,6 +1212,9 @@
       "sound_tone": {
         "name": "Signalton"
       },
+      "energy_saving_mode": {
+        "name": "Energiesparmodus"
+      },
       "air_purifier_sound_mode": {
         "name": "Tonmodus",
         "state": {
@@ -1210,6 +1247,17 @@
           "1200": "1200 U/min",
           "1400": "1400 U/min",
           "1600": "1600 U/min"
+        }
+      },
+      "dryer_temperature": {
+        "name": "Temperatur",
+        "state": {
+          "none": "Keine",
+          "extra_low": "Extra niedrig",
+          "low": "Niedrig",
+          "medium_low": "Mittel / Niedrig",
+          "medium": "Mittel",
+          "high": "Hoch"
         }
       },
       "wash_temperature": {
@@ -1502,43 +1550,6 @@
       "freezer_temperature_setpoint": {
         "name": "Gefrierschranktemperatur"
       },
-      "kimchi_zone_mode": {
-        "name": "{instance_name} Lagermodus",
-        "state": {
-          "off": "Aus",
-          "kimchi_storage_normal": "Kimchi",
-          "kimchi_storage_cold": "Kimchi, stark",
-          "kimchi_storage_warm": "Kimchi, schwach",
-          "kimchi_storage_low_salt_normal": "Kimchi mit wenig Salz",
-          "kimchi_storage_low_salt_cold": "Kimchi mit wenig Salz, stark",
-          "kimchi_storage_low_salt_warm": "Kimchi mit wenig Salz, schwach",
-          "kimchi_storage_crunfch": "Knackiges Kimchi",
-          "kimchi_storage_buy": "Gekauftes Kimchi",
-          "storage_fridge_normal": "Kühlen",
-          "storage_fridge": "Kühlen",
-          "storage_fridge_cold": "Kühlen, stark",
-          "storage_fridge_warm": "Kühlen, schwach",
-          "storage_freezer_normal": "Gefrieren",
-          "storage_freezer": "Gefrieren",
-          "storage_freezer_cold": "Gefrieren, stark",
-          "storage_freezer_warm": "Gefrieren, schwach",
-          "kimchi_ripe_low_temp": "Kimchi-Reifung, niedrige Temperatur",
-          "kimchi_ripe_normal_temp": "Kimchi-Reifung, Raumtemperatur",
-          "kimchi_ripe_kkakdugi": "Kkakdugi-Reifung",
-          "kimchi_ripe_dongchimi": "Dongchimi-Reifung",
-          "meat_ripe_normal": "Fleischreifung",
-          "storage_meat": "Fleisch und Fisch",
-          "storage_fridge_vegetables_fruit": "Obst und Gemüse",
-          "storage_fresh_cereal": "Getreide",
-          "storage_fridge_drink": "Getränke",
-          "storage_fresh_wine": "Wein",
-          "storage_fresh_potato_banana": "Kartoffeln und Bananen",
-          "newmode_kimchi_0000": "Neuer Modus"
-        }
-      },
-      "energy_saving_mode": {
-        "name": "Energiesparmodus"
-      },
       "edge_lighting_mode": {
         "name": "Randbeleuchtungsmodus",
         "state": {
@@ -1697,17 +1708,6 @@
           "custom": "Benutzerdefiniert"
         }
       },
-      "dryer_temperature": {
-        "name": "Temperatur",
-        "state": {
-          "none": "Keine",
-          "extra_low": "Extra niedrig",
-          "low": "Niedrig",
-          "medium_low": "Mittel / Niedrig",
-          "medium": "Mittel",
-          "high": "Hoch"
-        }
-      },
       "cleaning_mode": {
         "name": "Reinigungsmodus",
         "state": {
@@ -1803,6 +1803,7 @@
           "01": "Normal",
           "06": "Zeittrocknen",
           "16": "Baumwolle",
+          "17": "Super Speed",
           "18": "Synthetik",
           "19": "Feinwäsche",
           "20": "Bügeltrocken",
@@ -1811,8 +1812,10 @@
           "23": "Schnelltrocknen 35'",
           "24": "Kaltluft",
           "25": "Warmluft",
+          "26": "Frischluft",
           "27": "Zeittrocknen",
           "29": "KI-Trocknen",
+          "2a": "Hygienepflege+",
           "1a": "Wolle",
           "1b": "Bettwäsche",
           "1c": "Hemden",
@@ -1825,9 +1828,6 @@
           "51": "Eco Baumwolle",
           "53": "KI-Trocknen+",
           "4e": "Selbsttrocknung",
-          "17": "Super Speed",
-          "26": "Frischluft",
-          "2a": "Hygienepflege+",
           "02": "KI-Trocknen",
           "03": "Super Speed",
           "05": "Bettwäsche",
@@ -2039,6 +2039,12 @@
           "direct": "Direkt",
           "indirect": "Indirekt"
         }
+      },
+      "energy_saving_state": {
+        "name": "Energiesparstatus"
+      },
+      "energy_saving_operating_status": {
+        "name": "Energiespar-Betriebsstatus"
       },
       "current_temp_c": {
         "name": "Temperatur"
@@ -2428,12 +2434,6 @@
       "air_filter_pm1_usage_hours": {
         "name": "PM1-Filternutzungsstunden"
       },
-      "energy_saving_state": {
-        "name": "Energiesparstatus"
-      },
-      "energy_saving_operating_status": {
-        "name": "Energiespar-Betriebsstatus"
-      },
       "active_burners": {
         "name": "Aktive Brenner"
       },
@@ -2756,6 +2756,9 @@
       "absence_power_saving_active": {
         "name": "Abwesenheits-Energiesparmodus aktiv"
       },
+      "absence_clean": {
+        "name": "Abwesenheitsreinigung"
+      },
       "motion_detect_wind_active": {
         "name": "Bewegungserkennung Windvermeidung aktiv"
       },
@@ -2800,6 +2803,9 @@
       },
       "autofill": {
         "name": "Krug automatisch befüllen"
+      },
+      "bubble_soak": {
+        "name": "Blasen-Einweichen"
       },
       "buzz_lock": {
         "name": "Signaltonsperre"
@@ -2921,6 +2927,12 @@
       "sound": {
         "name": "Ton"
       },
+      "station_light": {
+        "name": "Stationslicht"
+      },
+      "storm_wash": {
+        "name": "Storm Wash+"
+      },
       "vacation_mode": {
         "name": "Urlaubsmodus"
       },
@@ -2944,18 +2956,6 @@
       },
       "ventilation_alarm": {
         "name": "Lüftungsalarm"
-      },
-      "absence_clean": {
-        "name": "Abwesenheitsreinigung"
-      },
-      "bubble_soak": {
-        "name": "Blasen-Einweichen"
-      },
-      "station_light": {
-        "name": "Stationslicht"
-      },
-      "storm_wash": {
-        "name": "Storm Wash+"
       },
       "edge_lighting": {
         "name": "Randbeleuchtung"
@@ -3169,7 +3169,7 @@
     "step": {
       "user": {
         "title": "Samsung-Gerät hinzufügen",
-        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. LocalThings richtet es automatisch mit einem selbstsignierten Zertifikat ein – die meisten Geräte benötigen nichts weiter.",
+        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. Lassen Sie das Feld leer, um Ihr Netzwerk zu durchsuchen, oder geben Sie einen Bereich wie 192.168.20.0/24 ein, um diesen zu durchsuchen. LocalThings richtet es automatisch mit einem selbstsignierten Zertifikat ein – die meisten Geräte benötigen nichts weiter.",
         "data": {
           "host": "IP-Adresse",
           "use_max_fragment_length": "max_fragment_length verwenden"
@@ -3181,7 +3181,7 @@
       },
       "user_reuse": {
         "title": "Samsung-Gerät hinzufügen",
-        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. Die CA-Zugangsdaten eines bereits vorhandenen LocalThings-Geräts werden wiederverwendet.",
+        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. Lassen Sie das Feld leer, um Ihr Netzwerk zu durchsuchen, oder geben Sie einen Bereich wie 192.168.20.0/24 ein, um diesen zu durchsuchen. Die CA-Zugangsdaten eines bereits vorhandenen LocalThings-Geräts werden wiederverwendet.",
         "data": {
           "host": "IP-Adresse",
           "use_max_fragment_length": "max_fragment_length verwenden"
@@ -3311,6 +3311,20 @@
       "discovery_confirm": {
         "title": "Samsung-Gerät gefunden",
         "description": "Home Assistant hat bemerkt, dass ein Gerät unter {host} Ihrem Netzwerk beigetreten ist. Soll es mit LocalThings eingerichtet werden?"
+      },
+      "scan_results": {
+        "title": "Gefundene Geräte",
+        "description": "Haken Sie die Geräte an, die eingerichtet werden sollen. Das erste öffnet sich jetzt, jedes weitere wartet unter „Entdeckt“. Um ein Gerät hinzuzufügen, das nicht aufgeführt ist, beginnen Sie von vorn und geben Sie seine Adresse ein.",
+        "data": {
+          "host": "IP-Adresse"
+        },
+        "data_description": {
+          "host": "Die Geräte, die in Ihrem Netzwerk geantwortet haben."
+        }
+      },
+      "scan_confirm": {
+        "title": "Samsung-Gerät gefunden",
+        "description": "Die Suche hat ein Gerät unter {host} gefunden. Soll es mit LocalThings eingerichtet werden?"
       }
     },
     "error": {
@@ -3342,7 +3356,9 @@
       "invalid_token": "Das Gerät hat dieses Gerätetoken abgelehnt. Lassen Sie das Feld leer, um ein neues anzufordern.",
       "callback_port_in_use": "Port 8889 ist auf Home Assistant bereits belegt, meist durch eine noch wartende Token-Anfrage. Versuchen Sie es in anderthalb Minuten erneut.",
       "callback_cert_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber das selbstsignierte Zertifikat von Home Assistant abgelehnt. Fügen Sie das AC14K_M-CA-Zertifikat und den Schlüssel ein, damit LocalThings ein akzeptiertes Zertifikat signieren kann; die Token-Anfrage wird dann erneut ausgeführt.",
-      "callback_ca_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber auch das mit AC14K_M signierte Zertifikat abgelehnt. Fügen Sie ein auf anderem Weg beschafftes Token ein; der genaue Handshake-Fehler steht im Home Assistant-Protokoll."
+      "callback_ca_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber auch das mit AC14K_M signierte Zertifikat abgelehnt. Fügen Sie ein auf anderem Weg beschafftes Token ein; der genaue Handshake-Fehler steht im Home Assistant-Protokoll.",
+      "scan_empty": "Die Suche hat in den Subnetzen von Home Assistant kein Gerät gefunden. Prüfen Sie, ob das Gerät eingeschaltet und im selben Netzwerk ist, oder geben Sie seine IP-Adresse ein.",
+      "scan_range_too_large": "Eine Suche umfasst höchstens 1022 Adressen, also ein /22. Geben Sie einen kleineren Bereich ein, zum Beispiel 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Gerät ist bereits konfiguriert",
@@ -3356,8 +3372,10 @@
     },
     "progress": {
       "probing": "Verbindung zu {host} wird hergestellt. Das kann einige Minuten dauern, wenn das Gerät langsam antwortet, und bis zu etwa fünf, wenn LocalThings nach seinem Port suchen muss.",
-      "legacy_token": "Warte darauf, dass {host} ein Gerätetoken an Home Assistant auf Port 8889 sendet. Schalten Sie, während Home Assistant wartet, je nach Modell Remote Control, Smart Control oder Smart Connect ein. Folgen Sie dazu der Anleitung Ihres Geräts. Das dauert bis zu anderthalb Minuten."
-    }
+      "legacy_token": "Warte darauf, dass {host} ein Gerätetoken an Home Assistant auf Port 8889 sendet. Schalten Sie, während Home Assistant wartet, je nach Modell Remote Control, Smart Control oder Smart Connect ein. Folgen Sie dazu der Anleitung Ihres Geräts. Das dauert bis zu anderthalb Minuten.",
+      "scanning": "Es wird nach Samsung-Geräten gesucht. Bei einem /24-Netz dauert das etwa eine Minute, bei einem größeren länger."
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {
@@ -3367,8 +3385,8 @@
           "settings": "Geräteeinstellungen",
           "subdevices": "Untergeräte",
           "cloud_courses": "Download-Programme",
-          "debug_write": "Debug: In eine Ressource schreiben",
           "forget_learned_modes": "Gemerkte Modi vergessen",
+          "debug_write": "Debug: In eine Ressource schreiben",
           "camera_casting": "Kamera-Übertragung",
           "simple_popups": "Benachrichtigungs-Pop-ups",
           "push_input_changes": "Sofortige Eingangswechsel",
@@ -3398,6 +3416,10 @@
           "enabled_subdevices": "Diese Untergeräte behalten"
         }
       },
+      "forget_learned_modes": {
+        "title": "Gemerkte Modi vergessen",
+        "description": "Aktuell gemerkt: {codes}\n\nDies sind Modi, in denen sich dieses Gerät selbst gemeldet hat, ohne sie als unterstützt anzugeben; sie werden aufbewahrt, damit sie auswählbar bleiben. Das Vergessen ist die Lösung, wenn sich einer davon als falsch herausgestellt hat -- alles, was das Gerät tatsächlich erneut meldet, wird einfach erneut gemerkt, es sei denn, Sie schalten auch „Vom Gerät gemeldete, aber nicht angegebene Modi merken“ in den Geräteeinstellungen aus."
+      },
       "debug_write": {
         "title": "Debug: In eine Ressource schreiben",
         "description": "Werkzeug für erfahrene Nutzer, um geräteseitiges Schreibverhalten gezielt zu untersuchen. Wählen Sie die Ressource (href), in die Sie schreiben möchten, oder geben Sie eine eigene ein, die nicht aufgeführt ist. Dies umgeht die Sperre bei ausgeschalteter Fernsteuerung und sendet genau die von Ihnen angegebenen Felder -- dies kann Ihr Gerät falsch konfigurieren, verwenden Sie es daher bewusst.",
@@ -3419,10 +3441,6 @@
           "debug_write": "Weitere Ressource schreiben",
           "finish": "Fertig"
         }
-      },
-      "forget_learned_modes": {
-        "title": "Gemerkte Modi vergessen",
-        "description": "Aktuell gemerkt: {codes}\n\nDies sind Modi, in denen sich dieses Gerät selbst gemeldet hat, ohne sie als unterstützt anzugeben; sie werden aufbewahrt, damit sie auswählbar bleiben. Das Vergessen ist die Lösung, wenn sich einer davon als falsch herausgestellt hat -- alles, was das Gerät tatsächlich erneut meldet, wird einfach erneut gemerkt, es sei denn, Sie schalten auch „Vom Gerät gemeldete, aber nicht angegebene Modi merken“ in den Geräteeinstellungen aus."
       },
       "cloud_manual": {
         "title": "Download-Programme",

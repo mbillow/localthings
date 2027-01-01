@@ -1249,6 +1249,17 @@
           "1600": "1600 obr/min"
         }
       },
+      "dryer_temperature": {
+        "name": "Temperatura",
+        "state": {
+          "none": "Brak",
+          "extra_low": "Bardzo niska",
+          "low": "Niska",
+          "medium_low": "Średnia / Niska",
+          "medium": "Średnia",
+          "high": "Wysoka"
+        }
+      },
       "wash_temperature": {
         "name": "Temperatura prania",
         "state": {
@@ -1695,17 +1706,6 @@
           "jazz": "Jazz",
           "classic": "Klasyczny",
           "custom": "Niestandardowy"
-        }
-      },
-      "dryer_temperature": {
-        "name": "Temperatura",
-        "state": {
-          "none": "Brak",
-          "extra_low": "Bardzo niska",
-          "low": "Niska",
-          "medium_low": "Średnia / Niska",
-          "medium": "Średnia",
-          "high": "Wysoka"
         }
       },
       "cleaning_mode": {
@@ -3169,7 +3169,7 @@
     "step": {
       "user": {
         "title": "Dodaj urządzenie Samsung",
-        "description": "Podaj adres IP urządzenia Samsung. LocalThings skonfiguruje je automatycznie przy użyciu certyfikatu z własnym podpisem — w przypadku większości urządzeń nic więcej nie jest potrzebne.",
+        "description": "Podaj adres IP urządzenia Samsung. Zostaw pole puste, aby przeszukać swoją sieć, albo wpisz zakres, na przykład 192.168.20.0/24, aby przeszukać właśnie ten zakres. LocalThings skonfiguruje je automatycznie przy użyciu certyfikatu z własnym podpisem — w przypadku większości urządzeń nic więcej nie jest potrzebne.",
         "data": {
           "host": "Adres IP",
           "use_max_fragment_length": "Użyj max_fragment_length"
@@ -3181,7 +3181,7 @@
       },
       "user_reuse": {
         "title": "Dodaj urządzenie Samsung",
-        "description": "Podaj adres IP urządzenia Samsung. Zostaną ponownie użyte poświadczenia CA z istniejącego urządzenia LocalThings.",
+        "description": "Podaj adres IP urządzenia Samsung. Zostaw pole puste, aby przeszukać swoją sieć, albo wpisz zakres, na przykład 192.168.20.0/24, aby przeszukać właśnie ten zakres. Zostaną ponownie użyte poświadczenia CA z istniejącego urządzenia LocalThings.",
         "data": {
           "host": "Adres IP",
           "use_max_fragment_length": "Użyj max_fragment_length"
@@ -3311,6 +3311,20 @@
       "discovery_confirm": {
         "title": "Znaleziono urządzenie Samsung",
         "description": "Home Assistant zauważył, że urządzenie pod adresem {host} dołączyło do Twojej sieci. Skonfigurować je za pomocą LocalThings?"
+      },
+      "scan_results": {
+        "title": "Znalezione urządzenia",
+        "description": "Zaznacz urządzenia do skonfigurowania. Pierwsze otworzy się teraz, każde z pozostałych czeka w sekcji Wykryte. Aby dodać urządzenie, którego nie ma na liście, zacznij od nowa i wpisz jego adres.",
+        "data": {
+          "host": "Adres IP"
+        },
+        "data_description": {
+          "host": "Urządzenia, które odpowiedziały w Twojej sieci."
+        }
+      },
+      "scan_confirm": {
+        "title": "Znaleziono urządzenie Samsung",
+        "description": "Skanowanie znalazło urządzenie pod adresem {host}. Skonfigurować je za pomocą LocalThings?"
       }
     },
     "error": {
@@ -3342,7 +3356,9 @@
       "invalid_token": "Urządzenie odrzuciło ten token. Pozostaw pole puste, aby poprosić o nowy.",
       "callback_port_in_use": "Port 8889 jest już zajęty w Home Assistant, zwykle przez wciąż oczekujące żądanie tokenu. Spróbuj ponownie za półtorej minuty.",
       "callback_cert_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło samopodpisany certyfikat Home Assistant. Wklej certyfikat i klucz CA AC14K_M, aby LocalThings podpisał certyfikat, który zostanie zaakceptowany; potem żądanie tokenu zostanie powtórzone.",
-      "callback_ca_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło również certyfikat podpisany przez AC14K_M. Wklej token uzyskany w inny sposób; błąd uzgadniania znajdziesz w dzienniku Home Assistant."
+      "callback_ca_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło również certyfikat podpisany przez AC14K_M. Wklej token uzyskany w inny sposób; błąd uzgadniania znajdziesz w dzienniku Home Assistant.",
+      "scan_empty": "Skanowanie nie znalazło żadnego urządzenia w podsieciach, w których działa Home Assistant. Sprawdź, czy urządzenie jest włączone i w tej samej sieci, lub wpisz jego adres IP.",
+      "scan_range_too_large": "Jedno skanowanie obejmuje najwyżej 1022 adresy, czyli sieć /22. Wpisz mniejszy zakres, na przykład 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Urządzenie jest już skonfigurowane",
@@ -3356,8 +3372,10 @@
     },
     "progress": {
       "probing": "Łączenie z {host}. Może to potrwać kilka minut, jeśli urządzenie odpowiada powoli, a nawet około pięciu, jeśli LocalThings musi szukać jego portu.",
-      "legacy_token": "Oczekiwanie, aż {host} wyśle token urządzenia do Home Assistant na porcie 8889. Gdy Home Assistant czeka, włącz funkcję Remote Control, Smart Control lub Smart Connect zgodnie z instrukcją obsługi Twojego modelu. Może to potrwać do półtorej minuty."
-    }
+      "legacy_token": "Oczekiwanie, aż {host} wyśle token urządzenia do Home Assistant na porcie 8889. Gdy Home Assistant czeka, włącz funkcję Remote Control, Smart Control lub Smart Connect zgodnie z instrukcją obsługi Twojego modelu. Może to potrwać do półtorej minuty.",
+      "scanning": "Wyszukiwanie urządzeń Samsung. W sieci /24 trwa to około minuty, w większej dłużej."
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {

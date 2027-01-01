@@ -19,9 +19,11 @@ from functools import partial
 from typing import TYPE_CHECKING, Any, cast
 
 from homeassistant import config_entries
+from homeassistant.components import network
 from homeassistant.config_entries import (
     SOURCE_DHCP,
     SOURCE_IGNORE,
+    SOURCE_INTEGRATION_DISCOVERY,
     SOURCE_REAUTH,
     ConfigFlowResult,
 )
@@ -1514,6 +1516,18 @@ _DHCP_RETRY_FOR_S = 300.0
 type _Outcome = ConfigFlowResult | Callable[[], Awaitable[ConfigFlowResult]]
 
 
+def _ipv4_range(text: str) -> ipaddress.IPv4Network | None:
+    """`text` as an IPv4 range such as 192.168.20.0/24, or None. A bare
+    address is not one: it is an appliance to set up."""
+    if "/" not in text:
+        return None
+    try:
+        network_ = ipaddress.ip_network(text, strict=False)
+    except ValueError:
+        return None
+    return network_ if isinstance(network_, ipaddress.IPv4Network) else None
+
+
 class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     # v3 relabels the particulate sensors' recorded statistics; a freshly
     # created entry has none to relabel, so it starts at the migrated
@@ -1675,7 +1689,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if not self._probe_task.done():
             return self.async_show_progress(
                 step_id="probing",
-                progress_action="probing",
+                # No address means the step is a network scan, not a probe.
+                progress_action="probing" if self._probe_host else "scanning",
                 progress_task=self._probe_task,
                 description_placeholders={"host": self._probe_host},
             )
@@ -1690,9 +1705,123 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if user_input is None:
             return await self._shown(await self._user_step(None))
-        return await self._in_background(user_input[CONF_HOST].strip(), self._user_step(user_input))
+        host = user_input.get(CONF_HOST, "").strip()
+        if not host:
+            # No address: look for appliances instead of asking for one.
+            return await self._in_background("", self._scan_step(None))
+        if (scanned := _ipv4_range(host)) is not None:
+            return await self._in_background("", self._scan_step(scanned))
+        return await self._in_background(host, self._user_step(user_input))
 
-    async def _user_step(self, user_input: dict[str, Any] | None) -> _Outcome:
+    async def _scan_step(self, scanned: ipaddress.IPv4Network | None) -> _Outcome:
+        """Scan a range the user gave, or the subnets Home Assistant is on,
+        and offer what answers."""
+        if scanned is not None and scanned.num_addresses - 2 > probing.SCAN_MAX_HOSTS:
+            return await self._user_step(None, scan_range_too_large=True)
+        configured = {
+            entry.data[CONF_HOST]
+            for entry in self.hass.config_entries.async_entries(DOMAIN)
+            if CONF_HOST in entry.data
+        }
+        own: set[str] = set()
+        hosts: dict[str, None] = {}
+        for adapter in await network.async_get_adapters(self.hass):
+            if not adapter["enabled"]:
+                continue
+            for ipv4 in adapter["ipv4"]:
+                own.add(ipv4["address"])
+                if scanned is None:
+                    for host in probing.scan_targets(
+                        ipv4["address"], ipv4["network_prefix"], skip=configured
+                    ):
+                        hosts[host] = None
+        if scanned is not None:
+            for host in probing.range_targets(scanned, configured):
+                hosts[host] = None
+        found = await self.hass.async_add_executor_job(
+            probing.scan, [host for host in hosts if host not in own]
+        )
+        _LOGGER.debug("Network scan of %d addresses found %s", len(hosts), found)
+        if not found:
+            return await self._user_step(None, scan_empty=True)
+        return self.async_show_form(
+            step_id="scan_results",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_HOST): SelectSelector(
+                        SelectSelectorConfig(
+                            multiple=True,
+                            options=[
+                                {
+                                    "value": hit.host,
+                                    "label": f"{hit.host} ({hit.label})" if hit.label else hit.host,
+                                }
+                                for hit in found
+                            ],
+                            mode=SelectSelectorMode.LIST,
+                        )
+                    )
+                }
+            ),
+        )
+
+    async def async_step_scan_results(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Set up the addresses picked from a scan, as if each had been typed.
+
+        A flow makes one entry, so the first address continues here and each
+        other one becomes a flow of its own under Discovered.
+        """
+        if user_input is None:
+            return await self.async_step_user()
+        picked = user_input[CONF_HOST]
+        hosts = [picked] if isinstance(picked, str) else list(dict.fromkeys(picked))
+        if not hosts:
+            return await self.async_step_user()
+        for host in hosts[1:]:
+            self.hass.async_create_task(
+                self.hass.config_entries.flow.async_init(
+                    DOMAIN,
+                    context={"source": SOURCE_INTEGRATION_DISCOVERY},
+                    data={CONF_HOST: host},
+                )
+            )
+        return await self.async_step_user({CONF_HOST: hosts[0]})
+
+    async def async_step_integration_discovery(
+        self, discovery_info: dict[str, Any]
+    ) -> ConfigFlowResult:
+        """An appliance picked from a scan alongside others, waiting its turn."""
+        host = discovery_info[CONF_HOST]
+        if any(
+            entry.data.get(CONF_HOST) == host
+            for entry in self.hass.config_entries.async_entries(DOMAIN)
+        ):
+            return self.async_abort(reason="already_configured")
+        await self.async_set_unique_id(f"scan_{host}")
+        self._abort_if_unique_id_configured()
+        self._host = host
+        self.context["title_placeholders"] = {"host": host}
+        return await self.async_step_scan_confirm()
+
+    async def async_step_scan_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Set up an appliance a scan found, from its address."""
+        if user_input is None:
+            return self.async_show_form(
+                step_id="scan_confirm", description_placeholders={"host": self._host}
+            )
+        return await self.async_step_user({CONF_HOST: self._host})
+
+    async def _user_step(
+        self,
+        user_input: dict[str, Any] | None,
+        *,
+        scan_empty: bool = False,
+        scan_range_too_large: bool = False,
+    ) -> _Outcome:
         existing = self.hass.config_entries.async_entries(DOMAIN)
         # Only certificate entries have a leaf and CA to reuse; a PSK is
         # per-appliance and says nothing about the next one.
@@ -1705,6 +1834,10 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         has_creds = bool(certificate_entries)
 
         errors: dict[str, str] = {}
+        if scan_empty:
+            errors["base"] = "scan_empty"
+        if scan_range_too_large:
+            errors["base"] = "scan_range_too_large"
 
         if user_input is not None:
             self._host = user_input[CONF_HOST].strip()
@@ -1812,7 +1945,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         # the first tries self-signed, later ones reuse the stored leaf. The
         # step_id still distinguishes them so their form text can differ.
         schema = vol.Schema(
-            {vol.Required(CONF_HOST): _TEXT, vol.Optional(CONF_USE_MFL, default=False): bool}
+            {vol.Optional(CONF_HOST): _TEXT, vol.Optional(CONF_USE_MFL, default=False): bool}
         )
         step_id = "user_reuse" if has_creds else "user"
 
