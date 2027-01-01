@@ -262,13 +262,14 @@ def _option_write(prefix, new_value):
 # ---------------------------------------------------------------------------
 
 
-def _oven_setpoint_write(p, rep, href=None):
-    """RMW write to /temperatures/vs/0 items array."""
+def _oven_setpoint_write(p, rep, href=None, resources=None):
+    """RMW write to /temperatures/vs/0 items array, within the same range
+    the number entity offers."""
     try:
         temp = float(p)
     except (TypeError, ValueError):
         return None
-    min_v, max_v, step_v = _setpoint_bounds(rep)
+    min_v, max_v, step_v = _mode_setpoint_bounds(rep, resources or {}) or _setpoint_bounds(rep)
     temp_i = int(round(temp / step_v) * step_v)
     if not (min_v <= temp_i <= max_v):
         return None
