@@ -390,6 +390,13 @@ class TestForDeviceByModel:
         assert reg is not None
         assert reg.name == "dryer"
 
+    @pytest.mark.parametrize("model_num", ["DA_DW_TP1_21_COMMON", "DA_DW_A51_20_COMMON"])
+    def test_dishwasher_by_board_token_without_description(self, model_num):
+        from custom_components.localthings.registry.by_type import for_device_by_model
+
+        reg = for_device_by_model(model_num, "")
+        assert reg is not None and reg.name == "dishwasher"
+
     def test_dishwasher_not_misdetected_as_washer(self):
         """Dishwasher's modelNum contains the substring 'WW' -- must not
         be misrouted by a naive substring match."""

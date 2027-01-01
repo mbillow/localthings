@@ -180,6 +180,7 @@ _BOARD_TOKEN_TO_KEY: dict[str, str] = {
     "AIR": "air_purifier",  # issue #130 (TP1X_DA-AC-AIR)
     "WATERPURIFIER": "water_purifier",  # issue #90
     "ADW": "dishwasher",
+    "DW": "dishwasher",
     # issue #626 -- the microfiber filter, whose /oic/d can answer empty.
     "AMF": "microfiber_filter",
     "AHD": "range_hood",
