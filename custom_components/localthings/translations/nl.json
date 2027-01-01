@@ -3169,7 +3169,7 @@
     "step": {
       "user": {
         "title": "Samsung-apparaat toevoegen",
-        "description": "Voer het IP-adres van je Samsung-apparaat in. LocalThings stelt het automatisch in met een zelfondertekend certificaat; de meeste apparaten hebben verder niets nodig.",
+        "description": "Voer het IP-adres van je Samsung-apparaat in. Laat het veld leeg om je netwerk te scannen, of voer een bereik in zoals 192.168.20.0/24 om dat te scannen. LocalThings stelt het automatisch in met een zelfondertekend certificaat; de meeste apparaten hebben verder niets nodig.",
         "data": {
           "host": "IP-adres",
           "use_max_fragment_length": "max_fragment_length gebruiken"
@@ -3181,7 +3181,7 @@
       },
       "user_reuse": {
         "title": "Samsung-apparaat toevoegen",
-        "description": "Voer het IP-adres van je Samsung-apparaat in. De CA-inloggegevens van een bestaand LocalThings-apparaat worden hergebruikt.",
+        "description": "Voer het IP-adres van je Samsung-apparaat in. Laat het veld leeg om je netwerk te scannen, of voer een bereik in zoals 192.168.20.0/24 om dat te scannen. De CA-inloggegevens van een bestaand LocalThings-apparaat worden hergebruikt.",
         "data": {
           "host": "IP-adres",
           "use_max_fragment_length": "max_fragment_length gebruiken"
@@ -3311,6 +3311,20 @@
       "discovery_confirm": {
         "title": "Samsung-apparaat gevonden",
         "description": "Home Assistant zag een apparaat op {host} toetreden tot je netwerk. Wil je het instellen met LocalThings?"
+      },
+      "scan_results": {
+        "title": "Gevonden apparaten",
+        "description": "Vink de apparaten aan die je wilt instellen. Het eerste opent nu; elk van de andere wacht onder Ontdekt. Een adres met (?) antwoordde, maar gaf zich niet als Samsung-apparaat te kennen: het opent nu als het de eerste is en wordt anders overgeslagen. Om er een toe te voegen die niet in de lijst staat, begin je opnieuw en typ je het adres.",
+        "data": {
+          "host": "IP-adres"
+        },
+        "data_description": {
+          "host": "De apparaten die in je netwerk hebben geantwoord."
+        }
+      },
+      "scan_confirm": {
+        "title": "Samsung-apparaat gevonden",
+        "description": "De scan vond een apparaat op {host}. Wil je het instellen met LocalThings?"
       }
     },
     "error": {
@@ -3342,7 +3356,10 @@
       "invalid_token": "Het apparaat heeft dat token geweigerd. Laat het veld leeg om een nieuw token aan te vragen.",
       "callback_port_in_use": "Poort 8889 is al in gebruik op Home Assistant, meestal door een tokenaanvraag die nog wacht. Probeer het over anderhalve minuut opnieuw.",
       "callback_cert_rejected": "Het apparaat belde terug op poort 8889, maar weigerde het zelfondertekende certificaat van Home Assistant. Plak het AC14K_M-CA-certificaat en de sleutel zodat LocalThings er een kan ondertekenen dat wel wordt geaccepteerd; daarna wordt de tokenaanvraag opnieuw uitgevoerd.",
-      "callback_ca_rejected": "Het apparaat belde terug op poort 8889, maar weigerde ook het met AC14K_M ondertekende certificaat. Plak een token dat je op een andere manier hebt verkregen; de handshakefout staat in het Home Assistant-logboek."
+      "callback_ca_rejected": "Het apparaat belde terug op poort 8889, maar weigerde ook het met AC14K_M ondertekende certificaat. Plak een token dat je op een andere manier hebt verkregen; de handshakefout staat in het Home Assistant-logboek.",
+      "scan_empty": "De scan vond geen apparaat in de subnetten waarin Home Assistant zit. Controleer of het apparaat aanstaat en in hetzelfde netwerk zit, of voer het IP-adres in.",
+      "scan_range_too_large": "Een scan omvat maximaal 1022 adressen, oftewel een /22. Voer een kleiner bereik in, bijvoorbeeld 192.168.20.0/24.",
+      "scan_range_not_private": "Alleen privébereiken kunnen worden gescand: 10.0.0.0/8, 172.16.0.0/12 of 192.168.0.0/16. Voer een bereik daarbinnen in, bijvoorbeeld 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Apparaat is al geconfigureerd",
@@ -3356,8 +3373,10 @@
     },
     "progress": {
       "probing": "Verbinding maken met {host}. Dit kan een paar minuten duren als het apparaat traag antwoordt, en tot ongeveer vijf als LocalThings naar zijn poort moet zoeken.",
-      "legacy_token": "Wachten tot {host} een apparaattoken naar Home Assistant stuurt op poort 8889. Schakel terwijl Home Assistant wacht de functie Remote Control, Smart Control of Smart Connect in volgens de handleiding van je model. Dit duurt tot anderhalve minuut."
-    }
+      "legacy_token": "Wachten tot {host} een apparaattoken naar Home Assistant stuurt op poort 8889. Schakel terwijl Home Assistant wacht de functie Remote Control, Smart Control of Smart Connect in volgens de handleiding van je model. Dit duurt tot anderhalve minuut.",
+      "scanning": "Er wordt gezocht naar Samsung-apparaten. Op een /24-netwerk duurt dit ongeveer een minuut, op een groter netwerk langer."
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {

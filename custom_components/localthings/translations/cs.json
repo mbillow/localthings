@@ -3169,7 +3169,7 @@
     "step": {
       "user": {
         "title": "Přidat spotřebič Samsung",
-        "description": "Zadejte IP adresu vašeho spotřebiče Samsung. LocalThings jej nastaví automaticky pomocí vlastnoručně podepsaného certifikátu – většina spotřebičů nepotřebuje nic dalšího.",
+        "description": "Zadejte IP adresu vašeho spotřebiče Samsung. Nechte pole prázdné a prohledá se vaše síť, nebo zadejte rozsah, například 192.168.20.0/24, a prohledá se ten. LocalThings jej nastaví automaticky pomocí vlastnoručně podepsaného certifikátu – většina spotřebičů nepotřebuje nic dalšího.",
         "data": {
           "host": "IP adresa",
           "use_max_fragment_length": "Použít max_fragment_length"
@@ -3181,7 +3181,7 @@
       },
       "user_reuse": {
         "title": "Přidat spotřebič Samsung",
-        "description": "Zadejte IP adresu vašeho spotřebiče Samsung. Přihlašovací údaje CA z existujícího spotřebiče LocalThings budou znovu použity.",
+        "description": "Zadejte IP adresu vašeho spotřebiče Samsung. Nechte pole prázdné a prohledá se vaše síť, nebo zadejte rozsah, například 192.168.20.0/24, a prohledá se ten. Přihlašovací údaje CA z existujícího spotřebiče LocalThings budou znovu použity.",
         "data": {
           "host": "IP adresa",
           "use_max_fragment_length": "Použít max_fragment_length"
@@ -3311,6 +3311,20 @@
       "discovery_confirm": {
         "title": "Nalezen spotřebič Samsung",
         "description": "Home Assistant zaznamenal, že se na adrese {host} do vaší sítě připojil spotřebič. Nastavit jej pomocí LocalThings?"
+      },
+      "scan_results": {
+        "title": "Nalezené spotřebiče",
+        "description": "Zaškrtněte spotřebiče, které chcete nastavit. První se otevře hned, každý další čeká v části Objeveno. Adresa označená (?) odpověděla, ale nepředstavila se jako spotřebič Samsung: otevře se hned, pokud je první, jinak se vynechá. Chcete-li přidat spotřebič, který není v seznamu, začněte znovu a zadejte jeho adresu.",
+        "data": {
+          "host": "IP adresa"
+        },
+        "data_description": {
+          "host": "Spotřebiče, které ve vaší síti odpověděly."
+        }
+      },
+      "scan_confirm": {
+        "title": "Nalezen spotřebič Samsung",
+        "description": "Hledání našlo spotřebič na adrese {host}. Nastavit jej pomocí LocalThings?"
       }
     },
     "error": {
@@ -3342,7 +3356,10 @@
       "invalid_token": "Spotřebič tento token zařízení odmítl. Nechte pole prázdné a vyžádejte si nový.",
       "callback_port_in_use": "Port 8889 je v Home Assistant už obsazený, obvykle ještě čekající žádostí o token. Zkuste to znovu za minutu a půl.",
       "callback_cert_rejected": "Spotřebič se ozval zpět na portu 8889, ale odmítl certifikát Home Assistant podepsaný sám sebou. Vložte certifikát a klíč CA AC14K_M, aby LocalThings podepsal certifikát, který přijme; žádost o token se pak spustí znovu.",
-      "callback_ca_rejected": "Spotřebič se ozval zpět na portu 8889, ale odmítl i certifikát podepsaný AC14K_M. Vložte token získaný jiným způsobem; chybu handshaku najdete v protokolu Home Assistant."
+      "callback_ca_rejected": "Spotřebič se ozval zpět na portu 8889, ale odmítl i certifikát podepsaný AC14K_M. Vložte token získaný jiným způsobem; chybu handshaku najdete v protokolu Home Assistant.",
+      "scan_empty": "Hledání nenašlo žádný spotřebič v podsítích, ve kterých je Home Assistant. Zkontrolujte, zda je spotřebič zapnutý a ve stejné síti, nebo zadejte jeho IP adresu.",
+      "scan_range_too_large": "Hledání pokryje nejvýše 1022 adres, tedy /22. Zadejte menší rozsah, například 192.168.20.0/24.",
+      "scan_range_not_private": "Prohledat lze jen soukromé rozsahy: 10.0.0.0/8, 172.16.0.0/12 nebo 192.168.0.0/16. Zadejte rozsah v nich, například 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Zařízení je již nakonfigurováno",
@@ -3356,8 +3373,10 @@
     },
     "progress": {
       "probing": "Připojování k {host}. Pokud spotřebič odpovídá pomalu, může to trvat několik minut, a až asi pět, pokud LocalThings musí hledat jeho port.",
-      "legacy_token": "Čeká se, až {host} pošle token zařízení do Home Assistant na port 8889. Zatímco Home Assistant čeká, zapněte podle návodu k vašemu modelu funkci Remote Control, Smart Control nebo Smart Connect. Trvá to až minutu a půl."
-    }
+      "legacy_token": "Čeká se, až {host} pošle token zařízení do Home Assistant na port 8889. Zatímco Home Assistant čeká, zapněte podle návodu k vašemu modelu funkci Remote Control, Smart Control nebo Smart Connect. Trvá to až minutu a půl.",
+      "scanning": "Vyhledávání spotřebičů Samsung. U sítě /24 to trvá asi minutu, u větší déle."
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {

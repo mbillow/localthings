@@ -3169,7 +3169,7 @@
     "step": {
       "user": {
         "title": "Samsung cihazı ekle",
-        "description": "Samsung cihazınızın IP adresini girin. LocalThings, kendinden imzalı bir sertifikayla kurulumu otomatik olarak yapar. Çoğu cihaz için başka bir işlem gerekmez.",
+        "description": "Samsung cihazınızın IP adresini girin. Ağınızı taramak için alanı boş bırakın veya 192.168.20.0/24 gibi bir aralık girerek o aralığı tarayın. LocalThings, kendinden imzalı bir sertifikayla kurulumu otomatik olarak yapar. Çoğu cihaz için başka bir işlem gerekmez.",
         "data": {
           "host": "IP adresi",
           "use_max_fragment_length": "max_fragment_length kullan"
@@ -3181,7 +3181,7 @@
       },
       "user_reuse": {
         "title": "Samsung cihazı ekle",
-        "description": "Samsung cihazınızın IP adresini girin. LocalThings'e önceden eklenmiş bir cihazın sertifika yetkilisi (CA) kimlik bilgileri yeniden kullanılacak.",
+        "description": "Samsung cihazınızın IP adresini girin. Ağınızı taramak için alanı boş bırakın veya 192.168.20.0/24 gibi bir aralık girerek o aralığı tarayın. LocalThings'e önceden eklenmiş bir cihazın sertifika yetkilisi (CA) kimlik bilgileri yeniden kullanılacak.",
         "data": {
           "host": "IP adresi",
           "use_max_fragment_length": "max_fragment_length kullan"
@@ -3311,6 +3311,20 @@
       "discovery_confirm": {
         "title": "Samsung cihazı bulundu",
         "description": "Home Assistant, {host} adresindeki bir cihazın ağınıza katıldığını gördü. LocalThings ile kurulsun mu?"
+      },
+      "scan_results": {
+        "title": "Bulunan cihazlar",
+        "description": "Kurulacak cihazları işaretleyin. İlki hemen açılır, diğerlerinin her biri Keşfedilenler bölümünde bekler. (?) ile işaretli bir adres yanıt verdi ama kendini Samsung cihazı olarak tanıtmadı: ilk sıradaysa hemen açılır, değilse dışarıda bırakılır. Listede olmayan bir cihaz eklemek için baştan başlayın ve adresini girin.",
+        "data": {
+          "host": "IP adresi"
+        },
+        "data_description": {
+          "host": "Ağınızda yanıt veren cihazlar."
+        }
+      },
+      "scan_confirm": {
+        "title": "Samsung cihazı bulundu",
+        "description": "Arama, {host} adresinde bir cihaz buldu. LocalThings ile kurulsun mu?"
       }
     },
     "error": {
@@ -3342,7 +3356,10 @@
       "invalid_token": "Cihaz bu belirteci reddetti. Yenisini istemek için alanı boş bırakın.",
       "callback_port_in_use": "Home Assistant'ta 8889 bağlantı noktası zaten kullanımda. Genellikle bekleyen bir belirteç isteği buna neden olur. 90 saniye sonra tekrar deneyin.",
       "callback_cert_rejected": "Cihaz 8889 bağlantı noktasından geri bağlandı ancak Home Assistant'ın kendinden imzalı sertifikasını reddetti. LocalThings'in kabul edilecek bir sertifika imzalayabilmesi için AC14K_M CA sertifikasını ve anahtarını yapıştırın. Belirteç isteği ardından tekrarlanacak.",
-      "callback_ca_rejected": "Cihaz 8889 bağlantı noktasından geri bağlandı ancak AC14K_M imzalı sertifikayı da reddetti. Başka bir yolla aldığınız belirteci yapıştırın ve el sıkışma hatası için Home Assistant günlüğüne bakın."
+      "callback_ca_rejected": "Cihaz 8889 bağlantı noktasından geri bağlandı ancak AC14K_M imzalı sertifikayı da reddetti. Başka bir yolla aldığınız belirteci yapıştırın ve el sıkışma hatası için Home Assistant günlüğüne bakın.",
+      "scan_empty": "Arama, Home Assistant'ın bulunduğu alt ağlarda hiçbir cihaz bulamadı. Cihazın açık ve aynı ağda olduğunu kontrol edin veya IP adresini girin.",
+      "scan_range_too_large": "Bir tarama en fazla 1022 adresi, yani bir /22'yi kapsar. Daha küçük bir aralık girin, örneğin 192.168.20.0/24.",
+      "scan_range_not_private": "Yalnızca özel aralıklar taranabilir: 10.0.0.0/8, 172.16.0.0/12 veya 192.168.0.0/16. Bunların içinden bir aralık girin, örneğin 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Cihaz zaten yapılandırılmış",
@@ -3356,8 +3373,10 @@
     },
     "progress": {
       "probing": "{host} adresine bağlanılıyor. Cihaz yavaş yanıt verirse bu işlem birkaç dakika sürebilir; LocalThings'in portunu araması gerekirse yaklaşık beş dakikaya kadar sürebilir.",
-      "legacy_token": "{host} adresinden Home Assistant'a 8889 bağlantı noktası üzerinden cihaz belirteci gönderilmesi bekleniyor. Home Assistant beklerken kullanım kılavuzunda açıklandığı gibi modelinizde bulunan Uzaktan Kontrol, Smart Control veya Smart Connect özelliğini açın. Bu işlem 90 saniye kadar sürebilir."
-    }
+      "legacy_token": "{host} adresinden Home Assistant'a 8889 bağlantı noktası üzerinden cihaz belirteci gönderilmesi bekleniyor. Home Assistant beklerken kullanım kılavuzunda açıklandığı gibi modelinizde bulunan Uzaktan Kontrol, Smart Control veya Smart Connect özelliğini açın. Bu işlem 90 saniye kadar sürebilir.",
+      "scanning": "Samsung cihazları aranıyor. /24 ağında yaklaşık bir dakika, daha büyük bir ağda daha uzun sürer."
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {
