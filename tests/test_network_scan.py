@@ -19,7 +19,7 @@ from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.localthings import config_flow as cf
 from custom_components.localthings import probing
-from custom_components.localthings.const import CONF_HOST, DOMAIN
+from custom_components.localthings.const import CONF_HOST, CONF_USE_MFL, DOMAIN
 
 
 def test_targets_are_the_subnets_other_hosts():
@@ -222,6 +222,28 @@ async def test_the_address_picked_from_a_scan_is_set_up_as_if_typed(
         )
 
     user.assert_awaited_once_with({CONF_HOST: "192.168.1.20"})
+
+
+async def test_max_fragment_length_ticked_before_a_scan_reaches_the_picked_address(
+    hass: HomeAssistant, enable_custom_integrations
+):
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    with (
+        patch.object(cf.network, "async_get_adapters", return_value=_adapters()),
+        patch.object(cf.probing, "scan", return_value=[probing.ScanHit("192.168.1.20")]),
+    ):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_HOST: "", CONF_USE_MFL: True}
+        )
+    with patch.object(
+        cf, "_probe_and_validate", side_effect=cf.CannotConnect("no answer")
+    ) as probe:
+        await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_HOST: ["192.168.1.20"]}
+        )
+
+    host, use_mfl = probe.call_args.args[0], probe.call_args.args[5]
+    assert (host, use_mfl) == ("192.168.1.20", True)
 
 
 async def test_several_picked_appliances_continue_one_and_wait_the_rest_under_discovered(

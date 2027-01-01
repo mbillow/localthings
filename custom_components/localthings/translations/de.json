@@ -3357,7 +3357,7 @@
       "callback_port_in_use": "Port 8889 ist auf Home Assistant bereits belegt, meist durch eine noch wartende Token-Anfrage. Versuchen Sie es in anderthalb Minuten erneut.",
       "callback_cert_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber das selbstsignierte Zertifikat von Home Assistant abgelehnt. Fügen Sie das AC14K_M-CA-Zertifikat und den Schlüssel ein, damit LocalThings ein akzeptiertes Zertifikat signieren kann; die Token-Anfrage wird dann erneut ausgeführt.",
       "callback_ca_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber auch das mit AC14K_M signierte Zertifikat abgelehnt. Fügen Sie ein auf anderem Weg beschafftes Token ein; der genaue Handshake-Fehler steht im Home Assistant-Protokoll.",
-      "scan_empty": "Die Suche hat in den Subnetzen von Home Assistant kein Gerät gefunden. Prüfen Sie, ob das Gerät eingeschaltet und im selben Netzwerk ist, oder geben Sie seine IP-Adresse ein.",
+      "scan_empty": "Die Suche hat kein Gerät gefunden. Prüfen Sie, ob das Gerät eingeschaltet und im selben Netzwerk ist, oder geben Sie seine IP-Adresse ein.",
       "scan_range_too_large": "Eine Suche umfasst höchstens 1022 Adressen, also ein /22. Geben Sie einen kleineren Bereich ein, zum Beispiel 192.168.20.0/24.",
       "scan_range_not_private": "Es können nur private Bereiche durchsucht werden: 10.0.0.0/8, 172.16.0.0/12 oder 192.168.0.0/16. Geben Sie einen Bereich darin ein, zum Beispiel 192.168.20.0/24."
     },

@@ -3357,7 +3357,7 @@
       "callback_port_in_use": "Port 8889 jest już zajęty w Home Assistant, zwykle przez wciąż oczekujące żądanie tokenu. Spróbuj ponownie za półtorej minuty.",
       "callback_cert_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło samopodpisany certyfikat Home Assistant. Wklej certyfikat i klucz CA AC14K_M, aby LocalThings podpisał certyfikat, który zostanie zaakceptowany; potem żądanie tokenu zostanie powtórzone.",
       "callback_ca_rejected": "Urządzenie oddzwoniło na port 8889, ale odrzuciło również certyfikat podpisany przez AC14K_M. Wklej token uzyskany w inny sposób; błąd uzgadniania znajdziesz w dzienniku Home Assistant.",
-      "scan_empty": "Skanowanie nie znalazło żadnego urządzenia w podsieciach, w których działa Home Assistant. Sprawdź, czy urządzenie jest włączone i w tej samej sieci, lub wpisz jego adres IP.",
+      "scan_empty": "Skanowanie nie znalazło żadnego urządzenia. Sprawdź, czy urządzenie jest włączone i w tej samej sieci, lub wpisz jego adres IP.",
       "scan_range_too_large": "Jedno skanowanie obejmuje najwyżej 1022 adresy, czyli sieć /22. Wpisz mniejszy zakres, na przykład 192.168.20.0/24.",
       "scan_range_not_private": "Można skanować tylko zakresy prywatne: 10.0.0.0/8, 172.16.0.0/12 lub 192.168.0.0/16. Wpisz zakres z ich wnętrza, na przykład 192.168.20.0/24."
     },

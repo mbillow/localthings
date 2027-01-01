@@ -1727,6 +1727,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is None:
             return await self._shown(await self._user_step(None))
         host = user_input.get(CONF_HOST, "").strip()
+        # Kept here too, for the address picked from a scan.
+        self._use_mfl = bool(user_input.get(CONF_USE_MFL, self._use_mfl))
         if not host:
             # No address: look for appliances instead of asking for one.
             return await self._in_background("", self._scan_step(None))

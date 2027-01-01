@@ -3357,7 +3357,7 @@
       "callback_port_in_use": "Le port 8889 est déjà utilisé sur Home Assistant, généralement par une demande de jeton encore en attente. Réessayez dans une minute et demie.",
       "callback_cert_rejected": "L'appareil a rappelé sur le port 8889 mais a refusé le certificat auto-signé de Home Assistant. Collez le certificat CA AC14K_M et sa clé pour que LocalThings puisse en signer un qu'il accepte ; la demande de jeton sera alors relancée.",
       "callback_ca_rejected": "L'appareil a rappelé sur le port 8889 mais a également refusé le certificat signé par AC14K_M. Collez un jeton obtenu par un autre moyen, et consultez le journal de Home Assistant pour l'erreur de négociation.",
-      "scan_empty": "La recherche n'a trouvé aucun appareil sur les sous-réseaux de Home Assistant. Vérifiez que l'appareil est allumé et sur le même réseau, ou saisissez son adresse IP.",
+      "scan_empty": "La recherche n'a trouvé aucun appareil. Vérifiez que l'appareil est allumé et sur le même réseau, ou saisissez son adresse IP.",
       "scan_range_too_large": "Une recherche couvre au plus 1022 adresses, soit un /22. Saisissez une plage plus petite, par exemple 192.168.20.0/24.",
       "scan_range_not_private": "Seules les plages privées peuvent être recherchées : 10.0.0.0/8, 172.16.0.0/12 ou 192.168.0.0/16. Saisissez-en une comprise dans celles-ci, par exemple 192.168.20.0/24."
     },

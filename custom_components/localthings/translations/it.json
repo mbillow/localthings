@@ -3357,7 +3357,7 @@
       "callback_port_in_use": "La porta 8889 è già in uso su Home Assistant, di solito da una richiesta di token ancora in attesa. Riprova tra un minuto e mezzo.",
       "callback_cert_rejected": "L'elettrodomestico ha risposto sulla porta 8889 ma ha rifiutato il certificato autofirmato di Home Assistant. Incolla il certificato e la chiave della CA AC14K_M perché LocalThings ne firmi uno accettato; poi la richiesta del token verrà ripetuta.",
       "callback_ca_rejected": "L'elettrodomestico ha risposto sulla porta 8889 ma ha rifiutato anche il certificato firmato con AC14K_M. Incolla un token ottenuto in altro modo e controlla il log di Home Assistant per l'errore di handshake.",
-      "scan_empty": "La ricerca non ha trovato alcun dispositivo nelle sottoreti di Home Assistant. Verifica che il dispositivo sia acceso e nella stessa rete, oppure inserisci il suo indirizzo IP.",
+      "scan_empty": "La ricerca non ha trovato alcun dispositivo. Verifica che il dispositivo sia acceso e nella stessa rete, oppure inserisci il suo indirizzo IP.",
       "scan_range_too_large": "Una ricerca copre al massimo 1022 indirizzi, cioè una /22. Inserisci un intervallo più piccolo, ad esempio 192.168.20.0/24.",
       "scan_range_not_private": "Si possono cercare solo intervalli privati: 10.0.0.0/8, 172.16.0.0/12 o 192.168.0.0/16. Inseriscine uno al loro interno, ad esempio 192.168.20.0/24."
     },
