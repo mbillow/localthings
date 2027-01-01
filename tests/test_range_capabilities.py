@@ -193,3 +193,88 @@ def test_a_dacor_ranges_bluetooth_hood_link_binds_the_cooktops_hood_entities():
     state = flatten(bound, resources)
     assert state["paired_hood_connected"] is False
     assert state["paired_hood_fan_speed"] == 0
+
+
+def _options_rep(mask=None, warming=None):
+    options = ["DeviceType_NE59M6850SS/AA"]
+    if mask is not None:
+        options.append(f"Cooktop_{mask}")
+    if warming is not None:
+        options.append(f"WarmingCenter_{warming}")
+    return {"x.com.samsung.da.options": options}
+
+
+def _options_rep_value(desc, rep):
+    assert desc.rep_fn is not None
+    return desc.rep_fn(rep)
+
+
+def _options_exists(desc, rep):
+    assert desc.exists_fn is not None
+    return desc.exists_fn(rep, {})
+
+
+def test_options_cooktop_individual_burners():
+    """NE59M6850SS/AA: bit 2 is not a burner; four positions are verified."""
+    entities = {e.key: e for e in range_caps.OPTIONS_COOKTOP_ENTITIES}
+    bits = {
+        "front_left_burner": 1,
+        "rear_left_burner": 2,
+        "rear_right_burner": 8,
+        "front_right_burner": 16,
+    }
+    for active_key, mask in bits.items():
+        rep = _options_rep(mask, "Off")
+        for key in bits:
+            assert _options_rep_value(entities[key], rep) is (key == active_key)
+        assert _options_rep_value(entities["cooktop_active"], rep) is True
+
+    rep = _options_rep(27, "Off")
+    assert all(_options_rep_value(entities[key], rep) is True for key in bits)
+    assert _options_rep_value(entities["cooktop_active"], rep) is True
+
+
+def test_options_cooktop_warming_center_and_idle():
+    entities = {e.key: e for e in range_caps.OPTIONS_COOKTOP_ENTITIES}
+    for level in ("Off", "Low", "Mid", "High"):
+        rep = _options_rep(0, level)
+        assert _options_rep_value(entities["warming_center_level"], rep) == level
+        assert _options_rep_value(entities["cooktop_active"], rep) is (level != "Off")
+        assert all(
+            _options_rep_value(entities[key], rep) is False
+            for key in (
+                "front_left_burner",
+                "rear_left_burner",
+                "rear_right_burner",
+                "front_right_burner",
+            )
+        )
+
+
+def test_options_cooktop_invalid_and_missing_data():
+    entities = {e.key: e for e in range_caps.OPTIONS_COOKTOP_ENTITIES}
+    cases = (
+        {},
+        {"x.com.samsung.da.options": "Cooktop_1"},
+        _options_rep(),
+        {"x.com.samsung.da.options": ["Cooktop_1", "Cooktop_2", "WarmingCenter_Off"]},
+        _options_rep("invalid", "Off"),
+        _options_rep(4, "Off"),  # Unknown bit must not be mistaken for all-off.
+    )
+    for rep in cases:
+        assert range_caps._options_cooktop_mask(rep) is None
+        for key in (
+            "front_left_burner",
+            "rear_left_burner",
+            "rear_right_burner",
+            "front_right_burner",
+        ):
+            assert _options_rep_value(entities[key], rep) is None
+            assert _options_exists(entities[key], rep) is False
+        assert _options_rep_value(entities["cooktop_active"], rep) is None
+        assert _options_exists(entities["cooktop_active"], rep) is False
+
+    for rep in (_options_rep(0), _options_rep(0, "Bogus")):
+        assert range_caps._options_warming_level(rep) is None
+        assert _options_exists(entities["warming_center_level"], rep) is False
+        assert _options_rep_value(entities["cooktop_active"], rep) is None
