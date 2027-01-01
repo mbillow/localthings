@@ -21,7 +21,7 @@
     "sensor.energy_last_month_kwh": {"href": "/energy/consumption/vs/0", "value": 0.0, "unit": "kWh"},
     "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": 0.0, "unit": "kWh"},
     "sensor.energy_this_month_kwh": {"href": "/energy/consumption/vs/0", "value": 11.062, "unit": "kWh"},
-    "sensor.family_board_image_count": {"href": "/udo/contents/provider/vs/0", "value": 0},
+    "sensor.family_board_image_count": {"href": "/udo/contents/provider/vs/0", "value": null},
     "sensor.family_board_updated": {"href": "/udo/contents/provider/vs/0", "value": "<datetime>"},
     "sensor.filter_status": {"href": "/filter/waterfilter/vs/0", "value": "replace", "options": ["normal", "wash", "replace"]},
     "sensor.filter_usage": {"href": "/filter/waterfilter/vs/0", "value": "100", "unit": "%"},

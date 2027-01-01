@@ -73,8 +73,19 @@ def test_family_hub_screen_readings():
     assert state["voice_guide"] is False
     assert state["grayscale_display"] is False
     assert state["color_inversion"] is False
-    assert state["family_board_image_count"] == 0
+    assert state["family_board_image_count"] is None
     assert state["family_board_updated"] is not None
+
+
+def test_family_board_image_count_handles_missing_and_empty_contents():
+    desc = next(
+        e for e in fridge.FAMILY_HUB_UDO_CONTENTS.entities if e.key == "family_board_image_count"
+    )
+    rep_fn = desc.rep_fn
+    assert rep_fn is not None
+    assert rep_fn({"x.com.samsung.da.contents": []}) == 0
+    assert rep_fn({"x.com.samsung.da.contents": "not-a-list"}) is None
+    assert desc.extra_state_attributes_fn is None
 
 
 def _setpoint_write():

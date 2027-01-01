@@ -1729,9 +1729,9 @@ REFRIGERATION_FALLBACK = Capability(
 )
 
 
-def _udo_contents(rep):
+def _udo_image_count(rep):
     contents = rep.get("x.com.samsung.da.contents")
-    return contents if isinstance(contents, list) else []
+    return len(contents) if isinstance(contents, list) else None
 
 
 # The Family Hub photo frame's content list: file ids, MIME types and expiry
@@ -1746,17 +1746,7 @@ FAMILY_HUB_UDO_CONTENTS = Capability(
             icon="mdi:image-multiple",
             entity_category="diagnostic",
             enabled_default=False,
-            rep_fn=lambda rep: len(_udo_contents(rep)),
-            extra_state_attributes_fn=lambda rep, resources: {
-                "mimetypes": sorted(
-                    {
-                        c.get("x.com.samsung.da.mimetype")
-                        for c in _udo_contents(rep)
-                        if isinstance(c, dict)
-                    }
-                    - {None}
-                )
-            },
+            rep_fn=_udo_image_count,
         ),
         SensorDesc(
             key="family_board_updated",

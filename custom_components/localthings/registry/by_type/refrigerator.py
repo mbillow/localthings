@@ -7,7 +7,7 @@ from ._base import DeviceRegistry, _build, unpolled
 # The Family Hub screen's own resources (issue #823's 25K_REF_LCD_FHUB10.0),
 # none of them refrigeration state.
 _FAMILY_HUB_SCREEN = (
-    # Display accessibility, read-only; writes were rejected live on a
+    # Display accessibility, read-only; writes timed out live on a
     # 24K_REF_LCD_FHUB9.0 (issue #823).
     common.ACCESSIBILITY,
     # The photo frame's content list: file ids, MIME types and expiry
