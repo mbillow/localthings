@@ -33,13 +33,17 @@ def _no_live_port_rediscovery(monkeypatch):
 
 @pytest.fixture(autouse=True)
 def _no_live_search_gate(monkeypatch):
-    """The gate in front of a port search asks the host over the real network
-    whether it is up; tests that reach it get a host that answers nothing."""
+    """The port search and its gate ask the host over the real network; tests
+    that reach them get a host that answers nothing."""
     monkeypatch.setattr(
         "custom_components.localthings.port_search._refused", lambda host, ports: frozenset()
     )
     monkeypatch.setattr(
         "custom_components.localthings.port_search._answers_tcp", lambda host: False
+    )
+    monkeypatch.setattr(
+        "custom_components.localthings.port_search.search",
+        lambda host, device_id=None, cancel=None, *, slow=False: None,
     )
 
 

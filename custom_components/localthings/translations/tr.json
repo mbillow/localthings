@@ -3357,7 +3357,7 @@
       "reauth_unsupported": "Bu cihaz için burada yenilenebilecek kimlik bilgisi yok. Yanıt vermeyi bıraktıysa cihazı kaldırıp yeniden ekleyin."
     },
     "progress": {
-      "probing": "{host} adresine bağlanılıyor. Cihaz yavaş yanıt verirse bu işlem birkaç dakika sürebilir.",
+      "probing": "{host} adresine bağlanılıyor. Cihaz yavaş yanıt verirse bu işlem birkaç dakika sürebilir; LocalThings'in portunu araması gerekirse yaklaşık beş dakikaya kadar sürebilir.",
       "legacy_token": "{host} adresinden Home Assistant'a 8889 bağlantı noktası üzerinden cihaz belirteci gönderilmesi bekleniyor. Home Assistant beklerken kullanım kılavuzunda açıklandığı gibi modelinizde bulunan Uzaktan Kontrol, Smart Control veya Smart Connect özelliğini açın. Bu işlem 90 saniye kadar sürebilir."
     }
   },
@@ -3386,7 +3386,11 @@
           "bypass_remote_control_lock": "Uzaktan kontrol kapalı görünse bile yazmaya izin ver",
           "finish_time_hysteresis_minutes": "Tahmini bitiş için minimum değişim (dakika)",
           "learn_device_modes": "Cihazın kullandığı ancak destek listesinde göstermediği modları kaydet",
-          "cloud_courses_enabled": "İndirilen programları göster"
+          "cloud_courses_enabled": "İndirilen programları göster",
+          "port_search": "Portu değiştiğinde cihazı ara"
+        },
+        "data_description": {
+          "port_search": "Elektrik kesintisinden sonra bazı cihazlar yeni portlarda geri gelir ve LocalThings yeni portu bulmak için cihazın portlarını tarar. Yalnızca yavaş daha uzun sürer, ancak normal hızda istekleri kaçıran bir cihaza uygundur. Kapalı hiç aramaz; aramayı port taraması olarak bildiren bir ağ içindir."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "Küp buz",
         "ice_bites": "Küçük buz parçaları",
         "whiskey_ice_ball": "Küre buz"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Otomatik",
+        "slow": "Yalnızca yavaş",
+        "off": "Kapalı"
       }
     }
   },

@@ -3357,7 +3357,7 @@
       "reauth_unsupported": "Questo apparecchio non ha credenziali da rinnovare qui. Se ha smesso di rispondere, rimuovilo e aggiungilo di nuovo."
     },
     "progress": {
-      "probing": "Connessione a {host}. Può richiedere un paio di minuti se il dispositivo risponde lentamente.",
+      "probing": "Connessione a {host}. Può richiedere un paio di minuti se il dispositivo risponde lentamente, e fino a circa cinque se LocalThings deve cercarne la porta.",
       "legacy_token": "In attesa che {host} invii un token del dispositivo a Home Assistant sulla porta 8889. Mentre Home Assistant attende, attiva Remote Control, Smart Control o Smart Connect in base al modello, seguendo le istruzioni del manuale. Richiede fino a un minuto e mezzo."
     }
   },
@@ -3386,7 +3386,11 @@
           "bypass_remote_control_lock": "Consenti la scrittura anche quando il controllo remoto risulta disattivato.",
           "finish_time_hysteresis_minutes": "Tempo finale stimato - variazione minima (minuti)",
           "learn_device_modes": "Memorizza le modalità che il dispositivo segnala ma non dichiara supportate",
-          "cloud_courses_enabled": "Offri cicli scaricati"
+          "cloud_courses_enabled": "Offri cicli scaricati",
+          "port_search": "Cerca il dispositivo quando cambia porta"
+        },
+        "data_description": {
+          "port_search": "Dopo un'interruzione di corrente alcuni apparecchi tornano su porte nuove e LocalThings scorre le porte del dispositivo per trovare quella nuova. Solo lenta richiede più tempo, ma è adatta a un apparecchio che perde richieste alla velocità normale. Disattivata non cerca mai, per una rete che segnala la ricerca come scansione delle porte."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "Produttore di cubetti",
         "ice_bites": "Produttore di Ice Bites",
         "whiskey_ice_ball": "Produttore di sfere di ghiaccio"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automatica",
+        "slow": "Solo lenta",
+        "off": "Disattivata"
       }
     }
   },

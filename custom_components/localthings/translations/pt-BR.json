@@ -3357,7 +3357,7 @@
       "reauth_unsupported": "Este aparelho não tem uma credencial para renovar aqui. Se ele parou de responder, remova-o e adicione-o novamente."
     },
     "progress": {
-      "probing": "Conectando a {host}. Isso pode levar alguns minutos se o aparelho demorar a responder.",
+      "probing": "Conectando a {host}. Isso pode levar alguns minutos se o aparelho demorar a responder, e até uns cinco se o LocalThings precisar procurar a porta dele.",
       "legacy_token": "Aguardando {host} enviar um token de dispositivo ao Home Assistant pela porta 8889. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Isso leva até um minuto e meio."
     }
   },
@@ -3386,7 +3386,11 @@
           "bypass_remote_control_lock": "Permitir gravações mesmo quando o controle remoto for informado como desativado",
           "finish_time_hysteresis_minutes": "Conclusão estimada — alteração mínima (minutos)",
           "learn_device_modes": "Memorizar modos informados pelo dispositivo, mas não anunciados",
-          "cloud_courses_enabled": "Oferecer ciclos baixados"
+          "cloud_courses_enabled": "Oferecer ciclos baixados",
+          "port_search": "Procurar o dispositivo quando a porta mudar"
+        },
+        "data_description": {
+          "port_search": "Depois de uma queda de energia, alguns aparelhos voltam em portas novas e o LocalThings percorre as portas do dispositivo para encontrar a nova. Somente lenta demora mais, mas serve para um aparelho que perde solicitações na velocidade normal. Desativada nunca procura, para uma rede que identifica a busca como varredura de portas."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "Gelo em cubos",
         "ice_bites": "Ice Bites",
         "whiskey_ice_ball": "Gelo em esferas"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automática",
+        "slow": "Somente lenta",
+        "off": "Desativada"
       }
     }
   },

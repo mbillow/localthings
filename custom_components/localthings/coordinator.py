@@ -64,6 +64,7 @@ from .const import (
     CONF_MODEL,
     CONF_OCF_DEVICE_ID,
     CONF_PORT,
+    CONF_PORT_SEARCH,
     CONF_POWER_CORRECTION,
     CONF_PUSH_INPUT_CHANGES,
     CONF_READ_MODE,
@@ -73,12 +74,16 @@ from .const import (
     DEFAULT_CAMERA_CASTING,
     DEFAULT_CLOUD_COURSES_ENABLED,
     DEFAULT_LEARN_MODES,
+    DEFAULT_PORT_SEARCH,
     DEFAULT_POWER_CORRECTION,
     DEFAULT_PUSH_INPUT_CHANGES,
     DEFAULT_SIMPLE_POPUPS,
     DEVICE_SUPPORT_ISSUE_URL,
     DOMAIN,
     FREEZER_DOOR_ISSUE,
+    MULTICAST_SECURE_PORT,
+    PORT_SEARCH_OFF,
+    PORT_SEARCH_SLOW,
     POWER_ISSUE,
     READ_MODE_MFL_PER_HREF,
     READ_MODE_PER_HREF,
@@ -843,10 +848,15 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # Set by the last lookup that ran: the device advertised its secure
         # ports, so it is on the network however its handshake went.
         self._answered_lookup = False
-        # Whether a lookup that found nothing justifies a port search (#977),
-        # checked off the session lock.
+        # The port search after a lookup that found nothing (#977), run off
+        # the session lock. A find counts as one only once a session opens:
+        # `_found_by_search` is the secure port it read, `_search_unproven`
+        # that no session has opened since.
         self._search_gate = port_search.ReconnectGate()
-        self._search_gate_task: asyncio.Task | None = None
+        self._search_task: asyncio.Task | None = None
+        self._search_cancel = threading.Event()
+        self._found_by_search: int | None = None
+        self._search_unproven = False
         # The last values were dropped this outage, so they stay dropped until
         # the device answers again.
         self._stopped_carrying = False
@@ -1763,7 +1773,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         instead (#435: laundry ports move across a power cycle). An appliance
         that is simply off or asleep costs one lookup a minute, not one per
         poll. The new port is written to the entry by `_persist_moved_port`
-        once a poll has come through on it.
+        once a poll has come through on it. A port a search found is dialled
+        straight away: the search only ran because the stored one was refused.
         """
         # A poll or write still in flight when async_close runs would
         # otherwise reconnect on its retry path, leaving a session that
@@ -1771,6 +1782,18 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._closed:
             raise RuntimeError("coordinator closed")
         port = self._entry.data[CONF_PORT]
+        found, self._found_by_search = self._found_by_search, None
+        if found is not None:
+            self._follow_moved_port(port, found, "found by a port search")
+        else:
+            self._connect_stored_port(port)
+        self._next_rediscovery_ts = 0.0
+        if self._search_unproven:
+            self._search_unproven = False
+            self._search_gate.record(self._entry.data[CONF_HOST], True, time.monotonic())
+        self.av.look_up_host_mac()
+
+    def _connect_stored_port(self, port: int) -> None:
         try:
             self._open_session_retrying_collision(port)
             # The stored port answered, so a port followed earlier but never
@@ -1788,19 +1811,15 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self._open_session_retrying_collision(port)
                 self._moved_port = None
             else:
-                self._log.info(
-                    "secure port moved from %d to %d after %s; reconnecting there",
-                    port,
-                    moved,
-                    type(e).__name__,
-                )
-                try:
-                    self._open_session_retrying_collision(moved)
-                except (TimeoutError, EndpointError) as dead:
-                    moved = self._open_unadvertised_port(port, moved, dead)
-                self._moved_port = moved
-        self._next_rediscovery_ts = 0.0
-        self.av.look_up_host_mac()
+                self._follow_moved_port(port, moved, f"after {type(e).__name__}")
+
+    def _follow_moved_port(self, stored: int, moved: int, why: str) -> None:
+        self._log.info("secure port moved from %d to %d %s; reconnecting there", stored, moved, why)
+        try:
+            self._open_session_retrying_collision(moved)
+        except (TimeoutError, EndpointError) as dead:
+            moved = self._open_unadvertised_port(stored, moved, dead)
+        self._moved_port = moved
 
     def _open_unadvertised_port(self, stored: int, advertised: int, dead: Exception) -> int:
         """Open a session on whichever port answers a ClientHello, for a device
@@ -1896,24 +1915,63 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._log.debug("secure port lookup failed: %s", e)
             return None
         if moved is None and not self._answered_lookup:
-            self.hass.add_job(self._start_search_gate, current)
+            self.hass.add_job(self._start_search, current)
         return moved
 
+    def _port_search_mode(self) -> str:
+        """CONF_PORT_SEARCH: see its comment."""
+        return self._entry.options.get(CONF_PORT_SEARCH, DEFAULT_PORT_SEARCH)
+
     @callback
-    def _start_search_gate(self, stored_port: int) -> None:
-        if self._closed or (
-            self._search_gate_task is not None and not self._search_gate_task.done()
+    def _start_search(self, stored_port: int) -> None:
+        if (
+            self._closed
+            or self._port_search_mode() == PORT_SEARCH_OFF
+            or (self._search_task is not None and not self._search_task.done())
         ):
             return
-        self._search_gate_task = self.hass.async_create_background_task(
-            self._async_search_gate(stored_port), name="localthings_search_gate"
+        self._search_task = self.hass.async_create_background_task(
+            self._async_search(stored_port), name="localthings_port_search"
         )
 
-    async def _async_search_gate(self, stored_port: int) -> None:
-        # Only logged until the search behind the gate lands (#977).
-        await self.hass.async_add_executor_job(
-            self._search_gate.warranted, self._entry.data[CONF_HOST], stored_port, time.monotonic()
+    async def _async_search(self, stored_port: int) -> None:
+        found = await self.hass.async_add_executor_job(self._search, stored_port)
+        if found is None or self._closed:
+            return
+        self._found_by_search = found
+        # The next connect follows it, instead of waiting out the lookup interval.
+        await self.async_request_refresh()
+
+    def _search(self, stored_port: int) -> int | None:
+        """The secure port a warranted search found, if any. Blocking."""
+        host = self._entry.data[CONF_HOST]
+        if self._search_unproven:
+            # The last find opened no session, so it counts as a miss.
+            self._search_unproven = False
+            self._search_gate.record(host, False, time.monotonic())
+        if not self._search_gate.warranted(host, stored_port, time.monotonic()):
+            return None
+        found = port_search.search(
+            host,
+            self._entry.data.get(CONF_OCF_DEVICE_ID),
+            self._search_cancel,
+            slow=self._port_search_mode() == PORT_SEARCH_SLOW,
         )
+        if self._search_cancel.is_set():
+            return None
+        port = next(
+            (
+                p
+                for p in (found.secure_ports if found else ())
+                if p not in (stored_port, MULTICAST_SECURE_PORT)
+            ),
+            None,
+        )
+        if port is None:
+            self._search_gate.record(host, False, time.monotonic())
+            return None
+        self._search_unproven = True
+        return port
 
     def fragment_length_diagnostics(self) -> dict[str, Any]:
         """An MFL entry's engine state, for the diagnostics download."""
@@ -2156,9 +2214,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self._announce_task is not None:
             self._announce_task.cancel()
             self._announce_task = None
-        if self._search_gate_task is not None:
-            self._search_gate_task.cancel()
-            self._search_gate_task = None
+        self._search_cancel.set()
+        if self._search_task is not None:
+            self._search_task.cancel()
+            self._search_task = None
         if self._freezer_door_recheck is not None:
             self._freezer_door_recheck.cancel()
             self._freezer_door_recheck = None

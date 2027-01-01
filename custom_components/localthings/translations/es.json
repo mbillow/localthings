@@ -185,7 +185,7 @@
       "reauth_unsupported": "Este electrodoméstico no tiene aquí ninguna credencial que renovar. Si dejó de responder, elimínalo y vuelve a añadirlo."
     },
     "progress": {
-      "probing": "Conectando con {host}. Puede tardar un par de minutos si el electrodoméstico responde despacio.",
+      "probing": "Conectando con {host}. Puede tardar un par de minutos si el electrodoméstico responde despacio, y hasta unos cinco si LocalThings tiene que buscar su puerto.",
       "legacy_token": "Esperando a que {host} envíe un token de dispositivo a Home Assistant por el puerto 8889. Mientras Home Assistant espera, activa Remote Control, Smart Control o Smart Connect según el modelo y las instrucciones del manual. Tarda hasta un minuto y medio."
     }
   },
@@ -214,7 +214,11 @@
           "bypass_remote_control_lock": "Permitir escrituras incluso cuando el control remoto se notifica como desactivado",
           "finish_time_hysteresis_minutes": "Finalización estimada -- cambio mínimo (minutos)",
           "learn_device_modes": "Recordar los modos que el dispositivo notifica pero no anuncia",
-          "cloud_courses_enabled": "Ofrecer ciclos descargados"
+          "cloud_courses_enabled": "Ofrecer ciclos descargados",
+          "port_search": "Buscar el dispositivo cuando cambie su puerto"
+        },
+        "data_description": {
+          "port_search": "Tras un corte de corriente, algunos aparatos vuelven en puertos nuevos y LocalThings recorre los puertos del dispositivo para encontrar el nuevo. Solo lento tarda más, pero sirve para un aparato que pierde solicitudes a la velocidad normal. Desactivado no busca nunca, para una red que detecta la búsqueda como un escaneo de puertos."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "Máquina de cubitos",
         "ice_bites": "Máquina de Ice Bites",
         "whiskey_ice_ball": "Máquina de bolas de hielo"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automático",
+        "slow": "Solo lento",
+        "off": "Desactivado"
       }
     }
   },

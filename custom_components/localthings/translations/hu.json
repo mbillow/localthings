@@ -3357,7 +3357,7 @@
       "reauth_unsupported": "Ennek a készüléknek nincs itt megújítható hitelesítő adata. Ha már nem válaszol, távolítsa el, és adja hozzá újra."
     },
     "progress": {
-      "probing": "Csatlakozás ehhez: {host}. Ha a készülék lassan válaszol, ez néhány percig is eltarthat.",
+      "probing": "Csatlakozás ehhez: {host}. Ha a készülék lassan válaszol, ez néhány percig is eltarthat, ha pedig a LocalThingsnek meg kell keresnie a portját, akár körülbelül ötig.",
       "legacy_token": "Várakozás arra, hogy a(z) {host} eszköztokent küldjön a Home Assistant 8889-es portjára. Amíg a Home Assistant várakozik, kapcsolja be a készüléken a Remote Control, Smart Control vagy Smart Connect funkciót (amelyik az adott modellen megtalálható) a használati útmutató szerint. Ez legfeljebb másfél percig tart."
     }
   },
@@ -3386,7 +3386,11 @@
           "bypass_remote_control_lock": "Írás engedélyezése akkor is, ha az eszköz kikapcsolt távvezérlést jelent",
           "finish_time_hysteresis_minutes": "Becsült befejezés – legkisebb változás (perc)",
           "learn_device_modes": "Az eszköz által jelentett, de fel nem sorolt módok megjegyzése",
-          "cloud_courses_enabled": "Letöltött programok felkínálása"
+          "cloud_courses_enabled": "Letöltött programok felkínálása",
+          "port_search": "Az eszköz keresése, ha megváltozik a portja"
+        },
+        "data_description": {
+          "port_search": "Áramszünet után egyes készülékek új portokon térnek vissza, és a LocalThings ilyenkor végigkeresi az eszköz portjait az újért. A Csak lassú tovább tart, de olyan készülékhez való, amely normál sebességnél elhagy kéréseket. A Kikapcsolva soha nem keres, olyan hálózathoz, amely a keresést portszkennelésnek jelzi."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "Kockajég",
         "ice_bites": "Jégdarabkák",
         "whiskey_ice_ball": "Jéggolyók"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automatikus",
+        "slow": "Csak lassú",
+        "off": "Kikapcsolva"
       }
     }
   },

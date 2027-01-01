@@ -3357,7 +3357,7 @@
       "reauth_unsupported": "Ovaj uređaj nema kredencijal koji se ovde može obnoviti. Ako je prestao da odgovara, uklonite ga i ponovo ga dodajte."
     },
     "progress": {
-      "probing": "Povezivanje sa {host}. Ovo može da potraje nekoliko minuta ako uređaj sporo odgovara.",
+      "probing": "Povezivanje sa {host}. Ovo može da potraje nekoliko minuta ako uređaj sporo odgovara, i do oko pet ako LocalThings mora da traži njegov port.",
       "legacy_token": "Čeka se da {host} pošalje token uređaja u Home Assistant na port 8889. Dok Home Assistant čeka, uključite Remote Control, Smart Control ili Smart Connect prema uputstvu za vaš model. Ovo traje do minut i po."
     }
   },
@@ -3386,7 +3386,11 @@
           "bypass_remote_control_lock": "Dozvoli upise čak i kada je prijavljeno da je daljinsko upravljanje isključeno",
           "finish_time_hysteresis_minutes": "Procenjen završetak -- minimalna promena (minuti)",
           "learn_device_modes": "Zapamti režime koje uređaj prijavljuje ali ih ne oglašava",
-          "cloud_courses_enabled": "Ponudi preuzete cikluse"
+          "cloud_courses_enabled": "Ponudi preuzete cikluse",
+          "port_search": "Traži uređaj kada mu se promeni port"
+        },
+        "data_description": {
+          "port_search": "Posle nestanka struje neki uređaji se vraćaju na novim portovima i LocalThings pretražuje portove uređaja da bi našao novi. „Samo sporo“ traje duže, ali odgovara uređaju koji propušta zahteve pri normalnoj brzini. „Isključeno“ nikada ne traži — za mrežu koja traženje prijavljuje kao skeniranje portova."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "Kockice leda",
         "ice_bites": "Drobljeni led (Ice Bites)",
         "whiskey_ice_ball": "Kugle od leda"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automatski",
+        "slow": "Samo sporo",
+        "off": "Isključeno"
       }
     }
   },

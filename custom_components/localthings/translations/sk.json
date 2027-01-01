@@ -3357,7 +3357,7 @@
       "reauth_unsupported": "Tento spotrebič tu nemá žiadne prihlasovacie údaje na obnovenie. Ak prestal odpovedať, odstráňte ho a pridajte znova."
     },
     "progress": {
-      "probing": "Pripája sa k {host}. Ak spotrebič odpovedá pomaly, môže to trvať niekoľko minút.",
+      "probing": "Pripája sa k {host}. Ak spotrebič odpovedá pomaly, môže to trvať niekoľko minút, a až asi päť, ak LocalThings musí hľadať jeho port.",
       "legacy_token": "Čaká sa, kým {host} pošle token zariadenia do Home Assistant na port 8889. Kým Home Assistant čaká, zapnite podľa návodu k svojmu modelu funkciu Remote Control, Smart Control alebo Smart Connect. Trvá to až minútu a pol."
     }
   },
@@ -3386,7 +3386,11 @@
           "bypass_remote_control_lock": "Povoliť zápisy, aj keď zariadenie hlási vypnuté diaľkové ovládanie",
           "finish_time_hysteresis_minutes": "Odhadovaný koniec – minimálna zmena (minúty)",
           "learn_device_modes": "Pamätať si režimy, ktoré zariadenie hlási, ale neuvádza ako podporované",
-          "cloud_courses_enabled": "Ponúkať stiahnuté cykly"
+          "cloud_courses_enabled": "Ponúkať stiahnuté cykly",
+          "port_search": "Hľadať zariadenie, keď sa zmení jeho port"
+        },
+        "data_description": {
+          "port_search": "Po výpadku napájania sa niektoré spotrebiče vrátia na nových portoch a LocalThings potom prehľadá porty zariadenia, aby našiel nový. Len pomaly trvá dlhšie, ale hodí sa pre spotrebič, ktorý pri normálnej rýchlosti vynecháva požiadavky. Vypnuté nehľadá nikdy, pre sieť, ktorá hľadanie hlási ako skenovanie portov."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "Kocky ľadu",
         "ice_bites": "Ice Bites",
         "whiskey_ice_ball": "Ľadové gule"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automaticky",
+        "slow": "Len pomaly",
+        "off": "Vypnuté"
       }
     }
   },

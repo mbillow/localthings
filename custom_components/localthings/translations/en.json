@@ -3357,7 +3357,7 @@
       "reauth_unsupported": "This appliance has no credential to renew here. If it stopped answering, remove and re-add it."
     },
     "progress": {
-      "probing": "Connecting to {host}. This can take a couple of minutes if the appliance is slow to answer.",
+      "probing": "Connecting to {host}. This can take a couple of minutes if the appliance is slow to answer, and up to about five if LocalThings has to search for its port.",
       "legacy_token": "Waiting for {host} to send a device token to Home Assistant on port 8889. While Home Assistant waits, switch on Remote Control, Smart Control or Smart Connect, whichever your model has, as its manual describes. This takes up to a minute and a half."
     }
   },
@@ -3386,7 +3386,11 @@
           "bypass_remote_control_lock": "Allow writes even when remote control is reported off",
           "finish_time_hysteresis_minutes": "Estimated finish -- minimum change (minutes)",
           "learn_device_modes": "Remember modes the device reports but doesn't advertise",
-          "cloud_courses_enabled": "Offer downloaded cycles"
+          "cloud_courses_enabled": "Offer downloaded cycles",
+          "port_search": "Search for the device when its port moves"
+        },
+        "data_description": {
+          "port_search": "After a power cycle some appliances come back on new ports, and LocalThings then searches the device's ports for the new one. Slow only takes longer but suits an appliance that misses requests at the normal speed. Off never searches, for a network that reports the search as a port scan."
         }
       },
       "subdevices": {
@@ -3817,6 +3821,13 @@
         "cubed_ice": "Cubed ice",
         "ice_bites": "Ice Bites",
         "whiskey_ice_ball": "Ice balls"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automatic",
+        "slow": "Slow only",
+        "off": "Off"
       }
     }
   },
