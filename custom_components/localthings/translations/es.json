@@ -191,7 +191,7 @@
       "callback_port_in_use": "El puerto 8889 ya está en uso en Home Assistant, normalmente por una solicitud de token que sigue esperando. Vuelve a intentarlo en un minuto y medio.",
       "callback_cert_rejected": "El electrodoméstico devolvió la llamada en el puerto 8889, pero rechazó el certificado autofirmado de Home Assistant. Pega el certificado y la clave de la CA AC14K_M para que LocalThings firme uno que acepte; después, la solicitud de token se repetirá.",
       "callback_ca_rejected": "El electrodoméstico devolvió la llamada en el puerto 8889, pero también rechazó el certificado firmado con AC14K_M. Pega un token obtenido de otra forma y consulta el registro de Home Assistant para ver el error del handshake.",
-      "scan_empty": "La búsqueda no encontró ningún electrodoméstico en las subredes de Home Assistant. Comprueba que el electrodoméstico esté encendido y en la misma red, o introduce su dirección IP.",
+      "scan_empty": "La búsqueda no encontró ningún electrodoméstico. Comprueba que el electrodoméstico esté encendido y en la misma red, o introduce su dirección IP.",
       "scan_range_too_large": "Una búsqueda abarca como máximo 1022 direcciones, es decir, una /22. Introduce un rango más pequeño, por ejemplo 192.168.20.0/24.",
       "scan_range_not_private": "Solo se pueden buscar rangos privados: 10.0.0.0/8, 172.16.0.0/12 o 192.168.0.0/16. Introduce uno dentro de ellos, por ejemplo 192.168.20.0/24."
     },

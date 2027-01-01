@@ -3357,7 +3357,7 @@
       "callback_port_in_use": "A porta 8889 já está em uso no Home Assistant, geralmente por uma solicitação de token ainda aguardando resposta. Tente novamente em um minuto e meio.",
       "callback_cert_rejected": "O aparelho retornou a conexão pela porta 8889, mas recusou o certificado autoassinado do Home Assistant. Cole o certificado e a chave da autoridade certificadora AC14K_M para que o LocalThings assine um certificado aceito pelo aparelho; a solicitação de token será executada novamente.",
       "callback_ca_rejected": "O aparelho retornou a conexão pela porta 8889, mas também recusou o certificado assinado pela AC14K_M. Cole um token obtido de outra forma e consulte o log do Home Assistant para verificar o erro de negociação.",
-      "scan_empty": "A busca não encontrou nenhum aparelho nas sub-redes do Home Assistant. Verifique se o aparelho está ligado e na mesma rede, ou informe o endereço IP.",
+      "scan_empty": "A busca não encontrou nenhum aparelho. Verifique se o aparelho está ligado e na mesma rede, ou informe o endereço IP.",
       "scan_range_too_large": "Uma busca cobre no máximo 1022 endereços, ou seja, uma /22. Informe uma faixa menor, por exemplo 192.168.20.0/24.",
       "scan_range_not_private": "Só é possível buscar faixas privadas: 10.0.0.0/8, 172.16.0.0/12 ou 192.168.0.0/16. Informe uma dentro delas, por exemplo 192.168.20.0/24."
     },

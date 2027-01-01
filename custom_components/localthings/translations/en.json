@@ -3357,7 +3357,7 @@
       "callback_port_in_use": "Port 8889 is already in use on Home Assistant, usually by a token request still waiting. Try again in a minute and a half.",
       "callback_cert_rejected": "The appliance called back on port 8889 but refused Home Assistant's self-signed certificate. Paste the AC14K_M CA certificate and key so LocalThings can sign one it accepts; the token request then runs again.",
       "callback_ca_rejected": "The appliance called back on port 8889 but refused the AC14K_M-signed certificate too. Paste a token you obtained another way, and see the Home Assistant log for the handshake error.",
-      "scan_empty": "The scan found no appliance on the subnets Home Assistant is on. Check that the appliance is on and on the same network, or enter its IP address.",
+      "scan_empty": "The scan found no appliance. Check that the appliance is on and on the same network, or enter its IP address.",
       "scan_range_too_large": "A scan covers at most 1022 addresses, a /22. Enter a smaller range, such as 192.168.20.0/24.",
       "scan_range_not_private": "Only private ranges can be scanned: 10.0.0.0/8, 172.16.0.0/12 or 192.168.0.0/16. Enter one inside them, such as 192.168.20.0/24."
     },
