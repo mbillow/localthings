@@ -3169,7 +3169,7 @@
     "step": {
       "user": {
         "title": "삼성 가전제품 추가",
-        "description": "삼성 가전제품의 IP 주소를 입력하세요. LocalThings가 자체 서명 인증서로 자동으로 설정하며, 대부분의 가전제품은 그 외에 아무것도 필요하지 않습니다.",
+        "description": "삼성 가전제품의 IP 주소를 입력하세요. 비워 두면 네트워크를 검색하고, 192.168.20.0/24와 같은 범위를 입력하면 해당 범위를 검색합니다. LocalThings가 자체 서명 인증서로 자동으로 설정하며, 대부분의 가전제품은 그 외에 아무것도 필요하지 않습니다.",
         "data": {
           "host": "IP 주소",
           "use_max_fragment_length": "max_fragment_length 사용"
@@ -3181,7 +3181,7 @@
       },
       "user_reuse": {
         "title": "삼성 가전제품 추가",
-        "description": "삼성 가전제품의 IP 주소를 입력하세요. 기존 LocalThings 가전제품의 CA 인증 정보를 다시 사용합니다.",
+        "description": "삼성 가전제품의 IP 주소를 입력하세요. 비워 두면 네트워크를 검색하고, 192.168.20.0/24와 같은 범위를 입력하면 해당 범위를 검색합니다. 기존 LocalThings 가전제품의 CA 인증 정보를 다시 사용합니다.",
         "data": {
           "host": "IP 주소",
           "use_max_fragment_length": "max_fragment_length 사용"
@@ -3311,6 +3311,20 @@
       "discovery_confirm": {
         "title": "삼성 가전제품을 찾았습니다",
         "description": "Home Assistant가 {host}의 가전제품이 네트워크에 연결된 것을 확인했습니다. LocalThings로 설정할까요?"
+      },
+      "scan_results": {
+        "title": "찾은 가전제품",
+        "description": "설정할 가전제품을 선택하세요. 첫 번째 가전제품은 지금 열리고, 나머지는 각각 '발견됨'에서 대기합니다. (?)로 표시된 주소는 응답했지만 Samsung 가전제품으로 자신을 식별하지 않았습니다. 첫 번째인 경우 지금 열리고, 그렇지 않으면 제외됩니다. 목록에 없는 가전제품을 추가하려면 처음부터 다시 시작하여 주소를 입력하세요.",
+        "data": {
+          "host": "IP 주소"
+        },
+        "data_description": {
+          "host": "네트워크에서 응답한 가전제품입니다."
+        }
+      },
+      "scan_confirm": {
+        "title": "삼성 가전제품을 찾았습니다",
+        "description": "검색에서 {host}의 가전제품을 찾았습니다. LocalThings로 설정할까요?"
       }
     },
     "error": {
@@ -3342,7 +3356,10 @@
       "invalid_token": "가전제품이 해당 기기 토큰을 거부했습니다. 새 토큰을 요청하려면 칸을 비워 두세요.",
       "callback_port_in_use": "Home Assistant의 포트 8889가 이미 사용 중입니다. 보통 아직 대기 중인 토큰 요청 때문입니다. 1분 30초 후에 다시 시도하세요.",
       "callback_cert_rejected": "가전이 포트 8889로 콜백했지만 Home Assistant의 자체 서명 인증서를 거부했습니다. LocalThings가 기기가 받아들일 인증서에 서명할 수 있도록 AC14K_M CA 인증서와 키를 붙여 넣으세요. 그러면 토큰 요청이 다시 실행됩니다.",
-      "callback_ca_rejected": "가전이 포트 8889로 콜백했지만 AC14K_M으로 서명된 인증서도 거부했습니다. 다른 방법으로 얻은 토큰을 붙여 넣고, 핸드셰이크 오류는 Home Assistant 로그에서 확인하세요."
+      "callback_ca_rejected": "가전이 포트 8889로 콜백했지만 AC14K_M으로 서명된 인증서도 거부했습니다. 다른 방법으로 얻은 토큰을 붙여 넣고, 핸드셰이크 오류는 Home Assistant 로그에서 확인하세요.",
+      "scan_empty": "검색 결과 Home Assistant가 속한 서브넷에서 가전제품을 찾지 못했습니다. 가전제품의 전원이 켜져 있고 같은 네트워크에 있는지 확인하거나 IP 주소를 직접 입력하세요.",
+      "scan_range_too_large": "한 번에 최대 1022개 주소(/22)까지 검색할 수 있습니다. 192.168.20.0/24처럼 더 작은 범위를 입력하세요.",
+      "scan_range_not_private": "사설 범위만 검색할 수 있습니다: 10.0.0.0/8, 172.16.0.0/12 또는 192.168.0.0/16. 192.168.20.0/24처럼 그 안의 범위를 입력하세요."
     },
     "abort": {
       "already_configured": "기기가 이미 구성되어 있습니다",
@@ -3356,8 +3373,10 @@
     },
     "progress": {
       "probing": "{host}에 연결하는 중입니다. 가전제품의 응답이 느리면 몇 분 정도 걸릴 수 있으며, LocalThings가 포트를 검색해야 하면 최대 약 5분까지 걸릴 수 있습니다.",
-      "legacy_token": "{host}이(가) 포트 8889로 Home Assistant에 기기 토큰을 보내기를 기다리는 중입니다. Home Assistant가 기다리는 동안 사용 설명서에 따라 해당 모델의 Remote Control, Smart Control 또는 Smart Connect 기능을 켜세요. 최대 1분 30초가 걸립니다."
-    }
+      "legacy_token": "{host}이(가) 포트 8889로 Home Assistant에 기기 토큰을 보내기를 기다리는 중입니다. Home Assistant가 기다리는 동안 사용 설명서에 따라 해당 모델의 Remote Control, Smart Control 또는 Smart Connect 기능을 켜세요. 최대 1분 30초가 걸립니다.",
+      "scanning": "삼성 가전제품을 검색하는 중입니다. /24 네트워크에서는 약 1분, 더 큰 네트워크에서는 더 오래 걸립니다."
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {

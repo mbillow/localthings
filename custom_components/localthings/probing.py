@@ -11,13 +11,16 @@ from __future__ import annotations
 
 import contextlib
 import errno
+import ipaddress
 import logging
 import selectors
 import socket
+import threading
 import time
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from functools import partial
 
 from .const import (
     CLIENTHELLO_PROBE_RETRIES,
@@ -33,7 +36,7 @@ from .const import (
     PREFERRED_PROBE_PORTS,
     PROBE_PORT_RANGE,
 )
-from .registry.identity import device_types_of
+from .registry.identity import device_types_of, resolve_model
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -191,7 +194,7 @@ class HostProbe:
     appliance_responders: int = 0
 
 
-def _legacy_http_open(host: str) -> bool:
+def _legacy_http_open(host: str, timeout: float = LEGACY_HTTP_PROBE_TIMEOUT_S) -> bool:
     """True if this host serves the legacy HTTPS bridge (issue #168).
 
     A board with the bridge has no CoAP server at all -- proven on a
@@ -199,7 +202,7 @@ def _legacy_http_open(host: str) -> bool:
     apart and the user only ever types an address.
     """
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
-        probe.settimeout(LEGACY_HTTP_PROBE_TIMEOUT_S)
+        probe.settimeout(timeout)
         try:
             return probe.connect_ex((host, LEGACY_HTTP_PORT)) == 0
         except OSError:
@@ -731,3 +734,104 @@ def read_credential_hint(host: str, port: int | None = None) -> CredentialHint:
         _LOGGER.debug("Plaintext doxm on %s:%d: sct=%s", host, candidate, sct)
         return CredentialHint(sct=sct, owner_uuid=owner_uuid)
     return CredentialHint()
+
+
+# A network scan looks at every address once, so it asks less of each than
+# `look` does: one ClientHello round over the conventional ports, no sweep.
+SCAN_PROBE_TIMEOUT_S = 1.0
+SCAN_PROBE_RETRIES = 1
+# Each probe dials every port from its own thread, so the host count in
+# flight is kept low.
+SCAN_WORKERS = 16
+# A /22. A wider subnet is cut to the /24 around the address (`scan_targets`).
+SCAN_MAX_HOSTS = 1022
+
+
+@dataclass(frozen=True)
+class ScanHit:
+    """An address that answered like an appliance, and what it called itself.
+
+    `identified` is whether it said what it is: a model or name in plaintext,
+    or the legacy 8888 bridge. A bare DTLS reply is not proof, since other
+    devices answer a ClientHello with an alert (#1406).
+    """
+
+    host: str
+    label: str = ""
+    identified: bool = True
+
+
+# The only ranges a scan will walk: anyone who can type a range into the setup
+# dialog could otherwise point it at a public network.
+_PRIVATE_RANGES = tuple(
+    ipaddress.IPv4Network(network) for network in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
+)
+
+
+def is_private_range(network: ipaddress.IPv4Network) -> bool:
+    """Whether the whole of `network` lies in private address space."""
+    return any(network.subnet_of(private) for private in _PRIVATE_RANGES)
+
+
+def scan_targets(address: str, prefix: int, skip: Iterable[str] = ()) -> list[str]:
+    """The other hosts of the subnet `address`/`prefix` is on, for a scan.
+
+    A subnet wider than SCAN_MAX_HOSTS is cut to the /24 around `address`;
+    a /32 has nobody else to find. An address outside private space has no
+    subnet worth scanning.
+    """
+    network = ipaddress.IPv4Interface(f"{address}/{prefix}").network
+    if network.num_addresses - 2 > SCAN_MAX_HOSTS:
+        network = ipaddress.IPv4Interface(f"{address}/24").network
+    if not is_private_range(network):
+        return []
+    return range_targets(network, {address, *skip})
+
+
+def range_targets(network: ipaddress.IPv4Network, skip: Iterable[str] = ()) -> list[str]:
+    """The hosts of `network` except `skip`, for a scan of a range the user gave."""
+    skipped = set(skip)
+    return [str(host) for host in network.hosts() if str(host) not in skipped]
+
+
+def _scan_one(host: str, cancel: threading.Event | None = None) -> ScanHit | None:
+    """`host` if it answers a DTLS ClientHello on the conventional ports or
+    serves the legacy 8888 bridge, with the model it reports when it will say.
+    Nothing once `cancel` is set."""
+    if cancel is not None and cancel.is_set():
+        return None
+    answered = False
+    try:
+        from smartthings_local.protocol.dtls_probe import probe_dtls_ports
+
+        result = probe_dtls_ports(
+            host,
+            PROBE_PORT_RANGE,
+            timeout=SCAN_PROBE_TIMEOUT_S,
+            retries=SCAN_PROBE_RETRIES,
+        )
+        answered = bool(result.responder_ports)
+    except Exception as exc:  # an older wheel has no probe: only 8888 is checked
+        _LOGGER.debug("ClientHello scan of %s unavailable: %s", host, exc)
+    legacy = _legacy_http_open(host, SCAN_PROBE_TIMEOUT_S)
+    if not (answered or legacy):
+        return None
+    label = ""
+    said_what_it_is = legacy
+    with contextlib.suppress(Exception):
+        _advertised, port = _discover_advertised_ports(host)
+        if port is not None and (identity := _read_plaintext_identity(host, port)):
+            # `mnmo` is `<model>|<board>|...`; only the part before the pipe
+            # reads as a model (resolve_model).
+            label = resolve_model(identity.model, None) or identity.name
+            said_what_it_is = True
+    return ScanHit(host, label, said_what_it_is)
+
+
+def scan(hosts: Iterable[str], cancel: threading.Event | None = None) -> list[ScanHit]:
+    """Every address of `hosts` that answers like an appliance, in address
+    order. Blocking: one probe per host, SCAN_WORKERS at a time. Setting
+    `cancel` (the flow closed) ends it at the next address."""
+    with ThreadPoolExecutor(max_workers=SCAN_WORKERS, thread_name_prefix="localthings-scan") as ex:
+        hits = [hit for hit in ex.map(partial(_scan_one, cancel=cancel), hosts) if hit is not None]
+    return sorted(hits, key=lambda hit: ipaddress.ip_address(hit.host))

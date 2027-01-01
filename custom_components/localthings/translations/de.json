@@ -3169,7 +3169,7 @@
     "step": {
       "user": {
         "title": "Samsung-Gerät hinzufügen",
-        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. LocalThings richtet es automatisch mit einem selbstsignierten Zertifikat ein – die meisten Geräte benötigen nichts weiter.",
+        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. Lassen Sie das Feld leer, um Ihr Netzwerk zu durchsuchen, oder geben Sie einen Bereich wie 192.168.20.0/24 ein, um diesen zu durchsuchen. LocalThings richtet es automatisch mit einem selbstsignierten Zertifikat ein – die meisten Geräte benötigen nichts weiter.",
         "data": {
           "host": "IP-Adresse",
           "use_max_fragment_length": "max_fragment_length verwenden"
@@ -3181,7 +3181,7 @@
       },
       "user_reuse": {
         "title": "Samsung-Gerät hinzufügen",
-        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. Die CA-Zugangsdaten eines bereits vorhandenen LocalThings-Geräts werden wiederverwendet.",
+        "description": "Geben Sie die IP-Adresse Ihres Samsung-Geräts ein. Lassen Sie das Feld leer, um Ihr Netzwerk zu durchsuchen, oder geben Sie einen Bereich wie 192.168.20.0/24 ein, um diesen zu durchsuchen. Die CA-Zugangsdaten eines bereits vorhandenen LocalThings-Geräts werden wiederverwendet.",
         "data": {
           "host": "IP-Adresse",
           "use_max_fragment_length": "max_fragment_length verwenden"
@@ -3311,6 +3311,20 @@
       "discovery_confirm": {
         "title": "Samsung-Gerät gefunden",
         "description": "Home Assistant hat bemerkt, dass ein Gerät unter {host} Ihrem Netzwerk beigetreten ist. Soll es mit LocalThings eingerichtet werden?"
+      },
+      "scan_results": {
+        "title": "Gefundene Geräte",
+        "description": "Haken Sie die Geräte an, die eingerichtet werden sollen. Das erste öffnet sich jetzt, jedes weitere wartet unter „Entdeckt“. Eine mit (?) markierte Adresse hat geantwortet, sich aber nicht als Samsung-Gerät zu erkennen gegeben: Sie öffnet sich jetzt, wenn sie die erste ist, sonst wird sie ausgelassen. Um ein Gerät hinzuzufügen, das nicht aufgeführt ist, beginnen Sie von vorn und geben Sie seine Adresse ein.",
+        "data": {
+          "host": "IP-Adresse"
+        },
+        "data_description": {
+          "host": "Die Geräte, die in Ihrem Netzwerk geantwortet haben."
+        }
+      },
+      "scan_confirm": {
+        "title": "Samsung-Gerät gefunden",
+        "description": "Die Suche hat ein Gerät unter {host} gefunden. Soll es mit LocalThings eingerichtet werden?"
       }
     },
     "error": {
@@ -3342,7 +3356,10 @@
       "invalid_token": "Das Gerät hat dieses Gerätetoken abgelehnt. Lassen Sie das Feld leer, um ein neues anzufordern.",
       "callback_port_in_use": "Port 8889 ist auf Home Assistant bereits belegt, meist durch eine noch wartende Token-Anfrage. Versuchen Sie es in anderthalb Minuten erneut.",
       "callback_cert_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber das selbstsignierte Zertifikat von Home Assistant abgelehnt. Fügen Sie das AC14K_M-CA-Zertifikat und den Schlüssel ein, damit LocalThings ein akzeptiertes Zertifikat signieren kann; die Token-Anfrage wird dann erneut ausgeführt.",
-      "callback_ca_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber auch das mit AC14K_M signierte Zertifikat abgelehnt. Fügen Sie ein auf anderem Weg beschafftes Token ein; der genaue Handshake-Fehler steht im Home Assistant-Protokoll."
+      "callback_ca_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber auch das mit AC14K_M signierte Zertifikat abgelehnt. Fügen Sie ein auf anderem Weg beschafftes Token ein; der genaue Handshake-Fehler steht im Home Assistant-Protokoll.",
+      "scan_empty": "Die Suche hat in den Subnetzen von Home Assistant kein Gerät gefunden. Prüfen Sie, ob das Gerät eingeschaltet und im selben Netzwerk ist, oder geben Sie seine IP-Adresse ein.",
+      "scan_range_too_large": "Eine Suche umfasst höchstens 1022 Adressen, also ein /22. Geben Sie einen kleineren Bereich ein, zum Beispiel 192.168.20.0/24.",
+      "scan_range_not_private": "Es können nur private Bereiche durchsucht werden: 10.0.0.0/8, 172.16.0.0/12 oder 192.168.0.0/16. Geben Sie einen Bereich darin ein, zum Beispiel 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Gerät ist bereits konfiguriert",
@@ -3356,8 +3373,10 @@
     },
     "progress": {
       "probing": "Verbindung zu {host} wird hergestellt. Das kann einige Minuten dauern, wenn das Gerät langsam antwortet, und bis zu etwa fünf, wenn LocalThings nach seinem Port suchen muss.",
-      "legacy_token": "Warte darauf, dass {host} ein Gerätetoken an Home Assistant auf Port 8889 sendet. Schalten Sie, während Home Assistant wartet, je nach Modell Remote Control, Smart Control oder Smart Connect ein. Folgen Sie dazu der Anleitung Ihres Geräts. Das dauert bis zu anderthalb Minuten."
-    }
+      "legacy_token": "Warte darauf, dass {host} ein Gerätetoken an Home Assistant auf Port 8889 sendet. Schalten Sie, während Home Assistant wartet, je nach Modell Remote Control, Smart Control oder Smart Connect ein. Folgen Sie dazu der Anleitung Ihres Geräts. Das dauert bis zu anderthalb Minuten.",
+      "scanning": "Es wird nach Samsung-Geräten gesucht. Bei einem /24-Netz dauert das etwa eine Minute, bei einem größeren länger."
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {

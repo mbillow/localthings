@@ -3169,7 +3169,7 @@
     "step": {
       "user": {
         "title": "Aggiungi un elettrodomestico Samsung",
-        "description": "Inserisci l'indirizzo IP del tuo dispositivo Samsung. LocalThings lo configura automaticamente con un certificato autofirmato: la maggior parte dei dispositivi non richiede altro.",
+        "description": "Inserisci l'indirizzo IP del tuo dispositivo Samsung. Lascia il campo vuoto per cercare nella tua rete, oppure inserisci un intervallo come 192.168.20.0/24 per cercare in quello. LocalThings lo configura automaticamente con un certificato autofirmato: la maggior parte dei dispositivi non richiede altro.",
         "data": {
           "host": "Indirizzo IP",
           "use_max_fragment_length": "Usa max_fragment_length"
@@ -3181,7 +3181,7 @@
       },
       "user_reuse": {
         "title": "Aggiungi un elettrodomestico Samsung",
-        "description": "Inserisci l'indirizzo IP del tuo dispositivo Samsung. Le credenziali CA di un dispositivo LocalThings esistente verranno riutilizzate.",
+        "description": "Inserisci l'indirizzo IP del tuo dispositivo Samsung. Lascia il campo vuoto per cercare nella tua rete, oppure inserisci un intervallo come 192.168.20.0/24 per cercare in quello. Le credenziali CA di un dispositivo LocalThings esistente verranno riutilizzate.",
         "data": {
           "host": "Indirizzo IP",
           "use_max_fragment_length": "Usa max_fragment_length"
@@ -3311,6 +3311,20 @@
       "discovery_confirm": {
         "title": "Dispositivo Samsung trovato",
         "description": "Home Assistant ha visto un dispositivo all'indirizzo {host} unirsi alla tua rete. Vuoi configurarlo con LocalThings?"
+      },
+      "scan_results": {
+        "title": "Dispositivi trovati",
+        "description": "Seleziona i dispositivi da configurare. Il primo si apre ora; ciascuno degli altri resta in attesa in Rilevati. Un indirizzo contrassegnato con (?) ha risposto ma non si è identificato come un dispositivo Samsung: si apre ora se è il primo, altrimenti viene escluso. Per aggiungerne uno che non è nell'elenco, ricomincia e digita il suo indirizzo.",
+        "data": {
+          "host": "Indirizzo IP"
+        },
+        "data_description": {
+          "host": "I dispositivi che hanno risposto nella tua rete."
+        }
+      },
+      "scan_confirm": {
+        "title": "Dispositivo Samsung trovato",
+        "description": "La ricerca ha trovato un dispositivo all'indirizzo {host}. Vuoi configurarlo con LocalThings?"
       }
     },
     "error": {
@@ -3342,7 +3356,10 @@
       "invalid_token": "L'apparecchio ha rifiutato quel token. Lascia vuoto il campo per richiederne uno nuovo.",
       "callback_port_in_use": "La porta 8889 è già in uso su Home Assistant, di solito da una richiesta di token ancora in attesa. Riprova tra un minuto e mezzo.",
       "callback_cert_rejected": "L'elettrodomestico ha risposto sulla porta 8889 ma ha rifiutato il certificato autofirmato di Home Assistant. Incolla il certificato e la chiave della CA AC14K_M perché LocalThings ne firmi uno accettato; poi la richiesta del token verrà ripetuta.",
-      "callback_ca_rejected": "L'elettrodomestico ha risposto sulla porta 8889 ma ha rifiutato anche il certificato firmato con AC14K_M. Incolla un token ottenuto in altro modo e controlla il log di Home Assistant per l'errore di handshake."
+      "callback_ca_rejected": "L'elettrodomestico ha risposto sulla porta 8889 ma ha rifiutato anche il certificato firmato con AC14K_M. Incolla un token ottenuto in altro modo e controlla il log di Home Assistant per l'errore di handshake.",
+      "scan_empty": "La ricerca non ha trovato alcun dispositivo nelle sottoreti di Home Assistant. Verifica che il dispositivo sia acceso e nella stessa rete, oppure inserisci il suo indirizzo IP.",
+      "scan_range_too_large": "Una ricerca copre al massimo 1022 indirizzi, cioè una /22. Inserisci un intervallo più piccolo, ad esempio 192.168.20.0/24.",
+      "scan_range_not_private": "Si possono cercare solo intervalli privati: 10.0.0.0/8, 172.16.0.0/12 o 192.168.0.0/16. Inseriscine uno al loro interno, ad esempio 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Il dispositivo è già configurato",
@@ -3356,8 +3373,10 @@
     },
     "progress": {
       "probing": "Connessione a {host}. Può richiedere un paio di minuti se il dispositivo risponde lentamente, e fino a circa cinque se LocalThings deve cercarne la porta.",
-      "legacy_token": "In attesa che {host} invii un token del dispositivo a Home Assistant sulla porta 8889. Mentre Home Assistant attende, attiva Remote Control, Smart Control o Smart Connect in base al modello, seguendo le istruzioni del manuale. Richiede fino a un minuto e mezzo."
-    }
+      "legacy_token": "In attesa che {host} invii un token del dispositivo a Home Assistant sulla porta 8889. Mentre Home Assistant attende, attiva Remote Control, Smart Control o Smart Connect in base al modello, seguendo le istruzioni del manuale. Richiede fino a un minuto e mezzo.",
+      "scanning": "Ricerca di dispositivi Samsung. Richiede circa un minuto su una rete /24 e di più su una rete più grande."
+    },
+    "flow_title": "{host}"
   },
   "options": {
     "step": {
