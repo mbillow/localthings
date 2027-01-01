@@ -200,6 +200,8 @@ COVERAGE: list[Capability] = [
     # Empty on the UN55DU7200 (#895): the Q-Symphony flag carries no state,
     # and the TV reports no power. Bind common.ENERGY_METER if one ever does.
     Capability(href="/sec/tv/qsymphony"),
+    # Bare on the S90D (#1411).
+    Capability(href="/sec/tv/aiAction"),
     Capability(href="/energy/consumption/vs/0"),
     # Utility demand response, unsupported locally like /drlc/vs/0 (#895),
     # and its static energy-saving flags (QN85D and Q7F, #948).
