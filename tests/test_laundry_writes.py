@@ -52,6 +52,26 @@ def test_start_button_does_not_send_extra_run_for_an_idle_cycle():
     )
 
 
+def test_start_button_legacy_http_keeps_plain_run_and_waits_for_stop():
+    btn = next(
+        e for e in OPERATIONAL_STATE.entities if e.key == "start" and isinstance(e, ButtonDesc)
+    )
+    rep = {
+        "x.com.samsung.da.state": "Run",
+        "x.com.samsung.da.progress": "Finish",
+    }
+    assert btn.legacy_write_fn is not None
+    assert btn.legacy_write_fn("Run", rep) == (
+        ["operational", "state", "vs", "0"],
+        {"x.com.samsung.da.state": "Run"},
+    )
+    assert btn.follow_up_required is True
+    assert btn.follow_up_wait_fn is not None
+    assert btn.follow_up_wait_fn({"x.com.samsung.da.state": "Run"}) is False
+    assert btn.follow_up_wait_fn({"x.com.samsung.da.state": "Ready"}) is True
+    assert btn.follow_up_wait_fn({}) is False
+
+
 def test_pause_button_writes_pause():
     btn = next(
         e for e in OPERATIONAL_STATE.entities if e.key == "pause" and isinstance(e, ButtonDesc)

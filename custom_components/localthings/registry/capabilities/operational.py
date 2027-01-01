@@ -234,6 +234,11 @@ def _start_write(p, rep, href=None):
     return ["operational", "state", "vs", "0"], {"x.com.samsung.da.state": state}
 
 
+def _legacy_start_write(p, rep, href=None):
+    """8888 appliances skip follow-up writes, so they keep the plain Run."""
+    return ["operational", "state", "vs", "0"], {"x.com.samsung.da.state": p}
+
+
 def _start_follow_up(payload, rep, resources):
     if (
         rep.get("x.com.samsung.da.state") == "Ready"
@@ -241,6 +246,12 @@ def _start_follow_up(payload, rep, resources):
     ):
         return ["operational", "state", "vs", "0"], {"x.com.samsung.da.state": "Run"}
     return None
+
+
+def _start_follow_up_ready(rep):
+    """Wait for a live read showing the stop took effect before starting."""
+    state = rep.get("x.com.samsung.da.state")
+    return state is not None and not _state_is_active(rep)
 
 
 OPERATIONAL_STATE = Capability(
@@ -353,7 +364,10 @@ OPERATIONAL_STATE = Capability(
             payload="Run",
             icon="mdi:play",
             write_fn=_start_write,
+            legacy_write_fn=_legacy_start_write,
             follow_up_fn=_start_follow_up,
+            follow_up_wait_fn=_start_follow_up_ready,
+            follow_up_required=True,
         ),
         ButtonDesc(
             key="pause",
