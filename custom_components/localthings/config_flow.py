@@ -2422,14 +2422,12 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
 
     async def async_step_dhcp(self, discovery_info: DhcpServiceInfo) -> ConfigFlowResult:
-        """Follow a configured appliance whose DHCP lease moved (issue #469).
+        """Follow a configured appliance whose DHCP lease moved (issue #469),
+        or offer a new one sighted by its Samsung hostname (#1404).
 
-        Home Assistant only sends these for a MAC already in the device
-        registry under this domain -- the manifest's `registered_devices`
-        matcher -- so there is never a new appliance to set up here. The MAC
-        is the only field of a sighting that identifies a unit: an address
-        is what we're being told has changed, and three of #469's air
-        conditioners answer to one hostname.
+        The MAC is the only field of a sighting that identifies a configured
+        unit: an address is what we're being told has changed, and three of
+        #469's air conditioners answer to one hostname.
         """
         mac = format_mac(discovery_info.macaddress)
         entry = next(

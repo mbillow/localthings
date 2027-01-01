@@ -3193,7 +3193,7 @@
       },
       "credential": {
         "title": "Certificado recusado",
-        "description": "{host} recusou o certificado automático, e os seus metadados de segurança não cifrados não indicam qual credencial ele usa no lugar. Alguns aparelhos usam uma chave pré-partilhada, que o LocalThings não consegue obter por conta própria, por isso importe uma que já tenha. Outros validam o certificado com a autoridade certificadora AC14K_M da Samsung.\n\nAinda estamos a estudar os aparelhos que usam chave pré-partilhada, e é provável que encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "description": "{host} recusou o certificado automático. Alguns aparelhos usam uma chave pré-partilhada, que o LocalThings não consegue obter por conta própria, por isso importe uma que já tenha. Outros validam o certificado com a autoridade certificadora AC14K_M da Samsung.\n\nAinda estamos a estudar os aparelhos que usam chave pré-partilhada, e é provável que encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
         "menu_options": {
           "psk_owner": "Importar chave pré-partilhada do proprietário",
           "psk_peer": "Importar chave pré-partilhada de um par",
@@ -3230,7 +3230,7 @@
       },
       "fallback_ca": {
         "title": "Certificado da autoridade certificadora AC14K_M",
-        "description": "Alguns aparelhos validam o certificado com a autoridade certificadora AC14K_M da Samsung e recusam o certificado autoassinado automático. Introduza o certificado e a chave privada da autoridade certificadora AC14K_M. O LocalThings os usa para assinar um certificado de dispositivo para {host}.",
+        "description": "Alguns aparelhos validam o certificado com a autoridade certificadora AC14K_M da Samsung e recusam o certificado autoassinado automático. Introduza o certificado e a chave privada da autoridade certificadora AC14K_M. O LocalThings usa-os para assinar um certificado de dispositivo para {host}.",
         "data": {
           "ca_cert_pem": "Certificado da autoridade certificadora (PEM)",
           "ca_key_pem": "Chave privada da autoridade certificadora (PEM)"
@@ -3264,7 +3264,7 @@
       },
       "tv_service_offline": {
         "title": "O serviço SmartThings da TV está desativado",
-        "description": "Se a TV estiver desligada ou em espera, ligue-a e escolha primeiro \"Verificar novamente sem alterar a TV\".\n\nA ligação com {host} funciona, mas a TV informa que o próprio serviço SmartThings está offline e não partilha nada com o LocalThings.\n\nEsse serviço faz parte do software da TV. Liga a TV à aplicação SmartThings e também responde ao LocalThings na rede local. Enquanto está offline, a TV pode mostrar imagem e funcionar normalmente e ainda assim ignorar todas as pedidos.\n\nO LocalThings pode enviar à TV um comando para ativar o serviço. Nos dois modelos em que vimos esse problema, uma TV Q60C e um Smart Monitor M5, isso resolveu em até 15 segundos.\n\nAntes de escolher, saiba que a TV também voltará a ligar-se à nuvem SmartThings da Samsung e que o LocalThings não consegue desativar o serviço depois. Se preferir não fazer isso, deixe a TV como está e feche esta janela.\n\nIsso pode levar alguns minutos.",
+        "description": "Se a TV estiver desligada ou em espera, ligue-a e escolha primeiro \"Verificar novamente sem alterar a TV\".\n\nA ligação com {host} funciona, mas a TV informa que o próprio serviço SmartThings está offline e não partilha nada com o LocalThings.\n\nEsse serviço faz parte do software da TV. Liga a TV à aplicação SmartThings e também responde ao LocalThings na rede local. Enquanto está offline, a TV pode mostrar imagem e funcionar normalmente e ainda assim ignorar todos os pedidos.\n\nO LocalThings pode enviar à TV um comando para ativar o serviço. Nos dois modelos em que vimos esse problema, uma TV Q60C e um Smart Monitor M5, isso resolveu em até 15 segundos.\n\nAntes de escolher, saiba que a TV também voltará a ligar-se à nuvem SmartThings da Samsung e que o LocalThings não consegue desativar o serviço depois. Se preferir não fazer isso, deixe a TV como está e feche esta janela.\n\nIsso pode levar alguns minutos.",
         "menu_options": {
           "tv_service_enable": "Ativar o serviço e continuar",
           "tv_service_retry": "Verificar novamente sem alterar a TV"
@@ -3302,20 +3302,24 @@
       },
       "non_appliance_stack": {
         "title": "Nenhum aparelho encontrado neste endereço",
-        "description": "{host} respondeu, mas apenas com um serviço OCF auxiliar, não com o do próprio aparelho. Os aparelhos Samsung executam esse serviço auxiliar junto ao seu, e alguns deixam só ele responder enquanto estão em repouso ou em espera. O LocalThings procurou o serviço do próprio aparelho e não o encontrou. Normalmente isso significa uma destas situações:\n\n- **O aparelho está em repouso ou em espera.** Desperte-o: ligue a TV ou a soundbar, ou toque no ecrã ou no painel de controlo do aparelho. Depois tente novamente em até um minuto.\n- **O Home Assistant não vê o tráfego de descoberta do aparelho.** Ele precisa estar na mesma sub-rede e VLAN. Um contentor do Home Assistant numa rede bridge do Docker não serve: use a rede do host ou uma rede macvlan.\n\nUma chave pré-partilhada não vai ajudar aqui. O serviço auxiliar recusa qualquer credencial, então a configuração precisa alcançar primeiro o serviço do próprio aparelho.",
+        "description": "{host} respondeu, mas apenas com um serviço OCF auxiliar, não com o do próprio aparelho. Os aparelhos Samsung executam esse serviço auxiliar junto ao seu, e alguns deixam só ele responder enquanto estão em repouso ou em espera. O LocalThings procurou o serviço do próprio aparelho e não o encontrou. Normalmente isso significa uma destas situações:\n\n- **O aparelho está em repouso ou em espera.** Desperte-o: ligue a TV ou a soundbar, ou toque no ecrã ou no painel de controlo do aparelho. Depois tente novamente em até um minuto.\n- **O Home Assistant não vê o tráfego de descoberta do aparelho.** Ele precisa de estar na mesma sub-rede e VLAN. Um contentor do Home Assistant numa rede bridge do Docker não serve: use a rede do host ou uma rede macvlan.\n\nUma chave pré-partilhada não vai ajudar aqui. O serviço auxiliar recusa qualquer credencial, então a configuração precisa alcançar primeiro o serviço do próprio aparelho.",
         "menu_options": {
           "retry_probe": "Tentar novamente",
           "user": "Escrever outro endereço"
         }
+      },
+      "discovery_confirm": {
+        "title": "Aparelho Samsung encontrado",
+        "description": "O Home Assistant detetou a entrada de um aparelho na sua rede, em {host}. Configurá-lo com o LocalThings?"
       }
     },
     "error": {
       "no_response": "Nenhuma resposta desse endereço IP — não houve resposta em nenhuma porta do intervalo da API local do aparelho (UDP 49152-49160). Verifique se o endereço IP está correto, se o aparelho está ligado e na mesma rede do Home Assistant e se nenhum firewall está a bloquear o tráfego UDP até ele. [Guia de solução de problemas]({troubleshooting_url})",
       "ports_closed": "Esse endereço IP está acessível, mas recusou ativamente todas as portas do intervalo da API local (UDP 49152-49160) e não respondeu no canal de descoberta. Provavelmente não é um aparelho Samsung ou não tem a API local ativada. Se o endereço estiver correto, verifique o tipo do aparelho em [my.smartthings.com/advanced]({smartthings_url}): o LocalThings não é compatível com aparelhos do tipo MQTT, pois eles ligam-se apenas à nuvem da Samsung. [Guia de solução de problemas]({troubleshooting_url})",
       "no_dtls_server": "Há portas do intervalo da API local acessíveis nesse endereço, mas nenhuma respondeu à negociação DTLS. Verifique se o endereço IP pertence ao aparelho e não a outro dispositivo da sua rede. Se o endereço estiver correto, verifique o tipo do aparelho em [my.smartthings.com/advanced]({smartthings_url}): o LocalThings não é compatível com aparelhos do tipo MQTT, pois eles ligam-se apenas à nuvem da Samsung. [Guia de solução de problemas]({troubleshooting_url})",
-      "exec_memory_denied": "O Home Assistant não tem permissão para criar memória executável, que a biblioteca DTLS precisa para seus callbacks, então nenhum handshake pôde sequer começar. É uma configuração do host do Home Assistant, não um problema do aparelho. Numa instalação com systemd, defina MemoryDenyWriteExecute=no (ou remova a linha) na unidade de serviço do Home Assistant e reinicie-o. A configuração deny_execmem do SELinux e kernels reforçados podem causar o mesmo. O registo do Home Assistant tem o erro exato.",
-      "appliance_no_dtls": "Esse endereço pertence a um aparelho Samsung — ele se identificou como {model} pelo canal de descoberta não criptografado e anunciou a porta segura {port} — mas nunca concluiu a negociação DTLS nela. O problema não é o endereço. Verifique se o controlo remoto ou uma configuração semelhante está desativada no painel do aparelho e consulte o registo do Home Assistant para saber a falha exata.",
-      "non_appliance_stack": "Algo nesse endereço IP respondeu, mas apenas um serviço OCF auxiliar, não o do próprio aparelho. Se o aparelho estiver em repouso ou em espera, desperte-o e tente novamente. Caso contrário, o Home Assistant precisa estar na mesma sub-rede e VLAN que o aparelho, e não numa rede bridge do Docker.",
+      "exec_memory_denied": "O Home Assistant não tem permissão para criar memória executável, de que a biblioteca DTLS precisa para os seus callbacks, por isso nenhum handshake pôde sequer começar. É uma configuração do host do Home Assistant, não um problema do aparelho. Numa instalação com systemd, defina MemoryDenyWriteExecute=no (ou remova a linha) na unidade de serviço do Home Assistant e reinicie-o. A configuração deny_execmem do SELinux e kernels reforçados podem causar o mesmo. O registo do Home Assistant tem o erro exato.",
+      "appliance_no_dtls": "Esse endereço pertence a um aparelho Samsung — identificou-se como {model} pelo canal de descoberta não cifrado e anunciou a porta segura {port} — mas nunca concluiu a negociação DTLS nela. O problema não é o endereço. Verifique se o controlo remoto ou uma configuração semelhante está desativada no painel do aparelho e consulte o registo do Home Assistant para saber a falha exata.",
+      "non_appliance_stack": "Algo nesse endereço IP respondeu, mas apenas um serviço OCF auxiliar, não o do próprio aparelho. Se o aparelho estiver em repouso ou em espera, desperte-o e tente novamente. Caso contrário, o Home Assistant precisa de estar na mesma sub-rede e VLAN que o aparelho, e não numa rede bridge do Docker.",
       "multiple_appliances": "Mais de um aparelho Samsung responde nesse endereço IP, e o LocalThings ainda não consegue escolher entre eles. Comunique o problema no rastreador de issues do LocalThings e inclua o registo do Home Assistant.",
       "handshake_timeout": "O aparelho respondeu na porta da API local, mas não concluiu a negociação DTLS, mesmo após uma nova tentativa. Tente novamente. Se a falha persistir, reiniciar o aparelho liberta as ligações que ele ainda mantém; o registo do Home Assistant contém a falha exata. [Guia de solução de problemas]({troubleshooting_url})",
       "cert_rejected": "O aparelho rejeitou o certificado. Provavelmente o certificado e a chave da autoridade certificadora não pertencem à AC14K_M na qual este aparelho confia, ou não correspondem entre si. O registo do Home Assistant regista o alerta exato enviado pelo aparelho.",
@@ -3330,7 +3334,7 @@
       "tv_in_standby": "A TV está em modo de espera. Ligue-a e tente novamente.",
       "tv_service_offline": "A ligação com a TV funcionou, mas o serviço SmartThings da própria TV está offline e, sem ele, a TV não partilha nada na rede local. Verifique na aplicação SmartThings se a TV está ligada e tente novamente.",
       "tv_service_not_enabled": "O serviço SmartThings da TV não foi iniciado, então a TV continua sem partilhar nada com o LocalThings. Desligue e ligue a TV, verifique na aplicação SmartThings se ela está ligada e tente novamente. O registo do Home Assistant regista o que a TV respondeu.",
-      "cannot_connect": "Não foi possível ligar ao dispositivo. Verifique se o endereço IP está correto e se o aparelho está ligado e ligado à sua rede.",
+      "cannot_connect": "Não foi possível ligar ao dispositivo. Verifique se o endereço IP está correto e se o aparelho está ligado à corrente e à sua rede.",
       "invalid_ca": "Não foi possível carregar o certificado ou a chave privada da autoridade certificadora. Verifique se o conteúdo PEM está correto e se a chave corresponde ao certificado.",
       "unknown": "Erro inesperado. Consulte os registos do Home Assistant para obter detalhes.",
       "wrong_device": "Um aparelho Samsung respondeu nesse endereço, mas não é este — ele informou uma identidade diferente. Verifique se o endereço pertence a este aparelho. Para adicionar o outro, use Adicionar dispositivo.",
@@ -3344,13 +3348,14 @@
       "already_configured": "O dispositivo já está configurado",
       "already_in_progress": "O fluxo de configuração já está em curso",
       "reconfigure_successful": "Endereço atualizado",
+      "not_an_appliance": "Nada com que o LocalThings consiga comunicar respondeu nesse endereço.",
       "no_entry_for_mac": "Nenhum aparelho configurado armazena esse endereço MAC",
       "second_interface": "Outra interface de rede de um aparelho configurado, que ainda responde no endereço atual",
       "reauth_successful": "O novo token de dispositivo funciona; o aparelho está a voltar a ligar-se.",
       "reauth_unsupported": "Este aparelho não tem uma credencial para renovar aqui. Se ele parou de responder, remova-o e adicione-o novamente."
     },
     "progress": {
-      "probing": "A ligar a {host}. Isso pode levar alguns minutos se o aparelho demorar a responder.",
+      "probing": "A ligar a {host}. Isto pode demorar alguns minutos se o aparelho for lento a responder, e até cerca de cinco se o LocalThings tiver de procurar a porta dele.",
       "legacy_token": "A aguardar {host} enviar um token de dispositivo ao Home Assistant pela porta 8889. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Isso leva até um minuto e meio."
     }
   },
@@ -3374,7 +3379,7 @@
       },
       "settings": {
         "title": "Definições do dispositivo",
-        "description": "Alguns dispositivos aceitam certas gravações (por exemplo, a dosagem predefinida de detergente/amaciador numa máquina de lavar roupa) mesmo que indiquem que o controlo remoto está desativado. Por predefinição, o LocalThings bloqueia toda gravação com um erro claro sempre que o dispositivo indica que o controlo remoto está desativado, em vez de permitir que ele a rejeite silenciosamente. Ative esta opção apenas se confirmou que as gravações funcionam neste dispositivo com o controlo remoto desativado — caso contrário, trocará um erro claro por uma falha silenciosa.\n\nA hora estimada de conclusão é calculada a partir da chegada de cada leitura do tempo restante: ao segundo nos dispositivos que informam segundos e ao minuto mais próximo nos demais. Uma revisão menor que cerca de 5% do tempo restante é retida, no máximo até o valor de alteração mínima abaixo, reduzindo registos excessivos no histórico e no diário. Defina como 0 para comunicar todas as alterações.\n\nAlguns modelos informam um modo que nunca listam como compatível — por exemplo, um ar-condicionado no modo Silencioso que só oferece Desligado/Dormir/Rápido. O LocalThings memoriza qualquer modo assim que encontrar e continua a oferecê-lo, para que ele possa ser selecionado depois de o dispositivo o ter usado ao menos uma vez. Desative esta opção para oferecer apenas o que o dispositivo anuncia; use \"Esquecer modos memorizados\" no ecrã anterior para limpar o que já foi memorizado.\n\nUm aparelho de lavandaria com ciclos transferidos da nuvem recebe um lembrete aqui quando informa um ciclo que o Home Assistant ainda não pode oferecer — alguns aparelhos informam um mesmo que nunca tenha aberto o ecrã \"Transferir ciclos\" na aplicação SmartThings. Desative esta opção para interromper o lembrete e ocultar da lista de ciclos os ciclos transferidos já nomeados; nenhuma definição existente será perdida, e reativar a opção restaura tudo.",
+        "description": "Alguns dispositivos aceitam certas gravações (por exemplo, a dosagem predefinida de detergente/amaciador numa máquina de lavar roupa) mesmo que indiquem que o controlo remoto está desativado. Por predefinição, o LocalThings bloqueia qualquer gravação com um erro claro sempre que o dispositivo indica que o controlo remoto está desativado, em vez de permitir que ele a rejeite silenciosamente. Ative esta opção apenas se confirmou que as gravações funcionam neste dispositivo com o controlo remoto desativado — caso contrário, trocará um erro claro por uma falha silenciosa.\n\nA hora estimada de conclusão é calculada a partir da chegada de cada leitura do tempo restante: ao segundo nos dispositivos que informam segundos e ao minuto mais próximo nos demais. Uma revisão menor que cerca de 5% do tempo restante é retida, no máximo até o valor de alteração mínima abaixo, reduzindo registos excessivos no histórico e no diário. Defina como 0 para comunicar todas as alterações.\n\nAlguns modelos informam um modo que nunca listam como compatível — por exemplo, um ar-condicionado no modo Silencioso que só oferece Desligado/Dormir/Rápido. O LocalThings memoriza qualquer modo assim que encontrar e continua a oferecê-lo, para que ele possa ser selecionado depois de o dispositivo o ter usado ao menos uma vez. Desative esta opção para oferecer apenas o que o dispositivo anuncia; use \"Esquecer modos memorizados\" no ecrã anterior para limpar o que já foi memorizado.\n\nUm aparelho de lavandaria com ciclos transferidos da nuvem recebe um lembrete aqui quando informa um ciclo que o Home Assistant ainda não pode oferecer — alguns aparelhos informam um mesmo que nunca tenha aberto o ecrã \"Transferir ciclos\" na aplicação SmartThings. Desative esta opção para interromper o lembrete e ocultar da lista de ciclos os ciclos transferidos já nomeados; nenhuma definição existente será perdida, e reativar a opção restaura tudo.",
         "data": {
           "bypass_remote_control_lock": "Permitir gravações mesmo quando o controlo remoto for informado como desativado",
           "finish_time_hysteresis_minutes": "Conclusão estimada — alteração mínima (minutos)",
@@ -3421,7 +3426,7 @@
       },
       "cloud_manual": {
         "title": "Transferir ciclos",
-        "description": "Este aparelho tem pelo menos {total} ciclo(s) transferido(s); {found} foram detetados até agora.\n\nAs definições de um ciclo transferido só ficam visíveis enquanto ele está carregado, e o aparelho nunca informa seus nomes. Para adicionar os que faltam ({pending}): na aplicação SmartThings (não no próprio aparelho), abra este aparelho e toque em \"Transferir ciclos\" — uma linha separada de \"Ciclo\", mais abaixo no ecrã, e a que importa aqui. Selecione cada programa transferido por vez, a aguardar alguns segundos em cada um para que o LocalThings possa detetá-lo, e depois volte aqui.\n\nDê a cada um o nome que pretende ver no Home Assistant. Deixe um nome em branco para manter esse ciclo fora da lista de ciclos. Os nomes devem ser únicos.\n\nO ciclo Transferir é o programa deste aparelho que executa um programa transferido. Ele é detetado automaticamente, mas confirme-o aqui antes de usar: selecionar um ciclo transferido grava esse código de programa no aparelho.",
+        "description": "Este aparelho tem pelo menos {total} ciclo(s) transferido(s); {found} foram detetados até agora.\n\nAs definições de um ciclo transferido só ficam visíveis enquanto ele está carregado, e o aparelho nunca informa os seus nomes. Para adicionar os que faltam ({pending}): na aplicação SmartThings (não no próprio aparelho), abra este aparelho e toque em \"Transferir ciclos\" — uma linha separada de \"Ciclo\", mais abaixo no ecrã, e a que importa aqui. Selecione cada programa transferido de cada vez, aguardando alguns segundos em cada um para que o LocalThings possa detetá-lo, e depois volte aqui.\n\nDê a cada um o nome que pretende ver no Home Assistant. Deixe um nome em branco para manter esse ciclo fora da lista de ciclos. Os nomes devem ser únicos.\n\nO ciclo Transferir é o programa deste aparelho que executa um programa transferido. Ele é detetado automaticamente, mas confirme-o aqui antes de usar: selecionar um ciclo transferido grava esse código de programa no aparelho.",
         "data": {
           "download_course": "Código do programa de ciclo transferido"
         }
@@ -3469,7 +3474,7 @@
       },
       "push_input_changes": {
         "title": "Mudanças de entrada instantâneas",
-        "description": "Com esta opção ativada, o Home Assistant mostra uma mudança de entrada desta TV em cerca de um segundo, em vez de esperar a próxima consulta.\n\nA TV envia essas mudanças para um único destinatário. Enquanto esta opção estiver ativada, esse destinatário é o Home Assistant, então o app SmartThings deixa de receber as mudanças de entrada e de reprodução desta TV. Depois de desativá-la, desligue e ligue a TV novamente para que o app SmartThings volte a recebê-las.",
+        "description": "Com esta opção ativada, o Home Assistant mostra uma mudança de entrada desta TV em cerca de um segundo, em vez de esperar a próxima consulta.\n\nA TV envia essas mudanças para um único destinatário. Enquanto esta opção estiver ativada, esse destinatário é o Home Assistant, por isso a aplicação SmartThings deixa de receber as mudanças de entrada e de reprodução desta TV. Depois de desativá-la, desligue e ligue a TV novamente para que a aplicação SmartThings volte a recebê-las.",
         "data": {
           "push_input_changes": "Enviar mudanças de entrada ao Home Assistant"
         }
@@ -3508,7 +3513,7 @@
       "not_loaded": "Este dispositivo ainda não está ligado. Tente novamente quando ele terminar de carregar."
     },
     "progress": {
-      "cloud_wait": "Na aplicação SmartThings (não no próprio aparelho), abra este aparelho e toque em \"Transferir ciclos\" — uma linha separada de \"Ciclo\", mais abaixo no ecrã, que lista apenas os ciclos que podem ser detetados aqui. Escolha um que ainda não esteja marcado como \"Transferido\" e toque em Concluído.\n\nO aparelho não precisa estar por perto nem executando o ciclo — basta estar ligado e ligado.\n\nNomeados até agora ({named} de {total}): {named_list}\n\nPode fechar esta janela a qualquer momento — os nomes são guardados à medida que avança."
+      "cloud_wait": "Na aplicação SmartThings (não no próprio aparelho), abra este aparelho e toque em \"Transferir ciclos\" — uma linha separada de \"Ciclo\", mais abaixo no ecrã, que lista apenas os ciclos que podem ser detetados aqui. Escolha um que ainda não esteja marcado como \"Transferido\" e toque em Concluído.\n\nO aparelho não precisa de estar por perto nem estar a executar o ciclo — basta estar ligado e com ligação à rede.\n\nNomeados até agora ({named} de {total}): {named_list}\n\nPode fechar esta janela a qualquer momento — os nomes são guardados à medida que avança."
     }
   },
   "issues": {
@@ -3522,7 +3527,7 @@
     },
     "cloud_courses_undiscovered": {
       "title": "Ciclos transferidos não configurados para {device_name}",
-      "description": "{device_name} tem {pending} de {total} ciclo(s) transferido(s) que o Home Assistant ainda não pode oferecer. Um ciclo transferido só pode ser usado depois de o aparelho ser detetado com ele carregado — no ecrã \"Transferir ciclos\" da aplicação SmartThings, não no ecrã \"Ciclo\" — e de lhe ter dado um nome.\n\nPara configurá-los, aceda a Definições > Dispositivos e serviços > LocalThings > {device_name} > Configurar > Transferir ciclos e siga as instruções.\n\nNão usa ciclos transferidos? Aceda Configurar > Definições do dispositivo e desative \"Oferecer ciclos transferidos\" para silenciar este lembrete permanentemente."
+      "description": "{device_name} tem {pending} de {total} ciclo(s) transferido(s) que o Home Assistant ainda não pode oferecer. Um ciclo transferido só pode ser usado depois de o aparelho ser detetado com ele carregado — no ecrã \"Transferir ciclos\" da aplicação SmartThings, não no ecrã \"Ciclo\" — e de lhe ter dado um nome.\n\nPara configurá-los, aceda a Definições > Dispositivos e serviços > LocalThings > {device_name} > Configurar > Transferir ciclos e siga as instruções.\n\nNão usa ciclos transferidos? Aceda a Configurar > Definições do dispositivo e desative \"Oferecer ciclos transferidos\" para silenciar este lembrete permanentemente."
     },
     "removed_entities": {
       "title": "Entidades removidas de {device_name}",
@@ -3831,7 +3836,7 @@
   "services": {
     "start_cooking": {
       "name": "Iniciar cozedura",
-      "description": "Iniciar a cozedura num forno, fogão ou micro-ondas. Só podem ser usados os modos que o próprio aparelho informa que podem ser iniciados remotamente, com os limites de temperatura e tempo de cada modo. O controlo remoto precisa estar ativado no aparelho, e ele deve estar inativo. Deixe todos os campos vazios para iniciar com os valores atuais das entidades de modo, temperatura de ajuste e tempo de cozedura; caso contrário, os campos omitidos usam os valores predefinidos do modo.",
+      "description": "Iniciar a cozedura num forno, fogão ou micro-ondas. Só podem ser usados os modos que o próprio aparelho informa que podem ser iniciados remotamente, com os limites de temperatura e tempo de cada modo. O controlo remoto precisa de estar ativado no aparelho, e ele deve estar inativo. Deixe todos os campos vazios para iniciar com os valores atuais das entidades de modo, temperatura de ajuste e tempo de cozedura; caso contrário, os campos omitidos usam os valores predefinidos do modo.",
       "fields": {
         "device_id": {
           "name": "Dispositivo",
