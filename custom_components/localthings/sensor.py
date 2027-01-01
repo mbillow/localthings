@@ -30,6 +30,8 @@ from .const import (
 from .coordinator import LocalThingsCoordinator
 from .entity import LocalThingsEntity, async_add_bound_entities
 from .observe import MODE_OBSERVE, MODE_PARTIAL, MODE_POLL
+from .registry.capabilities.tv import AMBIENT_LIGHT
+from .registry.discovery import bound_from
 from .registry.entities import SensorDesc
 from .registry.subdevices import MAIN
 
@@ -53,7 +55,11 @@ async def async_setup_entry(
         coordinator,
         async_add_entities,
         lambda b: isinstance(b.desc, SensorDesc),
-        lambda b: LocalThingsSensor(coordinator, b),
+        lambda b: (
+            _StandbyIlluminanceSensor(coordinator, b)
+            if bound_from(b, AMBIENT_LIGHT)
+            else LocalThingsSensor(coordinator, b)
+        ),
         extra=(
             LocalThingsConnectionModeSensor(coordinator),
             LocalThingsLastResponseSensor(coordinator),
@@ -245,6 +251,22 @@ class LocalThingsSensor(LocalThingsEntity, RestoreSensor):
                 return self._hysteresis_value
         self._hysteresis_value = raw
         return raw
+
+
+class _StandbyIlluminanceSensor(LocalThingsSensor):
+    """Show the TV's fresh standby sample while its other entities are off."""
+
+    @property
+    def available(self) -> bool:
+        return super().available or (
+            self.coordinator.standby_lux is not None
+            and self.coordinator.provides(self._bound, self._bound_id)
+        )
+
+    @property
+    def native_value(self):
+        lux = self.coordinator.standby_lux
+        return super().native_value if lux is None else lux
 
 
 class LocalThingsConnectionModeSensor(CoordinatorEntity[LocalThingsCoordinator], SensorEntity):

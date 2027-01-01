@@ -880,6 +880,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._announces = False
         # The last cycle found the board in network standby, session open.
         self._standby_cycle = False
+        self._standby_lux: tuple[Transport, int | float] | None = None
         # True while the poll holds the session lock (_poll_lock).
         self._polling = False
         # The last non-empty /oic/res answer: kept across a reconnect whose
@@ -2278,6 +2279,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             await self._async_save_power_scale()
         self._closed = True
         self._withdraw_issue(f"{STUCK_ISSUE}_{self._entry.entry_id}")
+        self._set_standby_lux()
         if self._subpoll_task is not None:
             self._subpoll_task.cancel()
             self._subpoll_task = None
@@ -2921,10 +2923,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         few KB and arrives blockwise, where a hot/warm resource is a small
         Property map (issue #301).
 
-        `apply=False` returns the reps without writing them to the state
-        cache, for the one caller that must hand them to discovery *before*
-        a rejected subdevice candidate's resources could reach a cache with
-        no eviction -- see the first-discovery probe in _async_update_data.
+        `apply=False` returns reps without writing them to the state cache.
 
         `budget`, when set, caps the whole pass rather than each href, and
         each remaining GET is clamped to what is left of it. Without one, a
@@ -4798,6 +4797,63 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             async with self._session_lock:
                 pass
 
+    @property
+    def standby_lux(self) -> int | float | None:
+        """The current standby reading belongs to the session that read it."""
+        reading = self._standby_lux
+        if reading is not None and self._session is reading[0]:
+            return reading[1]
+        return None
+
+    async def _async_standby_lux(self) -> tuple[Transport, int | float] | None:
+        href = tv.HREF_AMBIENT_LIGHT
+        session = self._session
+        rep = self.cached_resource(href)
+        if (
+            session is None
+            or self._closed
+            or not (self.is_tv() and self._discovered)
+            or rep is None
+            or self._cache.source.get(href) not in ("poll", "sweep", "observe")
+            or tv.read_illuminance(rep) is None
+            or not any(bound.href == href for bound in self.bound)
+        ):
+            return None
+
+        def read():
+            if self._closed or self._session is not session:
+                return {}
+            # The optional GET can race a close after power already read off.
+            with contextlib.suppress(OSError, RuntimeError):
+                session.pace()
+                return self._poll_hrefs_blocking([href], self._FLAT_TIMEOUT_S, apply=False)
+            return {}
+
+        resources = await self.hass.async_add_executor_job(read)
+        # A concurrent notification or session close supersedes this sample.
+        if self._closed or self._session is not session or self.cached_resource(href) is not rep:
+            return None
+        if (lux := tv.read_illuminance(resources.get(href, {}))) is not None:
+            self._log.debug("standby illuminance: %s lx", lux)
+            return session, lux
+        return None
+
+    @callback
+    def _set_standby_lux(self, reading: tuple[Transport, int | float] | None = None) -> None:
+        had_reading = self._standby_lux is not None
+        self._standby_lux = reading
+        if (
+            (had_reading or reading is not None)
+            and not self._closed
+            and not self.last_update_success
+        ):
+            self.hass.loop.call_soon(self.async_update_listeners)
+
+    async def _async_finish_standby(self, error: BoardInStandby) -> dict[str, Any]:
+        self._set_standby_lux(await self._async_standby_lux())
+        self._standby_cycle = True
+        return self._device_unreachable("device in standby", error)
+
     async def _async_update_data(self) -> dict[str, Any]:
         # Stop any in-flight sub-poll before taking the session lock.
         if self._subpoll_task is not None:
@@ -4813,6 +4869,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # a key sent during the poll is judged by it (av._known_off).
             try:
                 resources = await self.hass.async_add_executor_job(self._poll_once)
+                self._set_standby_lux()
                 self._standby_cycle = False
                 self._mark_device_answered()
                 # Not in a cycle ending a failed update: a push would publish
@@ -4820,15 +4877,14 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 if self.last_update_success and self._family_pushed_hrefs():
                     await self.hass.async_add_executor_job(self._hold_pushed_hrefs)
             except AuthRejected as e:
+                self._set_standby_lux()
                 self._standby_cycle = False
                 await self.hass.async_add_executor_job(self._close_session)
                 raise ConfigEntryAuthFailed(str(e)) from e
             except BoardInStandby as e:
-                # The session answers; the board is off. Kept open, so the
-                # next cycle's awake read is the whole poll.
-                self._standby_cycle = True
-                return self._device_unreachable("device in standby", e)
+                return await self._async_finish_standby(e)
             except Exception as e:
+                self._set_standby_lux()
                 self._standby_cycle = False
                 if self._closed:
                     # async_close closed the session under this read: nothing
@@ -4881,8 +4937,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 try:
                     resources = await self.hass.async_add_executor_job(self._poll_once)
                 except BoardInStandby as e2:
-                    self._standby_cycle = True
-                    return self._device_unreachable("device in standby", e2)
+                    return await self._async_finish_standby(e2)
                 except Exception as e2:
                     return self._device_unreachable("poll failed after reconnect", e2)
                 else:

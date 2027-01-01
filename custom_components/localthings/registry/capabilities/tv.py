@@ -147,15 +147,29 @@ MEDIA_SURFACE_COVERAGE: list[Capability] = [
     *_MEDIA_OTHER,
 ]
 
+HREF_AMBIENT_LIGHT = "/light/sensor/brightness/vs/0"
+AMBIENT_LUX_FIELD = "brightness.lux"
+
+
+def read_illuminance(rep: dict) -> int | float | None:
+    """Read a finite, nonnegative lux value, including zero."""
+    value = rep.get(AMBIENT_LUX_FIELD)
+    if type(value) is int and value >= 0:
+        return value
+    if isinstance(value, float) and isfinite(value) and value >= 0:
+        return value
+    return None
+
+
 # The field is named lux; the two monitors read 118 and 602 at different
 # times of day.
 AMBIENT_LIGHT = Capability(
-    href="/light/sensor/brightness/vs/0",
+    href=HREF_AMBIENT_LIGHT,
     poll_tier="warm",
     entities=(
         SensorDesc(
             key="illuminance",
-            field="brightness.lux",
+            field=AMBIENT_LUX_FIELD,
             device_class="illuminance",
             state_class="measurement",
             unit="lx",
