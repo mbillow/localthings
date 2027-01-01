@@ -2693,9 +2693,6 @@
       "illuminance": {
         "name": "Osvetlenie"
       },
-      "ambient_light_level": {
-        "name": "Úroveň okolitého svetla"
-      },
       "channel": {
         "name": "Kanál"
       },

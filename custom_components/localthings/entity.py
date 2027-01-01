@@ -222,9 +222,10 @@ class LocalThingsEntity(CoordinatorEntity[LocalThingsCoordinator]):
     @property
     def available(self) -> bool:
         return (
-            (super().available and not self.coordinator.av.unreachable())
-            or self.coordinator.has_standby_light_reading(self._bound)
-        ) and self.coordinator.provides(self._bound, self._bound_id)
+            super().available
+            and not self.coordinator.av.unreachable()
+            and self.coordinator.provides(self._bound, self._bound_id)
+        )
 
     @property
     def _resources(self) -> dict:

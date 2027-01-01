@@ -147,36 +147,18 @@ MEDIA_SURFACE_COVERAGE: list[Capability] = [
     *_MEDIA_OTHER,
 ]
 
-
 HREF_AMBIENT_LIGHT = "/light/sensor/brightness/vs/0"
 AMBIENT_LUX_FIELD = "brightness.lux"
-AMBIENT_LEVEL_FIELD = "brightness.level"
 
 
-def valid_illuminance(rep: dict) -> bool:
-    """Whether the resource carries a finite, nonnegative lux reading."""
+def read_illuminance(rep: dict) -> int | float | None:
+    """Read a finite, nonnegative lux value, including zero."""
     value = rep.get(AMBIENT_LUX_FIELD)
-    return (type(value) is int and value >= 0) or (
-        isinstance(value, float) and isfinite(value) and value >= 0
-    )
-
-
-def valid_ambient_level(rep: dict) -> bool:
-    """Whether the resource carries a nonnegative integer level."""
-    value = rep.get(AMBIENT_LEVEL_FIELD)
-    return type(value) is int and value >= 0
-
-
-def ambient_light_readings(rep: dict) -> dict:
-    """The ambient-light fields that the resource reported with valid values."""
-    return {
-        field: rep[field]
-        for field, valid in (
-            (AMBIENT_LUX_FIELD, valid_illuminance),
-            (AMBIENT_LEVEL_FIELD, valid_ambient_level),
-        )
-        if valid(rep)
-    }
+    if type(value) is int and value >= 0:
+        return value
+    if isinstance(value, float) and isfinite(value) and value >= 0:
+        return value
+    return None
 
 
 # The field is named lux; the two monitors read 118 and 602 at different
@@ -191,14 +173,6 @@ AMBIENT_LIGHT = Capability(
             device_class="illuminance",
             state_class="measurement",
             unit="lx",
-        ),
-        SensorDesc(
-            key="ambient_light_level",
-            field=AMBIENT_LEVEL_FIELD,
-            icon="mdi:brightness-6",
-            enabled_default=False,
-            exists_fn=lambda rep, _: valid_ambient_level(rep),
-            dynamic_presence=True,
         ),
     ),
 )

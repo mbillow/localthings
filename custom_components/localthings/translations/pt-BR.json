@@ -2693,9 +2693,6 @@
       "illuminance": {
         "name": "Iluminância"
       },
-      "ambient_light_level": {
-        "name": "Nível de luz ambiente"
-      },
       "channel": {
         "name": "Canal"
       },

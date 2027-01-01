@@ -23,7 +23,6 @@ from homeassistant.exceptions import (
     ServiceValidationError,
 )
 from homeassistant.helpers import device_registry as dr
-from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry
 from smartthings_local.errors import SessionClosedError
 
@@ -702,93 +701,6 @@ def _illuminance(hass: HomeAssistant):
     return sensor
 
 
-def _ambient_level_registry_entry(hass: HomeAssistant, entry: MockConfigEntry):
-    return next(
-        (
-            row
-            for row in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)
-            if row.unique_id.endswith("_ambient_light_level")
-        ),
-        None,
-    )
-
-
-@pytest.mark.parametrize("level", [None, False, -1, 2.5, "2"])
-async def test_tv_does_not_register_invalid_ambient_level(hass: HomeAssistant, level) -> None:
-    entry = _tv_entry(hass)
-    await _setup_tv_with_illuminance(hass, entry, {"brightness.lux": 72, "brightness.level": level})
-    assert _ambient_level_registry_entry(hass, entry) is None
-    assert _illuminance(hass).state == "72"
-
-
-async def test_tv_ambient_level_is_opt_in_and_uses_the_same_get(hass: HomeAssistant) -> None:
-    entry = _tv_entry(hass, **{CONF_MAC: TV_MAC})
-    await _setup_tv_with_illuminance(hass, entry, {"brightness.lux": 72})
-    coordinator = hass.data[DOMAIN][entry.entry_id]
-    assert _ambient_level_registry_entry(hass, entry) is None
-
-    coordinator._session.resources[_ILLUMINANCE] = {"brightness.lux": 72, "brightness.level": 2}
-    await coordinator._async_read_per_href([_ILLUMINANCE], {"timeout": 1, "budget": 1})
-    await hass.async_block_till_done()
-    row = _ambient_level_registry_entry(hass, entry)
-    assert row is not None
-    assert row.disabled_by is er.RegistryEntryDisabler.INTEGRATION
-    assert row.original_name == "Ambient light level"
-    assert hass.states.get(row.entity_id) is None
-
-    assert await hass.config_entries.async_unload(entry.entry_id)
-    er.async_get(hass).async_update_entity(row.entity_id, disabled_by=None)
-    session = await _setup_tv_with_illuminance(
-        hass, entry, {"brightness.lux": 72, "brightness.level": 2}
-    )
-    coordinator = hass.data[DOMAIN][entry.entry_id]
-    state = hass.states.get(row.entity_id)
-    assert state is not None and state.state == "2"
-    assert "unit_of_measurement" not in state.attributes
-
-    session.resources[_ILLUMINANCE] = {"brightness.lux": 65}
-    await coordinator._async_read_per_href([_ILLUMINANCE], {"timeout": 1, "budget": 1})
-    await hass.async_block_till_done()
-    state = hass.states.get(row.entity_id)
-    assert state is not None and state.state == "unavailable"
-    assert _illuminance(hass).state == "65"
-
-    session.resources[_SWITCH] = {"value": False}
-    for rep, lux, level in (
-        ({"brightness.lux": 20, "brightness.level": 0}, "20", "0"),
-        ({"brightness.level": 4}, "unavailable", "4"),
-        ({"brightness.lux": 3, "brightness.level": True}, "3", "unavailable"),
-        ({"brightness.lux": 5, "brightness.level": 8}, "5", "8"),
-        ({"brightness.lux": 1}, "1", "unavailable"),
-    ):
-        session.resources[_ILLUMINANCE] = rep
-        session.reads.clear()
-        await coordinator.async_refresh()
-        await hass.async_block_till_done()
-        assert session.reads == [_SWITCH, _ILLUMINANCE]
-        state = hass.states.get(row.entity_id)
-        assert state is not None and state.state == level
-        assert _illuminance(hass).state == lux
-        assert _state(hass, "media_player").state == "off"
-    assert _ambient_level_registry_entry(hass, entry).unique_id == row.unique_id
-
-    session.resources[_ILLUMINANCE] = {"brightness.lux": 7, "brightness.level": 2}
-    read = session.read
-
-    def read_with_push(path, timeout=None):
-        if "/" + "/".join(path) == _ILLUMINANCE:
-            coordinator._observe.apply(_ILLUMINANCE, {"brightness.level": 9}, "observe")
-        return read(path, timeout)
-
-    with patch.object(session, "read", side_effect=read_with_push):
-        await coordinator.async_refresh()
-        await hass.async_block_till_done()
-    state = hass.states.get(row.entity_id)
-    assert state is not None and state.state == "unavailable"
-    assert _illuminance(hass).state == "7"
-    assert coordinator.resource(_ILLUMINANCE)["brightness.level"] == 9
-
-
 @pytest.mark.parametrize("silent", [False, True])
 async def test_tv_illuminance_standby_and_return(hass: HomeAssistant, silent: bool) -> None:
     entry = _tv_entry(hass, **{CONF_MAC: TV_MAC})
@@ -821,7 +733,7 @@ async def test_tv_illuminance_standby_and_return(hass: HomeAssistant, silent: bo
     await coordinator.async_refresh()
     await hass.async_block_till_done()
     assert not coordinator._standby_cycle
-    assert coordinator._standby_light is None
+    assert coordinator.standby_lux is None
     assert coordinator.resource(_SWITCH)["if"] == ["oic.if.a"]
     assert _state(hass, "media_player").state != "off"
     assert _illuminance(hass).entity_id == entity_id
@@ -898,6 +810,23 @@ async def test_tv_illuminance_stub_does_not_enable_standby_read(hass: HomeAssist
     assert session.reads == [_SWITCH]
 
 
+async def test_tv_keeps_the_standby_verdict_if_lux_read_cannot_start(hass: HomeAssistant) -> None:
+    entry = _tv_entry(hass, **{CONF_MAC: TV_MAC})
+    session = await _setup_tv_with_illuminance(hass, entry, {"brightness.lux": 72})
+    coordinator = hass.data[DOMAIN][entry.entry_id]
+    session.resources[_SWITCH] = {"value": False}
+    await coordinator.async_refresh()
+    assert _illuminance(hass).state == "72"
+
+    session.reads.clear()
+    with patch.object(session, "pace", side_effect=SessionClosedError()):
+        await coordinator.async_refresh()
+    assert session.reads == [_SWITCH]
+    assert coordinator._standby_cycle
+    assert _state(hass, "media_player").state == "off"
+    assert _illuminance(hass).state == "unavailable"
+
+
 async def test_tv_illuminance_expires_between_polls(hass: HomeAssistant) -> None:
     entry = _tv_entry(hass, **{CONF_MAC: TV_MAC})
     session = await _setup_tv_with_illuminance(hass, entry, {"brightness.lux": 72})
@@ -945,12 +874,35 @@ async def test_tv_illuminance_does_not_hide_authentication_failure(hass: HomeAss
     await coordinator.async_refresh()
     assert _illuminance(hass).state == "72"
 
-    with patch.object(session, "read", side_effect=AuthRejected("test")) as read:
+    coordinator._close_session()
+    with (
+        patch.object(coordinator, "_connect_session", side_effect=AuthRejected("test")),
+        patch.object(session, "read") as read,
+    ):
         await coordinator.async_refresh()
-    read.assert_called_once()
+    read.assert_not_called()
     assert isinstance(coordinator.last_exception, ConfigEntryAuthFailed)
     assert _illuminance(hass).state == "unavailable"
     assert coordinator._session is None
+
+
+@pytest.mark.parametrize("response", [(0x81, None), SessionClosedError()])
+async def test_tv_does_not_read_illuminance_after_power_read_error(
+    hass: HomeAssistant, response
+) -> None:
+    entry = _tv_entry(hass, **{CONF_MAC: TV_MAC})
+    session = await _setup_tv_with_illuminance(hass, entry, {"brightness.lux": 72})
+    coordinator = hass.data[DOMAIN][entry.entry_id]
+    session.resources[_SWITCH] = {"value": False}
+    await coordinator.async_refresh()
+    with patch.object(session, "read") as read:
+        if isinstance(response, Exception):
+            read.side_effect = response
+        else:
+            read.return_value = response
+        await coordinator.async_refresh()
+    read.assert_called_once_with(_SWITCH.strip("/").split("/"), timeout=coordinator._FLAT_TIMEOUT_S)
+    assert _illuminance(hass).state == "unavailable"
 
 
 @pytest.mark.parametrize("closed", [False, True], ids=["newer-observe", "session-dropped"])
