@@ -172,6 +172,7 @@ class ObserveManager:
         # Per settling href, the values each written field may still echo, for
         # writes armed with `prior` and `written`. Guarded by _settle_lock.
         self._settle_echoes: dict[str, dict[tuple[str, ...], set]] = {}
+        self._settle_confirm: dict[str, dict] = {}
         # When the write that armed each window was acknowledged; absent until
         # then. Guarded by _settle_lock.
         self._settle_acked: dict[str, float] = {}
@@ -276,6 +277,7 @@ class ObserveManager:
         *,
         prior: dict | None = None,
         written: dict | None = None,
+        confirm: dict | None = None,
     ) -> float:
         """Arm the settle window; returns its deadline.
 
@@ -284,9 +286,16 @@ class ObserveManager:
         echo of this write reads that way, so it was changed at the appliance
         (#1230). That counts only from write_acknowledged on: before it, the
         value may be an older one the cache never saw. A write armed without
-        them keeps the whole window."""
+        them keeps the whole window.
+
+        With `confirm` (the body sent), an update that already reports it is
+        applied, and the window stays open for a later stale one (#1099)."""
         now = time.monotonic()
         with self._settle_lock:
+            if confirm:
+                self._settle_confirm[href] = confirm
+            else:
+                self._settle_confirm.pop(href, None)
             self._settle_acked.pop(href, None)
             open_until = self._settle_until.get(href)
             settling = open_until is not None and now < open_until
@@ -330,6 +339,11 @@ class ObserveManager:
             self._settle_until.pop(href, None)
             del self._settle_echoes[href]
             return True
+
+    def _confirms_write(self, href: str, rep: dict) -> bool:
+        with self._settle_lock:
+            confirm = self._settle_confirm.get(href)
+        return bool(confirm) and all(rep.get(f) == v for f, v in confirm.items())
 
     def _echoes_write(self, href: str, rep: dict) -> bool:
         """Whether a push of `rep` may only repeat a write still settling."""
@@ -437,6 +451,7 @@ class ObserveManager:
             source != "optimistic"
             and self._is_settling(href)
             and not self._changed_at_appliance(href, rep, read_since)
+            and not self._confirms_write(href, rep)
         ):
             self.log.debug("dropping %s update for %s (settling)", source, href)
             if source == "observe":

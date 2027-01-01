@@ -5302,7 +5302,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         def _arm_settle() -> float:
             echoes = {"prior": prior, "written": body} if desc.settle_yields_to_change else {}
-            return self._observe.mark_write_pending(write_href, settle_s=settle_s, **echoes)
+            confirm = body if desc.settle_passes_confirmed else None
+            return self._observe.mark_write_pending(
+                write_href, settle_s=settle_s, confirm=confirm, **echoes
+            )
 
         counted = cache_before_send and (
             self._cache.get(write_href) is None or self._write_value_only(write_href)

@@ -147,6 +147,9 @@ class SamsungEntityDescription:
     # neither the old one nor the one written: a change made at the appliance.
     # Not for a board that passes through other values on the way.
     settle_yields_to_change: bool = False
+    # Let an update through the settle window once it reports the value this
+    # write sent: it can't undo the write, and its other fields are news.
+    settle_passes_confirmed: bool = False
 
     def __post_init__(self) -> None:
         # Excluded is the normal state of a dynamic entity, so neither
