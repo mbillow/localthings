@@ -2141,11 +2141,20 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         sess = self._session
         self._session = None
         self._observe.drop_partial()
-        if sess is not None:
-            with contextlib.suppress(Exception):
-                sess.close()
+        if sess is None:
+            return
+        started = time.monotonic()
+        try:
+            sess.close()
+        except Exception as e:
+            self._log.debug("closing the session failed: %r", e)
+        else:
+            self._log.debug("session closed in %.1f s", time.monotonic() - started)
 
     async def async_close(self) -> None:
+        # Together with _close_session's lines, a log of a Core shutdown then
+        # shows whether it got as far as the close_notify (#1395).
+        self._log.debug("closing")
         await self._async_save_last_state()
         if self._power_scale_dirty:
             await self._async_save_power_scale()
