@@ -1,0 +1,3973 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "compressor": {
+        "name": "Compressor em funcionamento"
+      },
+      "water_pump": {
+        "name": "Bomba de água em funcionamento"
+      },
+      "backup_heater": {
+        "name": "Aquecedor auxiliar em funcionamento"
+      },
+      "dhw_flow": {
+        "name": "Fluxo de água quente sanitária"
+      },
+      "zone1_flow": {
+        "name": "Fluxo de água da zona 1"
+      },
+      "auto_clean_running": {
+        "name": "Autolimpeza em curso"
+      },
+      "after_run_active": {
+        "name": "Pós-ventilação ativa"
+      },
+      "any_burner_active": {
+        "name": "Algum queimador ativo"
+      },
+      "automatic_operation": {
+        "name": "Operação automática"
+      },
+      "battery_charging": {
+        "name": "A carregar"
+      },
+      "burner_hot_surface": {
+        "name": "Superfície quente do queimador {number}"
+      },
+      "burner_pan_detected": {
+        "name": "Panela detetada no queimador {number}"
+      },
+      "child_lock": {
+        "name": "Bloqueio para crianças"
+      },
+      "cloud_connected": {
+        "name": "Ligado à nuvem"
+      },
+      "dustbag_full": {
+        "name": "Saco de pó cheio"
+      },
+      "cooktop_power": {
+        "name": "Alimentação do placa"
+      },
+      "cooktop_safety_shutoff_enabled": {
+        "name": "Desligar automático por superfície quente ativado"
+      },
+      "current_limit_enabled": {
+        "name": "Limite de corrente ativado"
+      },
+      "overload_protection_active": {
+        "name": "Proteção contra sobrecarga ativa"
+      },
+      "odor_controller_active": {
+        "name": "Controlo de odores ativo"
+      },
+      "cycle_active": {
+        "name": "Em funcionamento"
+      },
+      "defrost_active": {
+        "name": "Degelo ativo"
+      },
+      "detergent_low": {
+        "name": "Detergente em nível baixo"
+      },
+      "device_active": {
+        "name": "Aparelho ativo"
+      },
+      "door_open": {
+        "name": "Porta"
+      },
+      "door_1_open": {
+        "name": "Porta 1"
+      },
+      "door_2_open": {
+        "name": "Porta 2"
+      },
+      "door_3_open": {
+        "name": "Porta 3"
+      },
+      "door_4_open": {
+        "name": "Porta 4"
+      },
+      "filter_blockage": {
+        "name": "Obstrução do filtro"
+      },
+      "filter_door_status": {
+        "name": "Porta do filtro"
+      },
+      "firmware_update": {
+        "name": "Atualização de firmware disponível"
+      },
+      "instance_open": {
+        "name": "{instance_name} aberta"
+      },
+      "paired_hood_connected": {
+        "name": "Exaustor emparelhado ligado"
+      },
+      "paired_hood_light": {
+        "name": "Luz do exaustor emparelhado"
+      },
+      "paired_hood_power": {
+        "name": "Alimentação do exaustor emparelhado"
+      },
+      "pouring": {
+        "name": "A servir água"
+      },
+      "alarm_in_mute": {
+        "name": "Alarme silenciado"
+      },
+      "power_state": {
+        "name": "Estado de alimentação"
+      },
+      "probe_connected": {
+        "name": "Sonda ligada"
+      },
+      "power_switch": {
+        "name": "Alimentação"
+      },
+      "rapid_freezing": {
+        "name": "Congelamento rápido"
+      },
+      "rapid_fridge": {
+        "name": "Arrefecimento rápido"
+      },
+      "remote_control": {
+        "name": "Smart Control"
+      },
+      "softener_low": {
+        "name": "Amaciador em nível baixo"
+      },
+      "rinse_aid_empty": {
+        "name": "Abrilhantador vazio"
+      },
+      "salt_empty": {
+        "name": "Sem sal"
+      },
+      "add_wash_available": {
+        "name": "AddWash permitido"
+      },
+      "add_wash_indicator": {
+        "name": "AddWash pronto"
+      },
+      "pre_wash_selected": {
+        "name": "Pré-lavagem selecionada"
+      },
+      "delay_wash_set": {
+        "name": "Término adiado configurado"
+      },
+      "stick_ble_connected": {
+        "name": "Aspirador vertical ligado por BLE"
+      },
+      "cooktop_burner": {
+        "name": "Queimador {number}"
+      },
+      "beep": {
+        "name": "Bipe"
+      },
+      "remind_beep": {
+        "name": "Lembrete de fim de ciclo"
+      },
+      "display_time_auto_sync": {
+        "name": "Sincronização automática do relógio do painel"
+      },
+      "grease_filter_alarm": {
+        "name": "Alarme do filtro de gordura"
+      },
+      "front_vent_open": {
+        "name": "Saída de ar frontal"
+      },
+      "dual_setpoint_enabled": {
+        "name": "Temperatura de ajuste dupla ativada"
+      },
+      "divider": {
+        "name": "Divisória"
+      },
+      "reservoir_open": {
+        "name": "Reservatório"
+      },
+      "wrinkle_prevent_active": {
+        "name": "Antiamassado ativo"
+      },
+      "cooktop_sync_control": {
+        "name": "Controlo sincronizado"
+      },
+      "cooktop_paused": {
+        "name": "Pausado"
+      },
+      "booster_heater": {
+        "name": "Aquecedor auxiliar"
+      },
+      "bluetooth_pairing": {
+        "name": "Emparelhamento Bluetooth"
+      },
+      "rear_speakers": {
+        "name": "Altifalantes traseiros"
+      },
+      "woofer_connection": {
+        "name": "Ligação do subwoofer"
+      },
+      "bluetooth_speaker": {
+        "name": "Altifalante Bluetooth"
+      },
+      "ip_control": {
+        "name": "Controlo por IP"
+      },
+      "lamp": {
+        "name": "Lâmpada"
+      },
+      "energy_saving": {
+        "name": "Economia de energia"
+      },
+      "mop_attached": {
+        "name": "Mop encaixado"
+      },
+      "dust_bag_full": {
+        "name": "Saco de pó da base cheio"
+      },
+      "dock_filter": {
+        "name": "Filtro da base"
+      },
+      "motor_filter": {
+        "name": "Filtro do motor"
+      },
+      "do_not_disturb": {
+        "name": "Não perturbe"
+      },
+      "clean_water_tank": {
+        "name": "Reservatório de água limpa"
+      },
+      "dirty_water_tank": {
+        "name": "Reservatório de água suja"
+      },
+      "station_water_leak": {
+        "name": "Vazamento de água na base"
+      },
+      "uv_sterilization": {
+        "name": "Esterilização UV"
+      },
+      "energy_saving_active": {
+        "name": "Economia de energia ativa"
+      }
+    },
+    "button": {
+      "after_run_cancel": {
+        "name": "Cancelar pós-ventilação"
+      },
+      "diagnosis_start": {
+        "name": "Iniciar diagnóstico"
+      },
+      "auto_clean_start": {
+        "name": "Iniciar autolimpeza"
+      },
+      "auto_clean_stop": {
+        "name": "Parar autolimpeza"
+      },
+      "air_filter_reset": {
+        "name": "Repor filtro de ar"
+      },
+      "air_filter_pm1_reset": {
+        "name": "Repor filtro PM1.0"
+      },
+      "hepa_filter_reset": {
+        "name": "Repor filtro HEPA"
+      },
+      "deodor_filter_reset": {
+        "name": "Repor filtro desodorizante"
+      },
+      "hood_filter_reset": {
+        "name": "Repor filtro do exaustor"
+      },
+      "filter_reset": {
+        "name": "Repor filtro de água"
+      },
+      "freeze_wash_start": {
+        "name": "Iniciar Freeze Wash"
+      },
+      "filter_time_reset": {
+        "name": "Repor tempo do filtro"
+      },
+      "pause": {
+        "name": "Pausar"
+      },
+      "selfcheck_start": {
+        "name": "Iniciar autodiagnóstico"
+      },
+      "start": {
+        "name": "Iniciar"
+      },
+      "sync_clock": {
+        "name": "Sincronizar relógio"
+      },
+      "stop": {
+        "name": "Parar"
+      },
+      "start_cooking": {
+        "name": "Iniciar cozedura"
+      },
+      "pair_bluetooth": {
+        "name": "Emparelhar Bluetooth"
+      },
+      "ambient_mode": {
+        "name": "Modo Ambient"
+      },
+      "screen_off": {
+        "name": "Desligar o ecrã"
+      },
+      "empty_dust_bin": {
+        "name": "Esvaziar reservatório de pó"
+      },
+      "find_robot": {
+        "name": "Encontrar robô"
+      }
+    },
+    "climate": {
+      "airconditioner": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "turbo": "Turbo",
+              "max": "Máximo"
+            }
+          },
+          "preset_mode": {
+            "state": {
+              "ai_comfort": "Conforto com IA",
+              "quiet": "Silencioso",
+              "smart": "Inteligente",
+              "speed": "Rápido",
+              "nano": "WindFree",
+              "sleep": "Dormir",
+              "nanosleep": "Dormir com WindFree",
+              "longwind": "Longo alcance",
+              "motionindirect": "Fluxo indireto por movimento",
+              "motiondirect": "Fluxo direto por movimento",
+              "drycomfort": "Desumidificação confortável",
+              "dlightcool": "d'light Cool",
+              "2step": "2 etapas"
+            }
+          }
+        }
+      },
+      "zone_climate": {
+        "name": "Zona 1"
+      },
+      "zone2_climate": {
+        "name": "Zona 2"
+      }
+    },
+    "fan": {
+      "air_purifier_fan": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Automático",
+              "smart": "Inteligente",
+              "max": "Máximo",
+              "mid": "Médio",
+              "windfree": "WindFree",
+              "sleep": "Dormir"
+            }
+          }
+        }
+      },
+      "hood_fan": {
+        "name": "Ventilador do exaustor"
+      }
+    },
+    "light": {
+      "lamp": {
+        "name": "Lâmpada"
+      },
+      "ambient_light": {
+        "name": "Luz ambiente"
+      },
+      "paired_hood_light": {
+        "name": "Luz do exaustor emparelhado"
+      },
+      "drum_light": {
+        "name": "Luz do tambor"
+      },
+      "hood_light": {
+        "name": "Luz do exaustor"
+      }
+    },
+    "number": {
+      "cook_time": {
+        "name": "Tempo de cozedura"
+      },
+      "delay_start_hours": {
+        "name": "Adiar início"
+      },
+      "delay_end_hours": {
+        "name": "Adiar término"
+      },
+      "dispense_capacity": {
+        "name": "Volume de água a servir"
+      },
+      "freezer_setpoint": {
+        "name": "Congelador — temperatura de ajuste"
+      },
+      "fridge_setpoint": {
+        "name": "Frigorífico — temperatura de ajuste"
+      },
+      "good_sleep": {
+        "name": "Bom sono"
+      },
+      "instance_setpoint": {
+        "name": "{instance_name} — temperatura de ajuste"
+      },
+      "oven_setpoint": {
+        "name": "Temperatura de ajuste"
+      },
+      "food_probe_target": {
+        "name": "Temperatura desejada da sonda de alimentos"
+      },
+      "paired_hood_shutoff_timer": {
+        "name": "Temporizador de desativação do exaustor emparelhado"
+      },
+      "sensing_interval": {
+        "name": "Intervalo da purificação com IA"
+      },
+      "setpoint": {
+        "name": "Temperatura de ajuste"
+      },
+      "sound_volume": {
+        "name": "Volume do som"
+      },
+      "target_humidity": {
+        "name": "Humidade desejada"
+      },
+      "tropical_night_mode": {
+        "name": "Modo noite tropical"
+      },
+      "zone_target_temperature": {
+        "name": "Temperatura desejada da zona"
+      },
+      "audio_sync": {
+        "name": "Sincronização de áudio"
+      },
+      "bass": {
+        "name": "Graves"
+      },
+      "channel_level_center": {
+        "name": "Nível central"
+      },
+      "channel_level_front": {
+        "name": "Nível frontal"
+      },
+      "channel_level_front_top": {
+        "name": "Nível frontal superior"
+      },
+      "channel_level_rear": {
+        "name": "Nível traseiro"
+      },
+      "channel_level_rear_side": {
+        "name": "Nível traseiro lateral"
+      },
+      "channel_level_rear_top": {
+        "name": "Nível traseiro superior"
+      },
+      "channel_level_side": {
+        "name": "Nível lateral"
+      },
+      "channel_level_wide": {
+        "name": "Nível amplo"
+      },
+      "eq_band_1": {
+        "name": "EQ 150 Hz"
+      },
+      "eq_band_2": {
+        "name": "EQ 300 Hz"
+      },
+      "eq_band_3": {
+        "name": "EQ 600 Hz"
+      },
+      "eq_band_4": {
+        "name": "EQ 1.2 kHz"
+      },
+      "eq_band_5": {
+        "name": "EQ 2.5 kHz"
+      },
+      "eq_band_6": {
+        "name": "EQ 5 kHz"
+      },
+      "eq_band_7": {
+        "name": "EQ 10 kHz"
+      },
+      "treble": {
+        "name": "Agudos"
+      },
+      "woofer_level": {
+        "name": "Nível do subwoofer"
+      }
+    },
+    "select": {
+      "north_flap": {
+        "name": "Aleta norte",
+        "state": {
+          "stop": "Fixa",
+          "vertical": "Oscilação"
+        }
+      },
+      "east_flap": {
+        "name": "Aleta leste",
+        "state": {
+          "stop": "Fixa",
+          "vertical": "Oscilação"
+        }
+      },
+      "south_flap": {
+        "name": "Aleta sul",
+        "state": {
+          "stop": "Fixa",
+          "vertical": "Oscilação"
+        }
+      },
+      "west_flap": {
+        "name": "Aleta oeste",
+        "state": {
+          "stop": "Fixa",
+          "vertical": "Oscilação"
+        }
+      },
+      "welcome_lighting_proximity": {
+        "name": "Proximidade da iluminação de boas-vindas",
+        "state": {
+          "nearest": "Muito perto",
+          "near": "Perto",
+          "middle": "Intermediário",
+          "far": "Longe"
+        }
+      },
+      "ai_energy_level": {
+        "name": "Nível do modo de energia com IA"
+      },
+      "air_filter_threshold": {
+        "name": "Limite do alarme do filtro"
+      },
+      "auto_door_timer": {
+        "name": "Temporizador de abertura automática da porta"
+      },
+      "auto_door_mode": {
+        "name": "Modo de abertura automática da porta",
+        "state": {
+          "easy_open": "Abertura fácil",
+          "wide_open": "Abertura ampla"
+        }
+      },
+      "beverage_zone_mode": {
+        "name": "Modo da zona de bebidas",
+        "state": {
+          "sp_ttype_beer_drinks": "Bebida",
+          "sp_ttype_wine_dessert": "Vinho e sobremesa"
+        }
+      },
+      "brightness_level": {
+        "name": "Brilho noturno",
+        "state": {
+          "33": "Baixo",
+          "66": "Médio",
+          "100": "Alto"
+        }
+      },
+      "cooler_temperature_setpoint": {
+        "name": "Temperatura do frigorífico"
+      },
+      "day_brightness": {
+        "name": "Brilho interno",
+        "state": {
+          "33": "Baixo",
+          "66": "Médio",
+          "100": "Alto"
+        }
+      },
+      "buzzer_sound": {
+        "name": "Som do aviso sonoro",
+        "state": {
+          "off": "Desligado",
+          "on": "Ligado",
+          "volume_off": "Desligado",
+          "volume_low": "Baixo",
+          "volume_med": "Médio",
+          "volume_high": "Alto"
+        }
+      },
+      "discharging_time": {
+        "name": "Tempo de esvaziamento",
+        "state": {
+          "1": "1 minuto",
+          "3": "3 minutos"
+        }
+      },
+      "cycle": {
+        "name": "Ciclo"
+      },
+      "detergent_quantity": {
+        "name": "Quantidade de detergente",
+        "state": {
+          "00": "Nenhum",
+          "01": "Baixo",
+          "02": "Médio",
+          "03": "Alto"
+        }
+      },
+      "detergent_concentration": {
+        "name": "Concentração do detergente",
+        "state": {
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
+        }
+      },
+      "dishwasher_cycle": {
+        "name": "Ciclo",
+        "state": {
+          "80": "Delicado",
+          "83": "Normal",
+          "84": "Intensivo",
+          "86": "Expresso 60",
+          "90": "Autolimpeza",
+          "0e": "Lavagem com IA",
+          "07": "Pré-jato",
+          "8d": "Panelas e frigideiras",
+          "85": "Delicado",
+          "0c": "Expresso",
+          "0d": "Autolimpeza",
+          "8e": "Plástico",
+          "8f": "Baby Care",
+          "82": "Automático",
+          "8a": "Normal",
+          "a7": "Intensivo",
+          "a8": "Expresso",
+          "8c": "Extra silencioso",
+          "88": "Autolimpeza",
+          "87": "Apenas enxaguamento",
+          "01": "Pré-lavagem",
+          "13": "Copos e xícaras"
+        }
+      },
+      "dishwasher_cycle_dw8700b": {
+        "name": "Ciclo",
+        "state": {
+          "80": "Delicado",
+          "83": "Normal",
+          "84": "Intensivo",
+          "86": "Expresso 60",
+          "90": "Autolimpeza",
+          "0e": "Lavagem com IA",
+          "07": "Pré-jato",
+          "8d": "Panelas e frigideiras",
+          "85": "Delicado",
+          "0c": "Expresso",
+          "0d": "Autolimpeza",
+          "8e": "Plástico",
+          "8f": "Baby Care",
+          "82": "Automático",
+          "8a": "Económico",
+          "a7": "Intensivo",
+          "a8": "Expresso",
+          "8c": "Extra silencioso",
+          "88": "Autolimpeza",
+          "87": "Apenas enxaguamento",
+          "01": "Pré-lavagem"
+        }
+      },
+      "dishwasher_cycle_dw7700b": {
+        "name": "Ciclo",
+        "state": {
+          "80": "Delicado",
+          "83": "Normal",
+          "84": "Intensivo",
+          "86": "Expresso 60",
+          "90": "Autolimpeza",
+          "0e": "Lavagem com IA",
+          "07": "Pré-jato",
+          "8d": "Panelas e frigideiras",
+          "85": "Delicado",
+          "0c": "Expresso",
+          "0d": "Cuidados com a máquina",
+          "8e": "Plástico",
+          "8f": "Baby Care",
+          "82": "Automático",
+          "8a": "Económico",
+          "a7": "Intensivo",
+          "a8": "Expresso",
+          "8c": "Extra silencioso",
+          "88": "Autolimpeza",
+          "87": "Apenas enxaguamento",
+          "01": "Pré-lavagem",
+          "13": "Copos e xícaras"
+        }
+      },
+      "dishwasher_cycle_dw8000f": {
+        "name": "Ciclo",
+        "state": {
+          "83": "Normal",
+          "0e": "Lavagem com IA",
+          "07": "Autolimpeza",
+          "06": "Mamadeira",
+          "0a": "Molho a vapor",
+          "0b": "Enxaguamento e secagem",
+          "03": "Apenas secagem",
+          "8e": "Plástico",
+          "80": "Delicado",
+          "04": "Expresso cesto superior",
+          "14": "Rápido",
+          "05": "Enxaguamento frio",
+          "a7": "Intensiva",
+          "13": "Copos e xícaras",
+          "0f": "Noturno"
+        }
+      },
+      "dishwasher_cycle_dw80b7070ap": {
+        "name": "Ciclo",
+        "state": {
+          "82": "Automático",
+          "83": "Normal",
+          "84": "Intensivo",
+          "85": "Delicado",
+          "86": "Expresso 60",
+          "90": "Pré-jato",
+          "88": "Autolimpeza",
+          "8e": "Plástico",
+          "8d": "Panelas e frigideiras",
+          "8f": "Baby Care",
+          "02": "Noturno"
+        }
+      },
+      "download_cycle": {
+        "name": "Ciclo transferido",
+        "state": {
+          "8d": "Panelas e frigideiras",
+          "8e": "Plástico",
+          "8f": "Baby Care",
+          "13": "Copos e xícaras"
+        }
+      },
+      "dispense_type": {
+        "name": "Tipo de água a servir"
+      },
+      "door_alert": {
+        "name": "Alarme da porta",
+        "state": {
+          "1": "Alarme 1",
+          "2": "Alarme 2",
+          "3": "Alarme 3",
+          "4": "Alarme 4"
+        }
+      },
+      "dryer_cycle_table_00": {
+        "name": "Ciclo",
+        "state": {
+          "01": "Normal",
+          "9c": "Secagem intensiva",
+          "a5": "Roupas de cama",
+          "9e": "Antirrugas",
+          "9b": "Higienização a vapor+",
+          "27": "Refrescar",
+          "a0": "Arejar sem aquecer",
+          "a4": "Secagem por tempo",
+          "a6": "Secagem rápida",
+          "a3": "Roupas esportivas",
+          "a2": "Delicados",
+          "9a": "Algodão",
+          "ca": "Air Wash",
+          "db": "Super-rápido",
+          "99": "Carga mista",
+          "93": "Secagem para passar",
+          "b5": "Lã",
+          "d7": "Roupas de atividades ao ar livre",
+          "96": "Ar frio",
+          "97": "Ar quente",
+          "7f": "Secagem por tempo",
+          "98": "Secagem rápida 35",
+          "eb": "Delicados",
+          "b6": "Sintéticos",
+          "94": "Toalhas",
+          "a1": "Remover rugas",
+          "ad": "Camisa/blusa",
+          "ae": "Roupa íntima",
+          "af": "Suéter",
+          "b0": "Acessórios",
+          "92": "Air Wash",
+          "b4": "Roupas de atividades ao ar livre",
+          "95": "Secagem por tempo",
+          "f1": "Algodão",
+          "2c": "Sintéticos",
+          "23": "Delicados",
+          "ce": "Roupas de cama",
+          "56": "Toalhas",
+          "24": "Secagem por tempo",
+          "25": "Secagem rápida",
+          "ec": "Camisas",
+          "0b": "Renovação com ar",
+          "0d": "Cuidado de roupas de cama com ar",
+          "0c": "Higienização com ar",
+          "87": "Secagem em rack",
+          "0e": "Secagem intensiva",
+          "15": "Antirrugas",
+          "65": "Lã",
+          "74": "Roupas esportivas",
+          "7d": "Refrescar",
+          "7e": "Arejar sem aquecer",
+          "82": "Carga pequena",
+          "83": "Expresso 40 min"
+        }
+      },
+      "dryer_cycle_table_03": {
+        "name": "Ciclo",
+        "state": {
+          "01": "Normal",
+          "06": "Secagem por tempo",
+          "16": "Algodão",
+          "17": "Super-rápido",
+          "18": "Sintéticos",
+          "19": "Delicados",
+          "20": "Secagem para passar",
+          "21": "Higienização",
+          "22": "Secagem silenciosa",
+          "23": "Secagem rápida 35 min",
+          "24": "Ar frio",
+          "25": "Ar quente",
+          "26": "Air Wash",
+          "27": "Secagem por tempo",
+          "29": "Secagem com IA",
+          "2a": "Higienização+",
+          "1a": "Lã",
+          "1b": "Roupas de cama",
+          "1c": "Camisas",
+          "43": "Camisas",
+          "1d": "Toalhas",
+          "1e": "Atividades ao ar livre",
+          "1f": "Carga mista",
+          "2b": "Secagem do tambor",
+          "4c": "Refrescar com ar",
+          "51": "Algodão económico",
+          "53": "Secagem com IA+",
+          "4e": "Autossecagem",
+          "02": "Secagem com IA",
+          "03": "Super-rápido",
+          "05": "Roupas de cama",
+          "07": "Delicados",
+          "09": "Camisas",
+          "0b": "Roupas acolchoadas",
+          "0c": "Roupas impermeáveis de atividades ao ar livre",
+          "0e": "Toalhas",
+          "0f": "Lã",
+          "11": "Ar frio",
+          "28": "Higienização interna com ar quente",
+          "37": "Blusas",
+          "38": "Secagem para passar",
+          "39": "Desumidificar ambiente",
+          "3a": "Higienização",
+          "3b": "Roupas de cama/Remover pó",
+          "3c": "Roupas esportivas",
+          "3d": "Jeans",
+          "2f": "Secagem intensiva",
+          "30": "Roupas esportivas",
+          "32": "Antirrugas",
+          "33": "Higienização a vapor+",
+          "34": "Refrescar com vapor",
+          "35": "Remover amassados",
+          "36": "Arejar sem aquecer",
+          "3e": "Carga pequena",
+          "2e": "Normal económico",
+          "42": "Refrescar",
+          "44": "Secagem rápida",
+          "47": "Secagem roupas de pets"
+        }
+      },
+      "dryer_dry_level": {
+        "name": "Nível de secagem",
+        "state": {
+          "none": "Desligado",
+          "damp": "Úmido",
+          "less": "Menos",
+          "normal": "Normal",
+          "more": "Mais",
+          "very": "Muito"
+        }
+      },
+      "drying_temperature": {
+        "name": "Temperatura",
+        "state": {
+          "none": "Sem calor",
+          "extra_low": "Extra baixa",
+          "low": "Baixa",
+          "medium_low": "Média baixa",
+          "medium": "Média",
+          "high": "Alta"
+        }
+      },
+      "favorite_capacity": {
+        "name": "Volume favorito"
+      },
+      "favorite_hotwater_temperature": {
+        "name": "Temperatura favorita da água quente"
+      },
+      "filter_alarm_time": {
+        "name": "Intervalo do alarme do filtro",
+        "state": {
+          "180": "180 horas",
+          "300": "300 horas",
+          "500": "500 horas",
+          "700": "700 horas"
+        }
+      },
+      "finish_sound": {
+        "name": "Som de conclusão",
+        "state": {
+          "off": "Desligado",
+          "on": "Ligado"
+        }
+      },
+      "flex_zone_mode": {
+        "name": "Modo da zona flexível",
+        "state": {
+          "cv_ttype_rf9000a_fridge": "Frigorífico",
+          "cv_ttype_rf9000a_freeze": "Congelar",
+          "cv_ttype_rf9000a_softfreeze": "Congelamento suave",
+          "cv_ttype_rf9000a_meat_fish": "Carnes/Peixes",
+          "cv_ttype_rf9000a_fruit_veggies": "Frutas e vegetais",
+          "cv_ttype_rf9000a_beverage": "Bebida",
+          "cv_fdr_wine": "Vinho",
+          "cv_fdr_deli": "Frios",
+          "cv_fdr_beverage": "Bebida",
+          "cv_fdr_meat": "Carnes",
+          "cv_fdr_soft_freezer": "Congelador suave",
+          "fconvert_freezer": "Congelar",
+          "fconvert_fridge": "Frigorífico",
+          "fconvert_off": "Desligado",
+          "cv_ttype_freezer": "Congelador",
+          "cv_ttype_soft_freezer": "Congelador suave",
+          "cv_ttype_chill": "Arrefecer",
+          "cv_ttype_cool": "Fresco",
+          "cv_ttype_ferment": "Fermentar",
+          "cv_ttype_kimchi_warm": "Kimchi, suave",
+          "cv_ttype_kimchi_normal": "Kimchi",
+          "cv_ttype_kimchi_cold": "Kimchi, forte"
+        }
+      },
+      "rinse_aid_dose": {
+        "name": "Dose de abrilhantador",
+        "state": {
+          "0": "Desligado",
+          "1": "Muito baixa",
+          "2": "Baixa",
+          "3": "Média baixa",
+          "4": "Média",
+          "5": "Alta",
+          "6": "Muito alta"
+        }
+      },
+      "water_hardness": {
+        "name": "Dureza da água",
+        "state": {
+          "0": "H1",
+          "1": "H2",
+          "2": "H3",
+          "3": "H4",
+          "4": "H5",
+          "5": "H6"
+        }
+      },
+      "heated_dry": {
+        "name": "Secagem inteligente",
+        "state": {
+          "off": "Desligado",
+          "low": "Baixo",
+          "high": "Alto",
+          "extra_high": "Extra alto"
+        }
+      },
+      "hot_water_temperature": {
+        "name": "Temperatura da água quente"
+      },
+      "ice_type": {
+        "name": "{instance_name} — tipo",
+        "state": {
+          "off": "Desligado",
+          "whiskey_iceball_3": "3 esferas/dia",
+          "whiskey_iceball_6": "6 esferas/dia",
+          "whiskey_iceball_9": "9 esferas/dia"
+        }
+      },
+      "led_brightness": {
+        "name": "Brilho do LED da porta",
+        "state": {
+          "low": "Baixo",
+          "high": "Alto"
+        }
+      },
+      "led_night_brightness": {
+        "name": "Brilho noturno do LED da porta",
+        "state": {
+          "low": "Baixo",
+          "high": "Alto"
+        }
+      },
+      "range_temperature_unit": {
+        "name": "Unidade de temperatura",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
+      "cooking_mode": {
+        "name": "Modo de cozedura",
+        "state": {
+          "no_operation": "Sem operação",
+          "micro_wave": "Micro-ondas",
+          "micro_wave_grill": "Micro-ondas + grill",
+          "micro_wave_convection": "Micro-ondas + convecção",
+          "convection": "Convecção",
+          "air_fryer": "Fritar com ar",
+          "grill": "Grill",
+          "autocook": "Cozedura automático",
+          "autocook_custom": "Cozedura automático (personalizado)",
+          "deodorization": "Desodorizar",
+          "keep_warm": "Manter aquecido"
+        }
+      },
+      "oven_mode": {
+        "name": "Modo de cozedura",
+        "state": {
+          "no_operation": "Sem operação",
+          "bake": "Assar",
+          "broil": "Grelhar",
+          "convection": "Convecção",
+          "convection_bake": "Assar com convecção",
+          "convection_broil": "Grelhar com convecção",
+          "frozen_pizza_plus": "Pizza congelada+",
+          "slow_cook": "Cozedura lento",
+          "plate_warm": "Aquecer pratos",
+          "air_fry": "Fritar com ar",
+          "convection_roast": "Dourar com convecção",
+          "keep_warm": "Manter aquecido",
+          "bread_proof": "Fermentar pão",
+          "dehydrate": "Desidratar",
+          "self_clean": "Autolimpeza",
+          "air_fryer": "Fritar com ar",
+          "upper_broil": "Grelhar na cavidade superior",
+          "upper_convection_bake": "Assar com convecção na cavidade superior",
+          "upper_convection_roast": "Dourar com convecção na cavidade superior",
+          "lower_bake": "Assar na cavidade inferior",
+          "lower_convection_bake": "Assar com convecção na cavidade inferior",
+          "steam_bake": "Assar com vapor",
+          "steam_roast": "Dourar com vapor",
+          "upper_steam_bake": "Assar com vapor na cavidade superior",
+          "descale": "Descalcificar",
+          "drain": "Drenar",
+          "healthycook1": "Cozedura saudável 1",
+          "healthycook2": "Cozedura saudável 2",
+          "healthycook3": "Cozedura saudável 3",
+          "healthycook4": "Cozedura saudável 4",
+          "healthycook5": "Cozedura saudável 5",
+          "healthycook6": "Cozedura saudável 6",
+          "upper_healthycook1": "Cozedura saudável 1 na cavidade superior",
+          "upper_healthycook2": "Cozedura saudável 2 na cavidade superior",
+          "upper_healthycook3": "Cozedura saudável 3 na cavidade superior",
+          "upper_healthycook4": "Cozedura saudável 4 na cavidade superior",
+          "lower_healthycook1": "Cozedura saudável 1 na cavidade inferior",
+          "lower_healthycook2": "Cozedura saudável 2 na cavidade inferior",
+          "lower_healthycook3": "Cozedura saudável 3 na cavidade inferior",
+          "lower_healthycook4": "Cozedura saudável 4 na cavidade inferior"
+        }
+      },
+      "operating_mode": {
+        "name": "Modo de operação"
+      },
+      "kimchi_zone_mode": {
+        "name": "{instance_name} — modo de armazenamento",
+        "state": {
+          "off": "Desligado",
+          "kimchi_storage_normal": "Kimchi",
+          "kimchi_storage_cold": "Kimchi, forte",
+          "kimchi_storage_warm": "Kimchi, suave",
+          "kimchi_storage_low_salt_normal": "Kimchi com pouco sal",
+          "kimchi_storage_low_salt_cold": "Kimchi com pouco sal, forte",
+          "kimchi_storage_low_salt_warm": "Kimchi com pouco sal, suave",
+          "kimchi_storage_crunfch": "Kimchi crocante",
+          "kimchi_storage_buy": "Kimchi comprado",
+          "storage_fridge_normal": "Frigorífico",
+          "storage_fridge_cold": "Frigorífico, forte",
+          "storage_fridge_warm": "Frigorífico, suave",
+          "storage_fridge": "Frigorífico",
+          "storage_freezer_normal": "Congelador",
+          "storage_freezer_cold": "Congelador, forte",
+          "storage_freezer_warm": "Congelador, suave",
+          "storage_freezer": "Congelador",
+          "kimchi_ripe_low_temp": "Fermentação de kimchi em baixa temperatura",
+          "kimchi_ripe_normal_temp": "Fermentação de kimchi em temperatura ambiente",
+          "kimchi_ripe_kkakdugi": "Fermentação de kkakdugi",
+          "kimchi_ripe_dongchimi": "Fermentação de dongchimi",
+          "meat_ripe_normal": "Maturação de carnes",
+          "storage_meat": "Carnes e peixes",
+          "storage_fridge_vegetables_fruit": "Frutas e vegetais",
+          "storage_fresh_cereal": "Grãos",
+          "storage_fridge_drink": "Bebidas",
+          "storage_fresh_wine": "Vinho",
+          "storage_fresh_potato_banana": "Batata e banana",
+          "newmode_kimchi_0000": "Novo modo"
+        }
+      },
+      "pantry_zone_mode": {
+        "name": "Modo da zona de despensa",
+        "state": {
+          "fdr_wine": "Vinho",
+          "fdr_deli": "Frios",
+          "fdr_drinks": "Bebidas",
+          "ttype_meat_fish": "Carnes/Peixes",
+          "ttype_rf9000a_fridge": "Frigorífico"
+        }
+      },
+      "winecellar_pantry_zone_mode": {
+        "name": "Modo da zona de despensa",
+        "state": {
+          "processed_meat": "Carnes processadas",
+          "cheese": "Queijo",
+          "nuts": "Castanhas",
+          "fruit": "Frutas",
+          "wine": "Vinho"
+        }
+      },
+      "range_burner_power_level": {
+        "name": "Nível de potência do queimador {number}",
+        "state": {
+          "0": "Desligado",
+          "boost": "Potência extra",
+          "simmer": "Cozinhar em fogo baixo"
+        }
+      },
+      "range_hood_lamp_brightness": {
+        "name": "Brilho da lâmpada",
+        "state": {
+          "1": "Nível 1",
+          "2": "Nível 2"
+        }
+      },
+      "rinse_cycles": {
+        "name": "Ciclos de enxaguamento"
+      },
+      "extra_care": {
+        "name": "Cuidado extra",
+        "state": {
+          "off": "Desligado",
+          "custom": "Personalizado",
+          "geolocation": "Cuidado por localização"
+        }
+      },
+      "laundry_out_time": {
+        "name": "Lembrete para retirar a roupa",
+        "state": {
+          "0": "Desligado",
+          "30": "A cada 30 min",
+          "60": "A cada 60 min",
+          "90": "A cada 90 min"
+        }
+      },
+      "sensing_mode": {
+        "name": "Ação da purificação com IA",
+        "state": {
+          "off": "Apenas monitorizar",
+          "airpurify": "Autolimpeza",
+          "alarm": "Receber notificação"
+        }
+      },
+      "softener_concentration": {
+        "name": "Concentração do amaciador",
+        "state": {
+          "01": "1x",
+          "02": "2x",
+          "03": "3x"
+        }
+      },
+      "softener_quantity": {
+        "name": "Quantidade de amaciador",
+        "state": {
+          "00": "Nenhum",
+          "01": "Baixo",
+          "02": "Médio",
+          "03": "Alto"
+        }
+      },
+      "soil_level": {
+        "name": "Nível de sujidade",
+        "state": {
+          "none": "Nenhum",
+          "extra_light": "Muito leve",
+          "light": "Leve",
+          "normal": "Normal",
+          "heavy": "Pesado",
+          "extra_heavy": "Muito pesado"
+        }
+      },
+      "sound_mode": {
+        "name": "Modo de som",
+        "state": {
+          "voice": "Voz",
+          "tone": "Tom",
+          "mute": "Silenciar"
+        }
+      },
+      "sound_tone": {
+        "name": "Tom de som"
+      },
+      "energy_saving_mode": {
+        "name": "Modo de economia de energia"
+      },
+      "air_purifier_sound_mode": {
+        "name": "Modo de som",
+        "state": {
+          "mute": "Silenciar",
+          "buzzer": "Aviso sonoro"
+        }
+      },
+      "water_purifier_sound_mode": {
+        "name": "Modo de som",
+        "state": {
+          "voice": "Voz",
+          "fixedtone": "Tom fixo",
+          "mute": "Silenciar"
+        }
+      },
+      "spin_speed": {
+        "name": "Velocidade de centrifugação",
+        "state": {
+          "rinse_hold": "Manter em enxaguamento",
+          "no_spin": "Sem centrifugação",
+          "low": "Baixo",
+          "medium": "Médio",
+          "high": "Alto",
+          "extra_low": "Extra baixo",
+          "extra_high": "Extra alto",
+          "400": "400 rpm",
+          "600": "600 rpm",
+          "800": "800 rpm",
+          "1000": "1000 rpm",
+          "1200": "1200 rpm",
+          "1400": "1400 rpm",
+          "1600": "1600 rpm"
+        }
+      },
+      "dryer_temperature": {
+        "name": "Temperatura",
+        "state": {
+          "none": "Nenhum",
+          "extra_low": "Extra baixo",
+          "low": "Baixo",
+          "medium_low": "Médio / Baixo",
+          "medium": "Médio",
+          "high": "Alto"
+        }
+      },
+      "wash_temperature": {
+        "name": "Temperatura de lavagem",
+        "state": {
+          "none": "Nenhum",
+          "cold": "Fria",
+          "cool": "Fresca",
+          "warm": "Morna",
+          "hot": "Quente",
+          "extra_hot": "Muito quente",
+          "tap_cold": "Água fria da torneira",
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "70": "70 °C",
+          "75": "75 °C",
+          "80": "80 °C",
+          "90": "90 °C",
+          "95": "95 °C"
+        }
+      },
+      "washer_cycle_table_00": {
+        "name": "Ciclo",
+        "state": {
+          "01": "Normal",
+          "11": "Lã",
+          "19": "Enxaguar + centrifugar",
+          "1b": "Fervura",
+          "1e": "Infantil",
+          "1f": "Lavagem diária",
+          "2c": "Sintéticos",
+          "2f": "Algodão",
+          "30": "Jeans",
+          "31": "Roupas escuras",
+          "33": "Limpeza do tambor Eco",
+          "34": "Lavagem supereconómica",
+          "35": "Roupas de atividades ao ar livre",
+          "37": "Roupas de bebé",
+          "3a": "Roupas de cama",
+          "3b": "Apenas centrifugação",
+          "3e": "Lavagem ideal",
+          "3f": "Passar algodão eco",
+          "41": "Jardinagem",
+          "42": "Roupas esportivas",
+          "43": "Higienizar",
+          "47": "Super-rápido",
+          "48": "Delicados",
+          "50": "Secagem de algodão",
+          "51": "Secagem de sintéticos",
+          "55": "Roupas brancas",
+          "57": "Autolimpeza+",
+          "5b": "Algodão",
+          "5c": "Velocidade extra",
+          "5d": "Lavagem supereconómica",
+          "5e": "Delicados",
+          "5f": "Roupas de bebé",
+          "60": "Atividades ao ar livre",
+          "61": "Roupas escuras",
+          "63": "Lavagem do tambor",
+          "64": "Enxaguar + centrifugar",
+          "65": "Lã",
+          "66": "Roupas de cama",
+          "67": "Sintéticos",
+          "68": "Algodão económico",
+          "6b": "Apenas centrifugação",
+          "6c": "Jeans",
+          "70": "Lavagem pesada",
+          "71": "Roupas de cama",
+          "72": "Higienizar",
+          "73": "Enxaguar + centrifugar",
+          "74": "Roupas esportivas",
+          "75": "Delicados",
+          "77": "Antirrugas",
+          "78": "Lavagem rápida",
+          "91": "Autolimpeza",
+          "94": "Toalhas",
+          "9c": "Lavagem pesada",
+          "9d": "Enxaguar + centrifugar",
+          "9e": "Antirrugas",
+          "9f": "Lavagem rápida",
+          "a2": "Delicados",
+          "a3": "Roupas esportivas",
+          "a5": "Roupas de cama",
+          "a9": "Higienizar",
+          "aa": "Roupas brancas",
+          "ab": "Lavagem fria económica",
+          "b1": "Autolimpeza+",
+          "ba": "Drenar/Centrifugar",
+          "bd": "Lavagem ideal automática",
+          "c7": "Limpeza do tambor Eco",
+          "ca": "Air Wash",
+          "d0": "Algodão",
+          "d1": "Algodão económico",
+          "d2": "Sintéticos",
+          "d3": "Delicados",
+          "d4": "Enxaguar + centrifugar",
+          "d5": "Lavagem do tambor",
+          "d6": "Roupas de cama",
+          "d7": "Roupas de atividades ao ar livre",
+          "d8": "Lã",
+          "da": "Lavagem supereconómica",
+          "db": "Super-rápido",
+          "dc": "Lavagem rápida 15 min",
+          "e3": "Lavagem diária",
+          "e4": "Antialérgico",
+          "e7": "Lavar + secar rápido",
+          "be": "Algodão",
+          "bf": "Lã",
+          "c2": "Roupas de bebé",
+          "e5": "Toalhas",
+          "c3": "Atividades ao ar livre",
+          "c1": "Power Bubble",
+          "3c": "Economia de energia",
+          "0e": "Lavagem pesada",
+          "15": "Antirrugas",
+          "16": "Roupas esportivas",
+          "21": "Toalhas",
+          "f2": "Vapor profundo",
+          "f3": "Antialérgico",
+          "f4": "Expresso 15 min",
+          "f5": "Autolimpeza+"
+        }
+      },
+      "washer_cycle_table_02": {
+        "name": "Ciclo",
+        "state": {
+          "01": "Normal",
+          "02": "Lavagem superpesada",
+          "03": "Lavagem supereconómica",
+          "04": "Lavagem rápida",
+          "05": "Lã/Lingerie",
+          "06": "Roupas de cama",
+          "07": "Atividades ao ar livre",
+          "08": "Enxaguar + centrifugar",
+          "09": "Lavagem do tambor",
+          "0a": "Toalhas",
+          "0b": "Lavagem com fervura",
+          "0c": "Roupas de bebé",
+          "0d": "Apenas centrifugação",
+          "0e": "Dia nublado",
+          "0f": "Lavagem pura",
+          "10": "Secagem por centrifugação",
+          "11": "Roupas de cama de verão",
+          "12": "Algodão",
+          "13": "Algodão preto",
+          "14": "Roupas íntimas delicadas",
+          "15": "Roupas esportivas",
+          "16": "Blusas",
+          "17": "Transferido",
+          "18": "Bolhas suaves",
+          "19": "Lavagem com IA",
+          "1a": "Camisas",
+          "1b": "Algodão",
+          "1c": "Eco 40-60",
+          "1d": "Super-rápido",
+          "1e": "Lavagem rápida 15 min",
+          "1f": "Lavagem fria intensa",
+          "20": "Vapor de higiene",
+          "21": "Roupas coloridas",
+          "22": "Lã",
+          "23": "Atividades ao ar livre",
+          "24": "Roupas de cama",
+          "25": "Sintéticos",
+          "26": "Delicados",
+          "27": "Enxaguar + centrifugar",
+          "28": "Drenar/Centrifugar",
+          "29": "Lavagem do tambor+",
+          "2a": "Jeans",
+          "2b": "Lavagem com IA",
+          "2d": "Lavagem silenciosa",
+          "2e": "Roupas de bebé",
+          "2f": "Roupas esportivas",
+          "30": "Dia nublado",
+          "32": "Camisas",
+          "33": "Toalhas",
+          "34": "Misto",
+          "35": "Algodão económico",
+          "36": "Lavar + secar",
+          "37": "Air Wash",
+          "38": "Secagem de algodão",
+          "39": "Secagem de sintéticos",
+          "3a": "Lavagem do tambor",
+          "51": "Super-rápido",
+          "52": "Lavagem fria económica",
+          "53": "Lavagem pesada",
+          "54": "Toalhas",
+          "55": "Roupas esportivas",
+          "56": "Roupas de cama",
+          "57": "Delicados",
+          "5a": "Higienização a vapor",
+          "5b": "Carga pequena",
+          "5e": "Enxaguar + centrifugar",
+          "60": "Autolimpeza+",
+          "64": "Roupas brancas a vapor",
+          "65": "Roupas coloridas",
+          "66": "Jeans",
+          "69": "Lavagem com IA",
+          "6a": "Lã",
+          "6b": "Jeans",
+          "6c": "Blusas",
+          "6d": "Delicados",
+          "6e": "Roupas esportivas",
+          "6f": "Roupas de cama",
+          "70": "Toalhas",
+          "71": "Lavagem rápida",
+          "72": "Camisas",
+          "73": "Higienizar",
+          "74": "Lavagem do tambor",
+          "75": "Atividades ao ar livre",
+          "76": "Roupas de bebé",
+          "77": "Algodão",
+          "78": "Enxaguar + centrifugar",
+          "79": "Apenas centrifugação",
+          "7c": "Roupas brancas",
+          "7d": "Roupas de cama/Impermeáveis",
+          "7e": "Autolimpeza",
+          "7f": "Lã/Delicados",
+          "85": "Normal a vapor",
+          "86": "Lavagem profunda",
+          "87": "Transferir",
+          "88": "Roupas de pets",
+          "8b": "Lavagem rápida",
+          "8c": "AI OptiWash",
+          "8f": "Lavagem fria intensa",
+          "96": "Menos microfibras",
+          "a0": "Lavagem rápida 15 min",
+          "b0": "Carga mista",
+          "58": "Lã",
+          "5c": "Atividades ao ar livre",
+          "5d": "Enxaguamento potente",
+          "5f": "Apenas centrifugação",
+          "63": "Vapor potente",
+          "67": "Antialérgico a vapor",
+          "68": "Peças volumosas a vapor",
+          "a1": "Normal",
+          "a7": "Cuidado do produto",
+          "a9": "Tide Pod fria",
+          "ad": "AI OptiWash + secar",
+          "59": "Antirrugas",
+          "a8": "Secagem por tempo",
+          "aa": "Arejar sem aquecer",
+          "92": "Jeans",
+          "91": "Economia de energia",
+          "4f": "Lavagem do tambor Eco",
+          "4d": "Lavagem intensiva do tambor"
+        }
+      },
+      "washer_dry_level": {
+        "name": "Nível de secagem",
+        "state": {
+          "30": "30 min",
+          "60": "1 h",
+          "90": "1 h 30 min",
+          "120": "2 h",
+          "180": "3 h",
+          "240": "4 h",
+          "none": "Desligado",
+          "cupboard": "Seco para guardar",
+          "damp": "Úmido",
+          "less": "Menos",
+          "normal": "Normal",
+          "more": "Mais",
+          "very": "Muito"
+        }
+      },
+      "zone_mode": {
+        "name": "Modo da zona"
+      },
+      "watertank_light_color": {
+        "name": "Cor da luz do reservatório de água",
+        "state": {
+          "warmwhite": "Branco quente",
+          "naturalwhite": "Branco natural",
+          "coolwhite": "Branco frio",
+          "green": "Verde",
+          "purple": "Roxo",
+          "blue": "Azul",
+          "orange": "Laranja",
+          "pink": "Rosa"
+        }
+      },
+      "watertank_light_brightness": {
+        "name": "Brilho da luz do reservatório de água"
+      },
+      "air_filter_pm1_threshold": {
+        "name": "Limite do alarme do filtro PM1"
+      },
+      "freezer_temperature_setpoint": {
+        "name": "Temperatura do congelador"
+      },
+      "edge_lighting_mode": {
+        "name": "Modo da iluminação de borda",
+        "state": {
+          "smart": "Inteligente",
+          "high": "Alto",
+          "low": "Baixo"
+        }
+      },
+      "edge_lighting_color": {
+        "name": "Cor da iluminação de borda",
+        "state": {
+          "3000k": "3000 K",
+          "4000k": "4000 K",
+          "6500k": "6500 K"
+        }
+      },
+      "indicator_light_mode": {
+        "name": "Modo da luz indicadora",
+        "state": {
+          "smart": "Inteligente",
+          "high": "Alto",
+          "low": "Baixo"
+        }
+      },
+      "always_on_display_mode": {
+        "name": "Modo de ecrã sempre ativo",
+        "state": {
+          "always": "Sempre",
+          "scheduled": "Agendado"
+        }
+      },
+      "ventilation_mode": {
+        "name": "Modo",
+        "state": {
+          "purification": "Purificação",
+          "ventilation": "Ventilação",
+          "smartventilation": "Ventilação inteligente",
+          "aicomfort": "Conforto com IA",
+          "autoventilation": "Ventilação automática",
+          "freshairintake": "Entrada de ar externo",
+          "indoorpurification": "Purificação interna",
+          "indoordehumidification": "Desumidificação interna"
+        }
+      },
+      "dry_time": {
+        "name": "Tempo de secagem"
+      },
+      "booster_fan_mode": {
+        "name": "Modo do ventilador auxiliar",
+        "state": {
+          "off": "Desligado",
+          "auto": "Automático",
+          "high": "Alto",
+          "medium": "Médio"
+        }
+      },
+      "booster_light_color_temperature": {
+        "name": "Temperatura de cor da luz auxiliar",
+        "state": {
+          "3000k": "3000 K",
+          "4000k": "4000 K",
+          "6500k": "6500 K"
+        }
+      },
+      "booster_light_brightness": {
+        "name": "Brilho da luz auxiliar",
+        "state": {
+          "smart": "Inteligente",
+          "high": "Alto",
+          "low": "Baixo"
+        }
+      },
+      "booster_oscillation_angle": {
+        "name": "Ângulo de oscilação do ventilador auxiliar",
+        "state": {
+          "normal": "Normal",
+          "circulation": "Circulação",
+          "right_narrow": "Direita, estreito",
+          "right_wide": "Direita, amplo",
+          "left_narrow": "Esquerda, estreito",
+          "left_wide": "Esquerda, amplo"
+        }
+      },
+      "ai_motion_wind": {
+        "name": "Fluxo com deteção de movimento por IA",
+        "state": {
+          "off": "Desligado",
+          "surround": "Envolvente",
+          "longreach": "Longo alcance",
+          "down": "Para baixo",
+          "power": "Alimentação",
+          "windfree": "Wind-Free",
+          "aidirect": "Direto com IA",
+          "aiindirect": "Indireto com IA"
+        }
+      },
+      "motion_detect_wind": {
+        "name": "Modo de fluxo com deteção de movimento",
+        "state": {
+          "off": "Desligado",
+          "direct": "Direto",
+          "indirect": "Indireto"
+        }
+      },
+      "wash_zone": {
+        "name": "Zona de lavagem",
+        "state": {
+          "on_on": "Ambos os cestos",
+          "off_on": "Apenas cesto inferior",
+          "on_off": "Apenas cesto superior"
+        }
+      },
+      "lamp_level": {
+        "name": "Nível da lâmpada",
+        "state": {
+          "off": "Desligado",
+          "low": "Baixo",
+          "high": "Alto"
+        }
+      },
+      "ambient_light_color": {
+        "name": "Cor da luz ambiente",
+        "state": {
+          "natural": "Natural",
+          "cool": "Fria",
+          "warm": "Quente"
+        }
+      },
+      "audio_prompt_language": {
+        "name": "Idioma dos avisos de áudio",
+        "state": {
+          "eng": "Inglês",
+          "deu": "Alemão",
+          "fra": "Francês",
+          "kor": "Coreano",
+          "spa": "Espanhol",
+          "eng_uk": "Inglês (Reino Unido)",
+          "ita": "Italiano"
+        }
+      },
+      "tv_remote": {
+        "name": "Controlo remoto da TV",
+        "state": {
+          "tv_remote_all": "Todos os controles",
+          "tv_remote_off": "Desligado",
+          "tv_remote_samsung": "Apenas controles Samsung"
+        }
+      },
+      "equalizer": {
+        "name": "Equalizador",
+        "state": {
+          "none": "Nenhum",
+          "pop": "Pop",
+          "jazz": "Jazz",
+          "classic": "Clássico",
+          "custom": "Personalizado"
+        }
+      },
+      "cleaning_mode": {
+        "name": "Modo de limpeza",
+        "state": {
+          "auto": "Automático",
+          "part": "Localizada",
+          "repeat": "Repetir",
+          "manual": "Manual",
+          "stop": "Parar",
+          "map": "Mapa",
+          "spot": "Localizada",
+          "area": "Cômodo",
+          "object": "Objeto"
+        }
+      },
+      "robot_sound": {
+        "name": "Som",
+        "state": {
+          "soundeffect": "Efeitos sonoros",
+          "mute": "Mudo",
+          "voice": "Voz",
+          "voicefeed": "Voz"
+        }
+      },
+      "smart_ventilate_mode": {
+        "name": "Modo de ventilação inteligente",
+        "state": {
+          "sensing": "Apenas deteção",
+          "alarm": "Receber notificações",
+          "airpurify": "Ventilar silenciosamente"
+        }
+      },
+      "picture_mode": {
+        "name": "Modo de imagem"
+      },
+      "rear_speaker_position": {
+        "name": "Posicionamento dos altifalantes traseiros",
+        "state": {
+          "front": "Frontal",
+          "rear": "Traseiro"
+        }
+      },
+      "open_app": {
+        "name": "Abrir aplicação"
+      },
+      "cleaning_method": {
+        "name": "Método de limpeza",
+        "state": {
+          "vacuum": "Aspirar",
+          "mop": "Passar pano",
+          "atonce": "Aspirar e passar pano",
+          "mopaftervacuum": "Passar pano após aspirar"
+        }
+      },
+      "water_level": {
+        "name": "Nível de água",
+        "state": {
+          "veryhigh": "Muito alto",
+          "high": "Alto",
+          "med": "Médio",
+          "low": "Baixo",
+          "verylow": "Muito baixo"
+        }
+      },
+      "cleaning_option": {
+        "name": "Opção de limpeza",
+        "state": {
+          "daily": "Diária",
+          "intensive": "Intensiva",
+          "light": "Leve"
+        }
+      },
+      "vertical_angle": {
+        "name": "Ângulo vertical das aletas"
+      },
+      "horizontal_angle": {
+        "name": "Ângulo horizontal das aletas"
+      },
+      "erv_mode": {
+        "name": "Modo",
+        "state": {
+          "auto": "Automático",
+          "heatex": "Troca de calor",
+          "bypass": "Bypass",
+          "sleep": "Dormir"
+        }
+      },
+      "erv_fan_speed": {
+        "name": "Velocidade do ventilador"
+      },
+      "dryer_cycle_table_03_dv8000ck": {
+        "name": "Ciclo",
+        "state": {
+          "01": "Normal",
+          "06": "Secagem por tempo",
+          "16": "Algodão",
+          "17": "Super-rápido",
+          "18": "Sintéticos",
+          "19": "Delicados",
+          "20": "Secagem para passar",
+          "21": "Higienização",
+          "22": "Secagem silenciosa",
+          "23": "Secagem rápida 35 min",
+          "24": "Ar frio",
+          "25": "Ar quente",
+          "26": "Air Wash",
+          "27": "Secagem por tempo",
+          "29": "Secagem com IA",
+          "2a": "Higienização+",
+          "1a": "Lã",
+          "1b": "Roupas de cama",
+          "1c": "Camisas",
+          "43": "Camisas",
+          "1d": "Toalhas",
+          "1e": "Atividades ao ar livre",
+          "1f": "Carga mista",
+          "2b": "Secagem do tambor",
+          "4c": "Refrescar com ar",
+          "51": "Algodão económico",
+          "53": "Secagem com IA+",
+          "4e": "Autossecagem",
+          "02": "Secagem com IA",
+          "03": "Super-rápido",
+          "05": "Roupas de cama",
+          "07": "Delicados",
+          "09": "Camisas",
+          "0b": "Roupas acolchoadas",
+          "0c": "Roupas impermeáveis de atividades ao ar livre",
+          "0e": "Toalhas",
+          "0f": "Lã",
+          "11": "Ar frio",
+          "28": "Higienização interna com ar quente",
+          "37": "Blusas",
+          "38": "Secagem para passar",
+          "39": "Desumidificar ambiente",
+          "3a": "Higienização",
+          "3b": "Roupas de cama/Remover pó",
+          "3c": "Roupas esportivas",
+          "3d": "Jeans",
+          "2f": "Secagem intensiva",
+          "30": "Roupas esportivas",
+          "32": "Antirrugas",
+          "33": "Higienização a vapor+",
+          "34": "Refrescar com vapor",
+          "35": "Remover amassados",
+          "36": "Arejar sem aquecer",
+          "3e": "Carga pequena",
+          "2e": "Normal económico",
+          "42": "Refrescar",
+          "44": "Secagem rápida",
+          "47": "Secagem roupas de pets",
+          "0d": "Secagem em rack",
+          "48": "Cuidado do ambiente+"
+        }
+      }
+    },
+    "sensor": {
+      "flow_temperature": {
+        "name": "Temperatura de saída da água"
+      },
+      "return_temperature": {
+        "name": "Temperatura de entrada da água"
+      },
+      "flow_rate": {
+        "name": "Vazão de água"
+      },
+      "water_pressure": {
+        "name": "Pressão da água"
+      },
+      "outdoor_operating_mode": {
+        "name": "Modo de operação da unidade externa",
+        "state": {
+          "heating": "Aquecimento"
+        }
+      },
+      "welcome_lighting_sense_level": {
+        "name": "Sensibilidade da iluminação de boas-vindas",
+        "state": {
+          "nearest": "Muito perto",
+          "near": "Perto",
+          "middle": "Intermediário",
+          "far": "Longe"
+        }
+      },
+      "auto_clean_progress": {
+        "name": "Progresso da autolimpeza"
+      },
+      "after_run_progress": {
+        "name": "Progresso da pós-ventilação"
+      },
+      "air_filter_usage": {
+        "name": "Uso do filtro"
+      },
+      "air_filter_usage_hours": {
+        "name": "Horas de uso do filtro"
+      },
+      "deodor_filter_usage": {
+        "name": "Uso do filtro"
+      },
+      "air_quality_standard": {
+        "name": "Padrão de qualidade do ar"
+      },
+      "air_sensing_state": {
+        "name": "Estado do monitorização do ar"
+      },
+      "alarm_code": {
+        "name": "Código de alarme",
+        "state": {
+          "none": "Nenhum"
+        }
+      },
+      "auto_ventilation_action": {
+        "name": "Ação da ventilação automática"
+      },
+      "battery": {
+        "name": "Bateria"
+      },
+      "burner_state": {
+        "name": "Estado do queimador {number}"
+      },
+      "burner_power_level": {
+        "name": "Nível de potência do queimador {number}"
+      },
+      "burner_timer_remaining": {
+        "name": "Tempo restante do temporizador do queimador {number}"
+      },
+      "clean_level": {
+        "name": "Nível de limpeza"
+      },
+      "co2": {
+        "name": "CO2"
+      },
+      "coffee_brew_status": {
+        "name": "Estado do preparo de café"
+      },
+      "connection_mode": {
+        "name": "Modo de ligação",
+        "state": {
+          "observe": "Atualização por envio (observação)",
+          "partial": "Atualização por envio (parcial)",
+          "poll": "Consulta periódica"
+        }
+      },
+      "last_response": {
+        "name": "Última resposta"
+      },
+      "filter_activity": {
+        "name": "Atividade do filtro",
+        "state": {
+          "none": "Inativo",
+          "filtering": "A filtrar",
+          "bypassing": "Em desvio",
+          "waiting": "A aguardar",
+          "stopping": "A parar",
+          "sensing": "A monitorizar"
+        }
+      },
+      "cooktop_running_state": {
+        "name": "Estado de funcionamento do placa"
+      },
+      "cooktop_state": {
+        "name": "Estado do placa"
+      },
+      "current_limit_level": {
+        "name": "Nível do limite de corrente"
+      },
+      "filter_time": {
+        "name": "Tempo do filtro"
+      },
+      "hepa_filter_usage": {
+        "name": "Uso do filtro HEPA"
+      },
+      "outdoor_temperature": {
+        "name": "Temperatura externa"
+      },
+      "odor_controller_progress": {
+        "name": "Progresso do controlo de odores"
+      },
+      "panel_status": {
+        "name": "Estado do painel"
+      },
+      "sound_output": {
+        "name": "Saída de som"
+      },
+      "dustbag_usage": {
+        "name": "Uso do saco de pó"
+      },
+      "cleanstation_status": {
+        "name": "Estado da estação de limpeza"
+      },
+      "stick_status": {
+        "name": "Estado do aspirador vertical"
+      },
+      "stick_operation_mode": {
+        "name": "Modo de operação do aspirador vertical"
+      },
+      "stick_cleaning_status": {
+        "name": "Estado de limpeza do aspirador vertical"
+      },
+      "uvc_operation_time": {
+        "name": "Tempo de operação UV-C"
+      },
+      "uvc_total_operation_time": {
+        "name": "Tempo total de operação UV-C"
+      },
+      "uvc_finished_time": {
+        "name": "Hora de conclusão UV-C"
+      },
+      "uvc_emitted_time": {
+        "name": "Tempo de emissão UV-C"
+      },
+      "overload_protection_mode": {
+        "name": "Modo de proteção contra sobrecarga",
+        "state": {
+          "alarm": "Alarme",
+          "powersaving": "Economia de energia"
+        }
+      },
+      "absence_power_saving_mode": {
+        "name": "Modo de economia de energia na ausência",
+        "state": {
+          "eco": "Económico",
+          "normal": "Normal",
+          "comfort": "Conforto"
+        }
+      },
+      "motion_detect_wind_mode": {
+        "name": "Modo de fluxo com deteção de movimento",
+        "state": {
+          "direct": "Direto",
+          "indirect": "Indireto"
+        }
+      },
+      "energy_saving_state": {
+        "name": "Estado da economia de energia"
+      },
+      "energy_saving_operating_status": {
+        "name": "Estado de operação da economia de energia"
+      },
+      "current_temp_c": {
+        "name": "Temperatura"
+      },
+      "food_probe_temp": {
+        "name": "Sonda de alimentos"
+      },
+      "food_probe_setpoint": {
+        "name": "Temperatura desejada da sonda de alimentos"
+      },
+      "current_temperature_c": {
+        "name": "Temperatura"
+      },
+      "diagnosis": {
+        "name": "Diagnóstico",
+        "state": {
+          "ready": "Pronto",
+          "pause": "Pausado"
+        }
+      },
+      "diagnosis_status": {
+        "name": "Estado do diagnóstico",
+        "state": {
+          "ready": "Pronto",
+          "pause": "Pausado"
+        }
+      },
+      "drum_clean_cycles_remaining": {
+        "name": "Próxima lavagem do tambor em"
+      },
+      "drum_clean_last_cleaned": {
+        "name": "Última lavagem do tambor"
+      },
+      "combo_dry_clean_cycles_remaining": {
+        "name": "Próxima lavagem do tambor (secagem) em"
+      },
+      "combo_dry_clean_last_cleaned": {
+        "name": "Última lavagem do tambor (secagem)"
+      },
+      "quick_wash": {
+        "name": "Lavagem rápida",
+        "state": {
+          "off": "Desligado",
+          "on": "Ligado"
+        }
+      },
+      "dryer_type": {
+        "name": "Tipo de máquina de secar roupa",
+        "state": {
+          "electricity": "Eletricidade",
+          "gas": "Gás"
+        }
+      },
+      "dust": {
+        "name": "Poeira"
+      },
+      "energy_kwh": {
+        "name": "Energia"
+      },
+      "usage_runtime_hours": {
+        "name": "Tempo de funcionamento"
+      },
+      "energy_last_month_kwh": {
+        "name": "Energia (mês passado)"
+      },
+      "energy_saved_kwh": {
+        "name": "Energia economizada"
+      },
+      "energy_this_month_kwh": {
+        "name": "Energia (este mês)"
+      },
+      "fan_direction": {
+        "name": "Direção do ventilador"
+      },
+      "fan_speed_level": {
+        "name": "Nível de velocidade do ventilador"
+      },
+      "filter_clean_remain_time": {
+        "name": "Tempo restante para limpeza do filtro"
+      },
+      "filter_progress": {
+        "name": "Progresso do filtro"
+      },
+      "filter_usage": {
+        "name": "Uso do filtro"
+      },
+      "fine_dust": {
+        "name": "Partículas finas"
+      },
+      "finish_time": {
+        "name": "Conclusão estimada"
+      },
+      "completion_minutes": {
+        "name": "Tempo restante"
+      },
+      "freezer_temperature": {
+        "name": "Temperatura do congelador"
+      },
+      "fridge_temperature": {
+        "name": "Temperatura do frigorífico"
+      },
+      "freezer_target_temperature": {
+        "name": "Temperatura desejada do congelador"
+      },
+      "fridge_target_temperature": {
+        "name": "Temperatura desejada do frigorífico"
+      },
+      "kimchi_ripening_status": {
+        "name": "{instance_name} — estado de maturação"
+      },
+      "kimchi_ripening_remaining": {
+        "name": "{instance_name} — tempo restante de maturação"
+      },
+      "kimchi_rack_count": {
+        "name": "{instance_name} — quantidade de prateleiras"
+      },
+      "hood_filter_capacity": {
+        "name": "Capacidade do filtro"
+      },
+      "humidity": {
+        "name": "Humidade"
+      },
+      "hood_filter_usage": {
+        "name": "Uso do filtro"
+      },
+      "instance_temperature": {
+        "name": "{instance_name} — temperatura"
+      },
+      "job_beginning_status": {
+        "name": "Estado do início da tarefa",
+        "state": {
+          "none": "Nenhum"
+        }
+      },
+      "last_air_sensing_level": {
+        "name": "Último nível de qualidade do ar"
+      },
+      "last_air_sensing_time": {
+        "name": "Hora da última monitorização do ar"
+      },
+      "main_timer_current": {
+        "name": "Valor atual do temporizador"
+      },
+      "main_timer_state": {
+        "name": "Estado do temporizador"
+      },
+      "odor": {
+        "name": "Odor"
+      },
+      "operating_mode": {
+        "name": "Modo de operação"
+      },
+      "operation_origin": {
+        "name": "Origem da última operação"
+      },
+      "operation_time_minutes": {
+        "name": "Tempo de operação"
+      },
+      "oven_state": {
+        "name": "Estado da cavidade",
+        "state": {
+          "ready": "Pronto",
+          "preheat": "Pré-aquecimento",
+          "cooking": "A cozinhar",
+          "finish": "Concluído"
+        }
+      },
+      "cavity_state": {
+        "name": "Estado da cavidade",
+        "state": {
+          "ready": "Pronto",
+          "preheat": "Pré-aquecimento",
+          "cooking": "A cozinhar",
+          "finish": "Concluído"
+        }
+      },
+      "power_level": {
+        "name": "Nível de potência"
+      },
+      "paired_hood_fan_setting": {
+        "name": "Ajuste do ventilador do exaustor emparelhado",
+        "state": {
+          "off": "Desligado",
+          "low": "Baixo",
+          "medium": "Médio",
+          "high": "Alto",
+          "boost": "Potência extra"
+        }
+      },
+      "paired_hood_fan_speed": {
+        "name": "Velocidade do ventilador do exaustor emparelhado"
+      },
+      "paired_hood_firmware": {
+        "name": "Firmware do exaustor emparelhado"
+      },
+      "paired_hood_model": {
+        "name": "Modelo do exaustor emparelhado"
+      },
+      "paired_hood_shutoff_timer_set": {
+        "name": "Ajuste do temporizador de desativação do exaustor emparelhado"
+      },
+      "paired_hood_shutoff_timer_state": {
+        "name": "Estado do temporizador de desativação do exaustor emparelhado"
+      },
+      "power_energy_kwh": {
+        "name": "Energia elétrica"
+      },
+      "power_watts": {
+        "name": "Potência"
+      },
+      "probe_battery": {
+        "name": "Bateria da sonda"
+      },
+      "probe_target_temperature": {
+        "name": "Temperatura desejada da sonda"
+      },
+      "probe_temperature": {
+        "name": "Temperatura da sonda"
+      },
+      "progress": {
+        "name": "Progresso",
+        "state": {
+          "idle": "Inativo",
+          "delaywash": "Início adiado",
+          "weightsensing": "Deteção de peso",
+          "laundrysensing": "Deteção de roupas",
+          "dirtysensing": "Deteção de sujidade",
+          "wash": "A lavar",
+          "rinse": "A enxaguar",
+          "spin": "A centrifugar",
+          "finish": "Concluído",
+          "steaming": "A aplicar vapor",
+          "airwashing": "A lavar a ar",
+          "aidrying": "A secar com IA",
+          "cleaningfilter": "A limpar o filtro",
+          "drying": "A secar",
+          "dryingwithdooropen": "A ventilar",
+          "cooling": "A arrefecer",
+          "predrain": "Pré-drenagem",
+          "prewash": "Pré-lavagem",
+          "sanitizing": "A higienizar"
+        }
+      },
+      "progress_percentage": {
+        "name": "Porcentagem de progresso"
+      },
+      "wash_progress_percentage": {
+        "name": "Porcentagem de progresso da lavagem"
+      },
+      "dry_progress_percentage": {
+        "name": "Porcentagem de progresso da secagem"
+      },
+      "wash_remaining_minutes": {
+        "name": "Tempo de lavagem restante"
+      },
+      "selfcheck_error": {
+        "name": "Erro do autodiagnóstico"
+      },
+      "selfcheck_result": {
+        "name": "Resultado do autodiagnóstico"
+      },
+      "selfcheck_status": {
+        "name": "Estado do autodiagnóstico"
+      },
+      "sterilize_last_time": {
+        "name": "Última esterilização"
+      },
+      "sterilize_period": {
+        "name": "Período de esterilização"
+      },
+      "sterilize_plan_time": {
+        "name": "Hora programada de esterilização"
+      },
+      "sterilize_run_time": {
+        "name": "Tempo de execução da esterilização"
+      },
+      "super_fine_dust": {
+        "name": "Partículas ultrafinas"
+      },
+      "warming_center_state": {
+        "name": "Estado da zona de aquecimento"
+      },
+      "water_liters": {
+        "name": "Consumo de água"
+      },
+      "waterpurifier_status": {
+        "name": "Estado"
+      },
+      "cup_state": {
+        "name": "Estado do copo"
+      },
+      "last_pour_type": {
+        "name": "Último tipo de água servido"
+      },
+      "last_pour_capacity": {
+        "name": "Último volume de água servido"
+      },
+      "machine_state": {
+        "name": "Estado da máquina",
+        "state": {
+          "idle": "Inativo",
+          "active": "Ativo",
+          "pause": "Pausado"
+        }
+      },
+      "filter_status": {
+        "name": "Estado do filtro",
+        "state": {
+          "normal": "Normal",
+          "wash": "Lavar",
+          "replace": "Substituir"
+        }
+      },
+      "water_filter_state": {
+        "name": "Estado do filtro de água"
+      },
+      "ice_making_status": {
+        "name": "{instance_name} — estado de produção",
+        "state": {
+          "icestatus_stop": "Inativo",
+          "icestatus_run": "A produzir gelo"
+        }
+      },
+      "zone_temperature": {
+        "name": "Temperatura da zona"
+      },
+      "zone_water_law_offset": {
+        "name": "Deslocamento da curva climática da zona"
+      },
+      "zone2_water_law_offset": {
+        "name": "Deslocamento da curva climática da zona 2"
+      },
+      "fsv_outdoor_curve_cold_point": {
+        "name": "Curva climática, ponto frio da temperatura externa (FSV 2011)"
+      },
+      "fsv_outdoor_curve_warm_point": {
+        "name": "Curva climática, ponto quente da temperatura externa (FSV 2012)"
+      },
+      "fsv_water_law_1_cold_target": {
+        "name": "Curva climática 1, temperatura alvo com temperatura externa fria (FSV 2021)"
+      },
+      "fsv_water_law_1_warm_target": {
+        "name": "Curva climática 1, temperatura alvo com temperatura externa quente (FSV 2022)"
+      },
+      "fsv_water_law_2_cold_target": {
+        "name": "Curva climática 2, temperatura alvo com temperatura externa fria (FSV 2031)"
+      },
+      "fsv_water_law_2_warm_target": {
+        "name": "Curva climática 2, temperatura alvo com temperatura externa quente (FSV 2032)"
+      },
+      "fsv_dhw_temperature_maximum": {
+        "name": "Limite máximo da temperatura alvo da água quente (FSV 1051)"
+      },
+      "fsv_dhw_temperature_minimum": {
+        "name": "Limite mínimo da temperatura alvo da água quente (FSV 1052)"
+      },
+      "fsv_dhw_application_mode": {
+        "name": "Modo de operação da água quente (FSV 3011)"
+      },
+      "fsv_heating_dhw_priority": {
+        "name": "Prioridade entre aquecimento e água quente (FSV 4011)"
+      },
+      "fsv_heating_dhw_changeover_temperature": {
+        "name": "Temperatura externa de troca de prioridade aquecimento/água quente (FSV 4012)"
+      },
+      "fsv_backup_heater_application": {
+        "name": "Uso do aquecedor auxiliar (FSV 4021)"
+      },
+      "fsv_heating_outlet_temperature_maximum": {
+        "name": "Limite máximo da temperatura de saída da água do aquecimento (FSV 1031)"
+      },
+      "fsv_heating_outlet_temperature_minimum": {
+        "name": "Limite mínimo da temperatura de saída da água do aquecimento (FSV 1032)"
+      },
+      "fsv_zone_control_application": {
+        "name": "Controlo de zonas (FSV 4061)"
+      },
+      "zone2_temperature": {
+        "name": "Temperatura da zona 2"
+      },
+      "watertank_full_alarm_status": {
+        "name": "Estado do alarme de reservatório de água cheio"
+      },
+      "air_filter_pm1_usage": {
+        "name": "Uso do filtro PM1"
+      },
+      "air_filter_pm1_usage_hours": {
+        "name": "Horas de uso do filtro PM1"
+      },
+      "active_burners": {
+        "name": "Queimadores ativos"
+      },
+      "cooktop_monitoring": {
+        "name": "Monitorização do placa"
+      },
+      "booster_angle_location": {
+        "name": "Posição angular do ventilador auxiliar"
+      },
+      "cooking_mode": {
+        "name": "Modo de cozedura",
+        "state": {
+          "no_operation": "Sem operação",
+          "micro_wave": "Micro-ondas",
+          "autocook": "Cozedura automático",
+          "keep_warm": "Manter aquecido"
+        }
+      },
+      "cook_time": {
+        "name": "Tempo de cozedura"
+      },
+      "cook_time_remaining": {
+        "name": "Tempo restante de cozedura"
+      },
+      "cook_finish_time": {
+        "name": "Hora de conclusão da cozedura"
+      },
+      "sub_operation": {
+        "name": "Operação secundária"
+      },
+      "hood_fan_speed": {
+        "name": "Velocidade do ventilador",
+        "state": {
+          "off": "Desligado",
+          "low": "Baixo",
+          "medium": "Médio",
+          "high": "Alto",
+          "boost": "Potência extra"
+        }
+      },
+      "hood_lamp": {
+        "name": "Lâmpada",
+        "state": {
+          "off": "Desligado",
+          "medium": "Médio",
+          "on": "Ligado"
+        }
+      },
+      "dual_setpoint_cooling": {
+        "name": "Temperatura de ajuste dupla de arrefecimento"
+      },
+      "dual_setpoint_heating": {
+        "name": "Temperatura de ajuste dupla de aquecimento"
+      },
+      "auto_changeover_cool_primary_offset": {
+        "name": "Desvio primário de arrefecimento da comutação automática"
+      },
+      "auto_changeover_cool_secondary_offset": {
+        "name": "Desvio secundário de arrefecimento da comutação automática"
+      },
+      "auto_changeover_heat_primary_offset": {
+        "name": "Desvio primário de aquecimento da comutação automática"
+      },
+      "auto_changeover_heat_secondary_offset": {
+        "name": "Desvio secundário de aquecimento da comutação automática"
+      },
+      "cooktop_device_type": {
+        "name": "Código do tipo de aparelho"
+      },
+      "cooktop_flex_coil": {
+        "name": "Código da bobina flexível"
+      },
+      "main_timer_set": {
+        "name": "Configuração do temporizador principal"
+      },
+      "burner_pan_size": {
+        "name": "Tamanho da panela do queimador {number}"
+      },
+      "cooktop_timer_remaining": {
+        "name": "Tempo restante do temporizador"
+      },
+      "cooktop_timer_status": {
+        "name": "Estado do temporizador"
+      },
+      "cooktop_ring_size": {
+        "name": "Tamanho do anel do queimador {number}",
+        "state": {
+          "idle": "Inativo",
+          "single": "Simples",
+          "dual": "Duplo",
+          "triple": "Triplo"
+        }
+      },
+      "heat_generated_kwh": {
+        "name": "Calor gerado"
+      },
+      "cycle_flow_temperature": {
+        "name": "Temperatura de saída da água (ciclo)"
+      },
+      "cycle_return_temperature": {
+        "name": "Temperatura de retorno da água (ciclo)"
+      },
+      "cycle_flow_rate": {
+        "name": "Vazão (ciclo)"
+      },
+      "cycle_pump_speed": {
+        "name": "Velocidade da bomba (ciclo)"
+      },
+      "compressor_frequency": {
+        "name": "Frequência do compressor"
+      },
+      "compressor_target_frequency": {
+        "name": "Frequência alvo do compressor"
+      },
+      "discharge_temperature": {
+        "name": "Temperatura de descarga"
+      },
+      "evaporator_saturation_temperature": {
+        "name": "Temperatura de saturação do evaporador"
+      },
+      "suction_temperature": {
+        "name": "Temperatura de sucção"
+      },
+      "cycle_updated": {
+        "name": "Dados do ciclo atualizados"
+      },
+      "three_way_valve": {
+        "name": "Válvula de 3 vias"
+      },
+      "current_eq_mode": {
+        "name": "Modo de EQ atual"
+      },
+      "installation_type": {
+        "name": "Tipo de instalação"
+      },
+      "bluetooth_connection_type": {
+        "name": "Tipo de ligação Bluetooth"
+      },
+      "audio_codec": {
+        "name": "Codec de áudio"
+      },
+      "micom_version": {
+        "name": "Versão do micom"
+      },
+      "network_connection": {
+        "name": "Ligação",
+        "state": {
+          "ethernet": "Ethernet",
+          "wifi": "Wi-Fi"
+        }
+      },
+      "sound_from": {
+        "name": "Origem do som"
+      },
+      "speaker_status": {
+        "name": "Estado dos altifalantes"
+      },
+      "wifi_signal": {
+        "name": "Sinal Wi-Fi"
+      },
+      "robot_status": {
+        "name": "Estado do robô",
+        "state": {
+          "cleaning": "A limpar",
+          "point": "Limpeza localizada",
+          "homing": "A voltar à base",
+          "charging": "A carregar",
+          "idle": "Inativo",
+          "pause": "Pausado",
+          "alarm": "Alarme",
+          "reserve": "Agendado",
+          "poweroff": "Desligado",
+          "charged": "Carregado"
+        }
+      },
+      "robot_movement": {
+        "name": "Movimento"
+      },
+      "robot_last_clean_start": {
+        "name": "Início da última limpeza"
+      },
+      "robot_last_clean_elapsed": {
+        "name": "Duração da última limpeza"
+      },
+      "robot_last_clean_cells": {
+        "name": "Células limpas na última limpeza"
+      },
+      "robot_last_clean_type": {
+        "name": "Tipo da última limpeza"
+      },
+      "robot_last_clean_suction": {
+        "name": "Potência de sucção da última limpeza"
+      },
+      "robot_last_clean_error": {
+        "name": "Erro da última limpeza"
+      },
+      "robot_voice_feedback_language": {
+        "name": "Idioma do retorno de voz"
+      },
+      "robot_speaker_level": {
+        "name": "Nível do altifalante"
+      },
+      "oven_setpoint": {
+        "name": "Temperatura de ajuste"
+      },
+      "air_sensing_interval": {
+        "name": "Intervalo de deteção do ar"
+      },
+      "range_hood_pm10_air_quality": {
+        "name": "Qualidade do ar PM10",
+        "state": {
+          "good": "Boa",
+          "normal": "Normal",
+          "poor": "Ruim",
+          "very_poor": "Muito ruim",
+          "processing": "A processar"
+        }
+      },
+      "range_hood_pm25_air_quality": {
+        "name": "Qualidade do ar PM2.5",
+        "state": {
+          "good": "Boa",
+          "normal": "Normal",
+          "poor": "Ruim",
+          "very_poor": "Muito ruim",
+          "processing": "A processar"
+        }
+      },
+      "range_hood_pm1_air_quality": {
+        "name": "Qualidade do ar PM1.0",
+        "state": {
+          "good": "Boa",
+          "normal": "Normal",
+          "poor": "Ruim",
+          "very_poor": "Muito ruim",
+          "processing": "A processar"
+        }
+      },
+      "range_hood_last_air_sensing_level": {
+        "name": "Último nível de qualidade do ar",
+        "state": {
+          "good": "Boa",
+          "normal": "Normal",
+          "poor": "Ruim",
+          "very_poor": "Muito ruim"
+        }
+      },
+      "range_hood_clean_level": {
+        "name": "Nível de qualidade do ar",
+        "state": {
+          "good": "Boa",
+          "normal": "Normal",
+          "poor": "Ruim",
+          "very_poor": "Muito ruim"
+        }
+      },
+      "illuminance": {
+        "name": "Iluminância"
+      },
+      "channel": {
+        "name": "Canal"
+      },
+      "now_showing": {
+        "name": "A mostrar"
+      },
+      "cast_session": {
+        "name": "Sessão de transmissão"
+      },
+      "cast_item": {
+        "name": "Item transmitido"
+      },
+      "battery_health": {
+        "name": "Saúde da bateria"
+      },
+      "deodorization_filter_usage": {
+        "name": "Uso do filtro desodorizante"
+      },
+      "deodorization_filter_status": {
+        "name": "Estado do filtro desodorizante",
+        "state": {
+          "normal": "Normal",
+          "wash": "Lavar",
+          "replace": "Substituir"
+        }
+      },
+      "dust_collector_filter_usage": {
+        "name": "Uso do filtro coletor de poeira"
+      },
+      "dust_collector_filter_status": {
+        "name": "Estado do filtro coletor de poeira",
+        "state": {
+          "normal": "Normal",
+          "wash": "Lavar",
+          "replace": "Substituir"
+        }
+      },
+      "uv_sterilization_type": {
+        "name": "Tipo de esterilização UV"
+      }
+    },
+    "switch": {
+      "night_lighting_schedule": {
+        "name": "Programação da iluminação noturna"
+      },
+      "ai_energy_level": {
+        "name": "Modo de energia com IA"
+      },
+      "air_monitoring": {
+        "name": "Monitorização do ar"
+      },
+      "air_purify": {
+        "name": "Purificação do ar"
+      },
+      "humidifier": {
+        "name": "Humidificador"
+      },
+      "auto_clean": {
+        "name": "Autolimpeza"
+      },
+      "absence_power_saving_active": {
+        "name": "Economia de energia na ausência ativa"
+      },
+      "absence_clean": {
+        "name": "Limpeza na ausência"
+      },
+      "motion_detect_wind_active": {
+        "name": "Desvio do fluxo por deteção de movimento ativo"
+      },
+      "beep": {
+        "name": "Bipe"
+      },
+      "display": {
+        "name": "Painel"
+      },
+      "periodic_air_sensing": {
+        "name": "Purificação com IA"
+      },
+      "periodic_sensing_skip_status": {
+        "name": "Suspender monitorização da purificação com IA"
+      },
+      "pet_filter_activation": {
+        "name": "Ativação do filtro para pets"
+      },
+      "auto_empty": {
+        "name": "Esvaziamento automático"
+      },
+      "dustbin_auto_close": {
+        "name": "Fechamento automático do compartimento de pó"
+      },
+      "spi": {
+        "name": "Ionização purificadora"
+      },
+      "uvc_intensive_mode": {
+        "name": "Modo intensivo UV-C"
+      },
+      "auto_door_opener": {
+        "name": "Abertura automática da porta"
+      },
+      "auto_door_sound_control": {
+        "name": "Som da porta automática"
+      },
+      "auto_door_voice_control": {
+        "name": "Controlo por voz da porta automática"
+      },
+      "auto_release_dry": {
+        "name": "Secagem com abertura automática"
+      },
+      "autofill": {
+        "name": "Enchimento automático da jarra"
+      },
+      "bubble_soak": {
+        "name": "Molho com bolhas"
+      },
+      "buzz_lock": {
+        "name": "Bloqueio do aviso sonoro"
+      },
+      "cabinet_light_dim": {
+        "name": "Aumentar brilho gradualmente"
+      },
+      "cabinet_light_switch": {
+        "name": "Luz interna"
+      },
+      "child_lock": {
+        "name": "Bloqueio para crianças"
+      },
+      "coldwater_lock": {
+        "name": "Bloqueio de água fria"
+      },
+      "cooktop_child_lock": {
+        "name": "Bloqueio para crianças"
+      },
+      "defrost_delay": {
+        "name": "Adiamento do degelo"
+      },
+      "display_light": {
+        "name": "Luz do painel"
+      },
+      "dnd": {
+        "name": "Não perturbe"
+      },
+      "fast_preheat": {
+        "name": "Pré-aquecimento rápido"
+      },
+      "favorite_capacity_enabled": {
+        "name": "Volume favorito"
+      },
+      "favorite_coffee_enabled": {
+        "name": "Café favorito"
+      },
+      "filter_remind": {
+        "name": "Lembrete do filtro"
+      },
+      "fridge_sound": {
+        "name": "Som"
+      },
+      "hotwater_lock": {
+        "name": "Bloqueio de água quente"
+      },
+      "ice_maker_enabled": {
+        "name": "Máquina de gelo"
+      },
+      "ice_night_mode": {
+        "name": "Modo silencioso noturno da máquina de gelo"
+      },
+      "ai_precise_cooling": {
+        "name": "Arrefecimento preciso com IA"
+      },
+      "instance_enabled": {
+        "name": "{instance_name} — ativado"
+      },
+      "intensive": {
+        "name": "Intensivo"
+      },
+      "add_wash_alarm": {
+        "name": "Alarme AddWash"
+      },
+      "add_wash_alarm_rinse": {
+        "name": "Enxaguamento AddWash"
+      },
+      "add_wash_alarm_final_rinse": {
+        "name": "Enxaguamento final AddWash"
+      },
+      "add_wash_alarm_spin": {
+        "name": "Centrifugação AddWash"
+      },
+      "lamp": {
+        "name": "Lâmpada"
+      },
+      "ambient_light_follows_power": {
+        "name": "Luz ambiente acompanha a alimentação"
+      },
+      "led_night_light": {
+        "name": "Luz noturna do LED da porta"
+      },
+      "mute_once": {
+        "name": "Silenciar uma vez"
+      },
+      "natural_steam": {
+        "name": "Vapor natural"
+      },
+      "energy_saving": {
+        "name": "Economia de energia"
+      },
+      "cooktop_on_alert": {
+        "name": "Alerta de placa ligado"
+      },
+      "power_switch": {
+        "name": "Alimentação"
+      },
+      "pre_wash": {
+        "name": "Pré-lavagem"
+      },
+      "quick_drive": {
+        "name": "QuickDrive"
+      },
+      "rapid_freezing": {
+        "name": "Congelamento rápido"
+      },
+      "rapid_fridge": {
+        "name": "Arrefecimento rápido"
+      },
+      "remind_beep": {
+        "name": "Lembrete de fim de ciclo"
+      },
+      "sabbath_mode": {
+        "name": "Modo sabático"
+      },
+      "sanitize": {
+        "name": "Higienizar"
+      },
+      "sound": {
+        "name": "Som"
+      },
+      "station_light": {
+        "name": "Luz da estação"
+      },
+      "storm_wash": {
+        "name": "Storm Wash+"
+      },
+      "vacation_mode": {
+        "name": "Modo férias"
+      },
+      "welcome_lighting": {
+        "name": "Iluminação de boas-vindas"
+      },
+      "wrinkle_prevent": {
+        "name": "Antiamassado"
+      },
+      "zone_power": {
+        "name": "Alimentação da zona"
+      },
+      "away_mode": {
+        "name": "Modo ausente"
+      },
+      "watertank_light": {
+        "name": "Luz do reservatório de água"
+      },
+      "uv_led": {
+        "name": "LED UV"
+      },
+      "ventilation_alarm": {
+        "name": "Alarme de ventilação"
+      },
+      "edge_lighting": {
+        "name": "Iluminação de borda"
+      },
+      "indicator_light": {
+        "name": "Luz indicadora"
+      },
+      "always_on_display": {
+        "name": "Ecrã sempre ativo"
+      },
+      "windfree": {
+        "name": "Modo Wind-Free"
+      },
+      "windsleep": {
+        "name": "Modo dormir"
+      },
+      "auto_detergent": {
+        "name": "Dosagem automática de detergente"
+      },
+      "auto_softener": {
+        "name": "Dosagem automática de amaciador"
+      },
+      "booster_light": {
+        "name": "Luz auxiliar"
+      },
+      "booster_light_manual_brightness": {
+        "name": "Brilho manual da luz auxiliar"
+      },
+      "booster_oscillation": {
+        "name": "Oscilação do ventilador auxiliar"
+      },
+      "auto_changeover": {
+        "name": "Comutação automática"
+      },
+      "interlock": {
+        "name": "Intertravamento"
+      },
+      "speed_booster": {
+        "name": "Aceleração"
+      },
+      "hi_temp_wash": {
+        "name": "Lavagem de alta temperatura"
+      },
+      "zone_booster": {
+        "name": "Zona de lavagem intensiva"
+      },
+      "damp_alert": {
+        "name": "Alerta de humidade"
+      },
+      "keep_tumbling": {
+        "name": "Manter a roupa em movimento"
+      },
+      "stay_connect": {
+        "name": "Manter ligado"
+      },
+      "extra_rinse": {
+        "name": "Enxaguamento extra"
+      },
+      "active_voice_amplifier": {
+        "name": "Active Voice Amplifier"
+      },
+      "auto_volume": {
+        "name": "Volume automático"
+      },
+      "audio_prompt": {
+        "name": "Avisos de áudio"
+      },
+      "auto_power_down": {
+        "name": "Desligar automático"
+      },
+      "sound_grouping": {
+        "name": "Agrupamento de som"
+      },
+      "private_rear_sound": {
+        "name": "Som traseiro privado"
+      },
+      "virtual_sound": {
+        "name": "Som virtual"
+      },
+      "moderate_bass": {
+        "name": "Graves moderados"
+      },
+      "sound_elevation": {
+        "name": "Elevação do som"
+      },
+      "auto_update": {
+        "name": "Atualização automática"
+      },
+      "bass_boost": {
+        "name": "Reforço de graves"
+      },
+      "night_mode": {
+        "name": "Modo noturno"
+      },
+      "pass_through": {
+        "name": "Pass-through"
+      },
+      "q_symphony": {
+        "name": "Q-Symphony"
+      },
+      "spacefit_sound": {
+        "name": "SpaceFit Sound"
+      },
+      "voice_amplifier": {
+        "name": "Amplificador de voz"
+      },
+      "repeated_cleaning": {
+        "name": "Repetir limpeza"
+      },
+      "buzzer_sound": {
+        "name": "Sinal sonoro"
+      },
+      "smart_ventilate": {
+        "name": "Ventilação inteligente"
+      },
+      "hood_do_not_disturb": {
+        "name": "Não perturbe"
+      },
+      "robot_lighting": {
+        "name": "Iluminação"
+      },
+      "ai_energy_mode": {
+        "name": "Modo de Energia IA"
+      },
+      "erv_power": {
+        "name": "Ventilação"
+      },
+      "front_vent": {
+        "name": "Saída de ar frontal"
+      }
+    },
+    "time": {
+      "delay_finish_at": {
+        "name": "Concluir até"
+      },
+      "dnd_end": {
+        "name": "Fim do não perturbe"
+      },
+      "dnd_start": {
+        "name": "Início do não perturbe"
+      },
+      "led_night_end": {
+        "name": "Fim do LED noturno da porta"
+      },
+      "led_night_start": {
+        "name": "Início do LED noturno da porta"
+      },
+      "ice_night_end": {
+        "name": "Fim do modo silencioso noturno da máquina de gelo"
+      },
+      "ice_night_start": {
+        "name": "Início do modo silencioso noturno da máquina de gelo"
+      },
+      "night_end": {
+        "name": "Fim da luz noturna"
+      },
+      "night_start": {
+        "name": "Início da luz noturna"
+      },
+      "sensing_skip_end": {
+        "name": "Fim da suspensão do monitorização da purificação com IA"
+      },
+      "always_on_display_start": {
+        "name": "Início do ecrã sempre ativo"
+      },
+      "always_on_display_end": {
+        "name": "Fim do ecrã sempre ativo"
+      },
+      "sensing_skip_start": {
+        "name": "Início da suspensão do monitorização da purificação com IA"
+      },
+      "hood_do_not_disturb_start": {
+        "name": "Início de Não perturbe"
+      },
+      "hood_do_not_disturb_end": {
+        "name": "Fim de Não perturbe"
+      }
+    },
+    "water_heater": {
+      "dhw": {
+        "name": "Água quente"
+      }
+    },
+    "vacuum": {
+      "robot_vacuum": {
+        "state_attributes": {
+          "fan_speed": {
+            "state": {
+              "normal": "Normal",
+              "turbo": "Turbo",
+              "quiet": "Silencioso",
+              "extra_quiet": "Extra silencioso",
+              "ultra_quiet": "Ultrassilencioso"
+            }
+          }
+        }
+      }
+    },
+    "remote": {
+      "remote": {
+        "name": "Controlo remoto"
+      }
+    },
+    "notify": {
+      "notification": {
+        "name": "Notificações"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adicionar aparelho Samsung",
+        "description": "Introduza o endereço IP do seu aparelho Samsung. O LocalThings faz a configuração automaticamente com um certificado autoassinado — a maioria dos aparelhos não precisa de mais nada.",
+        "data": {
+          "host": "Endereço IP",
+          "use_max_fragment_length": "Usar max_fragment_length"
+        },
+        "data_description": {
+          "host": "Endereço IP local do seu aparelho Samsung (por exemplo, 192.168.1.50).",
+          "use_max_fragment_length": "Para eletrodomésticos que saem do Wi-Fi durante a configuração. A configuração já tenta isso sozinha quando o handshake expira; marque para usar desde o início."
+        }
+      },
+      "user_reuse": {
+        "title": "Adicionar aparelho Samsung",
+        "description": "Introduza o endereço IP do seu aparelho Samsung. As credenciais da autoridade certificadora de um aparelho já configurado no LocalThings serão reutilizadas.",
+        "data": {
+          "host": "Endereço IP",
+          "use_max_fragment_length": "Usar max_fragment_length"
+        },
+        "data_description": {
+          "host": "Endereço IP local do seu aparelho Samsung (por exemplo, 192.168.1.50).",
+          "use_max_fragment_length": "Para eletrodomésticos que saem do Wi-Fi durante a configuração. A configuração já tenta isso sozinha quando o handshake expira; marque para usar desde o início."
+        }
+      },
+      "credential": {
+        "title": "Certificado recusado",
+        "description": "{host} recusou o certificado automático, e os seus metadados de segurança não cifrados não indicam qual credencial ele usa no lugar. Alguns aparelhos usam uma chave pré-partilhada, que o LocalThings não consegue obter por conta própria, por isso importe uma que já tenha. Outros validam o certificado com a autoridade certificadora AC14K_M da Samsung.\n\nAinda estamos a estudar os aparelhos que usam chave pré-partilhada, e é provável que encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "menu_options": {
+          "psk_owner": "Importar chave pré-partilhada do proprietário",
+          "psk_peer": "Importar chave pré-partilhada de um par",
+          "fallback_ca": "Tentar um certificado da autoridade certificadora AC14K_M"
+        }
+      },
+      "credential_psk": {
+        "title": "Este aparelho provavelmente usa uma chave pré-partilhada",
+        "description": "{host} recusou o certificado automático, e os seus metadados de segurança não cifrados indicam autenticação por chave pré-partilhada. O LocalThings não consegue obter essa chave por conta própria, por isso importe uma que já tenha.\n\nAinda estamos a estudar os aparelhos que usam chave pré-partilhada, e é provável que encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "menu_options": {
+          "psk_owner": "Importar chave pré-partilhada do proprietário",
+          "psk_peer": "Importar chave pré-partilhada de um par",
+          "fallback_ca": "Tentar um certificado da autoridade certificadora AC14K_M"
+        }
+      },
+      "credential_timeout": {
+        "title": "O aparelho parou de responder",
+        "description": "{host} respondeu na porta da sua API local, mas parou de responder durante o handshake do certificado, mesmo após uma nova tentativa. Alguns aparelhos fazem isso quando precisam de uma credencial diferente do certificado automático. Outros ainda mantêm uma ligação antiga, que é libertada ao reiniciar o aparelho. Se acabou de reiniciá-lo, tente novamente. Caso contrário, escolha uma credencial. O LocalThings não consegue obter uma chave pré-partilhada por conta própria, por isso importe uma apenas se já a tiver.\n\nAinda estamos a estudar os aparelhos que usam chave pré-partilhada, e é provável que encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "menu_options": {
+          "retry_probe": "Tentar novamente",
+          "psk_owner": "Importar chave pré-partilhada do proprietário",
+          "psk_peer": "Importar chave pré-partilhada de um par",
+          "fallback_ca": "Tentar um certificado da autoridade certificadora AC14K_M"
+        }
+      },
+      "ca_rejected": {
+        "title": "Certificado recusado novamente",
+        "description": "{host} também recusou o certificado assinado por essa autoridade certificadora. Verifique se colou a autoridade certificadora AC14K_M e a chave correspondente, ou importe uma chave pré-partilhada: talvez o aparelho use uma. O registo do Home Assistant regista o alerta exato.\n\nAinda estamos a estudar os aparelhos que usam chave pré-partilhada, e é provável que encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "menu_options": {
+          "psk_owner": "Importar chave pré-partilhada do proprietário",
+          "psk_peer": "Importar chave pré-partilhada de um par",
+          "fallback_ca": "Introduzir a autoridade certificadora novamente"
+        }
+      },
+      "fallback_ca": {
+        "title": "Certificado da autoridade certificadora AC14K_M",
+        "description": "Alguns aparelhos validam o certificado com a autoridade certificadora AC14K_M da Samsung e recusam o certificado autoassinado automático. Introduza o certificado e a chave privada da autoridade certificadora AC14K_M. O LocalThings os usa para assinar um certificado de dispositivo para {host}.",
+        "data": {
+          "ca_cert_pem": "Certificado da autoridade certificadora (PEM)",
+          "ca_key_pem": "Chave privada da autoridade certificadora (PEM)"
+        },
+        "data_description": {
+          "ca_cert_pem": "A cadeia de certificados da autoridade certificadora AC14K_M em formato PEM. Cole todo o conteúdo do PEM da cadeia completa, incluindo todos os blocos BEGIN/END CERTIFICATE.",
+          "ca_key_pem": "A chave privada AC14K_M em formato PEM. Cole todo o conteúdo, incluindo o cabeçalho e o rodapé BEGIN/END PRIVATE KEY."
+        }
+      },
+      "psk_owner": {
+        "title": "Chave pré-partilhada do proprietário",
+        "description": "Introduza a chave pré-partilhada do proprietário de {host}. A identidade é o UUID do proprietário OCF, preenchido quando o aparelho o informa. O LocalThings verifica a chave com o aparelho e regista qual aparelho respondeu antes de adicioná-lo.\n\nAinda estamos a estudar os aparelhos que usam chave pré-partilhada, e é provável que encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "data": {
+          "psk_identity": "Identidade (UUID do proprietário)",
+          "psk_key": "Chave"
+        },
+        "data_description": {
+          "psk_key": "32 ou 64 caracteres hexadecimais."
+        }
+      },
+      "psk_peer": {
+        "title": "Chave pré-partilhada de um par",
+        "description": "Introduza a credencial de par instalada em {host} junto à propriedade da Samsung, exatamente como informada pela ferramenta que a instalou. Nem a identidade nem a chave podem ser lidas do aparelho. O LocalThings verifica a chave com o aparelho e regista qual aparelho respondeu antes de adicioná-lo.\n\nAinda estamos a estudar os aparelhos que usam chave pré-partilhada, e é provável que encontre problemas com eles. [Obtenção de credenciais]({guide_url}) descreve o que outros proprietários já tentaram para conseguir uma chave, os riscos e como verificar uma chave antes de importá-la.",
+        "data": {
+          "psk_identity": "Identidade (UUID do par)",
+          "psk_key": "Chave"
+        },
+        "data_description": {
+          "psk_key": "32 ou 64 caracteres hexadecimais."
+        }
+      },
+      "tv_service_offline": {
+        "title": "O serviço SmartThings da TV está desativado",
+        "description": "Se a TV estiver desligada ou em espera, ligue-a e escolha primeiro \"Verificar novamente sem alterar a TV\".\n\nA ligação com {host} funciona, mas a TV informa que o próprio serviço SmartThings está offline e não partilha nada com o LocalThings.\n\nEsse serviço faz parte do software da TV. Liga a TV à aplicação SmartThings e também responde ao LocalThings na rede local. Enquanto está offline, a TV pode mostrar imagem e funcionar normalmente e ainda assim ignorar todas as pedidos.\n\nO LocalThings pode enviar à TV um comando para ativar o serviço. Nos dois modelos em que vimos esse problema, uma TV Q60C e um Smart Monitor M5, isso resolveu em até 15 segundos.\n\nAntes de escolher, saiba que a TV também voltará a ligar-se à nuvem SmartThings da Samsung e que o LocalThings não consegue desativar o serviço depois. Se preferir não fazer isso, deixe a TV como está e feche esta janela.\n\nIsso pode levar alguns minutos.",
+        "menu_options": {
+          "tv_service_enable": "Ativar o serviço e continuar",
+          "tv_service_retry": "Verificar novamente sem alterar a TV"
+        }
+      },
+      "reconfigure": {
+        "title": "Alterar endereço do aparelho",
+        "description": "Introduza o endereço IP atual do aparelho. Todo o restante permanece como está — as entidades, o histórico e as automações são preservados.",
+        "data": {
+          "host": "Endereço IP",
+          "use_max_fragment_length": "Usar max_fragment_length"
+        },
+        "data_description": {
+          "host": "Endereço IP local do seu aparelho Samsung (por exemplo, 192.168.1.50).",
+          "use_max_fragment_length": "Marcado: usar sempre. Desmarcado: primeiro um handshake normal e max_fragment_length só se ele expirar."
+        }
+      },
+      "confirm_unknown_type": {
+        "title": "Tipo de aparelho não reconhecido",
+        "description": "Este aparelho informou o modelo \"{model}\", que ainda não é um tipo reconhecido pelo LocalThings. Ele será adicionado, mas apenas com as funções comuns disponíveis (alimentação, alarmes etc.), em vez de todas as funções da sua categoria. Pode ajudar a adicionar suporte completo depois: transfira o diagnóstico deste dispositivo (Definições > Dispositivos e serviços > este dispositivo > menu > Transferir diagnóstico) e anexe-o a uma nova issue. Envie para adicioná-lo mesmo assim."
+      },
+      "legacy_token": {
+        "title": "Token do dispositivo",
+        "description": "Este aparelho ({host}) usa a API local antiga da Samsung, que exige um token de dispositivo além do certificado.\n\nDeixe o campo vazio e envie para pedir um token. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Isso leva até um minuto e meio.\n\nCertifique-se de que o aparelho consegue aceder ao Home Assistant pela porta 8889. Se não conseguir, obtenha um token de outra forma e cole-o aqui.",
+        "data": {
+          "device_token": "Token do dispositivo (deixe vazio para pedir um)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token do dispositivo rejeitado",
+        "description": "{host} já não aceita o seu token de dispositivo. Deixe o campo vazio e envie para pedir um novo. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Certifique-se de que o aparelho consegue aceder ao Home Assistant pela porta 8889. Se não conseguir, obtenha um token de outra forma e cole-o aqui.",
+        "data": {
+          "device_token": "Token do dispositivo (deixe vazio para pedir um)"
+        }
+      },
+      "non_appliance_stack": {
+        "title": "Nenhum aparelho encontrado neste endereço",
+        "description": "{host} respondeu, mas apenas com um serviço OCF auxiliar, não com o do próprio aparelho. Os aparelhos Samsung executam esse serviço auxiliar junto ao seu, e alguns deixam só ele responder enquanto estão em repouso ou em espera. O LocalThings procurou o serviço do próprio aparelho e não o encontrou. Normalmente isso significa uma destas situações:\n\n- **O aparelho está em repouso ou em espera.** Desperte-o: ligue a TV ou a soundbar, ou toque no ecrã ou no painel de controlo do aparelho. Depois tente novamente em até um minuto.\n- **O Home Assistant não vê o tráfego de descoberta do aparelho.** Ele precisa estar na mesma sub-rede e VLAN. Um contentor do Home Assistant numa rede bridge do Docker não serve: use a rede do host ou uma rede macvlan.\n\nUma chave pré-partilhada não vai ajudar aqui. O serviço auxiliar recusa qualquer credencial, então a configuração precisa alcançar primeiro o serviço do próprio aparelho.",
+        "menu_options": {
+          "retry_probe": "Tentar novamente",
+          "user": "Escrever outro endereço"
+        }
+      }
+    },
+    "error": {
+      "no_response": "Nenhuma resposta desse endereço IP — não houve resposta em nenhuma porta do intervalo da API local do aparelho (UDP 49152-49160). Verifique se o endereço IP está correto, se o aparelho está ligado e na mesma rede do Home Assistant e se nenhum firewall está a bloquear o tráfego UDP até ele. [Guia de solução de problemas]({troubleshooting_url})",
+      "ports_closed": "Esse endereço IP está acessível, mas recusou ativamente todas as portas do intervalo da API local (UDP 49152-49160) e não respondeu no canal de descoberta. Provavelmente não é um aparelho Samsung ou não tem a API local ativada. Se o endereço estiver correto, verifique o tipo do aparelho em [my.smartthings.com/advanced]({smartthings_url}): o LocalThings não é compatível com aparelhos do tipo MQTT, pois eles ligam-se apenas à nuvem da Samsung. [Guia de solução de problemas]({troubleshooting_url})",
+      "no_dtls_server": "Há portas do intervalo da API local acessíveis nesse endereço, mas nenhuma respondeu à negociação DTLS. Verifique se o endereço IP pertence ao aparelho e não a outro dispositivo da sua rede. Se o endereço estiver correto, verifique o tipo do aparelho em [my.smartthings.com/advanced]({smartthings_url}): o LocalThings não é compatível com aparelhos do tipo MQTT, pois eles ligam-se apenas à nuvem da Samsung. [Guia de solução de problemas]({troubleshooting_url})",
+      "exec_memory_denied": "O Home Assistant não tem permissão para criar memória executável, que a biblioteca DTLS precisa para seus callbacks, então nenhum handshake pôde sequer começar. É uma configuração do host do Home Assistant, não um problema do aparelho. Numa instalação com systemd, defina MemoryDenyWriteExecute=no (ou remova a linha) na unidade de serviço do Home Assistant e reinicie-o. A configuração deny_execmem do SELinux e kernels reforçados podem causar o mesmo. O registo do Home Assistant tem o erro exato.",
+      "appliance_no_dtls": "Esse endereço pertence a um aparelho Samsung — ele se identificou como {model} pelo canal de descoberta não criptografado e anunciou a porta segura {port} — mas nunca concluiu a negociação DTLS nela. O problema não é o endereço. Verifique se o controlo remoto ou uma configuração semelhante está desativada no painel do aparelho e consulte o registo do Home Assistant para saber a falha exata.",
+      "non_appliance_stack": "Algo nesse endereço IP respondeu, mas apenas um serviço OCF auxiliar, não o do próprio aparelho. Se o aparelho estiver em repouso ou em espera, desperte-o e tente novamente. Caso contrário, o Home Assistant precisa estar na mesma sub-rede e VLAN que o aparelho, e não numa rede bridge do Docker.",
+      "multiple_appliances": "Mais de um aparelho Samsung responde nesse endereço IP, e o LocalThings ainda não consegue escolher entre eles. Comunique o problema no rastreador de issues do LocalThings e inclua o registo do Home Assistant.",
+      "handshake_timeout": "O aparelho respondeu na porta da API local, mas não concluiu a negociação DTLS, mesmo após uma nova tentativa. Tente novamente. Se a falha persistir, reiniciar o aparelho liberta as ligações que ele ainda mantém; o registo do Home Assistant contém a falha exata. [Guia de solução de problemas]({troubleshooting_url})",
+      "cert_rejected": "O aparelho rejeitou o certificado. Provavelmente o certificado e a chave da autoridade certificadora não pertencem à AC14K_M na qual este aparelho confia, ou não correspondem entre si. O registo do Home Assistant regista o alerta exato enviado pelo aparelho.",
+      "psk_rejected": "O aparelho recusou a chave pré-partilhada. A identidade ou a chave está incorreta, ou pertence a outro aparelho ou a um proprietário que mudou desde então. O registo do Home Assistant regista o alerta exato. [Guia de solução de problemas]({troubleshooting_url})",
+      "identity_unproven": "A chave funcionou, mas o aparelho não informou o seu ID de dispositivo OCF pela ligação cifrada, então o LocalThings não consegue confirmar qual aparelho possui a chave e não o adicionará. Tente novamente com o aparelho ativo. Se isso continuar a acontecer, [abra uma issue]({issues_url}) e inclua o registo do Home Assistant.",
+      "invalid_psk_identity": "Introduza a identidade como um UUID, por exemplo, 12345678-1234-1234-1234-123456789abc.",
+      "psk_identity_zero_byte": "Este UUID contém um byte zero que o transporte instalado não consegue enviar. Mantenha a identidade recuperada sem alterações.",
+      "invalid_psk_key": "Introduza a chave com 32 ou 64 caracteres hexadecimais.",
+      "handshake_failed": "O aparelho recusou a negociação DTLS por um motivo não relacionado ao certificado, provavelmente uma incompatibilidade de protocolo ou cifra. O registo do Home Assistant regista o alerta exato enviado por ele.",
+      "cloud_unreachable": "Não foi possível aceder o gateway de nuvem da Samsung para obter o UUID necessário à emissão do certificado deste dispositivo. Verifique o acesso do Home Assistant à internet e tente novamente.",
+      "unexpected_response": "A ligação com o dispositivo foi estabelecida, mas ele não devolveu uma descrição de dispositivo utilizável. Talvez não seja um aparelho compatível com esta integração. O registo do Home Assistant regista o que ele enviou.",
+      "tv_in_standby": "A TV está em modo de espera. Ligue-a e tente novamente.",
+      "tv_service_offline": "A ligação com a TV funcionou, mas o serviço SmartThings da própria TV está offline e, sem ele, a TV não partilha nada na rede local. Verifique na aplicação SmartThings se a TV está ligada e tente novamente.",
+      "tv_service_not_enabled": "O serviço SmartThings da TV não foi iniciado, então a TV continua sem partilhar nada com o LocalThings. Desligue e ligue a TV, verifique na aplicação SmartThings se ela está ligada e tente novamente. O registo do Home Assistant regista o que a TV respondeu.",
+      "cannot_connect": "Não foi possível ligar ao dispositivo. Verifique se o endereço IP está correto e se o aparelho está ligado e ligado à sua rede.",
+      "invalid_ca": "Não foi possível carregar o certificado ou a chave privada da autoridade certificadora. Verifique se o conteúdo PEM está correto e se a chave corresponde ao certificado.",
+      "unknown": "Erro inesperado. Consulte os registos do Home Assistant para obter detalhes.",
+      "wrong_device": "Um aparelho Samsung respondeu nesse endereço, mas não é este — ele informou uma identidade diferente. Verifique se o endereço pertence a este aparelho. Para adicionar o outro, use Adicionar dispositivo.",
+      "token_not_received": "Nenhum token de dispositivo foi recebido. Deixe o campo vazio para tentar novamente. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Certifique-se de que o aparelho consegue aceder ao Home Assistant pela porta 8889. Se não conseguir, obtenha um token de outra forma e cole-o aqui. [Guia de solução de problemas]({troubleshooting_url})",
+      "invalid_token": "O aparelho rejeitou esse token de dispositivo. Deixe o campo vazio para pedir um novo.",
+      "callback_port_in_use": "A porta 8889 já está em uso no Home Assistant, geralmente por uma pedido de token ainda a aguardar resposta. Tente novamente num minuto e meio.",
+      "callback_cert_rejected": "O aparelho voltou a ligar-se pela porta 8889, mas recusou o certificado autoassinado do Home Assistant. Cole o certificado e a chave da autoridade certificadora AC14K_M para que o LocalThings assine um certificado aceito pelo aparelho; a pedido de token será executada novamente.",
+      "callback_ca_rejected": "O aparelho voltou a ligar-se pela porta 8889, mas também recusou o certificado assinado pela AC14K_M. Cole um token obtido de outra forma e consulte o registo do Home Assistant para verificar o erro de negociação."
+    },
+    "abort": {
+      "already_configured": "O dispositivo já está configurado",
+      "already_in_progress": "O fluxo de configuração já está em curso",
+      "reconfigure_successful": "Endereço atualizado",
+      "no_entry_for_mac": "Nenhum aparelho configurado armazena esse endereço MAC",
+      "second_interface": "Outra interface de rede de um aparelho configurado, que ainda responde no endereço atual",
+      "reauth_successful": "O novo token de dispositivo funciona; o aparelho está a voltar a ligar-se.",
+      "reauth_unsupported": "Este aparelho não tem uma credencial para renovar aqui. Se ele parou de responder, remova-o e adicione-o novamente."
+    },
+    "progress": {
+      "probing": "A ligar a {host}. Isso pode levar alguns minutos se o aparelho demorar a responder.",
+      "legacy_token": "A aguardar {host} enviar um token de dispositivo ao Home Assistant pela porta 8889. Enquanto o Home Assistant aguarda, ative Remote Control, Smart Control ou Smart Connect conforme indicado no manual do seu modelo. Isso leva até um minuto e meio."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções do LocalThings",
+        "menu_options": {
+          "settings": "Definições do dispositivo",
+          "subdevices": "Subdispositivos",
+          "cloud_courses": "Transferir ciclos",
+          "forget_learned_modes": "Esquecer modos memorizados",
+          "debug_write": "Depuração: gravar num recurso",
+          "camera_casting": "Transmissão de câmaras",
+          "simple_popups": "Notificações pop-up",
+          "push_input_changes": "Mudanças de entrada instantâneas",
+          "wake_mac": "Endereço Wake-on-LAN",
+          "freezer_door": "Porta do congelador",
+          "power_correction": "Correção de potência"
+        }
+      },
+      "settings": {
+        "title": "Definições do dispositivo",
+        "description": "Alguns dispositivos aceitam certas gravações (por exemplo, a dosagem predefinida de detergente/amaciador numa máquina de lavar roupa) mesmo que indiquem que o controlo remoto está desativado. Por predefinição, o LocalThings bloqueia toda gravação com um erro claro sempre que o dispositivo indica que o controlo remoto está desativado, em vez de permitir que ele a rejeite silenciosamente. Ative esta opção apenas se confirmou que as gravações funcionam neste dispositivo com o controlo remoto desativado — caso contrário, trocará um erro claro por uma falha silenciosa.\n\nA hora estimada de conclusão é calculada a partir da chegada de cada leitura do tempo restante: ao segundo nos dispositivos que informam segundos e ao minuto mais próximo nos demais. Uma revisão menor que cerca de 5% do tempo restante é retida, no máximo até o valor de alteração mínima abaixo, reduzindo registos excessivos no histórico e no diário. Defina como 0 para comunicar todas as alterações.\n\nAlguns modelos informam um modo que nunca listam como compatível — por exemplo, um ar-condicionado no modo Silencioso que só oferece Desligado/Dormir/Rápido. O LocalThings memoriza qualquer modo assim que encontrar e continua a oferecê-lo, para que ele possa ser selecionado depois de o dispositivo o ter usado ao menos uma vez. Desative esta opção para oferecer apenas o que o dispositivo anuncia; use \"Esquecer modos memorizados\" no ecrã anterior para limpar o que já foi memorizado.\n\nUm aparelho de lavandaria com ciclos transferidos da nuvem recebe um lembrete aqui quando informa um ciclo que o Home Assistant ainda não pode oferecer — alguns aparelhos informam um mesmo que nunca tenha aberto o ecrã \"Transferir ciclos\" na aplicação SmartThings. Desative esta opção para interromper o lembrete e ocultar da lista de ciclos os ciclos transferidos já nomeados; nenhuma definição existente será perdida, e reativar a opção restaura tudo.",
+        "data": {
+          "bypass_remote_control_lock": "Permitir gravações mesmo quando o controlo remoto for informado como desativado",
+          "finish_time_hysteresis_minutes": "Conclusão estimada — alteração mínima (minutos)",
+          "learn_device_modes": "Memorizar modos informados pelo dispositivo, mas não anunciados",
+          "cloud_courses_enabled": "Oferecer ciclos transferidos",
+          "port_search": "Procurar o dispositivo quando a sua porta muda"
+        },
+        "data_description": {
+          "port_search": "Depois de desligar e voltar a ligar, alguns aparelhos regressam em portas novas, e o LocalThings procura então a nova entre as portas do dispositivo. «Só lenta» demora mais, mas convém a um aparelho que perde pedidos à velocidade normal. «Desativada» nunca procura, para uma rede que trata a procura como uma análise de portas."
+        }
+      },
+      "subdevices": {
+        "title": "Subdispositivos",
+        "description": "Alguns aparelhos expõem mais de um dispositivo: cada unidade interna de um sistema multi-split ou cada cavidade de um forno duplo. Outros informam um compartimento extra que não corresponde a um componente físico, aparecendo como um dispositivo duplicado ou vazio. Desmarque qualquer subdispositivo que não corresponda a algo no seu aparelho. O dispositivo será removido e a integração será recarregada sem ele; marque-o novamente para restaurá-lo.",
+        "data": {
+          "enabled_subdevices": "Manter estes subdispositivos"
+        }
+      },
+      "forget_learned_modes": {
+        "title": "Esquecer modos memorizados",
+        "description": "Memorizados atualmente: {codes}\n\nEstes são modos que o próprio dispositivo informou estar a usar sem listá-los como compatíveis, mantidos para que continuem selecionáveis. Esquecê-los resolve o problema se algum for inválido — qualquer modo que o dispositivo voltar a informar será memorizado novamente, a menos que também desative \"Memorizar modos informados pelo dispositivo, mas não anunciados\" nas Definições do dispositivo."
+      },
+      "debug_write": {
+        "title": "Depuração: gravar num recurso",
+        "description": "Ferramenta avançada para investigar o comportamento de gravação de cada dispositivo. Selecione o recurso (href) no qual pretende gravar ou escreva um personalizado que não esteja listado. Isso ignora o bloqueio por controlo remoto desativado e envia exatamente os campos fornecidos — pode desconfigurar o seu aparelho, então use com cuidado.",
+        "data": {
+          "href": "href do recurso"
+        }
+      },
+      "debug_edit": {
+        "title": "Gravação de depuração: {href}",
+        "description": "Valor atual de `{href}`:\n```\n{current_value}\n```\nIntroduza abaixo SOMENTE os campos que pretende alterar. O conteúdo será enviado ao dispositivo exatamente como foi inserido (uma atualização parcial); ele NÃO será combinado com os campos exibidos acima, então não cole o valor inteiro de volta. Atenção aos tipos: uma string numérica como \"1\" deve continuar entre aspas — um 1 sem aspas é enviado como inteiro, o que alguns dispositivos rejeitam.",
+        "data": {
+          "payload": "Dados a gravar"
+        }
+      },
+      "debug_result": {
+        "title": "Resultado da gravação de depuração",
+        "description": "O dispositivo devolveu o código CoAP {code}. A classe 2.xx significa que a gravação foi aceita; 4.xx/5.xx significa que foi rejeitada. O recurso agora contém:\n```\n{new_value}\n```\nSe o valor não mudou, o dispositivo provavelmente descartou a gravação. Escolha o que fazer a seguir:",
+        "menu_options": {
+          "debug_write": "Gravar em outro recurso",
+          "finish": "Concluir"
+        }
+      },
+      "cloud_manual": {
+        "title": "Transferir ciclos",
+        "description": "Este aparelho tem pelo menos {total} ciclo(s) transferido(s); {found} foram detetados até agora.\n\nAs definições de um ciclo transferido só ficam visíveis enquanto ele está carregado, e o aparelho nunca informa seus nomes. Para adicionar os que faltam ({pending}): na aplicação SmartThings (não no próprio aparelho), abra este aparelho e toque em \"Transferir ciclos\" — uma linha separada de \"Ciclo\", mais abaixo no ecrã, e a que importa aqui. Selecione cada programa transferido por vez, a aguardar alguns segundos em cada um para que o LocalThings possa detetá-lo, e depois volte aqui.\n\nDê a cada um o nome que pretende ver no Home Assistant. Deixe um nome em branco para manter esse ciclo fora da lista de ciclos. Os nomes devem ser únicos.\n\nO ciclo Transferir é o programa deste aparelho que executa um programa transferido. Ele é detetado automaticamente, mas confirme-o aqui antes de usar: selecionar um ciclo transferido grava esse código de programa no aparelho.",
+        "data": {
+          "download_course": "Código do programa de ciclo transferido"
+        }
+      },
+      "cloud_courses": {
+        "title": "Transferir ciclos",
+        "description": "A configuração guiada orienta-o: na aplicação SmartThings (não no próprio aparelho), abra este aparelho e toque em \"Transferir ciclos\" — uma linha separada de \"Ciclo\", mais abaixo no ecrã, e a que importa aqui. Escolha um ciclo ali, depois volte e dê-lhe um nome assim que for detetado, um de cada vez.\n\nEditar nomes mostra tudo o que foi detetado até agora de uma vez — use para renomear ou corrigir algo depois. Pode nomear de qualquer forma, mas um ciclo nomeado só fica disponível para seleção enquanto \"Oferecer ciclos transferidos\" estiver ativado nas Definições do dispositivo.",
+        "menu_options": {
+          "cloud_guided": "Configuração guiada",
+          "cloud_manual": "Editar nomes"
+        }
+      },
+      "cloud_wait": {
+        "title": "Transferir ciclos"
+      },
+      "cloud_name": {
+        "title": "Nomear este ciclo",
+        "description": "A posição \"Transferir ciclos\" do aparelho agora contém um novo ciclo (posição {slot}) e informa {remaining} restantes.\n\nDê-lhe o nome que pretende ver no Home Assistant; depois, no ecrã \"Transferir ciclos\" da aplicação SmartThings, escolha o próximo que ainda não esteja marcado como \"Transferido\". Deixe em branco para manter este ciclo fora da lista.\n\nNomeados até agora ({named} de {total}): {named_list}\n\nOs nomes devem ser únicos. Pode fechar esta janela quando quiser — os nomes são guardados à medida que avança.",
+        "data": {
+          "name": "Nome",
+          "download_course": "Código do programa de ciclo transferido"
+        }
+      },
+      "cloud_timeout": {
+        "title": "Nenhum ciclo selecionado",
+        "description": "Nada mudou no aparelho. Verifique se tocou em \"Transferir ciclos\" na aplicação SmartThings — uma linha separada de \"Ciclo\", mais abaixo no ecrã — e escolheu um que ainda não estivesse marcado como \"Transferido\", depois tocou em Concluído.\n\nNomeados até agora ({named} de {total}): {named_list}\n\nTudo o que foi nomeado até agora já está guardado.",
+        "menu_options": {
+          "cloud_guided": "Aguardar novamente",
+          "cloud_finish": "Concluir"
+        }
+      },
+      "camera_casting": {
+        "title": "Transmissão de câmaras com baixa latência",
+        "description": "Quando transmite uma câmara para esta TV, o Home Assistant normalmente serve-a pelo próprio stream, que a TV guarda em buffer por cerca de 20 segundos. Ative esta opção para que o LocalThings execute o ffmpeg e sirva a câmara diretamente, reduzindo o atraso para poucos segundos.\n\nIsso adiciona dois endpoints ao servidor web do Home Assistant. A TV abre o stream com uma ligação aleatória de uso único, porque não consegue iniciar sessão. Deixe desativado, a menos que transmita câmaras e o atraso importe: nada mais na TV precisa disso. Requer ffmpeg e uma URL do Home Assistant acessível pela TV.",
+        "data": {
+          "camera_casting": "Transmitir câmaras pelo LocalThings (ffmpeg)"
+        }
+      },
+      "simple_popups": {
+        "title": "Notificações pop-up",
+        "description": "Algumas TVs de 2024 e 2025 aceitam as mensagens enviadas à entidade Notificações, mas nunca as exibem. Se a sua faz isso, ative esta opção. O LocalThings passa a mostrar cada mensagem como um pop-up simples que se fecha sozinho após alguns segundos.\n\nDeixe-a desativada se as notificações já aparecem na sua TV.",
+        "data": {
+          "simple_popups": "Mostrar notificações como pop-ups simples"
+        }
+      },
+      "push_input_changes": {
+        "title": "Mudanças de entrada instantâneas",
+        "description": "Com esta opção ativada, o Home Assistant mostra uma mudança de entrada desta TV em cerca de um segundo, em vez de esperar a próxima consulta.\n\nA TV envia essas mudanças para um único destinatário. Enquanto esta opção estiver ativada, esse destinatário é o Home Assistant, então o app SmartThings deixa de receber as mudanças de entrada e de reprodução desta TV. Depois de desativá-la, desligue e ligue a TV novamente para que o app SmartThings volte a recebê-las.",
+        "data": {
+          "push_input_changes": "Enviar mudanças de entrada ao Home Assistant"
+        }
+      },
+      "wake_mac": {
+        "title": "Endereço Wake-on-LAN",
+        "description": "O LocalThings liga este dispositivo enviando um pacote Wake-on-LAN a todos os endereços MAC que conhece dele. Se ele não ligar, indique o endereço MAC que funciona, e o pacote será enviado apenas a esse. Deixe em branco para escolher automaticamente.",
+        "data": {
+          "wake_mac": "Endereço MAC"
+        }
+      },
+      "freezer_door": {
+        "title": "Porta do congelador",
+        "description": "Ative apenas se a porta do congelador aparecer como aberta quando só a do frigorífico está aberta, e como fechada quando as duas estão abertas. O LocalThings então descobre o estado real da porta do congelador a partir das duas leituras. Esse estado passa a ser atualizado cerca de 2 segundos depois.",
+        "data": {
+          "freezer_door_xor": "Descobrir a porta do congelador pelas leituras das duas portas"
+        }
+      },
+      "power_correction": {
+        "title": "Correção de potência",
+        "description": "Alguns frigoríficos informam cerca de 15 vezes mais potência do que consomem. O LocalThings compara a potência com o contador de energia, o que leva pelo menos um dia, e pergunta antes de corrigir qualquer coisa.\n\nFator em uso: {factor}\n\nAtivar ou desativar a correção causa um salto no histórico de potência. Medir de novo descarta o fator e mostra a potência sem correção até aceitar um novo.",
+        "data": {
+          "power_correction": "Corrigir a potência quando aparecer alta demais",
+          "restart_power_calibration": "Descartar o fator e medir de novo"
+        }
+      }
+    },
+    "error": {
+      "empty_payload": "Introduza pelo menos um campo para gravar.",
+      "write_failed": "A gravação falhou. Consulte os registos do Home Assistant para obter detalhes.",
+      "cloud_course_name_duplicate": "Dois ciclos têm o mesmo nome. Os nomes devem ser únicos.",
+      "cloud_course_unknown_course": "Esse programa não está entre os oferecidos por este aparelho. Escolha um da lista.",
+      "invalid_mac": "Introduza um endereço MAC como 12:34:56:78:9a:bc."
+    },
+    "abort": {
+      "not_loaded": "Este dispositivo ainda não está ligado. Tente novamente quando ele terminar de carregar."
+    },
+    "progress": {
+      "cloud_wait": "Na aplicação SmartThings (não no próprio aparelho), abra este aparelho e toque em \"Transferir ciclos\" — uma linha separada de \"Ciclo\", mais abaixo no ecrã, que lista apenas os ciclos que podem ser detetados aqui. Escolha um que ainda não esteja marcado como \"Transferido\" e toque em Concluído.\n\nO aparelho não precisa estar por perto nem executando o ciclo — basta estar ligado e ligado.\n\nNomeados até agora ({named} de {total}): {named_list}\n\nPode fechar esta janela a qualquer momento — os nomes são guardados à medida que avança."
+    }
+  },
+  "issues": {
+    "device_gap": {
+      "title": "Cobertura incompleta de funções para {device_name}",
+      "description": "Este dispositivo não tem cobertura completa de funções. O tipo de aparelho não foi reconhecido ou alguns recursos que ele expõe ainda não foram mapeados. Continuará a funcionar com o que já é compatível. Primeiro, atualize o LocalThings para a versão mais recente e reinicie o Home Assistant, pois este dispositivo talvez já seja compatível. Pode ajudar a ampliar o suporte: aceda a Definições > Dispositivos e serviços > {device_name} > menu (canto superior direito) > Transferir diagnóstico e anexe o ficheiro a uma issue com o modelo indicado na ligação."
+    },
+    "likely_stuck": {
+      "title": "{device_name} continua a recusar ligações",
+      "description": "{device_name} está na rede mas recusou todas as ligações durante vários minutos, por isso o seu módulo de rede provavelmente está bloqueado. O LocalThings passa a tentar com menos frequência e as suas entidades ficam indisponíveis até o aparelho aceitar uma ligação.\n\nDesligue o aparelho da tomada durante 30 segundos e volte a ligá-lo. Este aviso desaparece quando o LocalThings se ligar.\n\nSe continuar a acontecer, comunique-o com um download de diagnóstico: Definições > Dispositivos e serviços > {device_name} > menu (canto superior direito) > Transferir diagnóstico."
+    },
+    "cloud_courses_undiscovered": {
+      "title": "Ciclos transferidos não configurados para {device_name}",
+      "description": "{device_name} tem {pending} de {total} ciclo(s) transferido(s) que o Home Assistant ainda não pode oferecer. Um ciclo transferido só pode ser usado depois de o aparelho ser detetado com ele carregado — no ecrã \"Transferir ciclos\" da aplicação SmartThings, não no ecrã \"Ciclo\" — e de lhe ter dado um nome.\n\nPara configurá-los, aceda a Definições > Dispositivos e serviços > LocalThings > {device_name} > Configurar > Transferir ciclos e siga as instruções.\n\nNão usa ciclos transferidos? Aceda Configurar > Definições do dispositivo e desative \"Oferecer ciclos transferidos\" para silenciar este lembrete permanentemente."
+    },
+    "removed_entities": {
+      "title": "Entidades removidas de {device_name}",
+      "description": "O LocalThings removeu de {device_name} entidades que já não fornece, geralmente porque nesta versão elas passaram a ser outro tipo de entidade. Estas automações e scripts ainda fazem referência a elas:\n\n{entities}\n\nAtualize-os para usar as entidades substitutas na página do dispositivo e depois dispense este aviso."
+    },
+    "freezer_door_encoded": {
+      "title": "A porta do congelador de {device_name} pode estar incorreta",
+      "fix_flow": {
+        "step": {
+          "freezer_open": {
+            "title": "Verificar a porta do congelador de {device_name}",
+            "description": "Sempre que a porta do frigorífico abre ou fecha, a porta do congelador também muda no Home Assistant. Alguns frigoríficos informam as portas dessa forma, e o LocalThings consegue descobrir a partir disso o estado real da porta do congelador.\n\nUm teste rápido mostra se o seu é um deles. Abra apenas a porta do congelador, deixe-a aberta e continue. A verificação leva alguns segundos."
+          },
+          "both_open": {
+            "title": "Verificar a porta do congelador de {device_name}",
+            "description": "Deixe a porta do congelador aberta, abra também a do frigorífico e continue."
+          }
+        },
+        "error": {
+          "fridge_open": "A porta do frigorífico aparece como aberta. Feche-a, deixe a do congelador aberta e tente novamente.",
+          "freezer_closed": "A porta do congelador ainda não aparece como aberta. Abra-a e tente novamente.",
+          "fridge_closed": "A porta do frigorífico ainda não aparece como aberta. Mantenha as duas portas abertas e tente novamente.",
+          "unsettled": "As portas mudaram durante o teste. Deixe-as como estão e tente novamente.",
+          "cannot_read": "O LocalThings não conseguiu ler as portas. Verifique se o frigorífico está ligado e tente novamente."
+        },
+        "abort": {
+          "not_encoded": "A porta do congelador aparece como aberta com as duas portas abertas, então este frigorífico não informa as portas dessa forma. Nada foi alterado e o LocalThings não perguntará novamente.\n\nAinda pode alterar isso para {device_name} em Configurar > Porta do congelador.",
+          "not_loaded": "Este dispositivo ainda não está ligado. Tente novamente quando ele terminar de carregar."
+        }
+      }
+    },
+    "power_too_high": {
+      "title": "A potência de {device_name} aparece alta demais",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Corrigir a potência de {device_name}?",
+            "description": "Este frigorífico informa cerca de {factor} vezes mais potência do que resulta do próprio contador de energia. Em média, ele informou {reported} W, enquanto o contador indica cerca de {counted} W.\n\nO LocalThings pode dividir a potência por esse fator. O histórico de potência mostrará então uma queda repentina, porque os valores já registados não mudam. O total de energia continua igual.\n\nO LocalThings continua a melhorar o fator durante alguns dias e depois já não o altera. Pode desativar a correção em Configurar > Correção de potência.",
+            "menu_options": {
+              "apply": "Corrigir a potência",
+              "decline": "Deixar como está e não perguntar de novo"
+            }
+          }
+        },
+        "abort": {
+          "not_needed": "As leituras mais recentes já não mostram uma potência demasiado alta, então nada foi alterado.",
+          "not_loaded": "Este dispositivo ainda não está ligado. Tente novamente quando ele terminar de carregar."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "range_unit_unavailable": {
+      "message": "Ative o controlo remoto e aguarde até que o forno e o placa estejam inativos antes de alterar a unidade."
+    },
+    "cleaning_requires_off": {
+      "message": "Desligue o ar-condicionado antes de iniciar um ciclo de limpeza."
+    },
+    "cleaning_power_updating": {
+      "message": "Aguarde a atualização do estado do ar-condicionado e tente novamente."
+    },
+    "cleaning_power_unknown": {
+      "message": "Não foi possível confirmar o estado do ar-condicionado. Verifique a ligação e tente novamente."
+    },
+    "freeze_wash_not_idle": {
+      "message": "Aguarde até que o Freeze Wash esteja inativo antes de iniciá-lo novamente."
+    },
+    "remote_control_disabled": {
+      "message": "O controlo remoto está desativado neste dispositivo. Consulte o manual do aparelho para saber como ativá-lo antes de controlar o aparelho pelo Home Assistant."
+    },
+    "oven_mode_idle_not_selectable": {
+      "message": "NoOperation é o estado informado pelo forno quando está inativo. Ele não pode ser selecionado como modo; cancele a cozedura no painel do forno."
+    },
+    "debug_payload_empty": {
+      "message": "Os dados da gravação de depuração devem ser um objeto não vazio."
+    },
+    "debug_batch_too_many_elements": {
+      "message": "Os dados de um lote devem ter entre 1 e {max} elementos."
+    },
+    "debug_batch_element_invalid": {
+      "message": "Cada elemento do lote deve ser um objeto com um href e, se presente, um rep que seja um objeto."
+    },
+    "resource_href_required": {
+      "message": "É necessário informar o href de um recurso."
+    },
+    "write_href_query": {
+      "message": "Uma gravação não pode conter uma consulta: {href} tem uma. Grave no caminho sem ela."
+    },
+    "bubble_soak_unavailable_for_cycle": {
+      "message": "O molho com bolhas não está disponível no ciclo selecionado."
+    },
+    "quick_drive_unavailable_for_cycle": {
+      "message": "QuickDrive não está disponível para o ciclo selecionado."
+    },
+    "pre_wash_unavailable_for_cycle": {
+      "message": "A pré-lavagem não está disponível no ciclo selecionado."
+    },
+    "intensive_unavailable_for_cycle": {
+      "message": "A lavagem intensiva não está disponível no ciclo selecionado."
+    },
+    "command_failed": {
+      "message": "O comando para {href} falhou mesmo após voltar a ligar: {error}"
+    },
+    "cook_start_unconfirmed": {
+      "message": "Não foi possível confirmar o início da cozedura, e a tentativa não foi repetida. Verifique o aparelho antes de tentar novamente. Detalhes: {error}"
+    },
+    "command_refused": {
+      "message": "O aparelho recusou o comando para {href}: {error}"
+    },
+    "command_not_confirmed": {
+      "message": "O comando para {href} foi enviado com o controlo remoto desativado, mas o aparelho ainda não mostra a alteração. Se ela não ocorrer, ative o controlo remoto no aparelho."
+    },
+    "debug_read_failed": {
+      "message": "A leitura de {href} falhou: {error}"
+    },
+    "observe_duration_out_of_range": {
+      "message": "A duração deve ser superior a 0 e de no máximo {max} segundos."
+    },
+    "observe_not_supported": {
+      "message": "A interface deste aparelho não permite observar recursos."
+    },
+    "observe_query_while_observed": {
+      "message": "{href} já está a ser observado por esta integração, então não pode ser observado novamente com uma consulta."
+    },
+    "observe_in_progress": {
+      "message": "{href} já está a ser observado por outra chamada. Aguarde a conclusão."
+    },
+    "debug_observe_failed": {
+      "message": "A observação de {href} falhou: {error}"
+    },
+    "debug_too_many_writes": {
+      "message": "Forneça entre 1 e 10 gravações."
+    },
+    "debug_settle_out_of_range": {
+      "message": "settle deve estar entre 0 e 30 segundos."
+    },
+    "debug_verify_after_out_of_range": {
+      "message": "verify_after deve estar entre 0 e 60 segundos."
+    },
+    "service_device_target_invalid": {
+      "message": "Este serviço exige exatamente um dispositivo de destino."
+    },
+    "service_device_not_found": {
+      "message": "Nenhum dispositivo correspondente foi encontrado para esse destino."
+    },
+    "service_device_not_loaded": {
+      "message": "Este dispositivo ainda não está ligado. Tente novamente quando ele terminar de carregar."
+    },
+    "cook_start_not_supported": {
+      "message": "Este aparelho não informa nenhum modo de cozedura que possa ser iniciado remotamente, então não pode ser iniciado pelo Home Assistant."
+    },
+    "cook_start_not_idle": {
+      "message": "O aparelho já está a cozinhar. Pare-o primeiro ou altere a temperatura de ajuste e o tempo de cozedura durante a execução."
+    },
+    "cook_mode_required": {
+      "message": "Escolha um modo de cozedura primeiro. Este aparelho pode ser iniciado em: {startable}."
+    },
+    "cook_mode_not_startable": {
+      "message": "{mode} não pode ser iniciado remotamente neste aparelho. Ele pode ser iniciado em: {startable}."
+    },
+    "cook_mode_unavailable": {
+      "message": "{mode} não está disponível nesta cavidade no momento. Ela pode iniciar: {startable}."
+    },
+    "cook_temperature_not_supported": {
+      "message": "{mode} não aceita temperatura."
+    },
+    "cook_temperature_required": {
+      "message": "{mode} exige uma temperatura."
+    },
+    "cook_temperature_not_a_choice": {
+      "message": "{mode} aceita apenas {choices}."
+    },
+    "cook_temperature_out_of_range": {
+      "message": "{mode} aceita uma temperatura de {min} a {max}."
+    },
+    "cook_duration_not_supported": {
+      "message": "{mode} não aceita tempo de cozedura."
+    },
+    "cook_duration_required": {
+      "message": "{mode} exige um tempo de cozedura."
+    },
+    "cook_duration_out_of_range": {
+      "message": "{mode} aceita um tempo de cozedura de {min} a {max}."
+    },
+    "extra_rinse_unavailable_for_cycle": {
+      "message": "O enxaguamento extra não está disponível no ciclo selecionado."
+    },
+    "paired_hood_fan_off": {
+      "message": "Ligue o ventilador do exaustor antes de definir o temporizador de desativação."
+    },
+    "vacuum_unsupported_fan_speed": {
+      "message": "Este robô aspirador não suporta a potência de sucção {fan_speed}."
+    },
+    "vacuum_unsupported_command": {
+      "message": "Este robô aspirador não lista {command} entre os seus comandos suportados."
+    },
+    "vacuum_command_params": {
+      "message": "Os comandos do robô aspirador não aceitam parâmetros."
+    },
+    "media_option_not_supported": {
+      "message": "O dispositivo não oferece essa opção no momento."
+    },
+    "unknown_remote_command": {
+      "message": "Comando de controlo remoto desconhecido: {command}"
+    },
+    "remote_power_unavailable": {
+      "message": "O controlo de energia não está disponível para este dispositivo"
+    },
+    "tv_off": {
+      "message": "A TV está desligada. Ligue-a primeiro."
+    },
+    "wake_on_lan_failed": {
+      "message": "Não foi possível enviar o Wake-on-LAN para a TV: {error}"
+    },
+    "unsupported_media_type": {
+      "message": "Esta TV pode reproduzir canais, aplicações, imagens, ficheiros de vídeo, streams HLS, câmaras e vídeos do YouTube (channel, app, image, video, url ou youtube), não {media_type}."
+    },
+    "invalid_channel_number": {
+      "message": "{channel} não é um número de canal; use dígitos como 5 ou 5-1."
+    },
+    "invalid_app_id": {
+      "message": "Indique o id da aplicação (por exemplo, kIciSQlYEM.plex) ou o nome de uma aplicação que a TV já executou."
+    },
+    "search_unsupported": {
+      "message": "Este dispositivo não pode pesquisar; apenas TVs Samsung podem."
+    },
+    "invalid_media_url": {
+      "message": "{url} não é uma ligação http(s) para uma imagem, um ficheiro de vídeo ou um stream HLS, nem uma ligação ou id de vídeo do YouTube (streams MJPEG e manifestos DASH .mpd não são suportados)."
+    },
+    "cast_unsupported": {
+      "message": "Este dispositivo não pode mostrar imagens nem reproduzir vídeos do YouTube."
+    },
+    "notify_unsupported": {
+      "message": "Este dispositivo não pode mostrar notificações."
+    },
+    "notify_message_empty": {
+      "message": "A mensagem da notificação está vazia."
+    },
+    "audio_notification_unsupported": {
+      "message": "Este dispositivo não pode reproduzir notificações de áudio."
+    },
+    "audio_notification_media_type": {
+      "message": "A soundbar reproduz áudio como notificação (music, url ou um tipo audio/*), não {media_type}."
+    },
+    "audio_notification_invalid_url": {
+      "message": "{url} não é uma ligação http(s) para um ficheiro de áudio."
+    },
+    "audio_notification_conversion_failed": {
+      "message": "Não foi possível converter o áudio para a soundbar: {error}"
+    },
+    "audio_notification_no_url": {
+      "message": "O Home Assistant não tem uma URL local da qual a soundbar possa transferir o áudio. Defina a URL da rede local em Definições > Sistema > Rede."
+    },
+    "settings_unsupported": {
+      "message": "Este dispositivo não tem um menu de definições de TV para controlar."
+    },
+    "apps_unsupported": {
+      "message": "Este dispositivo não mantém uma lista de aplicações de TV."
+    },
+    "invalid_ask": {
+      "message": "extra.ask deve ser true ou false, não {value}."
+    },
+    "camera_timeout": {
+      "message": "A câmara {camera} demorou demais para responder."
+    },
+    "wake_on_lan_no_route": {
+      "message": "Não foi possível enviar o Wake-on-LAN para a TV: nenhuma rota de rede para {targets}."
+    },
+    "setpoint_not_adjustable": {
+      "message": "A bomba de calor não aceita uma temperatura definida no modo atual. Mude a zona para Aquecer para definir uma."
+    }
+  },
+  "selector": {
+    "instance_name": {
+      "options": {
+        "freezer": "Congelador",
+        "cooler": "Frigorífico",
+        "top": "Compartimento superior",
+        "middle": "Compartimento intermediário",
+        "bottom": "Compartimento inferior",
+        "onedoor": "Compartimento de kimchi",
+        "winecellar_top": "Zona de vinhos superior",
+        "winecellar_bottom": "Zona de vinhos inferior",
+        "door_freezer": "Porta do congelador",
+        "door_cooler": "Porta do frigorífico",
+        "door_fridge": "Porta do frigorífico",
+        "door_cvroom": "Porta da zona flexível",
+        "door_midroom": "Porta do compartimento intermediário",
+        "door_winecellar": "Porta da adega",
+        "door_onedoorfreezer": "Porta principal",
+        "door_onedoorkimchi": "Porta principal",
+        "ice_maker": "Máquina de gelo",
+        "cubed_ice": "Gelo em cubos",
+        "ice_bites": "Ice Bites",
+        "whiskey_ice_ball": "Gelo em esferas"
+      }
+    },
+    "port_search": {
+      "options": {
+        "auto": "Automática",
+        "slow": "Só lenta",
+        "off": "Desativada"
+      }
+    }
+  },
+  "services": {
+    "start_cooking": {
+      "name": "Iniciar cozedura",
+      "description": "Iniciar a cozedura num forno, fogão ou micro-ondas. Só podem ser usados os modos que o próprio aparelho informa que podem ser iniciados remotamente, com os limites de temperatura e tempo de cada modo. O controlo remoto precisa estar ativado no aparelho, e ele deve estar inativo. Deixe todos os campos vazios para iniciar com os valores atuais das entidades de modo, temperatura de ajuste e tempo de cozedura; caso contrário, os campos omitidos usam os valores predefinidos do modo.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "O forno, fogão ou micro-ondas a iniciar."
+        },
+        "mode": {
+          "name": "Modo",
+          "description": "O modo de cozedura, conforme nomeado pelo aparelho (por exemplo, Bake ou ConvectionBake). Usa o modo predefinido do próprio aparelho se omitido."
+        },
+        "temperature": {
+          "name": "Temperatura",
+          "description": "Na unidade de temperatura do Home Assistant. Arredondada para o incremento do modo. Usa o valor predefinido do próprio modo se omitida. Omita para um modo sem temperatura."
+        },
+        "duration": {
+          "name": "Tempo de cozedura",
+          "description": "Duração da cozedura, incluindo o pré-aquecimento. Usa o valor predefinido do próprio modo se omitida."
+        }
+      }
+    },
+    "write_resource": {
+      "name": "Gravar recurso",
+      "description": "Enviar uma ou mais gravações diretas de representação parcial aos recursos OCF de um dispositivo, em ordem, com uma espera opcional entre etapas e uma releitura posterior ao final — para investigar o contrato de gravação de um dispositivo (issue #300), não para o controlo quotidiano. Isso ignora o bloqueio por controlo remoto desativado e todas as funções write_fn/validate_fn pelas quais passa uma gravação normal de entidade, enviando exatamente os campos fornecidos: pode desconfigurar o seu aparelho. Prefira uma entidade ou o painel de gravação de depuração no menu Configurar da integração para qualquer função já mapeada por ela.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "O aparelho no qual gravar ou um dos seus subdispositivos."
+        },
+        "writes": {
+          "name": "Gravações",
+          "description": "De 1 a 10 gravações a executar em ordem. Cada item precisa de href (o recurso canónico, por exemplo, /mode/vs/0) e payload (um objeto não vazio enviado sem alterações num POST de representação parcial, ou uma lista de elementos que contêm href e, opcionalmente, rep enviada sem alterações como um lote OCF Collection — o formato devolvido pela leitura de /device/0 e confirmado para iniciar a cozedura num forno; um elemento pode omitir rep, e os hrefs internos do lote nunca são reescritos, nem para um subdispositivo); settle é o número de segundos a aguardar após essa gravação antes de iniciar a próxima (0-30, predefinição 0); readback (predefinição true) indica se o recurso deve ser lido imediatamente para preencher os campos \"after\"/\"changed\". Defina como false numa placa que aceita uma gravação e depois a reverte — em alguns firmwares, o próprio GET imediato causa a reversão, então mantê-lo ativado torna a releitura parte do experimento. Sem ela, \"changed\" devolve null e verify_after é a única verificação."
+        },
+        "hold_session_lock": {
+          "name": "Manter a sessão durante toda a sequência",
+          "description": "Manter a sessão do dispositivo durante toda a sequência, incluindo as esperas, para que nenhuma outra operação — uma consulta periódica ou a gravação de outra entidade — ocorra entre duas etapas e dificulte identificar a qual gravação o aparelho reagiu. Ativado por predefinição. Desativar esta opção adquire a sessão a cada gravação e a liberta durante as esperas, permitindo que as entidades continuem a atualizar durante uma sequência longa, mas sem essa certeza."
+        },
+        "verify_after": {
+          "name": "Verificar após",
+          "description": "Segundos a aguardar após o término de toda a sequência antes de reler cada href acessado, para verificar se os valores foram mantidos ou revertidos pela placa. 0 (predefinição) ignora a verificação."
+        }
+      }
+    },
+    "read_resource": {
+      "name": "Ler recurso",
+      "description": "Ler diretamente os recursos OCF de um dispositivo, sem passar pelo modelo de entidades desta integração. Indique um href para executar um GET diretamente no dispositivo — sem usar o cache, que pode estar desatualizado em até um intervalo de consulta — ou omita para obter os dados em cache de todos os recursos que esta integração acompanha atualmente nesse dispositivo.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "O aparelho do qual ler ou um dos seus subdispositivos."
+        },
+        "href": {
+          "name": "href do recurso",
+          "description": "href canónico do recurso a ler (por exemplo, /mode/vs/0). Adicione uma consulta após ? para enviá-la com o GET, por exemplo, /device/1?if=oic.if.b, com & entre os parâmetros. Omita para obter os dados em cache de todos os recursos acompanhados em vez de executar um GET direto."
+        },
+        "timeout": {
+          "name": "Tempo limite",
+          "description": "Segundos permitidos para a leitura, 10 por predefinição. Um valor maior também remove o limite de tamanho de 64 KB, para um recurso grande como uma transferência de ficheiro. A consulta periódica e os comandos aguardam enquanto ela ocorre."
+        },
+        "save_to_file": {
+          "name": "Guardar ficheiros",
+          "description": "Guarda cada ficheiro devolvido pela leitura na pasta localthings_downloads do diretório de configuração do Home Assistant e lista na resposta os ficheiros guardados em vez do conteúdo deles."
+        }
+      }
+    },
+    "observe_resource": {
+      "name": "Observar recurso",
+      "description": "Subscrever um dos recursos OCF de um dispositivo com CoAP OBSERVE por um período e devolver todas as notificações enviadas junto com um GET simples do mesmo recurso. Para encontrar campos que um dispositivo só envia em notificações, não para uso quotidiano. As consultas periódicas e gravações continuam durante a escuta. Indisponível em aparelhos que usam TCP 8888.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "O aparelho a observar ou um dos seus subdispositivos."
+        },
+        "href": {
+          "name": "href do recurso",
+          "description": "href canónico do recurso a observar (por exemplo, /energy/consumption/vs/0). Adicione uma consulta após ? para enviá-la com a subscrição, como em Ler recurso."
+        },
+        "duration": {
+          "name": "Duração",
+          "description": "Quantidade de segundos a escutar, até 120."
+        }
+      }
+    },
+    "forget_known_apps": {
+      "name": "Esquecer apps de TV aprendidos",
+      "description": "Apaga os apps que foram vistos em execução numa TV, que a seleção Abrir aplicação e media_player.play_media oferecem pelo nome. Os ecrãs integrados permanecem. Os apps são aprendidos de novo à medida que a TV os mostra, começando pelo que está aberto agora.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "A TV cujos apps aprendidos serão esquecidos."
+        }
+      }
+    },
+    "search": {
+      "name": "Pesquisar na TV",
+      "description": "Abre uma pesquisa numa TV Samsung: o YouTube abre nos resultados; os outros sites abrem no navegador da TV.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "A TV em que pesquisar."
+        },
+        "query": {
+          "name": "Consulta",
+          "description": "O que pesquisar."
+        },
+        "site": {
+          "name": "Site",
+          "description": "Onde pesquisar. Por predefinição é o YouTube."
+        }
+      }
+    },
+    "open_settings": {
+      "name": "Abrir uma página de definições da TV",
+      "description": "Abre uma página do menu de definições de uma TV Samsung. A lista vem do firmware da Samsung; nem toda TV tem todas as páginas, e outro id de página pode ser escrito.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "A TV em que abrir a página."
+        },
+        "page": {
+          "name": "Página",
+          "description": "A página de definições a abrir."
+        }
+      }
+    },
+    "set_sleep_timer": {
+      "name": "Definir o desligar automático da TV",
+      "description": "Desliga uma TV Samsung após esse número de minutos; 0 desativa o desligar automático. A TV não informa o tempo restante, então consulte o menu dela (Geral, Gestor do sistema, Hora, Desligar automático).",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "A TV em que definir o desligar automático."
+        },
+        "minutes": {
+          "name": "Minutos",
+          "description": "Minutos até a TV desligar; 0 desativa o desligar automático."
+        }
+      }
+    }
+  }
+}
