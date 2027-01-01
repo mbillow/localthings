@@ -3307,6 +3307,10 @@
           "retry_probe": "Újra",
           "user": "Másik cím megadása"
         }
+      },
+      "discovery_confirm": {
+        "title": "Samsung készülék található",
+        "description": "A Home Assistant azt látta, hogy egy készülék csatlakozott a hálózathoz a következő címen: {host}. Beállítja a LocalThings segítségével?"
       }
     },
     "error": {
@@ -3347,7 +3351,8 @@
       "no_entry_for_mac": "Egyik konfigurált készülékhez sem tartozik ez a MAC-cím",
       "second_interface": "Egy már konfigurált készülék másik hálózati csatolója; a készülék a jelenlegi címén továbbra is válaszol",
       "reauth_successful": "Az új eszköztoken működik; a készülék újracsatlakozik.",
-      "reauth_unsupported": "Ennek a készüléknek nincs itt megújítható hitelesítő adata. Ha már nem válaszol, távolítsa el, és adja hozzá újra."
+      "reauth_unsupported": "Ennek a készüléknek nincs itt megújítható hitelesítő adata. Ha már nem válaszol, távolítsa el, és adja hozzá újra.",
+      "not_an_appliance": "Ezen a címen semmi sem válaszolt, amivel a LocalThings kommunikálni tudna."
     },
     "progress": {
       "probing": "Csatlakozás ehhez: {host}. Ha a készülék lassan válaszol, ez néhány percig is eltarthat, ha pedig a LocalThingsnek meg kell keresnie a portját, akár körülbelül ötig.",

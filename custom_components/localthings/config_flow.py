@@ -19,7 +19,12 @@ from functools import partial
 from typing import TYPE_CHECKING, Any, cast
 
 from homeassistant import config_entries
-from homeassistant.config_entries import SOURCE_DHCP, SOURCE_REAUTH, ConfigFlowResult
+from homeassistant.config_entries import (
+    SOURCE_DHCP,
+    SOURCE_IGNORE,
+    SOURCE_REAUTH,
+    ConfigFlowResult,
+)
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import format_mac
@@ -1496,6 +1501,12 @@ def _probe_psk(
 # How long a submitted form waits for its probe before showing progress. Reverse
 # proxies often drop a request after 60 s, and a probe can take longer (#1302).
 _SUBMIT_WAIT_S = 5.0
+# A sighting that answered nothing is looked at again every `_DHCP_RETRY_EVERY_S`
+# for `_DHCP_RETRY_FOR_S`: an appliance takes its lease before its local API is
+# up, and Home Assistant doesn't repeat a sighting until it restarts.
+_DHCP_PENDING = f"{DOMAIN}_dhcp_pending"
+_DHCP_RETRY_EVERY_S = 30.0
+_DHCP_RETRY_FOR_S = 300.0
 
 # What a submitted step ends in: a result, or a call that makes one as it is
 # shown. Claiming a unique ID needs the second: a browser that went away during
@@ -1688,7 +1699,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         certificate_entries = [
             entry
             for entry in existing
-            if entry.data.get(CONF_AUTH_CARRIER, AUTH_CERTIFICATE) == AUTH_CERTIFICATE
+            if entry.source != SOURCE_IGNORE
+            and entry.data.get(CONF_AUTH_CARRIER, AUTH_CERTIFICATE) == AUTH_CERTIFICATE
         ]
         has_creds = bool(certificate_entries)
 
@@ -2428,10 +2440,12 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             ),
             None,
         )
+        if entry is None and not self._is_registered(mac):
+            return await self._async_discovered(discovery_info, mac)
         if entry is None or entry.unique_id is None:
-            # The registry carries this MAC or HA would not have matched it,
-            # so the entry behind it predates CONF_MAC being stored. It picks
-            # the address up on its next successful poll instead.
+            # The registry carries this MAC, so the entry behind it predates
+            # CONF_MAC being stored. It picks the address up on its next
+            # successful poll instead.
             _LOGGER.debug("DHCP sighting of %s matches no entry that stores a MAC", mac)
             return self.async_abort(reason="no_entry_for_mac")
 
@@ -2458,6 +2472,60 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         ):
             self.hass.config_entries.async_schedule_reload(entry.entry_id)
         return self.async_abort(reason="already_configured")
+
+    def _is_registered(self, mac: str) -> bool:
+        """Whether a device of this integration already has this MAC."""
+        device = dr.async_get(self.hass).async_get_device(
+            connections={(dr.CONNECTION_NETWORK_MAC, mac)}
+        )
+        if device is None:
+            return False
+        own = {entry.entry_id for entry in self.hass.config_entries.async_entries(DOMAIN)}
+        return bool(own & device.config_entries)
+
+    async def _async_discovered(self, sighting: DhcpServiceInfo, mac: str) -> ConfigFlowResult:
+        """Offer a sighted address that answers like an appliance.
+
+        The manifest matches Samsung hostnames, so a phone or a TV can arrive
+        here too: only an address LocalThings can talk to is offered. One that
+        answers nothing is looked at again in the background for a few
+        minutes (see `_retry_sighting`), and one that turns out to be an
+        appliance already set up is not offered.
+        """
+        host = sighting.ip
+        if _host_is_configured(self.hass, host):
+            return self.async_abort(reason="already_configured")
+        await self.async_set_unique_id(f"dhcp_{mac}")
+        self._abort_if_unique_id_configured()
+        if mac in self.hass.data.get(_DHCP_PENDING, {}):
+            return self.async_abort(reason="not_an_appliance")
+        scan = await self.hass.async_add_executor_job(probing.look, host)
+        if not probing.answered(scan):
+            _LOGGER.debug("DHCP sighting of %s at %s answers nothing yet", mac, host)
+            self._retry_sighting(sighting, mac)
+            return self.async_abort(reason="not_an_appliance")
+        if _is_set_up(self.hass, scan):
+            return self.async_abort(reason="already_configured")
+        self._host = host
+        self.context["title_placeholders"] = {"host": host}
+        return await self.async_step_discovery_confirm()
+
+    @callback
+    def _retry_sighting(self, sighting: DhcpServiceInfo, mac: str) -> None:
+        self.hass.data.setdefault(_DHCP_PENDING, {})[mac] = self.hass.async_create_background_task(
+            _retry_sighting(self.hass, sighting, mac), f"{DOMAIN} dhcp retry {mac}"
+        )
+
+    async def async_step_discovery_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Set up the appliance a DHCP sighting found, from its address."""
+        if user_input is None:
+            return self.async_show_form(
+                step_id="discovery_confirm",
+                description_placeholders={"host": self._host},
+            )
+        return await self.async_step_user({CONF_HOST: self._host})
 
     async def _second_interface(
         self, entry: config_entries.ConfigEntry, sighting: DhcpServiceInfo
@@ -2716,6 +2784,54 @@ def _identity_matches(entry: config_entries.ConfigEntry, info: dict, host: str) 
     # strand exactly the boards that exception exists to rescue. It still
     # takes an answer as identity-less as the entry is.
     return stored_serial is None or (_host_keyed(entry) and probed_key == host)
+
+
+def _host_is_configured(hass: HomeAssistant, host: str) -> bool:
+    return any(
+        entry.data.get(CONF_HOST) == host for entry in hass.config_entries.async_entries(DOMAIN)
+    )
+
+
+def _is_set_up(hass: HomeAssistant, scan: probing.HostProbe) -> bool:
+    """Whether the appliance that answered the look already has an entry.
+
+    Its plaintext device ID is compared with the entries' own, so one seen on
+    a second network interface, or at an address no entry knows because none
+    stored a MAC, is recognized. An appliance that says nothing in plaintext
+    can't be, and is offered.
+    """
+    from .registry.identity import is_usable_device_id
+
+    device_id = scan.plaintext.device_id if scan.plaintext else None
+    if device_id is None or not is_usable_device_id(device_id):
+        return False
+    device_id = device_id.strip().lower()
+    return any(
+        device_id in (entry.data.get(CONF_OCF_DEVICE_ID), entry.data.get(CONF_DEVICE_KEY))
+        for entry in hass.config_entries.async_entries(DOMAIN)
+    )
+
+
+async def _retry_sighting(hass: HomeAssistant, sighting: DhcpServiceInfo, mac: str) -> None:
+    """Look at a sighted address every so often until it answers or time is up,
+    then send the sighting through the flow again."""
+    pending: dict[str, asyncio.Task] = hass.data.setdefault(_DHCP_PENDING, {})
+    try:
+        deadline = time.monotonic() + _DHCP_RETRY_FOR_S
+        while time.monotonic() < deadline:
+            await asyncio.sleep(_DHCP_RETRY_EVERY_S)
+            if _host_is_configured(hass, sighting.ip):
+                return
+            if probing.answered(await hass.async_add_executor_job(probing.look, sighting.ip)):
+                break
+        else:
+            _LOGGER.debug("DHCP sighting of %s at %s never answered; giving up", mac, sighting.ip)
+            return
+    finally:
+        pending.pop(mac, None)
+    await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_DHCP}, data=sighting
+    )
 
 
 def _is_entrys_appliance(entry: config_entries.ConfigEntry, info: dict, host: str) -> bool:

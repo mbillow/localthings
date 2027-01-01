@@ -3307,6 +3307,10 @@
           "retry_probe": "Spróbuj ponownie",
           "user": "Wpisz inny adres"
         }
+      },
+      "discovery_confirm": {
+        "title": "Znaleziono urządzenie Samsung",
+        "description": "Home Assistant zauważył, że urządzenie pod adresem {host} dołączyło do Twojej sieci. Skonfigurować je za pomocą LocalThings?"
       }
     },
     "error": {
@@ -3347,7 +3351,8 @@
       "no_entry_for_mac": "Żadne skonfigurowane urządzenie nie przechowuje tego adresu MAC",
       "second_interface": "Inny interfejs sieciowy skonfigurowanego urządzenia, które nadal odpowiada pod obecnym adresem",
       "reauth_successful": "Nowy token urządzenia działa; urządzenie ponownie się łączy.",
-      "reauth_unsupported": "To urządzenie nie ma tutaj poświadczeń do odnowienia. Jeśli przestało odpowiadać, usuń je i dodaj ponownie."
+      "reauth_unsupported": "To urządzenie nie ma tutaj poświadczeń do odnowienia. Jeśli przestało odpowiadać, usuń je i dodaj ponownie.",
+      "not_an_appliance": "Pod tym adresem nie odpowiedziało nic, z czym LocalThings mógłby się komunikować."
     },
     "progress": {
       "probing": "Łączenie z {host}. Może to potrwać kilka minut, jeśli urządzenie odpowiada powoli, a nawet około pięciu, jeśli LocalThings musi szukać jego portu.",

@@ -3307,6 +3307,10 @@
           "retry_probe": "Pokušaj ponovo",
           "user": "Unesi drugu adresu"
         }
+      },
+      "discovery_confirm": {
+        "title": "Pronađen Samsung uređaj",
+        "description": "Home Assistant je video da se uređaj na adresi {host} pridružio vašoj mreži. Želite li da ga podesite pomoću LocalThings?"
       }
     },
     "error": {
@@ -3347,7 +3351,8 @@
       "no_entry_for_mac": "Nijedan konfigurisani uređaj ne čuva tu MAC adresu",
       "second_interface": "Drugi mrežni interfejs konfigurisanog uređaja, koji i dalje odgovara na trenutnoj adresi",
       "reauth_successful": "Novi token uređaja radi; uređaj se ponovo povezuje.",
-      "reauth_unsupported": "Ovaj uređaj nema kredencijal koji se ovde može obnoviti. Ako je prestao da odgovara, uklonite ga i ponovo ga dodajte."
+      "reauth_unsupported": "Ovaj uređaj nema kredencijal koji se ovde može obnoviti. Ako je prestao da odgovara, uklonite ga i ponovo ga dodajte.",
+      "not_an_appliance": "Na toj adresi nije odgovorilo ništa sa čime LocalThings može da komunicira."
     },
     "progress": {
       "probing": "Povezivanje sa {host}. Ovo može da potraje nekoliko minuta ako uređaj sporo odgovara, i do oko pet ako LocalThings mora da traži njegov port.",
