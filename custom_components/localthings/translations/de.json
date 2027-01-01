@@ -3314,7 +3314,7 @@
       },
       "scan_results": {
         "title": "Gefundene Geräte",
-        "description": "Haken Sie die Geräte an, die eingerichtet werden sollen. Das erste öffnet sich jetzt, jedes weitere wartet unter „Entdeckt“. Um ein Gerät hinzuzufügen, das nicht aufgeführt ist, beginnen Sie von vorn und geben Sie seine Adresse ein.",
+        "description": "Haken Sie die Geräte an, die eingerichtet werden sollen. Das erste öffnet sich jetzt, jedes weitere wartet unter „Entdeckt“. Eine mit (?) markierte Adresse hat geantwortet, sich aber nicht als Samsung-Gerät zu erkennen gegeben: Sie öffnet sich jetzt, wenn sie die erste ist, sonst wird sie ausgelassen. Um ein Gerät hinzuzufügen, das nicht aufgeführt ist, beginnen Sie von vorn und geben Sie seine Adresse ein.",
         "data": {
           "host": "IP-Adresse"
         },
@@ -3358,7 +3358,8 @@
       "callback_cert_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber das selbstsignierte Zertifikat von Home Assistant abgelehnt. Fügen Sie das AC14K_M-CA-Zertifikat und den Schlüssel ein, damit LocalThings ein akzeptiertes Zertifikat signieren kann; die Token-Anfrage wird dann erneut ausgeführt.",
       "callback_ca_rejected": "Das Gerät hat sich auf Port 8889 zurückgemeldet, aber auch das mit AC14K_M signierte Zertifikat abgelehnt. Fügen Sie ein auf anderem Weg beschafftes Token ein; der genaue Handshake-Fehler steht im Home Assistant-Protokoll.",
       "scan_empty": "Die Suche hat in den Subnetzen von Home Assistant kein Gerät gefunden. Prüfen Sie, ob das Gerät eingeschaltet und im selben Netzwerk ist, oder geben Sie seine IP-Adresse ein.",
-      "scan_range_too_large": "Eine Suche umfasst höchstens 1022 Adressen, also ein /22. Geben Sie einen kleineren Bereich ein, zum Beispiel 192.168.20.0/24."
+      "scan_range_too_large": "Eine Suche umfasst höchstens 1022 Adressen, also ein /22. Geben Sie einen kleineren Bereich ein, zum Beispiel 192.168.20.0/24.",
+      "scan_range_not_private": "Es können nur private Bereiche durchsucht werden: 10.0.0.0/8, 172.16.0.0/12 oder 192.168.0.0/16. Geben Sie einen Bereich darin ein, zum Beispiel 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Gerät ist bereits konfiguriert",

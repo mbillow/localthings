@@ -14,7 +14,7 @@ import socket
 import ssl
 import threading
 import time
-from collections.abc import Awaitable, Callable, Coroutine, Mapping
+from collections.abc import Awaitable, Callable, Coroutine, Iterable, Mapping
 from functools import partial
 from typing import TYPE_CHECKING, Any, cast
 
@@ -1516,6 +1516,25 @@ _DHCP_RETRY_FOR_S = 300.0
 type _Outcome = ConfigFlowResult | Callable[[], Awaitable[ConfigFlowResult]]
 
 
+def _scan_label(hit: probing.ScanHit) -> str:
+    """How a scan hit reads in the list: its model, or (?) when it never said
+    what it is."""
+    if not hit.identified:
+        return f"{hit.host} (?)"
+    return f"{hit.host} ({hit.label})" if hit.label else hit.host
+
+
+def _addresses_of(hosts: Iterable[str]) -> set[str]:
+    """The given addresses and hostnames, with the IPv4 address each hostname
+    resolves to. Blocking; a name that does not resolve is kept as it is."""
+    found: set[str] = set()
+    for host in hosts:
+        found.add(host)
+        with contextlib.suppress(OSError):
+            found.update(str(info[4][0]) for info in socket.getaddrinfo(host, None, socket.AF_INET))
+    return found
+
+
 def _ipv4_range(text: str) -> ipaddress.IPv4Network | None:
     """`text` as an IPv4 range such as 192.168.20.0/24, or None. A bare
     address is not one: it is an appliance to set up."""
@@ -1539,6 +1558,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     def __init__(self) -> None:
         self._host: str = ""
+        # Scan hits that did not say what they are (see probing.ScanHit).
+        self._unconfirmed: set[str] = set()
         self._ca_cert_pem: str = ""
         self._ca_key_pem: str = ""
         self._pending_info: dict | None = None
@@ -1716,13 +1737,19 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def _scan_step(self, scanned: ipaddress.IPv4Network | None) -> _Outcome:
         """Scan a range the user gave, or the subnets Home Assistant is on,
         and offer what answers."""
+        if scanned is not None and not probing.is_private_range(scanned):
+            return await self._user_step(None, scan_range_not_private=True)
         if scanned is not None and scanned.num_addresses - 2 > probing.SCAN_MAX_HOSTS:
             return await self._user_step(None, scan_range_too_large=True)
-        configured = {
-            entry.data[CONF_HOST]
-            for entry in self.hass.config_entries.async_entries(DOMAIN)
-            if CONF_HOST in entry.data
-        }
+        # An entry set up by hostname is skipped by the address it resolves to.
+        configured = await self.hass.async_add_executor_job(
+            _addresses_of,
+            [
+                entry.data[CONF_HOST]
+                for entry in self.hass.config_entries.async_entries(DOMAIN)
+                if CONF_HOST in entry.data
+            ],
+        )
         own: set[str] = set()
         hosts: dict[str, None] = {}
         for adapter in await network.async_get_adapters(self.hass):
@@ -1739,11 +1766,12 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             for host in probing.range_targets(scanned, configured):
                 hosts[host] = None
         found = await self.hass.async_add_executor_job(
-            probing.scan, [host for host in hosts if host not in own]
+            probing.scan, [host for host in hosts if host not in own], self._cancel
         )
         _LOGGER.debug("Network scan of %d addresses found %s", len(hosts), found)
         if not found:
             return await self._user_step(None, scan_empty=True)
+        self._unconfirmed = {hit.host for hit in found if not hit.identified}
         return self.async_show_form(
             step_id="scan_results",
             data_schema=vol.Schema(
@@ -1754,7 +1782,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                             options=[
                                 {
                                     "value": hit.host,
-                                    "label": f"{hit.host} ({hit.label})" if hit.label else hit.host,
+                                    "label": _scan_label(hit),
                                 }
                                 for hit in found
                             ],
@@ -1780,6 +1808,10 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if not hosts:
             return await self.async_step_user()
         for host in hosts[1:]:
+            if host in self._unconfirmed:
+                # It did not say it is a Samsung appliance; it is offered only
+                # as the address that continues here.
+                continue
             self.hass.async_create_task(
                 self.hass.config_entries.flow.async_init(
                     DOMAIN,
@@ -1821,6 +1853,7 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         *,
         scan_empty: bool = False,
         scan_range_too_large: bool = False,
+        scan_range_not_private: bool = False,
     ) -> _Outcome:
         existing = self.hass.config_entries.async_entries(DOMAIN)
         # Only certificate entries have a leaf and CA to reuse; a PSK is
@@ -1838,6 +1871,8 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors["base"] = "scan_empty"
         if scan_range_too_large:
             errors["base"] = "scan_range_too_large"
+        if scan_range_not_private:
+            errors["base"] = "scan_range_not_private"
 
         if user_input is not None:
             self._host = user_input[CONF_HOST].strip()

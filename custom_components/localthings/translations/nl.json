@@ -3314,7 +3314,7 @@
       },
       "scan_results": {
         "title": "Gevonden apparaten",
-        "description": "Vink de apparaten aan die je wilt instellen. Het eerste opent nu; elk van de andere wacht onder Ontdekt. Om er een toe te voegen die niet in de lijst staat, begin je opnieuw en typ je het adres.",
+        "description": "Vink de apparaten aan die je wilt instellen. Het eerste opent nu; elk van de andere wacht onder Ontdekt. Een adres met (?) antwoordde, maar gaf zich niet als Samsung-apparaat te kennen: het opent nu als het de eerste is en wordt anders overgeslagen. Om er een toe te voegen die niet in de lijst staat, begin je opnieuw en typ je het adres.",
         "data": {
           "host": "IP-adres"
         },
@@ -3358,7 +3358,8 @@
       "callback_cert_rejected": "Het apparaat belde terug op poort 8889, maar weigerde het zelfondertekende certificaat van Home Assistant. Plak het AC14K_M-CA-certificaat en de sleutel zodat LocalThings er een kan ondertekenen dat wel wordt geaccepteerd; daarna wordt de tokenaanvraag opnieuw uitgevoerd.",
       "callback_ca_rejected": "Het apparaat belde terug op poort 8889, maar weigerde ook het met AC14K_M ondertekende certificaat. Plak een token dat je op een andere manier hebt verkregen; de handshakefout staat in het Home Assistant-logboek.",
       "scan_empty": "De scan vond geen apparaat in de subnetten waarin Home Assistant zit. Controleer of het apparaat aanstaat en in hetzelfde netwerk zit, of voer het IP-adres in.",
-      "scan_range_too_large": "Een scan omvat maximaal 1022 adressen, oftewel een /22. Voer een kleiner bereik in, bijvoorbeeld 192.168.20.0/24."
+      "scan_range_too_large": "Een scan omvat maximaal 1022 adressen, oftewel een /22. Voer een kleiner bereik in, bijvoorbeeld 192.168.20.0/24.",
+      "scan_range_not_private": "Alleen privébereiken kunnen worden gescand: 10.0.0.0/8, 172.16.0.0/12 of 192.168.0.0/16. Voer een bereik daarbinnen in, bijvoorbeeld 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Apparaat is al geconfigureerd",

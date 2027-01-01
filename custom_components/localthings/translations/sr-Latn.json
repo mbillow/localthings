@@ -3314,7 +3314,7 @@
       },
       "scan_results": {
         "title": "Pronađeni uređaji",
-        "description": "Označite uređaje koje želite da podesite. Prvi se otvara odmah, a svaki od ostalih čeka u odeljku Otkriveno. Da biste dodali uređaj kojeg nema na listi, počnite iznova i unesite njegovu adresu.",
+        "description": "Označite uređaje koje želite da podesite. Prvi se otvara odmah, a svaki od ostalih čeka u odeljku Otkriveno. Adresa označena sa (?) odgovorila je, ali se nije predstavila kao Samsung uređaj: otvara se odmah ako je prva, a inače se izostavlja. Da biste dodali uređaj kojeg nema na listi, počnite iznova i unesite njegovu adresu.",
         "data": {
           "host": "IP adresa"
         },
@@ -3358,7 +3358,8 @@
       "callback_cert_rejected": "Uređaj je uzvratio poziv na portu 8889, ali je odbio samopotpisani sertifikat Home Assistant-a. Nalepite AC14K_M CA sertifikat i ključ kako bi LocalThings mogao da potpiše onaj koji uređaj prihvata; zahtev za tokenom će se tada ponovo pokrenuti.",
       "callback_ca_rejected": "Uređaj je uzvratio poziv na portu 8889, ali je odbio i sertifikat potpisan od strane AC14K_M. Nalepite token koji ste pribavili na drugi način, i pogledajte dnevnik (log) Home Assistant-a za grešku pri rukovanju.",
       "scan_empty": "Pretraga nije pronašla nijedan uređaj u podmrežama u kojima je Home Assistant. Proverite da li je uređaj uključen i u istoj mreži ili unesite njegovu IP adresu.",
-      "scan_range_too_large": "Pretraga obuhvata najviše 1022 adrese, odnosno /22. Unesite manji opseg, na primer 192.168.20.0/24."
+      "scan_range_too_large": "Pretraga obuhvata najviše 1022 adrese, odnosno /22. Unesite manji opseg, na primer 192.168.20.0/24.",
+      "scan_range_not_private": "Mogu se pretraživati samo privatni opsezi: 10.0.0.0/8, 172.16.0.0/12 ili 192.168.0.0/16. Unesite opseg unutar njih, na primer 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Uređaj je već konfigurisan",

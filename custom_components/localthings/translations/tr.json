@@ -3314,7 +3314,7 @@
       },
       "scan_results": {
         "title": "Bulunan cihazlar",
-        "description": "Kurulacak cihazları işaretleyin. İlki hemen açılır, diğerlerinin her biri Keşfedilenler bölümünde bekler. Listede olmayan bir cihaz eklemek için baştan başlayın ve adresini girin.",
+        "description": "Kurulacak cihazları işaretleyin. İlki hemen açılır, diğerlerinin her biri Keşfedilenler bölümünde bekler. (?) ile işaretli bir adres yanıt verdi ama kendini Samsung cihazı olarak tanıtmadı: ilk sıradaysa hemen açılır, değilse dışarıda bırakılır. Listede olmayan bir cihaz eklemek için baştan başlayın ve adresini girin.",
         "data": {
           "host": "IP adresi"
         },
@@ -3358,7 +3358,8 @@
       "callback_cert_rejected": "Cihaz 8889 bağlantı noktasından geri bağlandı ancak Home Assistant'ın kendinden imzalı sertifikasını reddetti. LocalThings'in kabul edilecek bir sertifika imzalayabilmesi için AC14K_M CA sertifikasını ve anahtarını yapıştırın. Belirteç isteği ardından tekrarlanacak.",
       "callback_ca_rejected": "Cihaz 8889 bağlantı noktasından geri bağlandı ancak AC14K_M imzalı sertifikayı da reddetti. Başka bir yolla aldığınız belirteci yapıştırın ve el sıkışma hatası için Home Assistant günlüğüne bakın.",
       "scan_empty": "Arama, Home Assistant'ın bulunduğu alt ağlarda hiçbir cihaz bulamadı. Cihazın açık ve aynı ağda olduğunu kontrol edin veya IP adresini girin.",
-      "scan_range_too_large": "Bir tarama en fazla 1022 adresi, yani bir /22'yi kapsar. Daha küçük bir aralık girin, örneğin 192.168.20.0/24."
+      "scan_range_too_large": "Bir tarama en fazla 1022 adresi, yani bir /22'yi kapsar. Daha küçük bir aralık girin, örneğin 192.168.20.0/24.",
+      "scan_range_not_private": "Yalnızca özel aralıklar taranabilir: 10.0.0.0/8, 172.16.0.0/12 veya 192.168.0.0/16. Bunların içinden bir aralık girin, örneğin 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Cihaz zaten yapılandırılmış",

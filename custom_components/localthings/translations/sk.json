@@ -3314,7 +3314,7 @@
       },
       "scan_results": {
         "title": "Nájdené spotrebiče",
-        "description": "Zaškrtnite spotrebiče, ktoré chcete nastaviť. Prvý sa otvorí hneď, každý ďalší čaká v časti Objavené. Ak chcete pridať spotrebič, ktorý nie je v zozname, začnite odznova a zadajte jeho adresu.",
+        "description": "Zaškrtnite spotrebiče, ktoré chcete nastaviť. Prvý sa otvorí hneď, každý ďalší čaká v časti Objavené. Adresa označená (?) odpovedala, ale nepredstavila sa ako spotrebič Samsung: otvorí sa hneď, ak je prvá, inak sa vynechá. Ak chcete pridať spotrebič, ktorý nie je v zozname, začnite odznova a zadajte jeho adresu.",
         "data": {
           "host": "IP adresa"
         },
@@ -3358,7 +3358,8 @@
       "callback_cert_rejected": "Spotrebič sa ozval späť na porte 8889, ale odmietol certifikát Home Assistant podpísaný sám sebou. Vložte certifikát a kľúč CA AC14K_M, aby LocalThings podpísal certifikát, ktorý prijme; žiadosť o token sa potom spustí znova.",
       "callback_ca_rejected": "Spotrebič sa ozval späť na porte 8889, ale odmietol aj certifikát podpísaný AC14K_M. Vložte token získaný iným spôsobom; chybu handshaku nájdete v protokole Home Assistant.",
       "scan_empty": "Vyhľadávanie nenašlo žiadny spotrebič v podsieťach, v ktorých je Home Assistant. Skontrolujte, či je spotrebič zapnutý a v rovnakej sieti, alebo zadajte jeho IP adresu.",
-      "scan_range_too_large": "Vyhľadávanie pokryje najviac 1022 adries, teda /22. Zadajte menší rozsah, napríklad 192.168.20.0/24."
+      "scan_range_too_large": "Vyhľadávanie pokryje najviac 1022 adries, teda /22. Zadajte menší rozsah, napríklad 192.168.20.0/24.",
+      "scan_range_not_private": "Prehľadať možno len súkromné rozsahy: 10.0.0.0/8, 172.16.0.0/12 alebo 192.168.0.0/16. Zadajte rozsah z nich, napríklad 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Zariadenie je už nakonfigurované",

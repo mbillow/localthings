@@ -7,6 +7,7 @@ the config flow's empty-address submission runs it and offers what answered.
 from __future__ import annotations
 
 import ipaddress
+import threading
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -70,7 +71,9 @@ def test_scan_keeps_only_what_answered_in_address_order():
         "10.0.0.30": probing.ScanHit("10.0.0.30", "RF-A"),
         "10.0.0.4": probing.ScanHit("10.0.0.4"),
     }
-    with patch.object(probing, "_scan_one", side_effect=answers.get):
+    with patch.object(
+        probing, "_scan_one", side_effect=lambda host, cancel=None: answers.get(host)
+    ):
         found = probing.scan(["10.0.0.30", "10.0.0.9", "10.0.0.4"])
 
     assert [hit.host for hit in found] == ["10.0.0.4", "10.0.0.30"]
@@ -110,6 +113,49 @@ def test_the_legacy_bridge_alone_makes_a_hit():
         patch.object(probing, "_discover_advertised_ports", side_effect=OSError),
     ):
         assert probing._scan_one("10.0.0.8") == probing.ScanHit("10.0.0.8", "")
+
+
+def test_a_bare_dtls_answer_is_a_hit_that_did_not_identify_itself():
+    """Other devices answer a ClientHello with an alert, so it is not proof."""
+    with (
+        _probe((49154,)),
+        patch.object(probing, "_legacy_http_open", return_value=False),
+        patch.object(probing, "_discover_advertised_ports", return_value=((), None)),
+    ):
+        assert probing._scan_one("10.0.0.6") == probing.ScanHit("10.0.0.6", "", identified=False)
+
+
+def test_a_scan_that_was_cancelled_looks_at_nothing():
+    cancel = threading.Event()
+    cancel.set()
+
+    with patch.object(probing, "_legacy_http_open") as legacy, _probe((49154,)) as dtls:
+        assert probing.scan(["10.0.0.7", "10.0.0.8"], cancel) == []
+
+    legacy.assert_not_called()
+    dtls.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("text", "private"),
+    [
+        ("10.0.0.0/8", True),
+        ("172.16.0.0/12", True),
+        ("172.31.5.0/24", True),
+        ("192.168.20.0/24", True),
+        ("172.32.0.0/24", False),
+        ("11.0.0.0/24", False),
+        ("8.8.8.0/24", False),
+        ("192.168.0.0/15", False),
+        ("0.0.0.0/0", False),
+    ],
+)
+def test_only_private_ranges_can_be_scanned(text, private):
+    assert probing.is_private_range(ipaddress.IPv4Network(text)) is private
+
+
+def test_a_subnet_outside_private_space_has_nothing_to_scan():
+    assert probing.scan_targets("203.0.113.9", 24) == []
 
 
 def test_silence_is_not_a_hit():
@@ -280,3 +326,97 @@ async def test_a_range_at_the_limit_is_scanned(hass: HomeAssistant, enable_custo
     _result, scan = await _submit(hass, "10.0.0.0/22")
 
     assert len(scan.call_args.args[0]) == probing.SCAN_MAX_HOSTS
+
+
+async def test_a_public_range_is_refused_before_scanning(
+    hass: HomeAssistant, enable_custom_integrations
+):
+    result, scan = await _submit(hass, "8.8.8.0/24")
+
+    assert result["step_id"] == "user"
+    assert result["errors"] == {"base": "scan_range_not_private"}
+    scan.assert_not_called()
+
+
+async def test_the_scan_stops_when_the_dialog_closes(
+    hass: HomeAssistant, enable_custom_integrations
+):
+    _result, scan = await _submit(hass, "192.168.20.0/29")
+    cancel = scan.call_args.args[1]
+    assert isinstance(cancel, threading.Event) and not cancel.is_set()
+
+    flow = hass.config_entries.flow.async_progress_by_handler(DOMAIN)[0]
+    hass.config_entries.flow.async_abort(flow["flow_id"])
+
+    assert cancel.is_set()
+
+
+async def test_an_appliance_set_up_by_hostname_is_not_scanned_again(
+    hass: HomeAssistant, enable_custom_integrations
+):
+    MockConfigEntry(domain=DOMAIN, data={CONF_HOST: "fridge.lan"}).add_to_hass(hass)
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+
+    with (
+        patch.object(cf.network, "async_get_adapters", return_value=_adapters()),
+        patch.object(
+            cf.socket,
+            "getaddrinfo",
+            return_value=[(cf.socket.AF_INET, 0, 0, "", ("192.168.20.2", 0))],
+        ),
+        patch.object(cf.probing, "scan", return_value=[]) as scan,
+    ):
+        await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_HOST: "192.168.20.0/29"}
+        )
+
+    assert "192.168.20.2" not in scan.call_args.args[0]
+    assert "192.168.20.3" in scan.call_args.args[0]
+
+
+async def test_an_address_that_did_not_identify_itself_is_marked_and_not_sent_to_discovered(
+    hass: HomeAssistant, enable_custom_integrations
+):
+    hits = [
+        probing.ScanHit("192.168.1.20", "RF-A"),
+        probing.ScanHit("192.168.1.21", identified=False),
+        probing.ScanHit("192.168.1.22", "WM-B"),
+    ]
+    result, _scan = await _submit_empty(hass, hits)
+    options = result["data_schema"].schema[CONF_HOST].config["options"]
+    assert [option["label"] for option in options] == [
+        "192.168.1.20 (RF-A)",
+        "192.168.1.21 (?)",
+        "192.168.1.22 (WM-B)",
+    ]
+
+    with patch.object(
+        cf.LocalThingsConfigFlow, "async_step_user", return_value={"type": FlowResultType.ABORT}
+    ) as user:
+        await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_HOST: ["192.168.1.20", "192.168.1.21", "192.168.1.22"]}
+        )
+        await hass.async_block_till_done()
+
+    user.assert_awaited_once_with({CONF_HOST: "192.168.1.20"})
+    waiting = {
+        flow["context"]["title_placeholders"]["host"]
+        for flow in hass.config_entries.flow.async_progress_by_handler(DOMAIN)
+        if flow["context"]["source"] == "integration_discovery"
+    }
+    assert waiting == {"192.168.1.22"}
+
+
+async def test_an_address_that_did_not_identify_itself_still_continues_when_it_is_first(
+    hass: HomeAssistant, enable_custom_integrations
+):
+    result, _scan = await _submit_empty(hass, [probing.ScanHit("192.168.1.21", identified=False)])
+
+    with patch.object(
+        cf.LocalThingsConfigFlow, "async_step_user", return_value={"type": FlowResultType.ABORT}
+    ) as user:
+        await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_HOST: ["192.168.1.21"]}
+        )
+
+    user.assert_awaited_once_with({CONF_HOST: "192.168.1.21"})

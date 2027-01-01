@@ -3314,7 +3314,7 @@
       },
       "scan_results": {
         "title": "Talált készülékek",
-        "description": "Jelölje be a beállítandó készülékeket. Az első most megnyílik, a többi mind a Felfedezett részben vár. A listában nem szereplő készülék hozzáadásához kezdje elölről, és adja meg a címét.",
+        "description": "Jelölje be a beállítandó készülékeket. Az első most megnyílik, a többi mind a Felfedezett részben vár. A (?) jelű cím válaszolt, de nem azonosította magát Samsung-készülékként: ha ez az első, most megnyílik, különben kimarad. A listában nem szereplő készülék hozzáadásához kezdje elölről, és adja meg a címét.",
         "data": {
           "host": "IP-cím"
         },
@@ -3358,7 +3358,8 @@
       "callback_cert_rejected": "A készülék visszahívott a 8889-es porton, de elutasította a Home Assistant önaláírt tanúsítványát. Illessze be az AC14K_M CA tanúsítványát és kulcsát, hogy a LocalThings olyan tanúsítványt írhasson alá, amelyet a készülék elfogad; ezután a tokenkérés újraindul.",
       "callback_ca_rejected": "A készülék visszahívott a 8889-es porton, de az AC14K_M CA-val aláírt tanúsítványt is elutasította. Illesszen be egy más módon szerzett tokent; a kézfogási hibát a Home Assistant naplójában találja.",
       "scan_empty": "A keresés nem talált készüléket azokon az alhálózatokon, amelyeken a Home Assistant is van. Ellenőrizze, hogy a készülék be van-e kapcsolva és ugyanazon a hálózaton van-e, vagy adja meg az IP-címét.",
-      "scan_range_too_large": "Egy keresés legfeljebb 1022 címet fed le, vagyis egy /22-es hálózatot. Adjon meg kisebb tartományt, például 192.168.20.0/24."
+      "scan_range_too_large": "Egy keresés legfeljebb 1022 címet fed le, vagyis egy /22-es hálózatot. Adjon meg kisebb tartományt, például 192.168.20.0/24.",
+      "scan_range_not_private": "Csak privát tartományt lehet keresni: 10.0.0.0/8, 172.16.0.0/12 vagy 192.168.0.0/16. Ezeken belül adjon meg egyet, például 192.168.20.0/24."
     },
     "abort": {
       "already_configured": "Az eszköz már konfigurálva van",
