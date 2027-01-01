@@ -189,7 +189,7 @@ def test_an_update_confirming_the_write_passes_the_settle_window():
     href = "/operational/state/vs/0"
     mgr.cache.apply_rep(href, {"state": "Ready", "progress": "None"}, source="seed")
     mgr.apply(href, {"state": "Run"}, source="optimistic")
-    mgr.mark_write_pending(href, settle_s=30.0, confirm={"state": "Run"})
+    mgr.mark_write_pending(href, settle_s=30.0, confirm=lambda rep: rep["state"] == "Run")
 
     assert mgr.apply(href, {"state": "Ready", "progress": "None"}, source="poll") is False
     assert mgr.apply(href, {"state": "Run", "progress": "Drying"}, source="observe") is True
@@ -199,6 +199,35 @@ def test_an_update_confirming_the_write_passes_the_settle_window():
     # A later write without it holds everything back again.
     mgr.mark_write_pending(href, settle_s=30.0)
     assert mgr.apply(href, {"state": "Run", "progress": "Cooling"}, source="poll") is False
+
+
+def test_a_confirmed_press_keeps_an_earlier_writes_value():
+    """A delay set just before Start: the confirming read may still hold the
+    old delay, so nothing passes until both have settled."""
+    mgr = _manager()
+    href = "/operational/state/vs/0"
+    mgr.cache.apply_rep(href, {"state": "Ready", "delay": "0"}, source="seed")
+    mgr.apply(href, {"delay": "5"}, source="optimistic")
+    mgr.mark_write_pending(href, settle_s=30.0)
+    mgr.apply(href, {"state": "Run"}, source="optimistic")
+    for _ in range(2):  # a resend after a reconnect arms it again
+        mgr.mark_write_pending(href, settle_s=30.0, confirm=lambda rep: rep["state"] == "Run")
+        assert mgr.apply(href, {"state": "Run", "delay": "0"}, source="poll") is False
+    assert mgr.cache.get(href) == {"state": "Run", "delay": "5"}
+
+
+def test_a_refused_press_gives_back_the_earlier_confirmation():
+    """Pause refused right after Start: Start's updates still pass, and
+    Pause's don't."""
+    mgr = _manager()
+    href = "/operational/state/vs/0"
+    mgr.mark_write_pending(href, settle_s=30.0, confirm=lambda rep: rep["state"] == "Run")
+    previous, confirm = mgr.settle_deadline(href), mgr.settle_confirm(href)
+    armed = mgr.mark_write_pending(href, settle_s=30.0, confirm=lambda rep: rep["state"] == "Pause")
+    mgr.restore_write_pending(href, previous, armed, confirm=confirm)
+
+    assert mgr.apply(href, {"state": "Pause"}, source="poll") is False
+    assert mgr.apply(href, {"state": "Run", "progress": "Wash"}, source="poll") is True
 
 
 def test_apply_optimistic_bypasses_an_in_progress_settle_window():

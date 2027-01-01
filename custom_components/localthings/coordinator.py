@@ -5253,6 +5253,7 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if settle_s is None:
             settle_s = self._write_settle_s
         previous_settle = self._observe.settle_deadline(write_href)
+        previous_confirm = self._observe.settle_confirm(write_href)
         armed_settle = 0.0
         # A prepared payload is only known once sent, so its cache update
         # waits for the acknowledgement, built from the body that went out.
@@ -5302,7 +5303,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         def _arm_settle() -> float:
             echoes = {"prior": prior, "written": body} if desc.settle_yields_to_change else {}
-            confirm = body if desc.settle_passes_confirmed else None
+            confirmed_by = desc.settle_confirmed_by
+            confirm = (lambda rep: confirmed_by(rep, body)) if confirmed_by else None
             return self._observe.mark_write_pending(
                 write_href, settle_s=settle_s, confirm=confirm, **echoes
             )
@@ -5315,7 +5317,9 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._write_only_values[write_href] = pending + 1
 
         def _write_failed() -> None:
-            self._observe.restore_write_pending(write_href, previous_settle, armed_settle)
+            self._observe.restore_write_pending(
+                write_href, previous_settle, armed_settle, confirm=previous_confirm
+            )
             if counted:
                 self._forget_failed_write(write_href)
 

@@ -172,7 +172,9 @@ class ObserveManager:
         # Per settling href, the values each written field may still echo, for
         # writes armed with `prior` and `written`. Guarded by _settle_lock.
         self._settle_echoes: dict[str, dict[tuple[str, ...], set]] = {}
-        self._settle_confirm: dict[str, dict] = {}
+        # Per settling href, whether an update reports the write that armed it.
+        # Guarded by _settle_lock.
+        self._settle_confirm: dict[str, Callable[[dict], bool]] = {}
         # When the write that armed each window was acknowledged; absent until
         # then. Guarded by _settle_lock.
         self._settle_acked: dict[str, float] = {}
@@ -277,7 +279,7 @@ class ObserveManager:
         *,
         prior: dict | None = None,
         written: dict | None = None,
-        confirm: dict | None = None,
+        confirm: Callable[[dict], bool] | None = None,
     ) -> float:
         """Arm the settle window; returns its deadline.
 
@@ -288,17 +290,18 @@ class ObserveManager:
         value may be an older one the cache never saw. A write armed without
         them keeps the whole window.
 
-        With `confirm` (the body sent), an update that already reports it is
-        applied, and the window stays open for a later stale one (#1099)."""
+        An update that `confirm` accepts is applied, and the window stays open
+        for a later stale one (#1099). Not while an earlier write without it is
+        settling: the update could still hold that one's old value."""
         now = time.monotonic()
         with self._settle_lock:
-            if confirm:
-                self._settle_confirm[href] = confirm
-            else:
-                self._settle_confirm.pop(href, None)
             self._settle_acked.pop(href, None)
             open_until = self._settle_until.get(href)
             settling = open_until is not None and now < open_until
+            if confirm is not None and (not settling or href in self._settle_confirm):
+                self._settle_confirm[href] = confirm
+            else:
+                self._settle_confirm.pop(href, None)
             known = self._settle_echoes.pop(href, None)
             if written is not None and (known is not None or not settling):
                 # Values from writes still settling can echo late as well.
@@ -338,12 +341,13 @@ class ObserveManager:
                 return False
             self._settle_until.pop(href, None)
             del self._settle_echoes[href]
+            self._settle_confirm.pop(href, None)
             return True
 
     def _confirms_write(self, href: str, rep: dict) -> bool:
         with self._settle_lock:
             confirm = self._settle_confirm.get(href)
-        return bool(confirm) and all(rep.get(f) == v for f, v in confirm.items())
+        return confirm is not None and confirm(rep)
 
     def _echoes_write(self, href: str, rep: dict) -> bool:
         """Whether a push of `rep` may only repeat a write still settling."""
@@ -367,12 +371,28 @@ class ObserveManager:
         with self._settle_lock:
             return self._settle_until.get(href)
 
-    def restore_write_pending(self, href: str, previous: float | None, armed: float) -> None:
+    def settle_confirm(self, href: str) -> Callable[[dict], bool] | None:
+        with self._settle_lock:
+            return self._settle_confirm.get(href)
+
+    def restore_write_pending(
+        self,
+        href: str,
+        previous: float | None,
+        armed: float,
+        *,
+        confirm: Callable[[dict], bool] | None = None,
+    ) -> None:
         """Undo the window a refused write armed (`armed`), back to what it
-        replaced. A newer write that has armed its own since keeps it."""
+        replaced, `confirm` included. A newer write that has armed its own
+        since keeps it."""
         with self._settle_lock:
             if self._settle_until.get(href) != armed:
                 return
+            if confirm is None:
+                self._settle_confirm.pop(href, None)
+            else:
+                self._settle_confirm[href] = confirm
             if previous is None or previous <= time.monotonic():
                 self._settle_until.pop(href, None)
                 self._settle_echoes.pop(href, None)
@@ -387,6 +407,7 @@ class ObserveManager:
             if time.monotonic() >= until:
                 del self._settle_until[href]
                 self._settle_echoes.pop(href, None)
+                self._settle_confirm.pop(href, None)
                 return False
             return True
 

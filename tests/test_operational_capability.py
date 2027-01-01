@@ -560,3 +560,22 @@ def test_laundry_delay_writes_waive_remote_control(key):
         assert desc(registry, "start").needs_remote_control is True
     for registry in (DISHWASHER, AIR_DRESSER):
         assert desc(registry, key).needs_remote_control is True
+
+
+@pytest.mark.parametrize(
+    ("key", "written", "confirming", "other"),
+    [
+        ("start", "Run", ("Run", "Running"), ("Ready", "Pause", None)),
+        ("pause", "Pause", ("Pause", "Paused"), ("Run", "Ready", None)),
+        ("stop", "Ready", ("Ready", "Stop", "End"), ("Run", "Pause", None)),
+    ],
+)
+def test_a_press_is_confirmed_by_any_spelling_of_its_state(key, written, confirming, other):
+    """Progress passes the settle window only with such a reading (#1099)."""
+    field = "x.com.samsung.da.state"
+    (button,) = [e for e in OPERATIONAL_STATE.entities if e.key == key]
+    confirmed = button.settle_confirmed_by
+    assert confirmed is not None
+    assert all(confirmed({field: state}, {field: written}) for state in confirming)
+    assert not any(confirmed({field: state}, {field: written}) for state in other)
+    assert not confirmed({}, {field: written})
