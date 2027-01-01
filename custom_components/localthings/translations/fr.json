@@ -3199,7 +3199,7 @@
       },
       "credential": {
         "title": "Certificat refusé",
-        "description": "{host} a refusé le certificat automatique, et ses métadonnées de sécurité non chiffrées n'indiquent pas quel identifiant il accepte à la place. Certains appareils acceptent une clé pré-partagée, que LocalThings ne peut pas obtenir lui-même : importez-en une que vous possédez déjà. D'autres vérifient le certificat auprès de la CA AC14K_M de Samsung.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.",
+        "description": "{host} a refusé le certificat automatique. Certains appareils acceptent une clé pré-partagée, que LocalThings ne peut pas obtenir lui-même : importez-en une que vous possédez déjà. D'autres vérifient le certificat auprès de la CA AC14K_M de Samsung.\n\nNous cherchons encore à comprendre les appareils qui utilisent une clé pré-partagée, et vous risquez de rencontrer des problèmes avec eux. La page [Obtention des identifiants]({guide_url}) décrit ce que des propriétaires ont essayé jusqu'ici pour obtenir une clé, les risques, et comment vérifier une clé avant de l'importer.",
         "menu_options": {
           "psk_owner": "Importer une clé pré-partagée de propriétaire",
           "psk_peer": "Importer une clé pré-partagée de pair",
@@ -3344,8 +3344,7 @@
       "invalid_token": "L'appareil a rejeté ce jeton d'appareil. Laissez le champ vide pour en demander un nouveau.",
       "callback_port_in_use": "Le port 8889 est déjà utilisé sur Home Assistant, généralement par une demande de jeton encore en attente. Réessayez dans une minute et demie.",
       "callback_cert_rejected": "L'appareil a rappelé sur le port 8889 mais a refusé le certificat auto-signé de Home Assistant. Collez le certificat CA AC14K_M et sa clé pour que LocalThings puisse en signer un qu'il accepte ; la demande de jeton sera alors relancée.",
-      "callback_ca_rejected": "L'appareil a rappelé sur le port 8889 mais a également refusé le certificat signé par AC14K_M. Collez un jeton obtenu par un autre moyen, et consultez le journal de Home Assistant pour l'erreur de négociation.",
-      "ca_refused": "{host} a également refusé le certificat signé par cette CA. Ses métadonnées de sécurité indiquent qu'il n'accepte que des certificats : vérifiez que vous avez collé la CA AC14K_M et la clé correspondante. Le journal de Home Assistant indique l'alerte exacte."
+      "callback_ca_rejected": "L'appareil a rappelé sur le port 8889 mais a également refusé le certificat signé par AC14K_M. Collez un jeton obtenu par un autre moyen, et consultez le journal de Home Assistant pour l'erreur de négociation."
     },
     "abort": {
       "already_configured": "L'appareil est déjà configuré",

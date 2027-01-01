@@ -152,14 +152,22 @@ async def test_psk_hint_says_so_on_the_menu(hass: HomeAssistant, monkeypatch, ap
     assert result["menu_options"] == ["psk_owner", "psk_peer"]
 
 
-async def test_certificate_hint_goes_straight_to_the_ca(
+async def test_certificate_hint_lists_the_ca_first(
     hass: HomeAssistant, monkeypatch, appliance
 ) -> None:
-    _hint(monkeypatch, CredentialHint(sct=8))
+    """The hint is never proof, so an owner who holds a PSK can still enter it (#1408)."""
+    _hint(monkeypatch, CredentialHint(sct=8, owner_uuid=OWNER_UUID))
     result = await _refused(hass)
-    assert result["type"] == FlowResultType.FORM
-    assert result["step_id"] == "fallback_ca"
-    assert result["errors"] == {}
+    assert result["type"] == FlowResultType.MENU
+    assert result["step_id"] == "credential"
+    assert result["menu_options"] == ["fallback_ca", "psk_owner", "psk_peer"]
+
+    result = await _choose(hass, result, "psk_owner")
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_PSK_IDENTITY: OWNER_UUID, CONF_PSK_KEY: KEY}
+    )
+    assert result["type"] == FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_AUTH_CARRIER] == AUTH_PSK
 
 
 @pytest.mark.parametrize("sct", [None, 9])

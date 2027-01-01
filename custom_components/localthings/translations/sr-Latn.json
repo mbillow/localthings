@@ -3199,7 +3199,7 @@
       },
       "credential": {
         "title": "Sertifikat je odbijen",
-        "description": "{host} je odbio automatski sertifikat, a njegovi nešifrovani bezbednosni metapodaci ne govore koje akreditive koristi umesto njega. Neki uređaji koriste unapred deljeni ključ (PSK), koji LocalThings ne može samostalno da pribavi, pa uvezite onaj koji već posedujete. Drugi proveravaju sertifikat prema Samsung-ovom AC14K_M CA.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.",
+        "description": "{host} je odbio automatski sertifikat. Neki uređaji koriste unapred deljeni ključ (PSK), koji LocalThings ne može samostalno da pribavi, pa uvezite onaj koji već posedujete. Drugi proveravaju sertifikat prema Samsung-ovom AC14K_M CA.\n\nUređaje koji koriste unapred deljeni ključ još uvek pokušavamo da u potpunosti razumemo i verovatno ćete naići na probleme sa njima. Stranica [Pribavljanje akreditiva]({guide_url}) opisuje šta su vlasnici do sada pokušali da bi dobili ključ, koji su rizici i kako da proverite ključ pre uvoza.",
         "menu_options": {
           "psk_owner": "Uvezite unapred deljeni ključ vlasnika",
           "psk_peer": "Uvezite unapred deljeni ključ klijenta",
@@ -3344,8 +3344,7 @@
       "invalid_token": "Uređaj je odbio taj token uređaja. Ostavite polje prazno da biste zatražili novi.",
       "callback_port_in_use": "Port 8889 je već u upotrebi na Home Assistant-u, obično zbog zahteva za tokenom koji još uvek čeka. Pokušajte ponovo za minut i po.",
       "callback_cert_rejected": "Uređaj je uzvratio poziv na portu 8889, ali je odbio samopotpisani sertifikat Home Assistant-a. Nalepite AC14K_M CA sertifikat i ključ kako bi LocalThings mogao da potpiše onaj koji uređaj prihvata; zahtev za tokenom će se tada ponovo pokrenuti.",
-      "callback_ca_rejected": "Uređaj je uzvratio poziv na portu 8889, ali je odbio i sertifikat potpisan od strane AC14K_M. Nalepite token koji ste pribavili na drugi način, i pogledajte dnevnik (log) Home Assistant-a za grešku pri rukovanju.",
-      "ca_refused": "{host} je takođe odbio sertifikat koji je potpisalo to sertifikaciono telo (CA). Prema njegovim bezbednosnim metapodacima koristi samo sertifikate, pa proverite da li ste nalepili AC14K_M CA i odgovarajući ključ. Dnevnik (log) Home Assistant-a beleži tačno upozorenje."
+      "callback_ca_rejected": "Uređaj je uzvratio poziv na portu 8889, ali je odbio i sertifikat potpisan od strane AC14K_M. Nalepite token koji ste pribavili na drugi način, i pogledajte dnevnik (log) Home Assistant-a za grešku pri rukovanju."
     },
     "abort": {
       "already_configured": "Uređaj je već konfigurisan",

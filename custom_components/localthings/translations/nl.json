@@ -3199,7 +3199,7 @@
       },
       "credential": {
         "title": "Certificaat geweigerd",
-        "description": "{host} heeft het automatische certificaat geweigerd, en de onversleutelde beveiligingsmetadata zeggen niet welke inloggegevens het in plaats daarvan gebruikt. Sommige apparaten gebruiken een pre-shared key, die LocalThings niet zelf kan verkrijgen, dus importeer er een die je al hebt. Andere controleren het certificaat tegen Samsungs AC14K_M-CA.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.",
+        "description": "{host} heeft het automatische certificaat geweigerd. Sommige apparaten gebruiken een pre-shared key, die LocalThings niet zelf kan verkrijgen, dus importeer er een die je al hebt. Andere controleren het certificaat tegen Samsungs AC14K_M-CA.\n\nApparaten met een pre-shared key proberen we nog te begrijpen, en je loopt er waarschijnlijk tegen problemen aan. [Inloggegevens verkrijgen]({guide_url}) beschrijft wat eigenaren tot nu toe hebben geprobeerd om een sleutel te krijgen, de risico's daarvan en hoe je een sleutel controleert voordat je hem importeert.",
         "menu_options": {
           "psk_owner": "Een owner-pre-shared key importeren",
           "psk_peer": "Een peer-pre-shared key importeren",
@@ -3344,8 +3344,7 @@
       "invalid_token": "Het apparaat heeft dat token geweigerd. Laat het veld leeg om een nieuw token aan te vragen.",
       "callback_port_in_use": "Poort 8889 is al in gebruik op Home Assistant, meestal door een tokenaanvraag die nog wacht. Probeer het over anderhalve minuut opnieuw.",
       "callback_cert_rejected": "Het apparaat belde terug op poort 8889, maar weigerde het zelfondertekende certificaat van Home Assistant. Plak het AC14K_M-CA-certificaat en de sleutel zodat LocalThings er een kan ondertekenen dat wel wordt geaccepteerd; daarna wordt de tokenaanvraag opnieuw uitgevoerd.",
-      "callback_ca_rejected": "Het apparaat belde terug op poort 8889, maar weigerde ook het met AC14K_M ondertekende certificaat. Plak een token dat je op een andere manier hebt verkregen; de handshakefout staat in het Home Assistant-logboek.",
-      "ca_refused": "{host} heeft ook het certificaat geweigerd dat met die CA is ondertekend. Volgens de beveiligingsmetadata gebruikt het alleen certificaten, dus controleer of je de AC14K_M-CA en de bijbehorende sleutel hebt geplakt. Het Home Assistant-logboek bevat de exacte alert."
+      "callback_ca_rejected": "Het apparaat belde terug op poort 8889, maar weigerde ook het met AC14K_M ondertekende certificaat. Plak een token dat je op een andere manier hebt verkregen; de handshakefout staat in het Home Assistant-logboek."
     },
     "abort": {
       "already_configured": "Apparaat is al geconfigureerd",

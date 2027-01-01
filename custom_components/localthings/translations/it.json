@@ -3199,7 +3199,7 @@
       },
       "credential": {
         "title": "Certificato rifiutato",
-        "description": "{host} ha rifiutato il certificato automatico, e i suoi metadati di sicurezza non cifrati non indicano quale credenziale usa al suo posto. Alcuni elettrodomestici usano una chiave precondivisa, che LocalThings non può ottenere da solo, quindi importane una che possiedi già. Altri verificano il certificato con la CA AC14K_M di Samsung.\n\nGli elettrodomestici che usano una chiave precondivisa sono qualcosa che stiamo ancora cercando di capire, ed è probabile che tu incontri problemi. [Acquisizione delle credenziali]({guide_url}) descrive cosa hanno provato finora i proprietari per ottenere una chiave, i rischi e come verificarne una prima di importarla.",
+        "description": "{host} ha rifiutato il certificato automatico. Alcuni elettrodomestici usano una chiave precondivisa, che LocalThings non può ottenere da solo, quindi importane una che possiedi già. Altri verificano il certificato con la CA AC14K_M di Samsung.\n\nGli elettrodomestici che usano una chiave precondivisa sono qualcosa che stiamo ancora cercando di capire, ed è probabile che tu incontri problemi. [Acquisizione delle credenziali]({guide_url}) descrive cosa hanno provato finora i proprietari per ottenere una chiave, i rischi e come verificarne una prima di importarla.",
         "menu_options": {
           "psk_owner": "Importa una chiave precondivisa del proprietario",
           "psk_peer": "Importa una chiave precondivisa peer",
@@ -3344,8 +3344,7 @@
       "invalid_token": "L'apparecchio ha rifiutato quel token. Lascia vuoto il campo per richiederne uno nuovo.",
       "callback_port_in_use": "La porta 8889 è già in uso su Home Assistant, di solito da una richiesta di token ancora in attesa. Riprova tra un minuto e mezzo.",
       "callback_cert_rejected": "L'elettrodomestico ha risposto sulla porta 8889 ma ha rifiutato il certificato autofirmato di Home Assistant. Incolla il certificato e la chiave della CA AC14K_M perché LocalThings ne firmi uno accettato; poi la richiesta del token verrà ripetuta.",
-      "callback_ca_rejected": "L'elettrodomestico ha risposto sulla porta 8889 ma ha rifiutato anche il certificato firmato con AC14K_M. Incolla un token ottenuto in altro modo e controlla il log di Home Assistant per l'errore di handshake.",
-      "ca_refused": "{host} ha rifiutato anche il certificato firmato da quella CA. I suoi metadati di sicurezza indicano che usa solo certificati, quindi verifica di aver incollato la CA AC14K_M e la relativa chiave. Il log di Home Assistant riporta l'avviso esatto."
+      "callback_ca_rejected": "L'elettrodomestico ha risposto sulla porta 8889 ma ha rifiutato anche il certificato firmato con AC14K_M. Incolla un token ottenuto in altro modo e controlla il log di Home Assistant per l'errore di handshake."
     },
     "abort": {
       "already_configured": "Il dispositivo è già configurato",

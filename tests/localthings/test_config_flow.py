@@ -1233,11 +1233,10 @@ async def test_fallback_ca_rejection_offers_another_ca_or_a_psk(
     assert result["step_id"] == "psk_owner"
 
 
-async def test_certificate_only_appliance_gets_the_ca_form_back(
+async def test_certificate_hint_keeps_the_ca_first_after_a_refused_ca(
     hass: HomeAssistant, monkeypatch, fake_dtls
 ) -> None:
-    """`sct: 8` says no PSK will help, so a refused CA means the CA was
-    wrong: the form comes back with an error instead of a PSK menu."""
+    """`sct: 8` makes a wrong CA the likelier cause, but not the only one (#1408)."""
     _patch_clienthello(monkeypatch, {49154})
     FakeSession.reject_certs = {"SELFSIGNED", "FULLCHAIN"}
     monkeypatch.setattr(
@@ -1249,17 +1248,19 @@ async def test_certificate_only_appliance_gets_the_ca_form_back(
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {CONF_HOST: MOCK_HOST}
     )
+    result = await _choose(hass, result, "fallback_ca")
     assert result["step_id"] == "fallback_ca"
 
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],
         {CONF_CA_CERT_PEM: MOCK_CA_CERT_PEM, CONF_CA_KEY_PEM: MOCK_CA_KEY_PEM},
     )
-    assert result["type"] == FlowResultType.FORM
-    assert result["step_id"] == "fallback_ca"
-    assert result["errors"] == {"base": "ca_refused"}
+    assert result["type"] == FlowResultType.MENU
+    assert result["step_id"] == "ca_rejected"
+    assert result["menu_options"] == ["fallback_ca", "psk_owner", "psk_peer"]
 
     FakeSession.reject_certs = {"SELFSIGNED"}
+    result = await _choose(hass, result, "fallback_ca")
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],
         {CONF_CA_CERT_PEM: MOCK_CA_CERT_PEM, CONF_CA_KEY_PEM: MOCK_CA_KEY_PEM},

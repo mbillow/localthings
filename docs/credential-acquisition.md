@@ -43,9 +43,9 @@ reads the credential type (`sct`) from the appliance's unencrypted
 - **`sct: 1`** (PSK bit set, certificate bit clear): the appliance needs a
   pre-shared key, so setup offers only the owner and peer PSK imports.
 - **`sct: 8`** (certificate bit set, PSK bit clear): the appliance takes a
-  certificate, and one that refuses the self-signed leaf wants a leaf chained to
-  Samsung's AC14K_M CA. Setup goes straight to the AC14K_M CA form and asks
-  again if that CA is refused too.
+  certificate, and one that refuses the self-signed leaf usually wants a leaf
+  chained to Samsung's AC14K_M CA. Setup lists that CA first and both PSK imports
+  below it, because one such dishwasher takes its OwnerPSK (#1389).
 - **Anything else**, or no answer: setup offers both PSK imports and the
   AC14K_M CA.
 
@@ -58,9 +58,7 @@ The identity is a UUID and the key is 32 or 64 hex characters. Setup adds the
 appliance only after the key completes a handshake and the appliance reports its
 `/oic/d` `di` over that session. That `di` is recorded, and later connections
 must match it. If the automatic certificate probe times out, setup offers a
-retry ahead of the same credentials (#822). After a timeout, an `sct: 8`
-appliance is offered the PSK imports too, below the CA, because one such
-dishwasher takes its OwnerPSK (#1389).
+retry ahead of the same credentials (#822).
 
 The secure port can change when the appliance restarts. When a handshake on
 the stored port fails, LocalThings asks the appliance which port it now
