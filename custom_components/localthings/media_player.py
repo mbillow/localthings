@@ -21,7 +21,6 @@ from urllib.parse import urlsplit
 import voluptuous as vol
 from homeassistant.components import media_source
 from homeassistant.components.media_player import (
-    ATTR_MEDIA_EXTRA,
     BrowseMedia,
     MediaPlayerDeviceClass,
     MediaPlayerEntity,
@@ -644,7 +643,7 @@ class LocalThingsMediaPlayer(LocalThingsEntity, MediaPlayerEntity):
                 translation_key="unsupported_media_type",
                 translation_placeholders={"media_type": str(media_type)},
             )
-        extra = kwargs.get(ATTR_MEDIA_EXTRA)
+        extra = kwargs.get("extra")  # not ATTR_MEDIA_EXTRA, as in light.py (#1397)
         extra = extra if isinstance(extra, dict) else {}
         title = str(extra["title"]) if extra.get("title") else None
         icon = str(extra["icon"]) if extra.get("icon") else None
