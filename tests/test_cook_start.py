@@ -298,6 +298,29 @@ class TestBounds:
         assert oven._mode_setpoint_bounds({}, view) == (350.0, 500.0, 1.0)
         assert oven._cook_time_bounds({}, view) == (1.0, 599.0, 1.0)
 
+    @pytest.mark.parametrize(
+        ("name", "mode", "target", "refused"),
+        [
+            # Below the fixed 175 °F minimum.
+            ("range_ne6516a", "Dehydrate", 160, 230),
+            # 1 °C steps, which the fixed 5 °C step rounded to 65.
+            ("oven_nv7000bs_dual_cook", "AirSousvide", 63, 100),
+        ],
+    )
+    def test_a_running_cook_takes_the_range_the_control_offers(self, name, mode, target, refused):
+        resources = _running(_idle(name))
+        resources["/mode/vs/0"] = {
+            **resources["/mode/vs/0"],
+            "x.com.samsung.da.modes": [mode],
+        }
+        rep = resources["/temperatures/vs/0"]
+
+        write = oven._oven_setpoint_write(target, rep, "/temperatures/vs/0", resources)
+
+        assert write is not None
+        assert write[1]["x.com.samsung.da.items"][0]["x.com.samsung.da.desired"] == str(target)
+        assert oven._oven_setpoint_write(refused, rep, "/temperatures/vs/0", resources) is None
+
     def test_cook_time_keeps_its_static_range_mid_cook(self):
         assert oven._cook_time_bounds({}, _running(_idle("range_ne6516a"))) is None
 
