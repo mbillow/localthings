@@ -433,9 +433,6 @@
       "sound_volume": {
         "name": "Hlasitost zvuku"
       },
-      "speaker_volume": {
-        "name": "Hlasitost reproduktoru"
-      },
       "target_humidity": {
         "name": "Požadovaná vlhkost"
       },
@@ -2968,9 +2965,6 @@
       },
       "always_on_display": {
         "name": "Stále zapnutý displej"
-      },
-      "bluetooth_discoverable": {
-        "name": "Viditelnost Bluetooth"
       },
       "windfree": {
         "name": "Režim Wind-Free"

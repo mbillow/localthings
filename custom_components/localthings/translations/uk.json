@@ -433,9 +433,6 @@
       "sound_volume": {
         "name": "Гучність звуку"
       },
-      "speaker_volume": {
-        "name": "Гучність динаміка"
-      },
       "target_humidity": {
         "name": "Цільова вологість"
       },
@@ -2968,9 +2965,6 @@
       },
       "always_on_display": {
         "name": "Завжди увімкнений екран"
-      },
-      "bluetooth_discoverable": {
-        "name": "Видимість Bluetooth"
       },
       "windfree": {
         "name": "Режим Wind-Free"

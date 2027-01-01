@@ -433,9 +433,6 @@
       "sound_volume": {
         "name": "Volume do som"
       },
-      "speaker_volume": {
-        "name": "Volume do alto-falante"
-      },
       "target_humidity": {
         "name": "Umidade desejada"
       },
@@ -2968,9 +2965,6 @@
       },
       "always_on_display": {
         "name": "Tela sempre ativa"
-      },
-      "bluetooth_discoverable": {
-        "name": "Bluetooth visível"
       },
       "windfree": {
         "name": "Modo Wind-Free"

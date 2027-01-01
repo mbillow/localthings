@@ -433,9 +433,6 @@
       "sound_volume": {
         "name": "Сила на звука"
       },
-      "speaker_volume": {
-        "name": "Сила на звука на високоговорителя"
-      },
       "target_humidity": {
         "name": "Целева влажност"
       },
@@ -2968,9 +2965,6 @@
       },
       "always_on_display": {
         "name": "Постоянно включен дисплей"
-      },
-      "bluetooth_discoverable": {
-        "name": "Откриваемост по Bluetooth"
       },
       "windfree": {
         "name": "Режим Wind-Free"

@@ -433,9 +433,6 @@
       "sound_volume": {
         "name": "Ses düzeyi"
       },
-      "speaker_volume": {
-        "name": "Hoparlör ses düzeyi"
-      },
       "target_humidity": {
         "name": "Hedef nem"
       },
@@ -2968,9 +2965,6 @@
       },
       "always_on_display": {
         "name": "Her zaman açık ekran"
-      },
-      "bluetooth_discoverable": {
-        "name": "Bluetooth ile bulunabilir"
       },
       "windfree": {
         "name": "Wind-Free modu"

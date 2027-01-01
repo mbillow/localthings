@@ -433,9 +433,6 @@
       "sound_volume": {
         "name": "Јачина звука"
       },
-      "speaker_volume": {
-        "name": "Јачина звучника"
-      },
       "target_humidity": {
         "name": "Циљна влажност"
       },
@@ -2968,9 +2965,6 @@
       },
       "always_on_display": {
         "name": "Увек укључен екран"
-      },
-      "bluetooth_discoverable": {
-        "name": "Bluetooth видљивост"
       },
       "windfree": {
         "name": "Wind-Free режим"
