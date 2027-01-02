@@ -2824,6 +2824,9 @@
       "completion_minutes": {
         "name": "Tiempo restante"
       },
+      "cycle_duration": {
+        "name": "Duración del ciclo"
+      },
       "freezer_temperature": {
         "name": "Temperatura del congelador"
       },

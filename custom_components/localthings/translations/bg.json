@@ -2173,6 +2173,9 @@
       "completion_minutes": {
         "name": "Час на приключване"
       },
+      "cycle_duration": {
+        "name": "Продължителност на програмата"
+      },
       "freezer_temperature": {
         "name": "Температура на фризера"
       },

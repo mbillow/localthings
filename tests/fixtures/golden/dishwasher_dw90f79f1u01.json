@@ -22,6 +22,7 @@
     "select.sound_mode": {"href": "/settings/sound/mode/vs/0", "value": "mute", "options": ["voice", "tone", "mute"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "DoorA_Opened, RinseA_Empty", "options": ["none"]},
     "sensor.completion_minutes": {"href": "/operational/state/vs/0", "value": 0, "unit": "min"},
+    "sensor.cycle_duration": {"href": "/operational/state/vs/0", "value": 142, "unit": "min"},
     "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.drum_clean_cycles_remaining": {"href": "/course/vs/0", "value": 17, "unit": "cycles"},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 431.0, "unit": "kWh"},

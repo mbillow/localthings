@@ -37,6 +37,7 @@
     "sensor.combo_dry_clean_cycles_remaining": {"href": "/course/vs/0", "value": 29, "unit": "cycles"},
     "sensor.combo_dry_clean_last_cleaned": {"href": "/course/vs/0", "value": "<datetime>"},
     "sensor.completion_minutes": {"href": "/operational/state/vs/0", "value": 0, "unit": "min"},
+    "sensor.cycle_duration": {"href": "/operational/state/vs/0", "value": 115, "unit": "min"},
     "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "pause", "options": ["ready", "pause"]},
     "sensor.drum_clean_cycles_remaining": {"href": "/course/vs/0", "value": 22, "unit": "cycles"},
     "sensor.dry_progress_percentage": {"href": "/operational/state/vs/0", "value": 0, "unit": "%"},

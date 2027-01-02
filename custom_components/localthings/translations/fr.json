@@ -2173,6 +2173,9 @@
       "completion_minutes": {
         "name": "Temps avant la fin"
       },
+      "cycle_duration": {
+        "name": "Durée du programme"
+      },
       "freezer_temperature": {
         "name": "Température du congélateur"
       },

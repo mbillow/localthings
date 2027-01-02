@@ -537,6 +537,45 @@ class TestDelaywashFinish:
         assert self._desc("completion_minutes").rep_fn(rep) == 3 * 60 + 9
 
 
+class TestCycleDuration:
+    """The selected cycle's length, which remainingTime holds while idle."""
+
+    IDLE: ClassVar[dict[str, str]] = {
+        "x.com.samsung.da.state": "Ready",
+        "x.com.samsung.da.progress": "None",
+        "x.com.samsung.da.remainingTime": "02:44:00",
+        "x.com.samsung.da.delayEndTime": "00:00:00",
+    }
+
+    def _desc(self):
+        return next(e for e in OPERATIONAL_STATE.entities if e.key == "cycle_duration")
+
+    @pytest.mark.parametrize("state", ["Ready", "End", "Stop"])
+    def test_idle_reads_the_cycle_length(self, state):
+        assert self._desc().rep_fn({**self.IDLE, "x.com.samsung.da.state": state}) == 164
+
+    @pytest.mark.parametrize(
+        "change",
+        [
+            {"x.com.samsung.da.state": "Run", "x.com.samsung.da.progress": "Wash"},
+            {"x.com.samsung.da.state": "Pause", "x.com.samsung.da.progress": "Wash"},
+            {"x.com.samsung.da.progress": "Finish", "x.com.samsung.da.remainingTime": "00:01:00"},
+            {"x.com.samsung.da.delayEndTime": "05:00:00"},
+            {"x.com.samsung.da.delayStartTime": "05:00:00"},
+            {"x.com.samsung.da.remainingTime": "00:00:00"},
+            {"x.com.samsung.da.remainingTime": None},
+        ],
+    )
+    def test_unknown_when_the_field_holds_something_else(self, change):
+        assert self._desc().rep_fn({**self.IDLE, **change}) is None
+
+    def test_exists_when_set_up_during_a_cycle(self):
+        exists_fn = self._desc().exists_fn
+        assert exists_fn is not None
+        assert exists_fn({**self.IDLE, "x.com.samsung.da.state": "Run"}, {})
+        assert not exists_fn({"x.com.samsung.da.state": "Ready"}, {})
+
+
 @pytest.mark.parametrize("key", ["delay_start_hours", "delay_finish_at"])
 def test_laundry_delay_writes_waive_remote_control(key):
     """Washers and dryers write a delay with Smart Control off (see

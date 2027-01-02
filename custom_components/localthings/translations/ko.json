@@ -2173,6 +2173,9 @@
       "completion_minutes": {
         "name": "완료까지 남은 시간"
       },
+      "cycle_duration": {
+        "name": "코스 소요 시간"
+      },
       "freezer_temperature": {
         "name": "냉동실 온도"
       },

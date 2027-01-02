@@ -2173,6 +2173,9 @@
       "completion_minutes": {
         "name": "Completion time"
       },
+      "cycle_duration": {
+        "name": "Cycle duration"
+      },
       "freezer_temperature": {
         "name": "Freezer temperature"
       },

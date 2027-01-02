@@ -2167,6 +2167,9 @@
       "completion_minutes": {
         "name": "Fertigstellungszeit"
       },
+      "cycle_duration": {
+        "name": "Programmdauer"
+      },
       "freezer_temperature": {
         "name": "Gefrierschranktemperatur"
       },

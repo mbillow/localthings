@@ -2173,6 +2173,9 @@
       "completion_minutes": {
         "name": "Čas dokončenia"
       },
+      "cycle_duration": {
+        "name": "Trvanie cyklu"
+      },
       "freezer_temperature": {
         "name": "Teplota mrazničky"
       },

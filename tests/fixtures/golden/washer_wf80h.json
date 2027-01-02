@@ -31,6 +31,7 @@
     "select.wash_temperature": {"href": "/washer/vs/0", "value": "Cold", "options": ["Cold", "20", "30", "40"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.completion_minutes": {"href": "/operational/state/vs/0", "value": 566, "unit": "min"},
+    "sensor.cycle_duration": {"href": "/operational/state/vs/0", "value": null, "unit": "min"},
     "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.drum_clean_cycles_remaining": {"href": "/course/vs/0", "value": 38, "unit": "cycles"},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 0.3, "unit": "kWh"},

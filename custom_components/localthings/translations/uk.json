@@ -2173,6 +2173,9 @@
       "completion_minutes": {
         "name": "Час завершення"
       },
+      "cycle_duration": {
+        "name": "Тривалість циклу"
+      },
       "freezer_temperature": {
         "name": "Температура морозильної камери"
       },
