@@ -53,7 +53,13 @@ async def test_picking_a_direction_sends_the_units_own_code(hass):
 
 @pytest.mark.parametrize(
     ("direction", "offered"),
-    [({MODES: "Individual"}, True), ({MODES: "Spot"}, False), (None, True)],
+    [
+        ({MODES: "Individual"}, True),
+        ({MODES: ["Individual"]}, True),
+        ({MODES: "Spot"}, False),
+        ({MODES: ["Spot"]}, False),
+        (None, True),
+    ],
 )
 def test_flaps_are_offered_only_while_they_decide_the_airflow(direction, offered):
     resources: dict[str, Any] = dict(_load_device(FIXTURE))

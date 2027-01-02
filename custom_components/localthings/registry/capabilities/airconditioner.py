@@ -2321,11 +2321,14 @@ FOUR_WAY_FLAPS = Capability(
 
 def _round_flap_exists(field):
     def _exists(rep, resources):
-        direction = resources.get(HREF_WIND_DIRECTION) or {}
+        direction = (resources.get(HREF_WIND_DIRECTION) or {}).get(
+            "x.com.samsung.da.modes", "Individual"
+        )
+        # Some boards wrap the direction in a list.
         return (
             field in rep
             and bool(rep.get("x.com.samsung.da.supportedModes"))
-            and direction.get("x.com.samsung.da.modes", "Individual") == "Individual"
+            and direction in ("Individual", ["Individual"])
         )
 
     return _exists
