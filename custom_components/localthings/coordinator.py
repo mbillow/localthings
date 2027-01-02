@@ -614,6 +614,10 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     # How long a write sent with Remote Control off is given before it is
     # read back (_took_effect).
     _CONFIRM_DELAY_S: float = 3.0
+    # How long a follow-up with a wait predicate gives the appliance to answer
+    # before giving up, and how often it reads it in between.
+    _FOLLOW_UP_WAIT_S: float = 30.0
+    _FOLLOW_UP_POLL_S: float = 1.0
     # Cycles a banked href's owner must answer without it before the
     # snapshot lets it go (_track_unconfirmed): about two hours on a
     # Collection board, and several times _PROBE_EVERY_N_CYCLES so a probe
@@ -5148,6 +5152,8 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._hold_cook(bound_entity.subdevice, desc, cook_param, payload)
             return True
         write_fn = getattr(desc, "write_fn", None)
+        if self._is_legacy_http():
+            write_fn = getattr(desc, "legacy_write_fn", None) or write_fn
         if write_fn is None:
             return False
         href = bound_entity.href
@@ -5606,6 +5612,37 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def _is_legacy_http(self) -> bool:
         return self._entry.data.get(CONF_TRANSPORT) == TRANSPORT_LEGACY_HTTP
 
+    async def _read_follow_up_rep(self, href: str) -> dict | None:
+        """A live read of `href`, bypassing the optimistic cache."""
+        path_segs = _href_to_path_segs(href)
+
+        def _read() -> dict | None:
+            sess = self._session
+            if sess is None:
+                return None
+            code, rep = sess.read(path_segs, timeout=self._POST_TIMEOUT_S)
+            return rep if _coap_accepted(code) and isinstance(rep, dict) else None
+
+        async with self._session_lock:
+            try:
+                return await self.hass.async_add_executor_job(_read)
+            except Exception as err:
+                self._log.debug("follow-up read of %s failed: %s", href, err)
+                return None
+
+    async def _wait_for_follow_up_ready(self, href: str, wait_fn: Callable[[dict], bool]) -> bool:
+        """Wait for a live read of `href` to satisfy `wait_fn`, bounded."""
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + self._FOLLOW_UP_WAIT_S
+        while True:
+            rep = await self._read_follow_up_rep(href)
+            if rep is not None and wait_fn(rep):
+                return True
+            remaining = deadline - loop.time()
+            if remaining <= 0:
+                return False
+            await asyncio.sleep(min(self._FOLLOW_UP_POLL_S, remaining))
+
     async def _async_follow_up_write(
         self,
         bound_entity: BoundEntity,
@@ -5614,19 +5651,48 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         follow_up_fn: Callable[[Any, dict, dict], tuple[list[str], dict] | None],
         settle_s: float,
     ) -> None:
-        """Best-effort secondary write after a primary command succeeded.
+        """Secondary write after a primary command succeeded.
 
-        Its failure is only logged: the primary command (an oven Stop) has
-        already succeeded and must not be reported as failed because a
-        follow-up cleanup write was refused or timed out.
+        Best-effort by default: its failure is only logged because the
+        primary command (an oven Stop) already succeeded. With
+        follow_up_required the follow-up is the point of the command (a
+        finished dryer's restart), so its failure reaches the user.
         """
+        desc = bound_entity.desc
+        required = bool(getattr(desc, "follow_up_required", False))
         resources = self.canonical_resources(bound_entity.subdevice)
         try:
             result = follow_up_fn(payload, self.entity_rep(write_href), resources)
         except Exception as err:
             self._log.warning("follow-up write_fn failed for %s: %s", write_href, err)
+            if required:
+                raise HomeAssistantError(
+                    translation_domain=DOMAIN,
+                    translation_key="command_failed",
+                    translation_placeholders={"href": write_href, "error": str(err)},
+                ) from err
             return
         if result is None:
+            return
+        wait_fn = getattr(desc, "follow_up_wait_fn", None)
+        if wait_fn is not None and not await self._wait_for_follow_up_ready(write_href, wait_fn):
+            self._log.warning(
+                "follow-up for %s timed out after %.1fs waiting for the appliance",
+                write_href,
+                self._FOLLOW_UP_WAIT_S,
+            )
+            if required:
+                raise HomeAssistantError(
+                    translation_domain=DOMAIN,
+                    translation_key="command_failed",
+                    translation_placeholders={
+                        "href": write_href,
+                        "error": (
+                            "the appliance did not leave its active state within "
+                            f"{self._FOLLOW_UP_WAIT_S:g} s"
+                        ),
+                    },
+                )
             return
         path_segs, body = result
         follow_href = bound_entity.subdevice.to_actual("/" + "/".join(path_segs))
@@ -5634,8 +5700,20 @@ class LocalThingsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         try:
             sent = await self._async_put(follow_segs, body, follow_href)
         except Exception as err:
+            if required:
+                self._log.warning("follow-up write to %s failed: %s", follow_href, err)
+                raise
             self._log.warning("best-effort follow-up write to %s failed: %s", follow_href, err)
             return
+        if not sent and required:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="command_failed",
+                translation_placeholders={
+                    "href": follow_href,
+                    "error": "no follow-up write was sent",
+                },
+            )
         if sent:
             self._observe.apply(follow_href, body, source="optimistic")
             self._observe.mark_write_pending(follow_href, settle_s=settle_s)

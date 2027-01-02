@@ -240,11 +240,22 @@ class ButtonDesc(SamsungEntityDescription):
     # Home Assistant's current local time so registry modules stay HA-free.
     payload_fn: ButtonPayloadFn = None
     write_fn: WriteFn = None
+    # Used instead of write_fn on the legacy HTTP transport, where the
+    # coordinator skips follow_up_fn. Lets a command whose follow-up is part
+    # of its effect keep working there as a single write.
+    legacy_write_fn: WriteFn = None
     validate_fn: ValidateFn = None
-    # Best-effort secondary write after the primary command succeeds:
-    # (payload, rep, resources) -> (path_segs, body) or None. Its failure is
-    # logged but never fails the primary command.
+    # Secondary write after the primary command succeeds:
+    # (payload, rep, resources) -> (path_segs, body) or None. Best-effort
+    # unless follow_up_required, in which case its failure fails the command.
     follow_up_fn: Callable[[Any, dict, dict], tuple[list[str], dict] | None] | None = None
+    # Optional gate before follow_up_fn writes: called with a live read of
+    # the primary write's href; the follow-up waits until it returns True,
+    # up to the coordinator's follow-up time limit.
+    follow_up_wait_fn: Callable[[dict], bool] | None = None
+    # True when the follow-up is the point of the command (restarting a
+    # finished dryer), so a failed follow-up is reported to the user.
+    follow_up_required: bool = False
     # The command field is accepted on POST but never appears in a readable
     # representation. Skip the coordinator's optimistic cache merge for it.
     write_only: bool = False
