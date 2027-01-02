@@ -35,13 +35,19 @@ Dependabot opens a pull request when a locked version has an update. To change a
 
 The suite covers registry composition, discovery, entity descriptors, the coordinator and config flow, and golden-file regression against captured device dumps in `tests/fixtures/`. Every fixture there must route to a type, bind every resource and match its golden.
 
+## Versions
+
+Versions follow Home Assistant's `YYYY.M.RELEASE`. `2027.1.0` is the first release of January 2027, `2027.1.1` the second, and February starts again at `2027.2.0`. The month has no leading zero. The number says when a release came out, not how much changed, so list anything that can break an automation under the upgrade notes. Versions up to 0.45.0 used the older numbering.
+
+To release, set `version` in `manifest.json` and publish a GitHub release tagged with the same version, such as `2027.1.0`. Tags up to `v0.45.0` had a `v` in front; new ones don't. The release workflow attaches the zip that HACS installs.
+
 ## Supported Home Assistant versions
 
-LocalThings supports the Home Assistant cores released in the last 12 months. `hacs.json` declares the oldest one, and CI runs the whole test suite against it.
+LocalThings supports the last 12 months of Home Assistant: a release in 2027.1 needs 2026.1 or newer. `hacs.json` declares the oldest one, and CI runs the whole test suite against it.
 
-Raise the minimum when preparing a release, once the declared core is more than 12 months old:
+Raise the minimum for the first release of each month:
 
-1. Set `homeassistant` in `hacs.json` to the first release of the new oldest month, such as `2026.1.0`.
+1. Set `homeassistant` in `hacs.json` to the first core of the same month a year earlier, such as `2026.1.0`.
 2. Point the `min-core` group in `pyproject.toml` at the `pytest-homeassistant-custom-component` release that pins that core, and run `uv lock`. CI fails if the two disagree.
 3. Remove compatibility code the older cores needed. Searching for `hacs.json` in `custom_components/` finds most of it.
 4. Say so in the release notes.

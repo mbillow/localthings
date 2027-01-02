@@ -38,7 +38,7 @@ _LOGGER = logging.getLogger(__name__)
 # UnitOfDensity is the non-deprecated home for this value from whichever HA
 # release introduces it; CONCENTRATION_MICROGRAMS_PER_CUBIC_METER logs a
 # removal warning (2027.8) on those releases every time it's accessed.
-# hacs.json's floor (2025.12) predates UnitOfDensity existing at all, so
+# hacs.json's floor (2026.1) predates UnitOfDensity existing at all, so
 # this is a runtime getattr rather than a static import ty could only ever
 # resolve against one HA generation. The getattr short-circuits before the
 # deprecated name is ever touched on a release that has UnitOfDensity.
