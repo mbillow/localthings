@@ -188,6 +188,15 @@ def test_discharge_reads_byte_4_only_where_byte_5_is_ff(monkeypatch, byte_4, byt
     assert _desc("discharge_temperature").rep_fn(rep) == expected
 
 
+def test_a_passing_ff_in_byte_5_does_not_switch_discharge_to_byte_4(monkeypatch):
+    sample = _S905D3_REP["outdoor"][0]
+    record = bytearray.fromhex(sample["cycledata"])
+    record[5] = 0xFF
+    rep = {**_S905D3_REP, "outdoor": [sample, {**sample, "cycledata": record.hex()}]}
+    _at(monkeypatch, _newest_time(rep))
+    assert _desc("discharge_temperature").rep_fn(rep) is None
+
+
 @pytest.mark.parametrize("sentinel", [0x00, 0xFF])
 @pytest.mark.parametrize(
     ("key", "offset"),
