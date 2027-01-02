@@ -1,0 +1,92 @@
+{
+  "notes": [
+    "Samsung/Leedarson Wi-Fi smart plug (model 7A-PL-W-A1, mnmn 0AJD), issue #1300.",
+    "A flat board (registry/flat.py): no /device/0 Collection, so each /capability/* href from /oic/res is read on its own. Routes on /oic/d's rt (oic.d.smartplug).",
+    "Resources transcribed from a live 7A-PL-W-A1 dump with the relay off and the meters at zero; the /oic/p vid and the OCF framework/security resources are omitted as discovery binds no entity from them."
+  ],
+  "identity": {
+    "manufacturer": "0AJD",
+    "model": "100",
+    "device_types": [
+      "oic.d.smartplug",
+      "oic.wk.d"
+    ],
+    "resources": {
+      "/oic/res": [
+        {
+          "href": "/capability/switch/main/0",
+          "rt": [
+            "x.com.st.powerswitch"
+          ],
+          "if": [
+            "oic.if.a",
+            "oic.if.baseline"
+          ]
+        },
+        {
+          "href": "/capability/powerMeter/main/0",
+          "rt": [
+            "x.com.st.powermeter"
+          ],
+          "if": [
+            "oic.if.s",
+            "oic.if.baseline"
+          ]
+        },
+        {
+          "href": "/capability/energyMeter/main/0",
+          "rt": [
+            "x.com.st.energymeter"
+          ],
+          "if": [
+            "oic.if.s",
+            "oic.if.baseline"
+          ]
+        }
+      ]
+    }
+  },
+  "device0": [
+    {
+      "href": "/capability/switch/main/0",
+      "rep": {
+        "rt": [
+          "x.com.st.powerswitch"
+        ],
+        "if": [
+          "oic.if.a",
+          "oic.if.baseline"
+        ],
+        "power": "off"
+      }
+    },
+    {
+      "href": "/capability/powerMeter/main/0",
+      "rep": {
+        "rt": [
+          "x.com.st.powermeter"
+        ],
+        "if": [
+          "oic.if.s",
+          "oic.if.baseline"
+        ],
+        "power": 0,
+        "unit": "W"
+      }
+    },
+    {
+      "href": "/capability/energyMeter/main/0",
+      "rep": {
+        "rt": [
+          "x.com.st.energymeter"
+        ],
+        "if": [
+          "oic.if.s",
+          "oic.if.baseline"
+        ],
+        "energy": 0.0,
+        "unit": "kWh"
+      }
+    }
+  ]
+}

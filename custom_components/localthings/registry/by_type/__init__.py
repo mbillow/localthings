@@ -23,6 +23,7 @@ from . import (
     range_hood,
     refrigerator,
     robot_vacuum,
+    smart_plug,
     soundbar,
     tv,
     vacuum_station,
@@ -70,6 +71,7 @@ _REGISTRY_BY_KEY: dict[str, DeviceRegistry] = {
     "range_hood": range_hood.REGISTRY,
     "refrigerator": refrigerator.REGISTRY,
     "robot_vacuum": robot_vacuum.REGISTRY,
+    "smart_plug": smart_plug.REGISTRY,
     "soundbar": soundbar.REGISTRY,
     "tv": tv.REGISTRY,
     "vacuum_station": vacuum_station.REGISTRY,
@@ -299,6 +301,8 @@ _OIC_TYPE_TO_KEY: dict[str, str] = {
     # POWERbot R7040 (issue #659): empty modelNum, so /oic/d is its only route.
     "oic.d.robotcleaner": "robot_vacuum",
     "oic.d.krefrigerator": "refrigerator",  # issue #328 -- kimchi refrigerator
+    # SmartThings/Leedarson Wi-Fi outlet (7A-PL-W-A1, mnmn 0AJD, issue #1300).
+    "oic.d.smartplug": "smart_plug",
     # AV boards report no /information/vs/0, so /oic/d is their only route.
     "oic.d.networkaudio": "soundbar",
     "oic.d.tv": "tv",
