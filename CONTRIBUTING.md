@@ -39,7 +39,7 @@ The suite covers registry composition, discovery, entity descriptors, the coordi
 
 Versions follow Home Assistant's `YYYY.M.RELEASE`. `2027.1.0` is the first release of January 2027, `2027.1.1` the second, and February starts again at `2027.2.0`. The month has no leading zero. The number says when a release came out, not how much changed, so list anything that can break an automation under the upgrade notes. Versions up to 0.45.0 used the older numbering.
 
-To release, set `version` in `manifest.json` and publish a GitHub release tagged with the same version and a `v` in front, such as `v2027.1.0`. The release workflow attaches the zip that HACS installs.
+To release, set `version` in `manifest.json` and publish a GitHub release tagged with the same version, such as `2027.1.0`. Tags up to `v0.45.0` had a `v` in front; new ones don't. The release workflow attaches the zip that HACS installs.
 
 ## Supported Home Assistant versions
 
