@@ -246,6 +246,15 @@
       },
       "energy_saving_active": {
         "name": "Активна е заштедата на енергија"
+      },
+      "voice_guide": {
+        "name": "Гласовно упатство"
+      },
+      "grayscale_display": {
+        "name": "Приказ во сиви нијанси"
+      },
+      "color_inversion": {
+        "name": "Инверзија на бои"
       }
     },
     "button": {
@@ -2732,6 +2741,12 @@
       },
       "uv_sterilization_type": {
         "name": "Вид на УВ-стерилизација"
+      },
+      "family_board_image_count": {
+        "name": "Слики на Family Board"
+      },
+      "family_board_updated": {
+        "name": "Family Board ажурирано"
       }
     },
     "switch": {

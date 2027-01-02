@@ -28,6 +28,7 @@ REGISTRY = DeviceRegistry(
             *ignored.IGNORED,
             *common.UNIVERSAL,
             *common.POWER,
+            common.ACCESSIBILITY,
             dryer.DRYER_OPERATIONAL_STATE,
             laundry.DOOR_LED,
             laundry.SOUND_MODE,
