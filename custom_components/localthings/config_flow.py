@@ -2642,14 +2642,20 @@ class LocalThingsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return self.async_abort(reason="already_configured")
 
     def _is_registered(self, mac: str) -> bool:
-        """Whether a device of this integration already has this MAC."""
-        device = dr.async_get(self.hass).async_get_device(
-            connections={(dr.CONNECTION_NETWORK_MAC, mac)}
+        """Whether a device of this integration already has this MAC.
+
+        Scans our own entries' rows rather than calling `async_get_device`,
+        which is going in 2027.8 because a connection is only unique within
+        one config entry -- same reasoning as devices.find_entry_device
+        (#1428).
+        """
+        registry = dr.async_get(self.hass)
+        connection = (dr.CONNECTION_NETWORK_MAC, mac)
+        return any(
+            connection in row.connections
+            for entry in self.hass.config_entries.async_entries(DOMAIN)
+            for row in dr.async_entries_for_config_entry(registry, entry.entry_id)
         )
-        if device is None:
-            return False
-        own = {entry.entry_id for entry in self.hass.config_entries.async_entries(DOMAIN)}
-        return bool(own & device.config_entries)
 
     async def _async_discovered(self, sighting: DhcpServiceInfo, mac: str) -> ConfigFlowResult:
         """Offer a sighted address that answers like an appliance.
