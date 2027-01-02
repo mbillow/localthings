@@ -30,6 +30,7 @@
     "switch.intensive": {"href": "/course/vs/0", "value": false},
     "switch.power_switch": {"href": "/power/vs/0", "value": true},
     "switch.pre_wash": {"href": "/course/vs/0", "value": false},
+    "switch.stay_connect": {"href": "/course/vs/0", "value": true},
     "time.delay_finish_at": {"href": "/operational/state/vs/0", "value": null}
   }
 }

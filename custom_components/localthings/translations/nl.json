@@ -344,6 +344,15 @@
               "dlightcool": "d'light Cool",
               "2step": "2-Step"
             }
+          },
+          "swing_mode": {
+            "state": {
+              "swing": "Zwaaien",
+              "spot": "Gericht",
+              "mid": "Midden",
+              "wide": "Breed",
+              "individual": "Individueel"
+            }
           }
         }
       },
@@ -527,6 +536,30 @@
         "state": {
           "stop": "Vast",
           "vertical": "Zwaaien"
+        }
+      },
+      "first_flap": {
+        "name": "Lamel 1",
+        "state": {
+          "spot": "Gericht",
+          "mid": "Midden",
+          "wide": "Breed"
+        }
+      },
+      "second_flap": {
+        "name": "Lamel 2",
+        "state": {
+          "spot": "Gericht",
+          "mid": "Midden",
+          "wide": "Breed"
+        }
+      },
+      "third_flap": {
+        "name": "Lamel 3",
+        "state": {
+          "spot": "Gericht",
+          "mid": "Midden",
+          "wide": "Breed"
         }
       },
       "welcome_lighting_proximity": {

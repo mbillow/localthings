@@ -344,6 +344,15 @@
               "dlightcool": "d'light Cool",
               "2step": "Двоступеневий"
             }
+          },
+          "swing_mode": {
+            "state": {
+              "swing": "Хитання",
+              "spot": "Точковий",
+              "mid": "Середній",
+              "wide": "Широкий",
+              "individual": "Індивідуально"
+            }
           }
         }
       },
@@ -527,6 +536,30 @@
         "state": {
           "stop": "Фіксована",
           "vertical": "Хитання"
+        }
+      },
+      "first_flap": {
+        "name": "Заслінка 1",
+        "state": {
+          "spot": "Точковий",
+          "mid": "Середній",
+          "wide": "Широкий"
+        }
+      },
+      "second_flap": {
+        "name": "Заслінка 2",
+        "state": {
+          "spot": "Точковий",
+          "mid": "Середній",
+          "wide": "Широкий"
+        }
+      },
+      "third_flap": {
+        "name": "Заслінка 3",
+        "state": {
+          "spot": "Точковий",
+          "mid": "Середній",
+          "wide": "Широкий"
         }
       },
       "welcome_lighting_proximity": {

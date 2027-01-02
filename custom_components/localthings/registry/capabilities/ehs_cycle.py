@@ -14,6 +14,7 @@ from https://www.dwellsee.com/decoding-guide/ (0-indexed, temperatures are
     outdoor, 28 bytes
       0-1   compressor frequency, int16 BE, Hz
       2-3   target compressor frequency, int16 BE, Hz
+      4     discharge temperature on a unit that reads 0xFF in byte 5 (#1417)
       5     discharge temperature
       6     evaporator saturation temperature
       7     suction temperature
@@ -95,6 +96,20 @@ def _temp(offset: int):
     # 0xFF on about 1 in 5 SAC_EHS_MONO units and 0x00 on S905D3 units, which
     # would otherwise read 200 °C and -55 °C.
     return lambda b: None if b[offset] in _NO_READING else float(b[offset] - 55)
+
+
+def _lacks_byte_5(rep) -> bool:
+    records = [str(s.get("cycledata")) for s in rep["outdoor"] if isinstance(s, dict)]
+    return all(record[10:12].upper() == "FF" for record in records)
+
+
+def _discharge(rep) -> float | None:
+    # A SAC_EHS_MONO with byte 5 always 0xFF has byte 4 within 0.6 °C of its
+    # bus's discharge temperature (#1417). Every record must lack byte 5, as
+    # the two differ on units that fill both. Not for a 0x00 there: byte 4
+    # reads the flow temperature on the S905D3 sample in #697.
+    b = _fresh_bytes(rep, "outdoor", _OUTDOOR_LENGTHS)
+    return None if b is None else _temp(4 if _lacks_byte_5(rep) else 5)(b)
 
 
 def _i16(offset: int):
@@ -193,7 +208,7 @@ EHS_CYCLE = Capability(
             entity_category="diagnostic",
             enabled_default=False,
         ),
-        _diagnostic_temperature("discharge_temperature", _outdoor(_temp(5))),
+        _diagnostic_temperature("discharge_temperature", _discharge),
         _diagnostic_temperature("evaporator_saturation_temperature", _outdoor(_temp(6))),
         _diagnostic_temperature("suction_temperature", _outdoor(_temp(7))),
         SensorDesc(

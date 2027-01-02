@@ -1240,6 +1240,20 @@ class TestStayConnect:
         )
 
 
+@pytest.mark.parametrize("command, value", [("On", "Enable"), ("Off", "Disable")])
+def test_stay_connect_without_extra_care(command, value):
+    """A WD11DB8B85GBU4 offers it in SmartThings, and no tumbling (#1381)."""
+    rep = {"x.com.samsung.da.options": ["LaundryOutTime_30", "SeamlessControl_Disable"]}
+    stay_connect = _course_desc("stay_connect")
+
+    assert stay_connect.exists_fn(rep, {}) is True
+    assert _course_desc("keep_tumbling").exists_fn(rep, {}) is False
+    assert stay_connect.write_fn(command, rep) == (
+        ["course", "vs", "0"],
+        {"x.com.samsung.da.options": [f"SeamlessControl_{value}"]},
+    )
+
+
 class TestKeepTumbling:
     """A WW10FG5U34AE reports 30 with the drum kept tumbling and 158 without."""
 

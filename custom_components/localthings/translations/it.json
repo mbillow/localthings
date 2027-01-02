@@ -344,6 +344,15 @@
               "dlightcool": "d'light Cool",
               "2step": "2 fasi"
             }
+          },
+          "swing_mode": {
+            "state": {
+              "swing": "Oscillazione",
+              "spot": "Mirato",
+              "mid": "Medio",
+              "wide": "Ampio",
+              "individual": "Individuale"
+            }
           }
         }
       },
@@ -527,6 +536,30 @@
         "state": {
           "stop": "Fissa",
           "vertical": "Oscillazione"
+        }
+      },
+      "first_flap": {
+        "name": "Aletta 1",
+        "state": {
+          "spot": "Mirato",
+          "mid": "Medio",
+          "wide": "Ampio"
+        }
+      },
+      "second_flap": {
+        "name": "Aletta 2",
+        "state": {
+          "spot": "Mirato",
+          "mid": "Medio",
+          "wide": "Ampio"
+        }
+      },
+      "third_flap": {
+        "name": "Aletta 3",
+        "state": {
+          "spot": "Mirato",
+          "mid": "Medio",
+          "wide": "Ampio"
         }
       },
       "welcome_lighting_proximity": {

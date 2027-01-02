@@ -344,6 +344,15 @@
               "dlightcool": "d'light Cool",
               "2step": "2stupňový"
             }
+          },
+          "swing_mode": {
+            "state": {
+              "swing": "Kývání",
+              "spot": "Bodový",
+              "mid": "Střední",
+              "wide": "Široký",
+              "individual": "Individuální"
+            }
           }
         }
       },
@@ -527,6 +536,30 @@
         "state": {
           "stop": "Pevná",
           "vertical": "Kývání"
+        }
+      },
+      "first_flap": {
+        "name": "Lamela 1",
+        "state": {
+          "spot": "Bodový",
+          "mid": "Střední",
+          "wide": "Široký"
+        }
+      },
+      "second_flap": {
+        "name": "Lamela 2",
+        "state": {
+          "spot": "Bodový",
+          "mid": "Střední",
+          "wide": "Široký"
+        }
+      },
+      "third_flap": {
+        "name": "Lamela 3",
+        "state": {
+          "spot": "Bodový",
+          "mid": "Střední",
+          "wide": "Široký"
         }
       },
       "welcome_lighting_proximity": {

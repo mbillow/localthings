@@ -344,6 +344,15 @@
               "dlightcool": "d'light Cool",
               "2step": "2-Step"
             }
+          },
+          "swing_mode": {
+            "state": {
+              "swing": "Swing",
+              "spot": "Spot",
+              "mid": "Mid",
+              "wide": "Wide",
+              "individual": "Individual"
+            }
           }
         }
       },
@@ -527,6 +536,30 @@
         "state": {
           "stop": "Fixed",
           "vertical": "Swing"
+        }
+      },
+      "first_flap": {
+        "name": "Flap 1",
+        "state": {
+          "spot": "Spot",
+          "mid": "Mid",
+          "wide": "Wide"
+        }
+      },
+      "second_flap": {
+        "name": "Flap 2",
+        "state": {
+          "spot": "Spot",
+          "mid": "Mid",
+          "wide": "Wide"
+        }
+      },
+      "third_flap": {
+        "name": "Flap 3",
+        "state": {
+          "spot": "Spot",
+          "mid": "Mid",
+          "wide": "Wide"
         }
       },
       "welcome_lighting_proximity": {

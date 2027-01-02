@@ -127,6 +127,8 @@ An appliance that exposes more than one device, such as each indoor unit of a mu
 
 A control is unavailable while it has no effect: the last three unless **Extra care** is on **Custom**, and **Keep laundry tumbling** also while the reminder is off.
 
+Some washers, such as the WD11DB8B85GBU4, have **Stay connected** without **Extra care** or **Keep laundry tumbling**. There it only sets itself, and changing it from Home Assistant hasn't been tested.
+
 To keep the laundry tumbling automatically after each cycle, open the washer's device page in Home Assistant and, under **Configuration**:
 
 1. Set **Extra care** to **Custom**.

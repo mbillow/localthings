@@ -1116,21 +1116,21 @@ def _stay_connect_write(p, rep, href=None):
     if p not in ("On", "Off") or _stay_connect(rep) is None:
         return None
     tokens = [("SeamlessControl", "Enable" if p == "On" else "Disable")]
-    if p == "On" and _laundry_out_raw(rep):
+    if p == "On" and _extra_care(rep) is not None and _laundry_out_raw(rep):
         tokens.append(("LaundryOutTime", "0"))
     return ["course", "vs", "0"], {"x.com.samsung.da.options": option_tokens(*tokens)}
 
 
 # Extra care offers this or the reminder, never both: choosing it on a
 # WW10FG5U34AE left SeamlessControl_Enable with LaundryOutTime_0, so either
-# control switches the other off. SmartThings followed the write there.
+# control switches the other off. SmartThings followed the write there. A
+# WD11DB8B85GBU4 has the setting without Extra care (#1381), so nothing else
+# is written with it there; that write is unconfirmed on hardware.
 STAY_CONNECT = SwitchDesc(
     key="stay_connect",
     icon="mdi:wifi-lock",
     entity_category="config",
-    exists_fn=lambda rep, resources: (
-        _extra_care(rep) is not None and _own_choice(rep) and _stay_connect(rep) is not None
-    ),
+    exists_fn=lambda rep, resources: _own_choice(rep) and _stay_connect(rep) is not None,
     dynamic_presence=True,
     rep_fn=_stay_connect,
     write_fn=_stay_connect_write,

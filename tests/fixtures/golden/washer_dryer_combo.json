@@ -40,6 +40,7 @@
     "switch.bubble_soak": {"href": "/course/vs/0", "value": false},
     "switch.intensive": {"href": "/course/vs/0", "value": false},
     "switch.pre_wash": {"href": "/course/vs/0", "value": false},
+    "switch.stay_connect": {"href": "/course/vs/0", "value": true},
     "time.delay_finish_at": {"href": "/operational/state/vs/0", "value": null}
   }
 }
