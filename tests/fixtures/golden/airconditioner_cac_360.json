@@ -1,0 +1,32 @@
+{
+  "device_type": "airconditioner",
+  "unbound_hrefs": [],
+  "entities": {
+    "binary_sensor.auto_clean_running": {"href": "/option/autoclean/vs/0", "value": false},
+    "binary_sensor.firmware_update": {"href": "/otninformation/vs/0", "value": false},
+    "button.air_filter_reset": {"href": "/filter/airdustfilter/vs/0"},
+    "button.auto_clean_cycle_stop": {"href": "/option/autoclean/vs/0"},
+    "button.auto_clean_start": {"href": "/option/autoclean/vs/0"},
+    "button.diagnosis_start": {"href": "/diagnosis/vs/0"},
+    "climate.climate": {"href": "/mode/vs/0", "value": "Auto"},
+    "number.tropical_night_mode": {"href": "/mode/vs/0", "value": 0, "range": [0, 16, 1]},
+    "select.first_flap": {"href": "/roundflaps/vs/0", "value": "Spot", "options": ["Spot", "Mid", "Wide"]},
+    "select.second_flap": {"href": "/roundflaps/vs/0", "value": "Mid", "options": ["Spot", "Mid", "Wide"]},
+    "select.third_flap": {"href": "/roundflaps/vs/0", "value": "Spot", "options": ["Spot", "Mid", "Wide"]},
+    "sensor.air_filter_status": {"href": "/filter/airdustfilter/vs/0", "value": "normal", "options": ["normal", "wash", "replace"]},
+    "sensor.air_filter_usage": {"href": "/filter/airdustfilter/vs/0", "value": 17, "unit": "%"},
+    "sensor.air_filter_usage_hours": {"href": "/filter/airdustfilter/vs/0", "value": 170.0, "unit": "h"},
+    "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
+    "sensor.auto_clean_progress": {"href": "/option/autoclean/vs/0", "value": 0, "unit": "%"},
+    "sensor.current_temperature_c": {"href": "/temperatures/vs/0", "value": 26.0, "unit": "°C"},
+    "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": null, "options": ["ready", "pause"]},
+    "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 3111.764, "unit": "kWh"},
+    "sensor.energy_saved_kwh": {"href": "/energy/consumption/vs/0", "value": 0.0, "unit": "kWh"},
+    "sensor.humidity": {"href": "/humidity/vs/0", "value": 63.0, "unit": "%"},
+    "sensor.outdoor_temperature": {"href": "/mode/vs/0", "value": 32.0, "unit": "°C"},
+    "switch.auto_clean": {"href": "/option/autoclean/vs/0", "value": true},
+    "switch.beep": {"href": "/mode/vs/0", "value": true},
+    "switch.display_light": {"href": "/light/vs/0", "value": true},
+    "switch.mute_once": {"href": "/option/muteonce/vs/0", "value": false}
+  }
+}

@@ -2290,11 +2290,11 @@ WIND_OSCILLATION = Capability(
 _FLAP_SIDES = ("north", "east", "south", "west")
 
 
-def _flap_write(field):
+def _flap_write(field, resource="fourwayflaps"):
     def _write(p, rep, href=None):
         if p not in (rep.get("x.com.samsung.da.supportedModes") or ()):
             return None
-        return ["fourwayflaps", "vs", "0"], {field: p}
+        return [resource, "vs", "0"], {field: p}
 
     return _write
 
@@ -2315,5 +2315,39 @@ FOUR_WAY_FLAPS = Capability(
             write_fn=_flap_write(f"x.com.samsung.da.{side}Flap"),
         )
         for side in _FLAP_SIDES
+    ),
+)
+
+
+def _round_flap_exists(field):
+    def _exists(rep, resources):
+        direction = resources.get(HREF_WIND_DIRECTION) or {}
+        return (
+            field in rep
+            and bool(rep.get("x.com.samsung.da.supportedModes"))
+            and direction.get("x.com.samsung.da.modes", "Individual") == "Individual"
+        )
+
+    return _exists
+
+
+# A 360 cassette's three flaps (#1116, TP1X_DA_AC_CAC_01001). Offered only
+# while the wind direction is Individual, as SmartThings does: in any other
+# direction the unit reports flap values that don't match it. The write sends
+# one flap's field alone, as on the 4-way cassette; unconfirmed on hardware.
+ROUND_FLAPS = Capability(
+    href="/roundflaps/vs/0",
+    poll_tier="warm",
+    entities=tuple(
+        SelectDesc(
+            key=f"{position}_flap",
+            field=f"x.com.samsung.da.{position}Flap",
+            icon="mdi:arrow-oscillating",
+            options_field="x.com.samsung.da.supportedModes",
+            exists_fn=_round_flap_exists(f"x.com.samsung.da.{position}Flap"),
+            dynamic_presence=True,
+            write_fn=_flap_write(f"x.com.samsung.da.{position}Flap", "roundflaps"),
+        )
+        for position in ("first", "second", "third")
     ),
 )

@@ -344,6 +344,15 @@
               "dlightcool": "d'light Cool",
               "2step": "2-Step"
             }
+          },
+          "swing_mode": {
+            "state": {
+              "swing": "Осцилирање",
+              "spot": "Насочено",
+              "mid": "Средно",
+              "wide": "Широко",
+              "individual": "Поединечно"
+            }
           }
         }
       },
@@ -527,6 +536,30 @@
         "state": {
           "stop": "Фиксно",
           "vertical": "Осцилирање"
+        }
+      },
+      "first_flap": {
+        "name": "Клапна 1",
+        "state": {
+          "spot": "Насочено",
+          "mid": "Средно",
+          "wide": "Широко"
+        }
+      },
+      "second_flap": {
+        "name": "Клапна 2",
+        "state": {
+          "spot": "Насочено",
+          "mid": "Средно",
+          "wide": "Широко"
+        }
+      },
+      "third_flap": {
+        "name": "Клапна 3",
+        "state": {
+          "spot": "Насочено",
+          "mid": "Средно",
+          "wide": "Широко"
         }
       },
       "welcome_lighting_proximity": {

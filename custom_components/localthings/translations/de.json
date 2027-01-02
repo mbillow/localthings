@@ -344,6 +344,15 @@
               "turbo": "Turbo",
               "max": "Max"
             }
+          },
+          "swing_mode": {
+            "state": {
+              "swing": "Schwenken",
+              "spot": "Punktuell",
+              "mid": "Mittel",
+              "wide": "Breit",
+              "individual": "Individuell"
+            }
           }
         }
       },
@@ -527,6 +536,30 @@
         "state": {
           "stop": "Fest",
           "vertical": "Schwenken"
+        }
+      },
+      "first_flap": {
+        "name": "Lamelle 1",
+        "state": {
+          "spot": "Punktuell",
+          "mid": "Mittel",
+          "wide": "Breit"
+        }
+      },
+      "second_flap": {
+        "name": "Lamelle 2",
+        "state": {
+          "spot": "Punktuell",
+          "mid": "Mittel",
+          "wide": "Breit"
+        }
+      },
+      "third_flap": {
+        "name": "Lamelle 3",
+        "state": {
+          "spot": "Punktuell",
+          "mid": "Mittel",
+          "wide": "Breit"
         }
       },
       "welcome_lighting_proximity": {

@@ -344,6 +344,15 @@
               "dlightcool": "d'light Cool",
               "2step": "Kétlépcsős"
             }
+          },
+          "swing_mode": {
+            "state": {
+              "swing": "Legyezés",
+              "spot": "Pontszerű",
+              "mid": "Közepes",
+              "wide": "Széles",
+              "individual": "Egyéni"
+            }
           }
         }
       },
@@ -527,6 +536,30 @@
         "state": {
           "stop": "Rögzített",
           "vertical": "Legyezés"
+        }
+      },
+      "first_flap": {
+        "name": "1. terelőlap",
+        "state": {
+          "spot": "Pontszerű",
+          "mid": "Közepes",
+          "wide": "Széles"
+        }
+      },
+      "second_flap": {
+        "name": "2. terelőlap",
+        "state": {
+          "spot": "Pontszerű",
+          "mid": "Közepes",
+          "wide": "Széles"
+        }
+      },
+      "third_flap": {
+        "name": "3. terelőlap",
+        "state": {
+          "spot": "Pontszerű",
+          "mid": "Közepes",
+          "wide": "Széles"
         }
       },
       "welcome_lighting_proximity": {

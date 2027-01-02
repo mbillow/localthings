@@ -344,6 +344,15 @@
               "dlightcool": "d'light Cool",
               "2step": "2단계"
             }
+          },
+          "swing_mode": {
+            "state": {
+              "swing": "회전",
+              "spot": "스폿",
+              "mid": "중간",
+              "wide": "와이드",
+              "individual": "개별"
+            }
           }
         }
       },
@@ -527,6 +536,30 @@
         "state": {
           "stop": "고정",
           "vertical": "상하 회전"
+        }
+      },
+      "first_flap": {
+        "name": "날개 1",
+        "state": {
+          "spot": "스폿",
+          "mid": "중간",
+          "wide": "와이드"
+        }
+      },
+      "second_flap": {
+        "name": "날개 2",
+        "state": {
+          "spot": "스폿",
+          "mid": "중간",
+          "wide": "와이드"
+        }
+      },
+      "third_flap": {
+        "name": "날개 3",
+        "state": {
+          "spot": "스폿",
+          "mid": "중간",
+          "wide": "와이드"
         }
       },
       "welcome_lighting_proximity": {

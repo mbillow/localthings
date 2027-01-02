@@ -344,6 +344,15 @@
               "dlightcool": "d'light Cool",
               "2step": "2 etapas"
             }
+          },
+          "swing_mode": {
+            "state": {
+              "swing": "Oscilação",
+              "spot": "Focalizado",
+              "mid": "Médio",
+              "wide": "Amplo",
+              "individual": "Individual"
+            }
           }
         }
       },
@@ -527,6 +536,30 @@
         "state": {
           "stop": "Fixa",
           "vertical": "Oscilação"
+        }
+      },
+      "first_flap": {
+        "name": "Aleta 1",
+        "state": {
+          "spot": "Focalizado",
+          "mid": "Médio",
+          "wide": "Amplo"
+        }
+      },
+      "second_flap": {
+        "name": "Aleta 2",
+        "state": {
+          "spot": "Focalizado",
+          "mid": "Médio",
+          "wide": "Amplo"
+        }
+      },
+      "third_flap": {
+        "name": "Aleta 3",
+        "state": {
+          "spot": "Focalizado",
+          "mid": "Médio",
+          "wide": "Amplo"
         }
       },
       "welcome_lighting_proximity": {

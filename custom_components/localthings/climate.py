@@ -184,6 +184,19 @@ _DEVICE_TO_SWING: dict[str, str] = {
 }
 _SWING_TO_DEVICE = {v: k for k, v in _DEVICE_TO_SWING.items()}
 
+# /wind/direction/vs/0 also carries a round cassette's airflow shapes (#1116).
+# Kept apart from the scale above, which boards that list no directions get
+# whole. Individual hands each flap to its own select, as on a 4-way cassette.
+_DEVICE_TO_DIRECTION: dict[str, str] = {
+    **_DEVICE_TO_SWING,
+    "Swing": "swing",
+    "Spot": "spot",
+    "Mid": "mid",
+    "Wide": "wide",
+    "Individual": "individual",
+}
+_DIRECTION_TO_DEVICE = {v: k for k, v in _DEVICE_TO_DIRECTION.items()}
+
 
 # Swing fallback via /wind/oscillation/vs/0 (issue #126): boards without
 # WIND_DIRECTION_HREF report two independent Swing|Fix toggles instead of
@@ -795,7 +808,7 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
         if airflow:
             return _DEVICE_TO_SWING.get(airflow.get("x.com.samsung.da.direction"))
         if self._swing_via_direction():
-            return self._read_mode(WIND_DIRECTION_HREF, _DEVICE_TO_SWING)
+            return self._read_mode(WIND_DIRECTION_HREF, _DEVICE_TO_DIRECTION)
         return _oscillation_swing(self._rep(WIND_OSCILLATION_HREF))
 
     @property
@@ -807,7 +820,7 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
                 _DEVICE_TO_SWING,
             )
         if self._swing_via_direction():
-            return self._read_modes(WIND_DIRECTION_HREF, _DEVICE_TO_SWING)
+            return self._read_modes(WIND_DIRECTION_HREF, _DEVICE_TO_DIRECTION)
         if self._capability_rep(WIND_OSCILLATION_HREF):
             return list(_SWING_TO_DEVICE.keys())
         return []
@@ -995,7 +1008,7 @@ class LocalThingsClimate(LocalThingsEntity, ClimateEntity):
                 await self.coordinator.async_send_command(self._bound, ("swing_legacy", code))
             return
         if self._swing_via_direction():
-            await self._set_mapped("swing", _SWING_TO_DEVICE, swing_mode)
+            await self._set_mapped("swing", _DIRECTION_TO_DEVICE, swing_mode)
             return
         if self._rep(WIND_OSCILLATION_HREF):
             await self.coordinator.async_send_command(self._bound, ("oscillation", swing_mode))

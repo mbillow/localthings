@@ -344,6 +344,15 @@
               "dlightcool": "d'light hlađenje",
               "2step": "U 2 koraka"
             }
+          },
+          "swing_mode": {
+            "state": {
+              "swing": "Njišući režim",
+              "spot": "Usmereno",
+              "mid": "Srednje",
+              "wide": "Široko",
+              "individual": "Pojedinačno"
+            }
           }
         }
       },
@@ -527,6 +536,30 @@
         "state": {
           "stop": "Fiksirano",
           "vertical": "Njišući režim"
+        }
+      },
+      "first_flap": {
+        "name": "Klapna 1",
+        "state": {
+          "spot": "Usmereno",
+          "mid": "Srednje",
+          "wide": "Široko"
+        }
+      },
+      "second_flap": {
+        "name": "Klapna 2",
+        "state": {
+          "spot": "Usmereno",
+          "mid": "Srednje",
+          "wide": "Široko"
+        }
+      },
+      "third_flap": {
+        "name": "Klapna 3",
+        "state": {
+          "spot": "Usmereno",
+          "mid": "Srednje",
+          "wide": "Široko"
         }
       },
       "welcome_lighting_proximity": {
