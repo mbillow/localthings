@@ -25,7 +25,7 @@ dev = [
 # harness release that pins it. See "Supported Home Assistant versions" in
 # CONTRIBUTING.md before changing it.
 min-core = [
-    "pytest-homeassistant-custom-component==0.13.298",  # core 2025.12.0
+    "pytest-homeassistant-custom-component==0.13.305",  # core 2026.1.0
     # That core's aiodns fails to import against pycares 5.
     "pycares<5",
     "smartthings-local>=0.1.32",
