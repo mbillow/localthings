@@ -171,11 +171,27 @@ def test_the_all_zero_corrupt_copy_is_not_read_as_a_stop(monkeypatch):
     assert _desc("cycle_flow_rate").rep_fn(rep) is None
 
 
+@pytest.mark.parametrize(
+    ("byte_4", "byte_5", "expected"),
+    [
+        (0x65, 0xFF, 46.0),
+        (0x65, 0x69, 50.0),
+        (0x65, 0x00, None),
+        (0xFF, 0xFF, None),
+    ],
+)
+def test_discharge_reads_byte_4_only_where_byte_5_is_ff(monkeypatch, byte_4, byte_5, expected):
+    record = bytearray.fromhex(_S905D3_REP["outdoor"][0]["cycledata"])
+    record[4:6] = bytes((byte_4, byte_5))
+    rep = {**_S905D3_REP, "outdoor": [{**_S905D3_REP["outdoor"][0], "cycledata": record.hex()}]}
+    _at(monkeypatch, _newest_time(rep))
+    assert _desc("discharge_temperature").rep_fn(rep) == expected
+
+
 @pytest.mark.parametrize("sentinel", [0x00, 0xFF])
 @pytest.mark.parametrize(
     ("key", "offset"),
     [
-        ("discharge_temperature", 5),
         ("evaporator_saturation_temperature", 6),
         ("suction_temperature", 7),
         ("cycle_outdoor_temperature", 8),
