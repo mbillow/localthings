@@ -50,7 +50,9 @@
     "sensor.subdevice1_progress": {"href": "/operational/state/vs/1", "value": "idle", "options": ["aidrying", "airwashing", "cleaningfilter", "cooling", "delaywash", "dirtysensing", "drying", "dryingwithdooropen", "finish", "idle", "laundrysensing", "predrain", "prewash", "rinse", "sanitizing", "spin", "steaming", "wash", "weightsensing"]},
     "sensor.subdevice1_progress_percentage": {"href": "/operational/state/vs/1", "value": 0, "unit": "%"},
     "switch.power_switch": {"href": "/power/vs/0", "value": false},
+    "switch.stay_connect": {"href": "/course/vs/0", "value": false},
     "switch.subdevice1_power_switch": {"href": "/power/vs/1", "value": false},
+    "switch.subdevice1_stay_connect": {"href": "/course/vs/1", "value": false},
     "time.delay_finish_at": {"href": "/operational/state/vs/0", "value": null},
     "time.subdevice1_delay_finish_at": {"href": "/operational/state/vs/1", "value": null}
   }
