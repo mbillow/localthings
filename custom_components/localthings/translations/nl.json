@@ -2173,6 +2173,9 @@
       "completion_minutes": {
         "name": "Resterende tijd"
       },
+      "cycle_duration": {
+        "name": "Programmaduur"
+      },
       "freezer_temperature": {
         "name": "Vriezertemperatuur"
       },

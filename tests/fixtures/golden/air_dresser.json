@@ -13,6 +13,7 @@
     "select.cycle": {"href": "/course/vs/0", "value": "01", "translation_key": "cycle", "options": ["01", "02", "04", "03", "05", "1A", "1B", "1C", "07", "08"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.completion_minutes": {"href": "/operational/state/vs/0", "value": 0, "unit": "min"},
+    "sensor.cycle_duration": {"href": "/operational/state/vs/0", "value": 39, "unit": "min"},
     "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 78.2, "unit": "kWh"},
     "sensor.finish_time": {"href": "/operational/state/vs/0", "value": null},

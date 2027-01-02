@@ -2173,6 +2173,9 @@
       "completion_minutes": {
         "name": "Tamamlanma zamanı"
       },
+      "cycle_duration": {
+        "name": "Program süresi"
+      },
       "freezer_temperature": {
         "name": "Dondurucu sıcaklığı"
       },

@@ -15,6 +15,7 @@
     "select.dryer_temperature": {"href": "/washer/vs/0", "value": "Medium", "options": ["Medium"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.completion_minutes": {"href": "/operational/state/vs/0", "value": 47, "unit": "min"},
+    "sensor.cycle_duration": {"href": "/operational/state/vs/0", "value": null, "unit": "min"},
     "sensor.diagnosis": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.dryer_type": {"href": "/washer/vs/0", "value": "electricity", "options": ["electricity", "gas"]},
     "sensor.finish_time": {"href": "/operational/state/vs/0", "value": "<datetime>"},

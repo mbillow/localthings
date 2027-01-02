@@ -21,6 +21,7 @@
     "select.spin_speed": {"href": "/washer/vs/0", "value": "1400", "options": ["RinseHold", "NoSpin", "400", "800", "1000", "1200", "1400"]},
     "select.wash_temperature": {"href": "/washer/vs/0", "value": "40", "options": ["Cold", "20", "30", "40", "60", "90"]},
     "sensor.completion_minutes": {"href": "/operational/state/vs/0", "value": 0, "unit": "min"},
+    "sensor.cycle_duration": {"href": "/operational/state/vs/0", "value": 170, "unit": "min"},
     "sensor.drum_clean_cycles_remaining": {"href": "/course/vs/0", "value": 39, "unit": "cycles"},
     "sensor.finish_time": {"href": "/operational/state/vs/0", "value": null},
     "sensor.machine_state": {"href": "/operational/state/vs/0", "value": "idle", "options": ["idle", "active", "pause"]},

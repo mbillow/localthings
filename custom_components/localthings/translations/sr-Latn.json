@@ -2173,6 +2173,9 @@
       "completion_minutes": {
         "name": "Preostalo vreme rada"
       },
+      "cycle_duration": {
+        "name": "Trajanje ciklusa"
+      },
       "freezer_temperature": {
         "name": "Temperatura zamrzivača"
       },

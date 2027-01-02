@@ -19,6 +19,7 @@
     "select.wash_zone": {"href": "/dishwasher/vs/0", "value": "ON_ON", "options": ["OFF_ON", "ON_ON"]},
     "sensor.alarm_code": {"href": "/alarms/vs/0", "value": "none", "options": ["none"]},
     "sensor.completion_minutes": {"href": "/operational/state/vs/0", "value": 0, "unit": "min"},
+    "sensor.cycle_duration": {"href": "/operational/state/vs/0", "value": 255, "unit": "min"},
     "sensor.diagnosis_status": {"href": "/diagnosis/vs/0", "value": "ready", "options": ["ready", "pause"]},
     "sensor.drum_clean_cycles_remaining": {"href": "/course/vs/0", "value": 0, "unit": "cycles"},
     "sensor.energy_kwh": {"href": "/energy/consumption/vs/0", "value": 82.5, "unit": "kWh"},

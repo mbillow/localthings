@@ -208,6 +208,23 @@ def _completion_minutes(rep):
     return math.ceil(total_s / 60)
 
 
+def _cycle_duration_minutes(rep):
+    """Length of the selected cycle, which remainingTime holds while idle
+    (see _completion_minutes).
+
+    None once the cycle is running, where the field counts down, and while a
+    delay is set, where it can hold the delay instead (#427)."""
+    if _to_ocf(rep.get("x.com.samsung.da.state")) != "idle":
+        return None
+    # "Finish" leaves a stale 00:01:00 behind.
+    if rep.get("x.com.samsung.da.progress") not in (None, "None"):
+        return None
+    if _remaining_seconds(rep.get(_delay_field(rep))):
+        return None
+    total_s = _remaining_seconds(rep.get("x.com.samsung.da.remainingTime"))
+    return math.ceil(total_s / 60) if total_s else None
+
+
 # Shared by dryer/dishwasher/oven/washer -- oven.py imports this directly
 # rather than keeping its own copy, since both wrote the identical
 # state='Ready' RMW. Stopping is the safe direction, and the NV51K777OS
@@ -298,6 +315,16 @@ OPERATIONAL_STATE = Capability(
             state_class="measurement",
             exists_fn=lambda rep, resources: _completion_minutes(rep) is not None,
             rep_fn=_completion_minutes,
+        ),
+        # Present whatever the appliance is doing at setup: a running cycle
+        # reads unknown here and the duration returns once it is idle.
+        SensorDesc(
+            key="cycle_duration",
+            icon="mdi:timer-outline",
+            unit="min",
+            device_class="duration",
+            exists_fn=lambda rep, resources: _completion_minutes(rep) is not None,
+            rep_fn=_cycle_duration_minutes,
         ),
         NumberDesc(
             key="delay_start_hours",
