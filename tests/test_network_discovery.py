@@ -307,6 +307,7 @@ async def test_a_sighting_leaves_a_title_the_user_made_their_own(
 async def test_a_sighting_of_an_unknown_mac_changes_nothing(
     hass: HomeAssistant,
     enable_custom_integrations,
+    caplog: pytest.LogCaptureFixture,
 ):
     """HA matched the MAC against the device registry, so the row exists --
     but an entry that has never stored one has nothing to be sure with, and
@@ -322,6 +323,31 @@ async def test_a_sighting_of_an_unknown_mac_changes_nothing(
 
     assert result["reason"] == "no_entry_for_mac"
     assert entry.data[CONF_HOST] == "10.0.0.5"
+    # The MAC check reaches the registry on this path, so it is where the
+    # deprecations of #1428 would be logged.
+    assert "Detected that custom integration" not in caplog.text
+
+
+async def test_another_integration_row_with_the_same_mac_is_not_ours(
+    hass: HomeAssistant,
+    enable_custom_integrations,
+):
+    """A Samsung TV set up by another integration puts the same MAC in the
+    registry. `registered_devices` makes HA offer that sighting to us too,
+    and an entry of ours that never stored a MAC must not claim it."""
+    other = MockConfigEntry(domain="other")
+    other.add_to_hass(hass)
+    dr.async_get(hass).async_get_or_create(
+        config_entry_id=other.entry_id,
+        connections={(CONNECTION_NETWORK_MAC, MAC)},
+    )
+    _entry(hass)
+
+    with patch.object(cf.probing, "look", return_value=_look()) as look:
+        result = await _dhcp(hass, _sighting("10.0.0.77"))
+
+    assert result["step_id"] == "discovery_confirm"
+    look.assert_called_once_with("10.0.0.77")
 
 
 def _look(*, answers: bool = True, device_id: str | None = None) -> cf.probing.HostProbe:
