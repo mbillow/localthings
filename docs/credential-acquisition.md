@@ -106,7 +106,7 @@ appliance from SmartThings and adding it again.
 | Route | Phone | Root | Re-registration | Reported on | Tooling |
 | --- | --- | --- | --- | --- | --- |
 | [Local iPhone backup](#local-iphone-backup) | iPhone | No | No | `WD11BB944DGBGU` washer, ViewFinity S9 monitor, The Frame 2021 TV, `RS80F64KEFEO` refrigerator, `WD53DBA900HZA1` washer-dryer | Steps on this page |
-| [Local iPhone backup, re-onboarded](#local-iphone-backup-re-onboarded) | iPhone | No | Yes | `GQ65Q7F2AUXZG`, `QA77S95FAWXXY`, `QA65Q80TAWXXY` TVs, `HW-Q990F`, `HW-Q930F`, `HW-S801B` soundbars | Steps on this page |
+| [Local iPhone backup, re-onboarded](#local-iphone-backup-re-onboarded) | iPhone | No | Yes | `GQ65Q7F2AUXZG`, `QA77S95FAWXXY`, `QA65Q80TAWXXY`, `UE55BU8070UXZT` TVs, `HW-Q990F`, `HW-Q930F`, `HW-S801B` soundbars | Steps on this page |
 | [Patched Android app (Morphe)](#patched-android-app-morphe) | Android | No | Sometimes | `HW-Q950A`, `HW-Q990C`, `HW-Q850A` soundbars, `S95B` TV, Family Hubs, an EU LCD oven | [smortthings](https://github.com/neoKushan/smortthings), external |
 | [Rooted Android: native credential list](#rooted-android-native-credential-list) | Android | Yes | Not reported | `AF18DX936WFN` air conditioner | Described in [#435](https://github.com/mbillow/localthings/issues/435#issuecomment-6159673363) |
 | [Rooted Android: oven scripts](#rooted-android-oven-scripts) | Android 17 | Yes | See its procedure | A Samsung LCD oven | [Owner's scripts](https://github.com/KRZ303/locathings-oven-psk-retrieval), external |
@@ -132,7 +132,27 @@ or iTunes puts the backup folder under
 `%APPDATA%\Apple Computer\MobileSync\Backup\<device-hash>` or
 `%USERPROFILE%\Apple\MobileSync\Backup\<device-hash>`. On Linux, copy the
 backup folder to the machine and point the library at it; no extra permission
-is needed.
+is needed. Alternatively, create the encrypted backup directly over USB with
+[libimobiledevice](https://libimobiledevice.org/). This worked on Linux with
+an iPhone 16 Pro. On a Debian-based distribution install `libimobiledevice-utils`
+and `usbmuxd`, unlock the phone and accept the trust prompt. In a private
+working directory, run:
+
+```sh
+umask 077
+mkdir -m 700 backup
+idevicepair pair
+idevicepair validate
+# Only if backup encryption is not already enabled:
+idevicebackup2 -i encryption on
+idevicebackup2 -i backup --full "$PWD/backup"
+```
+
+Keep the backup password private. Point `iphone-backup-decrypt` at the
+per-device directory containing `Manifest.db` and extract the SmartThings
+files as described below. After re-onboarding, an incremental backup with
+`idevicebackup2 -i backup "$PWD/backup"` was sufficient. Compatibility with
+other iOS and libimobiledevice versions has not been tested in this report.
 
 An unencrypted backup is readable by anyone with access to the computer, and
 it holds far more than the SmartThings key. Make one only for this, keep it
@@ -192,6 +212,15 @@ key uses. So a matching owner doesn't show that this phone's backup has the key.
 `HW-Q930F` and `HW-S801B` soundbars that another phone had set up also gave their
 keys to an iPhone (iOS 27.3.1, same SmartThings version) after being removed and
 added again from it (#1331).
+
+A `UE55BU8070UXZT` TV also worked after re-onboarding from an iPhone 16 Pro.
+The initial encrypted backup contained ten certificate credentials and no
+PSKs. A second backup after the TV came back online in SmartThings was
+unchanged. Removing and adding the TV again, then making an incremental
+encrypted backup directly on Linux, added one PSK record. LocalThings
+2027.1.0 accepted it as **Owner** and created 12 entities. No jailbreak or
+TV factory reset was needed. Individual controls and operation without
+Internet access have not all been tested.
 
 ### Patched Android app (Morphe)
 
